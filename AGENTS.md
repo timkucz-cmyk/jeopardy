@@ -428,7 +428,7 @@ Block `MATHE-MEMORY: Bilder und Formeln fuer die Kurssaetze`, direkt hinter `MM7
 - Formeln brechen nicht um. Lange Gleichungen deshalb in zwei Formeln mit Leerzeichen teilen, sonst wird die kleine Karte unter 11 px klein.
 - Spaltenvektoren und Vektorpfeile: `agV`, `agP` aus dem Live-Quiz, mit eigenen Abständen im Memory-CSS.
 
-Sätze: `vierecke8`, `expo10`, `ekurve`, `vektorenq1`, `energie10`, `newtone`, `magnetq1`, `abiq2`.
+Sätze: `vierecke8`, `expo10`, `ekurve`, `vektorenq1`, `energie10`, `newtone`, `magnetq1`, `abiq2`, `atomq2` (Atommodell, eigener Satz, weil erst in Q2.2 dran). Kurve ohne Zahlen: `mmQ2Kurve`.
 
 ### Domino
 

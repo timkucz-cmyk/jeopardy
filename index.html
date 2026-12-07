@@ -22152,9 +22152,14 @@ function mmQ2Saite(n){
   return mmBild(mmWeg(u, MM_BLAU, 3, 'stroke-dasharray="8 7"') + mmWeg(o, MM_ROT, 4) + mmWeg("M40 45V165M260 45V165", MM_DUNKEL, 6) +
     mmPfeil(150, 188, 262, 188, MM_GRAU, 2) + mmPfeil(150, 188, 38, 188, MM_GRAU, 2) + mmTxt(150, 182, '<tspan font-style="italic">L</tspan>'));
 }
+/* Kurve ohne Zahlen, Achsen mit Formelzeichen. */
+function mmQ2Kurve(xn, yn, fn){
+  return mmKoord({ x:[0, 6], y:[0, 5], fn:[{ f:fn, von:0, bis:6 }], zx:0, zy:0,
+    xn:'<tspan font-style="italic">' + xn + '</tspan>', yn:'<tspan font-style="italic">' + yn + '</tspan>' });
+}
 var MMQ2_ABI = {
   kurz:"abiq2", fach:"Physik", stufe:"Q2", titel:"Mündliches Abitur: Felder, Wellen, Quanten",
-  unter:"Elektrisches Feld, Gravitationsfeld, Magnetfeld, Schwingungen und Wellen, Quantenphysik",
+  unter:"Elektrisches Feld mit Kondensator, Gravitationsfeld, Magnetfeld, Schwingungen mit Resonanz, Wellen, Quantenphysik",
   arten:mmArten(["Größen und Begriffe", "Bilder und Diagramme", "Erklärungen", "Ansätze", "Fehlvorstellungen"]),
   paare:[
     /* Groessen und Begriffe */
@@ -22219,11 +22224,116 @@ var MMQ2_ABI = {
     {art:"fehler", a:{t:"Falsche Aussage", h:"Am Doppelspalt stoßen sich die Photonen gegenseitig ins Muster."}, b:{t:"Richtig ist", h:"Es entsteht auch, wenn sie einzeln nach&shy;einander kommen."},
       w:"Jedes Photon trifft an einem Punkt auf. Erst viele Punkte zusammen ergeben das Interferenzmuster."},
     {art:"fehler", a:{t:"Falsche Aussage", h:"Den Auftreff&shy;ort eines einzelnen Photons kann man berechnen."}, b:{t:"Richtig ist", h:"Berechnen lassen sich nur Wahr&shy;schein&shy;lich&shy;keiten."},
-      w:"Das Quadrat der Wellenfunktion gibt an, wo Photonen wahrscheinlich nachgewiesen werden."}
+      w:"Das Quadrat der Wellenfunktion gibt an, wo Photonen wahrscheinlich nachgewiesen werden."},
+
+    /* Nachtrag: Kondensator und Resonanz (hinten, wegen der Spielstaende) */
+    {art:"begriff", a:{t:"Begriff", h:"Kapazität"}, b:{t:"Bedeutung", h:"Gespeicherte Ladung pro Spannung"},
+      w:mmF("*C* = " + f("<i>Q</i>", "<i>U</i>")) + " mit der Einheit Farad: 1 F = 1 C/V."},
+    {art:"begriff", a:{t:"Begriff", h:"Resonanz"}, b:{t:"Bedeutung", h:"Die Amplitude wird groß, weil im Takt der Eigen&shy;frequenz angeregt wird."},
+      w:"Der Oszillator nimmt dann besonders viel Energie auf. Je kleiner die Dämpfung, desto größer wird die Amplitude."},
+    {art:"darst", a:{t:"Diagramm", bild:1, h:mmQ2Kurve("t", "U", function(x){ return 4 * Math.exp(-x / 1.3); })}, b:{t:"Vorgang", h:"Ein Kon&shy;densator wird entladen."},
+      w:"Die Spannung sinkt erst schnell, dann immer langsamer, und nähert sich null."},
+    {art:"darst", a:{t:"Diagramm", bild:1, h:mmQ2Kurve("t", "U", function(x){ return 4 - 4 * Math.exp(-x / 1.3); })}, b:{t:"Vorgang", h:"Ein Kon&shy;densator wird geladen."},
+      w:"Die Spannung steigt erst schnell, dann immer langsamer, und nähert sich der Spannung der Quelle."},
+    {art:"darst", a:{t:"Diagramm", bild:1, h:mmQ2Kurve("f", "A", function(x){ return 0.8 / Math.sqrt(Math.pow(1 - x * x / 9, 2) + 0.04 * x * x / 9); })}, b:{t:"Vorgang", h:"Ein Pendel wird mit verschie&shy;denen Frequenzen angeregt."},
+      w:"Resonanzkurve: Bei der Eigenfrequenz ist die Amplitude am größten. Waagerecht steht die Frequenz des Erregers."},
+    {art:"erkl", a:{t:"Frage", h:"Warum sinkt die Strom&shy;stärke, während sich ein Kondensator entlädt?"}, b:{t:"Antwort", h:"Mit der Ladung auf den Platten sinkt auch die Spannung."},
+      w:"Die Spannung treibt den Strom durch den Widerstand an: " + mmF("*I* = " + f("<i>U</i>", "<i>R</i>")) + "."},
+    {art:"erkl", a:{t:"Frage", h:"Warum hängt in manchen Hoch&shy;häusern oben ein tonnen&shy;schweres Pendel?"}, b:{t:"Antwort", h:"Es nimmt dem Gebäude Schwingungs&shy;energie ab."},
+      w:"Der Schwingungstilger ist auf die Eigenfrequenz des Gebäudes abgestimmt. So schaukelt es sich bei Wind oder Erdbeben nicht auf."},
+    {art:"verf", a:{t:"Gesucht", h:"Energie in einem geladenen Kondensator"}, b:{t:"Ansatz", h:mmF("*E* =") + " " + mmF(f(1, 2) + " *C* · *U*²")},
+      w:"Das ist die Fläche unter der Geraden im Q-U-Diagramm. Doppelte Spannung bedeutet vierfache Energie."},
+    {art:"verf", a:{t:"Gesucht", h:"Feldstärke zwischen zwei geladenen Platten"}, b:{t:"Ansatz", h:mmF("*E* =") + " " + mmF(f("<i>U</i>", "<i>d</i>"))},
+      w:"Das gilt im homogenen Feld zwischen den Platten. " + M("d") + " ist der Plattenabstand."},
+    {art:"fehler", a:{t:"Falsche Aussage", h:"Resonanz gibt es nur bei sehr kräftigen Stößen."}, b:{t:"Richtig ist", h:"Auch kleine Stöße genügen, wenn der Takt stimmt."},
+      w:"Wie beim Schaukeln: Kleine Stöße im Takt der Eigenfrequenz führen immer wieder Energie zu."},
+    {art:"fehler", a:{t:"Falsche Aussage", h:"Ein geladener Kondensator ist insgesamt elektrisch geladen."}, b:{t:"Richtig ist", h:"Die Platten tragen +" + M("Q") + " und −" + M("Q") + ", zusammen null."},
+      w:"Beim Laden werden Elektronen von einer Platte zur anderen verschoben. Es kommen keine dazu."}
   ]
 };
 
-var MM_SAETZE = [MM7_FUNKTIONEN, MM8_VIERECKE, MM10_EXPO, MME_KURVE, MMQ1_VEKTOREN, MM10_ENERGIE, MME_NEWTON, MMQ1_MAGNET, MMQ2_ABI];
+/* Atommodell (Q2.2): eigener Satz, damit die Abiturkarten vorher spielbar sind. */
+function mmQ2Niveau(auf){
+  var y = [182, 92, 52, 30], s = "";
+  y.forEach(function(v, i){ s += mmWeg("M40 " + v + "H215", MM_DUNKEL, 3) + (i < 3 ? mmTxt(254, v + 7, '<tspan font-style="italic">n</tspan> = ' + (i + 1)) : ""); });
+  s += auf ? mmPfeil(150, 182, 150, 92, MM_BLAU, 5) : mmPfeil(150, 92, 150, 182, MM_ROT, 5);
+  var w = "M" + (auf ? 48 : 166) + " 137q5 -16 10 0t10 0t10 0t10 0";
+  return mmBild(s + mmWeg(w, auf ? MM_BLAU : MM_ROT, 3) + (auf ? mmPfeil(88, 137, 122, 137, MM_BLAU, 3) : mmPfeil(206, 137, 240, 137, MM_ROT, 3)));
+}
+/* Spektralfarben sind Fachinhalt, deshalb hier hsl statt Farbvariablen. Wellenlaengen 380 bis 700 nm. */
+function mmQ2Licht(l, hell){
+  var st = [[380, 280], [440, 245], [490, 185], [510, 140], [580, 55], [620, 18], [650, 0], [701, 0]], i = 0;
+  while(l > st[i + 1][0]) i++;
+  return "hsl(" + Math.round(st[i][1] + (st[i + 1][1] - st[i][1]) * (l - st[i][0]) / (st[i + 1][0] - st[i][0])) + ",90%," + hell + "%)";
+}
+function mmQ2Spektrum(hell){
+  function feld(l, b, farbe){ return '<path d="M' + (20 + (l - 380) * 260 / 320).toFixed(1) + ' 55h' + b + 'v100h-' + b + 'z" fill="' + farbe + '"/>'; }
+  var s = feld(380, 260, MM_DUNKEL), l;
+  if(!hell) for(l = 380; l < 700; l += 5) s += feld(l, l < 695 ? 4.6 : 4, mmQ2Licht(l, 52));
+  /* Balmer-Linien */
+  [410, 434, 486, 656].forEach(function(v){ s += feld(v - 3, 5, hell ? mmQ2Licht(v, 66) : MM_DUNKEL); });
+  return mmBild(s);
+}
+function mmQ2Wolke(p){
+  /* Punktwolke mit festem Muster: dicht, wo das Elektron oft nachgewiesen wird. */
+  var s = "", z = 7, i, r, w, x, y, n = 0;
+  function zu(){ z = (z * 16807) % 2147483647; return z / 2147483647; }
+  for(i = 0; i < 4000 && n < 420; i++){
+    x = (zu() - 0.5) * 280; y = (zu() - 0.5) * 200; r = Math.sqrt(x * x + y * y);
+    w = p ? Math.pow(x / 34, 2) * Math.exp(-r / 17) * 1.9 : Math.exp(-r / 26);
+    if(zu() < w){ s += "M" + (150 + x).toFixed(0) + " " + (105 + y).toFixed(0) + "h.1"; n++; }
+  }
+  return mmBild('<path d="' + s + '" stroke="' + MM_BLAU + '" stroke-width="4.5" stroke-linecap="round"/><circle cx="150" cy="105" r="5" fill="' + MM_ROT + '"/>');
+}
+var MMQ2_ATOM = {
+  kurz:"atomq2", fach:"Physik", stufe:"Q2", titel:"Atommodell und Spektren (ab Q2.2)",
+  unter:"Orbitale, Energieniveaus, Emission und Absorption",
+  arten:mmArten(["Begriffe", "Bilder", "Erklärungen", "Ansätze", "Fehlvorstellungen"]),
+  paare:[
+    {art:"begriff", a:{t:"Begriff", h:"Orbital"}, b:{t:"Bedeutung", h:"Bereich, in dem man das Elektron mit hoher Wahr&shy;schein&shy;lich&shy;keit nachweist"},
+      w:"Ein Orbital veranschaulicht eine Wahrscheinlichkeitsverteilung, keine Bahn."},
+    {art:"begriff", a:{t:"Begriff", h:"Grund&shy;zustand"}, b:{t:"Bedeutung", h:"Zustand des Atoms mit der niedrigsten Energie"},
+      w:"Beim Wasserstoffatom ist das " + mmE(M("n") + " = 1") + " mit −13,6 eV. Alle höheren Zustände heißen angeregt."},
+    {art:"begriff", a:{t:"Begriff", h:"Ionisierungs&shy;energie"}, b:{t:"Bedeutung", h:"Mindest&shy;energie, um ein Elektron ganz vom Atom zu lösen"},
+      w:"Beim Wasserstoffatom im Grundzustand sind es 13,6 eV."},
+
+    {art:"darst", a:{t:"Energieschema", bild:1, h:mmQ2Niveau(true)}, b:{t:"Vorgang", h:"Absorption: Das Atom nimmt ein Photon auf."},
+      w:"Das Atom wechselt auf ein höheres Energieniveau. Die Photonenenergie muss genau zum Abstand passen."},
+    {art:"darst", a:{t:"Energieschema", bild:1, h:mmQ2Niveau(false)}, b:{t:"Vorgang", h:"Emission: Das Atom gibt ein Photon ab."},
+      w:"Das Atom wechselt auf ein niedrigeres Energieniveau. Die Differenz trägt das Photon fort."},
+    {art:"darst", a:{t:"Spektrum", bild:1, h:mmQ2Spektrum(true)}, b:{t:"Lichtquelle", h:"leuchtendes Wasserstoff&shy;gas"},
+      w:"Emissionsspektrum: Das Gas sendet nur Licht bestimmter Wellenlängen aus."},
+    {art:"darst", a:{t:"Spektrum", bild:1, h:mmQ2Spektrum(false)}, b:{t:"Lichtquelle", h:"weißes Licht, das durch ein Gas gegangen ist"},
+      w:"Absorptionsspektrum: Die passenden Wellenlängen fehlen, dort sind dunkle Linien."},
+    {art:"darst", a:{t:"Orbital", bild:1, h:mmQ2Wolke(false)}, b:{t:"Name", h:"1s-Orbital"},
+      w:"Das 1s-Orbital ist kugelsymmetrisch um den Kern."},
+    {art:"darst", a:{t:"Orbital", bild:1, h:mmQ2Wolke(true)}, b:{t:"Name", h:"2p-Orbital"},
+      w:"Das 2p-Orbital hat zwei Bereiche auf gegenüberliegenden Seiten des Kerns."},
+
+    {art:"erkl", a:{t:"Frage", h:"Warum sendet ein leuchtendes Gas nur bestimmte Farben aus?"}, b:{t:"Antwort", h:"Im Atom sind nur bestimmte Energie&shy;stufen möglich."},
+      w:"Also gibt es nur bestimmte Energiedifferenzen und damit nur bestimmte Photonenenergien."},
+    {art:"erkl", a:{t:"Frage", h:"Woher weiß man, welche Elemente es in der Sonne gibt?"}, b:{t:"Antwort", h:"Spektral&shy;linien sind wie ein Finger&shy;abdruck."},
+      w:"Jedes Element hat sein eigenes Linienmuster. Im Sonnenlicht sind es die dunklen Fraunhofer-Linien."},
+    {art:"erkl", a:{t:"Frage", h:"Warum reicht das Bohr’sche Atommodell nicht aus?"}, b:{t:"Antwort", h:"Es rechnet mit festen Bahnen, die Quanten&shy;objekte nicht haben."},
+      w:"Die Energieniveaus des Wasserstoffatoms liefert es richtig, die Vorstellung von Kreisbahnen ist aber überholt."},
+
+    {art:"verf", a:{t:"Gesucht", h:"Energie des Wasserstoff&shy;atoms im Zustand " + M("n")}, b:{t:"Ansatz", h:mmF("*E*<sub><i>n</i></sub> =") + " " + mmF("−13,6 eV · " + f(1, "<i>n</i>²"))},
+      w:"Für " + mmE(M("n") + " = 2") + " ergibt das −3,4 eV."},
+    {art:"verf", a:{t:"Gesucht", h:"Energie des Photons beim Wechsel von " + mmE(M("n") + " = 3") + " zu " + mmE(M("n") + " = 2")}, b:{t:"Ansatz", h:mmF("*E*_Ph =") + " " + mmF("*E*_3 − *E*_2")},
+      w:"−1,51 eV − (−3,40 eV) = 1,89 eV. Das ist die rote Wasserstofflinie."},
+    {art:"verf", a:{t:"Gesucht", h:"Wellenlänge zu einer bekannten Photonen&shy;energie"}, b:{t:"Ansatz", h:mmF("λ =") + " " + mmF(f("<i>h</i> · <i>c</i>", "<i>E</i><sub>Ph</sub>"))},
+      w:"Aus " + mmF("*E*_Ph = *h* · *f*") + " und " + mmF("*c* = λ · *f*") + ". Für 1,89 eV sind es etwa 656 nm."},
+
+    {art:"fehler", a:{t:"Falsche Aussage", h:"Das Elektron kreist wie ein Planet um den Kern."}, b:{t:"Richtig ist", h:"Es hat keine Bahn, nur Aufenthalts&shy;wahr&shy;schein&shy;lich&shy;keiten."},
+      w:"Ort und Bewegung lassen sich für ein Elektron im Atom nicht wie bei einem Planeten angeben."},
+    {art:"fehler", a:{t:"Falsche Aussage", h:"Der Rand eines Orbitals ist eine feste Grenze für das Elektron."}, b:{t:"Richtig ist", h:"Auch weiter außen kann man es nachweisen, nur selten."},
+      w:"Gezeichnet wird meist der Bereich, in dem man das Elektron zu etwa 90 % nachweist."},
+    {art:"fehler", a:{t:"Falsche Aussage", h:"Jedes Licht regt Atome an, wenn es nur hell genug ist."}, b:{t:"Richtig ist", h:"Die Photonen&shy;energie muss zu einem Übergang passen."},
+      w:"Helleres Licht bringt mehr Photonen, aber keine energiereicheren."}
+  ]
+};
+
+var MM_SAETZE = [MM7_FUNKTIONEN, MM8_VIERECKE, MM10_EXPO, MME_KURVE, MMQ1_VEKTOREN, MM10_ENERGIE, MME_NEWTON, MMQ1_MAGNET, MMQ2_ABI, MMQ2_ATOM];
 
 
 /* -----------------------------------------------------------------------
