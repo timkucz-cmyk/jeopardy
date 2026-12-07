@@ -1139,6 +1139,341 @@
   .dt-skala{display:flex; gap:8px;}
   .dt-skala .dt-opt{flex:1; justify-content:center; font-family:var(--mono); font-size:30px; padding:20px 0;}
   .dt-enden{display:flex; justify-content:space-between; gap:12px; font-size:17px; color:var(--fg-3);}
+  /* ---------- Mathe-Memory (Praefix mm) ----------
+     Orange gibt es in :root nicht, die Person heisst aber so. Deshalb hier
+     eigene Variablen, beide Farben mit weisser Schrift ueber 4,5:1. */
+  #mmGame{
+    --mm-blau:var(--qa1); --mm-blau-soft:#e3edf4; --mm-orange:#b8500a; --mm-orange-soft:#faeadd;
+    position:fixed; top:0; left:0; right:0; bottom:0; z-index:5; overflow:hidden; background:var(--surface-soft);
+    touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #mmGame button{touch-action:manipulation; -webkit-user-select:none; user-select:none;}
+  #mmGame .mm-p0{--mm-f:var(--mm-blau); --mm-fs:var(--mm-blau-soft);}
+  #mmGame .mm-p1{--mm-f:var(--mm-orange); --mm-fs:var(--mm-orange-soft);}
+  .mm-wrap{
+    height:100%; display:grid; gap:12px; padding:12px;
+    grid-template-columns:minmax(0, 1fr) minmax(0, 37%); grid-template-rows:auto minmax(0, 1fr);
+    grid-template-areas:"kopf kopf" "feld seite";
+  }
+  .mm-kopf{grid-area:kopf; display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:stretch;}
+  .mm-stand{
+    display:flex; align-items:center; gap:12px; min-height:56px; padding:6px 18px; border-radius:8px;
+    border:3px solid var(--mm-f); background:var(--surface-page); color:var(--mm-f); font-size:22px; font-weight:700;
+  }
+  .mm-stand svg{flex:none;}
+  .mm-stand small{font-size:17px; font-weight:600; visibility:hidden;}
+  .mm-stand b{margin-left:auto; font-size:32px; line-height:1; font-variant-numeric:tabular-nums;}
+  .mm-stand.mm-p1{flex-direction:row-reverse;}
+  .mm-stand.mm-p1 b{margin-left:0; margin-right:auto;}
+  .mm-stand.dran{background:var(--mm-f); color:var(--surface-page);}
+  .mm-stand.dran small{visibility:visible;}
+  .mm-raus{width:56px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line-2); border-radius:8px; background:var(--surface-page); color:var(--fg-3);}
+  .mm-feld{grid-area:feld; display:grid; gap:8px; min-height:0; grid-auto-rows:minmax(0, 1fr);}
+  .mm-n6, .mm-n8{grid-template-columns:repeat(4, minmax(0, 1fr));}
+  .mm-n10{grid-template-columns:repeat(5, minmax(0, 1fr));}
+  .mm-n12{grid-template-columns:repeat(6, minmax(0, 1fr));}
+  .mm-karte{
+    position:relative; display:block; min-width:0; min-height:0; padding:0; border-radius:8px; overflow:hidden;
+    border:2px solid var(--fg-2); color:var(--fg-1); background:var(--fg-2); box-shadow:inset 0 0 0 6px var(--fg-2), inset 0 0 0 8px var(--fg-3);
+  }
+  .mm-karte.offen, .mm-karte.weg{box-shadow:none;}
+  .mm-karte.offen{background:var(--surface-page); border:4px solid var(--mm-f);}
+  .mm-karte.weg{background:var(--mm-fs); border:2px dashed var(--mm-f); color:var(--mm-f); opacity:.55;}
+  .mm-mini{
+    position:absolute; top:0; left:0; right:0; bottom:0; padding:22px 4px 4px; overflow:hidden;
+    display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.2; font-weight:600; text-wrap:balance;
+  }
+  .mm-karte.weg .mm-mini{padding:4px;}
+  .mm-mini > div, .mm-inhalt > div{max-width:100%;}
+  .mm-nr{
+    position:absolute; top:0; left:0; min-width:24px; height:22px; padding:0 6px; display:flex; align-items:center; justify-content:center;
+    background:var(--mm-f); color:var(--surface-page); font-size:15px; font-weight:700; line-height:1; border-radius:0 0 6px 0; z-index:1;
+  }
+  .mm-seite{grid-area:seite; min-height:0; display:grid; gap:10px; grid-template-rows:minmax(0, 1fr) minmax(0, 1fr) 190px;}
+  .mm-gross{
+    position:relative; min-width:0; min-height:0; display:flex; flex-direction:column; overflow:hidden; border-radius:8px;
+    border:2px dashed var(--line-3);
+  }
+  .mm-gross.voll{border:4px solid var(--mm-f); background:var(--surface-page); color:var(--fg-1);}
+  .mm-gross .mm-nr{min-width:34px; height:32px; font-size:19px;}
+  .mm-gross:not(.voll) .mm-nr{background:var(--line-3);}
+  .mm-art{flex:none; display:flex; justify-content:space-between; gap:10px; padding:4px 12px 0 46px; min-height:30px; font-size:17px; font-weight:700; color:var(--fg-2);}
+  .mm-art span{font-weight:500; color:var(--fg-3);}
+  .mm-inhalt{
+    flex:1; min-height:0; display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:4px 14px 8px; overflow:hidden; line-height:1.28; font-weight:600; text-wrap:balance;
+  }
+  .mm-text{min-height:0; display:flex; flex-direction:column; gap:8px; justify-content:space-between;}
+  .mm-meldung{flex:1; min-height:0; overflow:hidden; line-height:1.3; color:var(--fg-1);}
+  .mm-meldung b{color:var(--mm-f);}
+  .mm-text .btn{flex:none; justify-content:center; min-height:56px; font-size:20px; background:var(--mm-f); border-color:var(--mm-f); color:var(--surface-page); transition:none;}
+  .mm-text .btn:disabled{opacity:.45;}
+  .mm-graph{display:block; width:100%; height:100%;}
+  .mm-mitbild{width:100%; height:100%;}
+  /* Klein zaehlt nur der Verlauf, abgelesen wird auf der grossen Karte. */
+  .mm-mini .mm-graph text{display:none;}
+  .mm-mini .mm-graph polyline{stroke-width:8;}
+  .mm-mini .mm-graph circle{r:9px;}
+  /* Mit Safari-Leisten bleibt wenig Hoehe, die Achsenzahlen waeren sonst unter 10 px. */
+  @media (orientation:landscape) and (max-height:760px){ .mm-inhalt .mm-graph text{font-size:20px;} }
+  .mm-tab{border-collapse:collapse; margin:0 auto; font-family:var(--math);}
+  .mm-tab td{border:1px solid var(--line-3); padding:.22em .5em; text-align:center; font-weight:500;}
+  .mm-tab td:first-child{background:var(--surface-sunken); font-style:italic;}
+  .mm-mini .mm-tab td{padding:.1em .28em;}
+  .mm-fest{white-space:nowrap;}
+  .mm-inhalt .m, .mm-mini .m, .mm-meldung .m{white-space:nowrap; font-weight:500;}
+  .mm-ende{
+    position:absolute; top:0; left:0; right:0; bottom:0; z-index:3; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:20px; padding:24px; text-align:center; background:var(--surface-soft);
+  }
+  .mm-ende h2{font-size:clamp(34px, 6vw, 56px); margin:0; line-height:1.15; color:var(--mm-f, var(--fg-1));}
+  .mm-ende .sub{font-size:22px;}
+  .mm-endstand{display:flex; gap:20px; align-items:center; font-size:30px; font-weight:700;}
+  .mm-endstand span{display:flex; align-items:center; gap:12px; color:var(--surface-page); background:var(--mm-f); border-radius:8px; padding:14px 26px;}
+  .mm-ende .btn{min-height:56px; font-size:21px; padding:12px 26px;}
+  .mm-ende .row{justify-content:center; margin-top:12px;}
+  @media (orientation:portrait){
+    .mm-wrap{grid-template-columns:minmax(0, 1fr); grid-template-rows:auto minmax(0, 43%) minmax(0, 1fr); grid-template-areas:"kopf" "seite" "feld";}
+    .mm-seite{grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); grid-template-rows:minmax(0, 1fr) 140px;}
+    .mm-text{grid-column:1 / 3;}
+    .mm-n6{grid-template-columns:repeat(3, minmax(0, 1fr));}
+    .mm-n10, .mm-n12{grid-template-columns:repeat(4, minmax(0, 1fr));}
+    .mm-stand small{font-size:15px;}
+    .mm-mini{padding:3px 6px 3px 28px;}
+  }
+  .mm-qrzeile{display:flex; flex-wrap:wrap; gap:24px; align-items:center;}
+  .mm-qr{width:min(340px, 100%); flex:none; border:1px solid var(--line-1); border-radius:6px; overflow:hidden;}
+  .mm-qr svg{display:block; width:100%; height:auto;}
+  .mm-link{font-family:var(--mono); font-size:15px; color:var(--fg-2); overflow-wrap:anywhere;}
+
+
+  /* ---------- Mathe-Domino (Tablet, zwei Personen) ----------
+     Eine Steinhaelfte ist --z breit und hoch. Die Schrift in der Haelfte ist
+     ein Anteil von --z (dmAnteil), dadurch passt der Inhalt in jeder Groesse. */
+  #dominoGame, .dmzieh{--dm-blau:#1f5f8b; --dm-orange:#b8500a;}
+  .dmqrbox{display:flex; flex-wrap:wrap; gap:20px; align-items:center; margin-top:8px;}
+  .dmqrbox svg{width:210px; height:210px; display:block; border:1px solid var(--line-1); border-radius:6px;}
+  .dmqrbox .sub{flex:1 1 260px; overflow-wrap:anywhere;}
+  .dmwrap{
+    position:fixed; top:0; left:0; right:0; height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden;
+    background:var(--surface-soft); touch-action:none; overscroll-behavior:none;
+    -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;
+  }
+  .dmwrap .btn{min-height:48px; touch-action:manipulation;}
+  .dmkopf{
+    flex:none; display:flex; align-items:stretch; gap:12px; padding:8px 12px; height:116px;
+    background:var(--surface-page); border-bottom:1px solid var(--line-1);
+  }
+  .dmsp{
+    flex:none; width:112px; border-radius:6px; border:2px solid var(--line-1); color:var(--fg-3);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.15; text-align:center;
+  }
+  .dmsp b{font-size:30px; font-family:var(--mono);}
+  .dmsp .dmname{display:flex; align-items:center; gap:6px; font-size:17px; font-weight:600;}
+  .dmsp small{font-size:14px; min-height:17px;}
+  .dmsp.blau{color:var(--dm-blau);} .dmsp.orange{color:var(--dm-orange);}
+  .dmsp.blau.an{background:var(--dm-blau); border-color:var(--dm-blau); color:var(--surface-page);}
+  .dmsp.orange.an{background:var(--dm-orange); border-color:var(--dm-orange); color:var(--surface-page);}
+  .dmform{display:inline-block; width:13px; height:13px; background:currentColor; flex:none;}
+  .dmform.blau{border-radius:50%;}
+  .dmform.orange{-webkit-clip-path:polygon(50% 0, 100% 100%, 0 100%); clip-path:polygon(50% 0, 100% 100%, 0 100%);}
+  .dmauftrag{flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:3px;}
+  .dmfrage{font-size:clamp(18px, 2.3vw, 27px); font-weight:600; line-height:1.2;}
+  .dmfrage .dmtraegt{display:inline-block; background:var(--surface-sunken); border-radius:4px; padding:0 10px; margin-right:8px;}
+  .dmkopfzeile{font-size:16px; line-height:1.2; color:var(--fg-3);}
+  .dmkopfzeile .m{font-size:1.15em; color:var(--fg-1);}
+  .dmhinweis{font-size:17px; line-height:1.2; color:var(--mathe-ink); background:var(--mathe-soft); border-radius:4px; padding:3px 10px;}
+  .dmhinweis:empty{display:none;}
+  .dmzu{flex:none; align-self:center; width:48px; height:48px; display:flex; align-items:center; justify-content:center; color:var(--fg-3); border-radius:6px;}
+  .dmfeld{flex:1; min-height:0; display:flex;}
+  .dmbrett{flex:1; min-width:0; min-height:0; position:relative; overflow:hidden;}
+  .dmwelt{position:absolute; left:0; top:0; width:0; height:0; --z:100px; transform-origin:0 0; transition:transform 260ms var(--ease);}
+  .dmmeldung{position:absolute; left:12px; right:12px; bottom:8px; text-align:center; pointer-events:none; font-size:17px; color:var(--fg-2);}
+  .dmmeldung span{background:var(--surface-page); border:1px solid var(--line-2); border-radius:999px; padding:4px 14px; display:inline-block;}
+  .dmmeldung:empty{display:none;}
+  .dmvorrat{
+    flex:none; width:326px; padding:10px; background:var(--surface-page); border-left:1px solid var(--line-1);
+    display:flex; flex-direction:column; justify-content:space-between; gap:10px;
+  }
+  .dmhand{display:grid; grid-template-columns:repeat(2, max-content); gap:8px 10px; justify-content:center;}
+  .dmplatz{width:calc(var(--z) * 2); height:var(--z);}
+  .dmwahl{display:flex; gap:10px; align-items:center; justify-content:center;}
+  .dmvorschau{
+    flex:none; width:calc(var(--z) * 2 + 12px); height:calc(var(--z) * 2 + 12px); display:flex; align-items:center; justify-content:center;
+    border:1px dashed var(--line-2); border-radius:8px; color:var(--fg-3); font-size:16px; line-height:1.3; text-align:center;
+  }
+  .dmwahl .btn{flex:0 1 116px; min-height:64px; padding:8px; justify-content:center;}
+
+  .dmstein{
+    display:flex; position:relative; padding:0; width:calc(var(--z) * 2); height:var(--z);
+    background:var(--surface-page); border-radius:calc(var(--z) * .09); color:var(--fg-1); line-height:1.15;
+    box-shadow:0 0 0 1.5px var(--fg-3), var(--shadow-3); font-family:var(--sans); touch-action:none;
+  }
+  .dmstein.d1, .dmstein.d3{width:var(--z); height:calc(var(--z) * 2); flex-direction:column;}
+  .dmstein.d2{flex-direction:row-reverse;}
+  .dmstein.d3{flex-direction:column-reverse;}
+  .dmhalb{
+    width:var(--z); height:var(--z); flex:none; display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:calc(var(--z) * .05); overflow:hidden;
+  }
+  .dmhalb.a{font-weight:600; background:var(--surface-sunken);}
+  .dmstein.d0 .a{border-radius:calc(var(--z) * .09) 0 0 calc(var(--z) * .09); box-shadow:inset -1.5px 0 var(--fg-3);}
+  .dmstein.d1 .a{border-radius:calc(var(--z) * .09) calc(var(--z) * .09) 0 0; box-shadow:inset 0 -1.5px var(--fg-3);}
+  .dmstein.d2 .a{border-radius:0 calc(var(--z) * .09) calc(var(--z) * .09) 0; box-shadow:inset 1.5px 0 var(--fg-3);}
+  .dmstein.d3 .a{border-radius:0 0 calc(var(--z) * .09) calc(var(--z) * .09); box-shadow:inset 0 1.5px var(--fg-3);}
+  .dmin{display:block; max-width:100%; -webkit-hyphens:manual; hyphens:manual;}
+  .dmnb{white-space:nowrap;}
+  .dmfkt{margin-right:.5em;}
+  .dmvar{padding-right:.12em;}
+  .dmstrich{padding-left:.14em;}
+  .dmlim{display:inline-flex; flex-direction:column; align-items:center; vertical-align:top; line-height:1; margin-right:.2em;}
+  .dmlim small{font-size:.7em; line-height:1.1;}
+  .dmgraph{display:block; width:calc(var(--z) * .9); height:calc(var(--z) * .9);}
+  .dmhalb{position:relative;}
+  .dmstein .dmform{position:absolute; right:calc(var(--z) * .06); bottom:calc(var(--z) * .06); width:calc(var(--z) * .11); height:calc(var(--z) * .11);}
+  .dmstein .dmform.blau{color:var(--dm-blau);} .dmstein .dmform.orange{color:var(--dm-orange);}
+  .dmwelt .dmstein{position:absolute;}
+  .dmstein .dmhalb.offen{box-shadow:inset 0 0 0 4px var(--mathe); background:var(--mathe-soft); border-radius:calc(var(--z) * .09);}
+  .dmhand .dmstein.gewaehlt{box-shadow:0 0 0 4px var(--mathe);}
+  .dmhand .dmstein.probiert{opacity:.38;}
+  .dmwelt .dmgeist{box-shadow:none; outline:4px dashed var(--mathe); outline-offset:-2px; cursor:pointer;}
+  .dmwelt .dmgeist .dmhalb{opacity:.5;}
+  .dmwelt .dmgeist.ueber{outline-style:solid;}
+  .dmwelt .dmfalsch{box-shadow:0 0 0 5px var(--mathe); animation:dmruettel 380ms 2; z-index:3;}
+  .dmwelt .dmneu{animation:dmlegen 320ms var(--ease);}
+  @keyframes dmruettel{0%,100%{transform:none;} 25%{transform:translateX(-8px);} 75%{transform:translateX(8px);}}
+  @keyframes dmlegen{from{transform:scale(1.12);} to{transform:none;}}
+  .dmzieh{position:fixed; left:0; top:0; z-index:60; pointer-events:none; opacity:.93;}
+  .dmmess{position:absolute; left:-999px; top:0; visibility:hidden; --z:100px; line-height:1.15;}
+  .dmmess .dmhalb{padding:5px 8px;}
+
+  .dmdecke{
+    position:absolute; top:0; right:0; bottom:0; left:0; z-index:20; background:var(--surface-soft); overflow:auto; touch-action:pan-y;
+    -webkit-overflow-scrolling:touch; padding:24px;
+  }
+  .dmblatt{max-width:860px; margin:0 auto; background:var(--surface-page); border:1px solid var(--line-1); border-radius:8px; padding:24px 28px;}
+  .dmblatt h2{font-size:30px; line-height:1.2; margin:4px 0 8px;}
+  .dmblatt ol{padding-left:24px; margin:12px 0 20px; line-height:1.55;}
+  .dmstand{display:flex; gap:12px; margin:14px 0 18px;}
+  .dmstand .dmsp{width:150px; padding:10px 0;}
+  .dmblatt .dmkette{list-style:none; padding:0; margin:20px 0 0;}
+  .dmkette li{display:flex; gap:14px; align-items:center; border-top:1px solid var(--line-1); padding:10px 0; line-height:1.35;}
+  .dmkette .nr{flex:none; width:26px; font-family:var(--mono); color:var(--fg-3); font-size:15px;}
+  .dmkette .weg{flex:1; min-width:0;}
+  .dmkette .weg .sub{display:block; margin-top:2px;}
+  .dmkette .erg{flex:none; width:190px; font-weight:600; color:var(--ok); text-align:center;}
+  .dmkette .dmgraph{--z:160px; margin:0 auto;}
+  .dmlupe{position:absolute; top:0; right:0; bottom:0; left:0; z-index:15; background:rgba(20,22,25,.45); display:flex; align-items:center; justify-content:center;}
+  @media (orientation:portrait){
+    .dmkopf{height:150px;}
+    .dmfeld{flex-direction:column;}
+    .dmvorrat{width:auto; border-left:0; border-top:1px solid var(--line-1); justify-content:flex-start;}
+    .dmhand{grid-template-columns:repeat(4, max-content);}
+  }
+  @media (max-width:700px){
+    .dmkopf{gap:6px; padding:6px;}
+    .dmsp{width:66px;} .dmsp .dmname{font-size:13px; gap:4px;} .dmsp small, .dmkopfzeile{display:none;}
+    .dmfrage{font-size:16px;} .dmhinweis{font-size:13px;}
+    .dmkette .erg{width:110px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .dmwelt{transition:none;} .dmwelt .dmfalsch, .dmwelt .dmneu{animation:none;}
+  }
+  /* ---------- Speedrechnen (Praefix sr) ----------
+     srBrett liegt immer mit der langen Kante zu den beiden Personen, auch
+     wenn das Tablet hochkant meldet: srLage() setzt Groesse und Drehung. */
+  #srGame{
+    --sr-blau:var(--qa1); --sr-blau-soft:#e3edf4; --sr-orange:#b8500a; --sr-orange-soft:#faeadd;
+    position:fixed; top:0; left:0; right:0; bottom:0; z-index:5; overflow:hidden; background:var(--surface-soft);
+    touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #srGame *{touch-action:none; -webkit-user-select:none; user-select:none;}
+  #srGame .sr-p0{--sr-f:var(--sr-blau); --sr-fs:var(--sr-blau-soft);}
+  #srGame .sr-p1{--sr-f:var(--sr-orange); --sr-fs:var(--sr-orange-soft);}
+  #srBrett{position:absolute; left:50%; top:50%; display:grid; grid-template-rows:minmax(0, 1fr) 48px minmax(0, 1fr);}
+  .sr-seite{min-height:0; min-width:0; padding:4px 14px 14px; display:flex; flex-direction:column; gap:8px; background:var(--sr-fs);}
+  .sr-seite.sr-p1{transform:rotate(180deg);}
+  .sr-mitte{position:relative; display:flex; align-items:center; justify-content:center; background:var(--fg-1);}
+  .sr-zeit{position:absolute; left:0; right:0; top:50%; height:8px; margin-top:-4px; display:flex; justify-content:center;}
+  .sr-zeit i{display:block; height:100%; width:0; background:var(--fg-5);}
+  .sr-pause{
+    position:relative; width:104px; height:48px; padding:0; display:flex; align-items:center; justify-content:center;
+    border:0; border-left:12px solid var(--fg-1); border-right:12px solid var(--fg-1); background:var(--fg-2); color:var(--surface-page);
+  }
+  .sr-kopf{flex:none; height:46px; display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center; font-size:18px; color:var(--fg-2);}
+  .sr-stand{display:flex; align-items:center; gap:10px; font-size:21px; font-weight:700; white-space:nowrap;}
+  .sr-stand span{display:flex; align-items:center; gap:8px; color:var(--sr-f);}
+  .sr-stand b{font-size:32px; line-height:1; font-variant-numeric:tabular-nums;}
+  .sr-skip{
+    justify-self:end; min-height:44px; min-width:150px; padding:0 16px; border-radius:6px; font:inherit; font-weight:600;
+    border:2px solid var(--line-3); background:var(--surface-page); color:var(--fg-2);
+  }
+  .sr-skip.an{border-color:var(--sr-f); background:var(--sr-f); color:var(--surface-page);}
+  .sr-aufgabe{flex:1; min-height:0; display:flex; flex-direction:column; text-align:center;}
+  .sr-zeile{flex:none; height:28px; line-height:28px; font-size:20px; color:var(--fg-2); white-space:nowrap; overflow:hidden;}
+  .sr-zeile b{color:var(--sr-f, var(--fg-1));}
+  .sr-q{flex:1; min-height:0; display:flex; align-items:center; justify-content:center; line-height:1.25; color:var(--fg-1); overflow:hidden;}
+  .sr-q .m, .sr-a .m, .sr-zeile .m, .sr-liste .m{white-space:nowrap;}
+  #srGame sup{font-size:.68em; line-height:0; vertical-align:.5em; margin-left:.12em;}
+  .sr-fs{margin-right:.16em;}
+  .sr-zeile .m, .sr-l2 .m{margin-right:.1em;}
+  .sr-ges{margin-left:1.1em;}
+  .sr-antworten{flex:none; height:50%; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); grid-template-rows:minmax(0, 1fr) minmax(0, 1fr); gap:10px;}
+  .sr-a{
+    position:relative; min-width:0; min-height:44px; padding:2px 44px; display:flex; align-items:center; justify-content:center; text-align:center;
+    border:3px solid var(--sr-f); border-radius:8px; background:var(--surface-page); color:var(--fg-1);
+    font-family:inherit; line-height:1.15; overflow:hidden;
+  }
+  .sr-x, .sr-ok{position:absolute; left:10px; top:50%; height:28px; margin-top:-14px; display:none;}
+  .sr-a > div, .sr-q > div{min-width:0; max-width:100%;}
+  .sr-zu .sr-a{opacity:.4;}
+  .sr-a.tipp{background:var(--sr-f); color:var(--surface-page); opacity:1;}
+  .sr-a.falsch{background:var(--mathe-soft); border-color:var(--mathe); color:var(--mathe-ink); opacity:1;}
+  .sr-a.richtig{background:var(--ok); border-color:var(--ok); color:var(--surface-page); opacity:1;}
+  .sr-a.falsch .sr-x, .sr-a.richtig .sr-ok{display:block;}
+  .sr-menue{flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center;}
+  .sr-menue h2{margin:0; font-size:34px; line-height:1.15; color:var(--sr-f);}
+  .sr-menue p{margin:0; font-size:20px; color:var(--fg-2);}
+  .sr-zahl{font-size:120px; font-weight:700; line-height:1; color:var(--sr-f); font-variant-numeric:tabular-nums;}
+  .sr-knoepfe{display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+  .sr-btn{
+    min-height:58px; padding:8px 24px; border-radius:8px; border:2px solid var(--sr-f); background:var(--surface-page); color:var(--sr-f);
+    font:inherit; font-size:21px; font-weight:700;
+  }
+  .sr-btn.voll{background:var(--sr-f); color:var(--surface-page);}
+  .sr-btn.leise{border-color:var(--line-3); color:var(--fg-2); font-weight:600;}
+  .sr-btn:disabled{opacity:.35;}
+  .sr-ende{flex:1; min-height:0; display:grid; grid-template-columns:minmax(0, 38%) minmax(0, 1fr); gap:20px; padding-top:8px;}
+  .sr-ende h2.sr-p0, .sr-ende h2.sr-p1{color:var(--sr-f);}
+  .sr-ende .sr-stand{font-size:24px;}
+  .sr-ende .sr-btn{padding:8px 16px; font-size:19px;}
+  .sr-lesen{min-height:0; display:flex; flex-direction:column; gap:8px; padding:10px 16px; border-radius:8px; background:var(--surface-page);}
+  .sr-lesekopf{flex:none; display:flex; align-items:center; justify-content:space-between; min-height:46px; font-size:20px; font-weight:700;}
+  .sr-lesekopf .sr-knoepfe{align-items:center; font-variant-numeric:tabular-nums;}
+  .sr-lesekopf .sr-btn{min-height:46px; min-width:52px; padding:0; display:flex; align-items:center; justify-content:center;}
+  .sr-liste{flex:1; min-height:0; display:grid; grid-template-columns:minmax(0, 1fr); grid-template-rows:repeat(3, minmax(0, 1fr));}
+  .sr-liste > div{min-height:0; border-top:1px solid var(--line-2); display:flex; flex-direction:column; justify-content:center; line-height:1.3;}
+  .sr-liste .sr-l1{font-size:21px; white-space:nowrap;}
+  .sr-liste .sr-l1 > em{margin-left:18px; font-style:normal;}
+  .sr-liste .sr-ja{color:var(--ok); font-weight:700;}
+  .sr-liste .sr-nein{color:var(--mathe);}
+  .sr-liste .sr-l2{font-size:17px; color:var(--fg-2);}
+  .sr-klein .sr-zahl{font-size:72px;}
+  .sr-klein .sr-seite{gap:4px; padding-bottom:8px;}
+  .sr-klein .sr-zeile{height:24px; line-height:24px;}
+  .sr-klein .sr-antworten{height:46px; grid-template-columns:repeat(4, minmax(0, 1fr)); grid-template-rows:minmax(0, 1fr);}
+  .sr-klein .sr-a{padding:2px 8px;}
+  .sr-klein .sr-x, .sr-klein .sr-ok{opacity:.35;}
+  .sr-klein .sr-menue{gap:8px;}
+  .sr-klein .sr-menue h2{font-size:26px;}
+  .sr-klein .sr-btn{min-height:46px;}
+  .sr-qrzeile{display:flex; flex-wrap:wrap; gap:24px; align-items:center;}
+  .sr-qr{width:min(340px, 100%); flex:none; border:1px solid var(--line-1); border-radius:6px; overflow:hidden;}
+  .sr-qr svg{display:block; width:100%; height:auto;}
+  .sr-link{font-family:var(--mono); font-size:15px; color:var(--fg-2); overflow-wrap:anywhere;}
+
 </style>
 </head>
 <body>
@@ -1186,7 +1521,7 @@
           <div class="st-held-innen">
             <p class="st-kicker">Fachschaft Mathematik und Physik</p>
             <h1 class="st-titel">Spielesammlung</h1>
-            <p class="st-lead">Lernspiele für Mathematik und Physik am Beamer: Jeopardy, Bingo, Fehlerjagd und Live-Quiz, dazu die Diagnose mit Fragen und Abstimmungen zur Stunde. Die Klasse braucht nur Heft und Stift, beim Live-Quiz und bei der Diagnose dazu Tablets. Wähle Klassenstufe und Fach, um passende Spiele zu finden.</p>
+            <p class="st-lead">Lernspiele für Mathematik und Physik am Beamer: Jeopardy, Bingo, Fehlerjagd und Live-Quiz, dazu die Diagnose mit Fragen und Abstimmungen zur Stunde. Zu zweit an einem Tablet: Mathe-Memory, Mathe-Domino und Speedrechnen. Am Beamer braucht die Klasse nur Heft und Stift, beim Live-Quiz und bei der Diagnose dazu Tablets. Wähle Klassenstufe und Fach, um passende Spiele zu finden.</p>
           </div>
         </header>
       </div>
@@ -2197,7 +2532,294 @@
 
   </section>
 
+  <!-- ============ MATHE-DOMINO: VORBEREITUNG ============ -->
+  <section id="dominoSetup" style="display:none">
+
+    <div class="ek-hinweis" id="dmResumeCard" style="display:none">
+      <p class="ek-hinweis-titel">Angefangene Partie auf diesem Gerät</p>
+      <p class="sub" id="dmResumeInfo"></p>
+      <div class="row">
+        <button class="btn btn-primary" id="dmResumeBtn">Partie fortsetzen</button>
+        <button class="btn btn-quiet" id="dmVerwerfenBtn">Verwerfen</button>
+      </div>
+    </div>
+
+    <div class="st-schritt aktiv">
+      <div class="st-leitung" aria-hidden="true"><span class="st-nr">1</span><span class="st-linie"></span></div>
+      <div class="st-inhalt">
+        <h2 class="st-frage">Dominosatz</h2>
+        <div class="katalogwahl">
+          <label class="feld"><span class="label">Fach</span><select id="dmFachSel"></select></label>
+          <label class="feld"><span class="label">Klassenstufe</span><select id="dmStufeSel"></select></label>
+          <label class="feld"><span class="label">Satz</span><select id="dmSatzSel"></select></label>
+        </div>
+        <p class="note" id="dmSatzInfo"></p>
+      </div>
+    </div>
+
+    <div class="st-schritt aktiv">
+      <div class="st-leitung" aria-hidden="true"><span class="st-nr">2</span><span class="st-linie"></span></div>
+      <div class="st-inhalt">
+        <h2 class="st-frage">Spielart</h2>
+        <div class="katalogwahl">
+          <label class="feld"><span class="label">Zwei Personen, ein Tablet</span>
+            <select id="dmModusSel">
+              <option value="d">Gegeneinander</option>
+              <option value="g">Gemeinsam</option>
+            </select></label>
+        </div>
+        <details class="ek-regeln">
+          <summary>So läuft die Partie</summary>
+          <ol>
+            <li>Am offenen Ende der Schlange steht eine Aufgabe. Im Vorrat liegt der Stein mit der Lösung.</li>
+            <li>Nach jedem Versuch ist die andere Person dran. Ein passender Stein gibt einen Punkt, ein falscher geht zurück.</li>
+            <li>Drehen legt fest, wohin die Schlange abbiegt.</li>
+            <li>Im Vorrat liegen auch Blindsteine mit typischen Fehlern. Sie passen nirgends.</li>
+            <li>„Gemeinsam“ zählt statt Punkten die Fehlversuche.</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+
+    <div class="st-schritt aktiv">
+      <div class="st-leitung" aria-hidden="true"><span class="st-nr">3</span></div>
+      <div class="st-inhalt">
+        <h2 class="st-frage">Auf die Tablets bringen</h2>
+        <div class="dmqrbox">
+          <div id="dmQr"></div>
+          <p class="sub">Ein Tablet je Paar, Code mit der Kamera scannen. Satz und Spielart sind dann eingestellt.<br><span id="dmLink"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ek-start">
+      <button class="btn btn-primary" id="dmStartBtn"></button>
+    </div>
+
+  </section>
+
+  <!-- ============ MATHE-DOMINO: SPIEL AM TABLET ============ -->
+  <section id="dominoGame" style="display:none">
+    <div class="dmwrap" id="dmWrap">
+      <div class="dmkopf">
+        <div class="dmsp" id="dmSp0"></div>
+        <div class="dmauftrag">
+          <div class="dmkopfzeile" id="dmKopfzeile"></div>
+          <div class="dmfrage" id="dmFrage" aria-live="polite"></div>
+          <div class="dmhinweis" id="dmHinweis" aria-live="polite"></div>
+        </div>
+        <div class="dmsp" id="dmSp1"></div>
+        <button class="dmzu" id="dmZuBtn" aria-label="Partie verlassen"></button>
+      </div>
+      <div class="dmfeld">
+        <div class="dmbrett" id="dmBrett">
+          <div class="dmwelt" id="dmWelt"></div>
+          <div class="dmmeldung" id="dmMeldung"></div>
+        </div>
+        <div class="dmvorrat" id="dmVorrat">
+          <div class="dmhand" id="dmHand"></div>
+          <div class="dmwahl">
+            <div class="dmvorschau" id="dmVorschau"></div>
+            <button class="btn" id="dmDrehBtn"></button>
+          </div>
+        </div>
+      </div>
+      <div class="dmlupe" id="dmLupe" style="display:none"></div>
+      <div class="dmdecke" id="dmDecke" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- ============ SPEEDRECHNEN ============ -->
+  <section id="srSetup" style="display:none">
+
+    <div class="ek-hinweis" id="srResume" style="display:none">
+      <p class="ek-hinweis-titel">Angefangene Partie</p>
+      <p class="sub" id="srResumeInfo"></p>
+      <div class="row">
+        <button class="btn btn-primary" id="srResumeBtn">Partie fortsetzen</button>
+        <button class="btn btn-quiet" id="srVerwerfenBtn">Verwerfen</button>
+      </div>
+    </div>
+
+    <div class="st-schritt aktiv">
+      <div class="st-leitung" aria-hidden="true"><span class="st-nr">1</span><span class="st-linie"></span></div>
+      <div class="st-inhalt">
+        <h2 class="st-frage">Aufgabensatz</h2>
+        <div class="katalogwahl">
+          <label class="feld"><span class="label">Fach</span>
+            <select id="srFachSel"></select></label>
+          <label class="feld"><span class="label">Klassenstufe</span>
+            <select id="srStufeSel"></select></label>
+          <label class="feld"><span class="label">Aufgabensatz</span>
+            <select id="srSatzSel"></select></label>
+        </div>
+        <p class="note" id="srSatzInfo"></p>
+        <div class="qbereiche" id="srBereiche"></div>
+      </div>
+    </div>
+
+    <div class="st-schritt aktiv">
+      <div class="st-leitung" aria-hidden="true"><span class="st-nr">2</span><span class="st-linie"></span></div>
+      <div class="st-inhalt">
+        <h2 class="st-frage">Partie einstellen</h2>
+        <div class="katalogwahl">
+          <label class="feld"><span class="label">Länge</span>
+            <select id="srZiel">
+              <option value="p5">Wer zuerst 5 Punkte hat</option>
+              <option value="p10">Wer zuerst 10 Punkte hat</option>
+              <option value="p15">Wer zuerst 15 Punkte hat</option>
+              <option value="a10">10 Aufgaben</option>
+              <option value="a15">15 Aufgaben</option>
+              <option value="a20">20 Aufgaben</option>
+            </select></label>
+          <label class="feld"><span class="label">Zeit je Aufgabe</span>
+            <select id="srZeit">
+              <option value="15">15 Sekunden</option>
+              <option value="30">30 Sekunden</option>
+              <option value="60">60 Sekunden</option>
+              <option value="0">ohne Zeitgrenze</option>
+            </select></label>
+        </div>
+        <p class="note" id="srSchaetzung"></p>
+        <details class="ek-regeln">
+          <summary>So läuft die Partie</summary>
+          <ol>
+            <li>Das Tablet liegt quer zwischen Blau und Orange. Beide sehen dieselbe Aufgabe, die Antworten stehen verschieden angeordnet.</li>
+            <li>Wer zuerst die richtige Antwort antippt, bekommt den Punkt. Bei Gleichstand (höchstens 25 Millisekunden) bekommen ihn beide.</li>
+            <li>Falsche Antwort: gesperrt bis zur nächsten Aufgabe, die andere Person darf weiter antworten.</li>
+            <li>„Überspringen“ gilt, wenn niemand mehr antworten will. Danach steht die Lösung da.</li>
+            <li>Am Ende stehen auf jeder Seite die eigenen Fehler zum Nachlesen.</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+
+    <div class="st-schritt aktiv">
+      <div class="st-leitung" aria-hidden="true"><span class="st-nr">3</span></div>
+      <div class="st-inhalt">
+        <h2 class="st-frage">Tablets starten</h2>
+        <div class="sr-qrzeile">
+          <div class="sr-qr" id="srQr"></div>
+          <div style="flex:1 1 260px; min-width:0">
+            <p class="sub">Zu zweit ein Tablet, flach auf dem Tisch. Der Code öffnet die Partie mit diesen Einstellungen, jedes Tablet stellt eigene Aufgaben.</p>
+            <p class="sr-link" id="srLink"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ek-start">
+      <button class="btn btn-primary" id="srStartBtn"></button>
+    </div>
+
+  </section>
+
+  <section id="srGame" style="display:none">
+    <div id="srBrett">
+      <div class="sr-seite sr-p1" id="srSeite1"></div>
+      <div class="sr-mitte">
+        <div class="sr-zeit"><i id="srZeitBalken"></i></div>
+        <button type="button" class="sr-pause" id="srPauseBtn" data-sr="pause" aria-label="Pause"></button>
+      </div>
+      <div class="sr-seite sr-p0" id="srSeite0"></div>
+    </div>
+  </section>
+
   <!-- ============ LIVE-QUIZ: TABLET ============ -->
+  <!-- ============ MATHE-MEMORY ============ -->
+  <section id="mmSetup" style="display:none">
+
+    <div class="ek-hinweis" id="mmResume" style="display:none">
+      <p class="ek-hinweis-titel">Angefangene Partie</p>
+      <p class="sub" id="mmResumeInfo"></p>
+      <div class="row">
+        <button class="btn btn-primary" id="mmResumeBtn">Partie fortsetzen</button>
+        <button class="btn btn-quiet" id="mmVerwerfenBtn">Verwerfen</button>
+      </div>
+    </div>
+
+    <div class="st-schritt aktiv">
+      <div class="st-leitung" aria-hidden="true"><span class="st-nr">1</span><span class="st-linie"></span></div>
+      <div class="st-inhalt">
+        <h2 class="st-frage">Kartensatz</h2>
+        <div class="katalogwahl">
+          <label class="feld"><span class="label">Fach</span>
+            <select id="mmFachSel"></select></label>
+          <label class="feld"><span class="label">Klassenstufe</span>
+            <select id="mmStufeSel"></select></label>
+          <label class="feld"><span class="label">Kartensatz</span>
+            <select id="mmSatzSel"></select></label>
+        </div>
+        <p class="note" id="mmSatzInfo"></p>
+      </div>
+    </div>
+
+    <div class="st-schritt aktiv">
+      <div class="st-leitung" aria-hidden="true"><span class="st-nr">2</span><span class="st-linie"></span></div>
+      <div class="st-inhalt">
+        <h2 class="st-frage">Partie einstellen</h2>
+        <div class="katalogwahl">
+          <label class="feld"><span class="label">Größe</span>
+            <select id="mmAnzahl">
+              <option value="6">6 Paare</option>
+              <option value="8" selected>8 Paare</option>
+              <option value="10">10 Paare</option>
+              <option value="12">12 Paare</option>
+            </select></label>
+        </div>
+        <p class="note" id="mmSchaetzung"></p>
+        <details class="ek-regeln">
+          <summary>So läuft die Partie</summary>
+          <ol>
+            <li>Blau und Orange spielen an einem Tablet und decken abwechselnd zwei Karten auf.</li>
+            <li>Ein Paar sind zwei verschiedene Karten, die fachlich zusammengehören. Auf der großen Karte steht, was gesucht ist.</li>
+            <li>Paar gefunden: behalten und noch einmal. Sonst ist die andere Person dran.</li>
+            <li>Die Karten bleiben offen, bis jemand auf „Weiter“ oder das Feld tippt.</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+
+    <div class="st-schritt aktiv">
+      <div class="st-leitung" aria-hidden="true"><span class="st-nr">3</span></div>
+      <div class="st-inhalt">
+        <h2 class="st-frage">Tablets starten</h2>
+        <div class="mm-qrzeile">
+          <div class="mm-qr" id="mmQr"></div>
+          <div style="flex:1 1 260px; min-width:0">
+            <p class="sub">Zu zweit ein Tablet. Der Code öffnet die Partie mit diesen Einstellungen, jedes Tablet mischt selbst.</p>
+            <p class="mm-link" id="mmLink"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ek-start">
+      <button class="btn btn-primary" id="mmStartBtn"></button>
+    </div>
+
+  </section>
+
+  <section id="mmGame" style="display:none">
+    <div class="mm-wrap">
+      <div class="mm-kopf">
+        <div class="mm-stand mm-p0" id="mmStand0"></div>
+        <button class="mm-raus" id="mmRausBtn" aria-label="Partie verlassen"></button>
+        <div class="mm-stand mm-p1" id="mmStand1"></div>
+      </div>
+      <div class="mm-feld" id="mmFeld"></div>
+      <div class="mm-seite">
+        <div class="mm-gross" id="mmGross0"></div>
+        <div class="mm-gross" id="mmGross1"></div>
+        <div class="mm-text">
+          <div class="mm-meldung" id="mmMeldung" aria-live="polite"></div>
+          <button class="btn" id="mmWeiterBtn"></button>
+        </div>
+      </div>
+    </div>
+    <div class="mm-ende" id="mmEnde" style="display:none"></div>
+  </section>
+
   <section id="quizHandy" style="display:none">
     <div class="hwrap">
       <div class="hkopf"><span id="hName">Live-Quiz</span><span class="hpunkte num" id="hPunkte"></span></div>
@@ -20671,6 +21293,2305 @@ el("hBody").addEventListener("input", function(ev){
 
 
 /* -----------------------------------------------------------------------
+   MATHE-MEMORY
+   Zwei Personen (Blau, Orange) an einem Tablet. Ein Paar sind zwei
+   verschiedene Karten, die fachlich zusammengehoeren.
+
+   Satz:  kurz   Kennung fuer Link und Spielstand (a-z, 0-9), nie aendern
+          fach, stufe, titel, unter   wie bei der Fehlerjagd
+          arten  [{id, name}], aus denen jede Partie gleichmaessig zieht
+          paare  nur hinten ergaenzen, die Stellen stehen im Spielstand
+
+   Paar:  art    Kennung aus arten
+          a, b   Karten {t:Kartentyp, h:HTML, bild:1 bei SVG}
+          w      ein Satz, warum es passt
+
+   Eindeutigkeit: Die grosse Karte zeigt ihren Typ und den Typ des
+   Partners ("gesucht: ..."). Zwei Karten sind nur dann verwechselbar,
+   wenn beide Typen zueinander passen. Innerhalb dieser Gruppen darf jede
+   Karte fachlich nur zu genau einer anderen gehoeren, auch wenn die
+   beiden Paare nie in derselben Partie liegen.
+   ----------------------------------------------------------------------- */
+
+ICONS.memory = '<rect x="3" y="7" width="11" height="14" rx="2"/><path d="M10 7V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5"/>';
+
+/* Graph im ersten Quadranten; pkt sind ablesbare Punkte auf dem Gitter. */
+function mmGraph(o){
+  var W = 300, H = 210, l = 34, u = 28, r = 16, ob = 16, s = "", i;
+  function X(x){ return +(l + x * (W - l - r) / o.xmax).toFixed(1); }
+  function Y(y){ return +(H - u - y * (H - u - ob) / o.ymax).toFixed(1); }
+  for(i = 1; i <= o.xmax; i++) s += '<path d="M' + X(i) + ' ' + Y(0) + 'V' + Y(o.ymax) + '"/>';
+  for(i = 1; i <= o.ymax; i++) s += '<path d="M' + X(0) + ' ' + Y(i) + 'H' + X(o.xmax) + '"/>';
+  s = '<g stroke="var(--line-2)" stroke-width="1" fill="none">' + s + '</g>' +
+    '<path d="M' + X(0) + ' 4V' + Y(0) + 'H' + (W - 4) + '" stroke="var(--fg-2)" stroke-width="2" fill="none"/>' +
+    '<g fill="var(--fg-2)" font-size="15" font-weight="500" font-family="Source Sans 3, system-ui, sans-serif">';
+  for(i = 1; i <= o.xmax; i++) s += '<text x="' + X(i) + '" y="' + (Y(0) + 17) + '" text-anchor="middle">' + i + '</text>';
+  for(i = o.ys; i <= o.ymax; i += o.ys) s += '<text x="' + (l - 7) + '" y="' + (Y(i) + 5) + '" text-anchor="end">' + i + '</text>';
+  s += '<text x="' + (W - 11) + '" y="' + (Y(0) - 6) + '" font-style="italic">x</text>' +
+    '<text x="' + (l + 6) + '" y="12" font-style="italic">y</text></g>';
+  var p = [], N = 80, x;
+  for(i = 0; i <= N; i++){
+    x = o.von + (o.bis - o.von) * i / N;
+    p.push(X(x) + "," + Y(o.fn(x)));
+  }
+  s += '<polyline fill="none" stroke="var(--mathe)" stroke-width="3" stroke-linejoin="round" points="' + p.join(" ") + '"/>';
+  o.pkt.forEach(function(q){ s += '<circle cx="' + X(q) + '" cy="' + Y(o.fn(q)) + '" r="4.5" fill="var(--mathe)"/>'; });
+  return '<svg class="mm-graph" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graph">' + s + '</svg>';
+}
+function mmTab(xs, ys){
+  function z(n, w){ return '<tr><td>' + n + '</td><td>' + w.join('</td><td>') + '</td></tr>'; }
+  return '<table class="mm-tab">' + z("x", xs) + z("y", ys) + '</table>';
+}
+
+/* Klasse 7: "Funktion" statt "Zuordnung", y = ..., ohne Taschenrechner.
+   Jede Funktion kommt im Satz nur einmal vor. Bei Aepfeln und Pumpen sind
+   die Zahlen mit Absicht gleich. */
+var MM7_FUNKTIONEN = {
+  kurz:"funktionen7", fach:"Mathematik", stufe:"7", titel:"Proportional und antiproportional",
+  unter:"Funktionen und Dreisatz, ohne Taschenrechner",
+  arten:[
+    {id:"begriff", name:"Fachbegriffe"}, {id:"darst", name:"Darstellungswechsel"}, {id:"erkl", name:"Erklärungen"},
+    {id:"verf", name:"Verfahren"}, {id:"fehler", name:"Fehlersuche"}
+  ],
+  paare:[
+    /* Fachbegriffe */
+    {art:"begriff", a:{t:"Begriff", h:"Proportionali&shy;täts&shy;faktor"},
+      b:{t:"Bedeutung", h:"Der Quotient " + M("y : x") + ", wenn er für alle Wertepaare gleich ist"},
+      w:"Bei einer proportionalen Funktion ist " + M("y : x") + " immer gleich. Diese Zahl ist " + M("q") + " in " + M("y = q · x") + "."},
+    {art:"begriff", a:{t:"Begriff", h:"Antiproportio&shy;nalitäts&shy;konstante"},
+      b:{t:"Bedeutung", h:"Das Produkt " + M("x · y") + ", wenn es für alle Wertepaare gleich ist"},
+      w:"Bei einer antiproportionalen Funktion ist " + M("x · y") + " immer gleich. Diese Zahl ist " + M("p") + " in " + M("y = p : x") + "."},
+    {art:"begriff", a:{t:"Begriff", h:"Ursprungs&shy;gerade"},
+      b:{t:"Bedeutung", h:"Graph einer Funktion, bei der zum Doppelten immer das Doppelte gehört"},
+      w:"Die Funktion ist proportional, ihre Punkte liegen auf einer Geraden durch (0 | 0)."},
+    {art:"begriff", a:{t:"Begriff", h:"Hyperbel"},
+      b:{t:"Bedeutung", h:"Graph einer Funktion, bei der zum Doppelten immer die Hälfte gehört"},
+      w:"Die Funktion ist antiproportional, ihre Punkte liegen auf einer Hyperbel."},
+    {art:"begriff", a:{t:"Begriff", h:"Funktions&shy;wert"},
+      b:{t:"Bedeutung", h:"Der " + M("y") + "-Wert, der zu einem bestimmten " + M("x") + "-Wert gehört"},
+      w:"Setzt man einen " + M("x") + "-Wert in die Funktionsgleichung ein, erhält man den Funktionswert " + M("y") + "."},
+
+    /* Darstellungswechsel */
+    {art:"darst", a:{t:"Graph", bild:1, h:mmGraph({fn:function(x){ return 1.5 * x; }, xmax:6, ymax:7, ys:1, von:0, bis:4.5, pkt:[2, 4]})},
+      b:{t:"Gleichung", h:M("y = 1,5 · x")},
+      w:"Der Punkt (2 | 3) liegt auf der Ursprungsgeraden, also ist " + M("q = 3 : 2 = 1,5") + "."},
+    {art:"darst", a:{t:"Graph", bild:1, h:mmGraph({fn:function(x){ return 6 / x; }, xmax:6, ymax:7, ys:1, von:6 / 7, bis:6, pkt:[1, 2, 3, 6]})},
+      b:{t:"Gleichung", h:M("y = 6 : x")},
+      w:"Für jeden Punkt der Hyperbel gilt " + M("x · y = 6") + ", zum Beispiel für (2 | 3)."},
+    {art:"darst", a:{t:"Tabelle", h:mmTab([1, 2, 3], [6, 12, 18])},
+      b:{t:"Gleichung", h:M("y = 6 · x")},
+      w:"Der Quotient " + M("y : x") + " ist immer 6, die Funktion ist proportional."},
+    {art:"darst", a:{t:"Situation", h:"Taxi: 3 € Grundpreis und 2 € je Kilometer"},
+      b:{t:"Gleichung", h:M("y = 2 · x + 3")},
+      w:"Zu 2 € für jeden der " + M("x") + " Kilometer kommen einmal 3 € dazu."},
+    {art:"darst", a:{t:"Situation", h:"Eine 8 cm hohe Kerze wird jede Stunde 2 cm kürzer."},
+      b:{t:"Graph", bild:1, h:mmGraph({fn:function(x){ return 8 - 2 * x; }, xmax:6, ymax:9, ys:2, von:0, bis:4, pkt:[0, 1, 2, 3, 4]})},
+      w:"Der Graph beginnt bei 8 und fällt je Stunde um 2. Nach 4 Stunden ist die Kerze abgebrannt."},
+    {art:"darst", a:{t:"Situation", h:"12 Bonbons werden gerecht an " + M("x") + " Kinder verteilt."},
+      b:{t:"Tabelle", h:mmTab([1, 2, 4], [12, 6, 3])},
+      w:"Anzahl der Kinder mal Bonbons je Kind ergibt immer 12."},
+
+    /* Erklaerungen */
+    {art:"erkl", a:{t:"Frage", h:"Warum geht der Graph jeder proportionalen Funktion durch (0 | 0)?"},
+      b:{t:"Antwort", h:"Weil " + M("q · 0") + " immer 0 ergibt"},
+      w:"Für " + M("x = 0") + " ist " + M("y = q · 0 = 0") + ", egal wie groß " + M("q") + " ist."},
+    {art:"erkl", a:{t:"Frage", h:"Warum gibt es bei einer anti&shy;proportionalen Funktion keinen Wert zu " + M("x = 0") + "?"},
+      b:{t:"Antwort", h:"Weil man " + M("p") + " nicht durch 0 teilen kann"},
+      w:"In " + M("y = p : x") + " wird durch " + M("x") + " geteilt. Für " + M("x = 0") + " geht das nicht."},
+    {art:"erkl", a:{t:"Frage", h:"Kinder werden mit dem Alter größer. Reicht das für „proportional“?"},
+      b:{t:"Antwort", h:"Nein, zum Doppelten müsste immer das Doppelte gehören."},
+      w:"„Je mehr, desto mehr“ reicht nicht: Mit 12 Jahren ist man nicht doppelt so groß wie mit 6."},
+    {art:"erkl", a:{t:"Frage", h:"Beim Fahren wird der Tank immer leerer. Reicht das für „anti&shy;proportional“?"},
+      b:{t:"Antwort", h:"Nein, zum Doppelten müsste immer die Hälfte gehören."},
+      w:"„Je mehr, desto weniger“ reicht nicht: Nach doppelter Strecke ist nicht immer halb so viel im Tank, irgendwann ist er leer."},
+
+    /* Verfahren */
+    {art:"verf", a:{t:"Aufgabe", h:"4 kg Äpfel kosten 12 €. Wie viel Euro kosten 6 kg?"},
+      b:{t:"Rechenweg", h:M("12 : 4 · 6")},
+      w:"Proportional: 1 kg kostet 12 € : 4 = 3 €, 6 kg kosten 3 € · 6 = 18 €."},
+    {art:"verf", a:{t:"Aufgabe", h:"4 Pumpen leeren ein Becken in 12 h. Wie viele Stunden brauchen 6 Pumpen?"},
+      b:{t:"Rechenweg", h:M("12 · 4 : 6")},
+      w:"Antiproportional: 1 Pumpe braucht 12 h · 4 = 48 h, 6 Pumpen brauchen 48 h : 6 = 8 h."},
+    {art:"verf", a:{t:"Ziel", h:"Prüfen, ob eine Wertetabelle zu einer proportionalen Funktion gehört"},
+      b:{t:"Vorgehen", h:"Bei jedem Wertepaar " + M("y : x") + " rechnen und vergleichen"},
+      w:"Proportional heißt quotientengleich: Alle Quotienten " + M("y : x") + " müssen gleich sein."},
+    {art:"verf", a:{t:"Ziel", h:"Prüfen, ob eine Wertetabelle zu einer anti&shy;proportionalen Funktion gehört"},
+      b:{t:"Vorgehen", h:"Bei jedem Wertepaar " + M("x · y") + " rechnen und vergleichen"},
+      w:"Antiproportional heißt produktgleich: Alle Produkte " + M("x · y") + " müssen gleich sein."},
+
+    /* Fehlersuche */
+    {art:"fehler", a:{t:"Falsche Rechnung", h:"3 Maler brauchen 8 h.<br>6 Maler: " + M("8 · 2 = 16") + ", also 16 h"},
+      b:{t:"Fehler", h:"Proportional gerechnet, obwohl es anti&shy;proportional ist"},
+      w:"Doppelt so viele Maler brauchen halb so lange: 8 h : 2 = 4 h."},
+    {art:"fehler", a:{t:"Falsche Rechnung", h:"3 Brote kosten 12 €.<br>6 Brote: " + M("12 : 2 = 6") + ", also 6 €"},
+      b:{t:"Fehler", h:"Anti&shy;proportional gerechnet, obwohl es proportional ist"},
+      w:"Doppelt so viele Brote kosten doppelt so viel: 12 € · 2 = 24 €."},
+    {art:"fehler", a:{t:"Falsche Rechnung", h:"2 Pizzen kosten 14 €.<br>5 Pizzen: " + M("14 + 3 = 17") + ", also 17 €"},
+      b:{t:"Fehler", h:"Auf beiden Seiten dasselbe addiert statt multipliziert"},
+      w:"3 Pizzen mehr kosten nicht 3 € mehr. 1 Pizza kostet 7 €, 5 Pizzen kosten 35 €."},
+    {art:"fehler", a:{t:"Falsche Rechnung", h:"4 kg Kartoffeln kosten 8 €.<br>10 kg: " + M("8 : 4 = 2") + ", also 2 €"},
+      b:{t:"Fehler", h:"Nach dem Zwischenschritt mit der 1 aufgehört"},
+      w:"2 € ist der Preis für 1 kg. 10 kg kosten 2 € · 10 = 20 €."},
+    {art:"fehler", a:{t:"Falsche Rechnung", h:M("y = 3 · x") + "<br>Zu " + M("x = 2") + " gehört der Punkt (6 | 2)."},
+      b:{t:"Fehler", h:"Die beiden Koordinaten vertauscht"},
+      w:"Zuerst kommt der " + M("x") + "-Wert: Zu " + M("x = 2") + " gehört " + M("y = 6") + ", also der Punkt (2 | 6)."}
+  ]
+};
+
+var MM_SAETZE = [MM7_FUNKTIONEN];
+
+
+/* -----------------------------------------------------------------------
+   MATHE-MEMORY: Zustand
+   karten[pos] = Paar * 2 + Seite, weg[pos] = 0 (liegt), 1 (Blau), 2 (Orange).
+   Zwei offene Karten bleiben liegen, bis getippt wird.
+   ----------------------------------------------------------------------- */
+
+var MM_KEY = "memory_v1";
+var MM_SITZUNG = "memory_sitzung";   /* sessionStorage: Neuladen statt neuer Scan */
+var MM_SPERRE = 700;                 /* ms, gegen Doppeltipp beim zweiten Aufdecken */
+var MM_RUHE = 400;                   /* ms nach "Weiter" und Start, gegen den zweiten Tipp eines Doppeltipps */
+var MM_NAMEN = ["Blau", "Orange"];
+var MM_ZEICHEN = ['<circle cx="12" cy="12" r="9"/>', '<path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/>'];
+
+var mmstate = { satz:0, n:8, karten:[], weg:[], offen:[], dran:0, beginnt:-1, zuletzt:[] };
+var mmTipp = false, mmUhr = null, mmGesperrt = false, mmRuheBis = 0;
+
+function mmSatz(){ return MM_SAETZE[mmstate.satz]; }
+function mmZeichen(p, g){
+  return '<svg viewBox="0 0 24 24" width="' + g + '" height="' + g + '" fill="currentColor" aria-hidden="true">' + MM_ZEICHEN[p] + '</svg>';
+}
+function mmKarte(pos){
+  var k = mmstate.karten[pos], p = mmSatz().paare[k >> 1];
+  return k & 1 ? { k:p.b, sucht:p.a.t, p:p } : { k:p.a, sucht:p.b.t, p:p };
+}
+function mmPaarOffen(){
+  var o = mmstate.offen;
+  return o.length === 2 && (mmstate.karten[o[0]] >> 1) === (mmstate.karten[o[1]] >> 1);
+}
+function mmPunkte(p){ return mmstate.weg.filter(function(w){ return w === p + 1; }).length / 2; }
+function mmFertig(){ return mmstate.weg.length > 0 && mmstate.weg.indexOf(0) < 0; }
+
+function mmSave(){
+  try{
+    if(mmFertig()){ localStorage.removeItem(MM_KEY); return; }
+    localStorage.setItem(MM_KEY, JSON.stringify({
+      satz:mmSatz().kurz, n:mmstate.n, karten:mmstate.karten, weg:mmstate.weg, offen:mmstate.offen,
+      dran:mmstate.dran, beginnt:mmstate.beginnt, ts:Date.now()
+    }));
+    sessionStorage.setItem(MM_SITZUNG, "1");
+  }catch(err){}
+}
+function mmIndex(kurz){
+  for(var i = 0; i < MM_SAETZE.length; i++) if(MM_SAETZE[i].kurz === kurz) return i;
+  return -1;
+}
+function mmLoad(){
+  try{
+    var s = JSON.parse(localStorage.getItem(MM_KEY) || "null"), i = s ? mmIndex(s.satz) : -1;
+    return i >= 0 && mmGueltig(s, 2 * MM_SAETZE[i].paare.length) ? s : null;
+  }catch(err){ return null; }
+}
+/* Jede Karte liegt mit ihrem Partner einmal da, gleich vergeben, und es
+   ist noch etwas zu spielen. Alles andere wird wie "kein Stand" behandelt. */
+function mmGueltig(s, max){
+  if([6, 8, 10, 12].indexOf(s.n) < 0 || s.karten.length !== 2 * s.n || s.weg.length !== 2 * s.n) return false;
+  if([0, 1].indexOf(s.dran) < 0 || [0, 1].indexOf(s.beginnt) < 0 || s.weg.indexOf(0) < 0) return false;
+  return s.karten.every(function(k, i){
+    var partner = s.karten.indexOf(k ^ 1);
+    return k === (k | 0) && k >= 0 && k < max && s.karten.indexOf(k) === i && partner >= 0 &&
+      [0, 1, 2].indexOf(s.weg[i]) >= 0 && s.weg[partner] === s.weg[i];
+  }) && s.offen.length <= 2 && s.offen.every(function(p, i){ return s.weg[p] === 0 && s.offen.indexOf(p) === i; });
+}
+function mmVergessen(){ try{ localStorage.removeItem(MM_KEY); }catch(err){} }
+function mmStandText(s){
+  function z(p){ return s.weg.filter(function(w){ return w === p; }).length / 2; }
+  return "Blau " + z(1) + " : " + z(2) + " Orange, " + s.n + " Paare";
+}
+
+
+/* -----------------------------------------------------------------------
+   MATHE-MEMORY: Ablauf
+   ----------------------------------------------------------------------- */
+
+/* Reihum aus jeder Art ein Paar, Arten in zufaelliger Folge. Paare der
+   letzten Partie kommen erst dran, wenn die Art sonst leer ist. */
+function mmZiehen(satz, n, zuletzt){
+  var stapel = qMischen(satz.arten.map(function(a){
+    var neu = [], alt = [];
+    satz.paare.forEach(function(p, i){
+      if(p.art === a.id) (zuletzt.indexOf(i) < 0 ? neu : alt).push(i);
+    });
+    return qMischen(alt).concat(qMischen(neu));   /* gezogen wird von hinten */
+  }));
+  var w = [], i = 0;
+  n = Math.min(n, satz.paare.length);
+  while(w.length < n){
+    if(stapel[i % stapel.length].length) w.push(stapel[i % stapel.length].pop());
+    i++;
+  }
+  return w;
+}
+
+function mmNeu(){
+  var paare = mmZiehen(mmSatz(), mmstate.n, mmstate.zuletzt), k = [];
+  mmstate.zuletzt = paare;
+  mmstate.n = paare.length;
+  paare.forEach(function(p){ k.push(2 * p, 2 * p + 1); });
+  qMischen(k);
+  mmstate.karten = k;
+  mmstate.weg = k.map(function(){ return 0; });
+  mmstate.offen = [];
+  mmstate.beginnt = mmstate.beginnt < 0 ? Math.floor(Math.random() * 2) : 1 - mmstate.beginnt;
+  mmstate.dran = mmstate.beginnt;
+  mmSave();
+  mmZeigen();
+}
+
+function mmFortsetzen(s){
+  mmstate.satz = mmIndex(s.satz); mmstate.n = s.n; mmstate.karten = s.karten; mmstate.weg = s.weg;
+  mmstate.offen = s.offen; mmstate.dran = s.dran; mmstate.beginnt = s.beginnt;
+  mmstate.zuletzt = s.karten.filter(function(k){ return !(k & 1); }).map(function(k){ return k >> 1; });
+  mmSave();
+  mmZeigen();
+}
+
+function mmCode(){ return "#memory=" + mmSatz().kurz + "-" + mmstate.n; }
+function mmHash(h){ try{ history.replaceState(null, "", h || location.pathname + location.search); }catch(err){} }
+
+function mmZeigen(){
+  mmHash(mmCode());
+  mmKopf();
+  zeigeSeite("mmGame");
+  mmGesperrt = false;
+  clearTimeout(mmUhr);
+  mmRuheBis = Date.now() + MM_RUHE;
+  var feld = el("mmFeld");
+  feld.className = "mm-feld mm-n" + mmstate.n;
+  feld.innerHTML = mmstate.karten.map(function(k, i){
+    return '<button type="button" class="mm-karte" data-pos="' + i + '"></button>';
+  }).join("");
+  el("mmEnde").style.display = "none";
+  mmRender();
+}
+
+function mmAufdecken(pos){
+  if(Date.now() < mmRuheBis) return false;
+  if(mmstate.offen.length >= 2 || mmstate.weg[pos] || mmstate.offen.indexOf(pos) >= 0) return false;
+  mmstate.offen.push(pos);
+  if(mmstate.offen.length === 2){
+    mmGesperrt = true;
+    clearTimeout(mmUhr);
+    mmUhr = setTimeout(function(){ mmGesperrt = false; el("mmWeiterBtn").disabled = false; }, MM_SPERRE);
+  }
+  mmSave();
+  mmRender();
+  return true;
+}
+
+function mmWeiter(){
+  if(mmstate.offen.length < 2 || mmGesperrt) return;
+  mmRuheBis = Date.now() + MM_RUHE;
+  if(mmPaarOffen()) mmstate.offen.forEach(function(p){ mmstate.weg[p] = mmstate.dran + 1; });
+  else mmstate.dran = 1 - mmstate.dran;
+  mmstate.offen = [];
+  mmSave();
+  mmRender();
+  if(mmFertig()) mmEnde();
+}
+
+
+/* -----------------------------------------------------------------------
+   MATHE-MEMORY: Anzeige
+   ----------------------------------------------------------------------- */
+
+/* Groesste Schrift, bei der der Inhalt in seinen Kasten passt. */
+function mmPassend(box, max, min){
+  for(var g = max; g >= min; g--){
+    box.style.fontSize = g + "px";
+    var i = box.firstElementChild, eng = i && (i.offsetHeight > box.clientHeight || i.scrollWidth > i.clientWidth);
+    if(!eng && box.scrollHeight <= box.clientHeight && box.scrollWidth <= box.clientWidth) return;
+  }
+}
+/* Zahl und Einheit, Punkte wie (2 | 3) und "x-Wert" nicht ueber zwei Zeilen
+   trennen. Bei Punkten reicht &nbsp; nicht, nach "|" darf umbrochen werden. */
+function mmFest(h){
+  return h.replace(/(\d) (?=€|h\b|kg\b|cm\b)/g, "$1&nbsp;")
+    .replace(/\(\d \| \d\)[.,]?|<span class="m"><i>[xy]<\/i><\/span>-Wert/g, '<span class="mm-fest">$&</span>');
+}
+function mmInhalt(k){ return '<div' + (k.bild ? ' class="mm-mitbild">' + k.h : '>' + mmFest(k.h)) + '</div>'; }
+
+function mmRender(){
+  var o = mmstate.offen, d = mmstate.dran, paar = mmPaarOffen(), i;
+
+  for(i = 0; i < 2; i++){
+    var st = el("mmStand" + i);
+    st.classList.toggle("dran", i === d);
+    st.innerHTML = mmZeichen(i, 26) + '<span>' + MM_NAMEN[i] + '</span><small>ist dran</small>' +
+      '<b>' + (mmPunkte(i) + (paar && i === d ? 1 : 0)) + '</b>';
+  }
+
+  Array.prototype.forEach.call(el("mmFeld").children, function(b, pos){
+    var nr = o.indexOf(pos), weg = mmstate.weg[pos];
+    var zustand = weg ? "w" + weg : nr >= 0 ? "o" + nr + d : "z";
+    if(b.getAttribute("data-z") === zustand) return;
+    b.setAttribute("data-z", zustand);
+    b.className = "mm-karte" + (weg ? " weg mm-p" + (weg - 1) : nr >= 0 ? " offen mm-p" + d : "");
+    b.setAttribute("aria-label", "Karte " + (pos + 1) + (weg ? ", Paar von " + MM_NAMEN[weg - 1] : nr >= 0 ? ", offen" : ", verdeckt"));
+    b.innerHTML = weg ? '<span class="mm-mini">' + mmZeichen(weg - 1, 30) + '</span>' :
+      nr >= 0 ? '<span class="mm-nr">' + (nr + 1) + '</span><div class="mm-mini">' + mmInhalt(mmKarte(pos).k) + '</div>' : "";
+    if(nr >= 0) mmPassend(b.querySelector(".mm-mini"), 26, 9);
+  });
+
+  for(i = 0; i < 2; i++){
+    var g = el("mmGross" + i), offen = i < o.length, k = offen ? mmKarte(o[i]) : null;
+    g.className = "mm-gross mm-p" + d + (offen ? " voll" : "");
+    g.innerHTML = '<span class="mm-nr">' + (i + 1) + '</span>' + (offen ?
+      '<div class="mm-art">' + k.k.t + '<span>gesucht: ' + k.sucht + '</span></div>' +
+      '<div class="mm-inhalt">' + mmInhalt(k.k) + '</div>' : "");
+    if(offen) mmPassend(g.querySelector(".mm-inhalt"), k.k.h.length < 60 ? 44 : 34, 15);
+  }
+
+  var m = el("mmMeldung"), w = el("mmWeiterBtn"), ich = "<b>" + MM_NAMEN[d] + "</b>";
+  m.className = "mm-meldung mm-p" + d;
+  m.innerHTML = "<div>" + (
+    o.length === 0 ? ich + " ist dran. Decke zwei Karten auf." :
+    o.length === 1 ? ich + ", welche Karte gehört dazu?" :
+    paar ? "<b>Paar für " + MM_NAMEN[d] + ".</b> " + mmFest(mmKarte(o[0]).p.w) :
+    "Das passt nicht zusammen. Lest beide Karten und merkt euch die Plätze.") + "</div>";
+  w.style.display = o.length === 2 ? "" : "none";
+  w.disabled = mmGesperrt;
+  w.className = "btn mm-p" + (paar ? d : 1 - d);
+  w.innerHTML = !paar ? "Weiter, " + MM_NAMEN[1 - d] + " ist dran" :
+    mmstate.weg.filter(function(x){ return !x; }).length === 2 ? "Weiter zum Ergebnis" : "Weiter, " + MM_NAMEN[d] + " ist noch einmal dran";
+  mmPassend(m, 23, 14);
+}
+
+function mmEnde(){
+  var a = mmPunkte(0), b = mmPunkte(1), s = a === b ? -1 : a > b ? 0 : 1;
+  el("mmEnde").innerHTML =
+    '<h2' + (s < 0 ? '' : ' class="mm-p' + s + '"') + '>' + (s < 0 ? "Unentschieden" : MM_NAMEN[s] + " gewinnt") + '</h2>' +
+    '<div class="mm-endstand"><span class="mm-p0">' + mmZeichen(0, 28) + 'Blau ' + a + '</span>' +
+      '<span class="mm-p1">' + mmZeichen(1, 28) + 'Orange ' + b + '</span></div>' +
+    '<div class="row"><button class="btn btn-primary" id="mmNochmalBtn">' + ic("rotate") + 'Nochmal</button>' +
+      '<button class="btn" id="mmAndereBtn">Andere Einstellungen</button></div>';
+  el("mmNochmalBtn").addEventListener("click", function(){ if(Date.now() >= mmRuheBis) mmNeu(); });
+  el("mmAndereBtn").addEventListener("click", function(){ if(Date.now() >= mmRuheBis) mmZumSetup(); });
+  el("mmEnde").style.display = "flex";
+}
+
+/* Neuer Scan auf einem Tablet, auf dem noch eine Partie liegt (Koffer):
+   fragen statt ungefragt fortsetzen. */
+function mmFrage(s, satz, n){
+  el("mmEnde").innerHTML = '<h2>Angefangene Partie</h2><p class="sub">' + mmStandText(s) + '</p>' +
+    '<div class="row"><button class="btn btn-primary" id="mmFrNeu">Neue Partie</button>' +
+    '<button class="btn" id="mmFrAlt">Fortsetzen</button></div>';
+  el("mmFrNeu").addEventListener("click", function(){ mmstate.satz = satz; mmstate.n = n; mmNeu(); });
+  el("mmFrAlt").addEventListener("click", function(){ mmFortsetzen(s); });
+  zeigeSeite("mmGame");
+  el("mmEnde").style.display = "flex";
+}
+
+
+/* -----------------------------------------------------------------------
+   MATHE-MEMORY: Vorbereitung
+   ----------------------------------------------------------------------- */
+
+function mmKopf(){
+  el("kopfUnter").textContent = fTitelLang(mmSatz());
+  document.title = "Mathe-Memory – " + fTitelLang(mmSatz());
+}
+function mmSaetzeDer(fach, stufe){
+  var idx = [];
+  MM_SAETZE.forEach(function(s, i){ if(fFach(s) === fach && (!stufe || s.stufe === stufe)) idx.push(i); });
+  return idx;
+}
+
+/* Selbstkontrolle: fehlende Angaben, doppelte Karten, zu kleiner Satz. */
+function mmSatzInfoText(){
+  var s = mmSatz(), texte = {}, doppelt = 0, luecke = 0, zahl = {};
+  s.arten.forEach(function(a){ zahl[a.id] = 0; });
+  s.paare.forEach(function(p){
+    if(!p.w || !p.a || !p.b || !p.a.t || !p.b.t || !p.a.h || !p.b.h || zahl[p.art] === undefined){ luecke++; return; }
+    zahl[p.art]++;
+    [p.a, p.b].forEach(function(k){ if(texte[k.h]) doppelt++; texte[k.h] = 1; });
+  });
+  var txt = s.unter + " · " + s.paare.length + " Paare: " +
+    s.arten.map(function(a){ return zahl[a.id] + " " + a.name; }).join(", ");
+  if(luecke)  txt += " · Achtung: " + luecke + " Paar(e) ohne Kartentyp, Inhalt, Art oder Begründung";
+  if(doppelt) txt += " · Achtung: " + doppelt + " Karte(n) doppelt";
+  if(s.paare.length < 12) txt += " · Achtung: weniger als 12 Paare";
+  el("mmSatzInfo").textContent = txt;
+}
+
+function mmOptionen(id, werte, name, aktiv){
+  el(id).innerHTML = "";
+  werte.forEach(function(w){
+    var o = document.createElement("option");
+    o.value = w; o.textContent = name(w);
+    el(id).appendChild(o);
+  });
+  el(id).value = aktiv;
+}
+function mmSetupFuellen(){
+  var s = mmSatz(), faecher = [], stufen = [];
+  MM_SAETZE.forEach(function(x){
+    if(faecher.indexOf(fFach(x)) < 0) faecher.push(fFach(x));
+    if(fFach(x) === fFach(s) && stufen.indexOf(x.stufe) < 0) stufen.push(x.stufe);
+  });
+  stufen.sort(function(a, b){ return fStufeRang(a) - fStufeRang(b); });
+  mmOptionen("mmFachSel", faecher.sort(), String, fFach(s));
+  mmOptionen("mmStufeSel", stufen, fStufeName, s.stufe);
+  mmOptionen("mmSatzSel", mmSaetzeDer(fFach(s), s.stufe), function(i){ return MM_SAETZE[i].titel; }, mmstate.satz);
+  el("mmAnzahl").value = mmstate.n;
+  mmSatzInfoText();
+  el("mmSchaetzung").textContent = "Geschätzt " + Math.round(mmstate.n * 1.3) + " Minuten. Jede Partie mischt alle Arten von Paaren.";
+  var link = qBasisUrl() + mmCode();
+  el("mmQr").innerHTML = qrSvg(link, "QR-Code zur Memory-Partie");
+  el("mmLink").textContent = link;
+  var alt = mmLoad();
+  el("mmResume").style.display = alt ? "block" : "none";
+  if(alt) el("mmResumeInfo").textContent = MM_SAETZE[mmIndex(alt.satz)].titel + ", " + mmStandText(alt) + ".";
+  mmKopf();
+}
+function mmZumSetup(){
+  mmHash("");
+  mmSetupFuellen();
+  zeigeSeite("mmSetup");
+}
+
+/* #memory=KURZ-ANZAHL, z. B. #memory=funktionen7-8. Liefert true, wenn der
+   Link zum Memory gehoert. Unbekannter Satz: Einstellungen zeigen. */
+function mmHashStart(){
+  if(location.hash.indexOf("#memory") !== 0) return false;
+  var t = /^#memory=([a-z0-9]+)(?:-(\d+))?$/i.exec(location.hash);
+  var i = t ? mmIndex(t[1].toLowerCase()) : -1, n = t ? +t[2] : 0, alt = mmLoad(), reload = false;
+  if(i < 0){ mmZumSetup(); return true; }
+  if([6, 8, 10, 12].indexOf(n) < 0) n = 8;
+  try{ reload = sessionStorage.getItem(MM_SITZUNG) === "1"; }catch(err){}
+  if(alt && reload && alt.satz === MM_SAETZE[i].kurz && alt.n === n) mmFortsetzen(alt);
+  else if(alt) mmFrage(alt, i, n);
+  else { mmstate.satz = i; mmstate.n = n; mmNeu(); }
+  return true;
+}
+
+
+/* -----------------------------------------------------------------------
+   MATHE-MEMORY: Bedienung
+   Aufgedeckt wird bei pointerdown, weitergeschaltet beim click. So kann
+   derselbe Tipp nicht beides ausloesen, und auf dem iPad trifft kein
+   nachgereichter click einen Knopf im Endbild.
+   ----------------------------------------------------------------------- */
+
+el("mmStartBtn").innerHTML = ic("play") + "Auf diesem Gerät spielen";
+el("mmRausBtn").innerHTML  = ic("cross", 26);
+
+el("mmFachSel").addEventListener("change", function(){
+  mmstate.satz = mmSaetzeDer(el("mmFachSel").value)[0]; mmSetupFuellen();
+});
+el("mmStufeSel").addEventListener("change", function(){
+  mmstate.satz = mmSaetzeDer(el("mmFachSel").value, el("mmStufeSel").value)[0]; mmSetupFuellen();
+});
+el("mmSatzSel").addEventListener("change", function(){ mmstate.satz = +el("mmSatzSel").value; mmSetupFuellen(); });
+el("mmAnzahl").addEventListener("change", function(){ mmstate.n = +el("mmAnzahl").value; mmSetupFuellen(); });
+el("mmStartBtn").addEventListener("click", function(){
+  if(!mmLoad()){ mmNeu(); return; }
+  askConfirm("Neue Partie", "Die angefangene Partie auf diesem Gerät wird verworfen.", mmNeu, "Neue Partie");
+});
+el("mmResumeBtn").addEventListener("click", function(){ var s = mmLoad(); if(s) mmFortsetzen(s); });
+el("mmVerwerfenBtn").addEventListener("click", function(){ mmVergessen(); mmSetupFuellen(); });
+
+function mmKarteVon(e){ return e.target.closest ? e.target.closest(".mm-karte") : null; }
+el("mmFeld").addEventListener("pointerdown", function(e){
+  if(!e.isPrimary) return;   /* zweiter Finger: mmTipp des ersten behalten */
+  var b = mmKarteVon(e);
+  mmTipp = !!(b && e.button === 0 && mmAufdecken(+b.getAttribute("data-pos")));
+});
+el("mmFeld").addEventListener("click", function(e){
+  if(mmTipp){ mmTipp = false; return; }
+  if(mmstate.offen.length === 2){ mmWeiter(); return; }
+  var b = mmKarteVon(e);
+  if(b && e.detail === 0) mmAufdecken(+b.getAttribute("data-pos"));   /* Tastatur */
+});
+el("mmWeiterBtn").addEventListener("click", mmWeiter);
+el("mmRausBtn").addEventListener("click", function(){
+  askConfirm("Partie verlassen", "Der Stand bleibt auf diesem Gerät gespeichert.", mmZumSetup, "Verlassen");
+});
+/* Nach dem Drehen passen Schriftgroessen und Minikarten nicht mehr. */
+window.addEventListener("resize", function(){
+  if(el("mmGame").style.display === "none" || !mmstate.karten.length) return;
+  Array.prototype.forEach.call(el("mmFeld").children, function(b){ b.removeAttribute("data-z"); });
+  mmRender();
+});
+
+
+/* =======================================================================
+   MATHE-DOMINO
+   Zwei Personen an einem Tablet. Ein Stein hat zwei Haelften: die graue
+   traegt die Loesung des Vorgaengers, die weisse die naechste Aufgabe.
+   Die Schlange waechst nur am Ende mit der offenen Aufgabe.
+
+   Aufbau eines Satzes (DM_SAETZE)
+     id        kurz, a-z und 0-9, steht im QR-Link und im Spielstand.
+               Nie umbenennen, gedruckte Links zeigen darauf.
+     fach, stufe, titel, unter   wie bei der Fehlerjagd
+     kopf      optional, steht die ganze Partie ueber der Aufgabe
+     start     graue Haelfte des Startsteins
+     traegt    optional: true, wenn die naechste Aufgabe die Loesung auf
+               demselben Stein braucht. Sie steht dann gross vor der Aufgabe.
+     weit      wie viele Schritte voraus der Vorrat schon Steine zeigt.
+               Klein, wenn spaetere Loesungen fruehere verraten.
+     streu     2: Der zweite Blindstein zeigt eine spaetere Aufgabe, 0: dieselbe
+               wie der richtige Stein (siehe dmWeiss)
+     schritte  in der Reihenfolge der Kette, hoechstens 16. Gerade Anzahl,
+               sonst legt beim fehlerfreien Spiel eine Person mehr Steine:
+       q  Aufgabe gross ueber dem Brett     k  kurz auf der Steinhaelfte
+       e  Loesung                           s  Rechenweg fuer das Ende
+       l  optional: Loesung in langer Schreibweise fuer das Ende
+       h  Hinweis bei einem falschen Stein, ohne die Loesung
+       b  zwei Blindsteine [[Loesung, Hinweis], ...], typische Fehler
+          genau dieser Aufgabe. Ihre weisse Haelfte bestimmt dmWeiss.
+
+   Sorgfaltsstelle: Auf jede Aufgabe darf im ganzen Satz genau eine
+   Loesung passen. Auch Blindsteine duerfen bei keiner anderen Aufgabe
+   richtig sein, deshalb sind alle Loesungen eines Satzes verschieden.
+   ======================================================================= */
+
+/* dmM maskiert Vergleichszeichen und gibt dem Ableitungsstrich und einzelnen
+   Variablen etwas Luft, weil das kursive f nach rechts ueberhaengt.
+   dmN bricht ausserdem nicht um. */
+function dmM(s){
+  var h = M(s).replace(/ < /g, " &lt; ").replace(/ > /g, " &gt; ").replace(/([′″‴])/g, '<span class="dmstrich">$1</span>');
+  return s.length === 1 ? '<span class="dmvar">' + h + '</span>' : h;
+}
+function dmN(s){ return '<span class="dmnb">' + dmM(s) + '</span>'; }
+/* Term, der nur vor einem Rechenzeichen umbricht */
+function dmT(s){ return dmM(s.replace(/ ([−+·]) /g, " $1 ")); }
+/* Funktion am Anfang einer Aufgabe */
+function dmF(s){ return '<span class="dmfkt">' + dmN(s) + '</span> '; }
+function dmLim(gegen, wert){
+  return '<span class="dmnb m"><span class="dmlim">lim<small><i>x</i>→' + gegen + '</small></span><i>f</i>(<i>x</i>) = ' + wert + '</span>';
+}
+function dmLims(rechts, links){ return dmLim("+∞", rechts) + "<br>" + dmLim("−∞", links); }
+/* Dasselbe kurz fuer den Stein, dort waere die lim-Schreibweise zu klein */
+function dmEnden(rechts, links){ return '<span class="dmnb">rechts: ' + rechts + '</span><br><span class="dmnb">links: ' + links + '</span>'; }
+/* Kleiner Graph fuer eine Steinhaelfte, Ausschnitt x von -1,5 bis 4,5 und y von -5 bis 5. */
+function dmGraph(fn){
+  function X(x){ return ((x + 1.5) / 6 * 100).toFixed(1); }
+  function Y(y){ return ((5 - y) * 10).toFixed(1); }
+  var s = '<svg class="dmgraph" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graph einer Funktion">';
+  var i, d = "", y, an = false;
+  for(i = -1; i <= 4; i++) s += '<path d="M' + X(i) + ' 0V100" stroke="var(--line-2)" stroke-width=".7"/>';
+  for(i = -4; i <= 4; i++) s += '<path d="M0 ' + Y(i) + 'H100" stroke="var(--line-2)" stroke-width=".7"/>';
+  s += '<path d="M' + X(0) + ' 0V100M0 ' + Y(0) + 'H100" stroke="var(--fg-2)" stroke-width="1.4"/>' +
+    '<g font-family="Source Sans 3, sans-serif" font-size="10" font-weight="600" fill="var(--fg-2)">' +
+    '<text x="' + X(1) + '" y="60" text-anchor="middle">1</text><text x="22" y="' + (+Y(1) + 3.5) + '" text-anchor="end">1</text></g>';
+  for(i = -60; i <= 180; i++){
+    y = fn(i / 40);
+    if(y < -5.2 || y > 5.2){ an = false; continue; }
+    d += (an ? "L" : "M") + X(i / 40) + " " + Y(y); an = true;
+  }
+  return s + '<path d="' + d + '" fill="none" stroke="var(--mathe)" stroke-width="2.6" stroke-linejoin="round"/></svg>';
+}
+
+var DM_E_KURVE = {
+  id:"ekurve", fach:"Mathematik", stufe:"E",
+  titel:"Kurvendiskussion einer Funktion",
+  unter:"Eine Funktion 3. Grades vom Grenzverhalten bis zum Graphen, ohne Taschenrechner",
+  kopf:dmM("f(x) = x³ − 6x² + 9x"),
+  start:dmT("f(x) = x³ − 6x² + 9x"),
+  weit:2, streu:0,
+  schritte:[
+    { q:"Wie verhält sich "+dmM("f")+" für "+dmN("x → +∞")+" (rechts) und für "+dmN("x → −∞")+" (links)?", k:"Grenz&shy;verhalten?",
+      e:dmEnden("+∞", "−∞"), l:dmLims("+∞", "−∞"),
+      s:"Nur die höchste Potenz zählt: "+dmM("x³")+" geht rechts gegen +∞ und links gegen −∞.",
+      h:"Untersuche nur die Potenz mit dem höchsten Exponenten.",
+      b:[[dmEnden("+∞", "+∞"), "Ist der höchste Exponent gerade oder ungerade?"],
+         [dmEnden("−∞", "+∞"), "Achte auf das Vorzeichen vor der höchsten Potenz."]] },
+    { q:"Achsensymmetrisch zur y-Achse, punktsymmetrisch zum Ursprung oder keins von beiden?", k:"Symmetrie?",
+      e:"keins von beiden",
+      s:"Die Exponenten 3, 2 und 1 sind gemischt. Es gilt weder "+dmN("f(−x) = f(x)")+" noch "+dmN("f(−x) = −f(x)")+".",
+      h:"Schau dir alle Exponenten an.",
+      b:[["punkt&shy;symme&shy;trisch zum Ursprung", "Prüfe alle Exponenten, nicht nur den höchsten."],
+         ["achsen&shy;symme&shy;trisch zur y-Achse", "Vergleiche "+dmM("f(−1)")+" und "+dmM("f(1)")+"."]] },
+    { q:"Klammere "+dmM("x")+" aus.", k:dmM("x")+" aus&shy;klammern",
+      e:dmT("x · (x² − 6x + 9)"),
+      s:"Jeder Summand wird durch "+dmM("x")+" geteilt: "+dmN("f(x) = x · (x² − 6x + 9)")+".",
+      h:"Multipliziere zur Probe wieder aus.",
+      b:[[dmT("x · (x² − 6 + 9)"), "Multipliziere zur Probe den mittleren Summanden aus."],
+         [dmT("x · (x² − 6x + 9x)"), "Multipliziere zur Probe den letzten Summanden aus."]] },
+    { q:"Bestimme alle Nullstellen von "+dmM("f")+".", k:"Null&shy;stellen?",
+      e:dmN("x = 0")+" und "+dmN("x = 3"),
+      s:"Nullproduktsatz: "+dmN("x = 0")+" oder "+dmN("x² − 6x + 9 = 0")+". Die pq-Formel liefert nur "+dmN("x = 3")+".",
+      h:"Nutze den ausgeklammerten Term und den Nullproduktsatz.",
+      b:[[dmN("x = 0")+" und "+dmN("x = −3"), "Prüfe das Vorzeichen in der pq-Formel."],
+         ["nur "+dmN("x = 3"), "Ein Produkt ist 0, wenn einer der Faktoren 0 ist. Prüfe beide Faktoren."]] },
+    { q:"Bestimme die erste Ableitung "+dmM("f′(x)")+".", k:"Erste Ableitung?",
+      e:dmT("3x² − 12x + 9"),
+      s:"Potenz-, Faktor- und Summenregel: "+dmN("f′(x) = 3x² − 12x + 9")+".",
+      h:"Leite jeden Summanden einzeln ab.",
+      b:[[dmT("3x² − 12x"), "Auch der letzte Summand hat eine Ableitung."],
+         [dmT("3x² − 6x + 9"), "Prüfe den mittleren Summanden: Der Exponent kommt als Faktor nach vorn."]] },
+    { q:"Notwendiges Kriterium "+dmN("f′(x) = 0")+": Welche Stellen sind Kandidaten für Extremstellen?", k:"Kandi&shy;daten für Extrem&shy;stellen?",
+      e:dmN("x = 1")+" und "+dmN("x = 3"),
+      s:dmN("3x² − 12x + 9 = 0")+", geteilt durch 3: "+dmN("x² − 4x + 3 = 0")+". Die pq-Formel liefert 1 und 3.",
+      h:"Setze die erste Ableitung gleich 0, teile durch 3, dann pq-Formel.",
+      b:[[dmN("x = −1")+" und "+dmN("x = −3"), "Prüfe das Vorzeichen in der pq-Formel."],
+         [dmN("x = 0")+" und "+dmN("x = 4"), "In deiner Gleichung fehlt ein Summand der ersten Ableitung."]] },
+    { q:"Bestimme die zweite Ableitung "+dmM("f″(x)")+".", k:"Zweite Ableitung?",
+      e:dmN("6x − 12"),
+      s:"Die erste Ableitung noch einmal ableiten: "+dmN("f″(x) = 6x − 12")+".",
+      h:"Leite die erste Ableitung ab.",
+      b:[[dmN("3x − 12"), "Prüfe den ersten Summanden: Der Exponent kommt als Faktor nach vorn."],
+         [dmN("6x − 3"), "Was wird beim Ableiten aus einer Zahl ohne x?"]] },
+    { q:"Setze beide Kandidaten in "+dmM("f″(x)")+" ein, den kleineren zuerst.", k:"In "+dmN("f″(x)")+" einsetzen",
+      e:'<span class="dmnb">−6 und 6</span>',
+      s:dmN("f″(1) = 6 · 1 − 12 = −6 < 0")+", also Maximum. "+dmN("f″(3) = 6 · 3 − 12 = 6 > 0")+", also Minimum.",
+      h:"Setze in die zweite Ableitung ein, erst den kleineren Kandidaten.",
+      b:[['<span class="dmnb">0 und 0</span>', "Das sind die Werte der ersten Ableitung."],
+         ['<span class="dmnb">6 und 6</span>', "Prüfe die Vorzeichen."]] },
+    { q:"Bestimme den Hochpunkt.", k:"Hoch&shy;punkt?",
+      e:dmN("(1|4)"),
+      s:dmM("f″(1)")+" ist negativ, also Maximum. "+dmN("f(1) = 1 − 6 + 9 = 4")+", also HP(1|4).",
+      h:"Beim Hochpunkt ist die zweite Ableitung negativ. Die y-Koordinate liefert die Funktion selbst.",
+      b:[[dmN("(1|−6)"), "Die y-Koordinate liefert die Funktion selbst, nicht die zweite Ableitung."],
+         [dmN("(1|0)"), "Die y-Koordinate liefert die Funktion selbst, nicht die erste Ableitung."]] },
+    { q:"Bestimme den Tiefpunkt.", k:"Tief&shy;punkt?",
+      e:dmN("(3|0)"),
+      s:dmM("f″(3)")+" ist positiv, also Minimum. "+dmN("f(3) = 27 − 54 + 27 = 0")+", also TP(3|0).",
+      h:"Beim Tiefpunkt ist die zweite Ableitung positiv. Die y-Koordinate liefert die Funktion selbst.",
+      b:[[dmN("(3|6)"), "Die y-Koordinate liefert die Funktion selbst, nicht die zweite Ableitung."],
+         [dmN("(3|−27)"), "Beim Einsetzen fehlt ein Summand der Funktion."]] },
+    { q:"Setze "+dmN("f″(x) = 0")+": Welche Stelle ist Kandidat für eine Wendestelle?", k:"Kandidat für Wende&shy;stelle?",
+      e:dmN("x = 2"),
+      s:dmN("6x − 12 = 0")+" ergibt "+dmN("x = 2")+".",
+      h:"Setze die zweite Ableitung gleich 0 und löse nach x auf.",
+      b:[[dmN("x = −2"), "Prüfe das Vorzeichen beim Umstellen."],
+         [dmN("x = 0,5"), "Prüfe, welche Zahl durch welche geteilt wird."]] },
+    { q:"Setze den Kandidaten in die dritte Ableitung "+dmM("f‴(x)")+" ein. Was folgt?", k:"In "+dmN("f‴(x)")+" einsetzen",
+      e:"6, also Wende&shy;stelle",
+      s:dmN("f‴(x) = 6")+" ist überall ungleich 0, also ist "+dmN("x = 2")+" eine Wendestelle.",
+      h:"Leite die zweite Ableitung noch einmal ab.",
+      b:[["0, also VZW prüfen", "Das ist der Wert der zweiten Ableitung."],
+         ["12, also Wende&shy;stelle", "Steht in der dritten Ableitung noch ein x?"]] },
+    { q:"Bestimme den Wendepunkt.", k:"Wende&shy;punkt?",
+      e:dmN("(2|2)"),
+      s:dmN("f(2) = 8 − 24 + 18 = 2")+", also WP(2|2).",
+      h:"Setze die Wendestelle in die Funktion selbst ein.",
+      b:[[dmN("(2|0)"), "Die y-Koordinate liefert die Funktion selbst, nicht die zweite Ableitung."],
+         [dmN("(2|−3)"), "Das ist die Steigung im Wendepunkt, nicht die y-Koordinate."]] },
+    { q:"Welcher Graph gehört zu "+dmM("f")+"?", k:"Graph?",
+      e:dmGraph(function(x){ return x*x*x - 6*x*x + 9*x; }),
+      s:"Nullstellen 0 und 3, HP(1|4), TP(3|0), WP(2|2).",
+      h:"Vergleiche Nullstellen, Hochpunkt und Tiefpunkt.",
+      b:[[dmGraph(function(x){ return -(x*x*x - 6*x*x + 9*x); }), "Vergleiche das Grenzverhalten."],
+         [dmGraph(function(x){ return x*x*x - 3*x*x; }), "Vergleiche die Lage des Hochpunkts."]] }
+  ]
+};
+
+/* Jede Loesung heisst a und steckt in der naechsten Aufgabe. Dadurch sehen
+   alle Loesungshaelften gleich aus, die Form verraet nichts. */
+function dmA(wert){ return dmN("a = " + wert); }
+var DM_E_KETTE = {
+  id:"ekette", fach:"Mathematik", stufe:"E",
+  titel:"Kette: Lösung ergibt die nächste Aufgabe",
+  unter:"Ableitung, Nullstellen, Extrem-, Sattel- und Wendepunkte, Tangente, ohne Taschenrechner",
+  kopf:"Jede Lösung heißt "+dmM("a")+" und steckt in der nächsten Aufgabe.",
+  start:dmA("3"),
+  traegt:true,
+  weit:5, streu:2,
+  schritte:[
+    { q:dmF("f(x) = a·x² + 4x")+"Wie groß ist die Steigung an der Stelle "+dmN("x = 1")+"?", k:dmN("a·x² + 4x")+"<br>Steigung bei "+dmN("x = 1"),
+      e:dmA("10"), s:dmN("f(x) = 3x² + 4x")+", "+dmN("f′(x) = 6x + 4")+", "+dmN("f′(1) = 10"),
+      h:"Die Steigung liefert die erste Ableitung.",
+      b:[[dmA("7"), "Das ist der Funktionswert, gefragt ist die Steigung."],
+         [dmA("4"), "Das ist die Steigung an der Stelle 0."]] },
+    { q:dmF("f(x) = x² − a·x")+"An welcher Stelle liegt der Tiefpunkt?", k:dmN("x² − a·x")+"<br>Stelle des TP",
+      e:dmA("5"), s:dmN("f(x) = x² − 10x")+", "+dmN("f′(x) = 2x − 10 = 0")+" ergibt "+dmN("x = 5")+", "+dmN("f″(5) = 2 > 0"),
+      h:"Setze die erste Ableitung gleich 0.",
+      b:[[dmA("−25"), "Das ist die y-Koordinate, gefragt ist die Stelle."],
+         [dmA("20"), "Prüfe beim Umstellen, ob du teilen oder multiplizieren musst."]] },
+    { q:dmF("f(x) = x² − a·x − 6")+"Wie lautet die positive Nullstelle?", k:dmT("x² − a·x − 6")+"<br>positive Nullstelle",
+      e:dmA("6"), s:dmN("x² − 5x − 6 = 0")+", pq-Formel: 6 und −1",
+      h:"Setze die Funktion gleich 0, dann pq-Formel.",
+      b:[[dmA("1"), "Prüfe das Vorzeichen von p in der pq-Formel."],
+         [dmA("8,5"), "Prüfe den Term vor der Wurzel in der pq-Formel."]] },
+    { q:dmF("f(x) = x³ − a·x²")+"Wie groß ist die Steigung im Wendepunkt?", k:dmN("x³ − a·x²")+"<br>Steigung im WP",
+      e:dmA("−12"), s:dmN("f(x) = x³ − 6x²")+", "+dmN("f″(x) = 6x − 12 = 0")+" ergibt "+dmN("x = 2")+", "+dmN("f′(2) = 12 − 24 = −12"),
+      h:"Erst die Wendestelle über die zweite Ableitung, dann die Steigung dort.",
+      b:[[dmA("−16"), "Das ist die y-Koordinate des Wendepunkts, gefragt ist die Steigung."],
+         [dmA("12"), "Beim Einsetzen fehlt ein Summand der ersten Ableitung."]] },
+    { q:dmF("f(x) = x³ + a·x")+"An welcher Stelle liegt der Hochpunkt?", k:dmN("x³ + a·x")+"<br>Stelle des HP",
+      e:dmA("−2"), s:dmN("f(x) = x³ − 12x")+", "+dmN("f′(x) = 3x² − 12 = 0")+" ergibt 2 und −2, "+dmN("f″(−2) = −12 < 0"),
+      h:"Beide Kandidaten in die zweite Ableitung einsetzen.",
+      b:[[dmA("2"), "Prüfe das Vorzeichen der zweiten Ableitung an dieser Stelle."],
+         [dmA("16"), "Das ist die y-Koordinate, gefragt ist die Stelle."]] },
+    { q:dmF("f(x) = x⁴ + a·x² + 9")+"Welche y-Koordinate haben die beiden Tiefpunkte?", k:dmT("x⁴ + a·x² + 9")+"<br>y der TP",
+      e:dmA("8"), s:dmN("f(x) = x⁴ − 2x² + 9")+", "+dmN("f′(x) = 4x³ − 4x = 0")+" ergibt 0, 1 und −1. Tiefpunkte bei 1 und −1, "+dmN("f(1) = 8"),
+      h:"Erst die Extremstellen, dann in die Funktion selbst einsetzen.",
+      b:[[dmA("9"), "Das ist die y-Koordinate des Hochpunkts."],
+         [dmA("−1"), "Das ist eine Extremstelle, gefragt ist die y-Koordinate."]] },
+    { q:dmF("f(x) = 0,5x² − a·x")+"An welcher Stelle hat "+dmM("f")+" die Steigung 3?", k:dmN("0,5x² − a·x")+"<br>Wo ist die Steigung 3?",
+      e:dmA("11"), s:dmN("f(x) = 0,5x² − 8x")+", "+dmN("f′(x) = x − 8 = 3")+" ergibt "+dmN("x = 11"),
+      h:"Setze die erste Ableitung gleich der gegebenen Steigung.",
+      b:[[dmA("−5"), "Die 3 ist die Steigung, nicht die Stelle."],
+         [dmA("22"), "Prüfe den ersten Summanden der ersten Ableitung."]] },
+    { q:dmF("f(x) = 2x² + a")+"Die Tangente an der Stelle "+dmN("x = 3")+" ist "+dmN("t(x) = 12x + b")+". Wie groß ist "+dmM("b")+"?", k:dmN("2x² + a")+"<br>Tangente bei "+dmN("x = 3")+": "+dmN("b = ?"),
+      e:dmA("−7"), s:dmN("f(3) = 18 + 11 = 29")+", "+dmN("29 = 12 · 3 + b")+" ergibt "+dmN("b = −7"),
+      h:"Berechne den Berührpunkt und setze ihn in die Tangentengleichung ein.",
+      b:[[dmA("29"), "Das ist die y-Koordinate des Berührpunkts."],
+         [dmA("65"), "Prüfe das Vorzeichen beim Umstellen."]] },
+    { q:dmF("f(x) = 2x³ + a·x²")+"Welche Nullstelle hat "+dmM("f")+" außer 0?", k:dmN("2x³ + a·x²")+"<br>Nullstelle außer 0",
+      e:dmA("3,5"), s:dmN("f(x) = 2x³ − 7x² = x² · (2x − 7)")+", "+dmN("2x − 7 = 0")+" ergibt "+dmN("x = 3,5"),
+      h:"Klammere aus und nutze den Nullproduktsatz.",
+      b:[[dmA("−3,5"), "Prüfe das Vorzeichen beim Umstellen."],
+         [dmA("14"), "Prüfe beim Umstellen, ob du teilen oder multiplizieren musst."]] },
+    { q:dmF("f(x) = a·x⁴ − 24x²")+"Welchen Wert hat die zweite Ableitung an der Stelle "+dmN("x = 1")+"?", k:dmT("a·x⁴ − 24x²")+"<br>"+dmN("f″(1) = ?"),
+      e:dmA("−6"), s:dmN("f(x) = 3,5x⁴ − 24x²")+", "+dmN("f′(x) = 14x³ − 48x")+", "+dmN("f″(x) = 42x² − 48")+", "+dmN("f″(1) = −6"),
+      h:"Leite zweimal ab, setze erst dann ein.",
+      b:[[dmA("−34"), "Das ist der Wert der ersten Ableitung."],
+         [dmA("42"), "Beim zweiten Ableiten fehlt ein Summand."]] },
+    { q:dmF("f(x) = x³ + a·x² + 12x + 5")+"Welche y-Koordinate hat der Sattelpunkt?", k:dmT("x³ + a·x² + 12x + 5")+"<br>y des Sattel&shy;punkts",
+      e:dmA("13"), s:dmN("f(x) = x³ − 6x² + 12x + 5")+", "+dmN("f′(2) = 0")+", "+dmN("f″(2) = 0")+", "+dmN("f‴(2) = 6")+", "+dmN("f(2) = 8 − 24 + 24 + 5 = 13"),
+      h:"Am Sattelpunkt sind erste und zweite Ableitung 0. Dann in die Funktion selbst einsetzen.",
+      b:[[dmA("0"), "Das ist die Steigung im Sattelpunkt, gefragt ist die y-Koordinate."],
+         [dmA("−11"), "Beim Einsetzen fehlt ein Summand der Funktion."]] },
+    { q:dmF("f(x) = −x² + 4x + a")+"Welche y-Koordinate hat der Hochpunkt?", k:dmT("−x² + 4x + a")+"<br>y des HP",
+      e:dmA("17"), s:dmN("f(x) = −x² + 4x + 13")+", "+dmN("f′(x) = −2x + 4 = 0")+" ergibt "+dmN("x = 2")+", "+dmN("f(2) = −4 + 8 + 13 = 17"),
+      h:"Erst die Extremstelle, dann in die Funktion selbst einsetzen.",
+      b:[[dmA("25"), "Beim Einsetzen gilt das Quadrat nur für x, nicht für das Minus davor."],
+         [dmA("19"), "Beim Einsetzen fehlt das Quadrat."]] },
+    { q:dmF("f(x) = x³ − 3x² + a")+"Welche y-Koordinate hat der Wendepunkt?", k:dmT("x³ − 3x² + a")+"<br>y des WP",
+      e:dmA("15"), s:dmN("f(x) = x³ − 3x² + 17")+", "+dmN("f″(x) = 6x − 6 = 0")+" ergibt "+dmN("x = 1")+", "+dmN("f(1) = 1 − 3 + 17 = 15"),
+      h:"Erst die Wendestelle über die zweite Ableitung, dann in die Funktion selbst einsetzen.",
+      b:[[dmA("−3"), "Das ist die Steigung im Wendepunkt, gefragt ist die y-Koordinate."],
+         [dmA("21"), "Prüfe das Vorzeichen beim mittleren Summanden."]] },
+    { q:dmF("f(x) = 2x³ − a·x² + 1")+"An welcher Stelle liegt der Wendepunkt?", k:dmT("2x³ − a·x² + 1")+"<br>Stelle des WP",
+      e:dmA("2,5"), s:dmN("f(x) = 2x³ − 15x² + 1")+", "+dmN("f″(x) = 12x − 30 = 0")+" ergibt "+dmN("x = 2,5")+", "+dmN("f‴(x) = 12 ≠ 0"),
+      h:"Setze die zweite Ableitung gleich 0.",
+      b:[[dmA("−2,5"), "Prüfe das Vorzeichen beim Umstellen."],
+         [dmA("0,4"), "Prüfe, welche Zahl durch welche geteilt wird."]] }
+  ]
+};
+
+/* Gespeichert und verlinkt wird die id, nicht der Index. */
+var DM_SAETZE = [DM_E_KURVE, DM_E_KETTE];
+
+/* -----------------------------------------------------------------------
+   MATHE-DOMINO: Zustand und Brett
+   Steine heissen "schritt.variante": 3.0 ist der richtige Stein zur
+   Aufgabe 3 (ab 0 gezaehlt), 3.1 und 3.2 sind ihre Blindsteine.
+   Richtungen: 0 rechts, 1 unten, 2 links, 3 oben, jeweils von der
+   Loesungs- zur Aufgabenhaelfte.
+
+   Brett: Ein neuer Stein setzt die Schlange in seiner Richtung fort, das
+   offene Ende wandert also immer um zwei Felder. Zwischen zwei Teilen der
+   Schlange bleibt dadurch von selbst mindestens ein Feld frei. Die ganze
+   Schlange bleibt in einem Rechteck von DM_B mal DM_H Feldern, das sich
+   frei verschieben darf. Erlaubt ist eine Richtung nur, wenn danach noch
+   ein Weg fuer alle restlichen Steine bleibt (dmWegDa). Deshalb gibt es
+   keine Sackgasse.
+   ----------------------------------------------------------------------- */
+
+var DM_KEY = "domino_v1", DM_B = 9, DM_H = 7, DM_HAND = 8;
+var DM_DX = [1, 0, -1, 0], DM_DY = [0, 1, 0, -1];
+var DM_NAMEN = ["Blau", "Orange"], DM_FARBE = ["blau", "orange"];
+
+/* dmst: laufende Partie {satz, modus "d"|"g", anfang, am, punkte, fehl,
+   kette (Richtungen), wer, hand, probiert, hinweis, ts} */
+var dmst = null;
+var dmwahl = { satz:DM_SAETZE[0].id, modus:"d" };          /* Vorbereitung */
+var dmui = { stein:null, d:0, sperre:false, zug:null, uhr:null, neu:0, schau:false };  /* nur Anzeige */
+var dmAnteile = {};
+
+function dmSatz(id){
+  for(var i = 0; i < DM_SAETZE.length; i++) if(DM_SAETZE[i].id === id) return DM_SAETZE[i];
+  return null;
+}
+function dmTeile(id){ var p = id.split("."); return { i:+p[0], v:+p[1] }; }
+function dmLoesung(satz, id){
+  var t = dmTeile(id), s = satz.schritte[t.i];
+  return t.v ? s.b[t.v - 1][0] : s.e;
+}
+/* Nummer der Aufgabe auf der weissen Haelfte. Der erste Blindstein zeigt
+   dieselbe Aufgabe wie der richtige Stein, der zweite eine um satz.streu
+   Schritte spaetere. So zeigen meist drei Steine verschiedener Aufgaben die
+   richtige Folgeaufgabe, und fast nie liegt eine Aufgabe schon. */
+function dmWeiss(satz, id){
+  var t = dmTeile(id);
+  return Math.min(satz.schritte.length, t.i + 1 + (t.v === 2 ? satz.streu || 0 : 0));
+}
+function dmAufgabe(satz, i){ return i < satz.schritte.length ? satz.schritte[i].k : "Ziel"; }
+function dmSteineZu(satz, i){
+  var w = [];
+  if(i < satz.schritte.length) for(var v = 0; v <= satz.schritte[i].b.length; v++) w.push(i + "." + v);
+  return w;
+}
+
+/* Lage der Schlange in Feldern: Loesungshaelfte (ax, ay), Aufgabe (x, y) */
+function dmLage(kette){
+  var w = [{ ax:0, ay:0, x:1, y:0, d:0 }];
+  kette.forEach(function(d){
+    var e = w[w.length - 1];
+    w.push({ ax:e.x + DM_DX[d], ay:e.y + DM_DY[d], x:e.x + 2 * DM_DX[d], y:e.y + 2 * DM_DY[d], d:d });
+  });
+  return w;
+}
+function dmBox(lage){
+  var b = [0, 0, 1, 0];
+  lage.forEach(function(s){
+    b = [Math.min(b[0], s.x, s.ax), Math.min(b[1], s.y, s.ay), Math.max(b[2], s.x, s.ax), Math.max(b[3], s.y, s.ay)];
+  });
+  return b;
+}
+function dmSchritt(ort, d, belegt){
+  var x = ort.x + 2 * DM_DX[d], y = ort.y + 2 * DM_DY[d], b = ort.b;
+  if(belegt[x + "," + y]) return null;
+  b = [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)];
+  return (b[2] - b[0] < DM_B && b[3] - b[1] < DM_H) ? { x:x, y:y, b:b } : null;
+}
+function dmWegDa(ort, belegt, rest){
+  if(rest <= 0) return true;
+  for(var d = 0; d < 4; d++){
+    var n = dmSchritt(ort, d, belegt);
+    if(!n) continue;
+    belegt[n.x + "," + n.y] = 1;
+    var ok = dmWegDa(n, belegt, rest - 1);
+    delete belegt[n.x + "," + n.y];
+    if(ok) return true;
+  }
+  return false;
+}
+/* 0 = geht, 1 = dort ist kein Platz, 2 = danach passt der Rest nicht mehr.
+   (-1, 0) bleibt frei, sonst laege ein Stein an der Rueckseite des Starts. */
+function dmPruefe(kette, d, gesamt){
+  var lage = dmLage(kette), belegt = { "-1,0":1 }, e = lage[lage.length - 1];
+  lage.forEach(function(s){ belegt[s.x + "," + s.y] = 1; });
+  var n = dmSchritt({ x:e.x, y:e.y, b:dmBox(lage) }, d, belegt);
+  if(!n) return 1;
+  belegt[n.x + "," + n.y] = 1;
+  return dmWegDa(n, belegt, gesamt - kette.length - 1) ? 0 : 2;
+}
+
+/* -----------------------------------------------------------------------
+   MATHE-DOMINO: Vorrat und Ablauf
+   Offen liegen hoechstens DM_HAND Steine. Alle Steine zur offenen und zur
+   naechsten Aufgabe liegen immer da. So kommt der passende Stein nie erst
+   dann dazu, wenn er gebraucht wird, und faellt deshalb nicht auf.
+   Uebrige Blindsteine frueherer Aufgaben bleiben als Fuellung liegen.
+   ----------------------------------------------------------------------- */
+
+function dmNachziehen(st){
+  var satz = dmSatz(st.satz), i = st.kette.length, neu = !st.hand.length, j, frei;
+  while(st.hand.length < DM_HAND) st.hand.push(null);
+  function alt(id){ return id && dmTeile(id).i < i; }
+  function platz(){
+    var p = st.hand.indexOf(null), k;
+    if(p >= 0) return p;
+    /* Alter Blindstein mit der fruehesten Aufgabe: Er ist am ehesten als solcher zu erkennen. */
+    for(k = 0; k < DM_HAND; k++) if(alt(st.hand[k]) && (p < 0 || dmWeiss(satz, st.hand[k]) < dmWeiss(satz, st.hand[p]))) p = k;
+    if(p >= 0) return p;
+    for(k = 0; k < DM_HAND; k++) if(dmTeile(st.hand[k]).i > i + 1) return k;
+    return -1;
+  }
+  qMischen(dmSteineZu(satz, i).concat(dmSteineZu(satz, i + 1))).forEach(function(id){
+    if(st.hand.indexOf(id) >= 0) return;
+    var p = platz();
+    if(p >= 0) st.hand[p] = id;
+  });
+  var kann = [];
+  for(j = i + 2; j <= i + satz.weit; j++) kann = kann.concat(dmSteineZu(satz, j));
+  qMischen(kann).forEach(function(id){
+    frei = st.hand.indexOf(null);
+    if(frei >= 0 && st.hand.indexOf(id) < 0) st.hand[frei] = id;
+  });
+  if(neu) qMischen(st.hand);
+}
+
+function dmSichern(){
+  if(!dmst) return;
+  dmst.ts = Date.now();
+  try{ localStorage.setItem(DM_KEY, JSON.stringify(dmst)); }catch(err){}
+}
+function dmVergessen(){ try{ localStorage.removeItem(DM_KEY); }catch(err){} }
+function dmFertig(st){ return st.kette.length >= dmSatz(st.satz).schritte.length; }
+/* Spielstand nur zurueckgeben, wenn er noch zum Satz passt und sich zu Ende
+   spielen laesst: Schlange regelgerecht, passender Stein da und nicht gesperrt. */
+function dmLaden(){
+  function person(p){ return p === 0 || p === 1; }
+  try{
+    var s = JSON.parse(localStorage.getItem(DM_KEY) || "null"), satz = s && dmSatz(s.satz), n, ok;
+    if(!satz || !Array.isArray(s.kette) || !Array.isArray(s.wer) || !Array.isArray(s.hand) || !Array.isArray(s.probiert)) return null;
+    n = satz.schritte.length;
+    ok = s.kette.length <= n && s.wer.length === s.kette.length && s.hand.length === DM_HAND &&
+      s.wer.every(person) && person(s.am) && person(s.anfang) && (s.modus === "d" || s.modus === "g") && s.fehl >= 0 && typeof s.fehl === "number" &&
+      s.hand.every(function(id, k){ return id === null || (dmSteineZu(satz, dmTeile(id).i).indexOf(id) >= 0 && s.hand.indexOf(id) === k); }) &&
+      s.kette.every(function(d, k){ return DM_DX[d] !== undefined && dmPruefe(s.kette.slice(0, k), d, n) === 0; });
+    if(ok && !dmFertig(s)) ok = s.hand.indexOf(s.kette.length + ".0") >= 0 && s.probiert.indexOf(s.kette.length + ".0") < 0;
+    if(!ok) return null;
+    s.punkte = [0, 1].map(function(p){ return s.wer.filter(function(w){ return w === p; }).length; });
+    if(typeof s.hinweis !== "string") s.hinweis = "";
+    return s;
+  }catch(err){ return null; }
+}
+/* Angefangen: mindestens ein Versuch, noch nicht am Ziel. */
+function dmOffen(){
+  var s = dmLaden();
+  return s && !dmFertig(s) && (s.kette.length || s.fehl) ? s : null;
+}
+
+/* Nach dem Neuladen im selben Tab geht es ohne Startkarte weiter. Ein neuer
+   Scan oeffnet einen neuen Tab, dort fragt die Startkarte nach. */
+function dmTabMerken(an){
+  try{ if(an) sessionStorage.setItem(DM_KEY, "1"); else sessionStorage.removeItem(DM_KEY); }catch(err){}
+}
+function dmTabLaeuft(){ try{ return sessionStorage.getItem(DM_KEY) === "1"; }catch(err){ return false; } }
+function dmHashSetzen(h){
+  try{ history.replaceState(null, "", location.pathname + location.search + h); }catch(err){}
+}
+
+function dmNeu(satz, modus, anfang){
+  dmst = { satz:satz, modus:modus, anfang:anfang, am:anfang, punkte:[0, 0], fehl:0, kette:[], wer:[], hand:[], probiert:[], hinweis:"" };
+  dmNachziehen(dmst);
+  dmSichern();
+  dmSpielZeigen();
+}
+function dmWeiter(st){ dmst = st; dmSpielZeigen(); }
+
+function dmSpielZeigen(){
+  clearTimeout(dmui.uhr);
+  dmZugEnde();
+  dmui.stein = null; dmui.sperre = false; dmui.schau = false; dmui.neu = Date.now();
+  dmTabMerken(true);
+  dmHashSetzen("#domino=" + dmst.satz + "." + dmst.modus);
+  zeigeSeite("dominoGame");
+  el("dmDecke").style.display = "none";
+  el("dmLupe").style.display = "none";
+  dmRender();
+  if(dmFertig(dmst)) dmEnde();
+}
+
+function dmLegen(){
+  if(dmui.sperre || !dmui.stein || dmFertig(dmst)) return;
+  var satz = dmSatz(dmst.satz), n = satz.schritte.length, i = dmst.kette.length;
+  var id = dmui.stein, t = dmTeile(id), d = dmui.d;
+  if(dmPruefe(dmst.kette, d, n)) return;
+  var wer = dmst.am;
+  dmZugEnde();   /* ein zweiter Finger haelt vielleicht noch einen Stein */
+  dmui.stein = null; dmui.sperre = true;
+  if(t.i === i && t.v === 0){
+    dmst.kette.push(d); dmst.wer.push(wer);
+    dmst.punkte[wer]++;
+    dmst.hand[dmst.hand.indexOf(id)] = null;
+    dmst.probiert = []; dmst.hinweis = "";
+    dmst.am = 1 - wer;
+    dmNachziehen(dmst);
+    dmSichern();
+    dmRender({ neu:true });
+    dmui.uhr = setTimeout(function(){
+      dmui.sperre = false;
+      if(dmFertig(dmst)) dmEnde();
+    }, dmFertig(dmst) ? 1200 : 450);   /* ein Doppeltipp aufs Zielfeld soll nicht die Lupe oeffnen */
+  } else {
+    dmst.fehl++;
+    dmst.probiert.push(id);
+    /* Der eigene Hinweis eines Blindsteins gilt nur bei seiner Aufgabe. */
+    dmst.hinweis = t.i === i ? satz.schritte[i].b[t.v - 1][1] : satz.schritte[i].h;
+    dmst.am = 1 - wer;
+    dmSichern();
+    dmRender({ falsch:id, d:d });
+    dmui.uhr = setTimeout(function(){ dmui.sperre = false; dmRender(); }, 900);
+  }
+}
+
+/* -----------------------------------------------------------------------
+   MATHE-DOMINO: Anzeige
+   ----------------------------------------------------------------------- */
+
+/* Groesste Schrift, mit der ein Inhalt in eine Haelfte passt, als Anteil
+   der Kantenlaenge. Gemessen in einer unsichtbaren Haelfte von 100 px. */
+function dmAnteil(html, art){
+  var key = art + html, m, h, gr;
+  if(dmAnteile[key]) return dmAnteile[key];
+  m = document.createElement("div");
+  m.className = "dmmess";
+  m.innerHTML = '<div class="dmhalb ' + art + '"><span class="dmin">' + html + '</span></div>';
+  document.body.appendChild(m);
+  h = m.querySelector(".dmin");
+  for(gr = art === "a" ? 27 : 20; gr > 9; gr -= 0.5){
+    h.style.fontSize = gr + "px";
+    if(h.scrollWidth <= 84 && h.offsetHeight <= 90) break;
+  }
+  document.body.removeChild(m);
+  return (dmAnteile[key] = gr / 100);
+}
+function dmHalb(html, art, klasse, marke){
+  return '<span class="dmhalb ' + art + (klasse ? " " + klasse : "") + '"><span class="dmin" style="font-size:calc(var(--z) * ' +
+    dmAnteil(html, art) + ')">' + html + '</span>' + (marke || "") + '</span>';
+}
+/* Beide Haelften eines Steins; i ist die Nummer der Aufgabe rechts. */
+function dmInnen(satz, links, i, offen, marke){
+  return dmHalb(links, "a") + dmHalb(dmAufgabe(satz, i), "q", offen ? "offen" : "", marke);
+}
+function dmSteinInnen(id){
+  var satz = dmSatz(dmst.satz);
+  return dmInnen(satz, dmLoesung(satz, id), dmWeiss(satz, id));
+}
+
+function dmRender(zug){
+  var satz = dmSatz(dmst.satz), i = dmst.kette.length, n = satz.schritte.length, zwei = dmst.modus === "d";
+  [0, 1].forEach(function(p){
+    var sp = el("dmSp" + p);
+    if(zwei){
+      sp.className = "dmsp " + DM_FARBE[p] + (dmst.am === p && i < n ? " an" : "");
+      sp.innerHTML = '<span class="dmname"><span class="dmform ' + DM_FARBE[p] + '"></span>' + DM_NAMEN[p] + '</span><b>' +
+        dmst.punkte[p] + '</b><small>' + (dmst.am === p && i < n ? "am Zug" : "") + '</small>';
+    } else {
+      sp.className = "dmsp";
+      sp.innerHTML = '<span class="dmname">' + (p ? "Fehlversuche" : "Steine") + '</span><b>' +
+        (p ? dmst.fehl : i) + '</b><small>' + (p ? "" : "von " + n) + '</small>';
+    }
+  });
+  el("dmKopfzeile").innerHTML = (zwei && i < n ? "Stein " + (i + 1) + " von " + n + " · " : "") + (satz.kopf || "");
+  if(i < n){
+    el("dmFrage").innerHTML = (satz.traegt ? '<span class="dmtraegt">' + (i ? satz.schritte[i - 1].e : satz.start) + '</span>' : "") + satz.schritte[i].q;
+  } else el("dmFrage").textContent = "Die Schlange ist fertig.";
+  el("dmHinweis").innerHTML = dmst.hinweis;
+
+  el("dmHand").innerHTML = dmst.hand.map(function(id){
+    if(!id) return '<span class="dmplatz"></span>';
+    var weg = dmst.probiert.indexOf(id) >= 0;
+    return '<button type="button" class="dmstein d0' + (weg ? " probiert" : "") + '" data-t="' + id + '"' + (weg ? " disabled" : "") + '>' +
+      dmSteinInnen(id) + '</button>';
+  }).join("");
+  dmMasse();
+  dmWahlRender(zug);
+}
+
+/* Lange Aufgabe mit langem Hinweis: Schrift verkleinern, bis der Kopf reicht. */
+function dmKopfPassen(){
+  var a = document.querySelector(".dmauftrag"), q = el("dmFrage"), gr, h;
+  q.style.fontSize = "";
+  gr = parseFloat(getComputedStyle(q).fontSize);
+  do {
+    h = 0;
+    Array.prototype.forEach.call(a.children, function(c){ if(c.offsetHeight) h += c.offsetHeight + 3; });
+    if(h - 3 <= a.clientHeight) break;
+    q.style.fontSize = (--gr) + "px";
+  } while(gr > 13);
+}
+
+/* Groessen im Vorrat: Steine so gross wie moeglich, die Vorschau nimmt den Rest. */
+function dmMasse(){
+  dmKopfPassen();
+  var v = el("dmVorrat"), hoch = window.matchMedia("(orientation:portrait)").matches;
+  var w = v.clientWidth - 20, h = v.clientHeight - 20, z, vz;
+  if(hoch){
+    z = Math.min(96, Math.floor((w - 34) / 8));
+    vz = Math.min(84, Math.max(44, Math.floor(window.innerHeight * 0.075)));
+  } else {
+    z = Math.min(Math.floor((w - 14) / 4), Math.floor((h - 160) / 4));
+    vz = Math.min(88, Math.floor((h - 4 * z - 52) / 2));
+  }
+  el("dmHand").style.setProperty("--z", Math.max(34, z) + "px");
+  el("dmVorschau").style.setProperty("--z", Math.max(40, vz) + "px");
+}
+
+/* Alles, was an der Auswahl haengt. Der Vorrat wird dabei nicht neu gebaut,
+   sonst verloere eine laufende Beruehrung ihr Ziel. */
+function dmWahlRender(zug){
+  zug = zug || {};
+  var n = dmSatz(dmst.satz).schritte.length, id = dmui.stein;
+  Array.prototype.forEach.call(el("dmHand").children, function(b){
+    b.classList.toggle("gewaehlt", !!id && b.getAttribute("data-t") === id);
+  });
+  el("dmVorschau").innerHTML = id ? '<div class="dmstein d' + dmui.d + '" data-t="' + id + '">' + dmSteinInnen(id) + '</div>'
+    : dmui.schau ? '<button class="btn btn-primary" id="dmErgebnisBtn">Ergebnis</button>' : dmFertig(dmst) ? "" : "Stein<br>auswählen";
+  el("dmDrehBtn").disabled = !id;
+  el("dmDrehBtn").style.visibility = el("dmHand").style.visibility = dmFertig(dmst) ? "hidden" : "";
+  var lage = id ? dmPruefe(dmst.kette, dmui.d, n) : 0;
+  el("dmMeldung").innerHTML = !id ? "" : "<span>" + [
+    "Feld antippen oder den Stein dorthin ziehen",
+    "Dort ist kein Platz. Dreh weiter.",
+    "Dort ginge der Schlange später der Platz aus. Dreh weiter."][lage] + "</span>";
+  dmBrettRender(zug, id && !lage);
+}
+
+function dmBrettRender(zug, geist){
+  var satz = dmSatz(dmst.satz), lage = dmLage(dmst.kette), n = satz.schritte.length, html = "", extra = null;
+  function stein(s, klasse, innen){
+    return '<div class="dmstein d' + s.d + ' ' + klasse + '" style="left:' + Math.min(s.ax, s.x) * 100 + 'px; top:' +
+      Math.min(s.ay, s.y) * 100 + 'px">' + innen + '</div>';
+  }
+  lage.forEach(function(s, k){
+    var letzter = k === lage.length - 1;
+    html += stein(s, "dmliegt" + (zug.neu && letzter ? " dmneu" : ""),
+      dmInnen(satz, k ? satz.schritte[k - 1].e : satz.start, k, letzter && k < n,
+        k && dmst.modus === "d" ? '<span class="dmform ' + DM_FARBE[dmst.wer[k - 1]] + '"></span>' : ""));
+  });
+  if(zug.falsch || geist){
+    extra = dmLage(dmst.kette.concat([zug.falsch ? zug.d : dmui.d])).pop();
+    html += stein(extra, zug.falsch ? "dmfalsch" : "dmgeist", dmSteinInnen(zug.falsch || dmui.stein));
+  }
+  el("dmWelt").innerHTML = html;
+  /* Ausschnitt: ganze Schlange samt Zielfeld, am Anfang nicht groesser als 7 mal 5 Felder */
+  var b = dmBox(extra ? lage.concat([extra]) : lage), bw = b[2] - b[0] + 1, bh = b[3] - b[1] + 1;
+  var W = el("dmBrett").clientWidth, H = el("dmBrett").clientHeight - 30;
+  var k = Math.min((W - 24) / Math.max(7, bw), (H - 20) / Math.max(5, bh)) / 100;
+  el("dmWelt").style.transform = "translate(" + ((W - bw * k * 100) / 2 - b[0] * k * 100).toFixed(1) + "px," +
+    ((H - bh * k * 100) / 2 - b[1] * k * 100).toFixed(1) + "px) scale(" + k.toFixed(4) + ")";
+  dmui.feld = k * 100;
+}
+
+/* Ein Stein gross zum Lesen */
+function dmLupeAuf(innen){
+  var l = el("dmLupe");
+  l.innerHTML = '<div class="dmstein d0" style="--z:' + Math.floor(Math.min(window.innerWidth / 2.4, window.innerHeight / 1.6, 340)) + 'px">' + innen + '</div>';
+  l.style.display = "flex";
+}
+
+function dmStandHtml(st){
+  if(st.modus === "g") return '<div class="dmstand"><div class="dmsp"><span class="dmname">Fehlversuche</span><b>' + st.fehl + '</b></div></div>';
+  return '<div class="dmstand">' + [0, 1].map(function(p){
+    return '<div class="dmsp ' + DM_FARBE[p] + (st.punkte[p] > st.punkte[1 - p] ? " an" : "") + '"><span class="dmname"><span class="dmform ' + DM_FARBE[p] +
+      '"></span>' + DM_NAMEN[p] + '</span><b>' + st.punkte[p] + '</b></div>';
+  }).join("") + '</div>';
+}
+
+function dmEnde(){
+  var satz = dmSatz(dmst.satz), p = dmst.punkte, titel;
+  if(dmst.modus === "g") titel = dmst.fehl === 0 ? "Fertig ohne Fehlversuch" : dmst.fehl === 1 ? "Fertig mit einem Fehlversuch" : "Fertig mit " + dmst.fehl + " Fehlversuchen";
+  else titel = p[0] === p[1] ? "Unentschieden" : (p[0] > p[1] ? "Blau" : "Orange") + " gewinnt";
+  el("dmDecke").innerHTML = '<div class="dmblatt"><span class="label">' + fTitelLang(satz) + '</span><h2>' + titel + '</h2>' + dmStandHtml(dmst) +
+    '<div class="row"><button class="btn btn-primary" data-dm="nochmal">' + ic("rotate") + 'Nochmal</button>' +
+    '<button class="btn" data-dm="schlange">Schlange ansehen</button>' +
+    '<button class="btn btn-quiet" data-dm="setup">Andere Einstellungen</button></div>' +
+    '<ol class="dmkette">' + satz.schritte.map(function(s, i){
+      return '<li><span class="nr">' + (i + 1) + '</span><span class="weg">' +
+        (satz.traegt ? (i ? satz.schritte[i - 1].e : satz.start) + " · " : "") + s.q + '<span class="sub">' + s.s + '</span></span><span class="erg">' + (s.l || s.e) + '</span></li>';
+    }).join("") + '</ol></div>';
+  el("dmDecke").style.display = "block";
+  el("dmDecke").scrollTop = 0;
+  dmui.neu = Date.now();
+}
+
+/* Startkarte am Tablet: Regeln in Kurzform, dazu die angefangene Partie. */
+function dmKarte(satzId, modus){
+  var satz = dmSatz(satzId), alt = dmOffen();
+  dmwahl.satz = satzId; dmwahl.modus = modus;
+  clearTimeout(dmui.uhr);
+  dmZugEnde();
+  dmst = null;
+  dmui.neu = Date.now();
+  zeigeSeite("dominoGame");
+  el("dmLupe").style.display = "none";
+  el("dmDecke").innerHTML = '<div class="dmblatt"><span class="label">' + fTitelLang(satz) + '</span><h2>Mathe-Domino</h2><ol>' +
+    '<li>Löst die Aufgabe am offenen Ende der Schlange. Papier und Stift helfen.</li>' +
+    '<li>Sucht im Vorrat den Stein mit der Lösung auf der grauen Hälfte. Manche Steine passen nirgends.</li>' +
+    '<li>Tippt den Stein an, dreht ihn und tippt auf das gestrichelte Feld. Ziehen geht auch.</li>' +
+    '<li>Zu klein? Ein Tipp auf die Vorschau oder einen liegenden Stein vergrößert ihn.</li>' +
+    (modus === "d" ? '<li>Nach jedem Versuch ist die andere Person dran. Jeder passende Stein gibt einen Punkt.</li>'
+                   : '<li>Ihr spielt gemeinsam. Gezählt werden die Fehlversuche.</li>') + '</ol>' +
+    (alt ? '<p class="sub">Auf diesem Tablet liegt noch eine angefangene Partie: ' + dmKurz(alt) + '</p>' : '') +
+    '<div class="row"><button class="btn btn-primary" data-dm="los">' + ic("play") + (alt ? "Neue Partie" : modus === "d" ? "Los, Blau beginnt" : "Los") + '</button>' +
+    (alt ? '<button class="btn" data-dm="weiter">Partie fortsetzen</button>' : '') +
+    '<button class="btn btn-quiet" data-dm="setup">Andere Einstellungen</button></div></div>';
+  el("dmDecke").style.display = "block";
+  el("dmDecke").scrollTop = 0;
+}
+function dmKurz(st){
+  var s = dmSatz(st.satz);
+  return s.titel + ", " + (st.modus === "d" ? "gegeneinander" : "gemeinsam") + ", " + st.kette.length + " von " + s.schritte.length + " Steinen gelegt";
+}
+
+/* -----------------------------------------------------------------------
+   MATHE-DOMINO: Vorbereitung
+   ----------------------------------------------------------------------- */
+
+function dmKopf(){
+  var s = dmSatz(dmwahl.satz);
+  el("kopfUnter").textContent = fTitelLang(s);
+  document.title = "Mathe-Domino – " + fTitelLang(s);
+}
+
+/* Selbstkontrolle: Eine doppelte Loesung passt an zwei Stellen, ein Schritt
+   ohne Blindstein ist geschenkt, eine zu lange Kette passt nicht aufs Brett. */
+function dmSatzInfoText(){
+  var s = dmSatz(dmwahl.satz), blind = 0, gesehen = {}, doppelt = 0, luecke = 0, txt;
+  function merke(e){ if(gesehen[e]) doppelt++; gesehen[e] = 1; }
+  s.schritte.forEach(function(x){
+    if(!x.q || !x.k || !x.e || !x.s || !x.h || !x.b || !x.b.length || x.b.length > 2 || x.b.some(function(b){ return !b[0] || !b[1]; })) luecke++;
+    merke(x.e);
+    (x.b || []).forEach(function(b){ blind++; merke(b[0]); });
+  });
+  txt = s.unter + " · " + s.schritte.length + " Steine zum Anlegen, " + blind + " Blindsteine";
+  if(doppelt) txt += " · Achtung: " + doppelt + " Lösung(en) doppelt";
+  if(luecke)  txt += " · Achtung: " + luecke + " Schritt(e) unvollständig oder ohne Blindstein";
+  if(s.schritte.length % 2) txt += " · Achtung: ungerade Anzahl, wer beginnt, hat einen Stein mehr";
+  if(s.schritte.length > 16) txt += " · Achtung: mehr als 16 Steine passen nicht sicher auf das Brett";
+  el("dmSatzInfo").textContent = txt;
+}
+
+function dmOptionen(id, werte, name, aktiv){
+  var sel = el(id);
+  sel.innerHTML = "";
+  werte.forEach(function(w){
+    var o = document.createElement("option");
+    o.value = w; o.textContent = name(w);
+    sel.appendChild(o);
+  });
+  sel.value = aktiv;
+}
+function dmSetupFuellen(){
+  var aktiv = dmSatz(dmwahl.satz), faecher = [], stufen = [], saetze = [], alt = dmOffen(), link;
+  DM_SAETZE.forEach(function(s){
+    if(faecher.indexOf(fFach(s)) < 0) faecher.push(fFach(s));
+    if(fFach(s) !== fFach(aktiv)) return;
+    if(stufen.indexOf(s.stufe) < 0) stufen.push(s.stufe);
+    if(s.stufe === aktiv.stufe) saetze.push(s.id);
+  });
+  stufen.sort(function(a, b){ return fStufeRang(a) - fStufeRang(b); });
+  dmOptionen("dmFachSel", faecher.sort(), function(w){ return w; }, fFach(aktiv));
+  dmOptionen("dmStufeSel", stufen, fStufeName, aktiv.stufe);
+  dmOptionen("dmSatzSel", saetze, function(w){ return dmSatz(w).titel; }, aktiv.id);
+  el("dmModusSel").value = dmwahl.modus;
+  dmSatzInfoText();
+  link = qBasisUrl() + "#domino=" + dmwahl.satz + "." + dmwahl.modus;
+  el("dmQr").innerHTML = qrSvg(link, "QR-Code zum Mathe-Domino");
+  el("dmLink").textContent = link.replace(/^https?:\/\//, "");
+  el("dmResumeCard").style.display = alt ? "block" : "none";
+  if(alt) el("dmResumeInfo").textContent = dmKurz(alt);
+}
+function dmSetupZeigen(){
+  clearTimeout(dmui.uhr);
+  dmZugEnde();
+  dmui.neu = Date.now();
+  dmTabMerken(false);
+  dmHashSetzen("");
+  dmSetupFuellen();
+  dmKopf();
+  zeigeSeite("dominoSetup");
+}
+
+/* #domino=SATZ.MODUS vom QR-Code. Wird nach dem Seitenstart aufgerufen. */
+function dmHashStart(){
+  var t = /^#domino=([a-z0-9]+)(?:\.([dg]))?$/i.exec(location.hash), id, modus, alt;
+  if(!t) return;
+  id = t[1].toLowerCase(); modus = (t[2] || "d").toLowerCase();
+  if(!dmSatz(id)){ dmSetupZeigen(); return; }
+  alt = dmLaden();
+  if(dmTabLaeuft() && alt && alt.satz === id && alt.modus === modus){
+    dmwahl.satz = id; dmwahl.modus = modus;
+    dmWeiter(alt);
+  }
+  else dmKarte(id, modus);
+}
+
+/* -----------------------------------------------------------------------
+   MATHE-DOMINO: Bedienung
+   ----------------------------------------------------------------------- */
+
+el("dmStartBtn").innerHTML = ic("play") + "Auf diesem Gerät spielen";
+el("dmDrehBtn").innerHTML = ic("rotate") + "Drehen";
+el("dmZuBtn").innerHTML = ic("cross", 24);
+
+el("dmFachSel").addEventListener("change", function(){
+  var f = this.value;
+  dmwahl.satz = DM_SAETZE.filter(function(s){ return fFach(s) === f; })[0].id;
+  dmSetupFuellen(); dmKopf();
+});
+el("dmStufeSel").addEventListener("change", function(){
+  var f = el("dmFachSel").value, st = this.value;
+  dmwahl.satz = DM_SAETZE.filter(function(s){ return fFach(s) === f && s.stufe === st; })[0].id;
+  dmSetupFuellen(); dmKopf();
+});
+el("dmSatzSel").addEventListener("change", function(){ dmwahl.satz = this.value; dmSetupFuellen(); dmKopf(); });
+el("dmModusSel").addEventListener("change", function(){ dmwahl.modus = this.value; dmSetupFuellen(); });
+el("dmStartBtn").addEventListener("click", function(){ dmKarte(dmwahl.satz, dmwahl.modus); });
+el("dmResumeBtn").addEventListener("click", function(){ var s = dmOffen(); if(s) dmWeiter(s); });
+el("dmVerwerfenBtn").addEventListener("click", function(){ dmVergessen(); dmSetupFuellen(); });
+
+el("dmZuBtn").addEventListener("click", function(){
+  if(!dmst || dmFertig(dmst)){ dmSetupZeigen(); return; }
+  askConfirm("Partie verlassen", "Der Stand bleibt auf diesem Tablet gespeichert.", dmSetupZeigen, "Verlassen");
+});
+el("dmDecke").addEventListener("click", function(e){
+  var b = e.target.closest("[data-dm]"), was = b && b.getAttribute("data-dm"), alt;
+  if(was === "los") dmNeu(dmwahl.satz, dmwahl.modus, 0);
+  else if(was === "weiter"){ alt = dmOffen(); if(alt) dmWeiter(alt); }
+  else if(was === "nochmal") dmNeu(dmst.satz, dmst.modus, 1 - dmst.anfang);
+  else if(was === "schlange"){
+    el("dmDecke").style.display = "none";
+    dmui.schau = true; dmui.neu = Date.now();
+    dmMasse(); dmWahlRender();
+  }
+  else if(was === "setup") dmSetupZeigen();
+});
+
+el("dmVorschau").addEventListener("click", function(e){ if(e.target.closest("#dmErgebnisBtn")) dmEnde(); });
+
+/* Der zweite Tipp eines Doppeltipps trifft sonst, was nach dem Wechsel der
+   Ansicht unter dem Finger liegt. Tastatur (detail 0) bleibt frei. */
+function dmZuFrueh(){ return Date.now() - dmui.neu < 400; }
+["dominoSetup", "dominoGame"].forEach(function(id){
+  el(id).addEventListener("click", function(e){
+    if(e.detail && dmZuFrueh()){ e.stopPropagation(); e.preventDefault(); }
+  }, true);
+});
+
+function dmDrehen(){
+  if(!dmui.stein || dmui.sperre) return;
+  dmui.d = (dmui.d + 1) % 4;
+  dmWahlRender();
+}
+el("dmDrehBtn").addEventListener("click", dmDrehen);
+
+/* Auswaehlen: Der Stein zeigt zuerst in die Richtung der Schlange, wenn dort
+   Platz ist, sonst in die naechste moegliche. Nochmal antippen dreht ihn. */
+function dmWaehlen(id){
+  var n = dmSatz(dmst.satz).schritte.length, d = dmst.kette.length ? dmst.kette[dmst.kette.length - 1] : 0, k;
+  for(k = 0; k < 4 && dmPruefe(dmst.kette, d, n); k++) d = (d + 1) % 4;
+  if(!dmui.stein) dmui.d = d;   /* beim Wechsel des Steins bleibt die gewaehlte Richtung */
+  dmui.stein = id;
+  dmWahlRender();
+}
+
+/* Ziehen und Tippen im Vorrat ueber Pointer Events, nur ein Finger zaehlt. */
+function dmGreifen(e){
+  var b = e.target.closest(".dmstein");
+  if(e.isPrimary) dmZugEnde();   /* erster Finger: ein alter Zug ohne pointerup ist haengen geblieben */
+  if(!b || b.disabled || dmui.sperre || dmui.zug || !dmst || dmZuFrueh() || (e.button && e.button > 0)) return;
+  dmui.zug = { p:e.pointerId, id:b.getAttribute("data-t"), x:e.clientX, y:e.clientY, el:null, vorschau:this.id === "dmVorschau" };
+}
+function dmUeberZiel(e){
+  var g = el("dmWelt").querySelector(".dmgeist"), r = g && g.getBoundingClientRect(), rand = dmui.feld * 0.6;
+  var ja = !!r && e.clientX > r.left - rand && e.clientX < r.right + rand && e.clientY > r.top - rand && e.clientY < r.bottom + rand;
+  if(g) g.classList.toggle("ueber", ja);
+  return ja;
+}
+function dmZugEnde(){
+  if(dmui.zug && dmui.zug.el) document.body.removeChild(dmui.zug.el);
+  dmui.zug = null;
+}
+el("dmHand").addEventListener("pointerdown", dmGreifen);
+el("dmVorschau").addEventListener("pointerdown", dmGreifen);
+document.addEventListener("pointermove", function(e){
+  var z = dmui.zug;
+  if(!z || e.pointerId !== z.p) return;
+  if(!z.el){
+    if(Math.abs(e.clientX - z.x) + Math.abs(e.clientY - z.y) < 10) return;
+    if(dmui.stein !== z.id) dmWaehlen(z.id);
+    z.el = document.createElement("div");
+    z.el.className = "dmzieh dmstein d" + dmui.d;
+    z.el.style.setProperty("--z", dmui.feld + "px");
+    z.el.innerHTML = dmSteinInnen(z.id);
+    document.body.appendChild(z.el);
+  }
+  z.el.style.transform = "translate(" + (e.clientX - z.el.offsetWidth / 2) + "px," + (e.clientY - z.el.offsetHeight / 2) + "px)";
+  dmUeberZiel(e);
+});
+document.addEventListener("pointerup", function(e){
+  var z = dmui.zug, ziel;
+  if(!z || e.pointerId !== z.p) return;
+  ziel = z.el && dmUeberZiel(e);
+  dmZugEnde();
+  if(ziel) dmLegen();
+  else if(z.el) dmWahlRender();
+  else if(z.vorschau) dmLupeAuf(dmSteinInnen(z.id));
+  else if(dmui.stein === z.id) dmDrehen();
+  else dmWaehlen(z.id);
+});
+document.addEventListener("pointercancel", function(e){
+  if(!dmui.zug || e.pointerId !== dmui.zug.p) return;
+  dmZugEnde();
+  if(!dmui.sperre) dmWahlRender();
+});
+/* Tastatur: click ohne Zeigergeraet */
+el("dmHand").addEventListener("click", function(e){
+  var b = e.target.closest(".dmstein");
+  if(!b || e.detail || dmui.sperre) return;
+  if(dmui.stein === b.getAttribute("data-t")) dmDrehen(); else dmWaehlen(b.getAttribute("data-t"));
+});
+el("dmBrett").addEventListener("click", function(e){
+  var s = e.target.closest(".dmstein");
+  if(!s || dmui.sperre) return;
+  if(s.classList.contains("dmgeist")) dmLegen();
+  else if(s.classList.contains("dmliegt")) dmLupeAuf(s.innerHTML);
+});
+/* Die Lupe geht beim naechsten Tipp zu. Das click-Ereignis des Tipps, der
+   sie geoeffnet hat, kommt erst nach pointerup und zaehlt deshalb nicht. */
+el("dmLupe").addEventListener("pointerdown", function(){ el("dmLupe").setAttribute("data-zu", "1"); });
+el("dmLupe").addEventListener("click", function(){
+  if(el("dmLupe").getAttribute("data-zu")) el("dmLupe").style.display = "none";
+  el("dmLupe").removeAttribute("data-zu");
+});
+
+window.addEventListener("resize", function(){
+  if(!dmst || el("dominoGame").style.display === "none") return;
+  dmZugEnde();
+  dmMasse();
+  if(!dmui.sperre) dmWahlRender();
+});
+/* Nachgeladene Schrift ist anders breit: neu messen. Weitere Schnitte laedt
+   der Browser erst, wenn sie gebraucht werden, also auch nach fonts.ready. */
+function dmNeuMessen(){
+  dmAnteile = {};
+  if(dmst && !dmui.sperre && !dmui.zug && el("dominoGame").style.display !== "none") dmRender();
+}
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(dmNeuMessen);
+if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", dmNeuMessen);
+window.addEventListener("hashchange", dmHashStart);
+
+/* -----------------------------------------------------------------------
+   SPEEDRECHNEN
+   Eins gegen eins an einem Tablet, das zwischen Blau und Orange liegt.
+   Beide sehen dieselbe Aufgabe, wer zuerst richtig tippt, bekommt den Punkt.
+
+   Satz:    kurz      Kennung fuer Link und Spielstand (a-z, 0-9), nie aendern
+            fach, stufe, titel, unter   wie bei der Fehlerjagd
+            bereiche  Liste, nur hinten ergaenzen (Bitmaske im Link)
+            standard  Bitmaske der anfangs angehakten Bereiche, fehlt = alle
+
+   Bereich: name und entweder
+            neu       Funktion, die bei jedem Aufruf eine Aufgabe liefert, oder
+            fragen    feste Liste von Aufgaben, wird ohne Wiederholung gezogen
+
+   Aufgabe: auftrag   kurze Zeile ueber der Aufgabe
+            q         die Aufgabe als HTML
+            a         vier Antworten als HTML, die RICHTIGE zuerst (gemischt
+                      wird beim Anzeigen, fuer jede Seite eigens)
+            w         zu jeder Antwort ein Hinweis auf den Fehler ("" bei der
+                      richtigen), darf fehlen, dann gilt s
+            s         Begruendung der Loesung, hoechstens eine Zeile
+
+   Beispiel fuer einen festen Bereich:
+     {name:"Potenzen", fragen:[{auftrag:"Berechne", q:eM("2^{5}"),
+       a:["32", "10", "25", "16"], w:["", "2 · 5 ist keine Potenz.", "Das ist 5².", "Das ist 2⁴."],
+       s:"2 · 2 · 2 · 2 · 2 = 32"}]}
+
+   Die vier Antworten muessen verschieden sein, auch in anderer Schreibweise.
+   Bei Polynomen sichert das srAufgabe() ueber srOrdnen().
+   ----------------------------------------------------------------------- */
+
+ICONS.duell = '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M7 7.5h4M13 16.5h4"/>';
+ICONS.pause = '<path d="M8 5v14M16 5v14"/>';
+
+/* eM mit Luft zwischen f und dem Ableitungsstrich, sonst liest man f statt f′. */
+function srM(s){ return eM(s).replace(/<i>f<\/i>(?=[′″])/g, '<i class="sr-fs">f</i>'); }
+
+/* Polynome als Liste [Koeffizient, Exponent], absteigend sortiert. */
+function srZufall(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function srAus(liste){ return liste[srZufall(0, liste.length - 1)]; }
+function srVz(n){ return Math.random() < 0.5 ? -n : n; }
+function srZahl(a){ return String(a).replace("-", "−").replace(".", ","); }
+function srOrdnen(p){
+  var summe = {}, o = [];
+  p.forEach(function(t){ summe[t[1]] = (summe[t[1]] || 0) + t[0]; });
+  Object.keys(summe).forEach(function(n){ if(summe[n]) o.push([summe[n], +n]); });
+  return o.sort(function(s, t){ return t[1] - s[1]; });
+}
+function srTerm(p){
+  return srOrdnen(p).map(function(t, i){
+    var b = Math.abs(t[0]), x = t[1] === 0 ? "" : t[1] === 1 ? "x" : "x^{" + srZahl(t[1]) + "}";
+    return (i ? (t[0] < 0 ? " − " : " + ") : (t[0] < 0 ? "−" : "")) + (x && b === 1 ? "" : srZahl(b)) + x;
+  }).join("") || "0";
+}
+function srAbl(p){ return srOrdnen(p.map(function(t){ return [t[0] * t[1], t[1] - 1]; })); }
+function srWert(p, x){ return p.reduce(function(s, t){ return s + t[0] * Math.pow(x, t[1]); }, 0); }
+
+/* Falsche Antworten sind Abwandlungen der richtigen. Drei beliebige haetten
+   mit ihr mehr gemeinsam als miteinander, sie waere ohne Rechnung zu erraten.
+   srAufgabe nimmt deshalb zwei Fehler, die sich nicht in die Quere kommen,
+   und als vierte Antwort beide Fehler zusammen (srBeide): 6x² − 10x, 2x² − 10x,
+   6x² − 5x, 2x² − 5x. So ist keine der vier die mittlere. r und falsch muessen
+   dazu Summand fuer Summand an derselben Stelle der Liste stehen. */
+function srBeide(r, f, g){
+  var o = [], i, k, t, a, b, c;
+  for(i = 0; i < Math.max(r.length, f.length, g.length); i++){
+    t = [];
+    for(k = 0; k < 2; k++){
+      a = f[i] && f[i][k]; b = g[i] && g[i][k]; c = r[i] && r[i][k];
+      if(a !== c && b !== c) return null;
+      t.push(a === c ? b : a);
+    }
+    if(t[0] !== undefined) o.push(t);
+  }
+  return o;
+}
+
+/* Wo das nicht geht (Zahlenwerte, f(x) = 7): srMittig misst, wie sehr die
+   richtige auffaellt, und in gut der Haelfte der Faelle nimmt srAufgabe die
+   Auswahl, bei der es am wenigsten ist. */
+function srMittig(richtig, falsch){
+  var zahl = {}, teile = [richtig].concat(falsch).map(function(t){
+    var da = {};
+    (t.match(/\^\{[^}]*\}|[−+]|[\d,]+|x/g) || []).forEach(function(m){ da[m] = 1; });
+    Object.keys(da).forEach(function(m){ zahl[m] = (zahl[m] || 0) + 1; });
+    return Object.keys(da);
+  }).map(function(m){
+    return m.reduce(function(s, k){ return s + zahl[k]; }, 0) / m.length;
+  });
+  return teile[0] - Math.max(teile[1], teile[2], teile[3]);
+}
+
+/* r: richtiges Polynom, falsch: Liste [Polynom, Hinweis]. Gleichwertige
+   fallen weg. Liefert null, wenn keine drei falschen uebrig bleiben.
+   Beide Fehler zusammen bekommen die Begruendung s als Hinweis, es sei denn,
+   das Ergebnis steht selbst in der Liste. f(x) selbst kommt so nicht vor. */
+function srAufgabe(o){
+  var da = {}, gut = [], paare = [], wahl = null, wert = 0, versuche = Math.random() < 0.55 ? 8 : 1, r = srTerm(o.r);
+  da[r] = 1;
+  o.falsch.forEach(function(x){
+    var t = srTerm(x[0]);
+    if(da[t]) return;
+    da[t] = x[1]; gut.push([t, x[1], x[0]]);
+  });
+  if(gut.length < 3) return null;
+  gut.forEach(function(x, i){
+    gut.slice(i + 1).forEach(function(y){
+      var z = srBeide(o.r, x[2], y[2]), t = z && srTerm(z);
+      if(z && t !== r && t !== x[0] && t !== y[0] && t !== srTerm(o.p)) paare.push([x, y, [t, da[t] || o.s]]);
+    });
+  });
+  if(paare.length) wahl = srAus(paare);
+  else for(; versuche; versuche--){
+    var drei = qMischen(gut).slice(0, 3), m = srMittig(r, drei.map(function(x){ return x[0]; }));
+    if(!wahl || (wert > 0 && m < wert)){ wahl = drei; wert = m; }
+  }
+  return {
+    auftrag:o.auftrag, q:srM("f(x) = " + srTerm(o.p)) + '<span class="sr-ges">' + srM(o.sucht + " = ?") + '</span>',
+    a:[srM(r)].concat(wahl.map(function(x){ return srM(x[0]); })),
+    w:[""].concat(wahl.map(function(x){ return x[1]; })), s:o.s
+  };
+}
+
+var SR_H = {
+  klein:function(n){ return "Der Exponent wird um 1 kleiner: " + srZahl(n) + " − 1 = " + srZahl(n - 1) + "."; },
+  vorn:function(n){ return "Der alte Exponent " + srZahl(n) + " kommt als Faktor nach vorn."; },
+  neuer:function(n){ return "Nach vorn kommt der alte Exponent " + n + ", nicht der neue."; },
+  tausch:function(n){ return "Vertauscht: " + n + " kommt nach vorn, " + (n - 1) + " wird der Exponent."; },
+  vz:function(a, n){ return "Aus " + srM(srTerm([[a, n]])) + " wird " + srM(srTerm(srAbl([[a, n]]))) + ", das Vorzeichen bleibt."; },
+  weg:function(c){ return "Eine Zahl ohne " + srM("x") + " fällt beim Ableiten weg, hier " + srZahl(c) + "."; },
+  lin:function(b){ return "Aus " + srM(srTerm([[b, 1]])) + " wird " + srZahl(b) + "."; }
+};
+function srKlammer(n){ return n < 0 ? "(" + srZahl(n) + ")" : srZahl(n); }
+function srRechnung(a, n){
+  return "Faktor: " + srZahl(a) + " · " + srKlammer(n) + " = " + srZahl(a * n) + ", Exponent: " + srZahl(n) + " − 1 = " + srZahl(n - 1) + ".";
+}
+
+function srPotenz(){
+  if(Math.random() < 0.06) return srAufgabe({
+    auftrag:"Ableitung", p:[[1, 1]], sucht:"f′(x)", r:[[1, 0]], s:"Die Gerade " + srM("y = x") + " hat überall die Steigung 1.",
+    falsch:[[[[1, 1]], SR_H.lin(1)], [[], SR_H.lin(1)], [[[2, 1]], "Das ist die Ableitung von " + srM("x^{2}") + "."], [[[1, 2]], SR_H.klein(1)]]
+  });
+  var n = srZufall(2, 12), v = Math.random() < 0.3 ? -1 : 1;
+  var fa = [
+    [[[v * n, n]], SR_H.klein(n)], [[[v, n - 1]], SR_H.vorn(n)], [[[v * (n - 1), n - 1]], SR_H.neuer(n)],
+    [[[v * (n - 1), n]], SR_H.tausch(n)], [[[v * n, n + 1]], SR_H.klein(n)]
+  ];
+  if(v < 0) fa.push([[[n, n - 1]], SR_H.vz(v, n)]);
+  return srAufgabe({ auftrag:"Ableitung", p:[[v, n]], sucht:"f′(x)", r:[[v * n, n - 1]], falsch:fa,
+    s:v < 0 ? srRechnung(-1, n) : "Der Exponent " + n + " kommt nach vorn, der neue Exponent ist " + (n - 1) + "." });
+}
+
+function srFaktor(){
+  var z = Math.random(), a, n, fa;
+  if(z < 0.08){
+    a = srVz(srZufall(2, 12));
+    return srAufgabe({ auftrag:"Ableitung", p:[[a, 0]], sucht:"f′(x)", r:[], s:"Der Graph ist waagerecht, die Steigung ist überall 0.",
+      falsch:[[[[a, 0]], SR_H.weg(a)], [[[a, 1]], SR_H.weg(a)], [[[1, 0]], SR_H.weg(a)], [[[1, 1]], SR_H.weg(a)]] });
+  }
+  if(z < 0.2){
+    a = srVz(srZufall(2, 12));
+    return srAufgabe({ auftrag:"Ableitung", p:[[a, 1]], sucht:"f′(x)", r:[[a, 0]], s:"Die Gerade hat überall die Steigung " + srZahl(a) + ".",
+      falsch:[[[[a, 1]], SR_H.lin(a)], [[[1, 0]], "Der Faktor " + srZahl(a) + " bleibt erhalten."], [[], SR_H.lin(a)], [[[a, 2]], SR_H.lin(a)],
+        [[[a + 1, 0]], srZahl(a) + " und der Exponent 1 werden multipliziert, nicht addiert."]] });
+  }
+  if(z < 0.3){ a = srAus([0.5, 1.5, 2.5, -0.5]); n = srAus(a === 0.5 || a === -0.5 ? [2, 4, 6, 8] : [2, 4]); }
+  else { n = srZufall(2, 7); a = srZufall(2, Math.min(9, Math.floor(40 / n))); if(Math.random() < 0.35) a = -a; }
+  fa = [
+    [[[a * n, n]], SR_H.klein(n)], [[[a, n - 1]], SR_H.vorn(n)], [[[a + n, n - 1]], srZahl(a) + " und " + n + " werden multipliziert, nicht addiert."],
+    [[[a * (n - 1), n - 1]], SR_H.neuer(n)], [[[n, n - 1]], "Der Faktor " + srZahl(a) + " bleibt erhalten."],
+    [[[a + n, n]], srZahl(a) + " · " + n + " rechnen, und der Exponent wird um 1 kleiner."], [[[a * n, n + 1]], SR_H.klein(n)]
+  ];
+  if(a < 0) fa.push([[[-a * n, n - 1]], SR_H.vz(a, n)]);
+  return srAufgabe({ auftrag:"Ableitung", p:[[a, n]], sucht:"f′(x)", r:[[a * n, n - 1]], falsch:fa, s:srRechnung(a, n) });
+}
+
+/* Zwei oder drei Summanden, der erste mit Exponent n >= 2. */
+function srSumme(){
+  var form = srZufall(0, 4), n, m, a, b = srVz(srZufall(2, 9)), c = srVz(srZufall(1, 9)), p;
+  if(form === 0) p = [[srAus([1, 2, 3, 4, 5, -1, -2, -3]), 2], [b, 1], [c, 0]];
+  if(form === 1) p = [[srAus([1, 2, -1]), 3], [srVz(srZufall(2, 5)), 2]];
+  if(form === 2) p = [[srAus([1, 2, 3, -1]), srZufall(2, 5)], [b, 1]];
+  if(form === 3) p = [[srAus([1, 2, 3, 5, -2]), srZufall(2, 5)], [c, 0]];
+  if(form === 4) p = [[1, srZufall(4, 5)], [srVz(srZufall(1, 4)), srZufall(2, 3)]];
+  a = p[0][0]; n = p[0][1]; m = p[1][1];
+  var d = srAbl(p), rest = d.slice(1), fa = [
+    [[[a * n, n]].concat(rest), SR_H.klein(n)], [[[a, n - 1]].concat(rest), a === 1 || a === -1 || n === 2 ? SR_H.vorn(n) : srZahl(a) + " · " + n + " = " + srZahl(a * n) + ", der Exponent kommt als Faktor dazu."]
+  ];
+  if(n > 2) fa.push([[[a * (n - 1), n - 1]].concat(rest), SR_H.neuer(n)]);
+  if(rest.length) fa.push([[d[0], [-rest[0][0], rest[0][1]]], SR_H.vz(p[1][0], m)]);
+  else fa.push([[[a * n, n + 1]], SR_H.klein(n)]);
+  if(a < 0) fa.push([[[-d[0][0], d[0][1]]].concat(rest), SR_H.vz(a, n)]);
+  p.forEach(function(t){
+    if(t[1] === 0) fa.push([d.concat([t]), SR_H.weg(t[0])]);
+    if(t[1] === 1){ fa.push([[d[0], t], SR_H.lin(t[0])]); fa.push([[d[0]], SR_H.lin(t[0])]); }
+  });
+  if(m > 1){
+    fa.push([[d[0], [p[1][0] * m, m]], "Aus " + srM(srTerm([p[1]])) + " wird " + srM(srTerm([d[1]])) + ", nicht " + srM(srTerm([[p[1][0] * m, m]])) + "."]);
+    fa.push([[d[0], [p[1][0], m - 1]], SR_H.vorn(m)]);
+  }
+  return srAufgabe({ auftrag:"Ableitung", p:p, sucht:"f′(x)", r:d, falsch:fa,
+    s:p.map(function(t){
+      return srM(srTerm([t])) + (t[1] ? " wird " + srM(srTerm(srAbl([t]))) : " fällt weg");
+    }).join(", ") + "." });
+}
+
+function srStelle(){
+  var form = srZufall(0, 6), p, x, b = srVz(srZufall(2, 9)), c = srVz(srZufall(1, 9));
+  if(form === 0){ p = [[1, 3]]; x = srVz(srZufall(1, 5)); }
+  if(form === 1){ p = [[1, 4]]; x = srVz(srZufall(1, 2)); }
+  if(form === 2){ p = [[srAus([1, 1, 2, 3, 4, 5, -1, -2]), 2]]; x = srVz(srZufall(1, 6)); }
+  if(form === 3){ p = [[srAus([1, 1, 2, 3, -1]), 2], [b, 1]]; x = srZufall(-4, 5); }
+  if(form === 4){ p = [[srAus([1, 2, 3]), 2], [c, 0]]; x = srVz(srZufall(1, 5)); }
+  if(form === 5){ p = [[2, 3]]; x = srVz(srZufall(1, 3)); }
+  if(form === 6){ p = [[b, 1], [c, 0]]; x = srVz(srZufall(2, 6)); }
+  var d = srAbl(p), v = srWert(d, x), xz = srZahl(x), a = p[0][0], n = p[0][1], fa = [];
+  function dazu(w, h){ if(Math.abs(w) <= 400) fa.push([[[w, 0]], h]); }
+  dazu(srWert(p, x), "Das ist " + srM("f(" + xz + ")") + ". Erst ableiten, dann einsetzen.");
+  if(x < 0 && n > 1) dazu(v - 2 * a * n * Math.pow(x, n - 1), (n - 1) % 2 ? "Das Minus von " + xz + " ging verloren." : "Eine negative Zahl hoch " + (n - 1) + " ist positiv.");
+  if(n > 1){
+    dazu(srWert(srAbl(d), x), "Das ist " + srM("f″(" + xz + ")") + ", einmal zu oft abgeleitet.");
+    if(x) dazu(v - a * n * Math.pow(x, n - 1) + a * n * Math.pow(x, n), SR_H.klein(n));
+    if(x) dazu(v - a * n * Math.pow(x, n - 1) + a * Math.pow(x, n - 1), SR_H.vorn(n));
+  }
+  if(n > 2){
+    var pot = srM(srKlammer(x) + "^{" + (n - 1) + "}");
+    dazu(a * n * x * (n - 1), pot + " = " + srZahl(Math.pow(x, n - 1)) + ", nicht Basis mal Exponent.");
+    dazu(Math.pow(a * n * x, n - 1), "Erst " + pot + " rechnen, dann mal " + srZahl(a * n) + ".");
+  }
+  if(n === 1){
+    dazu(b * x, "Aus " + srM(srTerm([[b, 1]])) + " wird " + srZahl(b) + ". Die Steigung ist überall gleich.");
+    dazu(0, SR_H.lin(b));
+    dazu(-b, SR_H.vz(b, 1));
+  }
+  p.slice(1).forEach(function(t){
+    if(t[1] === 0) dazu(v + t[0], SR_H.weg(t[0]));
+    if(t[1] === 1){ dazu(v - t[0], SR_H.lin(t[0])); dazu(v - t[0] + t[0] * x, SR_H.lin(t[0])); dazu(v - 2 * t[0], SR_H.vz(t[0], 1)); }
+  });
+  return srAufgabe({ auftrag:"Ableitung an der Stelle " + xz, p:p, sucht:"f′(" + xz + ")", r:[[v, 0]], falsch:fa,
+    s:srM("f′(x) = " + srTerm(d)) + ", also " + srM("f′(" + xz + ") = " + srZahl(v)) + "." });
+}
+
+function srZweite(){
+  var form = srZufall(0, 3), p, d, a, n, fa, dd;
+  if(form < 2){ n = srZufall(2, 6); a = srAus(n > 4 ? [1, -1] : [1, 1, 2, 3, -1, -2]); p = [[a, n]]; }
+  if(form === 2) p = [[srAus([1, 2, 3, 4, 5, -1, -2]), 2], [srVz(srZufall(2, 9)), 1], [srVz(srZufall(1, 9)), 0]];
+  if(form === 3) p = [[srAus([1, 2, -1]), 3], [srVz(srZufall(2, 5)), 2]];
+  d = srAbl(p); dd = srAbl(d); a = p[0][0]; n = p[0][1];
+  fa = [[d, "Das ist erst " + srM("f′(x)") + ". Noch einmal ableiten."]];
+  if(p.length === 1) fa.push(
+    [[[a * n, n - 2]], "Auch beim zweiten Mal kommt der Exponent " + (n - 1) + " nach vorn."],
+    [[[a * n * (n - 1), n - 1]], "Der Exponent wird zweimal um 1 kleiner."],
+    [[[a * n * n, n - 2]], "Beim zweiten Ableiten kommt " + (n - 1) + " nach vorn, nicht noch einmal " + n + "."],
+    [[[a * (2 * n - 1), n - 2]], n + " und " + (n - 1) + " werden multipliziert, nicht addiert."]);
+  if(p.length === 1 && a < 0) fa.push([[[-a * n * (n - 1), n - 2]], SR_H.vz(a * n, n - 1)]);
+  if(p.length === 3) fa.push(
+    [[[2 * a, 1]], "Aus " + srM(srTerm([[2 * a, 1]])) + " wird " + srZahl(2 * a) + "."],
+    [[[2 * a + p[1][0], 0]], "Die Zahl " + srZahl(p[1][0]) + " aus " + srM("f′(x)") + " fällt weg."],
+    [[[a, 0]], "Der Faktor 2 aus " + srM("f′(x)") + " bleibt erhalten."], [[], "Aus " + srM(srTerm([[2 * a, 1]])) + " wird " + srZahl(2 * a) + ", nicht 0."]);
+  if(p.length === 2) fa.push(
+    [[dd[0]], "Aus " + srM(srTerm([d[1]])) + " wird " + srZahl(dd[1][0]) + ", das fällt nicht weg."],
+    [[dd[0], d[1]], "Auch " + srM(srTerm([d[1]])) + " wird noch einmal abgeleitet."],
+    [[d[0], dd[1]], "Auch " + srM(srTerm([d[0]])) + " wird noch einmal abgeleitet."],
+    [[dd[0], [-dd[1][0], 0]], SR_H.vz(d[1][0], 1)], [[[d[0][0], 1], dd[1]], "Auch beim zweiten Mal kommt der Exponent 2 nach vorn."],
+    [[[dd[0][0], 2], dd[1]], "Auch beim zweiten Mal wird der Exponent um 1 kleiner."]);
+  return srAufgabe({ auftrag:"Zweite Ableitung", p:p, sucht:"f″(x)", r:dd, falsch:fa,
+    s:srM("f′(x) = " + srTerm(d)) + ", also " + srM("f″(x) = " + srTerm(dd)) + "." });
+}
+
+function srNegativ(){
+  var n = -srZufall(1, 6), a = srAus([1, 1, 1, 2, 3, 4, 5, -1, -2, -3]);
+  var vz = srZahl(a) + " · " + srKlammer(n) + " = " + srZahl(a * n) + ", auf das Vorzeichen achten.";
+  return srAufgabe({ auftrag:"Ableitung", p:[[a, n]], sucht:"f′(x)", r:[[a * n, n - 1]], s:srRechnung(a, n), falsch:[
+    [[[a * n, n + 1]], SR_H.klein(n)], [[[-a * n, n - 1]], vz], [[[-a * n, n + 1]], srRechnung(a, n)],
+    [[[a * n, n]], SR_H.klein(n)], [[[a, n - 1]], SR_H.vorn(n)], [[[a * (n - 1), n - 1]], "Nach vorn kommt der alte Exponent " + srZahl(n) + ", nicht der neue."]
+  ] });
+}
+
+/* Schreibweisen wie im Skript Differenzialrechnung der E-Phase. Negative
+   Exponenten stehen dort als Spezialfall, in der Checkliste nicht. */
+var SRE_ABLEITEN = {
+  kurz:"ableiten", fach:"Mathematik", stufe:"E", titel:"Ableiten",
+  unter:"Ganzrationale Funktionen im Kopf ableiten", standard:31,
+  bereiche:[
+    {name:"Potenzregel", neu:srPotenz},
+    {name:"Faktorregel", neu:srFaktor},
+    {name:"Summenregel", neu:srSumme},
+    {name:"Ableitung an einer Stelle", neu:srStelle},
+    {name:"Zweite Ableitung", neu:srZweite},
+    {name:"Negative Exponenten", neu:srNegativ}
+  ]
+};
+
+var SR_SAETZE = [SRE_ABLEITEN];
+
+
+/* -----------------------------------------------------------------------
+   SPEEDRECHNEN: Zustand
+   srstate wird gespeichert, srlauf gilt nur fuer den Moment.
+   phase: bereit (Start, Pause, nach dem Neuladen), zaehl, frage, loesung, ende
+   wahl[s]     Stelle der angetippten Antwort in aufgabe.a (0 = richtig), -1 = keine
+   ordnung[s]  Reihenfolge der vier Antworten auf der Seite s
+   ----------------------------------------------------------------------- */
+
+var SR_KEY = "speed_v1";
+var SR_SITZUNG = "speed_sitzung";   /* sessionStorage: Neuladen statt neuer Scan */
+var SR_SCHUTZ = 400;    /* ms nach dem Erscheinen, in denen Tipps nicht zaehlen */
+var SR_FENSTER = 40;    /* ms warten, ob die andere Seite fast gleichzeitig tippt */
+var SR_GLEICH = 25;     /* ms Unterschied, die das Tablet nicht sicher misst */
+var SR_KURZ = 2000, SR_LANG = 5000, SR_TAKT = 800;
+var SR_NAMEN = ["Blau", "Orange"];
+var SR_ZEICHEN = ['<circle cx="12" cy="12" r="9"/>', '<path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/>'];
+var SR_ZIELE = ["p5", "p10", "p15", "a10", "a15", "a20"], SR_ZEITEN = [15, 30, 60, 0];
+
+var srstate = { satz:0, maske:0, ziel:"p10", zeit:30, punkte:[0, 0], nr:0, fehler:[[], []],
+                aufgabe:null, ordnung:null, wahl:[-1, -1], skip:[false, false], rest:0 };
+var srlauf = { phase:"", uhr:null, fenster:null, grenze:null, ab:0, bis:0, t:[0, 0], bereit:[false, false],
+               raus:[false, false], blatt:[0, 0], titel:"", neu:null, winkel:null, dreh:0, zuletzt:[], beutel:[], stapel:{} };
+
+function srSatz(){ return SR_SAETZE[srstate.satz]; }
+function srAlle(s){ return Math.pow(2, s.bereiche.length) - 1; }
+function srMaske(s, m){ m = m & srAlle(s); return m || s.standard || srAlle(s); }
+function srIndex(kurz){
+  for(var i = 0; i < SR_SAETZE.length; i++) if(SR_SAETZE[i].kurz === kurz) return i;
+  return -1;
+}
+function srZeichen(p, g){
+  return '<svg viewBox="0 0 24 24" width="' + g + '" height="' + g + '" fill="currentColor" aria-hidden="true">' + SR_ZEICHEN[p] + '</svg>';
+}
+function srZielZahl(){ return +srstate.ziel.slice(1); }
+function srFertig(){
+  return srstate.ziel.charAt(0) === "p" ? Math.max(srstate.punkte[0], srstate.punkte[1]) >= srZielZahl() :
+    !srstate.aufgabe && srstate.nr >= srZielZahl();
+}
+function srZielText(){ return srstate.ziel.charAt(0) === "p" ? "Wer zuerst " + srZielZahl() + " Punkte hat, gewinnt" : srZielZahl() + " Aufgaben"; }
+
+function srSave(){
+  try{
+    if(srFertig()){ localStorage.removeItem(SR_KEY); return; }
+    var s = srstate;
+    localStorage.setItem(SR_KEY, JSON.stringify({
+      satz:srSatz().kurz, maske:s.maske, ziel:s.ziel, zeit:s.zeit, punkte:s.punkte, nr:s.nr, fehler:s.fehler,
+      aufgabe:s.aufgabe, ordnung:s.ordnung, wahl:s.wahl, rest:s.rest
+    }));
+    sessionStorage.setItem(SR_SITZUNG, "1");
+  }catch(err){}
+}
+/* Eine Partie ohne eine einzige Aufgabe gilt nicht als angefangen, ein
+   beschaedigter Stand auch nicht: Er liesse das Brett leer stehen. */
+function srLoad(){
+  function ganz(x, von, bis){ return typeof x === "number" && x % 1 === 0 && x >= von && x <= bis; }
+  function zwei(x, ok){ return Array.isArray(x) && x.length === 2 && ok(x[0]) && ok(x[1]); }
+  try{
+    var s = JSON.parse(localStorage.getItem(SR_KEY) || "null"), a = s.aufgabe;
+    return srIndex(s.satz) >= 0 && SR_ZIELE.indexOf(s.ziel) >= 0 && SR_ZEITEN.indexOf(s.zeit) >= 0 && ganz(s.nr, 1, 1e6) &&
+      zwei(s.punkte, function(x){ return ganz(x, 0, 99); }) &&
+      zwei(s.fehler, function(x){ return Array.isArray(x) && x.every(function(y){ return y && y.q && y.r; }); }) &&
+      (!a || (a.q && a.s && Array.isArray(a.a) && a.a.length === 4 && typeof s.rest === "number" &&
+        zwei(s.wahl, function(x){ return ganz(x, -1, 3); }) &&
+        zwei(s.ordnung, function(x){ return x.slice().sort().join("") === "0123"; }))) ? s : null;
+  }catch(err){ return null; }
+}
+function srVergessen(){ try{ localStorage.removeItem(SR_KEY); }catch(err){} }
+function srStandText(s){ return "Blau " + s.punkte[0] + " : " + s.punkte[1] + " Orange"; }
+
+
+/* -----------------------------------------------------------------------
+   SPEEDRECHNEN: Ablauf
+   ----------------------------------------------------------------------- */
+
+/* Bereiche reihum in zufaelliger Folge, keine Aufgabe doppelt innerhalb
+   der letzten zehn. */
+function srZiehen(){
+  var b = srSatz().bereiche, i, k, a = null, neu;
+  if(!srlauf.beutel.length){
+    for(i = 0; i < b.length; i++) if((srstate.maske >> i) & 1) srlauf.beutel.push(i);
+    qMischen(srlauf.beutel);
+  }
+  i = srlauf.beutel.pop();
+  if(b[i].fragen){
+    if(!srlauf.stapel[i] || !srlauf.stapel[i].length) srlauf.stapel[i] = qMischen(b[i].fragen.map(function(x, n){ return n; }));
+    return b[i].fragen[srlauf.stapel[i].pop()];
+  }
+  for(k = 0; k < 200; k++){
+    neu = b[i].neu();
+    if(neu){ a = neu; if(srlauf.zuletzt.indexOf(a.q) < 0) break; }
+  }
+  srlauf.zuletzt.push(a.q);
+  if(srlauf.zuletzt.length > 10) srlauf.zuletzt.shift();
+  return a;
+}
+
+function srPhase(p){
+  var b = el("srZeitBalken");
+  clearTimeout(srlauf.uhr); clearTimeout(srlauf.fenster); clearTimeout(srlauf.grenze);
+  b.style.transition = "none"; b.style.width = "0";
+  srlauf.fenster = null;
+  srlauf.phase = p; srlauf.bereit = [false, false]; srlauf.raus = [false, false];
+}
+
+function srNeu(){
+  srstate.punkte = [0, 0]; srstate.nr = 0; srstate.fehler = [[], []]; srstate.aufgabe = null;
+  srlauf.beutel = []; srlauf.stapel = {}; srlauf.blatt = [0, 0]; srlauf.neu = null;
+  srVergessen();
+  srZeigen("Speedrechnen");
+}
+/* neu: Funktion fuer den Knopf "Neue Partie", wenn ein anderer Link
+   gescannt wurde als der zur liegen gebliebenen Partie. */
+function srFortsetzen(s, neu){
+  srstate.satz = srIndex(s.satz);
+  ["ziel", "zeit", "punkte", "nr", "fehler", "aufgabe", "ordnung", "wahl", "rest"].forEach(function(k){ srstate[k] = s[k]; });
+  srstate.maske = srMaske(srSatz(), s.maske);
+  srlauf.beutel = []; srlauf.stapel = {}; srlauf.blatt = [0, 0]; srlauf.neu = neu || null;
+  if(!neu) srSave();
+  srZeigen("Angefangene Partie");
+}
+function srZeigen(titel){
+  srHash(srCode());
+  srKopf();
+  if(el("srGame").style.display === "none") srlauf.winkel = null;   /* bei "Nochmal" sitzen beide schon */
+  zeigeSeite("srGame");
+  srLage();
+  srBereit(titel);
+}
+function srBereit(titel){
+  srPhase("bereit");
+  srlauf.titel = titel;
+  srRender();
+}
+function srZaehlen(){
+  srPhase("zaehl");
+  srlauf.zahl = 3;
+  srRender();
+  srlauf.uhr = setTimeout(function takt(){
+    if(!--srlauf.zahl){ srFrage(); return; }
+    srRender();
+    srlauf.uhr = setTimeout(takt, SR_TAKT);
+  }, SR_TAKT);
+}
+
+function srFrage(){
+  if(document.hidden){ srBereit("Pause"); return; }   /* nicht im Hintergrund weiterspielen */
+  srPhase("frage");
+  if(!srstate.aufgabe){
+    srstate.aufgabe = srZiehen();
+    srstate.ordnung = [qMischen([0, 1, 2, 3]), qMischen([0, 1, 2, 3])];
+    srstate.wahl = [-1, -1];
+    srstate.rest = srstate.zeit * 1000;
+    srstate.nr++;
+  }
+  srstate.skip = [false, false];
+  srSave();
+  srRender();
+  srlauf.ab = performance.now() + SR_SCHUTZ;
+  if(srstate.zeit){
+    var b = el("srZeitBalken"), rest = Math.max(1000, srstate.rest);
+    srlauf.bis = performance.now() + rest;
+    srlauf.grenze = setTimeout(function(){ if(!srlauf.fenster) srAufloesen(); }, rest);
+    b.style.width = rest / srstate.zeit / 10 + "%";
+    b.getBoundingClientRect();
+    b.style.transition = "width " + rest + "ms linear"; b.style.width = "0";
+  }
+  srPruefen();   /* Neuladen zwischen Tipp und Aufloesung: sonst bliebe die Aufgabe stehen */
+}
+
+/* t ist der Zeitstempel des Tipps, nicht der Verarbeitung. Entschieden wird
+   erst nach SR_FENSTER, damit die Reihenfolge der Ereignisse nichts ausmacht. */
+function srTipp(s, i, t){
+  if(srlauf.phase !== "frage" || srstate.wahl[s] >= 0 || t < srlauf.ab) return;
+  srstate.wahl[s] = i; srlauf.t[s] = t;
+  if(i) srSave();
+  srPruefen();
+}
+/* Ueberspringen ist nur ein Vorschlag: Wer ihn macht, darf weiter antworten. */
+function srSkip(s){
+  if(srstate.wahl[s] >= 0) return;
+  srstate.skip[s] = !srstate.skip[s];
+  srPruefen();
+}
+function srPruefen(){
+  var w = srstate.wahl, k = srstate.skip;
+  srMarken(0); srMarken(1);
+  if(!srlauf.fenster && (w[0] === 0 || w[1] === 0 || ((w[0] > 0 || k[0]) && (w[1] > 0 || k[1]))))
+    srlauf.fenster = setTimeout(srAufloesen, SR_FENSTER);
+}
+
+function srAufloesen(){
+  var a = srstate.aufgabe, w = srstate.wahl, t = srlauf.t, r = [w[0] === 0, w[1] === 0], s, lang;
+  srPhase("loesung");
+  if(r[0] && r[1] && Math.abs(t[0] - t[1]) > SR_GLEICH) r[t[0] < t[1] ? 1 : 0] = false;
+  for(s = 0; s < 2; s++){
+    if(r[s]) srstate.punkte[s]++;
+    if(w[s] > 0) srstate.fehler[s].push({ q:a.q, r:a.a[0], f:a.a[w[s]], w:(a.w && a.w[w[s]]) || a.s });
+    else if(!r[0] && !r[1]) srstate.fehler[s].push({ q:a.q, r:a.a[0], f:"", w:a.s });
+  }
+  lang = w[0] > 0 || w[1] > 0 || !(r[0] || r[1]);
+  srlauf.loesung = { a:a, r:r };
+  srMarken(0); srMarken(1);
+  srstate.aufgabe = null;
+  srSave();
+  srlauf.uhr = setTimeout(srWeiter, lang ? SR_LANG : SR_KURZ);
+}
+function srWeiter(){
+  if(!srFertig()){ srFrage(); return; }
+  srPhase("ende");
+  srRender();
+}
+
+/* Pause verdeckt die Aufgabe. Sperren und Restzeit bleiben. */
+function srPause(){
+  if(["zaehl", "frage", "loesung"].indexOf(srlauf.phase) < 0 || srlauf.fenster) return;
+  if(srlauf.phase === "loesung" && srFertig()){ srWeiter(); return; }
+  if(srlauf.phase === "frage" && srstate.zeit) srstate.rest = srlauf.bis - performance.now();
+  srSave();
+  srBereit("Pause");
+}
+
+function srCode(){ return "#speed=" + srSatz().kurz + "-" + srstate.ziel + "-z" + srstate.zeit + "-b" + srstate.maske; }
+function srHash(h){ try{ history.replaceState(null, "", h || location.pathname + location.search); }catch(err){} }
+
+
+/* -----------------------------------------------------------------------
+   SPEEDRECHNEN: Anzeige
+   ----------------------------------------------------------------------- */
+
+/* Das Brett bleibt am Tablet fest, auch wenn sich die Anzeige beim Anheben
+   mitdreht. Sonst saessen Blau und Orange ploetzlich vertauscht. */
+function srLage(){
+  var g = el("srGame"), b = el("srBrett"), W = g.clientWidth, H = g.clientHeight, quer = W >= H;
+  if(!W) return;
+  var so = window.screen && screen.orientation, win = so && typeof so.angle === "number" ? so.angle : (window.orientation || 0);
+  if(srlauf.winkel === null){ srlauf.winkel = win; srlauf.dreh = quer ? 0 : 90; }
+  var d = (srlauf.dreh + srlauf.winkel - win + 720) % 360;
+  if((d % 180 === 0) !== quer) d = quer ? 0 : 90;
+  var lang = Math.max(W, H), kurz = Math.min(W, H);
+  b.style.width = lang + "px"; b.style.height = kurz + "px";
+  b.style.transform = "translate(-50%, -50%) rotate(" + d + "deg)";
+  b.className = kurz < 600 ? "sr-klein" : "";
+}
+
+/* Groesste Schrift, mit der alle Kaesten ihren Inhalt fassen. */
+function srPassend(boxen, max, min){
+  boxen = Array.prototype.slice.call(boxen);
+  for(var g = max; g >= min; g -= 2){
+    boxen.forEach(function(b){ b.style.fontSize = g + "px"; });
+    if(boxen.every(function(b){
+      var i = b.firstElementChild;
+      return i.scrollWidth <= i.clientWidth + 1 && i.offsetHeight <= b.clientHeight;
+    })) return;
+  }
+}
+function srZeilePassend(z, max, min){
+  for(var g = max; g >= min; g--){
+    z.style.fontSize = g + "px";
+    if(z.scrollWidth <= z.clientWidth) return;
+  }
+}
+
+function srStand(s){
+  function p(i){
+    var n = '<b>' + srstate.punkte[i] + '</b>', wer = [srZeichen(i, 22), SR_NAMEN[i]];
+    return '<span class="sr-p' + i + '">' + (i === s ? wer[0] + wer[1] + n : n + wer[1] + wer[0]) + '</span>';
+  }
+  return p(s) + ":" + p(1 - s);
+}
+function srKnopf(art, s, text, klasse, mehr){
+  return '<button type="button" class="sr-btn ' + (klasse || "") + '" data-sr="' + art + '-' + s + '"' + (mehr || "") + '>' + text + '</button>';
+}
+function srBereitKnopf(s, text){
+  return srlauf.bereit[s] ? srKnopf("bereit", s, "Warte auf " + SR_NAMEN[1 - s]) : srKnopf("bereit", s, text, "voll");
+}
+
+function srRender(){
+  el("srPauseBtn").style.visibility = ["zaehl", "frage", "loesung"].indexOf(srlauf.phase) < 0 ? "hidden" : "visible";
+  srSeite(0); srSeite(1);
+  if(srlauf.phase === "frage"){
+    srPassend(document.querySelectorAll("#srGame .sr-q"), 52, 16);
+    srPassend(document.querySelectorAll("#srGame .sr-a"), 42, 14);
+  }
+}
+
+function srFrageHtml(s){
+  var a = srstate.aufgabe;
+  return '<div class="sr-kopf"><div class="sr-stand" id="srStand' + s + '"></div><div>Aufgabe ' + srstate.nr +
+      (srstate.ziel.charAt(0) === "a" ? " von " + srZielZahl() : ", bis " + srZielZahl() + " Punkte") + '</div>' +
+      '<button type="button" class="sr-skip" id="srSkip' + s + '" data-sr="skip-' + s + '">Überspringen</button></div>' +
+    '<div class="sr-aufgabe"><div class="sr-zeile" id="srZeile' + s + '"></div><div class="sr-q"><div>' + a.q + '</div></div></div>' +
+    '<div class="sr-antworten" id="srAnt' + s + '">' + srstate.ordnung[s].map(function(i){
+      return '<button type="button" class="sr-a" data-sr="a-' + s + '-' + i + '"><div>' + a.a[i] + '</div>' +
+        '<span class="sr-x">' + ic("cross", 28) + '</span><span class="sr-ok">' + ic("check", 28) + '</span></button>';
+    }).join("") + '</div>';
+}
+function srBereitHtml(s){
+  return '<div class="sr-menue">' + (srlauf.raus[s] ?
+    '<h2>Partie verlassen?</h2><p>Der Stand bleibt auf diesem Gerät gespeichert.</p>' +
+    '<div class="sr-knoepfe">' + srKnopf("ja", s, "Ja, verlassen") + srKnopf("nein", s, "Nein", "leise") + '</div>' :
+    '<h2>' + srlauf.titel + '</h2>' +
+    (srstate.nr ? '<div class="sr-stand">' + srStand(s) + '</div>' :
+      '<p>' + srSatz().titel + '. ' + srZielText() + '.</p><p>Den Punkt bekommt, wer zuerst die richtige Antwort antippt.</p>') +
+    '<div class="sr-knoepfe">' + srBereitKnopf(s, srlauf.neu ? "Fortsetzen" : "Bereit") +
+      (srlauf.neu ? srKnopf("neu", s, "Neue Partie") : srKnopf("raus", s, "Verlassen", "leise")) + '</div>') + '</div>';
+}
+function srEndeHtml(s){
+  var x = srstate.punkte, g = x[0] === x[1] ? -1 : x[0] > x[1] ? 0 : 1;
+  var f = srstate.fehler[s], n = Math.ceil(f.length / 3), b = srlauf.blatt[s];
+  return '<div class="sr-ende"><div class="sr-menue">' +
+      '<h2 class="' + (g < 0 ? "sr-neutral" : "sr-p" + g) + '">' + (g < 0 ? "Unentschieden" : SR_NAMEN[g] + " gewinnt") + '</h2>' +
+      '<div class="sr-stand">' + srStand(s) + '</div><div class="sr-knoepfe">' + (srlauf.raus[s] ?
+        srKnopf("ja", s, "Ja, beenden") + srKnopf("nein", s, "Nein", "leise") :
+        srBereitKnopf(s, "Nochmal") + srKnopf("raus", s, "Andere Einstellungen", "leise")) + '</div></div>' +
+    '<div class="sr-lesen"><div class="sr-lesekopf"><span>' + (f.length ? "Zum Nachlesen (" + f.length + ")" : "Nichts zum Nachlesen") + '</span>' +
+      (n > 1 ? '<div class="sr-knoepfe">' + srKnopf("vor", s, ic("left", 24), "leise", ' aria-label="Zurück"' + (b ? "" : " disabled")) +
+        '<span>' + (b + 1) + ' / ' + n + '</span>' +
+        srKnopf("nach", s, ic("right", 24), "leise", ' aria-label="Weiter"' + (b < n - 1 ? "" : " disabled")) + '</div>' : "") +
+    '</div><div class="sr-liste">' + (f.length ? "" : "<div>Du hast keine Aufgabe falsch beantwortet, und keine blieb ungelöst.</div>") +
+      f.slice(3 * b, 3 * b + 3).map(function(y){
+        return '<div><div class="sr-l1">' + y.q + '<em class="sr-ja">richtig: ' + y.r + '</em>' +
+          (y.f ? '<em class="sr-nein">nicht ' + y.f + '</em>' : '<em>ungelöst</em>') + '</div><div class="sr-l2">' + y.w + '</div></div>';
+      }).join("") + '</div></div></div>';
+}
+
+function srSeite(s){
+  var p = srlauf.phase, box = el("srSeite" + s);
+  box.innerHTML = p === "frage" ? srFrageHtml(s) : p === "bereit" ? srBereitHtml(s) : p === "ende" ? srEndeHtml(s) :
+    p === "zaehl" ? '<div class="sr-menue"><div class="sr-zahl">' + srlauf.zahl + '</div></div>' : "";
+  if(p === "frage") srMarken(s);
+  if(p === "ende") Array.prototype.forEach.call(box.querySelectorAll(".sr-l1, .sr-l2"), function(z){
+    srZeilePassend(z, z.className === "sr-l1" ? 22 : 17, 12);
+  });
+}
+
+/* Aendert nur Klassen und Texte. Wuerde der angetippte Knopf hier ersetzt,
+   liefe sein touchstart ins Leere und das iPad duerfte zoomen. */
+function srMarken(s){
+  var l = srlauf.phase === "loesung" ? srlauf.loesung : null, a = l ? l.a : srstate.aufgabe;
+  var ich = srstate.wahl[s], du = srstate.wahl[1 - s], er = SR_NAMEN[1 - s], zeile = a.auftrag || "", skip = el("srSkip" + s);
+  if(l){
+    zeile = l.r[0] && l.r[1] ? '<b>Gleichzeitig, Punkt für beide.</b> ' :
+      l.r[0] || l.r[1] ? '<b class="sr-p' + (l.r[0] ? 0 : 1) + '">Punkt für ' + SR_NAMEN[l.r[0] ? 0 : 1] + '.</b> ' : '<b>Kein Punkt.</b> ';
+    zeile += ich > 0 && a.w && a.w[ich] ? a.w[ich] : a.s;
+  }
+  else if(ich > 0) zeile = "<b>Falsch.</b> " + er + " darf noch antworten.";
+  else if(ich < 0 && du > 0) zeile += " · <b>" + er + " lag falsch, du darfst noch antworten.</b>";
+  else if(ich < 0 && srstate.skip[s]) zeile += " · Du darfst weiter antworten, bis auch " + er + " überspringt.";
+  else if(ich < 0 && srstate.skip[1 - s]) zeile += " · <b>" + er + " will überspringen.</b>";
+  el("srZeile" + s).innerHTML = zeile;
+  srZeilePassend(el("srZeile" + s), 20, 12);
+  el("srStand" + s).innerHTML = srStand(s);
+  skip.className = "sr-skip" + (srstate.skip[s] ? " an" : "");
+  skip.style.visibility = l || ich >= 0 ? "hidden" : "visible";
+  el("srAnt" + s).className = "sr-antworten" + (l || ich > 0 ? " sr-zu" : "");
+  Array.prototype.forEach.call(el("srAnt" + s).children, function(b, k){
+    var i = srstate.ordnung[s][k];
+    b.className = "sr-a" + (l && i === 0 ? " richtig" : ich === i ? (i ? " falsch" : " tipp") : "");
+  });
+}
+
+
+/* -----------------------------------------------------------------------
+   SPEEDRECHNEN: Vorbereitung
+   ----------------------------------------------------------------------- */
+
+function srKopf(){
+  el("kopfUnter").textContent = fTitelLang(srSatz());
+  document.title = "Speedrechnen – " + fTitelLang(srSatz());
+}
+function srSaetzeDer(fach, stufe){
+  var idx = [];
+  SR_SAETZE.forEach(function(s, i){ if(fFach(s) === fach && (!stufe || s.stufe === stufe)) idx.push(i); });
+  return idx;
+}
+function srWaehle(i){ srstate.satz = i; srstate.maske = srMaske(SR_SAETZE[i], 0); }
+
+/* Selbstkontrolle: feste Fragen alle, Generatoren mit je 100 Proben. */
+function srSatzInfoText(){
+  var s = srSatz(), kaputt = 0;
+  function pruef(a){
+    var da = {};
+    if(!a || !a.q || !a.s || !a.a || a.a.length !== 4 || (a.w && a.w.length !== 4)){ kaputt++; return; }
+    a.a.forEach(function(x){ da[x] = 1; });
+    if(Object.keys(da).length !== 4) kaputt++;
+  }
+  s.bereiche.forEach(function(b){
+    var a, i, k;
+    if(b.fragen) b.fragen.forEach(pruef);
+    else for(i = 0; i < 100; i++){ for(a = null, k = 0; !a && k < 200; k++) a = b.neu(); pruef(a); }
+  });
+  el("srSatzInfo").textContent = s.unter + " · " + s.bereiche.length + " Bereiche" +
+    (kaputt ? " · Achtung: " + kaputt + " Aufgabe(n) ohne vier verschiedene Antworten oder ohne Begründung" : "");
+}
+
+function srOptionen(id, werte, name, aktiv){
+  el(id).innerHTML = "";
+  werte.forEach(function(w){
+    var o = document.createElement("option");
+    o.value = w; o.textContent = name(w);
+    el(id).appendChild(o);
+  });
+  el(id).value = aktiv;
+}
+function srSetupFuellen(){
+  var s = srSatz(), faecher = [], stufen = [], alt = srLoad();
+  srstate.maske = srMaske(s, srstate.maske);
+  SR_SAETZE.forEach(function(x){
+    if(faecher.indexOf(fFach(x)) < 0) faecher.push(fFach(x));
+    if(fFach(x) === fFach(s) && stufen.indexOf(x.stufe) < 0) stufen.push(x.stufe);
+  });
+  stufen.sort(function(a, b){ return fStufeRang(a) - fStufeRang(b); });
+  srOptionen("srFachSel", faecher.sort(), String, fFach(s));
+  srOptionen("srStufeSel", stufen, fStufeName, s.stufe);
+  srOptionen("srSatzSel", srSaetzeDer(fFach(s), s.stufe), function(i){ return SR_SAETZE[i].titel; }, srstate.satz);
+  srSatzInfoText();
+  el("srBereiche").innerHTML = '<span class="label">Was hatte die Klasse schon?</span>' + s.bereiche.map(function(b, i){
+    var an = (srstate.maske >> i) & 1;
+    return '<label class="qbereich' + (an ? " an" : "") + '"><input type="checkbox" data-b="' + i + '"' + (an ? " checked" : "") + '>' +
+      '<span class="qbereich-name">' + b.name + '</span><span class="qbereich-n">' +
+      (b.fragen ? b.fragen.length + " Fragen" : "immer neue Zahlen") + '</span></label>';
+  }).join("");
+  el("srZiel").value = srstate.ziel; el("srZeit").value = srstate.zeit;
+  el("srResume").style.display = alt ? "block" : "none";
+  if(alt) el("srResumeInfo").textContent = SR_SAETZE[srIndex(alt.satz)].titel + ", " + srStandText(alt) + ".";
+  srLinkZeigen();
+  srKopf();
+}
+function srLinkZeigen(){
+  var n = srZielZahl() * (srstate.ziel.charAt(0) === "p" ? 1.5 : 1), link = qBasisUrl() + srCode();
+  el("srSchaetzung").textContent = "Geschätzt " + Math.max(2, Math.round(n * 13 / 60)) + " Minuten.";
+  el("srQr").innerHTML = qrSvg(link, "QR-Code zum Speedrechnen");
+  el("srLink").textContent = link;
+}
+function srZumSetup(){
+  srPhase("");
+  srHash("");
+  srSetupFuellen();
+  zeigeSeite("srSetup");
+}
+
+/* #speed=KURZ-ZIEL-zSEKUNDEN-bMASKE, z. B. #speed=ableiten-p10-z30-b31. Alles nach
+   KURZ darf fehlen. Liefert true, wenn der Link zum Speedrechnen gehoert. */
+function srHashStart(){
+  if(location.hash.indexOf("#speed") !== 0) return false;
+  var t = location.hash.slice(7).toLowerCase().split("-"), i = srIndex(t[0]), alt = srLoad(), reload = false, ziel = "p10", zeit = 30, maske = 0;
+  if(i < 0){ srZumSetup(); return true; }
+  t.slice(1).forEach(function(x){
+    if(SR_ZIELE.indexOf(x) >= 0) ziel = x;
+    if(/^z\d+$/.test(x) && SR_ZEITEN.indexOf(+x.slice(1)) >= 0) zeit = +x.slice(1);
+    if(/^b\d+$/.test(x)) maske = +x.slice(1);
+  });
+  maske = srMaske(SR_SAETZE[i], maske);
+  function neu(){
+    srstate.satz = i; srstate.ziel = ziel; srstate.zeit = zeit; srstate.maske = maske;
+    srNeu();
+  }
+  if(!alt){ neu(); return true; }
+  try{ reload = sessionStorage.getItem(SR_SITZUNG) === "1"; }catch(err){}
+  reload = reload && alt.satz === SR_SAETZE[i].kurz && alt.ziel === ziel && alt.zeit === zeit && alt.maske === maske;
+  srFortsetzen(alt, reload ? null : neu);
+  return true;
+}
+
+
+/* -----------------------------------------------------------------------
+   SPEEDRECHNEN: Bedienung
+   Gewertet wird pointerdown jedes Fingers, auch wenn andere Finger auf dem
+   Glas liegen (nicht auf isPrimary pruefen). Alles ausser den Antworten
+   laeuft 60 ms spaeter: Erst muss das touchstart desselben Tipps hier
+   abgefangen sein, sonst reicht das iPad einen click an die naechste
+   Ansicht durch.
+   ----------------------------------------------------------------------- */
+
+el("srStartBtn").innerHTML = ic("play") + "Auf diesem Gerät spielen";
+el("srPauseBtn").innerHTML = ic("pause", 28);
+
+function srAktion(knopf, t){
+  var d = knopf.getAttribute("data-sr").split("-"), art = d[0], s = +d[1], phase = srlauf.phase;
+  if(art === "a"){ srTipp(s, +d[2], t); return; }
+  if(knopf.disabled) return;
+  setTimeout(function(){
+    if(phase !== srlauf.phase) return;
+    if(art === "pause") srPause();
+    else if(art === "skip") srSkip(s);
+    else if(art === "neu") srlauf.neu();
+    else if(art === "ja") srZumSetup();
+    else if(art === "bereit"){
+      srlauf.bereit[s] = true;
+      if(!srlauf.bereit[1 - s]){ srSeite(s); return; }
+      if(phase === "ende") srNeu();
+      srlauf.neu = null;
+      srZaehlen();
+    }
+    else {
+      srlauf.raus[s] = art === "raus";
+      srlauf.bereit[s] = false;
+      if(art === "vor") srlauf.blatt[s]--;
+      if(art === "nach") srlauf.blatt[s]++;
+      srSeite(s);
+    }
+  }, 60);
+}
+
+(function(){
+  var g = el("srGame");
+  function knopf(e){ return e.target.closest ? e.target.closest("[data-sr]") : null; }
+  function aus(e){ if(e.cancelable) e.preventDefault(); }
+  g.addEventListener("pointerdown", function(e){
+    var k = knopf(e), jetzt = performance.now();
+    if(!k || (e.pointerType === "mouse" && e.button !== 0)) return;
+    srAktion(k, Math.abs(e.timeStamp - jetzt) < 1000 ? e.timeStamp : jetzt);
+  });
+  g.addEventListener("click", function(e){   /* nur Tastatur */
+    var k = knopf(e);
+    if(k && e.detail === 0) srAktion(k, performance.now());
+  });
+  ["touchstart", "touchmove", "touchend", "gesturestart", "dblclick", "contextmenu"].forEach(function(n){
+    g.addEventListener(n, aus, { passive:false });
+  });
+})();
+
+el("srFachSel").addEventListener("change", function(){ srWaehle(srSaetzeDer(el("srFachSel").value)[0]); srSetupFuellen(); });
+el("srStufeSel").addEventListener("change", function(){ srWaehle(srSaetzeDer(el("srFachSel").value, el("srStufeSel").value)[0]); srSetupFuellen(); });
+el("srSatzSel").addEventListener("change", function(){ srWaehle(+el("srSatzSel").value); srSetupFuellen(); });
+el("srZiel").addEventListener("change", function(){ srstate.ziel = el("srZiel").value; srLinkZeigen(); });
+el("srZeit").addEventListener("change", function(){ srstate.zeit = +el("srZeit").value; srLinkZeigen(); });
+el("srBereiche").addEventListener("change", function(e){
+  var neu = srstate.maske ^ (1 << +e.target.getAttribute("data-b"));
+  if(!neu){ e.target.checked = true; return; }   /* mindestens ein Bereich */
+  srstate.maske = neu;
+  e.target.parentNode.className = "qbereich" + (e.target.checked ? " an" : "");
+  srLinkZeigen();
+});
+el("srStartBtn").addEventListener("click", function(){
+  if(!srLoad()){ srNeu(); return; }
+  askConfirm("Neue Partie", "Die angefangene Partie auf diesem Gerät wird verworfen.", srNeu, "Neue Partie");
+});
+el("srResumeBtn").addEventListener("click", function(){ var s = srLoad(); if(s) srFortsetzen(s); });
+el("srVerwerfenBtn").addEventListener("click", function(){ srVergessen(); srSetupFuellen(); });
+
+/* Bei einer halben Drehung aendert sich die Groesse nicht, dann kommt nur
+   orientationchange. */
+["resize", "orientationchange"].forEach(function(n){
+  window.addEventListener(n, function(){
+    if(el("srGame").style.display === "none") return;
+    srLage();
+    if(srlauf.phase !== "loesung") srRender();   /* sonst kommt gleich die naechste Aufgabe */
+  });
+});
+document.addEventListener("visibilitychange", function(){ if(document.hidden) srPause(); });
+
+
+/* -----------------------------------------------------------------------
    STARTSEITE
    Die Spiele stehen in SPIELE. Ein weiteres Spiel braucht dort einen
    Eintrag mit Vorschaubild und Startfunktion, sonst nichts.
@@ -20769,6 +23690,49 @@ function thumbDiagnose(){
   return '<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + s + '</svg>';
 }
 
+function thumbMemory(){
+  /* Acht Karten, zwei davon offen: Ursprungsgerade und Term. */
+  var s = "", i;
+  for(i = 0; i < 8; i++){
+    var x = 14 + (i % 4) * 34, y = 8 + Math.floor(i / 4) * 44, auf = (i === 1 || i === 6);
+    s += '<rect x="' + x + '" y="' + y + '" width="30" height="40" rx="3" fill="' + (auf ? "var(--surface-page)" : "var(--line-2)") +
+      '" stroke="' + (auf ? "var(--mathe)" : "var(--line-3)") + '" stroke-width="' + (auf ? 2 : 1.5) + '"/>';
+  }
+  s += '<path d="M54 16v24h18" fill="none" stroke="var(--fg-4)" stroke-width="1.5"/>' +
+    '<path d="m54 40 14-20" stroke="var(--mathe)" stroke-width="2.5" stroke-linecap="round"/>' +
+    '<text x="97" y="76" text-anchor="middle" font-family="Cambria Math, serif" font-size="12" font-style="italic" fill="var(--fg-2)">q · x</text>';
+  return '<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + s + '</svg>';
+}
+
+ICONS.domino = '<rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M12 7v10M7.2 12h.1M15.5 10h.1M18.3 14h.1"/>';
+function thumbDomino(){
+  /* Drei Steine, der letzte biegt ab; die graue Haelfte ist die Loesung. */
+  var s = "", st = [[8, 20, 0], [64, 20, 0], [92, 48, 1]];
+  st.forEach(function(p, i){
+    var h = p[2];
+    s += '<rect x="' + p[0] + '" y="' + p[1] + '" width="' + (h ? 26 : 54) + '" height="' + (h ? 46 : 26) + '" rx="3" fill="var(--surface-page)" stroke="var(--fg-3)" stroke-width="1.5"/>' +
+      '<rect x="' + (p[0] + 1.5) + '" y="' + (p[1] + 1.5) + '" width="' + (h ? 23 : 25) + '" height="' + (h ? 21 : 23) + '" rx="2" fill="' + (i === 2 ? "var(--mathe)" : "var(--line-2)") + '"/>' +
+      '<rect x="' + (p[0] + (h ? 7 : 33)) + '" y="' + (p[1] + (h ? 33 : 11)) + '" width="' + (h ? 12 : 15) + '" height="4" rx="2" fill="var(--line-3)"/>';
+  });
+  return '<svg viewBox="-17 0 160 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + s + '</svg>';
+}
+
+function thumbSpeed(){
+  /* Tablet mit zwei gespiegelten Haelften, je eine Aufgabe und vier Antworten. */
+  function halb(farbe){
+    var s = '<rect x="18" y="51" width="124" height="43" fill="' + farbe + '" opacity=".16"/>' +
+      '<text x="80" y="66" text-anchor="middle" font-family="Cambria Math, serif" font-size="13" font-style="italic" fill="var(--fg-2)">x³</text>';
+    for(var i = 0; i < 4; i++) s += '<rect x="' + (29 + (i % 2) * 53) + '" y="' + (70 + Math.floor(i / 2) * 11) + '" width="49" height="8.5" rx="2" fill="' +
+      (i === 1 ? farbe : "var(--surface-page)") + '" stroke="' + farbe + '" stroke-width="1.5"/>';
+    return s;
+  }
+  return '<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    '<rect x="16" y="4" width="128" height="92" rx="5" fill="var(--surface-page)"/>' + halb("var(--qa1)") +
+    '<g transform="rotate(180 80 50)">' + halb("var(--qa2)") + '</g>' +
+    '<path d="M18 50h124" stroke="var(--fg-2)" stroke-width="3"/>' +
+    '<rect x="16" y="4" width="128" height="92" rx="5" fill="none" stroke="var(--fg-3)" stroke-width="3"/></svg>';
+}
+
 var SPIELE = [
   {
     id:"jeopardy", name:"Jeopardy", icon:"layers", bild:thumbJeopardy,
@@ -20800,6 +23764,24 @@ var SPIELE = [
     anz:"Für jede Stunde, ohne vorbereitete Sätze",
     badge:function(){ return dgLaden() ? "Offener Raum" : ""; },
     start:function(){ dgSetupFuellen(); dgKopf(); zeigeSeite("diagSetup"); }
+  },
+  {
+    id:"memory", name:"Mathe-Memory", icon:"memory", bild:thumbMemory,
+    text:"Zu zweit an einem Tablet. Karten aufdecken und Paare finden, die fachlich zusammengehören: Begriff und Bedeutung, Graph und Gleichung, falsche Rechnung und Fehler.",
+    badge:function(){ return mmLoad() ? "Angefangene Partie" : ""; },
+    start:function(){ mmSetupFuellen(); zeigeSeite("mmSetup"); }
+  },
+  {
+    id:"domino", name:"Mathe-Domino", icon:"domino", bild:thumbDomino,
+    text:"Zwei Personen an einem Tablet. Die Lösung der offenen Aufgabe steht auf dem nächsten Stein, so wächst die Schlange bis zum Ziel. Gegeneinander oder gemeinsam.",
+    badge:function(){ return dmOffen() ? "Angefangene Partie" : ""; },
+    start:dmSetupZeigen
+  },
+  {
+    id:"speed", name:"Speedrechnen", icon:"duell", bild:thumbSpeed,
+    text:"Eins gegen eins an einem Tablet, das zwischen beiden liegt. Dieselbe Aufgabe, vier Antworten: Wer zuerst richtig tippt, bekommt den Punkt.",
+    badge:function(){ return srLoad() ? "Angefangene Partie" : ""; },
+    start:function(){ srSetupFuellen(); zeigeSeite("srSetup"); }
   }
 ];
 
@@ -20830,8 +23812,11 @@ var ST_FAECHER = [
 ];
 var ST_EINHEIT = {
   jeopardy:["Fragenkatalog", "Fragenkataloge"], bingo:["Aufgabensatz", "Aufgabensätze"],
-  fehlerjagd:["Aufgabensatz", "Aufgabensätze"], quiz:["Fragensatz", "Fragensätze"]
+  fehlerjagd:["Aufgabensatz", "Aufgabensätze"], quiz:["Fragensatz", "Fragensätze"],
+  memory:["Kartensatz", "Kartensätze"],
+  speed:["Aufgabensatz", "Aufgabensätze"]
 };
+ST_EINHEIT.domino = ["Dominosatz", "Dominosätze"];
 var ST_PFEIL = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 var stWahl = null;
 
@@ -20843,6 +23828,9 @@ function stSaetze(spiel, stufe, fach){
   if(spiel === "diagnose") return [0];   /* braucht keine Saetze, passt zu jeder Stunde */
   var liste = spiel === "jeopardy" ? KATALOGE : spiel === "bingo" ? B_SAETZE :
               spiel === "fehlerjagd" ? F_SAETZE : Q_SAETZE;
+  if(spiel === "memory") liste = MM_SAETZE;
+  if(spiel === "domino") liste = DM_SAETZE;
+  if(spiel === "speed") liste = SR_SAETZE;
   var fachName = fach === "physik" ? "Physik" : "Mathematik";
   var idx = [];
   liste.forEach(function(s, i){
@@ -20992,7 +23980,12 @@ function stStarte(sp, stufe, fach){
     if(idx.indexOf(fstate.satz) < 0) fstate.satz = idx[0];
   } else if(sp.id === "quiz"){
     if(idx.indexOf(qstate.satz) < 0) qstate.satz = idx[0];
+  } else if(sp.id === "memory"){
+    if(idx.indexOf(mmstate.satz) < 0) mmstate.satz = idx[0];
+  } else if(sp.id === "speed"){
+    if(idx.indexOf(srstate.satz) < 0) srWaehle(idx[0]);
   }
+  if(sp.id === "domino" && !idx.some(function(i){ return DM_SAETZE[i].id === dmwahl.satz; })) dmwahl.satz = DM_SAETZE[idx[0]].id;
   sp.start();
 }
 
@@ -21027,8 +24020,11 @@ function renderKacheln(stufe, fach){
 
 var SEITEN = ["startseite", "setup", "bingoSetup", "game", "bingoGame",
               "fehlerSetup", "fehlerGame", "quizSetup", "quizGame", "quizHandy",
-              "diagSetup", "diagGame"];
+              "diagSetup", "diagGame",
+              "mmSetup", "mmGame",
+              "srSetup", "srGame"];
 
+SEITEN.push("dominoSetup", "dominoGame");
 function zeigeSeite(name){
   SEITEN.forEach(function(id){
     el(id).style.display = (id === name) ? "block" : "none";
@@ -21037,6 +24033,10 @@ function zeigeSeite(name){
   document.body.classList.toggle("start", name === "startseite");
   document.body.classList.toggle("einstellung",
     ["setup", "bingoSetup", "fehlerSetup", "quizSetup", "diagSetup"].indexOf(name) >= 0);
+  if(name === "mmSetup") document.body.classList.add("einstellung");
+  if(name === "mmGame") document.body.classList.add("handy");
+  if(name === "srSetup") document.body.classList.add("einstellung");
+  if(name === "srGame") document.body.classList.add("handy");
   el("hStartBtn").style.display = (name === "startseite") ? "inline-flex" : "none";
   /* Wer waehrend des Einsammelns die Seite verlaesst, soll keine Kamera
      im Hintergrund laufen lassen. */
@@ -21062,6 +24062,15 @@ function zeigeSeite(name){
     el("kopfTitel").textContent = "Live-Quiz";
   } else if(name === "quizHandy"){
     document.title = "Live-Quiz";
+  } else if(name === "mmSetup"){
+    el("kopfTitel").textContent = "Mathe-Memory";
+  } else if(name === "srSetup"){
+    el("kopfTitel").textContent = "Speedrechnen";
+  }
+  if(name === "dominoSetup" || name === "dominoGame"){
+    document.body.classList.add(name === "dominoSetup" ? "einstellung" : "handy");
+    el("kopfTitel").textContent = "Mathe-Domino";
+    if(name === "dominoGame") document.title = "Mathe-Domino";
   }
   window.scrollTo(0, 0);
 }
@@ -21074,7 +24083,8 @@ el("jZurueckBtn").addEventListener("click", function(){ zeigeSeite("startseite")
 /* Ein Link mit #quiz=CODE oder #solo=CODE kommt vom QR-Code am Beamer:
    direkt zum Tablet. */
 var qStartParam = qHashLesen();
-if(qStartParam) hStart(qStartParam); else zeigeSeite("startseite");
+if(qStartParam) hStart(qStartParam); else if(!mmHashStart() && !srHashStart()) zeigeSeite("startseite");
+dmHashStart();   /* #domino=SATZ.MODUS */
 
 })();
 </script>
