@@ -135,8 +135,8 @@ Jedes Spiel hat seinen **eigenen** Zustand und localStorage-Key:
 | Diagnose (Beamer: Raum oder Runde ohne Server) | `dstate` | `diagnose_v1` |
 | Diagnose (Vorbereitung: Satzanfänge, Skala, Antworten, Server) | `dgwahl` | `diagnose_wahl_v1` |
 | Diagnose (Tablet) | `dtstate` | `diagnose_tablet_v1` |
-| Mathe-Memory | `mmstate` | `memory_v1` (dazu `memory_sitzung` im sessionStorage) |
-| Mathe-Domino | `dmst` | `domino_v1` (auch im sessionStorage) |
+| Memory | `mmstate` | `memory_v1` (dazu `memory_sitzung` im sessionStorage) |
+| Domino | `dmst` | `domino_v1` (auch im sessionStorage) |
 | Speedrechnen | `srstate`, `srlauf` (nur für den Moment) | `speed_v1` (dazu `speed_sitzung` im sessionStorage) |
 
 Die Uhr ist die Ausnahme: `bTimerStart(sek, label, prefix)` steuert seine
@@ -400,7 +400,7 @@ ein Link mit `#diag=` schon beim Laden verbindet.
 Zwei Personen („Blau“ und „Orange“) an einem iPad, ohne Server, Direktstart über
 QR-Code von der Einstellungsseite.
 
-### Mathe-Memory
+### Memory
 
 Landkarte: `MATHE-MEMORY` (Kopfkommentar mit Satz-Aufbau, `mmGraph`, `mmTab`, `MM7_FUNKTIONEN`, `MM_SAETZE`), danach `MATHE-MEMORY: Zustand, Ablauf, Anzeige, Vorbereitung, Bedienung`. Sections `mmSetup` und `mmGame` (füllt den Schirm, `body.handy`). Läuft ohne Internet, zu zweit an einem Tablet.
 
@@ -416,7 +416,21 @@ Landkarte: `MATHE-MEMORY` (Kopfkommentar mit Satz-Aufbau, `mmGraph`, `mmTab`, `M
 
 **Testen.** `index.html#memory=funktionen7-12` öffnen, `localStorage.memory_v1` zeigt in `karten` die Lage (Paar = Wert >> 1).
 
-### Mathe-Domino
+**Helfer.**
+
+Block `MATHE-MEMORY: Bilder und Formeln fuer die Kurssaetze`, direkt hinter `MM7_FUNKTIONEN`.
+
+- `mmBild(svg)`: Rahmen 300 × 210 für freie Zeichnungen (Klasse `mm-bild`). Auf der kleinen Karte ohne Text, Linien mit Klasse `mm-l` dicker. `mmGraph` bleibt für den ersten Quadranten.
+- `mmWeg`, `mmPfeil`, `mmTxt`: Linie, Pfeil mit Spitze, Beschriftung. Farben `MM_ROT`, `MM_BLAU`, `MM_DUNKEL`, `MM_GRAU`.
+- `mmKoord(o)`: Achsenkreuz mit negativen Werten, mehreren Graphen, Punkten, Asymptote (Optionen im Kopfkommentar).
+- `mmF("*a* · sin α")`: Formel mit aufrechtem Text, `*…*` kursiv, `_E` tief. Dazu `mmStrich(M("f′(x)"))` (Abstand vor dem Strich), `mmWurzel`, `mmE` (kein Umbruch), `mmKette` (Energieumwandlung).
+- `mmArten([...])`: fünf Arten mit den festen Kennungen begriff, darst, erkl, verf, fehler und freien Namen. `MM_ARTEN_MA`, `MM_ARTEN_PH`.
+- Formeln brechen nicht um. Lange Gleichungen deshalb in zwei Formeln mit Leerzeichen teilen, sonst wird die kleine Karte unter 11 px klein.
+- Spaltenvektoren und Vektorpfeile: `agV`, `agP` aus dem Live-Quiz, mit eigenen Abständen im Memory-CSS.
+
+Sätze: `vierecke8`, `expo10`, `ekurve`, `vektorenq1`, `energie10`, `newtone`, `magnetq1`, `abiq2`.
+
+### Domino
 
 Zwei Personen an einem Tablet, offline. Sections `dominoSetup` und
 `dominoGame`, Präfix `dm`, Banner `MATHE-DOMINO` (Satz-Aufbau im
@@ -487,6 +501,15 @@ Pages, neue Sätze wirken dort erst nach dem Push.
 - `SEITEN`, `ST_EINHEIT` und die Body-Klassen in `zeigeSeite()` ergänzt das
   Domino mit eigenen Zeilen.
 
+**Helfer.**
+
+- `dmG("B", "12 mT")`: Größe mit Einheit. Auf dem Stein steht der Wert immer in der zweiten Zeile (`.dmzeile`), oben über dem Brett in einer Zeile.
+- `dmU(html)`: Text oder Einheit, bricht nicht um (wie `dmN`, aber ohne Formelsatz).
+- `dmX("70")`: „x = 70°“ für die Winkelkette. `dmLog(basis, zahl)`: Logarithmus mit tiefgestellter Basis. `dmGer(p, u)`: Parameterform p + r · u aus Vektoren mit Pfeil.
+- Vektoren über `agV` und `agP` aus der Analytischen Geometrie; `.agp` hat im Domino Abstand nach oben, damit der Pfeil nicht in die Zeile darüber ragt.
+- Sätze: `dreisatz7`, `winkel8`, `abkuehlung10`, `vektorenq1`, `strom10`, `kapsele`, `spuleq1`, `elektronq2`.
+- Falle: „Cambria Math“ läuft bei kleiner Schrift breiter als in `dmAnteil` gemessen. Lösungen im Formelsatz höchstens etwa 8 Zeichen in einer Zeile.
+
 ### Speedrechnen
 
 Landkarte: `SPEEDRECHNEN` (Kopfkommentar mit Satz-Aufbau, Polynom-Helfer, Generatoren, `SRE_ABLEITEN`, `SR_SAETZE`), danach `SPEEDRECHNEN: Zustand, Ablauf, Anzeige, Vorbereitung, Bedienung`. Sections `srSetup` und `srGame` (füllt den Schirm, `body.handy`). Läuft ohne Internet, zu zweit an einem Tablet, das flach zwischen beiden liegt.
@@ -500,6 +523,24 @@ Landkarte: `SPEEDRECHNEN` (Kopfkommentar mit Satz-Aufbau, Polynom-Helfer, Genera
 **Fallen.** `kurz` nie ändern, `bereiche` nur hinten ergänzen (Maske im Link). In der Wertung nicht auf `isPrimary` prüfen, sonst blockiert ein liegender Finger die andere Person. `srMarken()` darf die Knöpfe nicht ersetzen, und alles außer den Antworten läuft 60 ms verzögert (Grund im Kommentar `Bedienung`). `srLage()` hält das Brett am Gerät fest, wenn sich die Anzeige dreht (bei 180° kommt nur `orientationchange`, kein `resize`); hochkant liegt es um 90° gedreht, einen Hinweis „bitte quer“ gibt es deshalb nicht.
 
 **Testen.** `index.html#speed=ableiten-p5` öffnen; `data-sr="a-SEITE-STELLE"`, Stelle 0 ist die richtige Antwort (Seite 0 Blau, 1 Orange). Tipps in den ersten 400 ms zählen nicht. Nach Änderungen an Generatoren einige tausend Aufgaben ausgeben und unabhängig nachrechnen (z. B. sympy).
+
+**Helfer.**
+
+Acht neue Sätze hinter `SRE_ABLEITEN` in `SR_SAETZE`: `funktionen7`, `terme8`, `exponential10`, `vektoren`, `strom10`, `kraefte`, `magnetfeld`, `abiphysik`.
+
+**Zahlen und Zeichen:** `srD` (Dezimalkomma, Lücke ab 10 000), `srE(zahl, einheit)`, `srSy("F_G")`, `srG("m", "3 kg")` (Angabe „m = 3 kg“), `srGes` (Abstand zwischen Angaben), `srTab` (Wertetabelle 2 × 3), `srBr(z, n)` (Bruch), `srV`/`srPunkt` (Vektor, Punkt), `srLeiter(zu, w)` (SVG: Leiter von vorn, Punkt = Elektronen auf dich zu).
+
+**Antworten ohne verräterische Form:** Alle liefern `null`, wenn zwei Antworten gleich wären; dann wird neu gewürfelt.
+- `srVier`: richtig / Fehler A / Fehler B / beide Fehler. `w[2]` darf fehlen, dann steht dort die Begründung.
+- `srVorz` + `srAusgewogen`: r, −r, f, −f; r ist gleich oft positiv/negativ und größer/kleiner als f.
+- `srWerte` + `srRang`: aus einer Liste typischer Fehler so gewählt, dass die richtige Zahl gleich oft die kleinste, zweite, dritte, größte ist.
+- `srStellen`: vier benachbarte Zehnerpotenzen (Kommafehler).
+
+**Fertige Generatoren:** `srGesetz` (A = B · C, jede Größe gesucht), `srUmrechnen` (Faktor 1000), `srJeDesto` (Gesetze mit Exponent), `srGruppen` (Vierergruppen Begriff/Formel, jede Antwort einmal richtig), `srMix` (würfelt unter Generatoren).
+
+**Anzeige:** Brüche stehen in der einzeiligen Begründung als z/n (CSS), lange Formeln über `srZeilig` mit Doppelpunkt, Einheiten mit „/“ (dritter Parameter von `srGruppen`). `#srGame .m > i:last-child` hat etwas Abstand rechts, sonst klebt das kursive Formelzeichen am nächsten Wort. Einzige Änderung am Spielcode, in `srSeite`: Zeilen der Nachleseliste, die unter 15 px fielen, brechen mit 16 px um statt abgeschnitten zu werden.
+
+**Standard:** `kraefte` ohne Wechselwirkungsprinzip (Maske 31), `magnetfeld` ohne die beiden Induktionsbereiche (Maske 15). Wenn behandelt: im Setup anhaken.
 
 ## Veröffentlichung
 
