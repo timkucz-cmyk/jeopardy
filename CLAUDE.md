@@ -237,6 +237,10 @@ zeichnet das Schrägbild (x₁ nach vorn, Verkürzung ½√2) mit dem Stück der
 Ebene im Kasten [0, box]³, `agBild()` setzt es unter die Frage (`.agdia`),
 `agAuswahl([o1, …, o4])` zeigt vier Bilder A–D (`.agraster`, am Beamer
 nebeneinander, am Tablet 2 × 2) für Antworten „Bild A“ … „Bild D“ mit `fest`.
+Für Ableitungen gibt es `aM()` (direkt über `F7_FUNKTIONEN`, genutzt in `FE_KURVE`
+und `QE_KURVE`): wie `eM()`, dazu Abstand vor dem Ableitungsstrich und hinter
+einem einzelnen Buchstaben am Ende. `eDia({vorn:1, …})` setzt die Achsenzahlen
+mit hellem Rand über die Kurve.
 
 Optional teilt `bereiche` (Liste von Namen) einen Satz in Bereiche, jede Frage
 trägt dann `b` (Index). Am Beamer stehen die Bereiche als Häkchen unter der

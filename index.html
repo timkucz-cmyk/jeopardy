@@ -10431,9 +10431,180 @@ var F8_FLAECHE = {
   ]
 };
 
+/* Wie eM, dazu etwas Abstand zwischen f und dem Ableitungsstrich und hinter
+   einem Buchstaben am Ende, sonst klebt das naechste Wort am kursiven f. */
+function aM(s){
+  return mmStrich(eM(s)).replace(/<i>([A-Za-z])<\/i><\/span>$/, '<i class="mm-strich">$1</i></span>');
+}
+
+/* Funktionen und Dreisatz, Klasse 7 (Training vor der Arbeit im Dezember).
+   Ohne Taschenrechner, "Funktion" statt "Zuordnung", y = ... statt f(x). */
+var F7_FUNKTIONEN = {
+  fach:"Mathematik",
+  stufe:"7",
+  titel:"Funktionen und Dreisatz",
+  unter:"Klasse 7, Funktionsgleichung, proportionale und antiproportionale Funktionen, Graphen, Dreisatz, ohne Taschenrechner",
+  aufgaben:[
+    {
+      auftrag:"Wie lange brauchen 3 Pumpen?",
+      start:"5 gleich starke Pumpen leeren einen Teich in 6 Stunden.",
+      zeilen:["5 Pumpen brauchen 6 h.", "1 Pumpe braucht "+aM("6 : 5 = 1,2")+" h.", "3 Pumpen brauchen "+aM("1,2 · 3 = 3,6")+" h."],
+      fehler:2,
+      art:"Proportional gerechnet, obwohl die Funktion antiproportional ist",
+      richtig:"1 Pumpe braucht "+aM("6 · 5 = 30")+" h.",
+      s:"Eine Pumpe allein braucht länger als fünf zusammen. Richtig: 3 Pumpen brauchen "+aM("30 : 3 = 10")+" h. Zeile 3 ist aus Zeile 2 sauber weitergerechnet."
+    },
+    {
+      auftrag:"Untersuche, ob die Funktion proportional ist.",
+      start:"Wertepaare: (2 | 5), (4 | 7), (6 | 9)",
+      zeilen:["Der "+aM("x")+"-Wert wächst jedes Mal um 2.", "Der "+aM("y")+"-Wert wächst auch jedes Mal um 2.", "Beide wachsen gleich, also ist die Funktion proportional.", "Der Graph geht also durch (0 | 0)."],
+      fehler:3,
+      art:"Gleiche Zunahme mit proportional verwechselt",
+      richtig:"Die Quotienten sind verschieden: "+aM("5 : 2 = 2,5")+" und "+aM("9 : 6 = 1,5")+". Die Funktion ist nicht proportional.",
+      s:"Proportional heißt: Zum Doppelten gehört das Doppelte. Von 2 auf 4 verdoppelt sich "+aM("x")+", aber aus 5 wird 7 und nicht 10."
+    },
+    {
+      auftrag:"Berechne den "+aM("y")+"-Wert für "+aM("x = 6")+".",
+      start:aM("y = 50 − 4 · x"),
+      zeilen:[aM("y = 50 − 4 · 6"), aM("y = 46 · 6"), aM("y = 276")],
+      fehler:2,
+      art:"Punkt vor Strich nicht beachtet",
+      richtig:aM("y = 50 − 24"),
+      s:"Erst "+aM("4 · 6 = 24")+", dann abziehen: "+aM("y = 26")+". Auch ohne Rechnung auffällig: Von 50 wird etwas abgezogen, 276 kann nicht herauskommen."
+    },
+    {
+      auftrag:"Bestimme die Funktionsgleichung und den "+aM("y")+"-Wert für "+aM("x = 12")+".",
+      start:"Wertepaare: (3 | 8), (4 | 6), (6 | 4)",
+      zeilen:[aM("3 · 8 = 24")+", "+aM("4 · 6 = 24")+", "+aM("6 · 4 = 24"), "Alle Produkte sind gleich, die Funktion ist antiproportional.", "Funktionsgleichung: "+aM("y = 24 · x"), "Für "+aM("x = 12")+": "+aM("y = 24 · 12 = 288")],
+      fehler:3,
+      art:"Gleichung einer proportionalen Funktion aufgestellt",
+      richtig:"Funktionsgleichung: "+aM("y = 24 : x"),
+      s:"Aus "+aM("x · y = 24")+" folgt "+aM("y = 24 : x")+". Richtig: "+aM("24 : 12 = 2")+". Probe mit (3 | 8): "+aM("24 : 3 = 8")+" stimmt."
+    },
+    {
+      auftrag:"Bestimme die Funktionsgleichung: Wie viele Quadratmeter "+aM("y")+" schafft man mit "+aM("x")+" Litern Farbe?",
+      start:"4 Liter Wandfarbe reichen für 28 m².",
+      zeilen:["Doppelt so viel Farbe reicht für die doppelte Fläche: proportional.", "Proportionalitätsfaktor: "+aM("q = 4 : 28 = ")+f(1, 7), "Funktionsgleichung: "+aM("y = ")+f(1, 7)+aM(" · x"), "7 Liter reichen also für 1 m²."],
+      fehler:2,
+      art:"Quotient falsch herum gebildet",
+      richtig:"Proportionalitätsfaktor: "+aM("q = 28 : 4 = 7"),
+      s:"Es gilt "+aM("q = y : x")+", also Fläche durch Liter: 1 Liter reicht für 7 m². Richtig: "+aM("y = 7 · x")+". Zeile 4 zeigt, dass etwas nicht stimmen kann."
+    },
+    {
+      auftrag:"Wann kommt die Radfahrerin an?",
+      start:"Sie startet um 14:00 Uhr und fährt immer 15 km in einer Stunde. Ihr Weg ist 36 km lang.",
+      zeilen:["Doppelt so weit dauert doppelt so lange: proportional.", aM("36 : 15 = 2,4")+", sie braucht 2,4 h.", "2,4 h = 2 h 40 min", "Sie kommt um 16:40 Uhr an."],
+      fehler:3,
+      art:"Kommazahl als Minuten gelesen",
+      richtig:"2,4 h = 2 h 24 min",
+      s:"0,4 Stunden sind "+aM("0,4 · 60 = 24")+" Minuten, denn eine Stunde hat 60 Minuten und nicht 100. Sie kommt um 16:24 Uhr an."
+    },
+    {
+      auftrag:"Zeichne den Graphen und lies den "+aM("y")+"-Wert für "+aM("x = 3")+" ab.",
+      start:aM("y = 12 : x"),
+      zeilen:["Punkte berechnen: (1 | 12), (2 | 6), (6 | 2)", "Die Funktion ist antiproportional.", "Ich verbinde (1 | 12) und (6 | 2) mit dem Lineal.", "Bei "+aM("x = 3")+" lese ich auf der Geraden "+aM("y = 8")+" ab."],
+      fehler:3,
+      art:"Hyperbel als Gerade gezeichnet",
+      richtig:"Die Punkte liegen auf einer Hyperbel, ich verbinde sie mit einer gebogenen Linie.",
+      s:"Der Punkt (2 | 6) liegt gar nicht auf der Geraden. Richtig ist "+aM("12 : 3 = 4")+", auf der Hyperbel liegt also (3 | 4)."
+    },
+    {
+      auftrag:"Wie viel Wechselgeld gibt es auf 20 €?",
+      start:"3 kg Kirschen kosten 7,50 €. Gekauft werden 5 kg.",
+      zeilen:["3 kg kosten 7,50 €.", "5 kg sind 2 kg mehr als 3 kg.", "5 kg kosten "+aM("7,50 + 2 = 9,50")+" €.", "Wechselgeld: "+aM("20 − 9,50 = 10,50")+" €"],
+      fehler:3,
+      art:"Auf beiden Seiten dasselbe addiert",
+      richtig:"1 kg kostet "+aM("7,50 : 3 = 2,50")+" €, 5 kg kosten "+aM("2,50 · 5 = 12,50")+" €.",
+      s:"2 kg mehr kosten nicht 2 € mehr, sondern "+aM("2 · 2,50 = 5")+" €. Richtig: 12,50 €, das Wechselgeld ist 7,50 €."
+    }
+  ]
+};
+
+/* Kurvendiskussion, Klasse E (Training vor dem Test im Dezember). */
+var FE_KURVE = {
+  fach:"Mathematik",
+  stufe:"E",
+  titel:"Kurvendiskussion",
+  unter:"Klasse E, Nullstellen, Symmetrie, Monotonie, Extrem- und Wendepunkte, Randwerte, Wendetangente, ohne Taschenrechner",
+  aufgaben:[
+    {
+      auftrag:"Bestimme die Nullstellen.",
+      start:aM("f(x) = x³ − 5x² + 6x"),
+      zeilen:[aM("x³ − 5x² + 6x = 0"), {t:aM("x² − 5x + 6 = 0"), op:aM("| : x")}, aM("x = 2")+" oder "+aM("x = 3"), "Der Graph hat genau zwei gemeinsame Punkte mit der x-Achse."],
+      fehler:2,
+      art:"Durch x geteilt und eine Lösung verloren",
+      richtig:aM("x · (x² − 5x + 6) = 0"),
+      s:"Durch "+aM("x")+" darf man nur teilen, wenn "+aM("x ≠ 0")+" ist. Ausklammern liefert auch "+aM("x = 0")+". Die Nullstellen sind 0, 2 und 3."
+    },
+    {
+      auftrag:"Untersuche, ob bei "+aM("x = 1")+" ein Extrempunkt liegt.",
+      start:aM("f(x) = x³ − 6x² + 9x"),
+      zeilen:[aM("f′(x) = 3x² − 12x + 9")+" und "+aM("f″(x) = 6x − 12"), aM("f′(1) = 3 − 12 + 9 = 0"), aM("f″(1) = 6 − 12 = −6"), aM("f″(1) < 0")+", also liegt bei 1 ein Tiefpunkt.", aM("f(1) = 4")+", der Tiefpunkt ist "+aM("T(1 | 4)")+"."],
+      fehler:4,
+      art:"Vorzeichen der zweiten Ableitung falsch gedeutet",
+      richtig:aM("f″(1) < 0")+", also liegt bei 1 ein Hochpunkt.",
+      s:aM("f″(1) < 0")+" heißt rechtsgekrümmt. Zusammen mit der waagerechten Tangente ergibt das einen Hochpunkt: "+aM("H(1 | 4)")+"."
+    },
+    {
+      auftrag:"Bestimme den Extrempunkt.",
+      start:aM("f(x) = x² − 8x + 10"),
+      zeilen:[aM("f′(x) = 2x − 8"), aM("2x − 8 = 0")+", also "+aM("x = 4"), aM("f″(4) = 2 > 0")+", also ein Tiefpunkt.", "y-Wert: "+aM("f′(4) = 2 · 4 − 8 = 0"), "Der Tiefpunkt ist "+aM("T(4 | 0)")+"."],
+      fehler:4,
+      art:"Für den y-Wert in die Ableitung eingesetzt",
+      richtig:"y-Wert: "+aM("f(4) = 16 − 32 + 10 = −6"),
+      s:aM("f′")+" liefert die Steigung, die ist hier im Extrempunkt 0. Den y-Wert liefert nur "+aM("f")+" selbst. Richtig: "+aM("T(4 | −6)")+"."
+    },
+    {
+      auftrag:"Untersuche die Stelle "+aM("x = 0")+".",
+      start:aM("f(x) = x⁴ + 1"),
+      zeilen:[aM("f′(x) = 4x³")+", also "+aM("f′(0) = 0"), aM("f″(x) = 12x²")+", also "+aM("f″(0) = 0"), "Beide Ableitungen sind 0, also liegt dort ein Sattelpunkt.", "Der Sattelpunkt ist "+aM("S(0 | 1)")+"."],
+      fehler:3,
+      art:"Aus f″ = 0 sofort auf einen Sattelpunkt geschlossen",
+      richtig:"Vorzeichenwechsel prüfen: "+aM("f′(−1) = −4")+" und "+aM("f′(1) = 4"),
+      s:"Mit "+aM("f″(0) = 0")+" ist noch nichts entschieden. "+aM("f′")+" wechselt von Minus nach Plus, also ist (0 | 1) ein Tiefpunkt."
+    },
+    {
+      auftrag:"Bestimme, wo "+aM("f")+" streng monoton steigt.",
+      start:aM("f(x) = −x² + 6x"),
+      zeilen:[aM("f′(x) = −2x + 6"), aM("−2x + 6 > 0"), {t:aM("−2x > −6"), op:aM("| − 6")}, {t:aM("x > 3"), op:aM("| : (−2)")}, aM("f")+" steigt streng monoton für "+aM("x > 3")+"."],
+      fehler:4,
+      art:"Ungleichheitszeichen beim Teilen durch eine negative Zahl nicht umgedreht",
+      richtig:aM("x < 3"),
+      s:"Beim Teilen durch eine negative Zahl dreht sich das Zeichen um. Probe: "+aM("f′(0) = 6 > 0")+", links von 3 steigt der Graph. Das passt zur nach unten geöffneten Parabel."
+    },
+    {
+      auftrag:"Untersuche, ob der Graph punktsymmetrisch zum Ursprung ist.",
+      start:aM("f(x) = x³ − 3x + 2"),
+      zeilen:[aM("f(−x) = (−x)³ − 3 · (−x) + 2"), aM("f(−x) = −x³ + 3x + 2"), aM("f(−x) = −(x³ − 3x + 2)"), aM("f(−x) = −f(x)")+", also punktsymmetrisch zum Ursprung."],
+      fehler:3,
+      art:"Minus ausgeklammert, aber nicht jedes Vorzeichen geändert",
+      richtig:aM("f(−x) = −(x³ − 3x − 2)"),
+      s:"In der Klammer steht dann nicht "+aM("f(x)")+". Der Graph ist nicht punktsymmetrisch zum Ursprung. Schnelltest: "+aM("f(0) = 2")+", der Graph geht gar nicht durch den Ursprung."
+    },
+    {
+      auftrag:"Bestimme den größten Gewinn.",
+      start:"Gewinn in Tausend Euro bei "+aM("x")+" Tonnen: "+aM("G(x) = x³ − 9x² + 24x")+" für "+mmE(aM("0 ≤ x ≤ 6")),
+      zeilen:[aM("G′(x) = 3x² − 18x + 24"), aM("G′(x) = 0")+" für "+aM("x = 2")+" und "+aM("x = 4"), aM("G″(2) = −6 < 0")+", also liegt bei 2 ein Hochpunkt.", aM("G(2) = 8 − 36 + 48 = 20"), "Der größte Gewinn ist 20 Tausend Euro."],
+      fehler:5,
+      art:"Randwerte nicht geprüft",
+      richtig:"Ränder prüfen: "+aM("G(0) = 0")+" und "+aM("G(6) = 36"),
+      s:"Der Hochpunkt ist nur in seiner Umgebung der höchste Punkt. Am Rand bei 6 Tonnen beträgt der Gewinn 36 Tausend Euro, das ist das Maximum."
+    },
+    {
+      auftrag:"Bestimme die Gleichung der Wendetangente.",
+      start:aM("f(x) = x³ + 3x²"),
+      zeilen:[aM("f″(x) = 6x + 6 = 0")+", also "+aM("x = −1")+". "+aM("f‴(−1) = 6 ≠ 0"), aM("f(−1) = −1 + 3 = 2")+", also "+aM("W(−1 | 2)"), aM("f′(−1) = 3 − 6 = −3")+", also "+aM("t(x) = −3x + b"), aM("W")+" einsetzen: "+aM("2 = −3 + b"), aM("b = 5")+", also "+aM("t(x) = −3x + 5")],
+      fehler:4,
+      art:"Vorzeichen des x-Werts beim Einsetzen verloren",
+      richtig:aM("W")+" einsetzen: "+aM("2 = −3 · (−1) + b = 3 + b"),
+      s:"Minus mal Minus ergibt Plus, also "+aM("b = −1")+" und "+aM("t(x) = −3x − 1")+". Probe: "+aM("t(−1) = 3 − 1 = 2")+" stimmt."
+    }
+  ]
+};
+
 var F_SAETZE = [F8_TERME, F8_GLEICHUNGEN, FM7_RATIONAL,
                 FM8_DIST_LEICHT, FM8_DIST_MITTEL, FM8_DIST_SCHWER, FM10_POTENZEN,
-                FM8_MEHRVAR, F8_FLAECHE];
+                FM8_MEHRVAR, F8_FLAECHE, F7_FUNKTIONEN, FE_KURVE];
 
 
 /* -----------------------------------------------------------------------
@@ -15081,7 +15252,8 @@ function eM(s){
      fn             Liste von Funktionen
      asy            Liste von y-Werten fuer waagerechte Asymptoten
      pkt            Liste von [x, y]
-     bis            Kurven nur bis zu diesem x zeichnen (Platz fuer den Achsennamen) */
+     bis            Kurven nur bis zu diesem x zeichnen (Platz fuer den Achsennamen)
+     vorn           Achsenzahlen ueber die Kurve setzen, mit hellem Rand */
 function eDia(o){
   var W = 480, H = 300, L = 30, R = 24, T = 22, B = 30;
   var sx = (W - L - R)/(o.xmax - o.xmin), sy = (H - T - B)/(o.ymax - o.ymin);
@@ -15105,7 +15277,7 @@ function eDia(o){
   s += '<g style="stroke:var(--fg-3); stroke-width:1.6; fill:none">' +
        '<path d="M' + L + ' ' + y0 + 'H' + (W - 8) + '"/><path d="M' + (W - 16) + ' ' + (y0 - 5) + 'L' + (W - 8) + ' ' + y0 + 'L' + (W - 16) + ' ' + (y0 + 5) + '"/>' +
        '<path d="M' + x0 + ' ' + (H - B + 8) + 'V' + 6 + '"/><path d="M' + (x0 - 5) + ' 14L' + x0 + ' 6L' + (x0 + 5) + ' 14"/></g>';
-  s += '<g style="fill:var(--fg-3)">' + t + '</g>';
+  if(!o.vorn) s += '<g style="fill:var(--fg-3)">' + t + '</g>';
   /* einzelne Variable kursiv, Achsennamen mit Einheit aufrecht */
   function an(n){ return '<tspan style="font-style:' + (n.length === 1 ? 'italic' : 'normal') + '">' + n + '</tspan>'; }
   s += '<g style="fill:var(--fg-1); font-weight:600">' +
@@ -15126,6 +15298,7 @@ function eDia(o){
   (o.pkt || []).forEach(function(q){
     s += '<circle cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="5.5" style="fill:var(--fg-1)"/>';
   });
+  if(o.vorn) s += '<g style="fill:var(--fg-2); paint-order:stroke; stroke:var(--surface-page); stroke-width:5px; stroke-linejoin:round">' + t + '</g>';
   return s + '</svg></div>';
 }
 
@@ -16068,7 +16241,303 @@ var Q10_ENERGIEFORMEN = {
   ]
 };
 
-var Q_SAETZE = [Q7_RATIONAL, Q7_BASAL, Q2_QUANTEN, QE_KINEMATIK, Q8_TERME, Q6_BRUECHE, Q8_FLAECHE, Q10_EXPONENTIAL, Q1_EBENEN, Q10_ENERGIEFORMEN];
+/* Funktionen und Dreisatz, Klasse 7: Training vor der Arbeit im Dezember.
+   Ohne Taschenrechner, "Funktion" statt "Zuordnung", y = ... statt f(x).
+   Die Kontexte der Klassenarbeit kommen absichtlich nicht vor. */
+var Q7_WANNE = eDia({ xmin:0, xmax:35, ymin:0, ymax:36, gx:1, lx:5, gy:5, ly:10, xname:"Zeit in min", yname:"Wasserstand in cm", bis:25,
+  fn:[function(x){ return x <= 10 ? 3 * x : x <= 20 ? 30 : 30 - 6 * (x - 20); }] });
+var Q7_GERADE = eDia({ xmin:0, xmax:8, ymin:0, ymax:5, gx:1, gy:1, bis:7, fn:[function(x){ return 0.5 * x; }], pkt:[[2, 1], [4, 2]] });
+var Q7_HYPERBEL = eDia({ xmin:0, xmax:13, ymin:0, ymax:13, gx:1, lx:2, gy:1, ly:2, bis:12, fn:[function(x){ return 12 / x; }], pkt:[[2, 6], [3, 4], [4, 3], [6, 2]] });
+var Q7_WAHL = ["proportional", "antiproportional", "keins von beiden"];
+
+var Q7_FUNKTIONEN = {
+  fach:"Mathematik",
+  stufe:"7",
+  titel:"Funktionen und Dreisatz",
+  unter:"Klasse 7, Training vor der Arbeit: Graphen und Tabellen lesen, Funktionsgleichung, proportionale und antiproportionale Funktionen, Dreisatz. Ohne Taschenrechner.",
+  sekunden:60,
+  alleBereiche:true,
+  bereiche:["Graphen und Tabellen", "Funktionsgleichung", "Proportionale Funktionen", "Antiproportionale Funktionen", "Dreisatz", "Proportional oder nicht?"],
+  fragen:[
+    /* ---- 0 Graphen und Tabellen ---- */
+    {b:0, q:"Wie hoch steht das Badewasser nach 5 min?" + Q7_WANNE,
+      a:["15 cm", "5 cm", "10 cm", "30 cm"], r:0,
+      s:"Bei 5 Minuten senkrecht nach oben bis zum Graphen, dann nach links zur Achse: 15 cm."},
+    {b:0, q:"Wie lange bleibt das Wasser in der Wanne gleich hoch?" + Q7_WANNE,
+      a:["10 min", "20 min", "30 min", "5 min"], r:0,
+      s:"Der Graph verläuft von Minute 10 bis Minute 20 waagerecht, das sind "+aM("20 − 10 = 10")+" Minuten. 30 ist der Wasserstand in cm."},
+    {b:0, q:"Was passiert hier von Minute 20 bis Minute 25?" + Q7_WANNE,
+      a:["Das Wasser läuft ab.", "Das Wasser läuft ein.", "Das Wasser steht still.", "Jemand steigt in die Wanne."], r:0,
+      s:"Der Graph fällt von 30 cm auf 0 cm, der Wasserstand sinkt."},
+    {b:0, q:"Badewanne: Warum ist der Graph am Ende steiler?" + Q7_WANNE,
+      a:["Das Wasser läuft schneller ab als ein.", "Das Wasser läuft langsamer ab als ein.", "Am Ende ist mehr Wasser in der Wanne.", "Der Wannenboden ist am Ende schräg."], r:0,
+      s:"Einlaufen: 30 cm in 10 Minuten. Ablaufen: 30 cm in nur 5 Minuten. Je steiler, desto schneller ändert sich der Wasserstand."},
+    {b:0, q:"In einer Wertetabelle steht unter "+aM("x = 4")+" der Wert "+aM("y = 7")+". Welcher Punkt gehört dazu?",
+      a:["(4 | 7)", "(7 | 4)", "(4 | 11)", "(0 | 7)"], r:0,
+      s:"Zuerst steht der "+aM("x")+"-Wert, dann der "+aM("y")+"-Wert."},
+    {b:0, q:"Auf der "+aM("y")+"-Achse stehen 2 Kästchen für 10 €. Ein Punkt liegt 5 Kästchen hoch. Wie viel Euro sind das?",
+      a:["25 €", "50 €", "5 €", "20 €"], r:0,
+      s:"1 Kästchen steht für 5 €, 5 Kästchen also für 25 €. 50 € kommt heraus, wenn man 10 € je Kästchen rechnet."},
+
+    /* ---- 1 Funktionsgleichung ---- */
+    {b:1, q:aM("y = 3 · x + 2")+"<br>Welcher "+aM("y")+"-Wert gehört zu "+aM("x = 4")+"?",
+      a:["14", "18", "12", "9"], r:0,
+      s:aM("3 · 4 + 2 = 12 + 2 = 14")+". 18 kommt heraus, wenn man zuerst "+aM("4 + 2")+" rechnet."},
+    {b:1, q:aM("y = 20 − 4 · x")+"<br>Welcher "+aM("y")+"-Wert gehört zu "+aM("x = 3")+"?",
+      a:["8", "48", "32", "13"], r:0,
+      s:"Punkt vor Strich: "+aM("20 − 12 = 8")+". 48 kommt heraus, wenn man zuerst "+aM("20 − 4")+" rechnet."},
+    {b:1, q:"Welcher Punkt liegt auf dem Graphen von "+aM("y = 2 · x + 1")+"?",
+      a:["(3 | 7)", "(7 | 3)", "(2 | 1)", "(1 | 2)"], r:0,
+      s:"Den "+aM("x")+"-Wert einsetzen: "+aM("2 · 3 + 1 = 7")+". Bei (7 | 3) sind die Koordinaten vertauscht."},
+    {b:1, q:"In einer Regentonne sind 10 Liter. Jede Minute kommen 4 Liter dazu. Welche Gleichung gibt die Liter "+aM("y")+" nach "+aM("x")+" Minuten an?",
+      a:[aM("y = 4 · x + 10"), aM("y = 10 · x + 4"), aM("y = 14 · x"), aM("y = 4 · x")], r:0,
+      s:"Die 10 Liter sind einmal da, die 4 Liter kommen jede Minute dazu. Probe nach 2 Minuten: "+aM("4 · 2 + 10 = 18")+"."},
+    {b:1, q:"Ein Buch hat 90 Seiten. Lea liest jeden Tag 15 Seiten. Welche Gleichung gibt an, wie viele Seiten "+aM("y")+" nach "+aM("x")+" Tagen noch fehlen?",
+      a:[aM("y = 90 − 15 · x"), aM("y = 90 + 15 · x"), aM("y = 15 · x"), aM("y = 75 · x")], r:0,
+      s:"Von 90 Seiten gehen jeden Tag 15 weg. "+aM("15 · x")+" sind die schon gelesenen Seiten."},
+    {b:1, q:aM("y = 5 · x + 10")+"<br>Für welchen "+aM("x")+"-Wert ist "+aM("y = 40")+"?",
+      a:["6", "8", "10", "210"], r:0,
+      s:"Rückwärts: "+aM("40 − 10 = 30")+", dann "+aM("30 : 5 = 6")+". Bei 210 wurde 40 für "+aM("x")+" eingesetzt."},
+
+    /* ---- 2 Proportionale Funktionen ---- */
+    {b:2, q:"Hier stehen die "+aM("y")+"-Werte zu 1, 2, 3 und 4. Welche Funktion ist proportional?",
+      a:["3 | 6 | 9 | 12", "3 | 5 | 7 | 9", "12 | 6 | 4 | 3", "1 | 4 | 9 | 16"], r:0,
+      s:"Nur hier ist "+aM("y : x")+" immer gleich, nämlich 3. Bei 3, 5, 7, 9 kommt zwar immer 2 dazu, aber zum Doppelten gehört nicht das Doppelte."},
+    {b:2, q:"Wie sieht der Graph einer proportionalen Funktion aus?",
+      a:["Gerade durch (0 | 0)", "Gerade durch (0 | 3)", "Waagerechte durch (0 | 2)", "Hyperbel"], r:0,
+      s:"Zu "+aM("x = 0")+" gehört "+aM("y = q · 0 = 0")+". Der Graph ist eine Ursprungsgerade."},
+    {b:2, q:"Eine proportionale Funktion hat das Wertepaar (4 | 10). Wie groß ist der Proportionalitätsfaktor "+aM("q")+"?",
+      a:["2,5", "0,4", "40", "6"], r:0,
+      s:aM("q = y : x = 10 : 4 = 2,5")+". 0,4 ist der Quotient falsch herum."},
+    {b:2, q:aM("y = 1,5 · x")+"<br>Der "+aM("x")+"-Wert wird verdreifacht. Was passiert mit dem "+aM("y")+"-Wert?",
+      a:["Er wird verdreifacht.", "Er wird um 3 größer.", "Er wird gedrittelt.", "Er bleibt gleich."], r:0,
+      s:"Bei einer proportionalen Funktion gehört zum Dreifachen das Dreifache."},
+    {b:2, q:aM("x")+" Meter Stoff kosten "+aM("y")+" Euro. Es gilt "+aM("y = 6 · x")+". Was bedeutet die 6?",
+      a:["Preis für 1 Meter", "Preis für 6 Meter", "Meter für 1 Euro", "Meter für 6 Euro"], r:0,
+      s:"Für "+aM("x = 1")+" ist "+aM("y = 6")+": 1 Meter kostet 6 €."},
+    {b:2, q:"Welche Gleichung gehört zu diesem Graphen?" + Q7_GERADE,
+      a:[aM("y = 0,5 · x"), aM("y = 2 · x"), aM("y = x − 2"), aM("y = 4 · x")], r:0,
+      s:"Der Punkt (4 | 2) liegt auf der Geraden: "+aM("q = 2 : 4 = 0,5")+"."},
+    {b:2, q:"Stimmt die Aussage? „Der Umfang eines Quadrats ist proportional zur Seitenlänge.“",
+      a:["wahr", "falsch"], r:0, fest:true,
+      s:"Der Umfang ist "+aM("y = 4 · x")+". Doppelte Seitenlänge ergibt den doppelten Umfang."},
+
+    /* ---- 3 Antiproportionale Funktionen ---- */
+    {b:3, q:"Hier stehen die "+aM("y")+"-Werte zu 1, 2 und 4. Welche Funktion ist antiproportional?",
+      a:["24 | 12 | 6", "24 | 23 | 21", "24 | 48 | 96", "24 | 22 | 18"], r:0,
+      s:"Nur hier ist "+aM("x · y")+" immer gleich, nämlich 24. Kleiner werdende Werte allein reichen nicht."},
+    {b:3, q:"Eine antiproportionale Funktion hat das Wertepaar (5 | 8). Wie groß ist "+aM("p")+" in "+aM("y = p : x")+"?",
+      a:["40", "1,6", "13", "3"], r:0,
+      s:aM("p = x · y = 5 · 8 = 40")+". 1,6 ist der Quotient, den braucht man bei proportionalen Funktionen."},
+    {b:3, q:aM("y = 36 : x")+"<br>Welcher "+aM("y")+"-Wert gehört zu "+aM("x = 4")+"?",
+      a:["9", "144", "32", "40"], r:0,
+      s:aM("36 : 4 = 9")+". 144 wäre "+aM("36 · 4")+"."},
+    {b:3, q:"Eine Funktion ist antiproportional. Der "+aM("x")+"-Wert wird verdoppelt. Was passiert mit dem "+aM("y")+"-Wert?",
+      a:["Er wird halbiert.", "Er wird verdoppelt.", "Er wird um 2 kleiner.", "Er wird geviertelt."], r:0,
+      s:"Das Produkt "+aM("x · y")+" bleibt gleich. Wird "+aM("x")+" doppelt so groß, muss "+aM("y")+" halb so groß werden."},
+    {b:3, q:aM("x")+" Personen spielen Karten, jede bekommt "+aM("y")+" Karten. Es gilt "+aM("y = 48 : x")+". Was bedeutet die 48?",
+      a:["Anzahl aller Karten", "Karten für jede Person", "Anzahl der Personen", "Karten für zwei Personen"], r:0,
+      s:"48 Karten werden gleichmäßig verteilt. Personen mal Karten je Person ergibt immer 48."},
+    {b:3, q:"Welche Gleichung gehört zu diesem Graphen?" + Q7_HYPERBEL,
+      a:[aM("y = 12 : x"), aM("y = 12 · x"), aM("y = 12 − x"), aM("y = x : 12")], r:0,
+      s:"Für jeden markierten Punkt ist "+aM("x · y = 12")+", zum Beispiel "+aM("3 · 4")+". Der Graph ist eine Hyperbel."},
+    {b:3, q:"Stimmt die Aussage? „Der Graph einer antiproportionalen Funktion geht durch (0 | 0).“",
+      a:["wahr", "falsch"], r:1, fest:true,
+      s:"Für "+aM("x = 0")+" müsste man "+aM("p")+" durch 0 teilen, das geht nicht. Durch (0 | 0) gehen die Graphen proportionaler Funktionen."},
+
+    /* ---- 4 Dreisatz ---- */
+    {b:4, q:"5 Eintrittskarten kosten 35 €. Wie viel kosten 8 Karten?",
+      a:["56 €", "38 €", "43 €", "280 €"], r:0,
+      s:"1 Karte kostet "+aM("35 : 5 = 7")+" €, 8 Karten kosten "+aM("7 · 8 = 56")+" €. Bei 38 € wurde auf beiden Seiten 3 addiert."},
+    {b:4, q:"6 Personen bauen ein Festzelt in 4 Stunden auf. Wie lange brauchen 8 Personen, wenn alle gleich schnell arbeiten?",
+      a:["3 h", "2 h", "6 h", "24 h"], r:0,
+      s:"1 Person braucht "+aM("4 · 6 = 24")+" h, 8 Personen brauchen "+aM("24 : 8 = 3")+" h."},
+    {b:4, q:"4 gleiche Maschinen brauchen für einen Auftrag 30 Minuten. Wie rechnet man die Minuten für 1 Maschine aus?",
+      a:[aM("30 · 4"), aM("30 : 4"), aM("30 + 3"), aM("30 − 3")], r:0,
+      s:"Eine Maschine allein braucht viermal so lange: 120 Minuten."},
+    {b:4, q:"250 g Käse kosten 4 €. Wie viel kosten 750 g?",
+      a:["12 €", "8 €", "7 €", "16 €"], r:0,
+      s:"750 g sind das Dreifache von 250 g, also "+aM("4 · 3 = 12")+" €. Der Umweg über 1 g ist hier nicht nötig."},
+    {b:4, q:"Das Futter reicht für 10 Kaninchen 12 Tage. Wie lange reicht es für 15 Kaninchen?",
+      a:["8 Tage", "18 Tage", "7 Tage", "17 Tage"], r:0,
+      s:"Für 1 Kaninchen reicht es "+aM("12 · 10 = 120")+" Tage, für 15 Kaninchen "+aM("120 : 15 = 8")+" Tage. 18 Tage ist proportional gerechnet."},
+    {b:4, q:"3 Personen spielen zusammen ein Musikstück, es dauert 6 Minuten. Wie lange dauert es mit 6 Personen?",
+      a:["6 min", "3 min", "12 min", "9 min"], r:0,
+      s:"Das Stück dauert immer gleich lange. Ein Dreisatz passt hier nicht."},
+    {b:4, q:"Ein Drucker druckt 90 Seiten in 6 Minuten. Wie lange braucht er für 150 Seiten?",
+      a:["10 min", "15 min", "66 min", "9 min"], r:0,
+      s:"In 1 Minute schafft er "+aM("90 : 6 = 15")+" Seiten, für 150 Seiten braucht er "+aM("150 : 15 = 10")+" Minuten. 15 ist nur der Zwischenschritt."},
+
+    /* ---- 5 Proportional oder nicht? ---- */
+    {b:5, q:"Eine Kugel Eis kostet 1,50 €.<br>Anzahl der Kugeln → Preis", a:Q7_WAHL, r:0, fest:true,
+      s:"Doppelt so viele Kugeln kosten doppelt so viel: "+aM("y = 1,5 · x")+"."},
+    {b:5, q:"Uhrzeit → Temperatur draußen", a:Q7_WAHL, r:2, fest:true,
+      s:"Um 12 Uhr ist es nicht immer doppelt oder halb so warm wie um 6 Uhr."},
+    {b:5, q:"Ein Auto fährt immer dieselbe Strecke.<br>Geschwindigkeit → Fahrzeit", a:Q7_WAHL, r:1, fest:true,
+      s:"Mit doppelter Geschwindigkeit braucht man die halbe Zeit."},
+    {b:5, q:"Die Platzmiete von 90 € wird gleichmäßig aufgeteilt.<br>Anzahl der Personen → Kosten für jede Person", a:Q7_WAHL, r:1, fest:true,
+      s:"Doppelt so viele Personen zahlen je die Hälfte: "+aM("y = 90 : x")+"."},
+    {b:5, q:"Ein Handytarif kostet 5 € Grundpreis und 2 € für jedes GB.<br>Anzahl der GB → Preis", a:Q7_WAHL, r:2, fest:true,
+      s:"1 GB kostet 7 €, 2 GB kosten 9 € und nicht 14 €. Der Grundpreis stört."},
+    {b:5, q:"Ein Buch hat 100 Seiten.<br>Gelesene Seiten → restliche Seiten", a:Q7_WAHL, r:2, fest:true,
+      s:"„Je mehr, desto weniger“ reicht nicht: Nach 20 Seiten fehlen 80, nach 40 Seiten fehlen 60 und nicht 40."},
+    {b:5, q:"Wertepaare: (2 | 12), (4 | 6), (8 | 3)", a:Q7_WAHL, r:1, fest:true,
+      s:"Das Produkt ist immer gleich: "+aM("2 · 12 = 4 · 6 = 8 · 3 = 24")+"."},
+    {b:5, q:"Wertepaare: (2 | 10), (3 | 15), (5 | 25)", a:Q7_WAHL, r:0, fest:true,
+      s:"Der Quotient "+aM("y : x")+" ist immer 5."}
+  ]
+};
+
+/* Kurvendiskussion, Klasse E: Training vor dem Test im Dezember. Ohne
+   Steckbriefaufgaben. Kriterien wie im Skript: notwendig, hinreichend, VZW. */
+var QE_ABLEITUNG = eDia({ xmin:-4, xmax:4, ymin:-3, ymax:5, gx:1, gy:1, vorn:1, yname:"f′(x)", fn:[function(x){ return 0.5 * x * x - 2; }] });
+var QE_KUBISCH = eDia({ xmin:-3, xmax:3, ymin:-3, ymax:3, gx:1, gy:1, vorn:1, yname:"f(x)", fn:[function(x){ return x * x * x - 3 * x; }] });
+var QE_PUNKTE = ["Hochpunkt", "Tiefpunkt", "Sattelpunkt", "Wendepunkt"];
+
+var QE_KURVE = {
+  fach:"Mathematik",
+  stufe:"E",
+  titel:"Kurvendiskussion",
+  unter:"Klasse E, Training: Ableiten, Monotonie und Graph der Ableitung, Extrempunkte, Wende- und Sattelpunkte, Nullstellen, Symmetrie und Grenzverhalten, Sachzusammenhang. Ohne Taschenrechner.",
+  sekunden:60,
+  alleBereiche:true,
+  bereiche:["Ableiten", "Monotonie und Graph von f′", "Extrempunkte", "Wende- und Sattelpunkte", "Nullstellen, Symmetrie, Grenzverhalten", "Sachzusammenhang"],
+  fragen:[
+    /* ---- 0 Ableiten ---- */
+    {b:0, q:aM("f(x) = 2x⁴ − 3x² + 5")+"<br>Wie lautet "+aM("f′(x)")+"?",
+      a:[aM("8x³ − 6x"), aM("8x³ − 6x + 5"), aM("8x⁴ − 6x²"), aM("2x³ − 3x")], r:0,
+      s:"Exponent als Faktor nach vorn, Exponent um 1 verkleinern. Die Konstante 5 fällt weg."},
+    {b:0, q:aM("f(x) = ⅓x³ − 2x")+"<br>Wie lautet "+aM("f′(x)")+"?",
+      a:[aM("x² − 2"), aM("x² − 2x"), aM("3x² − 2"), aM("⅓x² − 2")], r:0,
+      s:aM("⅓ · 3 = 1")+", also wird "+aM("⅓x³")+" zu "+aM("x²")+". Die Ableitung von "+aM("2x")+" ist 2."},
+    {b:0, q:aM("f(x) = (x + 3)²")+"<br>Wie lautet "+aM("f′(x)")+"?",
+      a:[aM("2x + 6"), aM("2x + 3"), aM("2x"), aM("2x + 9")], r:0,
+      s:"Erst ausmultiplizieren: "+aM("x² + 6x + 9")+". Wer den Term "+aM("6x")+" der binomischen Formel vergisst, landet bei "+aM("2x")+"."},
+    {b:0, q:aM("f(x) = x³ − 6x² + 9x")+"<br>Wie lautet "+aM("f″(x)")+"?",
+      a:[aM("6x − 12"), aM("3x² − 12x + 9"), aM("6x − 3"), aM("3x − 12")], r:0,
+      s:"Zweimal ableiten: "+aM("f′(x) = 3x² − 12x + 9")+", dann "+aM("f″(x) = 6x − 12")+"."},
+    {b:0, q:aM("f(x) = x³ − x²")+"<br>Wie groß ist die Steigung an der Stelle 2?",
+      a:["8", "4", "12", "10"], r:0,
+      s:aM("f′(x) = 3x² − 2x")+", also "+aM("f′(2) = 12 − 4 = 8")+". 4 ist der Funktionswert "+aM("f(2)")+"."},
+    {b:0, q:"Was gibt "+aM("f′(3)")+" an?",
+      a:["die Steigung an der Stelle 3", "den Funktionswert an der Stelle 3", "die Krümmung an der Stelle 3", "die Stelle mit der Steigung 3"], r:0,
+      s:aM("f′(3)")+" ist die Steigung der Tangente an den Graphen von "+aM("f")+" bei "+aM("x = 3")+"."},
+
+    /* ---- 1 Monotonie und Graph von f' ---- */
+    {b:1, q:"<b>Graph von "+aM("f′")+":</b> An welcher Stelle hat "+aM("f")+" einen Hochpunkt?" + QE_ABLEITUNG,
+      a:[aM("x = −2"), aM("x = 2"), aM("x = 0"), "an keiner Stelle"], r:0,
+      s:"Bei −2 wechselt "+aM("f′")+" von Plus nach Minus: "+aM("f")+" steigt erst und fällt dann."},
+    {b:1, q:"<b>Graph von "+aM("f′")+":</b> Wo fällt "+aM("f")+"?" + QE_ABLEITUNG,
+      a:["zwischen −2 und 2", "zwischen −4 und 0", "rechts von 2", "links von −2"], r:0,
+      s:aM("f")+" fällt dort, wo "+aM("f′")+" negativ ist, also unterhalb der x-Achse verläuft. Zwischen −4 und 0 fällt nur "+aM("f′")+" selbst."},
+    {b:1, q:"<b>Graph von "+aM("f′")+":</b> Was hat der Graph von "+aM("f")+" an der Stelle 0?" + QE_ABLEITUNG,
+      a:QE_PUNKTE, r:3, fest:true,
+      s:aM("f′")+" hat dort ein Minimum, also ist das Gefälle von "+aM("f")+" am größten: Wendepunkt. Kein Sattelpunkt, denn "+aM("f′(0) = −2")+" ist nicht 0."},
+    {b:1, q:"<b>Graph von "+aM("f")+":</b> Was gilt für "+aM("f′(0)")+"?" + QE_KUBISCH,
+      a:[aM("f′(0) < 0"), aM("f′(0) > 0"), aM("f′(0) = 0"), "nicht ablesbar"], r:0,
+      s:"Der Graph fällt an der Stelle 0, also ist die Steigung negativ. Null ist dort nur der Funktionswert."},
+    {b:1, q:"In einem Intervall gilt überall "+aM("f′(x) > 0")+". Was folgt für dieses Intervall?",
+      a:[aM("f")+" steigt streng monoton.", "Der Graph liegt über der x-Achse.", "Der Graph ist linksgekrümmt.", aM("f")+" hat dort einen Tiefpunkt."], r:0,
+      s:"Das ist der Monotoniesatz. Über die Lage zur x-Achse sagt "+aM("f′")+" nichts, über die Krümmung entscheidet "+aM("f″")+"."},
+    {b:1, q:aM("f′(x) = 3x² + 2")+"<br>Wie viele Extremstellen hat "+aM("f")+"?",
+      a:["keine", "eine", "zwei", "drei"], r:0,
+      s:aM("3x² + 2")+" ist immer mindestens 2 und wird nie 0. "+aM("f")+" steigt überall."},
+    {b:1, q:"Wo steigt "+aM("f(x) = x² − 6x")+" streng monoton?",
+      a:["nur für "+aM("x > 3"), "nur für "+aM("x < 3"), "nur für "+aM("x > 6"), "nur für "+aM("x < 6")], r:0,
+      s:aM("f′(x) = 2x − 6 > 0")+" für "+aM("x > 3")+". 6 ist eine Nullstelle von "+aM("f")+"."},
+
+    /* ---- 2 Extrempunkte ---- */
+    {b:2, q:"Wie lautet das notwendige Kriterium für eine Extremstelle?",
+      a:[aM("f′(x) = 0"), aM("f(x) = 0"), aM("f″(x) = 0"), aM("f″(x) ≠ 0")], r:0,
+      s:"In einem Extrempunkt ist die Tangente waagerecht. "+aM("f′(x) = 0")+" liefert nur Kandidaten, es könnte auch ein Sattelpunkt sein."},
+    {b:2, q:aM("f(x) = x³ − 12x")+"<br>Welche Stellen erfüllen das notwendige Kriterium für Extremstellen?",
+      a:["−2 und 2", "nur 2", "−4 und 4", "0 und 12"], r:0,
+      s:aM("f′(x) = 3x² − 12 = 0")+", also "+aM("x² = 4")+". Wer die negative Lösung vergisst, findet nur 2."},
+    {b:2, q:"Es gilt "+aM("f′(1) = 0")+" und "+aM("f″(1) = −4")+". Was liegt bei 1?",
+      a:QE_PUNKTE, r:0, fest:true,
+      s:aM("f″(1) < 0")+" heißt rechtsgekrümmt. Mit waagerechter Tangente ist das ein Hochpunkt."},
+    {b:2, q:"Wo liegt der Tiefpunkt von "+aM("f(x) = x² − 4x + 7")+"?",
+      a:["(2 | 3)", "(2 | 0)", "(2 | 7)", "(4 | 7)"], r:0,
+      s:aM("f′(x) = 2x − 4 = 0")+" für "+aM("x = 2")+". Den y-Wert liefert "+aM("f(2) = 4 − 8 + 7 = 3")+", nicht "+aM("f′(2) = 0")+"."},
+    {b:2, q:"Es gilt "+aM("f′(3) = 0")+" und "+aM("f″(3) = 0")+". Was liegt bei 3?",
+      a:["Das ist noch offen.", "sicher ein Sattelpunkt", "sicher ein Tiefpunkt", "sicher ein Hochpunkt"], r:0,
+      s:"Jetzt muss man prüfen, ob "+aM("f′")+" bei 3 das Vorzeichen wechselt. Mit Vorzeichenwechsel ist es ein Extrempunkt, ohne ein Sattelpunkt."},
+    {b:2, q:"Was hat der Graph von "+aM("f(x) = x⁴")+" an der Stelle 0?",
+      a:QE_PUNKTE, r:1, fest:true,
+      s:aM("f′(x) = 4x³")+" wechselt bei 0 von Minus nach Plus, also Tiefpunkt. Dass "+aM("f″(0) = 0")+" ist, ändert daran nichts."},
+    {b:2, q:aM("f′")+" wechselt bei 5 das Vorzeichen von Minus nach Plus. Was liegt bei 5?",
+      a:QE_PUNKTE, r:1, fest:true,
+      s:"Erst fällt der Graph, dann steigt er."},
+
+    /* ---- 3 Wende- und Sattelpunkte ---- */
+    {b:3, q:"Wie lautet das notwendige Kriterium für eine Wendestelle?",
+      a:[aM("f″(x) = 0"), aM("f′(x) = 0"), aM("f(x) = 0"), aM("f‴(x) = 0")], r:0,
+      s:"An einer Wendestelle wechselt die Krümmung, "+aM("f″")+" ist dort 0. Danach prüft man zum Beispiel "+aM("f‴(x) ≠ 0")+"."},
+    {b:3, q:"Wo liegt die Wendestelle von "+aM("f(x) = x³ − 6x² + 5")+"?",
+      a:[aM("x = 2"), aM("x = 4"), aM("x = 0"), aM("x = 12")], r:0,
+      s:aM("f″(x) = 6x − 12 = 0")+" für "+aM("x = 2")+". 0 und 4 sind die Nullstellen von "+aM("f′")+", also die Extremstellen."},
+    {b:3, q:"In einem Intervall gilt überall "+aM("f″(x) > 0")+". Was folgt für dieses Intervall?",
+      a:["Der Graph ist linksgekrümmt.", "Der Graph ist rechtsgekrümmt.", "Der Graph steigt überall.", "Der Graph liegt über der x-Achse."], r:0,
+      s:"Die Steigung nimmt zu, das ist eine Linkskurve. Der Graph kann dabei auch fallen, wie links vom Tiefpunkt einer Parabel."},
+    {b:3, q:"Welcher Graph hat an der Stelle 0 einen Sattelpunkt?",
+      a:[aM("f(x) = x³"), aM("f(x) = x⁴"), aM("f(x) = x³ + x"), aM("f(x) = x²")], r:0,
+      s:"Bei "+aM("x³")+" ist die Steigung bei 0 null und davor und danach positiv. "+aM("x³ + x")+" hat dort die Steigung 1, die anderen beiden haben einen Tiefpunkt."},
+    {b:3, q:"Was passiert an jeder Wendestelle?",
+      a:["Die Krümmung wechselt.", "Die Steigung wird 0.", "Die Monotonie wechselt.", "Der Funktionswert wird 0."], r:0,
+      s:"Aus einer Linkskurve wird eine Rechtskurve oder umgekehrt. Die Monotonie wechselt an Extremstellen."},
+    {b:3, q:"Stimmt die Aussage? „In einem Wendepunkt ist die Steigung immer 0.“",
+      a:["wahr", "falsch"], r:1, fest:true,
+      s:"Das gilt nur im Sattelpunkt, einem besonderen Wendepunkt."},
+    {b:3, q:"Der Graph von "+aM("f(x) = x³ − 3x² + 4")+" hat den Wendepunkt (1 | 2). Welche Steigung hat die Wendetangente?",
+      a:["−3", "0", "2", "1"], r:0,
+      s:aM("f′(x) = 3x² − 6x")+", also "+aM("f′(1) = 3 − 6 = −3")+". 0 ist "+aM("f″(1)")+"."},
+
+    /* ---- 4 Nullstellen, Symmetrie, Grenzverhalten ---- */
+    {b:4, q:"Welche Nullstellen hat "+aM("f(x) = x³ − 9x")+"?",
+      a:["−3, 0 und 3", "nur −3 und 3", "nur 0 und 9", "nur 0 und 3"], r:0,
+      s:"Ausklammern: "+aM("x · (x² − 9) = 0")+". Wer durch "+aM("x")+" teilt, verliert die Nullstelle 0."},
+    {b:4, q:"Welche Nullstellen hat "+aM("f(x) = (x − 2)² · (x + 1)")+"?",
+      a:["2 und −1", "−2 und 1", "4 und −1", "nur 2"], r:0,
+      s:"Ein Produkt ist 0, wenn ein Faktor 0 ist: "+aM("x − 2 = 0")+" oder "+aM("x + 1 = 0")+"."},
+    {b:4, q:"Wo schneidet der Graph von "+aM("f(x) = 2x³ − x + 6")+" die y-Achse?",
+      a:["(0 | 6)", "(6 | 0)", "(0 | 2)", "(0 | 7)"], r:0,
+      s:"Auf der y-Achse ist "+aM("x = 0")+", also "+aM("f(0) = 6")+"."},
+    {b:4, q:"Welcher Graph ist symmetrisch zur y-Achse?",
+      a:[aM("f(x) = x⁴ − 3x²"), aM("f(x) = x³ − 3x"), aM("f(x) = x⁴ + 3x"), aM("f(x) = x² − 2x")], r:0,
+      s:"Nur gerade Exponenten, damit ist "+aM("f(−x) = f(x)")+". In "+aM("3x")+" steckt der ungerade Exponent 1."},
+    {b:4, q:"Welcher Graph ist punktsymmetrisch zum Ursprung?",
+      a:[aM("f(x) = x³ − 4x"), aM("f(x) = x³ − 4"), aM("f(x) = x³ + x²"), aM("f(x) = x⁴ − 4x²")], r:0,
+      s:"Nur ungerade Exponenten. Bei "+aM("x³ − 4")+" stört die Konstante: Der Graph geht nicht durch den Ursprung."},
+    {b:4, q:"Wie verhält sich "+aM("f(x) = −2x³ + 50x²")+" für "+aM("x → +∞")+"?",
+      a:[aM("f(x) → −∞"), aM("f(x) → +∞"), aM("f(x) → 0"), aM("f(x) → −2")], r:0,
+      s:"Die höchste Potenz entscheidet, auch wenn davor die kleinere Zahl steht. "+aM("−2x³")+" geht gegen "+aM("−∞")+"."},
+    {b:4, q:"Wie verhält sich "+aM("f(x) = −x³ + 3x")+" für "+aM("x → −∞")+"?",
+      a:[aM("f(x) → +∞"), aM("f(x) → −∞"), aM("f(x) → 0"), aM("f(x) → −1")], r:0,
+      s:"Für negative "+aM("x")+" ist "+aM("x³")+" negativ, das Minus davor macht "+aM("−x³")+" positiv."},
+
+    /* ---- 5 Sachzusammenhang ---- */
+    {b:5, q:aM("h(t)")+" ist die Höhe einer Pflanze in cm nach "+aM("t")+" Tagen. Es gilt "+aM("h′(10) = 1,5")+". Was bedeutet das nach 10 Tagen?",
+      a:["Sie wächst gerade 1,5 cm pro Tag.", "Sie ist gerade 1,5 cm hoch.", "Sie ist bisher 1,5 cm gewachsen.", "Sie wächst insgesamt noch 1,5 cm."], r:0,
+      s:"Die Ableitung ist die momentane Änderungsrate, hier in cm pro Tag."},
+    {b:5, q:aM("w(t)")+" ist der Wasserstand eines Flusses. Wann steigt er am schnellsten?",
+      a:["Wenn "+aM("w′")+" maximal ist.", "Wenn "+aM("w")+" maximal ist.", "Wenn "+aM("w′(t) = 0")+" ist.", "Wenn "+aM("w″")+" maximal ist."], r:0,
+      s:"Gesucht ist die größte Änderungsrate, also das Maximum von "+aM("w′")+". Das Maximum von "+aM("w")+" ist der höchste Wasserstand."},
+    {b:5, q:"Für "+aM("0 ≤ x ≤ 10")+" liegt der einzige Tiefpunkt bei "+aM("x = 3")+", einen Hochpunkt gibt es dazwischen nicht. Es gilt "+aM("G(0) = 20")+", "+aM("G(3) = 5")+" und "+aM("G(10) = 60")+". Für welches "+aM("x")+" ist "+aM("G(x)")+" am größten?",
+      a:["10", "3", "0", "60"], r:0,
+      s:"Auch die Ränder zählen. Der größte Wert 60 wird am Rand bei "+aM("x = 10")+" angenommen."},
+    {b:5, q:"Mit 20 m Zaun wird ein Rechteck rundherum eingezäunt. Eine Seite ist "+aM("x")+" Meter lang. Welcher Term gibt den Flächeninhalt an?",
+      a:[aM("x · (10 − x)"), aM("x · (20 − x)"), aM("x · (20 − 2x)"), aM("x · (10 − 2x)")], r:0,
+      s:"Zwei benachbarte Seiten sind zusammen der halbe Umfang, also 10 m. Die andere Seite ist "+aM("10 − x")+" lang. "+aM("20 − 2x")+" passt, wenn eine Seite eine Mauer ist."},
+    {b:5, q:"Ein Rechteck mit der Seitenlänge "+aM("x")+" in m hat den Flächeninhalt "+aM("A(x) = 10x − x²")+" in m². Wie groß ist der größte Flächeninhalt?",
+      a:["25 m²", "5 m²", "50 m²", "100 m²"], r:0,
+      s:aM("A′(x) = 10 − 2x = 0")+" für "+aM("x = 5")+". Das ist die Seitenlänge, der Flächeninhalt ist "+aM("A(5) = 50 − 25 = 25")+"."},
+    {b:5, q:aM("T(t)")+" ist die Temperatur eines Tees. Es gilt "+aM("T′(t) < 0")+" und "+aM("T″(t) > 0")+". Wie ändert sich die Temperatur?",
+      a:["Sie sinkt immer langsamer.", "Sie sinkt immer schneller.", "Sie steigt immer langsamer.", "Sie steigt immer schneller."], r:0,
+      s:aM("T′")+" ist negativ, also sinkt die Temperatur. "+aM("T′")+" nimmt zu und nähert sich 0, der Tee kühlt immer langsamer ab."}
+  ]
+};
+
+var Q_SAETZE = [Q7_RATIONAL, Q7_BASAL, Q2_QUANTEN, QE_KINEMATIK, Q8_TERME, Q6_BRUECHE, Q8_FLAECHE, Q10_EXPONENTIAL, Q1_EBENEN, Q10_ENERGIEFORMEN, Q7_FUNKTIONEN, QE_KURVE];
 
 /* -----------------------------------------------------------------------
    LIVE-QUIZ: QR-Code
