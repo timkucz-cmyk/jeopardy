@@ -87,7 +87,9 @@ nebeneinander, am Tablet 2 × 2) für Antworten „Bild A“ … „Bild D“ mi
 Für Ableitungen gibt es `aM()` (direkt über `F7_FUNKTIONEN`, genutzt in `FE_KURVE`
 und `QE_KURVE`): wie `eM()`, dazu Abstand vor dem Ableitungsstrich und hinter
 einem einzelnen Buchstaben am Ende. `eDia({vorn:1, …})` setzt die Achsenzahlen
-mit hellem Rand über die Kurve.
+mit hellem Rand über die Kurve. Physikformeln setzt `phM()` (über `QQ1_SCHWINGUNGEN`,
+auch in Memory und Speedrechnen): Buchstaben kursiv, `_R` tief, `[12 kg]` aufrecht,
+`√{l : g}` mit Wurzelstrich. `phDia(html)` verkleinert ein Diagramm am Tablet (`.phdia`).
 
 Optional teilt `bereiche` (Liste von Namen) einen Satz in Bereiche, jede Frage
 trägt dann `b` (Index). Am Beamer stehen die Bereiche als Häkchen unter der

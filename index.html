@@ -895,6 +895,9 @@
   .qbild.kdia{max-width:min(600px, 54vh);}
   .sfragetext .qbild{max-width:260px;}
   .sfragetext .qbild.kdia{max-width:100%;}
+  /* Diagramme der Physik-Saetze: am Tablet so klein, dass die Antworten mit auf den Schirm passen */
+  .sfragetext .qbild.phdia{max-width:min(100%, max(300px, 41vh));}
+  @media (max-height:900px){ #quizGame .qbild.phdia{max-width:40vh;} }
   .qtab{border-collapse:collapse; margin:12px auto; font-weight:500;}
   .qtab td{border:1px solid var(--line-2); padding:4px 16px; text-align:center;}
   .m .ul{text-decoration:underline;}
@@ -1441,6 +1444,8 @@
   #srGame sub{font-size:.68em; line-height:0;}
   .sr-liste .agv, .sr-liste .sr-tab, .sr-liste .fr{font-size:.75em;}
   .sr-liste .sr-bild{height:1.6em;}
+  .sr-bild.sr-kurve{height:3.4em;}
+  .sr-liste .sr-bild.sr-kurve{height:2.2em;}
   .sr-zeile .fr, .sr-liste .sr-l2 .fr{flex-direction:row; vertical-align:baseline; font-size:1em;}
   .sr-zeile .fr > span, .sr-l2 .fr > span{padding:0; margin:0; border:0;}
   .sr-zeile .fn::before, .sr-l2 .fn::before{content:"/";}
@@ -16537,7 +16542,563 @@ var QE_KURVE = {
   ]
 };
 
-var Q_SAETZE = [Q7_RATIONAL, Q7_BASAL, Q2_QUANTEN, QE_KINEMATIK, Q8_TERME, Q6_BRUECHE, Q8_FLAECHE, Q10_EXPONENTIAL, Q1_EBENEN, Q10_ENERGIEFORMEN, Q7_FUNKTIONEN, QE_KURVE];
+/* Formelsatz fuer die Physik-Saetze Schwingungen und Impuls/Kreisbewegung:
+   Buchstaben kursiv (auch ŷ, ω, μ, φ, α), _R tief und aufrecht, [12 kg] bleibt
+   aufrecht, √{m : D} mit durchgehendem Wurzelstrich, sin aufrecht.
+   Nach einem kursiven Buchstaben am Ende etwas Luft (U+200A).
+   Nutzt nur span, i, sub und geht deshalb auch durch qSauber(). */
+function phM(s){
+  return '<span class="m">' + s.replace(/\[([^\]]*)\]|_([A-Za-z0-9]+)|(sin|cos)|([A-Za-zŷωμφα])/g, function(m, fest, tief, wort, zeichen){
+    return fest !== undefined ? fest : tief ? "<sub>" + tief + "</sub>" : wort || "<i>" + zeichen + "</i>";
+  }).replace(/\{/g, '<span class="mm-wz">').replace(/\}/g, "</span>").replace(/<\/i>(?=$|<\/span>)/g, "</i>\u200a") + "</span>";
+}
+
+/* Q1 Physik gN: Schwingungen, einfach gehalten, Bereiche in der Reihenfolge
+   des Unterrichts. Ohne Resonanz, Schwingkreis und Wellen. */
+/* Diagramm mit der Klasse phdia (am Tablet kleiner) */
+function phDia(html){ return html.replace("qbild kdia", "qbild kdia phdia"); }
+function qSwDia(o){
+  return phDia(eDia({ xmin:0, xmax:o.x, ymin:-o.y, ymax:o.y, gx:o.gx || 1, lx:o.lx, gy:o.gy || 1, ly:o.ly, vorn:1, xname:"t in s", yname:"y in cm", bis:o.x * 0.93, fn:o.fn }));
+}
+var QQ1_SW_LESEN = qSwDia({ x:13, y:5, lx:2, ly:2, fn:[function(t){ return 4 * Math.sin(2 * Math.PI * t / 6); }] });
+var QQ1_SW_COS = qSwDia({ x:2.2, y:3, gx:0.2, lx:0.4, fn:[function(t){ return 2 * Math.cos(2 * Math.PI * t / 0.8); }] });
+var QQ1_SW_DAEMPF = qSwDia({ x:13, y:9, lx:2, gy:2, ly:4, fn:[function(t){ return 8 * Math.pow(0.5, t / 4) * Math.cos(Math.PI * t / 2); }] });
+var QQ1_SCHWINGUNGEN = {
+  fach:"Physik",
+  stufe:"Q1",
+  titel:"Schwingungen",
+  unter:"Q1 gN, Training: Grundbegriffe, Periodendauer und Frequenz, Diagramme und Schwingungsgleichung, Federpendel, Fadenpendel, Kraft und Energie, Dämpfung. Bereiche in der Reihenfolge des Unterrichts. Ohne Taschenrechner.",
+  sekunden:45,
+  bereiche:["Grundbegriffe", "Periodendauer und Frequenz", "Diagramme und Gleichung", "Federpendel", "Fadenpendel", "Kraft und Energie", "Dämpfung"],
+  alleBereiche:true,
+  fragen:[
+    /* ---- 0 Grundbegriffe ---- */
+    {
+      b:0,
+      q:"Welche Bewegung ist eine Schwingung?",
+      a:["Ein Ast wippt im Wind auf und ab.", "Ein Blatt fällt vom Baum.", "Ein Zug fährt gleichmäßig geradeaus.", "Ein Stein rollt den Hang hinunter."], r:0,
+      s:"Bei einer Schwingung bewegt sich ein Körper immer wieder um eine Ruhelage hin und her. Blatt, Zug und Stein kommen nicht von selbst zurück."
+    },
+    {
+      b:0,
+      q:"Was ist bei einer schwingenden Stimmgabel der <b>Oszillator</b>?",
+      a:["die Zinken der Stimmgabel", "die Luft im ganzen Raum", "die Hand, die sie hält", "der Ton, den man hört"], r:0,
+      s:"Oszillator heißt der schwingende Körper. Die Zinken schwingen hin und her und erzeugen dadurch erst den Ton."
+    },
+    {
+      b:0,
+      q:"Ein Kind wippt auf einem Federtier. Es ist gerade am weitesten vorn. Wie heißt diese Stelle?",
+      a:["Umkehrpunkt", "Ruhelage", "Nullpunkt", "Oszillator"], r:0,
+      s:"Am Umkehrpunkt ändert sich die Bewegungsrichtung. Die Ruhelage liegt in der Mitte zwischen den beiden Umkehrpunkten."
+    },
+    {
+      b:0,
+      q:"Wie oft kommt ein Pendel während <b>einer</b> ganzen Schwingung durch die Ruhelage, wenn es am Umkehrpunkt startet?",
+      a:["zweimal", "einmal", "viermal", "gar nicht"], r:0,
+      s:"Einmal auf dem Hinweg, einmal auf dem Rückweg. Erst wenn das Pendel wieder am Start ist, ist die Schwingung zu Ende."
+    },
+    {
+      b:0,
+      q:"Ein Körper schwingt zwischen den Marken 2 cm und 10 cm eines Lineals. Wie groß ist die Amplitude?",
+      a:["4 cm", "8 cm", "6 cm", "10 cm"], r:0,
+      s:"Die Ruhelage liegt bei 6 cm. Von dort bis zum Umkehrpunkt sind es 4 cm. 8 cm ist der Abstand der beiden Umkehrpunkte, also die doppelte Amplitude."
+    },
+    {
+      b:0,
+      q:"Die Auslenkung eines Federpendels ist gerade null. Was weißt du sicher?",
+      a:["Der Körper ist in der Ruhelage.", "Der Körper steht still.", "Der Körper ist ganz unten.", "Die Schwingung ist zu Ende."], r:0,
+      s:"Die Auslenkung ist der Abstand von der Ruhelage. Beim Durchgang durch die Ruhelage ist sie null, der Körper ist dort aber besonders schnell."
+    },
+
+    /* ---- 1 Periodendauer und Frequenz ---- */
+    {
+      b:1,
+      q:"Ein Pendel braucht für 10 Schwingungen 15 s. Wie groß ist die Periodendauer?",
+      a:["1,5 s", "0,67 s", "150 s", "15 s"], r:0,
+      s:"Zeit durch Anzahl: " + phM("T = [15 s : 10 = 1,5 s]") + ". Wer 10 : 15 rechnet, bekommt die Zahl für die Frequenz."
+    },
+    {
+      b:1,
+      q:"Ein Kolibri schlägt 50-mal pro Sekunde mit den Flügeln. Wie lange dauert ein Flügelschlag?",
+      a:["0,02 s", "0,2 s", "0,05 s", "50 s"], r:0,
+      s:phM("T = 1 : f = 1 : [50 Hz = 0,02 s]") + ". Probe: 50 · 0,02 s = 1 s."
+    },
+    {
+      b:1,
+      q:"Ein Herz schlägt in Ruhe 60-mal pro Minute. Wie groß ist die Frequenz?",
+      a:["1 Hz", "60 Hz", "0,6 Hz", "3600 Hz"], r:0,
+      s:"Frequenz heißt Anzahl pro <b>Sekunde</b>: 60 Schläge : 60 s = 1 Hz. 60 wäre die Anzahl pro Minute."
+    },
+    {
+      b:1,
+      q:"Pendel A hat die Periodendauer 2 s, Pendel B 3 s. Welches hat die größere Frequenz?",
+      a:["Pendel A", "Pendel B", "beide gleich", "kommt auf die Amplitude an"], r:0,
+      s:"Wer für eine Schwingung weniger Zeit braucht, schafft mehr Schwingungen pro Sekunde: " + phM("f_A = [0,5 Hz]") + ", " + phM("f_B ≈ [0,33 Hz]") + "."
+    },
+    {
+      b:1,
+      q:"Eine Gitarrensaite schwingt mit 200 Hz. Wie viele Schwingungen macht sie in 3 s?",
+      a:["600", "67", "203", "0,015"], r:0,
+      s:"200 Schwingungen pro Sekunde, also in 3 s dreimal so viele: 200 · 3 = 600."
+    },
+    {
+      b:1,
+      q:"Zwei gleich lange Pendel starten gleichzeitig, eins ganz rechts, eins ganz links. Was haben sie gemeinsam?",
+      a:["die Periodendauer", "die Auslenkung in jedem Moment", "die Richtung in jedem Moment", "den Startpunkt"], r:0,
+      s:"Beide brauchen für eine ganze Schwingung gleich lang. Sie sind aber immer auf entgegengesetzten Seiten und laufen einander entgegen."
+    },
+
+    /* ---- 2 Diagramme und Gleichung ---- */
+    {
+      b:2,
+      q:"Wie groß ist die Periodendauer dieser Schwingung?" + QQ1_SW_LESEN,
+      a:["6 s", "3 s", "12 s", "4 s"], r:0,
+      s:"Nach 6 s beginnt der Verlauf von vorn. Nach 3 s geht der Graph zwar wieder durch null, aber in die andere Richtung. Das ist erst eine halbe Schwingung."
+    },
+    {
+      b:2,
+      q:"Wie groß ist die Amplitude dieser Schwingung?" + QQ1_SW_LESEN,
+      a:["4 cm", "8 cm", "6 cm", "2 cm"], r:0,
+      s:"Vom Nullniveau bis zum höchsten Punkt sind es 4 cm. 8 cm liegen zwischen dem tiefsten und dem höchsten Punkt."
+    },
+    {
+      b:2,
+      q:"Wo war der Körper beim Start?" + QQ1_SW_COS,
+      a:["am oberen Umkehrpunkt", "in der Ruhelage", "am unteren Umkehrpunkt", "kurz vor der Ruhelage"], r:0,
+      s:"Bei " + phM("t = [0 s]") + " liegt der Graph ganz oben: " + phM("y = [2 cm]") + ". Der Körper wurde oben losgelassen."
+    },
+    {
+      b:2,
+      q:"Wie groß ist die Frequenz dieser Schwingung?" + QQ1_SW_COS,
+      a:["1,25 Hz", "0,8 Hz", "2,5 Hz", "2 Hz"], r:0, zeit:60,
+      s:"Ablesen: " + phM("T = [0,8 s]") + ". Dann " + phM("f = 1 : [0,8 s = 1,25 Hz]") + ". 2,5 Hz kommt heraus, wenn man nur die halbe Schwingung von 0,4 s nimmt."
+    },
+    {
+      b:2,
+      q:"Welche Form hat das " + M("t") + "-" + M("y") + "-Diagramm einer harmonischen Schwingung?",
+      a:["Sinuskurve", "Zickzacklinie", "Parabel", "Kreis"], r:0,
+      s:"Harmonisch heißt sinusförmig. Der Herzschlag im EKG wiederholt sich auch, ist aber nicht sinusförmig: Er ist periodisch, aber nicht harmonisch."
+    },
+    {
+      b:2,
+      q:phM("y(t) = ŷ · sin(2π : T · t)") + " mit " + phM("ŷ = [5 cm]") + " und " + phM("T = [2 s]") + ". Wo ist der Körper nach 0,5 s?",
+      a:["5 cm über der Ruhelage", "5 cm unter der Ruhelage", "in der Ruhelage", "2,5 cm über der Ruhelage"], r:0, zeit:60,
+      s:"0,5 s ist eine Viertelschwingung: " + phM("sin(π : 2) = 1") + ", also " + phM("y = ŷ = [5 cm]") + ". Der Körper ist am oberen Umkehrpunkt."
+    },
+    {
+      b:2,
+      q:"Im Taschenrechner kommt bei " + phM("sin(2π · 0,25)") + " ungefähr 0,03 heraus. Was ist falsch?",
+      a:["Er rechnet im Gradmaß.", "Er rechnet im Bogenmaß.", "Man muss cos eintippen.", "Nichts, das Ergebnis stimmt."], r:0, zeit:60,
+      s:"2π · 0,25 ist eine Viertelschwingung, richtig ist also 1. Der Rechner muss auf Bogenmaß (Rad) stehen."
+    },
+
+    /* ---- 3 Federpendel ---- */
+    {
+      b:3,
+      q:"Wovon hängt die Periodendauer eines Federpendels ab?",
+      a:["von Masse und Federhärte", "von Masse und Amplitude", "von Federhärte und Ortsfaktor", "von Amplitude und Ortsfaktor"], r:0,
+      s:phM("T = 2π · √{m : D}") + ": Nur " + phM("m") + " und " + phM("D") + " kommen vor."
+    },
+    {
+      b:3,
+      q:"Du ersetzt die Feder eines Federpendels durch eine <b>härtere</b>. Was passiert?",
+      a:["Es schwingt schneller hin und her.", "Es schwingt langsamer hin und her.", "Die Periodendauer bleibt gleich.", "Es schwingt gar nicht mehr."], r:0,
+      s:"Eine härtere Feder zieht den Körper stärker zurück. " + phM("D") + " steht im Nenner, also wird " + phM("T") + " kleiner."
+    },
+    {
+      b:3,
+      q:"Ein Federpendel mit 100 g hat " + phM("T = [0,5 s]") + ". Welche Masse braucht man an derselben Feder für " + phM("T = [1 s]") + "?",
+      a:["400 g", "200 g", "50 g", "1000 g"], r:0, zeit:60,
+      s:"Die Masse steht unter der Wurzel. Für die doppelte Periodendauer braucht man die vierfache Masse, denn √4 = 2."
+    },
+    {
+      b:3,
+      q:"An einer Feder hängt ein Körper mit 1 kg. Die Feder hat " + phM("D = [100 N/m]") + ". Wie groß ist " + phM("T") + "?",
+      a:["etwa 0,6 s", "etwa 0,06 s", "etwa 6 s", "etwa 63 s"], r:0, zeit:75,
+      s:phM("T = 2π · √{1 : 100} [s] = 2π · 0,1 [s] ≈ [0,63 s]") + ". Ohne die Wurzel kommen 0,06 s heraus, mit vertauschtem Bruch 63 s."
+    },
+    {
+      b:3,
+      q:"Auf einer Raumstation ist alles schwerelos. Funktioniert dort ein Federpendel?",
+      a:["Ja, mit derselben Periodendauer.", "Ja, mit größerer Periodendauer.", "Ja, mit kleinerer Periodendauer.", "Nein, es schwingt nicht."], r:0,
+      s:"Beim Federpendel zieht die Feder den Körper zurück, nicht die Erde. So bestimmt man auf Raumstationen sogar die Masse der Besatzung."
+    },
+
+    /* ---- 4 Fadenpendel ---- */
+    {
+      b:4,
+      q:"Welche Änderung macht die Periodendauer eines Fadenpendels größer?",
+      a:["längerer Faden", "kürzerer Faden", "schwerere Kugel", "leichtere Kugel"], r:0,
+      s:phM("T = 2π · √{l : g}") + ": Ein längerer Faden heißt größeres " + phM("T") + ". Die Masse kommt nicht vor."
+    },
+    {
+      b:4,
+      q:"Ein Fadenpendel soll <b>doppelt so schnell</b> hin und her schwingen (halbe Periodendauer). Wie lang muss der Faden sein?",
+      a:["ein Viertel so lang", "halb so lang", "doppelt so lang", "viermal so lang"], r:0, zeit:60,
+      s:"Die Länge steht unter der Wurzel: √(1 : 4) = 1 : 2. Mit halber Länge sinkt " + phM("T") + " nur auf etwa 71 %."
+    },
+    {
+      b:4,
+      q:"Ein Fadenpendel wird von der Erde auf den Mond gebracht. Dort ist der Ortsfaktor kleiner. Was gilt?",
+      a:["Es schwingt langsamer.", "Es schwingt schneller.", "Es schwingt genauso.", "Es schwingt nicht."], r:0,
+      s:phM("g") + " steht im Nenner: kleineres " + phM("g") + ", größeres " + phM("T") + ". Der Mond zieht die Kugel schwächer zur Ruhelage zurück."
+    },
+    {
+      b:4,
+      q:"Für welche Auslenkungen gilt die Formel " + phM("T = 2π · √{l : g}") + " gut?",
+      a:["nur für kleine Winkel", "nur für große Winkel", "für alle Winkel gleich gut", "nur für genau 90°"], r:0,
+      s:"Nur bei kleinen Winkeln (bis etwa 10°) ist die rücktreibende Kraft fast proportional zur Auslenkung. Bei großen Winkeln dauert eine Schwingung länger."
+    },
+    {
+      b:4,
+      q:"Ein Pendel ist 1 m lang. Wie groß ist die Periodendauer ungefähr? (" + phM("√{1 : 10} ≈ 0,32") + ", " + phM("2π ≈ 6,3") + ")",
+      a:["2 s", "1 s", "0,3 s", "6 s"], r:0, zeit:60,
+      s:phM("T ≈ 6,3 · 0,32 [s] ≈ [2 s]") + ". Von einem Umkehrpunkt zum anderen braucht das Pendel die Hälfte, also 1 s."
+    },
+    {
+      b:4,
+      q:"Zwei Gruppen messen mit gleich langen Pendeln. Gruppe A nimmt eine Holzkugel, Gruppe B eine gleich große Stahlkugel. Was messen sie?",
+      a:["fast dieselbe Periodendauer", "A deutlich mehr als B", "B deutlich mehr als A", "B doppelt so viel wie A"], r:0,
+      s:"Die schwere Kugel wird stärker angezogen, ist aber auch träger. Beides gleicht sich aus wie beim freien Fall."
+    },
+
+    /* ---- 5 Kraft und Energie ---- */
+    {
+      b:5,
+      q:"In welche Richtung zeigt die rücktreibende Kraft?",
+      a:["immer zur Ruhelage", "immer nach unten", "immer in Bewegungsrichtung", "immer von der Ruhelage weg"], r:0,
+      s:"Sie zieht den Körper zurück zur Ruhelage. Das ist manchmal in Bewegungsrichtung (dann wird er schneller) und manchmal dagegen (dann wird er langsamer)."
+    },
+    {
+      b:5,
+      q:"Ein Federpendel ist 3 cm ausgelenkt, die rücktreibende Kraft ist 6 N. Wie groß ist sie bei 1 cm?",
+      a:["2 N", "6 N", "3 N", "18 N"], r:0,
+      s:"Beim Federpendel ist die Kraft proportional zur Auslenkung: ein Drittel der Auslenkung, ein Drittel der Kraft."
+    },
+    {
+      b:5,
+      q:"Ein Wagen schwingt waagerecht zwischen zwei Federn. Wo ist seine <b>Beschleunigung</b> am größten?",
+      a:["an den Umkehrpunkten", "in der Ruhelage", "kurz vor der Ruhelage", "überall gleich groß"], r:0,
+      s:"Große Auslenkung, große Kraft, große Beschleunigung (" + phM("F = m · a") + "). In der Ruhelage ist die Beschleunigung null, dafür die Geschwindigkeit am größten."
+    },
+    {
+      b:5,
+      q:"Ein Fadenpendel schwingt von ganz links zur Mitte. Welche Energieumwandlung passt?",
+      a:["potenzielle in kinetische Energie", "kinetische in potenzielle Energie", "potenzielle in Spannenergie", "kinetische in Spannenergie"], r:0,
+      s:"Ganz links ist die Kugel am höchsten und in Ruhe. Auf dem Weg nach unten wird sie schneller. Eine Feder gibt es hier nicht."
+    },
+    {
+      b:5,
+      q:"Wo ist die <b>Gesamtenergie</b> eines Pendels ohne Reibung am größten?",
+      a:["überall gleich groß", "in der Ruhelage", "an den Umkehrpunkten", "kurz nach dem Start"], r:0,
+      s:"Ohne Reibung bleibt die Summe der Energien gleich. Es ändert sich nur, in welcher Form die Energie vorliegt."
+    },
+
+    /* ---- 6 Daempfung ---- */
+    {
+      b:6,
+      q:"Welche Größe nimmt bei dieser Schwingung ab?" + QQ1_SW_DAEMPF,
+      a:["die Amplitude", "die Periodendauer", "die Frequenz", "die Masse"], r:0,
+      s:"Die Ausschläge werden kleiner: gedämpfte Schwingung. Die Abstände zwischen den Maxima bleiben 4 s."
+    },
+    {
+      b:6,
+      q:"Wie ändert sich die Amplitude in jeder Periode?" + QQ1_SW_DAEMPF,
+      a:["Sie halbiert sich.", "Sie sinkt immer um 4 cm.", "Sie sinkt immer um 2 cm.", "Sie wird geviertelt."], r:0, zeit:60,
+      s:"8 cm, 4 cm, 2 cm, 1 cm: Es ist immer derselbe Faktor, nicht derselbe Abstand. Die Abnahme ist exponentiell."
+    },
+    {
+      b:6,
+      q:"Wo ist eine <b>starke</b> Dämpfung erwünscht?",
+      a:["beim Stoßdämpfer im Auto", "beim Pendel einer Standuhr", "bei einer Gitarrensaite", "bei einer Kinderschaukel"], r:0,
+      s:"Nach einem Schlagloch soll das Auto nicht lange weiterschwingen. Uhr, Saite und Schaukel sollen dagegen möglichst lange schwingen."
+    },
+    {
+      b:6,
+      q:"Eine Tür mit Türschließer fällt langsam zu und schwingt <b>nicht</b> über. Wie heißt so eine Bewegung?",
+      a:["Kriechfall", "Schwingfall", "freier Fall", "harmonische Schwingung"], r:0,
+      s:"Die Dämpfung ist so stark, dass gar keine Schwingung entsteht. Beim Schwingfall würde die Tür mehrmals hin und her schwingen."
+    },
+    {
+      b:6,
+      q:"Ein Pendel schwingt in Wasser statt in Luft. Was beobachtet man vor allem?",
+      a:["Die Amplitude nimmt schneller ab.", "Die Amplitude nimmt langsamer ab.", "Die Amplitude bleibt gleich.", "Die Amplitude nimmt zu."], r:0,
+      s:"Im Wasser ist die Reibung größer. Die Energie der Schwingung wird schneller in thermische Energie umgewandelt."
+    }
+  ]
+};
+
+/* E-Phase Physik (Profil, eN): Reibung bis Zentripetalkraft, Bereiche in der
+   Reihenfolge des Unterrichts. Ohne Drehimpuls. Kontexte aus Klausuren und
+   Probeklausur (Crashtest, Auffahrunfall, Reifentest, Losreissen) gemieden. */
+var QE_ST_KOPPELN = phDia(kDia({ xmax:5.5, ymax:4, gx:1, gy:1, xname:"t in s", yname:"v in m/s",
+  linien:[{ p:[[0,3],[2,3],[2.15,1],[5,1]], name:"A", at:[0.9,3.2] }, { p:[[0,0],[2,0],[2.15,1],[5,1]], farbe:"--fg-4", name:"B", at:[0.9,0.2] }] }));
+var QE_STOESSE = {
+  fach:"Physik",
+  stufe:"E",
+  titel:"Reibung, Impuls, Kreisbewegung",
+  unter:"E-Phase eN, Training: Reibung, Impuls und Kraft, Impulserhaltung, plastische und elastische Stöße, Grundgrößen der Kreisbewegung, Zentripetalkraft. Bereiche in der Reihenfolge des Unterrichts. Rechnen mit g = 10 m/s², ohne Taschenrechner.",
+  sekunden:45,
+  bereiche:["Reibung", "Impuls und Kraft", "Impulserhaltung", "Plastische Stöße", "Elastische Stöße", "Kreisbewegung: Grundgrößen", "Zentripetalkraft"],
+  alleBereiche:true,
+  fragen:[
+    /* ---- 0 Reibung ---- */
+    {
+      b:0,
+      q:"Ein Schrank (50 kg) wird über waagerechten Boden geschoben, " + phM("μ_G = 0,3") + ". Wie groß ist die Gleitreibungskraft?",
+      a:["150 N", "15 N", "500 N", "1667 N"], r:0,
+      s:phM("F_R = μ_G · F_N = 0,3 · [500 N = 150 N]") + ". 15 N kommen heraus, wenn man die Masse statt der Normalkraft einsetzt."
+    },
+    {
+      b:0,
+      q:"Ein Auto macht eine Vollbremsung, einmal mit ABS (Räder rollen) und einmal mit blockierten Rädern. Was gilt auf trockener Straße?",
+      a:["Mit ABS ist der Bremsweg kürzer.", "Blockiert ist der Bremsweg kürzer.", "Die Bremswege sind gleich lang.", "Nur die Masse entscheidet."], r:0,
+      s:"Rollende Räder haften, blockierte gleiten. Die maximale Haftreibung ist größer als die Gleitreibung. Außerdem lässt sich das Auto mit ABS noch lenken."
+    },
+    {
+      b:0,
+      q:"Ein Klotz (10 kg) gleitet mit konstanter Geschwindigkeit, die Zugkraft beträgt 30 N. Wie groß ist " + phM("μ_G") + "?",
+      a:["0,3", "3", "0,33", "30"], r:0,
+      s:"Konstante Geschwindigkeit heißt Kräftegleichgewicht: " + phM("F_R = [30 N]") + ". Dann " + phM("μ_G = F_R : F_N = 30 : 100 = 0,3") + "."
+    },
+    {
+      b:0,
+      q:"Auf einer schiefen Ebene wird der Neigungswinkel größer. Was passiert mit der Normalkraft auf den Körper?",
+      a:["Sie wird kleiner.", "Sie wird größer.", "Sie bleibt gleich.", "Sie wird gleich der Gewichtskraft."], r:0,
+      s:phM("F_N = m · g · cos(α)") + ". Je steiler, desto weniger drückt der Körper auf die Ebene. Deshalb sinkt auch die größtmögliche Haftreibung."
+    },
+    {
+      b:0,
+      q:"Ein Klotz liegt auf einem Brett. Beim Anheben rutscht er ab 30° los. Ab welchem Winkel rutscht ein <b>doppelt so schwerer</b> Klotz (gleiches Material)?",
+      a:["ebenfalls ab 30°", "schon ab 15°", "erst ab 60°", "schon ab 26,6°"], r:0, zeit:60,
+      s:"Am Grenzwinkel sind Hangabtriebskraft und maximale Haftreibung gleich groß. Beide sind proportional zur Masse, sie kürzt sich."
+    },
+    {
+      b:0,
+      q:"Welche Kraft schiebt ein anfahrendes Fahrrad nach vorn?",
+      a:["Haftreibung der Straße am Hinterrad", "Gleitreibung der Straße am Hinterrad", "Druck der Füße auf die Pedale", "Kraft der Kette auf das Ritzel"], r:0,
+      s:"Nur eine Kraft von außen kann das ganze Fahrrad beschleunigen. Der Reifen drückt die Straße nach hinten, die Straße ihn nach vorn. Er rutscht dabei nicht, also Haftreibung."
+    },
+
+    /* ---- 1 Impuls und Kraft ---- */
+    {
+      b:1,
+      q:"Wer hat den größeren Impuls: ein Ball (0,5 kg, 20 m/s) oder eine Kugel (5 kg, 2 m/s)?",
+      a:["beide gleich viel", "der Ball", "die Kugel", "kommt auf die Richtung an"], r:0,
+      s:phM("p = m · v") + ": Beides ergibt 10 N·s. Die kinetische Energie ist dagegen verschieden: 100 J beim Ball, 10 J bei der Kugel."
+    },
+    {
+      b:1,
+      q:"Welche Einheit ist <b>keine</b> Einheit des Impulses?",
+      a:["kg · m/s²", "kg · m/s", "N · s", "g · km/h"], r:0,
+      s:"kg · m/s² ist Newton, also eine Kraft. 1 N · s = 1 kg · m/s² · s = 1 kg · m/s. Auch Masse in g mal Geschwindigkeit in km/h ist ein Impuls, nur ungewöhnlich angegeben."
+    },
+    {
+      b:1,
+      q:"Ein Ball (0,2 kg) trifft mit 10 m/s senkrecht auf eine Wand und prallt mit 10 m/s zurück. Wie groß ist der Betrag der Impulsänderung?",
+      a:["4 N·s", "2 N·s", "0 N·s", "20 N·s"], r:0, zeit:60,
+      s:"Die Richtung kehrt sich um: von +2 N·s auf −2 N·s. Die Änderung beträgt 4 N·s. Null wäre sie nur, wenn der Ball einfach weiterflöge."
+    },
+    {
+      b:1,
+      q:"Auf einen ruhenden Eisstock wirken 2 s lang 15 N. Reibung wird vernachlässigt. Welchen Impuls hat er dann?",
+      a:["30 N·s", "7,5 N·s", "17 N·s", "Dafür fehlt die Masse."], r:0,
+      s:phM("Δp = F · Δt = [15 N] · [2 s] = [30 N·s]") + ". Die Masse braucht man erst, wenn man die Geschwindigkeit wissen will."
+    },
+    {
+      b:1,
+      q:"Ein Hockeyball (0,15 kg) wird aus der Ruhe auf 20 m/s geschlagen. Der Schläger berührt ihn 0,01 s lang. Wie groß ist die mittlere Kraft?",
+      a:["300 N", "3 N", "0,03 N", "3000 N"], r:0, zeit:75,
+      s:phM("Δp = [0,15 kg] · [20 m/s] = [3 N·s]") + ", dann " + phM("F = Δp : Δt = [3 N·s] : [0,01 s] = [300 N]") + "."
+    },
+    {
+      b:1,
+      q:"Die Geschwindigkeit eines Körpers verdoppelt sich. Was passiert mit Impuls " + phM("p") + " und kinetischer Energie " + phM("E") + "?",
+      a:[phM("p") + " doppelt, " + phM("E") + " vierfach", phM("p") + " doppelt, " + phM("E") + " doppelt", phM("p") + " vierfach, " + phM("E") + " doppelt", phM("p") + " vierfach, " + phM("E") + " vierfach"], r:0,
+      s:"Im Impuls steht " + phM("v") + " einfach, in der kinetischen Energie im Quadrat."
+    },
+
+    /* ---- 2 Impulserhaltung ---- */
+    {
+      b:2,
+      q:"Wann bleibt der Gesamtimpuls zweier Körper erhalten?",
+      a:["wenn keine äußere resultierende Kraft wirkt", "nur wenn der Stoß elastisch ist", "nur wenn beide gleich schwer sind", "wenn keine Kräfte zwischen ihnen wirken"], r:0,
+      s:"Die Kräfte zwischen den Körpern sind gleich groß und entgegengesetzt, sie ändern den Gesamtimpuls nicht. Das gilt für jede Art von Stoß."
+    },
+    {
+      b:2,
+      q:"Zwei ruhende Eisläufer (60 kg und 80 kg) stoßen sich voneinander ab. Wie groß ist der Gesamtimpuls danach?",
+      a:["0 N·s", "140 N·s", "20 N·s", "Dafür fehlt die Geschwindigkeit."], r:0,
+      s:"Vorher war er null, also bleibt er null. Die beiden Impulse sind gleich groß und entgegengesetzt gerichtet."
+    },
+    {
+      b:2,
+      q:"Ein Kind (40 kg) springt mit 2 m/s von einem ruhenden Floß (160 kg) ins Wasser. Wie schnell ist das Floß danach?",
+      a:["0,5 m/s", "2 m/s", "8 m/s", "0,4 m/s"], r:0, zeit:60,
+      s:phM("[40 kg] · [2 m/s] = [80 N·s]") + " nach vorn, also auch 80 N·s nach hinten: 80 : 160 = 0,5 m/s. 0,4 kommt heraus, wenn man durch die gesamte Masse teilt."
+    },
+    {
+      b:2,
+      q:"Zwei Curlingsteine (je 20 kg) gleiten aufeinander zu, einer mit 3 m/s, der andere mit 1 m/s. Wie groß ist der Betrag des Gesamtimpulses?",
+      a:["40 N·s", "80 N·s", "60 N·s", "0 N·s"], r:0, zeit:60,
+      s:"Entgegengesetzte Richtungen haben entgegengesetzte Vorzeichen: 60 N·s − 20 N·s = 40 N·s. Die Addition ohne Vorzeichen ergibt 80 N·s."
+    },
+    {
+      b:2,
+      q:"Eine Rakete beschleunigt im leeren Weltraum. Was gilt für den Betrag der Impulsänderung?",
+      a:["Gas und Rakete bekommen gleich viel.", "Nur die Rakete bekommt Impuls.", "Das leichte Gas bekommt viel weniger.", "Ohne Luft kann sich kein Impuls ändern."], r:0,
+      s:"Das Gas ist leicht, aber sehr schnell. Sein Impuls nach hinten ist genauso groß wie der Impulsgewinn der Rakete nach vorn."
+    },
+
+    /* ---- 3 Plastische Stoesse ---- */
+    {
+      b:3,
+      q:"Wagen A koppelt an den ruhenden Wagen B an. Was gilt für die Massen?" + QE_ST_KOPPELN,
+      a:["B ist doppelt so schwer wie A.", "B ist dreimal so schwer wie A.", "A ist doppelt so schwer wie B.", "Beide sind gleich schwer."], r:0, zeit:75,
+      s:"Der Impuls bleibt gleich, die Geschwindigkeit sinkt von 3 m/s auf 1 m/s. Also bewegt sich danach die dreifache Masse: " + phM("m_A + m_B = 3 · m_A") + ", " + phM("m_B = 2 · m_A") + "."
+    },
+    {
+      b:3,
+      q:"Ein Wagen (1 kg, 4 m/s) trifft auf einen gleichen ruhenden Wagen und koppelt an. Wie schnell fahren beide?",
+      a:["2 m/s", "4 m/s", "1 m/s", "2,8 m/s"], r:0,
+      s:phM("[4 N·s] : [2 kg] = [2 m/s]") + ". 2,8 m/s erhält, wer mit der kinetischen Energie rechnet. Die bleibt hier aber nicht erhalten."
+    },
+    {
+      b:3,
+      q:"Zwei gleiche Knetkugeln fliegen gleich schnell frontal aufeinander zu und kleben zusammen. Wo ist die kinetische Energie geblieben?",
+      a:["in Verformung und Erwärmung der Knete", "Sie steckt noch im Gesamtimpuls.", "Sie hat sich gegenseitig aufgehoben.", "in der Gewichtskraft der Knete"], r:0,
+      s:"Impulse haben ein Vorzeichen und ergeben zusammen null. Energien sind nie negativ, sie können sich nicht aufheben, nur umwandeln."
+    },
+    {
+      b:3,
+      q:"Ein Boot (200 kg) treibt mit 3 m/s. Von einer Brücke springt senkrecht eine Person (100 kg) hinein. Wie schnell treibt es dann? (Wasserwiderstand vernachlässigt)",
+      a:["2 m/s", "3 m/s", "1,5 m/s", "6 m/s"], r:0, zeit:75,
+      s:"Waagerecht bringt die Person keinen Impuls mit. Die 600 N·s verteilen sich auf 300 kg: 600 : 300 = 2 m/s."
+    },
+    {
+      b:3,
+      q:"Wagen A (3 kg, 2 m/s nach rechts) und Wagen B (1 kg, 2 m/s nach links) stoßen zusammen und koppeln. Was passiert?",
+      a:["Sie fahren mit 1 m/s nach rechts.", "Sie fahren mit 2 m/s nach rechts.", "Sie fahren mit 1 m/s nach links.", "Sie bleiben stehen."], r:0, zeit:75,
+      s:"Gesamtimpuls nach rechts: 6 N·s − 2 N·s = 4 N·s. Geteilt durch 4 kg ergibt 1 m/s nach rechts."
+    },
+    {
+      b:3,
+      q:"Ein Körper trifft plastisch auf einen <b>gleich schweren</b> ruhenden. Welcher Anteil der kinetischen Energie bleibt übrig?",
+      a:["die Hälfte", "ein Viertel", "alles", "nichts"], r:0, zeit:75,
+      s:"Doppelte Masse, halbe Geschwindigkeit: " + phM("½ · 2m · (v : 2)² = ½ · (½ · m · v²)") + ". Die andere Hälfte wird umgewandelt."
+    },
+
+    /* ---- 4 Elastische Stoesse ---- */
+    {
+      b:4,
+      q:"Was bleibt bei einem elastischen Stoß erhalten?",
+      a:["Gesamtimpuls und kinetische Energie", "nur der Gesamtimpuls", "nur die kinetische Energie", "die Geschwindigkeit jedes Körpers"], r:0,
+      s:"Beides zusammen legt die beiden Geschwindigkeiten nach dem Stoß fest. Beim plastischen Stoß bleibt nur der Gesamtimpuls erhalten."
+    },
+    {
+      b:4,
+      q:"Eine Billardkugel trifft eine gleiche ruhende Kugel genau in der Mitte (elastischer Stoß, Drehung vernachlässigt). Was passiert?",
+      a:["Die erste bleibt liegen, die zweite rollt weg.", "Beide rollen gleich schnell weiter.", "Die erste prallt zurück, die zweite bleibt.", "Beide bleiben liegen."], r:0,
+      s:"Bei gleichen Massen und zentralem Stoß werden die Geschwindigkeiten getauscht. Nur so bleiben Impuls und kinetische Energie beide erhalten."
+    },
+    {
+      b:4,
+      q:"Ein leichter Wagen stößt elastisch gegen einen viel schwereren ruhenden Wagen. Was macht der leichte?",
+      a:["Er prallt zurück.", "Er bleibt stehen.", "Er fährt langsamer weiter.", "Er fährt schneller weiter."], r:0,
+      s:phM("v_1′ = (m_1 − m_2) : (m_1 + m_2) · v_1") + ". Ist " + phM("m_1") + " kleiner als " + phM("m_2") + ", wird " + phM("v_1′") + " negativ."
+    },
+    {
+      b:4,
+      q:"Eine schwere Kugel trifft mit 5 m/s elastisch auf eine ruhende, <b>sehr leichte</b> Kugel. Wie schnell ist die leichte danach ungefähr?",
+      a:["10 m/s", "5 m/s", "2,5 m/s", "100 m/s"], r:0, zeit:60,
+      s:phM("v_2′ = 2 · m_1 : (m_1 + m_2) · v_1 ≈ 2 · v_1") + ". Schneller als doppelt so schnell geht es nicht, egal wie leicht die Kugel ist."
+    },
+    {
+      b:4,
+      q:"Vor dem Stoß haben zwei Wagen zusammen 10 J kinetische Energie, danach 9 J. Sie trennen sich wieder. Was für ein Stoß war das?",
+      a:["teilelastisch", "elastisch", "vollkommen unelastisch", "Das ist unmöglich."], r:0,
+      s:"Ein Teil der Energie wurde umgewandelt, also nicht ganz elastisch. Die Wagen trennen sich, also auch nicht vollkommen unelastisch. So sind fast alle realen Stöße."
+    },
+
+    /* ---- 5 Kreisbewegung: Grundgroessen ---- */
+    {
+      b:5,
+      q:"Eine Drehtür dreht sich 12-mal pro Minute. Wie groß ist die Umlaufdauer?",
+      a:["5 s", "12 s", "0,2 s", "720 s"], r:0,
+      s:phM("T = t : N = [60 s] : 12 = [5 s]") + ". 0,2 ist die Frequenz in Hz."
+    },
+    {
+      b:5,
+      q:"Zwei Kinder sitzen auf einem Karussell, eins außen, eins halb so weit von der Mitte. Was gilt?",
+      a:["gleiche Winkel-, verschiedene Bahngeschwindigkeit", "verschiedene Winkel-, gleiche Bahngeschwindigkeit", "gleiche Winkel- und gleiche Bahngeschwindigkeit", "verschiedene Winkel- und Bahngeschwindigkeit"], r:0, zeit:60,
+      s:"Beide brauchen für einen Umlauf gleich lange, also ist " + phM("ω") + " gleich. Außen ist der Kreis doppelt so lang, also ist dort " + phM("v = ω · r") + " doppelt so groß."
+    },
+    {
+      b:5,
+      q:"Ein Rad dreht sich in 0,5 s einmal. Wie groß ist die Winkelgeschwindigkeit?",
+      a:[phM("4π · [1/s]"), phM("2π · [1/s]"), phM("π · [1/s]"), phM("0,5π · [1/s]")], r:0,
+      s:phM("ω = 2π : T = 2π : [0,5 s] = 4π · [1/s]") + ", das sind etwa 12,6 pro Sekunde."
+    },
+    {
+      b:5,
+      q:"In welche Richtung zeigt die Bahngeschwindigkeit bei einer Kreisbewegung?",
+      a:["tangential zur Kreisbahn", "zum Mittelpunkt", "vom Mittelpunkt weg", "in Richtung der Drehachse"], r:0,
+      s:"Sie steht immer senkrecht auf dem Radius. Deshalb fliegen die Funken einer Schleifscheibe tangential weg."
+    },
+    {
+      b:5,
+      q:"Ein Fahrradreifen hat 2 m Umfang und dreht sich 3-mal pro Sekunde. Wie schnell fährt das Rad?",
+      a:["6 m/s", "1,5 m/s", "0,67 m/s", "19 m/s"], r:0,
+      s:"Bei jeder Umdrehung kommt das Rad einen Umfang weiter: 3 · 2 m = 6 m pro Sekunde. 19 m/s erhält, wer noch einmal mit π malnimmt."
+    },
+    {
+      b:5,
+      q:"Ein Punkt bewegt sich mit konstantem Tempo auf einem Kreis. Ist das eine beschleunigte Bewegung?",
+      a:["Ja, die Richtung ändert sich.", "Ja, das Tempo ändert sich.", "Nein, das Tempo bleibt gleich.", "Nein, es wirkt keine Kraft."], r:0,
+      s:"Geschwindigkeit hat Betrag und Richtung. Schon wenn sich nur die Richtung ändert, ist die Bewegung beschleunigt."
+    },
+
+    /* ---- 6 Zentripetalkraft ---- */
+    {
+      b:6,
+      q:"Eine Eisschnellläuferin läuft dieselbe Kurve <b>dreimal</b> so schnell. Wie groß ist die nötige Zentripetalkraft?",
+      a:["neunmal so groß", "dreimal so groß", "sechsmal so groß", "ein Drittel so groß"], r:0,
+      s:phM("F_Z = m · v² : r") + ": Die Geschwindigkeit steht im Quadrat, 3² = 9."
+    },
+    {
+      b:6,
+      q:"Ein Auto fährt auf ebener Straße durch eine Kurve. Welche Kraft ist die Zentripetalkraft?",
+      a:["die Haftreibung an den Reifen", "die Antriebskraft des Motors", "die Gewichtskraft des Autos", "die Normalkraft der Straße"], r:0,
+      s:"Nur die Haftreibung kann auf ebener Straße zur Kurvenmitte zeigen. Reicht sie nicht, rutscht das Auto."
+    },
+    {
+      b:6,
+      q:"Welche Kräfte wirken auf eine Person im Kettenkarussell? (Sicht von außen, ohne Luftwiderstand)",
+      a:["Gewichtskraft und Kettenkraft", "Gewichts-, Ketten- und Zentripetalkraft", "Gewichts-, Ketten- und Zentrifugalkraft", "nur die Zentripetalkraft"], r:0, zeit:60,
+      s:"Die Zentripetalkraft ist keine dritte Kraft, sondern die Resultierende aus Gewichtskraft und Kettenkraft."
+    },
+    {
+      b:6,
+      q:"Du fährst im Auto durch eine Linkskurve und wirst gegen die rechte Tür gedrückt. Warum? (Sicht von außen)",
+      a:["Dein Körper ist träge.", "Eine Kraft drückt nach rechts.", "Die Zentripetalkraft zeigt nach rechts.", "Deine Gewichtskraft kippt nach rechts."], r:0,
+      s:"Trägheitsprinzip: Ohne Kraft ginge es geradeaus. Die Tür drückt dich nach links und zwingt dich auf die Kreisbahn."
+    },
+    {
+      b:6,
+      q:"Ein Auto fährt durch eine Kurve mit " + phM("r = [50 m]") + ", " + phM("μ_H = 0,8") + ". Wie schnell darf es höchstens sein?",
+      a:["20 m/s", "40 m/s", "400 m/s", "6,3 m/s"], r:0, zeit:75,
+      s:phM("v_max = √{μ_H · g · r} = √{0,8 · 10 · 50} [m/s] = √{400} [m/s] = [20 m/s]") + ", also 72 km/h. Die Masse spielt keine Rolle."
+    },
+    {
+      b:6,
+      q:"Eine Trommel dreht sich doppelt so schnell (" + phM("ω") + " doppelt). Was passiert mit der Zentripetalbeschleunigung an der Wand?",
+      a:["Sie vervierfacht sich.", "Sie verdoppelt sich.", "Sie halbiert sich.", "Sie bleibt gleich."], r:0,
+      s:phM("a_Z = ω² · r") + ": Die Winkelgeschwindigkeit steht im Quadrat, der Radius bleibt gleich."
+    }
+  ]
+};
+
+var Q_SAETZE = [Q7_RATIONAL, Q7_BASAL, Q2_QUANTEN, QE_KINEMATIK, Q8_TERME, Q6_BRUECHE, Q8_FLAECHE, Q10_EXPONENTIAL, Q1_EBENEN, Q10_ENERGIEFORMEN, Q7_FUNKTIONEN, QE_KURVE, QQ1_SCHWINGUNGEN, QE_STOESSE];
 
 /* -----------------------------------------------------------------------
    LIVE-QUIZ: QR-Code
@@ -22802,7 +23363,340 @@ var MMQ2_ATOM = {
   ]
 };
 
-var MM_SAETZE = [MM7_FUNKTIONEN, MM8_VIERECKE, MM10_EXPO, MME_KURVE, MMQ1_VEKTOREN, MM10_ENERGIE, MME_NEWTON, MMQ1_MAGNET, MMQ2_ABI, MMQ2_ATOM];
+/* Q1 Physik gN: mechanische Schwingungen, einfach gehalten. Ohne Resonanz,
+   Schwingkreis und Wellen. Auslenkung y, Amplitude ŷ wie im Unterricht. */
+function mmSwDia(a, T){
+  return mmKoord({ x:[0, 8], y:[-4, 4], g:1, zx:2, zu:1, zy:2, xn:'<tspan font-style="italic">t</tspan> in s', yn:'<tspan font-style="italic">y</tspan> in cm',
+    fn:[{ f:function(t){ return a * Math.sin(2 * Math.PI * t / T); }, von:0, bis:8 }] });
+}
+function mmSwKurve(fn){
+  return mmKoord({ x:[0, 8], y:[-4, 4], g:1, zx:0, zy:0, xn:'<tspan font-style="italic">t</tspan>', fn:[{ f:fn, von:0, bis:8 }] });
+}
+function mmSwWerte(T, a){ return mmE(phM("T = [" + T + " s]")) + "<br>" + mmE(phM("ŷ = [" + a + " cm]")); }
+var MMQ1_SCHWINGUNG = {
+  kurz:"schwingungq1", fach:"Physik", stufe:"Q1", titel:"Schwingungen",
+  unter:"Grundbegriffe, Diagramme, Federpendel und Fadenpendel, Dämpfung",
+  arten:mmArten(["Größen und Begriffe", "Diagramme", "Erklärungen", "Federpendel und Fadenpendel", "Fehlvorstellungen"]),
+  paare:[
+    /* Groessen und Begriffe */
+    {art:"begriff", a:{t:"Begriff", h:"Ruhelage"}, b:{t:"Bedeutung", h:"Hier bleibt der Körper, wenn er nicht schwingt."},
+      w:"In der Ruhelage heben sich die Kräfte auf den Körper auf."},
+    {art:"begriff", a:{t:"Begriff", h:"Aus&shy;lenkung"}, b:{t:"Bedeutung", h:"Abstand von der Ruhelage in diesem Moment"},
+      w:"Die Auslenkung " + phM("y") + " ändert sich ständig. Auf der einen Seite der Ruhelage ist sie positiv, auf der anderen negativ."},
+    {art:"begriff", a:{t:"Begriff", h:"Amplitude"}, b:{t:"Bedeutung", h:"größter Abstand von der Ruhelage"},
+      w:"Formelzeichen " + phM("ŷ") + ". Ohne Reibung bleibt die Amplitude gleich."},
+    {art:"begriff", a:{t:"Begriff", h:"Umkehr&shy;punkt"}, b:{t:"Bedeutung", h:"Hier ist der Körper für einen Moment in Ruhe."},
+      w:"Am Umkehrpunkt wechselt die Bewegungsrichtung, also ist die Geschwindigkeit kurz null."},
+    {art:"begriff", a:{t:"Begriff", h:"Perioden&shy;dauer"}, b:{t:"Bedeutung", h:"Zeit für eine ganze Schwingung"},
+      w:"Formelzeichen " + phM("T") + ", Einheit Sekunde. Ganz heißt: einmal hin und zurück."},
+    {art:"begriff", a:{t:"Begriff", h:"Frequenz"}, b:{t:"Bedeutung", h:"Anzahl der Schwin&shy;gungen pro Sekunde"},
+      w:"Formelzeichen " + phM("f") + ", Einheit Hertz. Es gilt " + phM("f = 1 : T") + "."},
+
+    /* Diagramme */
+    {art:"darst", a:{t:"t-y-Diagramm", bild:1, h:mmSwDia(3, 4)}, b:{t:"Kenngrößen", h:mmSwWerte(4, 3)},
+      w:"Nach 4 s beginnt die Schwingung von vorn. Der höchste Punkt liegt 3 cm über der Ruhelage."},
+    {art:"darst", a:{t:"t-y-Diagramm", bild:1, h:mmSwDia(3, 2)}, b:{t:"Kenngrößen", h:mmSwWerte(2, 3)},
+      w:"In 8 s passen vier Schwingungen. Der höchste Punkt liegt 3 cm über der Ruhelage."},
+    {art:"darst", a:{t:"t-y-Diagramm", bild:1, h:mmSwDia(1, 4)}, b:{t:"Kenngrößen", h:mmSwWerte(4, 1)},
+      w:"Nach 4 s beginnt die Schwingung von vorn. Der höchste Punkt liegt nur 1 cm über der Ruhelage."},
+    {art:"darst", a:{t:"Verlauf ohne Zahlen", bild:1, h:mmSwKurve(function(t){ return 3.5 * Math.exp(-0.28 * t) * Math.cos(Math.PI * t); })}, b:{t:"Vorgang", h:"Ein Pendel schwingt mit Reibung."},
+      w:"Gedämpfte Schwingung: Die Amplitude wird immer kleiner."},
+    {art:"darst", a:{t:"Verlauf ohne Zahlen", bild:1, h:mmSwKurve(function(t){ return 3 * Math.cos(Math.PI * t / 2); })}, b:{t:"Vorgang", h:"Ein Pendel schwingt ohne Reibung."},
+      w:"Ungedämpfte Schwingung: Die Amplitude bleibt gleich."},
+
+    /* Erklaerungen */
+    {art:"erkl", a:{t:"Frage", h:"Warum stoppt man die Zeit für zehn Schwin&shy;gungen statt für eine?"}, b:{t:"Antwort", h:"Der Fehler beim Stoppen verteilt sich auf zehn Perioden."},
+      w:"0,2 s Fehler bei zehn Schwingungen sind nur 0,02 s Fehler bei der Periodendauer."},
+    {art:"erkl", a:{t:"Frage", h:"Warum bleibt ein Pendel nicht gleich in der Ruhelage stehen?"}, b:{t:"Antwort", h:"Dort ist es am schnellsten und wegen seiner Trägheit schwingt es weiter."},
+      w:"In der Ruhelage wirkt keine rücktreibende Kraft, der Körper behält dort seine Geschwindigkeit."},
+    {art:"erkl", a:{t:"Frage", h:"Warum kommt ein Pendel im Klassen&shy;raum nach einiger Zeit zur Ruhe?"}, b:{t:"Antwort", h:"Die Reibung macht aus seiner Energie thermische Energie."},
+      w:"Die Energie verschwindet nicht. Luft, Faden und Aufhängung werden ein wenig wärmer."},
+    {art:"erkl", a:{t:"Frage", h:"Wann ist eine Schwingung harmonisch?"}, b:{t:"Antwort", h:"wenn die rück&shy;treibende Kraft pro&shy;portional zur Auslenkung ist"},
+      w:"Dann ist der Graph eine Sinuskurve. Beim Federpendel gilt " + phM("F = −D · y") + "."},
+
+    /* Federpendel und Fadenpendel */
+    {art:"verf", a:{t:"Pendel", h:"Faden&shy;pendel"}, b:{t:"Formel", h:phM("T =") + "<br>" + phM("2π · √{l : g}")},
+      w:"Es zählen nur die Pendellänge " + phM("l") + " und der Ortsfaktor " + phM("g") + ", solange die Auslenkung klein ist."},
+    {art:"verf", a:{t:"Pendel", h:"Feder&shy;pendel"}, b:{t:"Formel", h:phM("T =") + "<br>" + phM("2π · √{m : D}")},
+      w:"Es zählen nur die Masse " + phM("m") + " und die Federhärte " + phM("D") + "."},
+    {art:"verf", a:{t:"Änderung", h:"Feder&shy;pendel mit vierfacher Masse"}, b:{t:"Perioden&shy;dauer", h:phM("T") + " wird doppelt so groß."},
+      w:"Die Masse steht unter der Wurzel: √4 = 2."},
+    {art:"verf", a:{t:"Änderung", h:"Faden&shy;pendel mit neunfacher Länge"}, b:{t:"Perioden&shy;dauer", h:phM("T") + " wird dreimal so groß."},
+      w:"Die Länge steht unter der Wurzel: √9 = 3."},
+    {art:"verf", a:{t:"Änderung", h:"Faden&shy;pendel mit doppelter Masse"}, b:{t:"Perioden&shy;dauer", h:phM("T") + " bleibt gleich."},
+      w:"Die Masse kommt in der Formel für das Fadenpendel nicht vor."},
+
+    /* Fehlvorstellungen */
+    {art:"fehler", a:{t:"Falsche Aussage", h:"Die Amplitude reicht vom tiefsten bis zum höchsten Punkt."}, b:{t:"Richtig ist", h:"Sie reicht nur von der Ruhelage bis zum Umkehr&shy;punkt."},
+      w:"Vom tiefsten bis zum höchsten Punkt sind es zwei Amplituden."},
+    {art:"fehler", a:{t:"Falsche Aussage", h:"Am Umkehr&shy;punkt wirkt keine Kraft, denn der Körper steht dort still."}, b:{t:"Richtig ist", h:"Die rück&shy;treibende Kraft ist dort am größten."},
+      w:"Nur die Geschwindigkeit ist dort null. Ohne Kraft würde der Körper nicht umkehren."},
+    {art:"fehler", a:{t:"Falsche Aussage", h:"Ein Feder&shy;pendel braucht bei größerer Amplitude länger, denn der Weg ist länger."}, b:{t:"Richtig ist", h:"Der Körper ist dann auch schneller, beides gleicht sich aus."},
+      w:"Bei harmonischen Schwingungen hängt die Periodendauer nicht von der Amplitude ab."},
+    {art:"fehler", a:{t:"Falsche Aussage", h:"Auf dem Mond schwingt ein Feder&shy;pendel langsamer."}, b:{t:"Richtig ist", h:"Der Ortsfaktor hat keinen Einfluss auf seine Perioden&shy;dauer."},
+      w:"Nur Masse und Federhärte zählen. Ein Fadenpendel schwingt auf dem Mond dagegen wirklich langsamer."}
+  ]
+};
+
+/* E-Phase Physik (Profil, eN): Reibung, Impuls, Stoesse, Kreisbewegung, ohne
+   Drehimpuls. Stossbilder: zwei gleich schwere Wagen, v und w sind die
+   Pfeillaengen (negativ nach links), ab der Abstand, fest:1 gekoppelt. */
+function mmEStoss(v, w, ab, puffer){
+  var l = 150 - ab / 2 - 80, r = 150 + ab / 2, s = mmWeg("M8 160H292", MM_GRAU, 2);
+  [[l, MM_ROT, v], [r, MM_BLAU, w]].forEach(function(x){
+    s += '<rect x="' + x[0] + '" y="92" width="80" height="44" rx="6" fill="' + x[1] + '"/>' + '<circle cx="' + (x[0] + 20) + '" cy="147" r="12" fill="' + MM_DUNKEL + '"/><circle cx="' + (x[0] + 60) + '" cy="147" r="12" fill="' + MM_DUNKEL + '"/>';
+    if(x[2]) s += mmPfeil(x[0] + 40 - x[2] / 2, 62, x[0] + 40 + x[2] / 2, 62, x[1], 6);
+    else s += mmTxt(x[0] + 40, 69, "ruht", x[1]);
+  });
+  if(puffer === "feder") s += mmWeg("M" + (l + 80) + " 114l5 -9l7 18l7 -18l7 18l5 -9", MM_DUNKEL, 3) + mmTxt(150, 196, "Federpuffer");
+  if(puffer === "klett") s += '<rect x="' + (l + 80) + '" y="100" width="10" height="28" fill="' + MM_DUNKEL + '"/><rect x="' + (r - 10) + '" y="100" width="10" height="28" fill="' + MM_DUNKEL + '"/>' + mmTxt(150, 196, "Klettband");
+  return mmBild(s);
+}
+/* Koerper auf der Kreisbahn von oben, Pfeil nach innen oder tangential */
+function mmEKreis(innen){
+  return mmBild(mmWeg("M75 115a75 75 0 1 0 150 0a75 75 0 1 0 -150 0", MM_GRAU, 3) + '<circle cx="150" cy="115" r="5" fill="' + MM_GRAU + '"/>' +
+    (innen ? mmPfeil(225, 115, 160, 115, MM_ROT, 7) : mmPfeil(225, 115, 225, 28, MM_ROT, 7)) + '<circle cx="225" cy="115" r="12" fill="' + MM_DUNKEL + '"/>');
+}
+var MME_IMPULS = {
+  kurz:"impulse", fach:"Physik", stufe:"E", titel:"Reibung, Impuls, Kreisbewegung",
+  unter:"Haft- und Gleitreibung, Impulserhaltung, plastische und elastische Stöße, Zentripetalkraft",
+  arten:mmArten(["Größen und Begriffe", "Bilder", "Erklärungen", "Rechnen", "Fehlvorstellungen"]),
+  paare:[
+    /* Groessen und Begriffe */
+    {art:"begriff", a:{t:"Begriff", h:"Haft&shy;reibung"}, b:{t:"Bedeutung", h:"verhindert, dass ein ruhender Körper losrutscht"},
+      w:"Sie passt sich an, aber nur bis zu einem Höchstwert: " + phM("μ_H · F_N") + "."},
+    {art:"begriff", a:{t:"Begriff", h:"Gleit&shy;reibung"}, b:{t:"Bedeutung", h:"bremst einen Körper, der über eine Fläche rutscht"},
+      w:phM("F_R = μ_G · F_N") + ". Sie ist meist kleiner als die maximale Haftreibung."},
+    {art:"begriff", a:{t:"Begriff", h:"elastischer Stoß"}, b:{t:"Bedeutung", h:"Die kinetische Energie bleibt insgesamt erhalten."},
+      w:"Auch der Gesamtimpuls bleibt erhalten, aber das gilt bei jedem Stoß ohne äußere Kraft."},
+    {art:"begriff", a:{t:"Begriff", h:"plastischer Stoß"}, b:{t:"Bedeutung", h:"Beide Körper haben danach dieselbe Geschwin&shy;digkeit."},
+      w:"Er heißt auch vollkommen unelastisch. Ein Teil der kinetischen Energie wird umgewandelt."},
+    {art:"begriff", a:{t:"Begriff", h:"Winkel&shy;geschwin&shy;digkeit"}, b:{t:"Bedeutung", h:"über&shy;strichener Winkel pro Zeit"},
+      w:phM("ω = Δφ : Δt = 2π : T") + ". Auf einer Drehscheibe ist sie überall gleich."},
+    {art:"begriff", a:{t:"Begriff", h:"Bahn&shy;geschwin&shy;digkeit"}, b:{t:"Bedeutung", h:"zurück&shy;gelegte Strecke pro Zeit auf der Kreisbahn"},
+      w:phM("v = ω · r") + ". Auf einer Drehscheibe ist sie außen am größten."},
+
+    /* Bilder */
+    {art:"darst", a:{t:"Vor dem Stoß", bild:1, h:mmEStoss(70, 0, 38, "feder")}, b:{t:"Nach dem Stoß", bild:1, h:mmEStoss(0, 70, 38)},
+      w:"Elastisch und gleich schwer: Die Wagen tauschen ihre Geschwindigkeiten."},
+    {art:"darst", a:{t:"Vor dem Stoß", bild:1, h:mmEStoss(70, 0, 38, "klett")}, b:{t:"Nach dem Stoß", bild:1, h:mmEStoss(35, 35, 0)},
+      w:"Plastisch und gleich schwer: Der Impuls verteilt sich auf die doppelte Masse, also halbe Geschwindigkeit."},
+    {art:"darst", a:{t:"Vor dem Stoß", bild:1, h:mmEStoss(70, -70, 38, "feder")}, b:{t:"Nach dem Stoß", bild:1, h:mmEStoss(-70, 70, 38)},
+      w:"Elastisch und gleich schwer: Beide prallen mit gleichem Tempo zurück. Der Gesamtimpuls ist vorher und nachher null."},
+    {art:"darst", a:{t:"Vor dem Stoß", bild:1, h:mmEStoss(70, -70, 38, "klett")}, b:{t:"Nach dem Stoß", bild:1, h:mmEStoss(0, 0, 0)},
+      w:"Plastisch: Der Gesamtimpuls ist vorher null, also bleiben die gekoppelten Wagen stehen."},
+    {art:"darst", a:{t:"Pfeil am Körper", bild:1, h:mmEKreis(0)}, b:{t:"Größe", h:"Geschwin&shy;digkeit"},
+      w:"Die Bahngeschwindigkeit zeigt tangential zur Kreisbahn."},
+    {art:"darst", a:{t:"Pfeil am Körper", bild:1, h:mmEKreis(1)}, b:{t:"Größe", h:"Zentri&shy;petalkraft"},
+      w:"Die Zentripetalkraft zeigt immer zum Mittelpunkt und steht senkrecht auf der Geschwindigkeit."},
+
+    /* Erklaerungen */
+    {art:"erkl", a:{t:"Frage", h:"Warum rollt ein Skate&shy;board nach hinten, wenn man nach vorn abspringt?"}, b:{t:"Antwort", h:"Der Gesamt&shy;impuls bleibt null."},
+      w:"Person und Skateboard haben danach gleich große, entgegengesetzte Impulse."},
+    {art:"erkl", a:{t:"Frage", h:"Warum braucht man auch bei kon&shy;stantem Tempo eine Kraft, um im Kreis zu fahren?"}, b:{t:"Antwort", h:"Die Richtung der Geschwin&shy;digkeit ändert sich ständig."},
+      w:"Auch eine Richtungsänderung ist eine Beschleunigung, hier " + phM("a_Z = v² : r") + "."},
+    {art:"erkl", a:{t:"Frage", h:"Warum ist ein Schrank schwerer in Bewegung zu setzen als in Bewegung zu halten?"}, b:{t:"Antwort", h:"Die Haft&shy;reibungs&shy;zahl ist größer als die Gleit&shy;reibungs&shy;zahl."},
+      w:"Zum Anschieben muss man die maximale Haftreibung überwinden, danach nur noch die Gleitreibung."},
+    {art:"erkl", a:{t:"Frage", h:"Warum schafft ein beladener LKW eine ebene Kurve genauso schnell wie ein leerer?"}, b:{t:"Antwort", h:"Haft&shy;reibung und nötige Zentripetal&shy;kraft wachsen beide mit der Masse."},
+      w:"Die Masse kürzt sich: " + phM("v_max = √{μ_H · g · r}") + ". Das Kippen ist dabei nicht berücksichtigt."},
+
+    /* Rechnen */
+    {art:"verf", a:{t:"Aufgabe", h:phM("m = [4 kg]") + ", " + phM("μ_G = 0,3") + ", " + mmE("waagerecht,") + " " + phM("g = [10 m/s²]") + ". Wie groß ist " + phM("F_R") + "?"}, b:{t:"Ergebnis", h:mmE("12 N")},
+      w:phM("F_R = μ_G · m · g = 0,3 · [40 N = 12 N]")},
+    {art:"verf", a:{t:"Aufgabe", h:phM("m = [3 kg]") + ", " + phM("v = [5 m/s]") + ". Wie groß ist der Impuls?"}, b:{t:"Ergebnis", h:mmE("15 N·s")},
+      w:phM("p = m · v = [3 kg] · [5 m/s] = [15 N·s]")},
+    {art:"verf", a:{t:"Aufgabe", h:"1&nbsp;kg mit 8&nbsp;m/s trifft plastisch auf 3&nbsp;kg in Ruhe. Wie groß ist " + phM("v′") + "?"}, b:{t:"Ergebnis", h:mmE("2 m/s")},
+      w:"8 N·s verteilen sich auf 4 kg: 8 : 4 = 2."},
+    {art:"verf", a:{t:"Aufgabe", h:phM("m = [2 kg]") + ", " + phM("v = [3 m/s]") + ", " + phM("r = [1 m]") + ". Wie groß ist " + phM("F_Z") + "?"}, b:{t:"Ergebnis", h:mmE("18 N")},
+      w:phM("F_Z = m · v² : r = 2 · 9 : 1 [N] = [18 N]")},
+
+    /* Fehlvorstellungen */
+    {art:"fehler", a:{t:"Falsche Aussage", h:"Beim plastischen Stoß geht Impuls verloren."}, b:{t:"Richtig ist", h:"Nur kinetische Energie wird umge&shy;wandelt."},
+      w:"Der Gesamtimpuls bleibt ohne äußere Kraft immer erhalten."},
+    {art:"fehler", a:{t:"Falsche Aussage", h:"Reißt der Faden, fliegt die kreisende Kugel vom Mittelpunkt weg nach außen."}, b:{t:"Richtig ist", h:"Sie fliegt tangential weiter."},
+      w:"Ohne Zentripetalkraft behält die Kugel ihre momentane Geschwindigkeit nach Betrag und Richtung."},
+    {art:"fehler", a:{t:"Falsche Aussage", h:"Zu Gewichts- und Seilkraft kommt bei der Kreis&shy;bewegung noch die Zentripetal&shy;kraft dazu."}, b:{t:"Richtig ist", h:"So heißt nur die resul&shy;tierende Kraft zum Mittelpunkt."},
+      w:"Die Zentripetalkraft wird von den vorhandenen Kräften geliefert, sie ist keine weitere Kraft."},
+    {art:"fehler", a:{t:"Falsche Aussage", h:"Auf eine ruhende Kiste wirkt immer die Haft&shy;reibung " + phM("μ_H · F_N") + "."}, b:{t:"Richtig ist", h:"Die Haft&shy;reibung ist nur so groß wie die Zugkraft."},
+      w:phM("μ_H · F_N") + " ist der Höchstwert. Zieht niemand an der Kiste, ist die Haftreibung auf ebenem Boden null."}
+  ]
+};
+
+/* Klasse 8: Flaecheninhalt. Ohne Kreis und Pythagoras. Alle Figuren haben
+   verschiedene Flaecheninhalte, deshalb passt jede Rechnung nur einmal.
+   mm8Figur: p Ecken, h gestrichelte Strecken [x1,y1,x2,y2], t Texte [x,y,Text],
+   rw rechte Winkel [x,y,Richtung x,Richtung y] */
+function mm8Figur(p, h, t, rw){
+  var s = '<path d="M' + p.map(function(q){ return q.join(" "); }).join("L") + 'Z" fill="var(--mathe-soft)"/>';
+  h.forEach(function(l){ s += mmWeg("M" + l[0] + " " + l[1] + "L" + l[2] + " " + l[3], MM_BLAU, 3, 'stroke-dasharray="9 8"'); });
+  rw.forEach(function(w){ s += mmWeg("M" + (w[0] + 14 * w[2]) + " " + w[1] + "v" + 14 * w[3] + "h" + -14 * w[2], MM_BLAU, 2); });
+  s += mmWeg("M" + p.map(function(q){ return q.join(" "); }).join("L") + "Z", MM_DUNKEL, 4);
+  t.forEach(function(x){ s += mmTxt(x[0], x[1], x[2] + " cm"); });
+  return mmBild(s);
+}
+var MM8_FLAECHE = {
+  kurz:"flaeche8", fach:"Mathematik", stufe:"8", titel:"Flächeninhalt",
+  unter:"Höhen, Parallelogramm, Dreieck, Trapez, Drachen, Vielecke, Flächenterme, ohne Taschenrechner",
+  arten:mmArten(MM_ARTEN_MA),
+  paare:[
+    /* Fachbegriffe */
+    {art:"begriff", a:{t:"Begriff", h:"Höhe"}, b:{t:"Bedeutung", h:"steht senkrecht auf der Grundseite oder ihrer Verlängerung"},
+      w:"Die Höhe führt zur gegenüberliegenden Ecke oder Seite. Sie kann auch außerhalb der Figur liegen."},
+    {art:"begriff", a:{t:"Begriff", h:"Flächen&shy;inhalt"}, b:{t:"Bedeutung", h:"gibt an, wie viele Einheits&shy;quadrate in eine Figur passen"},
+      w:"24 cm² heißt: Die Figur ist so groß wie 24 Quadrate mit 1 cm Seitenlänge."},
+    {art:"begriff", a:{t:"Begriff", h:"Umfang"}, b:{t:"Bedeutung", h:"Summe aller Seiten&shy;längen"},
+      w:"Der Umfang ist eine Länge, zum Beispiel in cm. Ein Flächeninhalt hat eine Einheit wie cm²."},
+
+    /* Darstellungswechsel: Flaecheninhalte 24, 12, 6, 25, 18, 33 */
+    {art:"darst", a:{t:"Figur", bild:1, h:mm8Figur([[24, 160], [192, 160], [276, 48], [108, 48]], [[108, 48, 108, 160]], [[108, 186, 6], [136, 115, 4], [264, 122, 5]], [[108, 160, 1, -1]])},
+      b:{t:"Rechnung für A", h:aM("6 · 4")},
+      w:"Parallelogramm: Grundseite mal Höhe, also 24 cm². Die schräge Seite mit 5 cm braucht man nicht."},
+    {art:"darst", a:{t:"Figur", bild:1, h:mm8Figur([[60, 165], [240, 165], [120, 45]], [[120, 45, 120, 165]], [[150, 192, 6], [148, 125, 4]], [[120, 165, 1, -1]])},
+      b:{t:"Rechnung für A", h:aM("½ · 6 · 4")},
+      w:"Dreieck: halbe Grundseite mal Höhe, also 12 cm²."},
+    {art:"darst", a:{t:"Figur", bild:1, h:mm8Figur([[40, 172], [148, 172], [220, 28]], [[148, 172, 220, 172], [220, 28, 220, 172]], [[94, 198, 3], [248, 110, 4]], [[220, 172, -1, -1]])},
+      b:{t:"Rechnung für A", h:aM("½ · 3 · 4")},
+      w:"Die Höhe liegt außerhalb des Dreiecks. Trotzdem gilt " + aM("A = ½ · g · h") + ", also 6 cm²."},
+    {art:"darst", a:{t:"Figur", bild:1, h:mm8Figur([[66, 174], [234, 174], [206, 34], [94, 34]], [[94, 34, 94, 174]], [[150, 200, 6], [150, 25, 4], [122, 112, 5]], [[94, 174, 1, -1]])},
+      b:{t:"Rechnung für A", h:aM("½ · (6 + 4)") + " " + aM("· 5")},
+      w:"Trapez: Die parallelen Seiten werden addiert, das ergibt 25 cm²."},
+    {art:"darst", a:{t:"Figur", bild:1, h:mm8Figur([[24, 105], [90, 49], [276, 105], [90, 161]], [[24, 105, 276, 105], [90, 49, 90, 161]], [[172, 98, 9], [118, 133, 4]], [[90, 105, 1, -1]])},
+      b:{t:"Rechnung für A", h:aM("½ · 9 · 4")},
+      w:"Drachen: die Hälfte des Rechtecks aus beiden Diagonalen, also 18 cm²."},
+    {art:"darst", a:{t:"Figur", bild:1, h:mm8Figur([[78, 196], [222, 196], [222, 100], [150, 28], [78, 100]], [[78, 100, 222, 100], [150, 28, 150, 100]], [[150, 188, 6], [250, 155, 4], [176, 92, 3]], [[150, 100, -1, -1]])},
+      b:{t:"Rechnung für A", h:aM("6 · 4") + " " + aM("+ ½ · 6 · 3")},
+      w:"Zerlegen: ein Rechteck mit 24 cm² und ein Dreieck mit 9 cm², zusammen 33 cm²."},
+
+    /* Erklaerungen */
+    {art:"erkl", a:{t:"Frage", h:"Warum ist ein Parallelo&shy;gramm so groß wie das Rechteck aus Grund&shy;seite und Höhe?"}, b:{t:"Antwort", h:"Man kann ein Dreieck abschneiden und gegenüber wieder ansetzen."},
+      w:"Beim Umlegen geht nichts verloren. Deshalb gilt " + aM("A = g · h") + "."},
+    {art:"erkl", a:{t:"Frage", h:"Warum steht in der Dreiecks&shy;formel ein ½?"}, b:{t:"Antwort", h:"Zwei kongruente Dreiecke bilden zusammen ein Parallelo&shy;gramm."},
+      w:"Das Parallelogramm hat den Flächeninhalt " + aM("g · h") + ", ein Dreieck ist die Hälfte davon."},
+    {art:"erkl", a:{t:"Frage", h:"Warum rechnet man beim Trapez " + aM("a + c") + "?"}, b:{t:"Antwort", h:"Zwei kongruente Trapeze bilden ein Parallelo&shy;gramm mit dieser Grundseite."},
+      w:"Ein Trapez wird umgedreht angelegt, dann liegen a und c in einer Linie."},
+    {art:"erkl", a:{t:"Frage", h:"Warum hat ein Dreieck drei Höhen?"}, b:{t:"Antwort", h:"Jede Seite kann Grundseite sein."},
+      w:"Zu jeder Grundseite gehört eine eigene Höhe. Der Flächeninhalt ist jedes Mal derselbe."},
+    {art:"erkl", a:{t:"Frage", h:"Wann liegt eine Höhe außerhalb des Dreiecks?"}, b:{t:"Antwort", h:"Wenn an der Grundseite ein stumpfer Winkel liegt"},
+      w:"Dann muss man die Grundseite verlängern, um die Höhe einzuzeichnen."},
+
+    /* Verfahren */
+    {art:"verf", a:{t:"Gesucht", h:"Höhe " + aM("h") + " im Parallelo&shy;gramm aus " + aM("A") + " und " + aM("g")}, b:{t:"Rechnung", h:aM("h = A : g")},
+      w:"Aus " + aM("A = g · h") + " folgt " + aM("h = A : g") + "."},
+    {art:"verf", a:{t:"Gesucht", h:"Höhe " + aM("h") + " im Dreieck aus " + aM("A") + " und " + aM("g")}, b:{t:"Rechnung", h:aM("h =") + " " + aM("2 · A : g")},
+      w:"Erst verdoppeln, dann durch die Grundseite teilen."},
+    {art:"verf", a:{t:"Gesucht", h:"Höhe " + aM("h") + " im Trapez aus " + aM("A") + ", " + aM("a") + " und " + aM("c")}, b:{t:"Rechnung", h:aM("h = 2 · A") + " " + aM(": (a + c)")},
+      w:"Erst verdoppeln, dann durch die Summe der parallelen Seiten teilen."},
+    {art:"verf", a:{t:"Figur mit x", h:"Rechteck mit den Seiten " + aM("x") + " und " + aM("x + 3")}, b:{t:"Flächenterm", h:aM("x^{2} + 3x")},
+      w:aM("x · (x + 3) = x^{2} + 3x")},
+    {art:"verf", a:{t:"Figur mit x", h:"Dreieck mit " + aM("g = 4x") + " und " + aM("h = 3")}, b:{t:"Flächenterm", h:aM("6x")},
+      w:aM("½ · 4x · 3 = 6x")},
+    {art:"verf", a:{t:"Figur mit x", h:"Quadrat mit der Seite " + aM("x") + ", daraus ein Quadrat mit der Seite 3 heraus&shy;geschnitten"}, b:{t:"Flächenterm", h:aM("x^{2} − 9")},
+      w:"Großes Quadrat minus kleines Quadrat: " + aM("x^{2} − 3^{2}") + "."},
+
+    /* Fehlersuche */
+    {art:"fehler", a:{t:"Falsche Rechnung", h:"Parallelo&shy;gramm mit " + mmE(aM("a = 8") + " cm") + ", " + mmE(aM("b = 6") + " cm") + ", " + mmE(hS("a") + " = 5 cm") + ":<br>" + aM("A = 8 · 6 = 48")}, b:{t:"Fehler", h:"Schräge Seite statt Höhe genommen"},
+      w:"Richtig ist 8 · 5 = 40, also 40 cm²."},
+    {art:"fehler", a:{t:"Falsche Rechnung", h:"Trapez mit " + mmE(aM("a = 5") + " cm") + ", " + mmE(aM("c = 3") + " cm") + ", " + mmE(aM("h = 4") + " cm") + ":<br>" + aM("A = ½ · 5 + 3 · 4") + " " + aM("= 14,5")}, b:{t:"Fehler", h:"Klammer um die parallelen Seiten vergessen"},
+      w:"Richtig ist ½ · (5 + 3) · 4 = 16, also 16 cm²."},
+    {art:"fehler", a:{t:"Falsche Rechnung", h:"Dreieck mit " + mmE(aM("A = 20") + " cm²") + ", " + mmE(aM("g = 5") + " cm") + ":<br>" + aM("h = 20 : 5 = 4")}, b:{t:"Fehler", h:"Das ½ in der Formel nicht beachtet"},
+      w:"Richtig ist 2 · 20 : 5 = 8, also 8 cm. Probe: ½ · 5 · 8 = 20."},
+    {art:"fehler", a:{t:"Falsche Rechnung", h:mmE("2 m²") + " " + mmE("= 2 · 100 cm²") + " " + mmE("= 200 cm²")}, b:{t:"Fehler", h:"Mit dem Faktor für Längen umgerechnet"},
+      w:"1 m² hat 100 Reihen mit je 100 Quadrat&shy;zentimetern. Richtig sind 20 000 cm²."}
+  ]
+};
+
+/* Q1 gN: Ebenen. Anspruch mit Absicht niedrig (Tim, 05.12.2026), ohne Scharen
+   und ohne Schnittgeraden. x1 = 5 ist auch parallel zur x2-Achse, deshalb
+   steht bei 2x1 + x3 = 6 "aber zu keiner anderen". */
+function mmQ1Ebene(eb){
+  var S = 29, L = [5.1, 5, 4.2], B = 3.8, s = "", i, k, q, e, st = agStueck(eb, B), nx = [18, 274, 136], ny = [190, 138, 18];
+  function P(x){ return [+(112 + (x[1] - 0.5 * x[0]) * S).toFixed(1), +(130 + (0.5 * x[0] - x[2]) * S).toFixed(1)]; }
+  function achse(n, w){ var x = [0, 0, 0]; x[n] = w; return P(x); }
+  s += '<polygon points="' + st.map(function(x){ return P(x).join(","); }).join(" ") + '" fill="var(--mathe-line)" fill-opacity=".55"/>';
+  for(i = 0; i < 3; i++){
+    e = achse(i, L[i]);
+    s += mmPfeil(112, 130, e[0], e[1], MM_DUNKEL, 2);
+    for(k = 1; k < L[i] - 0.6; k++){ q = achse(i, k); s += '<path d="M' + q[0] + " " + q[1] + (i === 1 ? "m0 -4v8" : "m-4 0h8") + '" stroke="var(--fg-1)" stroke-width="2"/>'; }
+    s += mmTxt(nx[i], ny[i], '<tspan font-style="italic">x</tspan><tspan dy="5" font-size="15">' + (i + 1) + '</tspan>', MM_DUNKEL);
+  }
+  st.forEach(function(a, m){
+    var b = st[(m + 1) % st.length], spur = [0, 1, 2].some(function(n){ return Math.abs(a[n]) + Math.abs(b[n]) < 1e-9; });
+    s += spur ? mmWeg("M" + P(a).join(" ") + "L" + P(b).join(" "), MM_ROT, 3.5) : '<path d="M' + P(a).join(" ") + "L" + P(b).join(" ") + '" stroke="' + MM_ROT + '" stroke-width="2" stroke-dasharray="7 6"/>';
+  });
+  for(i = 0; i < 3; i++) if(eb[i]){
+    q = achse(i, eb[3] / eb[i]);
+    s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="5.5" fill="' + MM_ROT + '"/>' +
+      mmTxt(q[0] + [17, 8, -18][i], q[1] + [19, 25, 3][i], eb[3] / eb[i], MM_DUNKEL, 'font-size="23" style="paint-order:stroke; stroke:var(--surface-page); stroke-width:4px"');
+  }
+  return mmBild(s);
+}
+var MM_EQ1 = agM("2x1 + x2") + " " + agM("+ 4x3 = 8");
+var MMQ1_EBENEN = {
+  kurz:"ebenenq1", fach:"Mathematik", stufe:"Q1", titel:"Ebenen",
+  unter:"Ebenengleichungen, Punktprobe, Spurpunkte, besondere Lage, Lagebeziehungen und Winkel, ohne Taschenrechner",
+  arten:mmArten(MM_ARTEN_MA),
+  paare:[
+    /* Fachbegriffe */
+    {art:"begriff", a:{t:"Begriff", h:"Normalen&shy;vektor"}, b:{t:"Bedeutung", h:"steht senkrecht auf der Ebene"},
+      w:"In der Koordinatenform liest man ihn vor " + agM("x1") + ", " + agM("x2") + " und " + agM("x3") + " ab."},
+    {art:"begriff", a:{t:"Begriff", h:"Spann&shy;vektoren"}, b:{t:"Bedeutung", h:"geben zwei Richtungen an, in die sich die Ebene erstreckt"},
+      w:"In der Parameterform " + mmF(agP("x") + " = " + agP("p") + " + *r* · " + agP("u") + " + *s* · " + agP("v")) + " sind das " + mmF(agP("u")) + " und " + mmF(agP("v")) + "."},
+    {art:"begriff", a:{t:"Begriff", h:"Spurpunkt"}, b:{t:"Bedeutung", h:"Schnittpunkt der Ebene mit einer Koordinaten&shy;achse"},
+      w:"Zwei Koordinaten sind dort 0."},
+    {art:"begriff", a:{t:"Begriff", h:"Punktprobe"}, b:{t:"Bedeutung", h:"Man setzt einen Punkt ein und prüft, ob er in der Ebene liegt."},
+      w:"Bei der Koordinatenform reicht eine Zeile: Stimmt die Gleichung, liegt der Punkt in der Ebene."},
+
+    /* Darstellungswechsel */
+    {art:"darst", a:{t:"Bild", bild:1, h:mmQ1Ebene([1, 2, 2, 4])}, b:{t:"Gleichung", h:agM("x1 + 2x2") + " " + agM("+ 2x3 = 4")},
+      w:"Spurpunkte " + mmE("(4 | 0 | 0)") + ", " + mmE("(0 | 2 | 0)") + " und " + mmE("(0 | 0 | 2).")},
+    {art:"darst", a:{t:"Bild", bild:1, h:mmQ1Ebene([1, 1, 0, 3])}, b:{t:"Gleichung", h:agM("x1 + x2 = 3")},
+      w:"Die Ebene schneidet die " + AG_X1 + "-Achse und die " + AG_X2 + "-Achse bei 3 und steht senkrecht auf dem Boden."},
+    {art:"darst", a:{t:"Bild", bild:1, h:mmQ1Ebene([0, 0, 1, 2])}, b:{t:"Gleichung", h:agM("x3 = 2")},
+      w:"Alle Punkte liegen auf der Höhe 2."},
+    {art:"darst", a:{t:"Ebene", h:agM("x1 = 5")}, b:{t:"Besondere Lage", h:"parallel zur " + mmE(agM("x2x3") + "-Ebene")},
+      w:"Nur " + agM("x1") + " ist festgelegt, " + agM("x2") + " und " + agM("x3") + " sind beliebig."},
+    {art:"darst", a:{t:"Ebene", h:agM("2x1 + x3 = 6")}, b:{t:"Besondere Lage", h:"parallel zur " + mmE(AG_X2 + "-Achse") + ", aber zu keiner anderen"},
+      w:agM("x2") + " kommt in der Gleichung nicht vor und ist beliebig."},
+    {art:"darst", a:{t:"Ebene", h:agM("x1 − x2") + " " + agM("+ 2x3 = 0")}, b:{t:"Besondere Lage", h:"geht durch den Ursprung"},
+      w:"Der Punkt (0 | 0 | 0) erfüllt die Gleichung."},
+
+    /* Erklaerungen */
+    {art:"erkl", a:{t:"Frage", h:"Warum dürfen die Spann&shy;vektoren nicht parallel sein?"}, b:{t:"Antwort", h:"Sonst beschreibt die Gleichung nur eine Gerade."},
+      w:"Zwei parallele Vektoren geben dieselbe Richtung an. Für eine Ebene braucht man zwei verschiedene."},
+    {art:"erkl", a:{t:"Frage", h:"Warum rechnet man beim Winkel zwischen Gerade und Ebene mit dem Sinus?"}, b:{t:"Antwort", h:"Weil der Normalen&shy;vektor um 90° gegen die Ebene gedreht ist."},
+      w:"Der Kosinus liefert den Winkel zur Normalen. Der Winkel zur Ebene ergänzt ihn zu 90°."},
+    {art:"erkl", a:{t:"Ergebnis", h:"Einsetzen ergibt " + M("0 = 0")}, b:{t:"Gerade", h:"liegt in der Ebene"},
+      w:"Die Gleichung stimmt für jedes t. Also liegen alle Punkte der Geraden in der Ebene."},
+    {art:"erkl", a:{t:"Ergebnis", h:"Einsetzen ergibt " + M("0 = 5")}, b:{t:"Gerade", h:"echt parallel zur Ebene"},
+      w:"Die Gleichung stimmt für kein t. Gerade und Ebene haben keinen gemeinsamen Punkt."},
+    {art:"erkl", a:{t:"Ergebnis", h:"Einsetzen ergibt " + M("t = 5")}, b:{t:"Gerade", h:"schneidet die Ebene in einem Punkt"},
+      w:"Genau ein t passt. In die Geradengleichung eingesetzt liefert es den Schnittpunkt."},
+
+    /* Verfahren */
+    {art:"verf", a:{t:"Aufgabe", h:"Liegt " + mmE("P(1 | 2 | 1)") + " in " + MM_EQ1 + "?"}, b:{t:"Rechnung", h:M("2 · 1 + 2") + " " + M("+ 4 · 1 = 8")},
+      w:"Die Gleichung stimmt, der Punkt liegt in der Ebene."},
+    {art:"verf", a:{t:"Aufgabe", h:"Schnitt der Ebene " + MM_EQ1 + " mit der Geraden aus den Punkten " + mmE("(" + M("t") + " | 0 | 1)")}, b:{t:"Rechnung", h:M("2 · t + 0") + " " + M("+ 4 · 1 = 8")},
+      w:"Die Geradenpunkte werden in die Ebenengleichung eingesetzt. Es folgt t = 2, also der Schnittpunkt " + mmE("(2 | 0 | 1).")},
+    {art:"verf", a:{t:"Gesucht", h:"Ebene durch A, B und C"}, b:{t:"Formel", h:mmF(agP("x") + " = " + agP("OA")) + " " + mmF("+ *r* · " + agP("AB")) + " " + mmF("+ *s* · " + agP("AC"))},
+      w:"Ein Punkt als Stützpunkt, dazu die Vektoren von dort zu den beiden anderen."},
+    {art:"verf", a:{t:"Gesucht", h:"Winkel zwischen zwei Ebenen"}, b:{t:"Formel", h:mmF("cos φ =") + " " + mmF(f("|" + agP("n") + "<sub>1</sub> ∘ " + agP("n") + "<sub>2</sub>|", "|" + agP("n") + "<sub>1</sub>| · |" + agP("n") + "<sub>2</sub>|"))},
+      w:"Man berechnet den Winkel zwischen den Normalenvektoren. Der Betrag im Zähler sorgt für höchstens 90°."},
+    {art:"verf", a:{t:"Gesucht", h:"Winkel zwischen Gerade und Ebene"}, b:{t:"Formel", h:mmF("sin φ =") + " " + mmF(f("|" + agP("u") + " ∘ " + agP("n") + "|", "|" + agP("u") + "| · |" + agP("n") + "|"))},
+      w:"Man nimmt den Richtungsvektor der Geraden und den Normalenvektor der Ebene."},
+
+    /* Fehlersuche */
+    {art:"fehler", a:{t:"Falsche Aussage", h:agM("4x1 + x2 = 7") + " hat den Normalen&shy;vektor " + agV(4, 1, 7) + "."}, b:{t:"Fehler", h:"Rechte Seite als dritte Koordinate genommen"},
+      w:agM("x3") + " fehlt, also ist die dritte Koordinate 0."},
+    {art:"fehler", a:{t:"Falsche Aussage", h:agM("2x1 + 5x3 = 10") + " schneidet die " + AG_X1 + "-Achse bei 2."}, b:{t:"Fehler", h:"Faktor abgelesen statt die Gleichung gelöst"},
+      w:"Mit " + agM("x3 = 0") + " bleibt " + agM("2x1 = 10") + ", also " + agM("x1 = 5") + "."},
+    {art:"fehler", a:{t:"Falsche Aussage", h:agM("x1 − 2x2") + " " + agM("+ x3 = 4") + " und " + agM("2x1 − 4x2") + " " + agM("+ 2x3 = 9") + " sind identisch."}, b:{t:"Fehler", h:"Nur die Normalen&shy;vektoren verglichen"},
+      w:"Die linke Seite ist verdoppelt, aber 2 · 4 = 8 und nicht 9. Die Ebenen sind echt parallel."},
+    {art:"fehler", a:{t:"Falsche Aussage", h:"Aus " + mmF(agP("u") + " ∘ " + agP("n") + " = 0") + " folgt: Die Gerade steht senkrecht auf der Ebene."}, b:{t:"Fehler", h:"Normalen&shy;vektor und Ebene verwechselt"},
+      w:"Die Gerade ist senkrecht zum Normalenvektor, also parallel zur Ebene oder in ihr."}
+  ]
+};
+
+var MM_SAETZE = [MM7_FUNKTIONEN, MM8_VIERECKE, MM10_EXPO, MME_KURVE, MMQ1_VEKTOREN, MM10_ENERGIE, MME_NEWTON, MMQ1_MAGNET, MMQ2_ABI, MMQ2_ATOM, MM8_FLAECHE, MMQ1_EBENEN, MMQ1_SCHWINGUNG, MME_IMPULS];
 
 
 /* -----------------------------------------------------------------------
@@ -24088,9 +24982,364 @@ var DM_Q2_ELEKTRON = {
   ]
 };
 
+/* Schwingungen, frueher Teil: nur Grundbegriffe, Amplitude, T und f.
+   Keine Pendelformeln. Amplitude ŷ ueber phM. */
+function dmSw(zeichen, wert){ return '<span class="dmnb dmzeile">' + phM(zeichen) + ' =</span> <span class="dmnb">' + wert + '</span>'; }
+var DM_Q1_FEDER = {
+  id:"schwingungq1", fach:"Physik", stufe:"Q1",
+  titel:"Kugel an der Feder",
+  unter:"Einstieg Schwingungen: Grundbegriffe, Amplitude, Periodendauer und Frequenz, ohne Pendelformeln und ohne Taschenrechner",
+  kopf:"Eine Kugel hängt an einer Feder und schwingt auf und ab, Reibung vernachlässigt.",
+  start:"Kugel an der Feder",
+  weit:3, streu:0,
+  schritte:[
+    { q:"Wie heißt die Stelle, an der die Kugel ihre Bewegungsrichtung wechselt?", k:"Richtung wechselt: Name der Stelle?",
+      e:"Umkehr&shy;punkt", s:"Es gibt zwei Umkehrpunkte, einen ganz oben und einen ganz unten.",
+      h:"Gesucht ist ein Ort, an dem die Kugel kurz stillsteht.",
+      b:[["Ampli&shy;tude", "Das ist ein Abstand, keine Stelle."],
+         ["Oszil&shy;lator", "So heißt der schwingende Körper selbst."]] },
+    { q:"Die Kugel schwingt zwischen 20 cm und 30 cm Höhe über dem Tisch. In welcher Höhe liegt die Ruhelage?", k:"20 bis 30&nbsp;cm: Ruhelage?",
+      e:dmSw("h", "25 cm"), s:"Die Ruhelage liegt in der Mitte: (20 cm + 30 cm) : 2 = 25 cm.",
+      h:"Die Ruhelage liegt in der Mitte zwischen den Umkehrpunkten.",
+      b:[[dmSw("h", "10 cm"), "Das ist der Abstand der beiden Umkehrpunkte."],
+         [dmSw("h", "50 cm"), "Du hast nur addiert. Für die Mitte fehlt noch ein Schritt."]] },
+    { q:"Wie groß ist die Amplitude dieser Schwingung (20 cm bis 30 cm)?", k:"Ampli&shy;tude?",
+      e:dmSw("ŷ", "5 cm"), s:"Von der Ruhelage bis zum Umkehrpunkt: 30 cm − 25 cm = 5 cm.",
+      h:"Miss von der Ruhelage aus.",
+      b:[[dmSw("ŷ", "10 cm"), "Das ist der Abstand vom tiefsten zum höchsten Punkt."],
+         [dmSw("ŷ", "30 cm"), "Das ist die Höhe über dem Tisch. Miss von der Ruhelage aus."]] },
+    { q:"Welchen Weg legt die Kugel bei einer ganzen Schwingung zurück?", k:"Weg bei einer Schwin&shy;gung?",
+      e:dmSw("s", "20 cm"), s:"Einmal 10 cm hinunter und 10 cm hinauf, das sind vier Amplituden: 4 · 5 cm = 20 cm.",
+      h:"Eine ganze Schwingung geht hin und zurück.",
+      b:[[dmSw("s", "15 cm"), "Das sind drei Amplituden. Die Kugel ist noch nicht wieder am Start."],
+         [dmSw("s", "40 cm"), "Das sind zwei ganze Schwingungen."]] },
+    { q:"10 Schwingungen dauern 40 s. Wie groß ist die Periodendauer?", k:"10 Schwin&shy;gungen in 40 s<br>"+dmN("T = ?"),
+      e:dmG("T", "4 s"), s:dmU(dmM("T")+" = 40 s : 10 = 4 s"),
+      h:"Wie lange dauert eine einzelne Schwingung?",
+      b:[[dmG("T", "0,25 s"), "Du hast die Anzahl durch die Zeit geteilt."],
+         [dmG("T", "400 s"), "Du hast multipliziert. Eine Schwingung dauert kürzer als zehn."]] },
+    { q:"Wie groß ist die Frequenz dieser Schwingung?", k:"Frequenz?",
+      e:dmG("f", "0,25 Hz"), s:dmU(dmN("f = 1 : T")+" = 1 : 4 s = 0,25 Hz")+". Pro Sekunde schafft die Kugel eine Viertelschwingung.",
+      h:"Die Frequenz ist der Kehrwert der Periodendauer.",
+      b:[[dmG("f", "4 Hz"), "Das ist der Zahlenwert der Periodendauer. Bilde den Kehrwert."],
+         [dmG("f", "10 Hz"), "10 Schwingungen sind es in 40 s, nicht in 1 s."]] },
+    { q:"Wie viele Schwingungen macht die Kugel in einer Minute?", k:"Schwin&shy;gungen in 1 min?",
+      e:dmU("15 Stück"), s:"60 s : 4 s = 15",
+      h:"Wie oft passt die Periodendauer in 60 s?",
+      b:[[dmU("240 Stück"), "Du hast 60 mit 4 multipliziert."],
+         [dmU("60 Stück"), "Dann müsste jede Schwingung 1 s dauern."]] },
+    { q:"Die Kugel startet am oberen Umkehrpunkt. Nach welcher Zeit ist sie zum ersten Mal in der Ruhelage?", k:"Start oben: wann in der Ruhelage?",
+      e:dmG("t", "1 s"), s:"Das ist eine Viertelschwingung: 4 s : 4 = 1 s.",
+      h:"Welcher Teil einer ganzen Schwingung ist das?",
+      b:[[dmG("t", "0,5 s"), "Das ist erst eine Achtelschwingung."],
+         [dmG("t", "3 s"), "Da kommt sie schon zum zweiten Mal durch die Ruhelage."]] },
+    { q:"Nach welcher Zeit ist sie zum ersten Mal ganz unten?", k:"Start oben: wann ganz unten?",
+      e:dmG("t", "2 s"), s:"Das ist eine halbe Schwingung: 4 s : 2 = 2 s.",
+      h:"Welcher Teil einer ganzen Schwingung ist das?",
+      b:[[dmG("t", "6 s"), "Da ist sie schon zum zweiten Mal ganz unten."],
+         [dmG("t", "8 s"), "Nach zwei ganzen Schwingungen ist sie wieder oben."]] },
+    { q:"Wo ist die Kugel am schnellsten?", k:"Wo am schnell&shy;sten?",
+      e:"in der Ruhelage", s:"Bis zur Ruhelage wird sie schneller, danach wieder langsamer.",
+      h:"Bis wohin wird die Kugel schneller, ab wo langsamer?",
+      b:[["ganz oben", "Dort steht sie für einen Moment still."],
+         ["ganz unten", "Dort kehrt sie um. Wie schnell ist sie dabei?"]] },
+    { q:"Nun wird die Kugel doppelt so weit ausgelenkt. Was passiert mit der Periodendauer?", k:"Doppelte Ampli&shy;tude: "+dmM("T")+"?",
+      e:dmM("T")+" bleibt gleich", s:"Der Weg ist doppelt so lang, aber die Kugel ist auch doppelt so schnell.",
+      h:"Der Weg wird länger. Was passiert mit der Geschwindigkeit?",
+      b:[[dmM("T")+" wird doppelt so groß", "Die Kugel ist bei größerer Amplitude auch schneller."],
+         [dmM("T")+" wird halb so groß", "Die Kugel hat auch einen längeren Weg."]] },
+    { q:"Eine zweite Kugel schwingt mit 5 Hz. Wie groß ist ihre Periodendauer?", k:"Zweite Kugel, 5 Hz<br>"+dmN("T = ?"),
+      e:dmG("T", "0,2 s"), s:dmU(dmN("T = 1 : f")+" = 1 : 5 Hz = 0,2 s"),
+      h:"Fünf Schwingungen dauern zusammen 1 s.",
+      b:[[dmG("T", "5 s"), "Das ist der Zahlenwert der Frequenz. Bilde den Kehrwert."],
+         [dmG("T", "0,5 s"), "Dann wären es nur zwei Schwingungen pro Sekunde."]] },
+    { q:"Wie lange braucht die zweite Kugel (5 Hz) für 50 Schwingungen?", k:"Zweite Kugel, 50 Perioden<br>"+dmN("t = ?"),
+      e:dmG("t", "10 s"), s:"50 · 0,2 s = 10 s",
+      h:"Sie schafft 5 Schwingungen pro Sekunde.",
+      b:[[dmG("t", "250 s"), "Du hast mit der Frequenz multipliziert."],
+         [dmG("t", "0,1 s"), "Du hast 5 durch 50 geteilt."]] },
+    { q:"Bei einer dritten Kugel ist die Periodendauer halb so groß wie bei der zweiten. Was gilt für ihre Frequenz?", k:"Halbe Perioden&shy;dauer: "+dmM("f")+"?",
+      e:dmM("f")+" ist doppelt so groß", s:"Halbe Zeit je Schwingung, also doppelt so viele Schwingungen pro Sekunde: 10 Hz statt 5 Hz.",
+      h:"Wie viele Schwingungen passen jetzt in eine Sekunde?",
+      b:[[dmM("f")+" ist halb so groß", "Schafft die Kugel jetzt mehr oder weniger Schwingungen pro Sekunde?"],
+         [dmM("f")+" ist gleich groß", "Die Frequenz ist der Kehrwert der Periodendauer."]] }
+  ]
+};
+
+/* Reibung, Impuls, plastischer Stoss: der Teil vor elastischem Stoss und
+   Kreisbewegung. μ ueber phM. */
+var DM_E_KISTE = {
+  id:"kistee", fach:"Physik", stufe:"E",
+  titel:"Die Kiste im Lager",
+  unter:"Haft- und Gleitreibung, Impuls, Bremsweg, plastischer Stoß an einer Kiste, ohne Taschenrechner",
+  kopf:"Kiste auf waagerechtem Boden: "+dmU("20 kg")+", "+dmU(phM("μ_H = 0,6"))+", "+dmU(phM("μ_G = 0,4"))+", "+dmU(phM("g = [10 m/s²]")),
+  start:"Kiste<br>"+dmU("20 kg"),
+  weit:3, streu:0,
+  schritte:[
+    { q:"Wie groß ist die Gewichtskraft der Kiste?", k:"Gewichts&shy;kraft?",
+      e:dmG("F", "200 N"), s:dmN("F = m · g")+" = 20 kg · 10 m/s² = 200 N. So groß ist auf waagerechtem Boden auch die Normalkraft.",
+      h:"Masse mal Ortsfaktor.",
+      b:[[dmG("F", "2 N"), "Du hast geteilt."],
+         [dmG("F", "2000 N"), "Prüfe die Zehnerpotenz."]] },
+    { q:"Wie groß kann die Haftreibungskraft höchstens werden?", k:"Größte Haft&shy;reibung?",
+      e:dmG("F", "120 N"), s:"Haftreibungszahl mal Normalkraft: 0,6 · 200 N = 120 N",
+      h:"Haftreibungszahl mal Normalkraft.",
+      b:[[dmG("F", "12 N"), "Du hast mit der Masse statt mit der Normalkraft gerechnet."],
+         [dmG("F", "333 N"), "Du hast durch die Haftreibungszahl geteilt."]] },
+    { q:"Jemand schiebt waagerecht mit 50 N, die Kiste bleibt stehen. Wie groß ist die Haftreibungskraft jetzt?", k:"50 N, Kiste ruht: Haft&shy;reibung?",
+      e:dmG("F", "50 N"), s:"Die Kiste ruht, also herrscht Kräftegleichgewicht. Die Haftreibung ist so groß wie die Schubkraft.",
+      h:"Die Kiste ruht. Was gilt dann für die Kräfte?",
+      b:[[dmG("F", "70 N"), "So viel fehlt noch bis zum Losrutschen."],
+         [dmG("F", "0 N"), "Dann würde die Kiste durch die Schubkraft beschleunigt."]] },
+    { q:"Jetzt rutscht die Kiste. Wie groß ist die Gleitreibungskraft?", k:"Kiste rutscht: Gleit&shy;reibung?",
+      e:dmG("F", "80 N"), s:"Gleitreibungszahl mal Normalkraft: 0,4 · 200 N = 80 N",
+      h:"Gleitreibungszahl mal Normalkraft.",
+      b:[[dmG("F", "8 N"), "Du hast mit der Masse statt mit der Normalkraft gerechnet."],
+         [dmG("F", "500 N"), "Du hast durch die Gleitreibungszahl geteilt."]] },
+    { q:"Die rutschende Kiste wird mit 140 N geschoben. Wie groß ist die resultierende Kraft?", k:"Schub 140 N: Kraft ins&shy;gesamt?",
+      e:dmG("F", "60 N"), s:"140 N − 80 N = 60 N",
+      h:"Welche Reibung wirkt, wenn die Kiste schon rutscht?",
+      b:[[dmG("F", "20 N"), "Du hast die Haftreibung abgezogen. Die Kiste rutscht aber schon."],
+         [dmG("F", "220 N"), "Du hast addiert. Die Reibung wirkt gegen die Bewegung."]] },
+    { q:"Wie groß ist dabei die Beschleunigung der Kiste?", k:"Beschleu&shy;nigung?",
+      e:dmG("a", "3 m/s²"), s:dmN("a = F : m")+" = 60 N : 20 kg = 3 m/s²",
+      h:"Aktionsprinzip mit der resultierenden Kraft.",
+      b:[[dmG("a", "7 m/s²"), "Du hast die Reibung nicht berücksichtigt."],
+         [dmG("a", "0,33 m/s²"), "Du hast die Masse durch die Kraft geteilt."]] },
+    { q:"Die Kiste startet aus der Ruhe und wird 2 s lang so beschleunigt. Wie schnell ist sie dann?", k:"Tempo nach 2 s?",
+      e:dmG("v", "6 m/s"), s:dmN("v = a · t")+" = 3 m/s² · 2 s = 6 m/s",
+      h:"Wie viel Geschwindigkeit kommt in jeder Sekunde dazu?",
+      b:[[dmG("v", "1,5 m/s"), "Du hast durch die Zeit geteilt."],
+         [dmG("v", "5 m/s"), "Du hast addiert."]] },
+    { q:"Welchen Impuls hat die Kiste (20 kg) bei 6 m/s?", k:"Impuls bei 6 m/s?",
+      e:dmG("p", "120 N·s"), s:dmN("p = m · v")+" = 20 kg · 6 m/s = 120 N·s",
+      h:"Masse mal Geschwindigkeit.",
+      b:[[dmG("p", "360 N·s"), "360 ist der Zahlenwert der kinetischen Energie in Joule."],
+         [dmG("p", "3,3 N·s"), "Du hast die Masse durch die Geschwindigkeit geteilt."]] },
+    { q:"Nun schiebt niemand mehr, die Gleitreibung (80 N) bremst die Kiste. Wie lange dauert es bis zum Stillstand?", k:"Ohne Schub: Zeit bis zum Stillstand?",
+      e:dmG("t", "1,5 s"), s:"Impulsänderung durch Kraft: 120 N·s : 80 N = 1,5 s",
+      h:"Die Kraft gibt an, wie viel Impuls pro Sekunde verloren geht.",
+      b:[[dmG("t", "2 s"), "Du hast mit 60 N gerechnet. Es schiebt aber niemand mehr."],
+         [dmG("t", "0,67 s"), "Du hast die Kraft durch den Impuls geteilt."]] },
+    { q:"Welchen Betrag hat die Beschleunigung beim Abbremsen?", k:"Betrag von "+dmM("a")+" beim Bremsen?",
+      e:dmG("a", "4 m/s²"), s:"80 N : 20 kg = 4 m/s². Das ist Gleitreibungszahl mal "+dmM("g")+".",
+      h:"Welche Kraft bremst die Kiste?",
+      b:[[dmG("a", "0,4 m/s²"), "0,4 ist die Reibungszahl. Da fehlt noch der Ortsfaktor."],
+         [dmG("a", "6 m/s²"), "Du hast mit der Haftreibungszahl gerechnet."]] },
+    { q:"Wie weit rutscht die Kiste beim Abbremsen von 6 m/s bis zum Stillstand?", k:"Weg beim Bremsen?",
+      e:dmG("s", "4,5 m"), s:"Mittlere Geschwindigkeit mal Zeit: 3 m/s · 1,5 s = 4,5 m",
+      h:"Rechne mit der mittleren Geschwindigkeit.",
+      b:[[dmG("s", "9 m"), "Du hast mit der Anfangsgeschwindigkeit gerechnet. Die Kiste wird aber langsamer."],
+         [dmG("s", "0,75 m"), "In der Formel für den Bremsweg wird die Geschwindigkeit quadriert."]] },
+    { q:"Eine doppelt so schwere Kiste rutscht ebenfalls mit 6 m/s los, die Reibungszahl ist gleich. Wie weit kommt sie im Vergleich?", k:"Doppelte Masse: Brems&shy;weg?",
+      e:"genauso weit", s:"Doppelte Reibungskraft, aber auch doppelte Masse. Die Beschleunigung bleibt gleich.",
+      h:"Wie ändern sich Reibungskraft und Trägheit?",
+      b:[["doppelt so weit", "Auch die Reibungskraft wird größer."],
+         ["halb so weit", "Auch die Trägheit wird größer."]] },
+    { q:"Die erste Kiste (20 kg) rutscht mit 6 m/s auf einen ruhenden, leicht rollenden Wagen (40 kg) und bleibt darauf liegen. Wie schnell rollen beide?", k:"Kiste auf Wagen mit 40 kg<br>"+dmN("v = ?"),
+      e:dmG("v", "2 m/s"), s:"Der Impuls bleibt erhalten: 120 N·s : 60 kg = 2 m/s.",
+      h:"Plastischer Stoß: Der Impuls verteilt sich auf beide Massen.",
+      b:[[dmG("v", "3 m/s"), "Du hast nur durch die Masse des Wagens geteilt."],
+         [dmG("v", "3,5 m/s"), "Du hast mit der kinetischen Energie gerechnet. Die bleibt hier nicht erhalten."]] },
+    { q:"Vorher betrug die kinetische Energie 360 J. Welcher Anteil davon wurde dabei umgewandelt?", k:"Umge&shy;wandelter Anteil der Energie?",
+      e:"zwei Drittel", s:"Nachher: ½ · 60 kg · (2 m/s)² = 120 J. Umgewandelt: 240 J von 360 J.",
+      h:"Berechne die kinetische Energie von Kiste und Wagen nach dem Stoß.",
+      b:[["ein Drittel", "So viel kinetische Energie bleibt übrig."],
+         ["alles", "Dann müssten Kiste und Wagen stillstehen."]] }
+  ]
+};
+
+/* Jede Loesung heisst x und steckt in der naechsten Aufgabe. Nur Parallelogramm
+   und Dreieck, das kommt in der Einheit zuerst. Einheiten stehen im Kopf,
+   sonst verriete cm oder cm² den passenden Stein. */
+function dmFl(wert){ return dmN("x = " + wert); }
+function dmHo(s){ return '<span class="dmnb">' + hS(s) + '</span>'; }
+function dmHg(s, wert){ return '<span class="dmnb">' + hS(s) + " = " + (wert === "x" ? dmM("x") : wert) + '</span>'; }
+var DM_8_FLAECHE = {
+  id:"flaeche8", fach:"Mathematik", stufe:"8",
+  titel:"Flächenkette: Parallelogramm und Dreieck",
+  unter:"Flächeninhalte, Grundseiten und Höhen vorwärts und rückwärts, ohne Taschenrechner",
+  kopf:"Jede Lösung heißt "+dmM("x")+" und steckt in der nächsten Aufgabe. Längen in cm, Flächen in cm².",
+  start:dmFl("6"),
+  traegt:true,
+  weit:5, streu:2,
+  schritte:[
+    { q:"Parallelogramm mit "+dmN("a = x")+", "+dmN("b = 5")+" und "+dmHg("a", 4)+". Wie groß ist der Flächeninhalt?", k:"Parallelo&shy;gramm<br>"+dmN("a = x")+"<br>"+dmN("A = ?"),
+      e:dmFl("24"), s:"Grundseite mal Höhe: 6 · 4 = 24.",
+      h:"Welche der drei Längen brauchst du nicht?",
+      b:[[dmFl("30"), "Du hast zwei Seiten multipliziert. Die schräge Seite ist nicht die Höhe."],
+         [dmFl("12"), "Beim Parallelogramm kommt kein ½ vor."]] },
+    { q:"Dreieck mit dem Flächeninhalt "+dmM("x")+" und der Grundseite "+dmN("c = 16")+". Wie lang ist "+dmHo("c")+"?", k:"Dreieck<br>"+dmN("A = x")+"<br>"+dmN("c = 16")+"<br>"+dmHg("c", "?"),
+      e:dmFl("3"), s:"24 = ½ · 16 · h = 8 · h, also h = 3.",
+      h:"Setze in die Dreiecksformel ein und löse nach der Höhe auf.",
+      b:[[dmFl("1,5"), "Denk an das ½ in der Formel."],
+         [dmFl("8"), "Du hast abgezogen. Grundseite und Höhe werden multipliziert."]] },
+    { q:"Parallelogramm mit "+dmN("a = 14")+", "+dmN("b = 4")+" und "+dmHg("a", "x")+". Wie groß ist der Flächeninhalt?", k:"Parallelo&shy;gramm<br>"+dmHg("a", "x")+"<br>"+dmN("A = ?"),
+      e:dmFl("42"), s:"Grundseite mal Höhe: 14 · 3 = 42.",
+      h:"Nimm die Seite, auf der die Höhe senkrecht steht.",
+      b:[[dmFl("56"), "Du hast zwei Seiten multipliziert. Gesucht ist Grundseite mal Höhe."],
+         [dmFl("21"), "Beim Parallelogramm kommt kein ½ vor."]] },
+    { q:"Parallelogramm mit dem Flächeninhalt "+dmM("x")+" und "+dmN("b = 6")+". Wie lang ist "+dmHo("b")+"?", k:"Parallelo&shy;gramm<br>"+dmN("A = x")+"<br>"+dmHg("b", "?"),
+      e:dmFl("7"), s:"42 = 6 · h, also h = 7.",
+      h:"Flächeninhalt durch Grundseite teilen.",
+      b:[[dmFl("14"), "So rechnet man beim Dreieck."],
+         [dmFl("3,5"), "Du hast zusätzlich halbiert."]] },
+    { q:"Dreieck mit "+dmN("γ = 90°")+", "+dmN("a = x")+", "+dmN("b = 10")+" und "+dmN("c ≈ 12,2")+". Wie groß ist der Flächeninhalt?", k:"Dreieck<br>"+dmN("γ = 90°")+"<br>"+dmN("a = x")+"<br>"+dmN("A = ?"),
+      e:dmFl("35"), s:"a und b stehen senkrecht aufeinander: ½ · 7 · 10 = 35.",
+      h:"Welche beiden Seiten stehen senkrecht aufeinander?",
+      b:[[dmFl("70"), "Das ist das ganze Rechteck."],
+         [dmFl("42,7"), "Die Seite c steht nicht senkrecht auf a."]] },
+    { q:"Dreieck mit dem Flächeninhalt "+dmM("x")+" und "+dmHg("b", 7)+". Wie lang ist die Seite "+dmM("b")+"?", k:"Dreieck<br>"+dmN("A = x")+"<br>"+dmHg("b", 7)+"<br>"+dmN("b = ?"),
+      e:dmFl("10"), s:"35 = ½ · b · 7, also 70 = 7 · b und b = 10.",
+      h:"Verdopple zuerst den Flächeninhalt.",
+      b:[[dmFl("5"), "Denk an das ½ in der Formel."],
+         [dmFl("28"), "Du hast abgezogen. Grundseite und Höhe werden multipliziert."]] },
+    { q:"Parallelogramm mit "+dmN("a = x")+", "+dmHg("a", 6)+" und "+dmN("b = 15")+". Wie lang ist "+dmHo("b")+"?", k:"Parallelo&shy;gramm<br>"+dmN("a = x")+"<br>"+dmHg("b", "?"),
+      e:dmFl("4"), s:"A = 10 · 6 = 60. Mit b als Grundseite: 60 : 15 = 4.",
+      h:"Berechne zuerst den Flächeninhalt mit der Grundseite a.",
+      b:[[dmFl("60"), "Das ist der Flächeninhalt. Nimm jetzt b als Grundseite."],
+         [dmFl("25"), "Du hast die beiden Seiten multipliziert. Welche Höhe gehört zu a?"]] },
+    { q:"Dreieck mit "+dmN("c = x")+". Die Höhe "+dmHg("c", 9)+" liegt außerhalb, 2 cm neben B. Flächeninhalt?", k:"Dreieck<br>"+dmN("c = x")+"<br>"+dmHg("c", 9)+"<br>"+dmN("A = ?"),
+      e:dmFl("18"), s:"Auch hier gilt ½ · c · h: ½ · 4 · 9 = 18.",
+      h:"Die Formel gilt auch, wenn die Höhe außerhalb liegt.",
+      b:[[dmFl("27"), "Die Verlängerung bis zur Höhe gehört nicht zur Grundseite."],
+         [dmFl("36"), "Es fehlt das ½."]] },
+    { q:"Parallelogramm mit Flächeninhalt "+dmM("x")+": Grundseite verdreifacht, Höhe verdoppelt. Neuer Flächeninhalt?", k:"Parallelo&shy;gramm ver&shy;größern<br>"+dmN("A = ?"),
+      e:dmFl("108"), s:"Beide Faktoren wirken nacheinander: 18 · 3 · 2 = 108.",
+      h:"Setze 3 · g und 2 · h in die Formel ein.",
+      b:[[dmFl("90"), "Du hast 3 und 2 addiert."],
+         [dmFl("54"), "Auch die Höhe ändert sich."]] },
+    { q:"Dreieck mit dem Flächeninhalt "+dmM("x")+" und "+dmN("a = 24")+". Wie lang ist "+dmHo("a")+"?", k:"Dreieck<br>"+dmN("A = x")+"<br>"+dmN("a = 24")+"<br>"+dmHg("a", "?"),
+      e:dmFl("9"), s:"108 = ½ · 24 · h = 12 · h, also h = 9.",
+      h:"Rechne zuerst ½ mal Grundseite aus.",
+      b:[[dmFl("4,5"), "Denk an das ½ in der Formel."],
+         [dmFl("84"), "Du hast abgezogen. Grundseite und Höhe werden multipliziert."]] },
+    { q:"Dreieck mit "+dmN("a = x")+", "+dmHg("a", 10)+" und "+dmN("b = 12")+". Wie lang ist "+dmHo("b")+"?", k:"Dreieck<br>"+dmN("a = x")+"<br>"+dmN("b = 12")+"<br>"+dmHg("b", "?"),
+      e:dmFl("7,5"), s:"A = ½ · 9 · 10 = 45. Dann 45 = ½ · 12 · h = 6 · h, also h = 7,5.",
+      h:"Der Flächeninhalt ist mit jeder Grundseite derselbe.",
+      b:[[dmFl("3,75"), "Das ½ gilt auch beim Zurückrechnen mit b."],
+         [dmFl("45"), "Das ist der Flächeninhalt. Nimm jetzt b als Grundseite."]] },
+    { q:"Dreieck mit "+dmN("c = x")+"&thinsp; und "+dmHg("c", 20)+". Wie groß ist der Flächeninhalt?", k:"Dreieck<br>"+dmN("c = x")+"<br>"+dmHg("c", 20)+"<br>"+dmN("A = ?"),
+      e:dmFl("75"), s:"½ · 7,5 · 20 = 7,5 · 10 = 75.",
+      h:"Halbiere zuerst die 20.",
+      b:[[dmFl("150"), "Es fehlt das ½."],
+         [dmFl("27,5"), "Du hast addiert. Grundseite und Höhe werden multipliziert."]] },
+    { q:"Parallelogramm mit dem Flächeninhalt "+dmM("x")+" und "+dmHg("a", 6)+". Wie lang ist die Seite "+dmM("a")+"?", k:"Parallelo&shy;gramm<br>"+dmHg("a", 6)+"<br>"+dmN("a = ?"),
+      e:dmFl("12,5"), s:"75 = a · 6, also a = 75 : 6 = 12,5.",
+      h:"Flächeninhalt durch Höhe teilen.",
+      b:[[dmFl("6,25"), "Du hast zusätzlich halbiert."],
+         [dmFl("69"), "Du hast abgezogen. Grundseite und Höhe werden multipliziert."]] },
+    { q:"Zwei kongruente Dreiecke mit "+dmN("c = x")+"&thinsp; und "+dmHg("c", 8)+" bilden ein Parallelogramm. Wie groß ist es?", k:"2 Dreiecke<br>"+dmN("c = x")+"<br>zusam&shy;men?",
+      e:dmFl("100"), s:"Ein Dreieck hat ½ · 12,5 · 8 = 50, zwei zusammen haben 100. Das ist Grundseite mal Höhe.",
+      h:"Wie hängen Dreieck und Parallelogramm zusammen?",
+      b:[[dmFl("50"), "Das ist nur ein Dreieck."],
+         [dmFl("200"), "Du hast einmal zu oft verdoppelt."]] }
+  ]
+};
+
+/* Schraegbild fuer eine Steinhaelfte: Spurdreieck mit beschrifteten Spurpunkten,
+   nicht massstaeblich zwischen den Steinen (jeder Stein passt sich der Haelfte an). */
+function dmEbene(s1, s2, s3){
+  var S = Math.min(50 / s2, 58 / s3, 80 / s1), a = [42 - 0.5 * s1 * S * 0.8, 64 + 0.5 * s1 * S * 0.8], b = [42 + s2 * S, 64], c = [42, 64 - s3 * S];
+  function p(q){ return q[0].toFixed(1) + " " + q[1].toFixed(1); }
+  function t(x, y, w){ return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="middle">' + w + '</text>'; }
+  return '<svg class="dmgraph" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ebene mit Spurpunkten ' + s1 + ', ' + s2 + ', ' + s3 + '">' +
+    '<path d="M42 64V1M42 64H99M42 64L7 99" stroke="var(--fg-2)" stroke-width="1.6"/>' +
+    '<path d="M' + p(a) + "L" + p(b) + "L" + p(c) + 'Z" fill="var(--mathe-line)" fill-opacity=".5" stroke="var(--mathe)" stroke-width="2.6" stroke-linejoin="round"/>' +
+    '<g font-family="Source Sans 3, sans-serif" font-size="19" font-weight="700" fill="var(--fg-1)">' + t(a[0] - 9, a[1] + 1, s1) + t(b[0] - 1, 83, s2) + t(33, c[1] + 11, s3) + '</g></svg>';
+}
+var DM_N = agP("n"), DM_Z = agP("x");
+function dmPar(p, u, v){ return dmU(p) + " " + dmU("+ " + dmM("r") + " · " + u) + " " + dmU("+ " + dmM("s") + " · " + v); }
+/* Eine Ebene von drei Punkten bis zum Schraegbild. Normalenvektor nur pruefen,
+   nicht berechnen, damit die Kette ohne Vektorprodukt auskommt. */
+var DM_Q1_EBENEN = {
+  id:"ebenenq1", fach:"Mathematik", stufe:"Q1",
+  titel:"Eine Ebene von drei Punkten bis zum Bild",
+  unter:"Parameter-, Normalen- und Koordinatenform, Punktprobe, Spurpunkte, besondere Lage, parallele Ebenen, ohne Taschenrechner",
+  kopf:"Die Ebene "+dmM("E")+" geht durch A(1|2|1), B(2|2|0) und C(1|0|2).",
+  start:dmU("A(1|2|1)")+"<br>"+dmU("B(2|2|0)")+"<br>"+dmU("C(1|0|2)"),
+  weit:2, streu:0,
+  schritte:[
+    { q:"Zwei Spannvektoren von "+dmM("E")+" sind "+DM_AB+" und "+DM_AC+". Berechne "+DM_AC+".", k:"Spann&shy;vektor "+dmU(DM_AC+"?"),
+      e:agV(0, "−2", 1), s:"C minus A: 1 − 1 = 0, 0 − 2 = −2, 2 − 1 = 1.",
+      h:"Spitze minus Fuß, Koordinate für Koordinate.",
+      b:[[agV(0, 2, "−1"), "Du hast Fuß minus Spitze gerechnet."],
+         [agV(2, 2, 3), "Du hast die Koordinaten addiert."]] },
+    { q:"Wie lautet die Parameterform von "+dmM("E")+" mit A als Stützpunkt? "+dmU(DM_Z+" = …"), k:"Para&shy;meter&shy;form?",
+      e:dmPar(DM_OA, DM_AB, DM_AC),
+      l:'<span class="dmnb m">'+agV(1, 2, 1)+' + <i>r</i> · '+agV(1, 0, "−1")+'</span> <span class="dmnb m">+ <i>s</i> · '+agV(0, "−2", 1)+'</span>',
+      s:"Stützvektor ist der Ortsvektor von A, dazu kommen die beiden Spannvektoren.",
+      h:"Stützvektor plus r mal erster plus s mal zweiter Spannvektor.",
+      b:[[dmPar(DM_OA, DM_OB, agP("OC")), "Das sind Ortsvektoren. Gesucht sind die Richtungen von A aus."],
+         [dmPar(DM_AB, DM_OA, DM_AC), "Der Stützvektor führt vom Ursprung zu einem Punkt der Ebene."]] },
+    { q:"Welcher Punkt von "+dmM("E")+" gehört in dieser Parameterform zu "+dmN("r = 1")+" und "+dmN("s = 1")+"?", k:"Punkt für<br>"+dmN("r = 1")+"<br>"+dmN("s = 1")+"?",
+      e:dmU("(2|0|1)"), s:"1 + 1 + 0 = 2, 2 + 0 − 2 = 0, 1 − 1 + 1 = 1.",
+      h:"Addiere Stützvektor und beide Spannvektoren.",
+      b:[[dmU("(2|4|−1)"), "Prüfe, ob du den zweiten Spannvektor addiert hast."],
+         [dmU("(1|−2|0)"), "Der Stützvektor fehlt."]] },
+    { q:"Welcher Vektor ist ein Normalenvektor von "+dmM("E")+"? Prüfe mit dem Skalarprodukt.", k:"Normalen&shy;vektor "+dmU(DM_N+"?"),
+      e:agV(2, 1, 2), s:"Beide Skalarprodukte sind 0: 2 · 1 + 1 · 0 + 2 · (−1) = 0 und 2 · 0 + 1 · (−2) + 2 · 1 = 0.",
+      h:"Das Skalarprodukt mit beiden Spannvektoren muss 0 sein.",
+      b:[[agV(2, "−1", 2), "Prüfe das Skalarprodukt mit dem zweiten Spannvektor."],
+         [agV(1, "−2", 0), "Das ist die Summe der Spannvektoren. Sie liegt in der Ebene."]] },
+    { q:"Wie lautet die Normalenform von "+dmM("E")+" mit A als Stützpunkt?", k:"Normalen&shy;form?",
+      e:dmU(DM_N+" ∘")+" "+dmU("("+DM_Z+" − "+DM_OA+")")+" "+dmU("= 0"),
+      l:agNF(agV(2, 1, 2), agV(1, 2, 1)),
+      s:"Jeder Vektor von A zu einem Punkt der Ebene ist senkrecht zum Normalenvektor.",
+      h:"Der Normalenvektor ist senkrecht zu jedem Vektor, der von A zu einem Punkt der Ebene führt.",
+      b:[[dmU(DM_OA+" ∘")+" "+dmU("("+DM_Z+" − "+DM_N+")")+" "+dmU("= 0"), "Normalenvektor und Stützvektor sind vertauscht."],
+         [dmU(DM_N+" ∘")+" "+dmU("("+DM_Z+" + "+DM_OA+")")+" "+dmU("= 0"), "Setze A zur Probe ein. Kommt 0 heraus?"]] },
+    { q:"Wie lautet die Koordinatenform von "+dmM("E")+"? Die rechte Seite ist "+dmU(DM_N+" ∘ "+DM_OA)+".", k:"Koordi&shy;naten&shy;form?",
+      e:agM("2x1 + x2")+" "+agM("+ 2x3 = 6"), s:"Links stehen die Koordinaten des Normalenvektors als Faktoren, rechts 2 · 1 + 1 · 2 + 2 · 1 = 6.",
+      h:"Der Normalenvektor liefert die Faktoren links, das Skalarprodukt die rechte Seite.",
+      b:[[agM("x1 + 2x2")+" "+agM("+ x3 = 6"), "Die Faktoren links kommen vom Normalenvektor, nicht von A."],
+         [agM("2x1 + x2")+" "+agM("+ 2x3 = 9"), "Für die rechte Seite Zeile mal Zeile rechnen, dann addieren."]] },
+    { q:"Liegt P(2|3|1) in "+dmM("E")+"? Setze in die linke Seite ein.", k:"Liegt<br>"+dmU("P(2|3|1)")+"<br>in "+dmM("E")+"?",
+      e:dmU("9, also")+" nein", s:"2 · 2 + 3 + 2 · 1 = 9. Rechts steht 6, also liegt P nicht in E.",
+      h:"Einsetzen und mit der rechten Seite vergleichen.",
+      b:[[dmU("8, also")+" nein", "Beim letzten Summanden fehlt ein Faktor."],
+         [dmU("6, also")+" ja", "Beim Einsetzen fehlt ein Summand. Rechne noch einmal nach."]] },
+    { q:"Wo schneidet "+dmM("E")+" die "+AG_X1+"-Achse?", k:"Schnitt mit der "+dmU(AG_X1+"-Achse?"),
+      e:dmU("(3|0|0)"), s:"Die anderen Koordinaten sind 0: "+agM("2x1 = 6")+", also "+agM("x1 = 3")+".",
+      h:"Setze die beiden anderen Koordinaten gleich 0.",
+      b:[[dmU("(2|0|0)"), "Das ist der Faktor. Löse die Gleichung, die übrig bleibt."],
+         [dmU("(6|0|0)"), "Das ist die rechte Seite. Teile noch durch den Faktor."]] },
+    { q:"Wo schneidet "+dmM("E")+" die "+AG_X2+"-Achse?", k:"Schnitt mit der "+dmU(AG_X2+"-Achse?"),
+      e:dmU("(0|6|0)"), s:"Die anderen Koordinaten sind 0, es bleibt "+agM("x2 = 6")+".",
+      h:"Setze die beiden anderen Koordinaten gleich 0.",
+      b:[[dmU("(0|3|0)"), "Welcher Faktor steht vor dieser Koordinate?"],
+         [dmU("(0|1|0)"), "Das ist der Faktor. Löse die Gleichung, die übrig bleibt."]] },
+    { q:"In der Ebene "+agM("F: 2x1 + x2 = 6")+" fehlt "+AG_X3+". Zu welcher Achse ist "+dmM("F")+" parallel?", k:agM("2x1 + x2")+" "+agM("= 6")+"<br>parallel zu?",
+      e:"zur "+dmU(AG_X3+"-Achse"), s:AG_X3+" ist beliebig. Deshalb verläuft die Ebene parallel zu dieser Achse.",
+      h:"Welche Koordinate darf jeden Wert haben?",
+      b:[["zur "+dmU(AG_X1+"-Achse"), "Diese Achse wird bei 3 geschnitten."],
+         ["zur "+dmU(AG_X2+"-Achse"), "Diese Achse wird bei 6 geschnitten."]] },
+    { q:"Zu welcher Koordinatenebene ist die Ebene "+agM("H: x3 = 4")+" parallel?", k:agM("x3 = 4")+"<br>parallel zu welcher Ebene?",
+      e:"zur "+dmU(agM("x1x2")+"-Ebene"), s:"Alle Punkte haben die Höhe 4, "+AG_X1+" und "+AG_X2+" sind beliebig.",
+      h:"Welche beiden Koordinaten dürfen jeden Wert haben?",
+      b:[["zur "+dmU(agM("x1x3")+"-Ebene"), "Die dritte Koordinate ist festgelegt, sie ist nicht beliebig."],
+         ["zur "+dmU(agM("x2x3")+"-Ebene"), "Auch die erste Koordinate ist beliebig."]] },
+    { q:"Welchen Punkt enthält die Ebene "+agM("G: 2x1 + x2 + 2x3 = 0")+" sicher?", k:agM("2x1 + x2")+" "+agM("+ 2x3 = 0")+"<br>enthält?",
+      e:"den Ursprung", s:"(0|0|0) eingesetzt ergibt 0 = 0.",
+      h:"Für welchen Punkt wird die linke Seite 0?",
+      b:[["den Punkt "+dmU("(2|1|2)"), "Das sind die Koordinaten des Normalenvektors. Setze sie ein."],
+         ["den Punkt "+dmU("(1|2|1)"), "Das ist A. Setze A ein, die linke Seite wird nicht 0."]] },
+    { q:"Wie liegen "+dmM("E")+" und "+agM("G: 2x1 + x2 + 2x3 = 0")+" zueinander?", k:"Lage von "+dmM("E")+" und "+agM("2x1 + x2")+" "+agM("+ 2x3 = 0")+"?",
+      e:"echt parallel", s:"Beide haben denselben Normalenvektor, aber rechts steht einmal 6 und einmal 0.",
+      h:"Vergleiche die Normalenvektoren, dann die rechten Seiten.",
+      b:[["identisch", "Vergleiche die rechten Seiten."],
+         ["schneiden sich", "Vergleiche die Normalenvektoren."]] },
+    { q:"Welches Bild zeigt "+dmM("E")+"? Die Zahlen gehören zu den Spurpunkten.", k:"Welches Bild?",
+      e:dmEbene(3, 6, 3), s:"Auf der "+AG_X3+"-Achse gilt "+agM("2x3 = 6")+". Die Spurpunkte liegen bei 3, 6 und 3.",
+      h:"Berechne noch den Spurpunkt auf der dritten Achse.",
+      b:[[dmEbene(2, 1, 2), "Das sind die Faktoren aus der Koordinatenform."],
+         [dmEbene(3, 6, 6), "Prüfe den Spurpunkt auf der dritten Achse."]] }
+  ]
+};
+
 /* Gespeichert und verlinkt wird die id, nicht der Index. */
 var DM_SAETZE = [DM_E_KURVE, DM_E_KETTE,
-  DM_7_DREISATZ, DM_8_WINKEL, DM_10_ABKUEHLUNG, DM_Q1_VEKTOREN, DM_10_STROM, DM_E_KAPSEL, DM_Q1_SPULE, DM_Q2_ELEKTRON];
+  DM_7_DREISATZ, DM_8_WINKEL, DM_10_ABKUEHLUNG, DM_Q1_VEKTOREN, DM_10_STROM, DM_E_KAPSEL, DM_Q1_SPULE, DM_Q2_ELEKTRON, DM_8_FLAECHE, DM_Q1_EBENEN, DM_Q1_FEDER, DM_E_KISTE];
 
 /* -----------------------------------------------------------------------
    MATHE-DOMINO: Zustand und Brett
@@ -25918,7 +27167,470 @@ var SRQ2_ABITUR = {
   ]
 };
 
-var SR_SAETZE = [SRE_ABLEITEN, SR7_FUNKTIONEN, SR8_TERME, SR10_EXPONENTIAL, SRQ1_VEKTOREN, SR10_STROM, SRE_KRAEFTE, SRQ1_MAGNETFELD, SRQ2_ABITUR];
+/* ---- Q1 Physik gN: Schwingungen, Bereiche in der Reihenfolge des Unterrichts ---- */
+/* [Frage, richtig, drei falsche, Begruendung] */
+function srSwFest(auftrag, liste){ return liste.map(function(x){ return { auftrag:auftrag, q:x[0], a:x.slice(1, 5), s:x[5] }; }); }
+var srSwZaehlen = srRang(function(t){
+  var T = srAus([0.2, 0.4, 0.5, 1.5, 2, 2.5, 3, 4, 5]), n = srAus([4, 5, 10, 20]), z = T * n, r = T;
+  return srWerte(t, { auftrag:"Periodendauer bestimmen", q:n + " Schwingungen in " + srE(z, "s") + srGes(srG("T", "?")), r:r, st:2, text:function(v){ return srE(v, "s"); },
+    s:srE(z, "s") + " : " + n + " = " + srE(r, "s"), falsch:[[n / z, "Das ist die Zahl für die Frequenz. Zeit durch Anzahl."], [z * n, "Teilen, nicht malnehmen."], [r / 2, "Das ist nur eine halbe Schwingung."], [2 * r, "Das sind zwei Schwingungen."], [z - n, "Teilen, nicht abziehen."], [r / 10, "Das Komma ist verrutscht."], [r * 10, "Das Komma ist verrutscht."]] });
+});
+/* Flaches t-y-Diagramm: T in s (2, 4 oder 8), a = 1 oder 2 Kaestchen zu je u cm */
+function srSwBild(T, a, u){
+  var s = "", d = "", i;
+  function X(t){ return +(82 + t * 35).toFixed(1); }
+  function Y(y){ return 30 - y * 13; }
+  function z(x, y, t, an){ return '<text x="' + x + '" y="' + y + '" text-anchor="' + (an || "middle") + '">' + t + "</text>"; }
+  for(i = 1; i <= 8; i++) s += "M" + X(i) + " 4V56";
+  for(i = -2; i <= 2; i++) s += "M82 " + Y(i) + "H362";
+  for(i = 0; i <= 192; i++) d += (i ? "L" : "M") + X(i / 24) + " " + Y(a * Math.sin(2 * Math.PI * i / 24 / T)).toFixed(1);
+  s = '<path d="' + s + '" stroke="currentColor" stroke-opacity=".35" stroke-width=".8"/><path d="M82 2V58M82 30H368" stroke="currentColor" stroke-width="1.5"/><path d="' + d + '" fill="none" stroke="var(--mathe)" stroke-width="2.6"/>';
+  for(i = 2; i <= 8; i += 2) s += z(X(i), 72, i);
+  for(i = -2; i <= 2; i++) if(i) s += z(78, Y(i) + 4.5, srD(i * u), "end");
+  return '<svg class="sr-bild sr-kurve" viewBox="0 0 412 74" aria-hidden="true"><g fill="currentColor" font-size="13.5" font-weight="600">' + s + z(0, 35, "y in cm", "start") + z(373, 35, "t in s", "start") + "</g></svg>";
+}
+var srSwLesen = srRang(function(t){
+  var T = srAus([2, 4, 8]), k = srAus([1, 2]), u = srAus([1, 2, 3, 5]), a = k * u, was = srAus([0, 0, 1]), r = was ? a : T, e = was ? "cm" : "s", h = "Miss von der Nulllinie bis zum höchsten Punkt.";
+  return srWerte(t, { auftrag:"Lies ab", q:(was ? "Amplitude?" : "Periodendauer?") + srSwBild(T, k, u), r:r, st:1, text:function(v){ return srE(v, e); },
+    s:was ? "Von der Nulllinie bis zum höchsten Punkt: " + srE(r, e) : "Nach " + srE(r, e) + " beginnt der Verlauf von vorn.",
+    falsch:was ? [[2 * a, "Das ist der Abstand vom tiefsten zum höchsten Punkt."], [T, "Die Amplitude liest man an der y-Achse ab."], [a / 2, h], [a + 1, h], [a - 1, h], [a * 1.5, h]] :
+      [[T / 2, "Das ist nur eine halbe Schwingung."], [T / 4, "Das ist nur eine Viertelschwingung."], [T * 0.75, "Das sind nur drei Viertelschwingungen."], [2 * T, "Das sind zwei Schwingungen."], [1.5 * T, "Das sind anderthalb Schwingungen."], [3 * T, "Das sind drei Schwingungen."]] });
+});
+/* Wo ist der Koerper nach einer, zwei, drei, vier Viertelschwingungen? */
+function srSwOrt(){
+  var T = srAus([2, 4, 8, 12, 0.4, 0.8]), oben = Math.random() < 0.5, k = srZufall(1, 4), o = ["am oberen Umkehrpunkt", "Ruhelage, Weg nach unten", "am unteren Umkehrpunkt", "Ruhelage, Weg nach oben"], i = (k + (oben ? 0 : 3)) % 4;
+  var s = "Start " + (oben ? "oben" : "in der Ruhelage") + ": " + srE(k * T / 4, "s") + (k === 4 ? " ist eine ganze Schwingung." : k === 2 ? " ist eine halbe Schwingung." : k === 1 ? " ist eine Viertelschwingung." : " sind drei Viertelschwingungen.");
+  return srVier("Start " + (oben ? "am oberen Umkehrpunkt" : "in der Ruhelage nach oben"), srG("T", srE(T, "s")) + ". Wo ist der Körper nach " + srE(k * T / 4, "s") + "?", [o[i]].concat(o.filter(function(x, j){ return j !== i; })), [s, s], s);
+}
+function srSwGleichung(){
+  var a = srAus([2, 3, 4, 5, 6, 8]), T = srAus([2, 3, 4, 5, 6, 8]), b = 2 * a, U = srAus([T / 2, 2 * T]);
+  if(Math.random() < 0.5) b = a / 2;
+  function t(x, y){ return srE(x, "cm") + " und " + srE(y, "s"); }
+  return srVier("Amplitude und Periodendauer?", phM("y(t) = [" + srE(a, "cm") + "] · sin(2π : [" + srE(T, "s") + "] · t)"), [t(a, T), t(b, T), t(a, U), t(b, U)], ["Die Amplitude ist der Faktor vor dem Sinus.", "Die Periodendauer steht unter 2π.", ""], "Vor dem Sinus steht die Amplitude, 2π wird durch die Periodendauer geteilt.");
+}
+/* Pendel mit Zahlen: T = 3,6 s, Laenge vervierfacht */
+function srSwPendel(liste){
+  return function(){
+    var x = srAus(liste), w = srAus([2, 3]), k = w * w, b = srAus([1.8, 3.6, 7.2]), v = srAus([1, -1]), e = x[1] * v;
+    function t(f){ return srE(b * f, "s"); }
+    return srVier(x[3], srG("T", srE(b, "s")) + ". " + x[0] + " wird " + SR_WIRD[v * k] + ". Jetzt ist " + srG("T", "?"),
+      e ? [t(Math.pow(w, e > 0 ? 1 : -1)), t(Math.pow(w, e > 0 ? -1 : 1)), t(Math.pow(k, e > 0 ? 1 : -1)), t(Math.pow(k, e > 0 ? -1 : 1))] : [t(1), t(w), t(1 / w), t(v > 0 ? k : 1 / k)], [e ? "Falsche Richtung. " + x[2] : x[2], x[2]], x[2]);
+  };
+}
+function srSwJe(art, liste){
+  var g = srJeDesto(liste.map(function(x){ return ["Die Periodendauer", x[0], x[1] / 2, x[2]]; }));
+  return srMix([function(){ var a = g(); if(a) a.auftrag = art; return a; }, srSwPendel(liste.map(function(x){ return x.concat(art); }))]);
+}
+var SRQ1_SCHWINGUNGEN = {
+  kurz:"schwingungen", fach:"Physik", stufe:"Q1", titel:"Schwingungen",
+  unter:"Grundbegriffe, Diagramme, Federpendel und Fadenpendel, Energie, Dämpfung", standard:7,
+  bereiche:[
+    {name:"Grundbegriffe", fragen:srSwFest("Grundbegriffe", [
+      ["Zeit für eine ganze Schwingung?", "Periodendauer", "Frequenz", "Amplitude", "Auslenkung", "Einmal hin und zurück dauert eine Periodendauer."],
+      ["Schwingungen pro Sekunde?", "Frequenz", "Periodendauer", "Amplitude", "Auslenkung", "Die Frequenz wird in Hertz gemessen."],
+      ["Größte Auslenkung?", "Amplitude", "Frequenz", "Periodendauer", "Ruhelage", "Von der Ruhelage bis zum Umkehrpunkt."],
+      ["Abstand von der Ruhelage in einem Moment?", "Auslenkung", "Amplitude", "Frequenz", "Periodendauer", "Nur der größte Wert davon heißt Amplitude."],
+      ["Mitte zwischen den Umkehrpunkten?", "Ruhelage", "Amplitude", "Auslenkung", "Oszillator", "Dort bleibt der Körper, wenn er nicht schwingt."],
+      ["Der schwingende Körper heißt …", "Oszillator", "Amplitude", "Ruhelage", "Umkehrpunkt", "Zum Beispiel die Kugel am Faden."],
+      ["Einheit der Frequenz?", "Hertz", "Sekunde", "Meter", "Newton", "1 Hz ist eine Schwingung pro Sekunde."],
+      ["Einheit der Periodendauer?", "Sekunde", "Hertz", "Meter", "Newton", "Die Periodendauer ist eine Zeit."],
+      ["Formelzeichen der Amplitude?", phM("ŷ"), phM("T"), phM("f"), phM("D"), "Das Dach steht für den größten Wert von y."],
+      ["Vom oberen zum unteren Umkehrpunkt sind es …", "2 Amplituden", "1 Amplitude", "4 Amplituden", "½ Amplitude", "Eine bis zur Ruhelage und noch eine weiter."],
+      ["Vom oberen zum unteren Umkehrpunkt dauert es …", phM("T : 2"), phM("T"), phM("T : 4"), phM("2 · T"), "Das ist eine halbe Schwingung."],
+      ["Von der Ruhelage bis zum nächsten Umkehrpunkt dauert es …", phM("T : 4"), phM("T : 2"), phM("T"), phM("T : 8"), "Das ist eine Viertelschwingung."]
+    ])},
+    {name:"Periodendauer und Frequenz", neu:srMix([srPeriode, srSwZaehlen])},
+    {name:"Diagramme lesen", neu:srMix([srSwLesen, srSwLesen, srSwOrt])},
+    {name:"Schwingungsgleichung", neu:srSwGleichung},
+    {name:"Federpendel", neu:srSwJe("Federpendel, alles andere bleibt gleich", [
+      ["Die Masse", 1, "Federpendel: Die Masse steht unter der Wurzel."],
+      ["Die Federhärte", -1, "Federpendel: Die Federhärte steht im Nenner unter der Wurzel."],
+      ["Die Amplitude", 0, "Federpendel: Die Amplitude hat keinen Einfluss auf die Periodendauer."]
+    ])},
+    {name:"Fadenpendel", neu:srSwJe("Fadenpendel, kleine Winkel, alles andere bleibt gleich", [
+      ["Die Pendellänge", 1, "Fadenpendel: Die Pendellänge steht unter der Wurzel."],
+      ["Der Ortsfaktor", -1, "Fadenpendel: Der Ortsfaktor steht im Nenner unter der Wurzel."],
+      ["Die Masse", 0, "Fadenpendel: Die Masse hat keinen Einfluss auf die Periodendauer."]
+    ])},
+    {name:"Kraft und Energie", fragen:srSwFest("Pendel ohne Reibung", [
+      ["Geschwindigkeit am Umkehrpunkt?", "null", "am größten", "halb so groß wie in der Mitte", "konstant", "Dort kehrt der Körper um."],
+      ["Geschwindigkeit in der Ruhelage?", "am größten", "null", "am kleinsten", "halb so groß wie am Rand", "Bis dorthin wird der Körper schneller."],
+      ["Rücktreibende Kraft in der Ruhelage?", "null", "am größten", "nach oben gerichtet", "nach unten gerichtet", "Keine Auslenkung, keine rücktreibende Kraft."],
+      ["Federpendel doppelt so weit ausgelenkt: rücktreibende Kraft?", "doppelt so groß", "halb so groß", "viermal so groß", "gleich groß", "Die Kraft ist proportional zur Auslenkung."],
+      ["Wo ist die kinetische Energie am größten?", "in der Ruhelage", "am oberen Umkehrpunkt", "am unteren Umkehrpunkt", "Sie ist überall gleich.", "Dort ist der Körper am schnellsten."],
+      ["Fadenpendel: Wo ist die potenzielle Energie am größten?", "an den Umkehrpunkten", "in der Ruhelage", "kurz vor der Ruhelage", "Sie ist überall gleich.", "Dort ist die Kugel am höchsten."],
+      ["Waagerechtes Federpendel am Umkehrpunkt: Energieform?", "Spannenergie", "kinetische Energie", "thermische Energie", "chemische Energie", "Die Feder ist dort am stärksten verformt, der Körper ruht kurz."],
+      ["Harmonisch heißt: Der Graph ist …", "sinusförmig", "eine Gerade", "eine Parabel", "gezackt", "Dazu muss die Kraft proportional zur Auslenkung sein."]
+    ])},
+    {name:"Dämpfung", fragen:srSwFest("Gedämpfte Schwingung", [
+      ["Was wird mit der Zeit kleiner?", "die Amplitude", "die Masse", "die Pendellänge", "der Ortsfaktor", "Die Ausschläge werden immer kleiner."],
+      ["Ursache der Dämpfung?", "Reibung", "Trägheit", "Gewichtskraft", "Federkraft", "Reibung entzieht der Schwingung Energie."],
+      ["Die Energie der Schwingung wird zu …", "thermischer Energie", "chemischer Energie", "elektrischer Energie", "Strahlungsenergie", "Durch Reibung wird die Umgebung etwas wärmer."],
+      ["Der Körper schwingt hin und her und wird schwächer:", "Schwingfall", "Kriechfall", "freier Fall", "ungedämpft", "Schwache Dämpfung: Es entsteht noch eine Schwingung."],
+      ["Er kehrt langsam zur Ruhelage zurück, ohne zu schwingen:", "Kriechfall", "Schwingfall", "freier Fall", "ungedämpft", "Starke Dämpfung: Es entsteht keine Schwingung mehr."],
+      ["Amplitude 16 cm, sie halbiert sich je Periode. Nach 3 Perioden?", "2 cm", "4 cm", "8 cm", "1 cm", "16 → 8 → 4 → 2"],
+      ["Amplitude 10 cm, je Periode bleiben 90 %. Nach einer Periode?", "9 cm", "1 cm", "0,9 cm", "8,1 cm", "90 % von 10 cm sind 9 cm."],
+      ["Ohne Dämpfung bleibt die Amplitude …", "gleich groß", "immer null", "nur kurz bestehen", "nur halb so groß", "Es geht keine Energie an die Umgebung."]
+    ])}
+  ]
+};
+
+/* ---- E-Phase Physik (Profil, eN): Reibung bis Zentripetalkraft, g ≈ 10 m/s² ----
+   Bereiche in der Reihenfolge des Unterrichts, ohne Drehimpuls. */
+function srStFest(auftrag, liste){ return liste.map(function(x){ return { auftrag:auftrag, q:x[0], a:x.slice(1, 5), s:x[5] }; }); }
+function srStV(v){ return srE(v, "m/s"); }
+function srStP(v){ return srE(v, "N·s"); }
+var srStGleit = srRang(function(t){
+  var m = srAus([2, 3, 4, 5, 6, 8, 10, 20, 30, 50]), u = srAus([2, 3, 4, 5, 6, 7, 8]), r = m * u;
+  return srWerte(t, { auftrag:"Gleitreibung auf waagerechtem Boden, g ≈ 10 m/s²", q:srG("m", srE(m, "kg")) + srGes(srG("μ_G", srD(u / 10))) + srGes(srG("F_R", "?")), r:r, st:1, text:srN,
+    s:"Normalkraft " + srN(10 * m) + ", dann " + srD(u / 10) + " · " + srN(10 * m) + " = " + srN(r), falsch:[[r / 10, "Erst die Normalkraft berechnen: mal 10."], [10 * m, "Das ist die Normalkraft. Noch mal μ."], [r * 10, "Das Komma ist verrutscht."], [100 * m / u, "Mit μ malnehmen, nicht teilen."], [m * (u + 1)], [m * (u - 1)], [r / 2], [m * (10 - u)]] });
+});
+/* Haelt die Haftreibung? Z Zugkraft, H groesste Haftreibung, G Gleitreibung */
+function srStHaft(){
+  var G = 10 * srZufall(2, 6), H = G + 10 * srZufall(1, 4), Z = 5 * srZufall(2, 22), ruht = Z < H, s = ruht ? srN(Z) + " sind weniger als " + srN(H) + ", die Kiste ruht: Haftreibung = Zugkraft." : "Die Zugkraft ist größer als " + srN(H) + ", die Kiste gleitet.";
+  if(Z === H || Z === G || Math.abs(H - Z) === G || Math.abs(H - Z) === Z) return null;
+  return srVier("Ruhende Kiste: Haftreibung höchstens " + srN(H) + ", Gleitreibung " + srN(G), "Man zieht mit " + srN(Z) + ". Wie groß wird die Reibungskraft?", (ruht ? [Z, H, G] : [G, H, Z]).concat(Math.abs(H - Z)).map(srN),
+    [ruht ? "Das ist der Höchstwert. Die Kiste ruht: Haftreibung = Zugkraft." : s, ruht ? "Die Kiste gleitet noch nicht." : s, s], s);
+}
+var srStPrall = srRang(function(t){
+  var m = srAus([1, 2, 3, 4, 5, 0.5]), v = srZufall(3, 10), w = srZufall(2, v), r = m * (v + w);
+  return srWerte(t, { auftrag:"Ball prallt senkrecht von einer Wand ab", q:srG("m", srE(m, "kg")) + ", hin " + srStV(v) + ", zurück " + srStV(w) + srGes(srG("Δp", "?")), r:r, st:1, text:srStP,
+    s:srD(m) + " kg · (" + v + " + " + w + ") m/s = " + srStP(r) + " (Betrag)", falsch:[[m * (v - w), "Die Richtung kehrt sich um: addieren."], [m * v, "Das ist nur der Impuls vorher."], [m * w, "Das ist nur der Impuls nachher."], [v + w, "Noch mit der Masse malnehmen."], [2 * r], [r + m], [r + 2 * m], [r * 1.5]] });
+});
+var srStSumme = srAusgewogen(function(){
+  var m = srZufall(1, 5), n = srZufall(1, 5), v = srVz(srZufall(1, 6)), w = srVz(srZufall(1, 6));
+  return srVorz("Gesamtimpuls zweier Wagen, rechts ist positiv", srE(m, "kg") + " mit " + srStV(v) + " und " + srE(n, "kg") + " mit " + srStV(w), m * v + n * w, m * v - n * w,
+    [v * w < 0 ? "Prüfe das Vorzeichen: Welcher Impuls ist größer?" : "Das Vorzeichen zeigt die Fahrtrichtung.", v * w < 0 ? "Die Wagen fahren entgegengesetzt, die Vorzeichen zählen mit." : "Beide fahren in dieselbe Richtung."], srD(m * v) + (w < 0 ? " − " : " + ") + Math.abs(n * w) + " = " + srStP(m * v + n * w), srStP);
+});
+var srStAbstoss = srAusgewogen(function(){
+  var k = srAus([2, 3, 4, 5]), um = Math.random() < 0.5, b = srAus([10, 20, 30, 2, 3]), v = srVz(srZufall(1, 6)), m = um ? b : k * b, n = um ? k * b : b, r = -m * v / n, f = -n * v / m;
+  if(Math.abs(r * 10 % 1) > 1e-9 || Math.abs(f * 10 % 1) > 1e-9) return null;
+  return srVorz("Zwei ruhende Körper stoßen sich voneinander ab", srG("m_1", srE(m, "kg")) + srGes(srG("m_2", srE(n, "kg"))) + srGes(srG("v_1", srStV(v))) + srGes(srG("v_2", "?")), r, f,
+    ["Sie bewegen sich in entgegengesetzte Richtungen.", "Der schwerere Körper ist langsamer."], "Gesamtimpuls null: " + srD(n) + " · " + (r < 0 ? "(" + srD(r) + ")" : srD(r)) + " = " + srD(-m * v), srStV);
+});
+var srStPlast = srAusgewogen(function(){
+  var m = srZufall(1, 6), n = srZufall(1, 6), v = srVz(srZufall(1, 9)), w = Math.random() < 0.4 ? 0 : srVz(srZufall(1, 6)), h = Math.random() < 0.5, r = (m * v + n * w) / (m + n), f = w ? (m * v - n * w) / (m + n) : h ? v / 2 : m * v / n;
+  if(v === w || r % 1 || Math.abs(f * 10 % 1) > 1e-9 || (m === 2 && n === 4) || (m === 3 && n === 5)) return null;
+  return srVorz("Plastischer Stoß, rechts ist positiv", srE(m, "kg") + " mit " + srStV(v) + (w ? " und " + srE(n, "kg") + " mit " + srStV(w) : " auf " + srE(n, "kg") + " in Ruhe") + srGes(srG("v", "?").replace("</i>", "</i>′")), r, f,
+    ["Prüfe das Vorzeichen des Gesamtimpulses.", w ? "Die Vorzeichen der Impulse zählen mit." : h ? "Nur bei gleichen Massen ist es die Hälfte." : "Durch die gesamte Masse teilen."], srD(m * v + n * w) + " N·s : " + (m + n) + " kg = " + srStV(r), srStV);
+});
+var srStTausch = srAusgewogen(function(){
+  var v = srVz(srZufall(1, 9)), w = srVz(srZufall(1, 9)), eins = Math.random() < 0.5, s = "Gleiche Massen tauschen ihre Geschwindigkeiten.";
+  if(v < w) return null;
+  return srVorz("Elastischer Stoß, gleiche Massen, rechts ist positiv", srG("v_1", srStV(v)) + srGes(srG("v_2", srStV(w))) + srGes(srG(eins ? "v_1" : "v_2", "?").replace("</sub>", "</sub>′")), eins ? w : v, eins ? v : w, [s + " Auch das Vorzeichen.", "So schnell war dieser Wagen vorher."], s, srStV);
+});
+var SRE_ELASTISCH = srStFest("Zentrale Stöße", [
+  ["Leicht stößt elastisch auf schwer in Ruhe. Der leichte Körper …", "prallt zurück", "bleibt stehen", "bewegt sich langsamer vorwärts", "bewegt sich schneller vorwärts", "Der schwere Körper wirkt fast wie eine Wand."],
+  ["Schwer stößt elastisch auf leicht in Ruhe. Der schwere Körper …", "bewegt sich langsamer vorwärts", "prallt zurück", "bleibt stehen", "bewegt sich schneller vorwärts", "Er gibt nur einen Teil seines Impulses ab."],
+  ["Gleich schwer, einer ruht, elastisch. Der stoßende Körper …", "bleibt stehen", "prallt zurück", "bewegt sich halb so schnell weiter", "bewegt sich gleich schnell weiter", "Er gibt seinen ganzen Impuls ab."],
+  ["Ball trifft elastisch mit 8 m/s auf eine feste Wand. Tempo danach?", "8 m/s", "4 m/s", "16 m/s", "0 m/s", "Die Wand nimmt praktisch keine Energie auf."],
+  ["Elastischer Stoß: vorher zusammen 12 J kinetische Energie. Nachher?", "12 J", "6 J", "0 J", "24 J", "Die kinetische Energie bleibt insgesamt erhalten."],
+  ["Was bleibt beim plastischen Stoß erhalten?", "nur der Gesamtimpuls", "nur die kinetische Energie", "Impuls und kinetische Energie", "weder Impuls noch Energie", "Ein Teil der kinetischen Energie wird umgewandelt."]
+]);
+var srStUmlauf = srRang(function(t){
+  var n = srAus([6, 10, 12, 15, 20, 30, 120, 150, 240, 300, 600]), hz = n >= 30 && Math.random() < 0.6, r = hz ? n / 60 : 60 / n, e = hz ? "Hz" : "s";
+  return srWerte(t, { auftrag:"Gleichförmige Kreisbewegung", q:n + " Umdrehungen pro Minute" + srGes(srG(hz ? "f" : "T", "?")), r:r, st:2, text:function(v){ return srE(v, e); }, s:(hz ? n + " : 60 s = " : "60 s : " + n + " = ") + srE(r, e),
+    falsch:[[1 / r, "Das ist der Kehrwert."], [n, "Das ist die Anzahl pro Minute."], [2 * r], [r / 2], [r * 10, "Das Komma ist verrutscht."], [r / 10, "Das Komma ist verrutscht."], [n / 10, "Eine Minute hat 60 Sekunden."]] });
+});
+function srStOmega(){
+  var T = srAus([0.1, 0.2, 0.25, 0.4, 0.5, 2, 4, 5, 10]), s = "2π : " + srE(T, "s") + " = " + srD(2 / T) + "π pro Sekunde";
+  function t(x){ return phM((x === 1 ? "" : srD(x)) + "π · [1/s]"); }
+  return srVier("Winkelgeschwindigkeit", srG("T", srE(T, "s")) + srGes(srG("ω", "?")), [2 / T, 1 / T, 2 * T, T].map(t), ["Ein Umlauf ist 2π, nicht π.", "Durch die Umlaufdauer teilen, nicht malnehmen."], s);
+}
+var srStZentri = srRang(function(t){
+  var m = srAus([1, 2, 3, 4, 5, 10]), v = srZufall(2, 6), d = srAus([1, 2, 3, 4, 5, 9, 10]), r = m * v * v / d;
+  if(r % 1 || v === 2 && d === 1) return null;
+  return srWerte(t, { auftrag:"Zentripetalkraft", q:srG("m", srE(m, "kg")) + srGes(srG("v", srStV(v))) + srGes(srG("r", srE(d, "m"))) + srGes(srG("F_Z", "?")), r:r, st:1, text:srN, s:srG("F_Z", m + " · " + v + "² : " + d + " = " + r + " N"),
+    falsch:[[m * v / d, "Die Geschwindigkeit wird quadriert."], [m * v * v, "Noch durch den Radius teilen."], [m * v * v * d, "Durch den Radius teilen, nicht malnehmen."], [2 * m * v / d, "v² heißt v · v, nicht 2 · v."], [v * v / d, "Das ist die Beschleunigung. Noch mal Masse."], [m * m * v * v / d, "Nur die Geschwindigkeit wird quadriert."], [r / 2, "In der Formel steht kein ½."], [2 * r]] });
+});
+var SRE_STOESSE = {
+  kurz:"impulse", fach:"Physik", stufe:"E", titel:"Reibung, Impuls, Kreisbewegung",
+  unter:"Reibungskräfte, Impulserhaltung, Stöße mit Vorzeichen, Zentripetalkraft im Kopf", standard:15,
+  bereiche:[
+    {name:"Reibung", neu:srMix([srStGleit, srStHaft])},
+    {name:"Impuls und Kraft", neu:srMix([srGesetz("Impuls, Masse, Geschwindigkeit", [["p", "N·s"], ["m", "kg"], ["v", "m/s"]], [2, 3, 4, 5, 6, 8, 10, 0.5], [2, 3, 4, 5, 6, 8, 20]), srGesetz("Impulsänderung, Kraft, Zeit", [["Δp", "N·s"], ["F", "N"], ["Δt", "s"]], [10, 20, 30, 40, 60, 80], [2, 3, 4, 5, 0.1, 0.2, 0.5]), srStPrall])},
+    {name:"Impulserhaltung", neu:srMix([srStSumme, srStAbstoss])},
+    {name:"Plastische Stöße", neu:srStPlast},
+    {name:"Elastische Stöße", neu:srMix([srStTausch, function(){ return srAus(SRE_ELASTISCH); }])},
+    {name:"Kreisbewegung: Grundgrößen", neu:srMix([srStUmlauf, srStOmega, srGesetz("Bahngeschwindigkeit, Winkelgeschwindigkeit, Radius", [["v", "m/s"], ["ω", "\u00a01/s"], ["r", "m"]], [2, 3, 4, 5, 6, 10, 20], [2, 3, 4, 5, 0.5, 0.2])])},
+    {name:"Zentripetalkraft", neu:srMix([srStZentri, srJeDesto([
+      ["Die Zentripetalkraft", "Die Masse", 1, "Die Zentripetalkraft ist proportional zur Masse."],
+      ["Die Zentripetalkraft", "Die Bahngeschwindigkeit", 2, "Die Bahngeschwindigkeit steht im Quadrat."],
+      ["Die Zentripetalkraft", "Die Winkelgeschwindigkeit", 2, "Die Winkelgeschwindigkeit steht im Quadrat."],
+      ["Die Zentripetalkraft", "Der Radius bei festem " + phM("v"), -1, phM("F_Z = m · v² : r")],
+      ["Die Zentripetalkraft", "Der Radius bei festem " + phM("ω"), 1, phM("F_Z = m · ω² · r")]
+    ])])}
+  ]
+};
+
+/* ---- Klasse 8 Mathematik: Flaecheninhalt ----
+   Bereiche in Unterrichtsreihenfolge, vorgewaehlt sind die ersten vier.
+   Ohne Kreis und ohne Pythagoras. Laengen in cm, Flaechen in cm². */
+function srFl(x){ return srE(x, "cm²"); }
+function srCm(x){ return srE(x, "cm"); }
+function srCmG(z, x){ return '<span class="m">' + (z.length > 1 ? hS(z[1]) : aM(z)) + " = " + srCm(x) + "</span>"; }
+function srMal(a, b){ return '<span class="m">' + a + " × " + srCm(b) + "</span>"; }
+/* [kleine Einheit, grosse Einheit, Faktor, Bild dazu] */
+var SR8_EINH = [["mm²", "cm²", 100, "10 · 10"], ["cm²", "dm²", 100, "10 · 10"], ["dm²", "m²", 100, "10 · 10"], ["cm²", "m²", 10000, "100 · 100"], ["m²", "a", 100, "10 · 10"], ["a", "ha", 100, "10 · 10"], ["m²", "ha", 10000, "100 · 100"]];
+function srEinh8(){
+  var e = srAus(SR8_EINH), hoch = Math.random() < 0.5, x = e[2] > 100 ? srZufall(2, 9) : srAus([2, 3, 4, 5, 6, 7, 8, 9, 12, 15, 25, 30, 45, 60]), s;
+  if(Math.random() < 0.5) x /= 10;
+  s = srE(1, e[1]) + " = " + e[3] + " " + e[0] + " = " + srE(e[2], e[0]);
+  return srStellen("Rechne um", srE(hoch ? x : x * e[2], hoch ? e[1] : e[0]) + " = ? " + (hoch ? e[0] : e[1]), hoch ? x * e[2] : x, function(v){ return srE(v, hoch ? e[0] : e[1]); },
+    "Das Komma ist verrutscht: " + s, s + ", also " + (hoch ? "mal " : "durch ") + srD(e[2]) + ".");
+}
+/* Seite i liegt der Ecke i gegenueber. */
+function srHoehen8(){
+  var art = srAus([0, 0, 1, 2, 2, 3, 4, 5]), E = ["A", "B", "C"], S = ["a", "b", "c"], i = srZufall(0, 2), j = (i + srZufall(1, 2)) % 3, k = 3 - i - j, l, g;
+  function s(n){ return aM(S[n]); }
+  function h(n){ return hS(S[n]); }
+  function zwei(m, n){ return h(Math.min(m, n)) + " und " + h(Math.max(m, n)); }
+  if(art === 0) return srVier("Im Dreieck ABC ist bei " + E[i] + " ein rechter Winkel.", "Welche Seite ist zugleich die Höhe " + h(j) + "?", [s(k), s(j), s(i), "keine Seite"],
+    [h(j) + " steht senkrecht auf " + s(j) + ", kann also nicht " + s(j) + " sein.", s(i) + " liegt dem rechten Winkel gegenüber."], s(j) + " und " + s(k) + " bilden den rechten Winkel bei " + E[i] + ".");
+  if(art === 1) return srVier("Im Dreieck ABC ist bei " + E[i] + " ein stumpfer Winkel.", "Welche Höhe liegt im Dreieck?", [h(i), h(j), h(k), "keine"],
+    [0, 0, 0].map(function(){ return "Innen liegt die Höhe, die von der stumpfen Ecke " + E[i] + " ausgeht."; }), "Die Höhe von der stumpfen Ecke " + E[i] + " liegt innen, die anderen beiden außen.");
+  if(art === 2) return srVier("Im Dreieck ABC ist bei " + E[i] + " ein stumpfer Winkel.", "Welche Höhen liegen außerhalb?", [zwei(j, k), zwei(i, j), zwei(i, k), "alle drei"],
+    [0, 0, 0].map(function(){ return h(i) + " geht von der stumpfen Ecke " + E[i] + " aus und liegt innen."; }), "An " + s(Math.min(j, k)) + " und " + s(Math.max(j, k)) + " liegt der stumpfe Winkel, dort liegt die Höhe außen.");
+  if(art === 3) return srVier("Dreieck ABC mit den Seiten " + s(0) + ", " + s(1) + ", " + s(2), "Von welcher Ecke geht die Höhe " + h(i) + " aus?", [E[i], E[j], E[k], "von keiner"],
+    [E[j] + " ist ein Endpunkt von " + s(i) + ".", E[k] + " ist ein Endpunkt von " + s(i) + ".", "Jede Höhe im Dreieck beginnt in einer Ecke."], "Die Ecke " + E[i] + " liegt der Seite " + s(i) + " gegenüber.");
+  l = qMischen([4, 5, 6, 7, 8, 9, 10, 11, 12]).slice(0, 3); g = art === 4 ? Math.max(l[0], l[1], l[2]) : Math.min(l[0], l[1], l[2]);
+  if(l[0] + l[1] + l[2] <= 2 * Math.max(l[0], l[1], l[2])) return null;
+  i = l.indexOf(g); j = (i + 1) % 3; k = (i + 2) % 3;
+  return srVier("Welche Höhe im Dreieck ist die " + (art === 4 ? "kürzeste" : "längste") + "?", srDrei(function(n){ return srCmG(S[n], l[n]); }).join(", "), [h(i), h(j), h(k), "alle gleich lang"],
+    [0, 0, 0].map(function(){ return "Seite mal Höhe ergibt immer dasselbe, nämlich " + aM("2 · A") + "."; }), "Zur " + (art === 4 ? "längsten" : "kürzesten") + " Seite " + s(i) + " gehört die " + (art === 4 ? "kürzeste" : "längste") + " Höhe.");
+}
+var srPara8 = srRang(function(t){
+  var y = srAus(["a", "b"]), z = y === "a" ? "b" : "a", g = srZufall(3, 12), n = srZufall(3, 12), h = srZufall(2, n - 1), A = g * h, art = srAus([0, 0, 1, 1, 2]);
+  if(art === 0) return srWerte(t, { auftrag:"Flächeninhalt des Parallelogramms", q:[srCmG(y, g), srCmG(z, n)].sort().join(", ") + ", " + srCmG("h" + y, h), r:A, text:srFl, s:"Grundseite mal Höhe: " + g + " · " + h + " = " + A,
+    falsch:[[g * n, "Die Höhe nehmen, nicht die schräge Seite."], [A / 2, "Das ½ gehört zum Dreieck, nicht zum Parallelogramm."], [2 * (g + n), "Das ist die Zahl für den Umfang."], [n * h, hS(y) + " gehört zur Seite " + aM(y) + "."], [2 * A, "Nicht verdoppeln: " + g + " · " + h + " = " + A], [A + g], [A - g]] });
+  if(art === 1) return srWerte(t, { auftrag:"Parallelogramm, gesucht ist die Höhe " + hS(y), q:srG("A", srFl(A)) + ", " + srCmG(y, g), r:h, text:srCm, s:"Flächeninhalt durch Grundseite: " + A + " : " + g + " = " + h,
+    falsch:[[2 * h, "Nicht verdoppeln, das gehört zum Dreieck."], [h / 2, "Hier gibt es kein ½."], [A - g, "Teilen, nicht abziehen."], [h + 1], [h - 1], [h + 2], [h - 2]] });
+  if(h === g || A % n) return null;
+  return srWerte(t, { auftrag:"Parallelogramm, gesucht ist die Höhe " + hS(z), q:[srCmG(y, g), srCmG(z, n)].sort().join(", ") + ", " + srCmG("h" + y, h), r:A / n, text:srCm, s:"Flächeninhalt " + g + " · " + h + " = " + A + ", dann " + A + " : " + n + " = " + A / n,
+    falsch:[[h, "Zu verschieden langen Seiten gehören verschiedene Höhen."], [A, "Das ist die Zahl für den Flächeninhalt, noch durch " + n + " teilen."], [n * h / g, "Erst den Flächeninhalt: " + g + " · " + h + " = " + A], [A / n + 1], [A / n - 1], [A / n + 2], [A / n - 2]] });
+});
+var srDrei8 = srRang(function(t){
+  var S = qMischen(["a", "b", "c"]), y = S[0], z = S[1], g = srZufall(3, 14), h = srZufall(2, 12), n = h + srZufall(1, 4), A = g * h / 2, art = srZufall(0, 3), da = h % 2 ? g / 2 + " · " + h : g + " · " + h / 2;
+  if(A % 1 || g + n > 24) return null;
+  if(art === 0) return srWerte(t, { auftrag:"Flächeninhalt des Dreiecks", q:[srCmG(y, g), srCmG(z, n)].sort().join(", ") + ", " + srCmG("h" + y, h), r:A, text:srFl, s:"½ · " + g + " · " + h + " = " + da + " = " + A,
+    falsch:[[2 * A, "Das ½ fehlt, so groß wäre das Parallelogramm."], [g * n / 2, "Die Höhe " + hS(y) + " nehmen, nicht die Seite " + aM(z) + "."], [n * h / 2, hS(y) + " gehört zur Seite " + aM(y) + "."], [A / 2, "Nur einmal halbieren."], [g + h, "Malnehmen, nicht addieren."], [A + g], [A - h], [A - 2]] });
+  if(art === 1) return g === h ? null : srWerte(t, { auftrag:"Flächeninhalt des rechtwinkligen Dreiecks", q:[srCmG(y, g), srCmG(z, h)].sort().join(", ") + ", rechter Winkel bei " + S[2].toUpperCase(), r:A, text:srFl, s:aM(y) + " und " + aM(z) + " sind Grundseite und Höhe: ½ · " + g + " · " + h + " = " + A,
+    falsch:[[2 * A, "Das ½ fehlt, so groß wäre das Rechteck."], [g + h, "Malnehmen, nicht addieren."], [A / 2, "Nur einmal halbieren."], [4 * A, "½ heißt halbieren, nicht verdoppeln."], [A + g], [A - h], [A - 2]] });
+  return srWerte(t, { auftrag:"Dreieck, gesucht ist die " + (art === 2 ? "Höhe " + hS(y) : "Seite " + aM(y)), q:srG("A", srFl(A)) + ", " + (art === 2 ? srCmG(y, g) : srCmG("h" + y, h)), r:art === 2 ? h : g, text:srCm,
+    s:"2 · " + A + " = " + 2 * A + ", dann " + 2 * A + " : " + (art === 2 ? g + " = " + h : h + " = " + g),
+    falsch:(art === 2 ? [h, g] : [g, h]).slice(0, 1).reduce(function(o, r){
+      return o.concat([[r / 2, "Erst verdoppeln, wegen des ½ in der Formel."], [r / 4, "Verdoppeln statt halbieren."], [2 * r, "Nur einmal verdoppeln."], [2 * A - (art === 2 ? g : h), "Teilen, nicht abziehen."], [r + 1], [r - 1], [r + 2], [r - 2]]);
+    }, []) });
+});
+var srTrapez8 = srRang(function(t){
+  var a = srZufall(3, 12), c = srZufall(2, 10), h = srZufall(2, 10), m = a + c, A = m * h / 2, art = srAus([0, 0, 1, 2]);
+  if(a === c || m > 16 || A % 1) return null;
+  if(art === 0) return srWerte(t, { auftrag:"Flächeninhalt des Trapezes, " + aM("a") + " und " + aM("c") + " sind parallel", q:[srCmG("a", a), srCmG("c", c), srCmG("h", h)].join(", "), r:A, text:srFl, s:"½ · (" + a + " + " + c + ") · " + h + " = ½ · " + m + " · " + h + " = " + A,
+    falsch:[[2 * A, "Das ½ fehlt."], [a * h, "So groß wäre ein Parallelogramm mit der Seite " + aM("a") + "."], [c * h, "So groß wäre ein Parallelogramm mit der Seite " + aM("c") + "."], [a + c * h, "Klammer beachten: erst " + a + " + " + c + " rechnen."], [A / 2, "Nur einmal halbieren."], [m + h, "Mit der Höhe malnehmen, nicht addieren."], [a * c * h / 2, "Die parallelen Seiten addieren, nicht malnehmen."]] });
+  if(art === 1) return srWerte(t, { auftrag:"Trapez mit parallelen Seiten " + aM("a") + " und " + aM("c") + ", gesucht ist die Höhe", q:srG("A", srFl(A)) + ", " + srCmG("a", a) + ", " + srCmG("c", c), r:h, text:srCm, s:"2 · " + A + " = " + 2 * A + ", dann " + 2 * A + " : (" + a + " + " + c + ") = " + h,
+    falsch:[[h / 2, "Erst verdoppeln, wegen des ½ in der Formel."], [2 * h, "Nur einmal verdoppeln."], [2 * A / a, "Durch die Summe " + a + " + " + c + " teilen."], [2 * A / c, "Durch die Summe " + a + " + " + c + " teilen."], [h + 1], [h - 1], [h + 2], [h - 2]] });
+  return srWerte(t, { auftrag:"Trapez mit parallelen Seiten " + aM("a") + " und " + aM("c") + ", gesucht ist " + aM("c"), q:srG("A", srFl(A)) + ", " + srCmG("a", a) + ", " + srCmG("h", h), r:c, text:srCm, s:"2 · " + A + " : " + h + " = " + m + ", dann " + m + " − " + a + " = " + c,
+    falsch:[[m, "Das sind " + aM("a + c") + " zusammen, noch " + a + " abziehen."], [m / 2, "Erst verdoppeln, am Ende " + a + " abziehen."], [m / 2 - a, "Erst verdoppeln, wegen des ½ in der Formel."], [c + 1], [c - 1], [c + 2], [c - 2]] });
+});
+var srDrachen8 = srRang(function(t){
+  var e = srZufall(3, 14), f = srZufall(2, 12), A = e * f / 2, n = srAus(["Drachen", "Raute"]), r = Math.random() < 0.5, da = f % 2 ? e / 2 + " · " + f : e + " · " + f / 2;
+  if(e === f || A % 1) return null;
+  if(r) return srWerte(t, { auftrag:n + " mit den Diagonalen " + aM("e") + " und " + aM("f") + ", gesucht ist " + aM("f"), q:srG("A", srFl(A)) + ", " + srCmG("e", e), r:f, text:srCm, s:"2 · " + A + " = " + 2 * A + ", dann " + 2 * A + " : " + e + " = " + f,
+    falsch:[[f / 2, "Erst verdoppeln, wegen des ½ in der Formel."], [2 * f, "Nur einmal verdoppeln."], [2 * A - e, "Teilen, nicht abziehen."], [f + 1], [f - 1], [f + 2], [f - 2]] });
+  return srWerte(t, { auftrag:"Flächeninhalt, gegeben sind die Diagonalen", q:n + " mit " + srCmG("e", e) + ", " + srCmG("f", f), r:A, text:srFl, s:"½ · " + e + " · " + f + " = " + da + " = " + A,
+    falsch:[[2 * A, "So groß ist das Rechteck außen herum, noch halbieren."], [A / 2, "Nur einmal halbieren."], [e + f, "Malnehmen, nicht addieren."], [2 * (e + f), "Die Diagonalen sind keine Seiten."], [A + e], [A - f], [A - 2]] });
+});
+var srVieleck8 = srRang(function(t){
+  var art = srZufall(0, 2), a = srZufall(4, 10), b = srZufall(3, 8), u = art ? srZufall(2, a - 1) : a, v = srZufall(2, art ? b - 1 : 6), R = a * b, T = art === 1 ? u * v : u * v / 2, r = art ? R - T : R + T, z = art ? " − " : " + ";
+  if(T % 1 || a === b || (art && u === v)) return null;
+  return srWerte(t, { auftrag:["Haus: Rechteck mit aufgesetztem Dreieck. Flächeninhalt?", "Aus einer Ecke wird ein Rechteck ausgeschnitten. Wie groß ist der Rest?", "Eine Ecke wird als rechtwinkliges Dreieck abgeschnitten. Wie groß ist der Rest?"][art],
+    q:"Rechteck " + srMal(a, b) + ", " + (art === 1 ? "Ausschnitt " + srMal(u, v) : "Dreieck " + srCmG("g", u) + ", " + srCmG("h", v)), r:r, text:srFl,
+    s:a + " · " + b + z + (art === 1 ? "" : "½ · ") + u + " · " + v + " = " + R + z + T + " = " + r,
+    falsch:[art === 1 ? [R - T / 2, "Der Ausschnitt ist ein Rechteck, ohne ½."] : [art ? R - 2 * T : R + 2 * T, "Beim Dreieck fehlt das ½."], [R, art ? "Der Ausschnitt muss noch weg." : "Das Dreieck fehlt noch."],
+      [art ? R + T : R - T, art ? "Das Stück wird abgezogen." : "Das Dreieck kommt dazu."], [r + a], [r - 2], [r + 2], [r - b]] });
+});
+function srTerm8(){
+  var art = srZufall(0, 3), n = srZufall(2, 9), a = srZufall(2, 8), b = srZufall(2, 8), p = a * b, dr = Math.random() < 0.5, q, e, r, z;
+  if(art === 0) return n === 2 ? null : srVier("Term für den Flächeninhalt", "Rechteck mit den Seiten " + srM("x") + " und " + srM("x + " + n), [srM("x^{2} + " + n + "x"), srM("x^{2} + " + n), srM(n + 1 + "x"), srM("2x + " + n)],
+    ["Auch " + n + " wird mit " + srM("x") + " malgenommen.", srM("x · x") + " ist " + srM("x^{2}") + ", nicht " + srM("x") + ".", "Seiten malnehmen, nicht addieren."], srM("x · (x + " + n + ") = x^{2} + " + n + "x"));
+  if(art === 1) return n === 2 ? null : srVier("Term für den Rest", "Quadrat mit Seite " + srM("x") + ", Quadrat mit Seite " + n + " ausgeschnitten", [srM("x^{2} − " + n * n), srM("x^{2} − " + n), srM("x^{2} − " + 2 * n), srM("(x − " + n + ")^{2}")],
+    ["Das kleine Quadrat hat den Flächeninhalt " + n + " · " + n + ".", srM(n + "^{2}") + " ist " + n * n + ", nicht 2 · " + n + ".", "Das wäre ein Quadrat mit der Seite " + srM("x − " + n) + "."], "Großes Quadrat minus kleines Quadrat: " + srM("x^{2} − " + n + "^{2} = x^{2} − " + n * n));
+  /* Grundseite ax, Hoehe bx oder b */
+  e = art === 2 ? 2 : 1; r = dr ? p / 2 : p; z = dr ? p : p / 2;
+  if(p % 2) return null;
+  q = (dr ? "½ · " : "") + a + "x · " + b + (e === 2 ? "x" : "");
+  return srVier("Term für den Flächeninhalt", (dr ? "Dreieck" : "Parallelogramm") + " mit " + srM("g = " + a + "x") + " und " + srM("h = " + b + (e === 2 ? "x" : "")), [srP([[r, e]]), srP([[z, e]]), srP([[r, 3 - e]]), srP([[z, 3 - e]])],
+    [dr ? "Beim Dreieck fehlt das ½." : "Das ½ gehört zum Dreieck.", e === 2 ? srM("x · x = x^{2}") : "Hier kommt nur ein " + srM("x") + " vor."], srM(q + " = " + srTerm([[r, e]])));
+}
+var SR8_FLAECHE = {
+  kurz:"flaeche8", fach:"Mathematik", stufe:"8", titel:"Flächeninhalt",
+  unter:"Einheiten, Höhen, Vierecke, Dreiecke, Vielecke und Flächenterme im Kopf", standard:15,
+  bereiche:[
+    {name:"Flächeneinheiten", neu:srEinh8},
+    {name:"Höhen im Dreieck", neu:srHoehen8},
+    {name:"Parallelogramm", neu:srPara8},
+    {name:"Dreieck", neu:srDrei8},
+    {name:"Trapez", neu:srTrapez8},
+    {name:"Drachen und Raute", neu:srDrachen8},
+    {name:"Vielecke zerlegen und ergänzen", neu:srVieleck8},
+    {name:"Flächenterme", neu:srTerm8}
+  ]
+};
+
+/* ---- Q1 Mathematik (gN): Ebenen ----
+   Bereiche in Unterrichtsreihenfolge, vorgewaehlt sind die ersten sechs.
+   Eine Ebene ist [n, d] mit n als Normalenvektor und d als rechter Seite. */
+var SRQ1_X = [AG_X1, AG_X2, AG_X3];
+function srEbL(n){
+  var o = "";
+  n.forEach(function(k, i){ if(k) o += (o ? (k < 0 ? " − " : " + ") : k < 0 ? "−" : "") + (Math.abs(k) === 1 ? "" : Math.abs(k)) + "x" + (i + 1); });
+  return o;
+}
+function srName(s){ return '<span class="m"><i class="sr-fs">' + s + "</i>:</span> "; }
+function srEb(n, d, name){ return '<span class="m">' + (name ? srName(name) : "") + agM(srEbL(n) + " = " + srD(d)) + "</span>"; }
+function srSk(a, b){ return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+function srSkText(n, p){
+  var o = "";
+  n.forEach(function(k, i){ if(k) o += (o ? (k < 0 ? " − " : " + ") : k < 0 ? "−" : "") + (Math.abs(k) === 1 ? "" : Math.abs(k) + " · ") + (Math.abs(k) === 1 && k > 0 && !o ? srD(p[i]) : srKlammer(p[i])); });
+  return o;
+}
+/* null1: eine Koordinate ist 0, max: groesster Betrag */
+function srNv(null1, max){
+  var n = srDrei(function(){ return srZufall(1, max || 3); }), i = srZufall(0, 2);
+  if(Math.random() < 0.6) n[srZufall(1, 2)] *= -1;
+  if(null1) n[i] = 0;
+  if(n[0] < 0) n = n.map(function(x){ return x && -x; });
+  return n;
+}
+function srDreh(a, i){ return srDrei(function(k){ return a[(k + i) % 3]; }); }
+function srParam(){
+  var p = srDrei(function(){ return srZufall(0, 4); }), u = srDrei(function(){ return srZufall(-2, 3); }), v = srDrei(function(){ return srZufall(-2, 3); }), r = srAus([1, 1, 2, -1]), s = srAus([1, 2, 2, -1]);
+  var o = srDrei(function(k){ return p[k] + r * u[k] + s * v[k]; }), i = srZufall(0, 2), j = (i + srZufall(1, 2)) % 3;
+  function fl(k){ return srAus([p[k] + r * u[k], p[k] + r * u[k] - s * v[k], o[k] - p[k]]); }
+  function h(k){ return (k + 1) + ". Koordinate: " + p[k] + " + " + srKlammer(r) + " · " + srKlammer(u[k]) + " + " + srKlammer(s) + " · " + srKlammer(v[k]) + " = " + srD(o[k]) + "."; }
+  if(srMinus(u.concat(v, [r, s])) > 2 || (u[0] * v[1] === u[1] * v[0] && u[0] * v[2] === u[2] * v[0] && u[1] * v[2] === u[2] * v[1])) return null;
+  return srTripel("Welcher Punkt der Ebene gehört zu " + eM("r = " + srD(r)) + " und " + eM("s = " + srD(s)) + "?", srName("E") + agP("x") + " = " + srV(p) + " + " + eM("r") + " · " + srV(u) + " + " + eM("s") + " · " + srV(v), o, i, fl(i), j, fl(j), [h(i), h(j)],
+    "Für " + aM("r") + " und " + aM("s") + " einsetzen, dann jede Koordinate ausrechnen.", function(x){ return srPunkt("P", x); });
+}
+/* Die dritte Koordinate ist immer richtig und nicht 0, also ist nur eine Antwort ein Vielfaches. */
+function srNormal(){
+  var n = srNv(Math.random() < 0.5, 5), d = srZufall(2, 9), m = n.indexOf(0), i = m < 0 ? srZufall(0, 2) : m, j = (i + srZufall(1, 2)) % 3, k = srAus([1, 1, 1, 2, -1]), r = n.map(function(x){ return x && k * x; });
+  var vz = "Koordinate " + (j + 1) + " ist der Faktor " + srD(n[j]) + " vor " + SRQ1_X[j] + (k === 1 ? "." : ", mal " + srKlammer(k) + ".");
+  return srTripel("Welcher Vektor ist ein Normalenvektor der Ebene?", srEb(n, d, "E"), r, i, m < 0 ? k * d : srAus([1, d]) * k, j, -r[j],
+    [m < 0 ? "Die rechte Seite " + d + " gehört nicht zum Normalenvektor." : SRQ1_X[i] + " fehlt, also ist Koordinate " + (i + 1) + " gleich 0.", vz],
+    k === 1 ? "Die Faktoren vor " + AG_X1 + ", " + AG_X2 + " und " + AG_X3 + " sind die Koordinaten." : "Faktoren ablesen, hier mal " + srKlammer(k) + ": Auch Vielfache sind Normalenvektoren.", srV);
+}
+var srRechts = srAusgewogen(function(){
+  var n = srNv(Math.random() < 0.3), p = srDrei(function(){ return srZufall(-2, 4); }), d = srSk(n, p), i = srZufall(0, 2), t = srSkText(n, p) + " = " + srD(d);
+  if(srMinus(n.concat(p)) > 2 || !n[i] || !p[i]) return null;
+  return srVorz("Welche Zahl steht in der Koordinatenform rechts?", agNF(srV(n), srV(p)) + srGes(agM(srEbL(n) + " = ?")), d, d - 2 * n[i] * p[i], ["Das Vorzeichen stimmt nicht: " + t, (i + 1) + ". Produkt: " + srD(n[i]) + " · " + srKlammer(p[i]) + " = " + srD(n[i] * p[i])], "Skalarprodukt: " + t);
+});
+var srProbeZ = srAusgewogen(function(){
+  var n = srNv(), p = srDrei(function(){ return srZufall(1, 4); }), d, k = srZufall(0, 2), z = srVz(srZufall(1, 6)), rest;
+  p[k] = 0; rest = srSk(n, p); d = rest + n[k] * z;
+  if((d + rest) % n[k]) return null;
+  return srVorz("Für welche Zahl " + aM("z") + " liegt der Punkt in der Ebene?", srEb(n, d, "E") + srGes(eM("P(" + srDrei(function(i){ return i === k ? "z" : p[i]; }).join(" | ") + ")")), z, (d + rest) / n[k], ["Das Vorzeichen stimmt nicht.", "Die Zahl " + srD(rest) + " auf die andere Seite bringen: " + srD(d) + " − " + srKlammer(rest) + " = " + srD(d - rest)],
+    "Einsetzen: " + srM((rest ? srD(rest) + (n[k] < 0 ? " − " : " + ") + (Math.abs(n[k]) === 1 ? "" : Math.abs(n[k])) : srTerm([[n[k], 1]]).replace("x", "")) + "z = " + srD(d)) + ", also " + eM("z = " + srD(z)));
+});
+function srProbe(){
+  var n = srNv(Math.random() < 0.3), p = srDrei(function(){ return srZufall(-1, 4); }), d = srSk(n, p), i = srZufall(0, 2), j = (i + srZufall(1, 2)) % 3, a = srVz(srZufall(1, 2)), b = srVz(srZufall(1, 2)), e = n[i] * a, g = n[j] * b;
+  if(!e || !g || !(e + g) || srMinus(p) > 1) return null;
+  return srTripel("Welcher Punkt liegt in der Ebene?", srEb(n, d, "E"), p, i, p[i] + a, j, p[j] + b, [e, g, e + g].map(function(x){ return "Einsetzen ergibt links " + srD(d + x) + ", nicht " + srD(d) + "."; }),
+    "Einsetzen: " + srSkText(n, p) + " = " + srD(d), function(x){ return srPunkt("P", x); });
+}
+function srSpur(){
+  var n = srNv(Math.random() < 0.3, 5), k = srZufall(0, 2), m = (k + srZufall(1, 2)) % 3, w = srVz(srZufall(1, 6)), d = n[k] * w;
+  function p(i, x){ return eM("(" + srDrei(function(l){ return l === i ? srD(x) : 0; }).join(" | ") + ")"); }
+  if(!n[k] || n[k] === 1 || d === n[k] || Math.abs(d) > 24) return null;
+  return srVier("Wo schneidet die Ebene die " + SRQ1_X[k] + "-Achse?", srEb(n, d, "E"), [p(k, w), p(k, srAus([n[k], d])), p(m, w), p(k, w > 0 ? w + 1 : w - 1)],
+    ["Die Gleichung " + srEb(srDrei(function(l){ return l === k ? n[k] : 0; }), d) + " noch lösen.", "Dieser Punkt liegt auf der " + SRQ1_X[m] + "-Achse."], "Die anderen Koordinaten sind 0: " + srEb(srDrei(function(l){ return l === k ? n[k] : 0; }), d) + ", also " + agM("x" + (k + 1) + " = " + srD(w)));
+}
+/* Ebene mit genau z Variablen */
+function srEbZ(z){
+  var n = srNv(z < 3);
+  if(z === 1) n = srDrei(function(k){ return +(k === this[0]); }.bind([srZufall(0, 2)]));
+  return n;
+}
+function srAchsen(){
+  var z = srZufall(1, 3), n = srEbZ(z), T = ["einen", "zwei", "drei", "keinen"], r = T[z - 1];
+  return srVier("Wie viele Spurpunkte (Schnittpunkte mit den Achsen) hat die Ebene?", srEb(n, srZufall(2, 9), "E"), [r].concat(T.filter(function(x){ return x !== r; })), [0, 0, 0].map(function(){ return "Eine Achse wird geschnitten, wenn ihre Variable in der Gleichung steht."; }),
+    z === 3 ? "Alle drei Variablen kommen vor, also drei Spurpunkte." : "Nur " + SRQ1_X.filter(function(x, k){ return n[k]; }).join(" und ") + (z > 1 ? " kommen vor, also zwei Spurpunkte." : " kommt vor, also ein Spurpunkt."));
+}
+function srBesonders(){
+  var art = srAus([0, 0, 0, 1, 1, 2, 3, 4, 4]), d = srZufall(2, 9), n = srEbZ(art === 1 ? 1 : art < 3 ? (art ? 3 : 2) : 2), m = n.indexOf(0), o = [0, 1, 2], T, s, k;
+  function E(i){ return agM(["x2x3", "x1x3", "x1x2"][i]) + "-Ebene"; }
+  if(art === 4){
+    T = [srNv(Math.random() < 0.5), srNv(), srNv(true), srEbZ(1)];
+    return srVier("Welche Ebene geht durch den Ursprung?", "Durch " + eM("(0 | 0 | 0)") + " geht …", T.map(function(x, i){ return srEb(x, i ? srZufall(1, 6) : 0); }), [0, 0, 0].map(function(){ return "Links kommt 0 heraus, rechts steht eine andere Zahl."; }), "Beim Einsetzen kommt links 0 heraus, also muss rechts 0 stehen.");
+  }
+  if(art === 0 || art === 2){
+    T = o.map(function(i){ return "zur " + SRQ1_X[i] + "-Achse"; }).concat("zu keiner"); k = art ? 3 : m;
+    s = art ? "Keine Variable fehlt, also ist die Ebene zu keiner Achse parallel." : SRQ1_X[m] + " fehlt und ist beliebig, also parallel zur " + SRQ1_X[m] + "-Achse.";
+  } else {
+    T = o.map(function(i){ return "zur " + E(i); }).concat("zu keiner"); k = art === 1 ? n.indexOf(1) : 3;
+    s = art === 1 ? "Nur " + SRQ1_X[k] + " ist festgelegt, die beiden anderen sind beliebig." : "Zwei Variablen kommen vor. Nur mit einer wäre sie parallel zu einer Koordinatenebene.";
+  }
+  return srVier("Zu welcher " + (art % 2 ? "Koordinatenebene" : "Achse") + " ist die Ebene parallel?", srEb(n, d, "E"), [T[k]].concat(qMischen(T.filter(function(x, i){ return i !== k; }))), [s, s, s], s);
+}
+/* (1|0|a) und (0|1|b) haben den Normalenvektor (−a|−b|1), dazu zyklisch vertauscht */
+function srSenkrecht(){
+  var a = srVz(srZufall(1, 4)), b = srVz(srZufall(1, 4)), i = srZufall(0, 2);
+  function z(x){ return srV(srDreh(x, i)); }
+  function h(n, x){ return "Skalarprodukt mit dem " + n + " Spannvektor: " + srD(x) + ", nicht 0."; }
+  if(a < 0 && b < 0) return null;
+  return srVier("Welcher Vektor ist zu beiden Spannvektoren orthogonal?", z([1, 0, a]) + srGes(z([0, 1, b])), [z([-a, -b, 1]), z([a, -b, 1]), z([-a, b, 1]), z([a, b, 1])], [h("ersten", 2 * a), h("zweiten", 2 * b), h("ersten", 2 * a)], "Das Skalarprodukt ist mit beiden Spannvektoren 0.");
+}
+var SRQ1_LAGE = ["echt parallel", "senkrechter Schnitt", "schräger Schnitt"];
+function srLageVier(a, q, l, t, s){ return srVier(a, q, [l[t]].concat(qMischen(l.filter(function(x, i){ return i !== t; }))), [s, s, s], s); }
+/* Vektor senkrecht zu n: zwei Koordinaten tauschen, ein Vorzeichen drehen, die dritte 0 */
+function srQuer(n){
+  var i = srZufall(0, 2), j = (i + 1) % 3, o = [0, 0, 0];
+  o[i] = n[j]; o[j] = -n[i];
+  return o.map(function(x){ return x || 0; });
+}
+function srGerEb(){
+  var t = srZufall(0, 3), n = srNv(Math.random() < 0.3), p = srDrei(function(){ return srZufall(0, 3); }), u = t < 2 ? srQuer(n) : t === 2 ? n.map(function(x){ return x && x * this; }, srAus([1, 2, -1])) : srDrei(function(){ return srZufall(-1, 3); }), k = srSk(n, u), d = srSk(n, p) + (t === 1 ? srVz(srZufall(1, 3)) : 0), S = agP("u") + " ∘ " + agP("n") + " = " + srD(k);
+  if(!srSk(u, u) || (t === 3 && (!k || k * k === srSk(n, n) * srSk(u, u)))) return null;
+  return srLageVier("Wie liegt die Gerade " + aM("g") + " zur Ebene " + aM("E") + "?", srName("g") + agP("x") + " = " + srV(p) + " + " + eM("t") + " · " + srV(u) + srGes(srEb(n, d, "E")), ["Gerade liegt in der Ebene"].concat(SRQ1_LAGE), t,
+    [S + " und der Stützpunkt erfüllt die Gleichung.", S + ", aber der Stützpunkt erfüllt die Gleichung nicht.", "Der Richtungsvektor ist ein Vielfaches des Normalenvektors.", S + ", nicht 0, und die Vektoren sind keine Vielfachen."][t]);
+}
+function srEbEb(){
+  var t = srZufall(0, 3), n = srNv(Math.random() < 0.3), d = srZufall(1, 6), k = srAus([2, 3, -1, -2]), m = t < 2 ? n.map(function(x){ return x && k * x; }) : t === 2 ? srQuer(n) : srNv(Math.random() < 0.3), e = t < 2 ? k * d + (t ? srVz(srZufall(1, 3)) : 0) : srZufall(1, 6), z = srSk(n, m), S = agP("n") + "<sub>1</sub> ∘ " + agP("n") + "<sub>2</sub> = " + srD(z);
+  if(!srSk(m, m) || (t === 3 && (!z || z * z === srSk(n, n) * srSk(m, m)))) return null;
+  return srLageVier("Wie liegen die beiden Ebenen zueinander?", srEb(n, d, "E") + srGes(srEb(m, e, "F")), ["identisch"].concat(SRQ1_LAGE), t,
+    ["Die ganze Gleichung wurde mit " + srKlammer(k) + " malgenommen.", "Links mal " + srKlammer(k) + ", aber rechts ist " + srD(d) + " · " + srKlammer(k) + " = " + srD(k * d) + " und nicht " + srD(e) + ".", S + ", also stehen die Ebenen senkrecht aufeinander.", S + ", nicht 0, und die Normalenvektoren sind keine Vielfachen."][t]);
+}
+function srWinkel(){
+  var art = srZufall(0, 3), w = srZufall(2, 17) * 5, W = [0, 30, 60, 90], i = srZufall(0, 3), g = art === 0, T = ["0", "0,5", "0,87", "1"], l, s;
+  var a = g ? agP("u") : agP("n") + "<sub>1</sub>", b = agP("n") + (g ? "" : "<sub>2</sub>"), luft = '<span style="display:inline-block; padding-top:.3em">';
+  function gr(x){ return x + "°"; }
+  if(art < 2){
+    l = g ? W[i] : W[3 - i]; s = '<span class="m">' + (g ? "sin φ" : "cos φ") + (i === 2 ? " ≈ " : " = ") + T[i] + "</span>" + ", also " + eM((i === 2 ? "φ ≈ " : "φ = ") + l + "°") + ".";
+    return srVier(g ? "Winkel φ zwischen Gerade und Ebene" : "Winkel φ zwischen zwei Ebenen", f(luft + "|" + a + " ∘ " + b + "|</span>", luft + "|" + a + "| · |" + b + "|</span>") + (i === 2 ? " ≈ " : " = ") + T[i], [gr(l)].concat(qMischen(W.filter(function(x){ return x !== l; })).map(gr)),
+      [0, 0, 0].map(function(){ return (g ? "Gerade und Ebene: Sinus. " : "Zwei Ebenen: Kosinus. ") + s; }), s);
+  }
+  if(w === 45) return null;
+  if(art === 2) return srVier("Wie groß ist der Winkel zwischen Gerade und Ebene?", "Winkel zwischen " + agP("u") + " und " + agP("n") + ": " + gr(w), [90 - w, w, 180 - w, 90 + w].map(gr), ["Das ist der Winkel zur Normalen, nicht zur Ebene.", "Zu 90° ergänzen, nicht zu 180°.", "Der Winkel zwischen Gerade und Ebene ist höchstens 90°."], "Die Normale steht senkrecht auf der Ebene: 90° − " + w + "° = " + (90 - w) + "°.");
+  return srVier("Wie groß ist der Schnittwinkel der beiden Ebenen?", "Winkel zwischen " + agP("n") + "<sub>1</sub> und " + agP("n") + "<sub>2</sub>: " + gr(180 - w), [w, 180 - w, 90 - w, 90 + w].map(gr), ["Der Schnittwinkel ist höchstens 90°.", "Zu 180° ergänzen: 180° − " + (180 - w) + "° = " + w + "°.", "Der Schnittwinkel ist höchstens 90°."], "180° − " + (180 - w) + "° = " + w + "°, denn der Schnittwinkel ist höchstens 90°.");
+}
+var SRQ1_EBENEN = {
+  kurz:"ebenenq1", fach:"Mathematik", stufe:"Q1", titel:"Ebenen",
+  unter:"Ebenengleichungen, Punktprobe, Spurpunkte, Lage und Winkel im Kopf", standard:63,
+  bereiche:[
+    {name:"Parameterform: Punkt berechnen", neu:srParam},
+    {name:"Normalenvektor ablesen", neu:srNormal},
+    {name:"Normalenform in Koordinatenform", neu:srRechts},
+    {name:"Punktprobe", neu:srMix([srProbe, srProbe, srProbeZ])},
+    {name:"Spurpunkte", neu:srMix([srSpur, srSpur, srAchsen])},
+    {name:"Besondere Lage", neu:srBesonders},
+    {name:"Normalenvektor zu zwei Spannvektoren", neu:srSenkrecht},
+    {name:"Lage von Gerade und Ebene", neu:srGerEb},
+    {name:"Lage von zwei Ebenen", neu:srEbEb},
+    {name:"Winkel", neu:srWinkel}
+  ]
+};
+
+var SR_SAETZE = [SRE_ABLEITEN, SR7_FUNKTIONEN, SR8_TERME, SR10_EXPONENTIAL, SRQ1_VEKTOREN, SR10_STROM, SRE_KRAEFTE, SRQ1_MAGNETFELD, SRQ2_ABITUR, SR8_FLAECHE, SRQ1_EBENEN, SRQ1_SCHWINGUNGEN, SRE_STOESSE];
 
 
 /* -----------------------------------------------------------------------

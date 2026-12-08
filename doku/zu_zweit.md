@@ -35,7 +35,7 @@ Block `MATHE-MEMORY: Bilder und Formeln fuer die Kurssaetze`, direkt hinter `MM7
 - Formeln brechen nicht um. Lange Gleichungen deshalb in zwei Formeln mit Leerzeichen teilen, sonst wird die kleine Karte unter 11 px klein.
 - Spaltenvektoren und Vektorpfeile: `agV`, `agP` aus dem Live-Quiz, mit eigenen Abständen im Memory-CSS.
 
-Sätze: `vierecke8`, `expo10`, `ekurve`, `vektorenq1`, `energie10`, `newtone`, `magnetq1`, `abiq2`, `atomq2` (Atommodell, eigener Satz, weil erst in Q2.2 dran). Kurve ohne Zahlen: `mmQ2Kurve`.
+Sätze: `vierecke8`, `expo10`, `ekurve`, `vektorenq1`, `energie10`, `newtone`, `magnetq1`, `abiq2`, `atomq2` (Atommodell, eigener Satz, weil erst in Q2.2 dran), `flaeche8`, `ebenenq1`, `schwingungq1`, `impulse`. Figuren mit Höhen: `mm8Figur`, Ebene mit Spurpunkten: `mmQ1Ebene`, t-y-Diagramm: `mmSwDia`, Stoß- und Kreisbilder: `mmEStoss`, `mmEKreis`. Kurve ohne Zahlen: `mmQ2Kurve`.
 
 ### Domino
 
@@ -114,7 +114,7 @@ Pages, neue Sätze wirken dort erst nach dem Push.
 - `dmU(html)`: Text oder Einheit, bricht nicht um (wie `dmN`, aber ohne Formelsatz).
 - `dmX("70")`: „x = 70°“ für die Winkelkette. `dmLog(basis, zahl)`: Logarithmus mit tiefgestellter Basis. `dmGer(p, u)`: Parameterform p + r · u aus Vektoren mit Pfeil.
 - Vektoren über `agV` und `agP` aus der Analytischen Geometrie; `.agp` hat im Domino Abstand nach oben, damit der Pfeil nicht in die Zeile darüber ragt.
-- Sätze: `dreisatz7`, `winkel8`, `abkuehlung10`, `vektorenq1`, `strom10`, `kapsele`, `spuleq1`, `elektronq2`.
+- Sätze: `dreisatz7`, `winkel8`, `abkuehlung10`, `vektorenq1`, `strom10`, `kapsele`, `spuleq1`, `elektronq2`, `flaeche8`, `ebenenq1`, `schwingungq1`, `kistee`. `dmEbene(s1, s2, s3)` zeichnet ein Spurdreieck.
 - Falle: „Cambria Math“ läuft bei kleiner Schrift breiter als in `dmAnteil` gemessen. Lösungen im Formelsatz höchstens etwa 8 Zeichen in einer Zeile.
 
 ### Speedrechnen
@@ -146,5 +146,7 @@ Acht neue Sätze hinter `SRE_ABLEITEN` in `SR_SAETZE`: `funktionen7`, `terme8`, 
 **Fertige Generatoren:** `srGesetz` (A = B · C, jede Größe gesucht), `srUmrechnen` (Faktor 1000), `srJeDesto` (Gesetze mit Exponent), `srGruppen` (Vierergruppen Begriff/Formel, jede Antwort einmal richtig), `srMix` (würfelt unter Generatoren).
 
 **Anzeige:** Brüche stehen in der einzeiligen Begründung als z/n (CSS), lange Formeln über `srZeilig` mit Doppelpunkt, Einheiten mit „/“ (dritter Parameter von `srGruppen`). `#srGame .m > i:last-child` hat etwas Abstand rechts, sonst klebt das kursive Formelzeichen am nächsten Wort. Einzige Änderung am Spielcode, in `srSeite`: Zeilen der Nachleseliste, die unter 15 px fielen, brechen mit 16 px um statt abgeschnitten zu werden.
+
+**Weitere Sätze:** `flaeche8`, `ebenenq1`, `schwingungen`, `impulse`; Bereiche in Unterrichtsreihenfolge, vorgewählt ist nur der Anfang. `srEb(n, d, name)` Koordinatenform, `srCmG("ha", 4)` für h_a = 4 cm, `srSwBild(T, a, u)` flaches t-y-Diagramm (`.sr-kurve`).
 
 **Standard:** `kraefte` ohne Wechselwirkungsprinzip (Maske 31), `magnetfeld` ohne die beiden Induktionsbereiche (Maske 15). Wenn behandelt: im Setup anhaken.
