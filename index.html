@@ -1487,6 +1487,8 @@
   .sr-menue{flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center;}
   .sr-menue h2{margin:0; font-size:34px; line-height:1.15; color:var(--sr-f);}
   .sr-menue p{margin:0; font-size:20px; color:var(--fg-2);}
+  .sr-menue p.sr-hier{font-size:18px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--sr-f); margin-bottom:-10px;}
+  .sr-menue h2.sr-wer{display:flex; align-items:center; gap:12px; font-size:52px;}
   .sr-zahl{font-size:120px; font-weight:700; line-height:1; color:var(--sr-f); font-variant-numeric:tabular-nums;}
   .sr-knoepfe{display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
   .sr-btn{
@@ -1519,6 +1521,8 @@
   .sr-klein .sr-x, .sr-klein .sr-ok{opacity:.35;}
   .sr-klein .sr-menue{gap:8px;}
   .sr-klein .sr-menue h2{font-size:26px;}
+  .sr-klein .sr-menue h2.sr-wer{font-size:36px;}
+  .sr-klein .sr-menue p.sr-hier{margin-bottom:-4px;}
   .sr-klein .sr-btn{min-height:46px;}
   .sr-qrzeile{display:flex; flex-wrap:wrap; gap:24px; align-items:center;}
   .sr-qr{width:min(340px, 100%); flex:none; border:1px solid var(--line-1); border-radius:6px; overflow:hidden;}
@@ -30781,7 +30785,10 @@ function srBereitHtml(s){
   return '<div class="sr-menue">' + (srlauf.raus[s] ?
     '<h2>Partie verlassen?</h2><p>' + (srlauf.turnier ? 'Die Partie zählt dann nicht.' : 'Der Stand bleibt auf diesem Gerät gespeichert.') + '</p>' +
     '<div class="sr-knoepfe">' + srKnopf("ja", s, "Ja, verlassen") + srKnopf("nein", s, "Nein", "leise") + '</div>' :
-    '<h2>' + srlauf.titel + '</h2>' +
+    (srlauf.turnier ?   /* Turnier: jede Seite zeigt, wer dort sitzt */
+      '<p class="sr-hier">Hier sitzt</p><h2 class="sr-wer">' + srZeichen(s, 40) + SR_NAMEN[s] + '</h2>' +
+      '<p>gegen ' + SR_NAMEN[1 - s] + ' auf der anderen Seite. Falsch herum? Tauscht die Plätze.</p>' :
+      '<h2>' + srlauf.titel + '</h2>') +
     (srstate.nr ? '<div class="sr-stand">' + srStand(s) + '</div>' :
       '<p>' + srSatz().titel + '. ' + srZielText() + '.</p><p>Den Punkt bekommt, wer zuerst die richtige Antwort antippt. Eine falsche Antwort kostet einen Punkt.</p>') +
     '<div class="sr-knoepfe">' + srBereitKnopf(s, srlauf.neu ? "Fortsetzen" : "Bereit") +
