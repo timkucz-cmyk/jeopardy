@@ -17655,7 +17655,689 @@ var Q10_AEHNLICH = {
   ]
 };
 
-var Q_SAETZE = [Q7_RATIONAL, Q7_BASAL, Q2_QUANTEN, QE_KINEMATIK, Q8_TERME, Q6_BRUECHE, Q8_FLAECHE, Q10_EXPONENTIAL, Q1_EBENEN, Q10_ENERGIEFORMEN, Q7_FUNKTIONEN, QE_KURVE, QQ1_SCHWINGUNGEN, QE_STOESSE, Q7_PROZENT, Q10_AEHNLICH];
+/* Klasse 10 Physik: Energie mit Formeln. Notation wie im Skript (E_Pot = m · g · H,
+   E_kin = ½ · m · v², E_sp = ½ · D · s², D in N/m), g = 10 N/kg, ohne W = F · s.
+   Bereiche in der Reihenfolge des Unterrichts, thermische Energie ab Februar. */
+var Q10_ENERGIEFORMELN = {
+  fach:"Physik",
+  stufe:"10",
+  titel:"Energie berechnen",
+  unter:"Klasse 10, Training: Höhenenergie, kinetische Energie, Spannenergie, Energieerhaltung, thermische Energie. Bereiche in der Reihenfolge des Unterrichts. Rechnen mit g = 10 N/kg, ohne Taschenrechner.",
+  sekunden:60,
+  bereiche:["Höhenenergie", "Kinetische Energie", "Spannenergie", "Energieerhaltung", "Thermische Energie"],
+  fragen:[
+    /* ---- 0 Hoehenenergie ---- */
+    {
+      b:0,
+      q:"Mit welcher Formel berechnet man die Höhenenergie?",
+      a:[phM("E_Pot = m · g · H"), phM("E_Pot = ½ · m · g · H"), phM("E_Pot = m · g : H"), phM("E_Pot = m · H²")], r:0,
+      s:"Die Höhenenergie ist proportional zur Masse und zur Höhe. Der Faktor g ist der Ortsfaktor, auf der Erde etwa 10 N/kg."
+    },
+    {
+      b:0,
+      q:"Ein Rucksack (8 kg) liegt auf einem Hochbett in 1,5 m Höhe. Wie groß ist seine Höhenenergie bezogen auf den Boden?",
+      a:["120 J", "12 J", "60 J", "19,5 J"], r:0,
+      s:phM("E_Pot = [8 kg] · [10 N/kg] · [1,5 m = 120 J]") + ". 12 J: Ortsfaktor vergessen. 60 J: Bei der Höhenenergie gibt es kein ½. 19,5 J: addiert statt malgenommen."
+    },
+    {
+      b:0,
+      q:"Ein Bauaufzug hebt einen Eimer Mörtel (20 kg). Seine Höhenenergie nimmt dabei um 1200 J zu. Wie hoch wurde er gehoben?",
+      a:["6 m", "60 m", "120 m", "0,6 m"], r:0,
+      s:phM("H = E_Pot : (m · g) = [1200 J : (20 kg · 10 N/kg) = 6 m]") + ". 60 m: nur durch die Masse geteilt. 120 m: nur durch g geteilt."
+    },
+    {
+      b:0,
+      q:"Eine Wanderin steigt 500 m höher. Ihre Höhenenergie nimmt um 300 kJ zu. Wie groß ist ihre Masse mit Gepäck?",
+      a:["60 kg", "600 kg", "0,06 kg", "6 kg"], r:0,
+      s:phM("m = E_Pot : (g · H) = [300 000 J : (10 N/kg · 500 m) = 60 kg]") + ". 0,06 kg: kJ nicht in J umgerechnet. 600 kg: Ortsfaktor vergessen."
+    },
+    {
+      b:0,
+      q:"Ein Körper hat in 2 m Höhe 30 J Höhenenergie. Wie viel hat er in 5 m Höhe?",
+      a:["75 J", "33 J", "60 J", "150 J"], r:0,
+      s:"Die Höhenenergie ist proportional zur Höhe: 2,5-fache Höhe, 2,5-fache Energie, 30 J · 2,5 = 75 J."
+    },
+    {
+      b:0,
+      q:"Ein Körper hat die doppelte Masse, liegt aber nur halb so hoch. Seine Höhenenergie ist …",
+      a:["gleich groß", "doppelt so groß", "halb so groß", "viermal so groß"], r:0,
+      s:"Doppelt so groß wegen der Masse, halb so groß wegen der Höhe: zusammen gleich groß."
+    },
+    /* ---- 1 Kinetische Energie ---- */
+    {
+      b:1,
+      q:"Mit welcher Formel berechnet man die kinetische Energie?",
+      a:[phM("E_kin = ½ · m · v²"), phM("E_kin = m · v²"), phM("E_kin = ½ · m · v"), phM("E_kin = ½ · m² · v")], r:0,
+      s:"Die kinetische Energie ist proportional zur Masse und zum Quadrat der Geschwindigkeit, dazu kommt der Faktor ½."
+    },
+    {
+      b:1,
+      q:"Ein Hund (20 kg) rennt mit 5 m/s. Wie groß ist seine kinetische Energie?",
+      a:["250 J", "500 J", "50 J", "100 J"], r:0,
+      s:phM("E_kin = ½ · [20 kg] · ([5 m/s])² = [250 J]") + ". 500 J: ½ vergessen. 50 J: Geschwindigkeit nicht quadriert. 100 J: beides vergessen."
+    },
+    {
+      b:1,
+      q:"Eine Joggerin (60 kg) läuft mit 18 km/h. Wie groß ist ihre kinetische Energie?",
+      a:["750 J", "9720 J", "1500 J", "150 J"], r:0,
+      s:"18 km/h = 5 m/s, dann ½ · 60 kg · (5 m/s)² = 750 J. 9720 J: km/h nicht in m/s umgerechnet."
+    },
+    {
+      b:1,
+      q:"Ein Auto fährt erst 30 km/h, dann 60 km/h. Wie verändert sich seine kinetische Energie?",
+      a:["viermal so groß", "doppelt so groß", "achtmal so groß", "gleich groß"], r:0,
+      s:"Doppelte Geschwindigkeit, und die Geschwindigkeit steht im Quadrat: 2² = 4."
+    },
+    {
+      b:1,
+      q:"Ein Medizinball (2 kg) hat 64 J kinetische Energie. Wie schnell ist er?",
+      a:["8 m/s", "64 m/s", "32 m/s", "5,7 m/s"], r:0,
+      s:phM("v = √{2 · E_kin : m} = √{[128 J : 2 kg]} = [8 m/s]") + ". 64 m/s: Wurzel vergessen. 5,7 m/s: ½ nicht berücksichtigt (√32)."
+    },
+    {
+      b:1,
+      q:"Wie sieht der Graph der kinetischen Energie in Abhängigkeit von der Geschwindigkeit aus?",
+      a:["eine Parabel durch den Ursprung", "eine Ursprungsgerade", "eine fallende Gerade", "eine waagerechte Linie"], r:0,
+      s:"Die kinetische Energie wächst mit dem Quadrat der Geschwindigkeit. Doppelte Geschwindigkeit gibt vierfache Energie."
+    },
+    /* ---- 2 Spannenergie ---- */
+    {
+      b:2,
+      q:"Mit welcher Formel berechnet man die Spannenergie einer Feder?",
+      a:[phM("E_sp = ½ · D · s²"), phM("E_sp = ½ · D · s"), phM("E_sp = D · s²"), phM("E_sp = ½ · D² · s")], r:0,
+      s:phM("D") + " ist die Federhärte, " + phM("s") + " die Auslenkung. Die Auslenkung steht im Quadrat."
+    },
+    {
+      b:2,
+      q:"In welcher Einheit gibt man die Federhärte " + phM("D") + " an?",
+      a:["N/m", "N/kg", "J/m", "kg/m"], r:0,
+      s:"Die Federhärte gibt an, wie viel Newton man pro Meter Auslenkung braucht. N/kg ist die Einheit des Ortsfaktors."
+    },
+    {
+      b:2,
+      q:"Eine Feder (" + phM("D = [400 N/m]") + ") wird um 5 cm gedehnt. Wie groß ist ihre Spannenergie?",
+      a:["0,5 J", "5000 J", "1 J", "10 J"], r:0,
+      s:"5 cm = 0,05 m, dann ½ · 400 N/m · (0,05 m)² = 200 · 0,0025 J = 0,5 J. 5000 J: cm nicht in m umgerechnet. 10 J: nicht quadriert."
+    },
+    {
+      b:2,
+      q:"Eine Feder wird dreimal so weit gedehnt. Ihre Spannenergie ist dann …",
+      a:["neunmal so groß", "dreimal so groß", "sechsmal so groß", "gleich groß"], r:0,
+      s:"Die Auslenkung steht im Quadrat: 3² = 9."
+    },
+    {
+      b:2,
+      q:"Eine Feder speichert 4 J, wenn sie um 0,2 m gedehnt ist. Wie groß ist ihre Federhärte?",
+      a:["200 N/m", "100 N/m", "40 N/m", "20 N/m"], r:0,
+      s:phM("D = 2 · E_sp : s² = [8 J : 0,04 m² = 200 N/m]") + ". 100 N/m: ½ vergessen. 40 N/m: Auslenkung nicht quadriert."
+    },
+    {
+      b:2,
+      q:"Eine Feder ist in Ruhe 10 cm lang und wird auf 14 cm gedehnt. Welche Auslenkung " + phM("s") + " setzt man ein?",
+      a:["0,04 m", "0,14 m", "0,1 m", "0,24 m"], r:0,
+      s:"Die Auslenkung ist die Längenänderung gegenüber der Ruhelänge: 14 cm − 10 cm = 4 cm = 0,04 m."
+    },
+    /* ---- 3 Energieerhaltung ---- */
+    {
+      b:3,
+      q:"Ein Apfel fällt aus 5 m Höhe. Wie schnell ist er kurz vor dem Boden (ohne Luftwiderstand)?",
+      a:["10 m/s", "100 m/s", "50 m/s", "7,1 m/s"], r:0,
+      s:phM("½ · m · v² = m · g · H") + ", also v² = 2 · 10 · 5 = 100 und v = 10 m/s. Die Masse spielt keine Rolle."
+    },
+    {
+      b:3,
+      q:"Ein Kind (25 kg) und ein Erwachsener (75 kg) rutschen dieselbe reibungsfreie Rutsche hinab. Wer ist unten schneller?",
+      a:["beide gleich schnell", "der Erwachsene", "das Kind", "der, der zuerst startet"], r:0,
+      s:"Der Erwachsene hat dreimal so viel Höhenenergie, braucht für dasselbe Tempo aber auch dreimal so viel kinetische Energie. Die Masse kürzt sich."
+    },
+    {
+      b:3,
+      q:"Ein Delfin springt 1,8 m hoch aus dem Wasser. Mit welcher Geschwindigkeit hat er das Wasser verlassen (ohne Luftwiderstand)?",
+      a:["6 m/s", "36 m/s", "18 m/s", "3 m/s"], r:0,
+      s:phM("v² = 2 · g · H = [2 · 10 · 1,8 = 36]") + ", also v = 6 m/s. 36 m/s: Wurzel vergessen."
+    },
+    {
+      b:3,
+      q:"In einem Flipperautomaten schießt eine Feder (" + phM("D = [400 N/m]") + ", 10 cm gespannt) eine Kugel (100 g) eine Rampe hinauf. Wie hoch kommt sie höchstens (ohne Reibung)?",
+      a:["2 m", "4 m", "20 m", "0,2 m"], r:0,
+      s:"Spannenergie ½ · 400 · 0,1² = 2 J, dann " + phM("H = [2 J : (0,1 kg · 10 N/kg) = 2 m]") + ". 4 m: ½ vergessen. 20 m: Ortsfaktor vergessen."
+    },
+    {
+      b:3,
+      q:"Ein Ball wird senkrecht hochgeworfen. Welche Umwandlung findet beim Steigen statt?",
+      a:["kinetische Energie → Höhenenergie", "Höhenenergie → kinetische Energie", "Spannenergie → kinetische Energie", "thermische Energie → Höhenenergie"], r:0,
+      s:"Der Ball wird langsamer und kommt höher. Am höchsten Punkt steckt die Energie in der Höhenenergie."
+    },
+    {
+      b:3,
+      q:"Ein Schlitten (40 kg) startet in 8 m Höhe aus der Ruhe und ist unten 10 m/s schnell. Wie viel Energie wurde in thermische Energie umgewandelt?",
+      a:["1200 J", "2000 J", "3200 J", "5200 J"], r:0,
+      s:"Oben 40 · 10 · 8 = 3200 J, unten ½ · 40 · 10² = 2000 J. Der Rest, 1200 J, wurde durch Reibung zu thermischer Energie."
+    },
+    {
+      b:3,
+      q:"Eine Schaukel schwingt ohne Reibung. Wo ist ihre kinetische Energie am größten?",
+      a:["am tiefsten Punkt", "am höchsten Punkt", "auf halber Höhe", "überall gleich"], r:0,
+      s:"Am tiefsten Punkt ist die Höhenenergie am kleinsten. Dort steckt die meiste Energie in der kinetischen Energie."
+    },
+    /* ---- 4 Thermische Energie ---- */
+    {
+      b:4,
+      q:"Wie viel Kelvin sind 27 °C?",
+      a:["300,15 K", "246,15 K", "27 K", "−246,15 K"], r:0,
+      s:"T in K = T in °C + 273,15, also 27 + 273,15 = 300,15."
+    },
+    {
+      b:4,
+      q:"Was ändert sich im Teilchenmodell, wenn ein Gegenstand wärmer wird?",
+      a:["Die Teilchen bewegen sich schneller.", "Die Teilchen werden größer.", "Es kommen neue Teilchen hinzu.", "Die Teilchen werden schwerer."], r:0,
+      s:"Die Temperatur ist ein Maß für die Bewegung der Teilchen. Größe, Masse und Anzahl bleiben gleich."
+    },
+    {
+      b:4,
+      q:"2 kg Wasser mit 30 °C werden mit 1 kg Wasser mit 60 °C gemischt. Welche Mischungstemperatur stellt sich ein (ohne Verluste)?",
+      a:["40 °C", "45 °C", "90 °C", "50 °C"], r:0,
+      s:"(2 · 30 + 1 · 60) : 3 = 120 : 3 = 40. 45 °C: Mittelwert ohne die Massen. 90 °C: Temperaturen addieren sich nicht."
+    },
+    {
+      b:4,
+      q:"2 kg Wasser (" + phM("c ≈ [4200 J/(kg · K)]") + ") werden von 20 °C auf 70 °C erwärmt. Wie viel Energie ist dafür nötig?",
+      a:["420 kJ", "588 kJ", "210 kJ", "42 kJ"], r:0,
+      s:phM("Q = m · c · ΔT = [2 kg · 4200 J/(kg · K) · 50 K = 420 000 J]") + ". 588 kJ: mit 70 °C statt mit der Änderung 50 K gerechnet. 210 kJ: Masse vergessen."
+    },
+    {
+      b:4,
+      q:"Was bedeutet die Angabe " + phM("c = [4200 J/(kg · K)]") + " für Wasser?",
+      a:["1 kg Wasser braucht 4200 J, um 1 K wärmer zu werden.", "1 kg Wasser enthält 4200 J.", "Wasser wird bei 4200 J warm.", "1 kg Wasser wird pro Joule 4200 K wärmer."], r:0,
+      s:"Die spezifische Wärmekapazität gibt an, wie viel Energie 1 kg eines Stoffs für 1 K Temperaturerhöhung braucht."
+    },
+    {
+      b:4,
+      q:"Wasser verdampft im Kochtopf. Dabei wird dem Wasser Energie …",
+      a:["zugeführt", "entzogen", "weder zugeführt noch entzogen", "vernichtet"], r:0,
+      s:"Die Teilchen brauchen Energie, um sich voneinander zu lösen. Beim Kondensieren wird dieselbe Energie wieder abgegeben."
+    },
+    {
+      b:4,
+      q:"Ein heißer Tee steht eine Stunde auf dem Tisch und ist dann kalt. Wo ist seine thermische Energie?",
+      a:["Sie ist an die Umgebung abgegeben.", "Sie ist vernichtet.", "Sie steckt noch im Tee.", "Sie ist zu Höhenenergie geworden."], r:0,
+      s:"Energie bleibt erhalten. Der Tee gibt thermische Energie an Luft, Tisch und Tasse ab, bis alles gleich warm ist."
+    }
+  ]
+};
+
+/* Physik Q2 (gN): Quantenmechanisches Atommodell. Bereiche in der Reihenfolge des
+   Planers, Begriffe wie in der Lerntheke (Orbital, Nachweiswahrscheinlichkeit,
+   Energieniveauschema). E_n = −13,6 eV · 1/n², h · c ≈ 1240 eV · nm. Ohne
+   Potenzialtopf, Quantenzahlen l und m, Franck-Hertz. */
+var Q2_ATOM = {
+  fach:"Physik",
+  stufe:"Q2",
+  titel:"Quantenmechanisches Atommodell",
+  unter:"Q2 gN, Training: Orbital und Aufenthaltswahrscheinlichkeit, qm Atommodell, Orbitale des Wasserstoffatoms, Emission und Absorption, Linienspektrum und Energieniveauschema, Linienspektren berechnen. Bereiche in der Reihenfolge des Unterrichts. Ohne Taschenrechner.",
+  sekunden:45,
+  bereiche:["Orbital und Aufenthaltswahrscheinlichkeit", "Quantenmechanisches Atommodell", "Orbitale des Wasserstoffatoms", "Emission und Absorption", "Linienspektrum und Energieniveauschema", "Linienspektren berechnen"],
+  fragen:[
+    /* ---- 0 Orbital und Aufenthaltswahrscheinlichkeit ---- */
+    {
+      b:0,
+      q:"Was stellt ein Orbital dar?",
+      a:["einen Raumbereich, in dem das Elektron mit großer Wahrscheinlichkeit nachgewiesen wird", "die Bahn, auf der das Elektron um den Kern kreist", "die Oberfläche, auf der sich das Elektron bewegt", "den Ort, an dem sich das Elektron gerade befindet"], r:0,
+      s:"Ein Orbital veranschaulicht die Aufenthaltswahrscheinlichkeit. Eine Bahn hat das Elektron nicht."
+    },
+    {
+      b:0,
+      q:"An sehr vielen gleich präparierten Wasserstoffatomen wird je einmal der Ort des Elektrons gemessen und als Punkt eingetragen. Was bedeutet ein Bereich mit vielen Punkten?",
+      a:["Dort wird das Elektron häufig nachgewiesen.", "Dort befinden sich viele Elektronen.", "Dort bewegt sich das Elektron besonders langsam.", "Dort ist das Elektron verschmiert."], r:0,
+      s:"Jeder Punkt ist ein einzelner Nachweis an einem anderen Atom. Die Punktdichte zeigt die Nachweiswahrscheinlichkeit."
+    },
+    {
+      b:0,
+      q:"Warum zeichnet man als Grenze eines Orbitals meist die Fläche, innerhalb der das Elektron mit 90 % nachgewiesen wird?",
+      a:["Eine Grenze mit 100 % gibt es nicht.", "Außerhalb wird das Elektron nie nachgewiesen.", "Auf dieser Fläche bewegt sich das Elektron.", "Die restlichen 10 % ist das Elektron im Kern."], r:0,
+      s:"Die Nachweiswahrscheinlichkeit nimmt nach außen ab, wird aber nirgends null. Die 90-%-Fläche ist eine Vereinbarung."
+    },
+    {
+      b:0,
+      q:"Was lässt sich für ein Elektron im Atom vorhersagen?",
+      a:["die Verteilung der Nachweisorte", "seine genaue Bahn", "sein Ort zu jedem Zeitpunkt", "gar nichts"], r:0,
+      s:"Wie beim Doppelspalt ist der einzelne Nachweis zufällig, die Verteilung vieler Nachweise ist festgelegt."
+    },
+    {
+      b:0,
+      q:"Welche Größe ist ein Maß für die Wahrscheinlichkeit, das Elektron an einem Ort nachzuweisen?",
+      a:['<span class="m">|<i>ψ</i>|²</span>', '<span class="m"><i>ψ</i></span>', phM("E_n"), phM("n")], r:0,
+      s:'<span class="m"><i>ψ</i></span> beschreibt den Zustand und ist selbst nicht messbar. <span class="m">|<i>ψ</i>|²</span> ist ein Maß für die Nachweiswahrscheinlichkeit.'
+    },
+    /* ---- 1 Quantenmechanisches Atommodell ---- */
+    {
+      b:1,
+      q:"Was unterscheidet das quantenmechanische Atommodell vom Bohr’schen Atommodell?",
+      a:["Es kennt keine Bahnen, nur Nachweiswahrscheinlichkeiten.", "Es hat mehr Bahnen.", "Die Elektronen kreisen schneller.", "Es kennt keine Energieniveaus."], r:0,
+      s:"Beide Modelle haben Energieniveaus. Das quantenmechanische Modell verzichtet aber auf Bahnen."
+    },
+    {
+      b:1,
+      q:"Warum kann ein gebundenes Elektron nur bestimmte Energien haben?",
+      a:["Im Atom passen nur bestimmte stehende Materiewellen.", "Der Kern zieht es mit fester Kraft an.", "Es kreist auf festen Bahnen.", "Es kann nur ganze Photonen speichern."], r:0,
+      s:"Wie bei einer eingespannten Saite sind nur bestimmte stehende Wellen möglich. Zu jeder gehört eine bestimmte Energie."
+    },
+    {
+      b:1,
+      q:"Was sagt das Bohr’sche Atommodell beim Wasserstoff richtig voraus?",
+      a:["die Energieniveaus", "die Form der Orbitale", "die Bahn des Elektrons", "die Spektren aller Atome"], r:0,
+      s:"Die Energieniveaus und damit die Balmer-Linien stimmen. Bei Atomen mit mehreren Elektronen und bei den Orbitalformen versagt es."
+    },
+    {
+      b:1,
+      q:"Klassisch müsste ein kreisendes Elektron Energie abstrahlen und in den Kern stürzen. Wie passt das quantenmechanische Modell dazu, dass Atome stabil sind?",
+      a:["Im stationären Zustand ändert sich die Verteilung zeitlich nicht, es wird nichts abgestrahlt.", "Das Elektron kreist zu schnell, um abzustürzen.", "Der Kern stößt das Elektron ab.", "Das Elektron strahlt ständig ab und wird nachgeladen."], r:0,
+      s:"Bohr hat die Stabilität nur gefordert. Im quantenmechanischen Modell gibt es keine Kreisbewegung, die Verteilung bleibt zeitlich gleich."
+    },
+    {
+      b:1,
+      q:"„Im Grundzustand liegt das Elektron am liebsten ruhig im Kern.“ Was spricht dagegen?",
+      a:["Auf kleinem Raum hätte die Materiewelle eine kleine Wellenlänge, also viel Bewegungsenergie.", "Im Kern ist kein Platz.", "Elektronen werden vom Kern abgestoßen.", "Das Elektron hat keine Masse."], r:0,
+      s:"Kleine Wellenlänge heißt nach de Broglie großer Impuls. Der Grundzustand ist ein Kompromiss aus Anziehung und Bewegungsenergie."
+    },
+    /* ---- 2 Orbitale des Wasserstoffatoms ---- */
+    {
+      b:2,
+      q:"Welche Form hat das 1s-Orbital?",
+      a:["kugelsymmetrisch", "hantelförmig", "ringförmig", "flach wie eine Scheibe"], r:0,
+      s:"s-Orbitale sind kugelsymmetrisch um den Kern."
+    },
+    {
+      b:2,
+      q:"Wie sieht ein 2p-Orbital aus?",
+      a:["zwei Bereiche auf gegenüberliegenden Seiten des Kerns, dazwischen eine Knotenebene", "eine Kugel um den Kern", "eine Kugel mit einer Knotenkugel", "ein Ring um den Kern"], r:0,
+      s:"Das 2p-Orbital hat Hantelform. In der Knotenebene durch den Kern wird das Elektron nicht nachgewiesen."
+    },
+    {
+      b:2,
+      q:"Was bedeutet eine Knotenfläche in einem Orbital?",
+      a:["Dort wird das Elektron nicht nachgewiesen.", "Dort wird das Elektron besonders oft nachgewiesen.", "Dort fliegt das Elektron schnell hindurch.", "Dort sitzt der Kern."], r:0,
+      s:"Auf der Knotenfläche ist die Nachweiswahrscheinlichkeit null. Eine Bahn, auf der das Elektron sie durchquert, gibt es nicht."
+    },
+    {
+      b:2,
+      q:"Wodurch unterscheidet sich das 2s-Orbital vom 1s-Orbital?",
+      a:["Es ist größer und hat eine Knotenkugel.", "Es ist kleiner.", "Es ist hantelförmig.", "Gar nicht."], r:0,
+      s:"Beide sind kugelsymmetrisch. Das 2s-Orbital reicht weiter hinaus und hat innen eine kugelförmige Knotenfläche."
+    },
+    {
+      b:2,
+      q:"Wie hängen beim Wasserstoff die Größe eines Orbitals und die Bindung zusammen?",
+      a:["größeres n: größeres Orbital, schwächer gebunden", "größeres n: kleineres Orbital, stärker gebunden", "größeres n: größeres Orbital, stärker gebunden", "Die Größe hängt nicht von n ab."], r:0,
+      s:"Je größer n, desto weiter außen wird das Elektron nachgewiesen und desto näher liegt seine Energie an 0 eV."
+    },
+    {
+      b:2,
+      q:"Welche Orbitale haben beim Wasserstoffatom dieselbe Energie wie das 2s-Orbital?",
+      a:["die 2p-Orbitale", "das 1s-Orbital", "das 3s-Orbital", "keine"], r:0,
+      s:"Beim Wasserstoff hängt die Energie nur von n ab: "+phM("E_n = −[13,6 eV] : n²")+"."
+    },
+    /* ---- 3 Emission und Absorption ---- */
+    {
+      b:3,
+      q:"Ein Wasserstoffatom wechselt von "+phM("n = 3")+" nach "+phM("n = 2")+". Was passiert?",
+      a:["Es sendet ein Photon aus.", "Es nimmt ein Photon auf.", "Es wird ionisiert.", "Es passiert nichts Messbares."], r:0,
+      s:"Emission: Das Atom gibt Energie ab, ein Photon trägt die Energiedifferenz fort."
+    },
+    {
+      b:3,
+      q:"Ein Photon mit 11,0 eV trifft ein Wasserstoffatom im Grundzustand ("+phM("E_1 = −[13,6 eV]")+", "+phM("E_2 = −[3,40 eV]")+", "+phM("E_3 = −[1,51 eV]")+"). Was passiert?",
+      a:["Es wird nicht absorbiert.", "Das Atom nimmt 10,2 eV auf, 0,8 eV fliegen als Photon weiter.", "Das Atom wird ionisiert.", "Das Atom geht in den Zustand n = 3."], r:0,
+      s:"Für n = 2 braucht man 10,2 eV, für n = 3 12,09 eV. 11,0 eV passen zu keinem Übergang. Ein Photon wird ganz oder gar nicht absorbiert."
+    },
+    {
+      b:3,
+      q:"Ein Photon mit 15,0 eV trifft ein Wasserstoffatom im Grundzustand. Was passiert?",
+      a:["Das Atom wird ionisiert, das Elektron hat danach 1,4 eV Bewegungsenergie.", "Nichts, weil 15,0 eV zu keinem Übergang passen.", "Das Atom geht in den Zustand n = 4.", "Das Elektron erhält 15,0 eV Bewegungsenergie."], r:0,
+      s:"13,6 eV reichen zum Ablösen. Oberhalb der Ionisierungsgrenze ist jede Energie möglich, der Rest wird Bewegungsenergie: 15,0 − 13,6 = 1,4."
+    },
+    {
+      b:3,
+      q:"Ein Elektron mit 11,0 eV Bewegungsenergie stößt ein Wasserstoffatom im Grundzustand. Was kann passieren?",
+      a:["Das Atom wird auf n = 2 angeregt, das Elektron behält 0,8 eV.", "Nichts, weil 11,0 eV zu keinem Übergang passen.", "Das Atom wird ionisiert.", "Das Elektron gibt alle 11,0 eV ab."], r:0,
+      s:"Anders als ein Photon kann ein stoßendes Elektron einen Teil seiner Energie abgeben."
+    },
+    {
+      b:3,
+      q:"Ein einzelnes Atom ist angeregt. Wann sendet es sein Photon aus?",
+      a:["zu einem zufälligen Zeitpunkt", "genau eine Sekunde nach der Anregung", "sobald Licht darauf fällt", "nie von selbst"], r:0,
+      s:"Der Zeitpunkt der einzelnen Emission ist zufällig. Viele Atome zusammen leuchten trotzdem gleichmäßig, weil die Verteilung festgelegt ist."
+    },
+    {
+      b:3,
+      q:"Wie groß ist die Ionisierungsenergie des Wasserstoffatoms aus dem Zustand "+phM("n = 2")+"?",
+      a:["3,40 eV", "13,6 eV", "10,2 eV", "−3,40 eV"], r:0,
+      s:"Von "+phM("E_2 = −[3,40 eV]")+" bis zur Ionisierungsgrenze 0 eV fehlen 3,40 eV."
+    },
+    /* ---- 4 Linienspektrum und Energieniveauschema ---- */
+    {
+      b:4,
+      q:"Warum sendet leuchtendes Wasserstoffgas ein Linienspektrum aus?",
+      a:["Es gibt nur bestimmte Energieniveaus, also nur bestimmte Energiedifferenzen.", "Das Gas ist zu kalt für ein kontinuierliches Spektrum.", "Das Glas der Röhre filtert die anderen Farben.", "Die Elektronen kreisen auf Bahnen mit bestimmten Farben."], r:0,
+      s:"Jede Linie gehört zu einem Übergang zwischen zwei Niveaus. Ihre Photonenenergie ist die Energiedifferenz."
+    },
+    {
+      b:4,
+      q:"Weißes Licht fällt durch kühles Natriumgas auf ein Gitter. Was sieht man?",
+      a:["ein Spektrum mit einer dunklen Linie im Gelben", "eine einzelne helle gelbe Linie", "ein Spektrum ohne Lücken", "nur gelbes Licht"], r:0,
+      s:"Absorptionsspektrum: Das Natrium absorbiert genau die Photonen, die zu seinen Übergängen passen (589 nm)."
+    },
+    {
+      b:4,
+      q:"Wo liegen die Absorptionslinien eines Gases im Vergleich zu seinen Emissionslinien?",
+      a:["bei denselben Wellenlängen", "bei größeren Wellenlängen", "bei kleineren Wellenlängen", "an zufälligen Stellen"], r:0,
+      s:"Absorption und Emission gehören zu denselben Energiedifferenzen."
+    },
+    {
+      b:4,
+      q:"Wasserstoffatome sind bis "+phM("n = 4")+" angeregt. Wie viele verschiedene Linien können sie aussenden?",
+      a:["6", "3", "4", "10"], r:0,
+      s:"Jedes Paar von Niveaus liefert eine Linie: 4 → 3, 4 → 2, 4 → 1, 3 → 2, 3 → 1, 2 → 1."
+    },
+    {
+      b:4,
+      q:"Welcher Übergang der Balmer-Serie (Ende bei "+phM("n = 2")+") liefert die Linie mit der größten Wellenlänge?",
+      a:["3 → 2", "4 → 2", "6 → 2", "∞ → 2"], r:0,
+      s:"Kleinste Energiedifferenz, größte Wellenlänge: Das ist Hα, rot bei 656 nm."
+    },
+    {
+      b:4,
+      q:"Kaltes Wasserstoffgas (alle Atome im Grundzustand) steht vor einer weißen Lampe. Wo liegen seine Absorptionslinien?",
+      a:["im Ultravioletten", "im Sichtbaren", "im Infraroten", "Es gibt keine."], r:0,
+      s:"Absorbiert wird nur aus n = 1. Dafür braucht man mindestens 10,2 eV, das ist UV (Lyman-Serie)."
+    },
+    /* ---- 5 Linienspektren berechnen ---- */
+    {
+      b:5,
+      q:"Welche Energie hat das Wasserstoffatom im Zustand "+phM("n = 3")+"? ("+phM("E_n = −[13,6 eV] : n²")+")",
+      a:["−1,51 eV", "−4,53 eV", "−122,4 eV", "1,51 eV"], r:0,
+      s:"−13,6 eV : 3² = −13,6 eV : 9 = −1,51 eV. −4,53 eV: durch n statt durch n² geteilt."
+    },
+    {
+      b:5,
+      q:"Welche Energie hat das Photon beim Übergang 3 → 2? ("+phM("E_3 = −[1,51 eV]")+", "+phM("E_2 = −[3,40 eV]")+")",
+      a:["1,89 eV", "4,91 eV", "1,51 eV", "3,40 eV"], r:0,
+      s:phM("E_Ph = E_3 − E_2 = −[1,51 eV] + [3,40 eV] = [1,89 eV]")+". 4,91 eV: Beträge addiert."
+    },
+    {
+      b:5,
+      q:"Welche Energie hat das Photon beim Übergang 4 → 2? ("+phM("E_4 = −[0,85 eV]")+", "+phM("E_2 = −[3,40 eV]")+")",
+      a:["2,55 eV", "4,25 eV", "0,85 eV", "3,40 eV"], r:0,
+      s:"−0,85 eV − (−3,40 eV) = 2,55 eV. Das ist die blaugrüne Linie Hβ bei 486 nm."
+    },
+    {
+      b:5,
+      q:"Ein Photon hat 2,48 eV. Welche Wellenlänge hat es? ("+phM("h · c ≈ [1240 eV · nm]")+")",
+      a:["500 nm", "3075 nm", "0,002 nm", "50 nm"], r:0,
+      s:phM("λ = h · c : E_Ph = [1240 eV · nm : 2,48 eV = 500 nm]")+". 3075 nm: malgenommen statt geteilt."
+    },
+    {
+      b:5,
+      q:"Welcher Übergang liefert sichtbares Licht (etwa 380 nm bis 780 nm)? ("+phM("h · c ≈ [1240 eV · nm]")+")",
+      a:["3 → 2 mit 1,89 eV", "2 → 1 mit 10,2 eV", "4 → 3 mit 0,66 eV", "3 → 1 mit 12,09 eV"], r:0,
+      s:"1240 : 1,89 ≈ 656 nm (rot). 10,2 eV und 12,09 eV liegen im UV (122 nm, 103 nm), 0,66 eV im Infraroten (etwa 1880 nm)."
+    },
+    {
+      b:5,
+      q:"Ein Photon mit 12,09 eV trifft ein Wasserstoffatom im Grundzustand und wird absorbiert. Welchen Zustand erreicht das Atom?",
+      a:[phM("n = 3"), phM("n = 2"), phM("n = 4"), "Es wird ionisiert."], r:0,
+      s:"−13,6 eV + 12,09 eV = −1,51 eV, das ist "+phM("E_3")+"."
+    }
+  ]
+};
+
+/* E-Phase Mathematik: Vektoren und Geraden (Analytische Geometrie E.2). Schreibweisen
+   wie im Skript E: x1, x2, x3, Verschiebungsvektor = Ziel minus Start, Skalarprodukt
+   mit Malpunkt, g: x = p + t · u. Helfer agM, agV, agP von Q1_EBENEN. */
+function qeP(n, a, b, c){ return eM(n + "(" + a + " | " + b + " | " + c + ")"); }
+function qeEb(k){ return agM(["x2x3", "x1x3", "x1x2"][k]) + "-Ebene"; }
+function qeGer(n, p, par, u){ return eM(n + ": ") + agP("x") + " = " + p + " + " + eM(par) + " · " + u; }
+var QE_VEKTOREN = {
+  fach:"Mathematik",
+  stufe:"E",
+  titel:"Vektoren und Geraden",
+  unter:"E-Phase, Training: Punkte im Raum, Orts- und Verschiebungsvektoren, Rechnen mit Vektoren, Betrag, Skalarprodukt, Geraden, Lagebeziehungen. Bereiche in der Reihenfolge des Unterrichts. Ohne Taschenrechner.",
+  sekunden:60,
+  bereiche:["Punkte im Raum", "Orts- und Verschiebungsvektoren", "Rechnen mit Vektoren", "Betrag", "Skalarprodukt", "Geraden", "Lagebeziehungen"],
+  fragen:[
+    /* ---- 0 Punkte im Raum ---- */
+    {
+      b:0,
+      q:"In welcher Koordinatenebene liegt der Punkt "+qeP("P", 3, 0, "−2")+"?",
+      a:["in der "+qeEb(1), "in der "+qeEb(2), "in der "+qeEb(0), "auf keiner Koordinatenebene"], r:0,
+      s:"Die "+agM("x2")+"-Koordinate ist 0. Dann liegt der Punkt in der Ebene, die von der "+agM("x1")+"- und der "+agM("x3")+"-Achse aufgespannt wird."
+    },
+    {
+      b:0,
+      q:"Welcher Punkt liegt auf der "+agM("x2")+"-Achse?",
+      a:[qeP("A", 0, 5, 0), qeP("B", 5, 0, 0), qeP("C", 0, 0, 5), qeP("D", 5, 5, 0)], r:0,
+      s:"Auf der "+agM("x2")+"-Achse sind die beiden anderen Koordinaten 0."
+    },
+    {
+      b:0,
+      q:"Der Punkt "+qeP("P", 2, "−3", 4)+" wird an der "+qeEb(2)+" gespiegelt. Welchen Bildpunkt erhält man?",
+      a:[qeP("P′", 2, "−3", "−4"), qeP("P′", "−2", 3, 4), qeP("P′", "−2", 3, "−4"), qeP("P′", 2, 3, 4)], r:0,
+      s:"Bei der Spiegelung an der "+qeEb(2)+" kehrt sich nur das Vorzeichen der "+agM("x3")+"-Koordinate um."
+    },
+    {
+      b:0,
+      q:"Wie weit ist der Punkt "+qeP("P", 2, "−3", 4)+" von der "+qeEb(2)+" entfernt?",
+      a:["4", "2", "3", "9"], r:0,
+      s:"Der Abstand von der "+qeEb(2)+" ist der Betrag der "+agM("x3")+"-Koordinate."
+    },
+    {
+      b:0,
+      q:"Wohin zeigt im üblichen Schrägbild die "+agM("x1")+"-Achse?",
+      a:["schräg nach vorn links", "waagerecht nach rechts", "senkrecht nach oben", "schräg nach hinten rechts"], r:0,
+      s:agM("x1")+" zeigt schräg nach vorn (verkürzt gezeichnet), "+agM("x2")+" nach rechts, "+agM("x3")+" nach oben."
+    },
+    /* ---- 1 Orts- und Verschiebungsvektoren ---- */
+    {
+      b:1,
+      q:"Gegeben sind "+qeP("A", 1, 2, 3)+" und "+qeP("B", 4, 0, 5)+". Wie lautet der Verschiebungsvektor "+agP("AB")+"?",
+      a:[agV(3, "−2", 2), agV("−3", 2, "−2"), agV(5, 2, 8), agV(3, 2, 2)], r:0,
+      s:"Ziel minus Start: 4 − 1 = 3, 0 − 2 = −2, 5 − 3 = 2. "+agV("−3", 2, "−2")+" ist "+agP("BA")+"."
+    },
+    {
+      b:1,
+      q:"Der Punkt "+qeP("A", 2, 1, 0)+" wird um "+agP("v")+" = "+agV(3, "−1", 4)+" verschoben. Welchen Bildpunkt erhält man?",
+      a:[qeP("A′", 5, 0, 4), qeP("A′", "−1", 2, "−4"), qeP("A′", 1, "−2", 4), qeP("A′", 6, "−1", 0)], r:0,
+      s:"Verschieben heißt addieren: "+agV(2, 1, 0)+" + "+agV(3, "−1", 4)+" = "+agV(5, 0, 4)+"."
+    },
+    {
+      b:1,
+      q:"Was ist der Ortsvektor des Punktes "+qeP("P", 2, "−1", 5)+"?",
+      a:[agV(2, "−1", 5), agV("−2", 1, "−5"), agV(5, "−1", 2), agV(0, 0, 0)], r:0,
+      s:"Der Ortsvektor "+agP("OP")+" führt vom Ursprung zum Punkt, er hat dieselben Koordinaten wie P."
+    },
+    {
+      b:1,
+      q:"Was haben alle Pfeile, die zu demselben Vektor gehören, gemeinsam?",
+      a:["gleiche Länge und gleiche Richtung", "denselben Anfangspunkt", "nur die gleiche Länge", "denselben Endpunkt"], r:0,
+      s:"Ein Vektor ist durch Länge und Richtung festgelegt. Wo der Pfeil beginnt, ist egal."
+    },
+    {
+      b:1,
+      q:"In einem Parallelogramm ABCD gilt "+agP("AB")+" = "+agV(2, "−1", 3)+". Welcher Vektor ist ebenfalls "+agV(2, "−1", 3)+"?",
+      a:[agP("DC"), agP("CD"), agP("BC"), agP("BA")], r:0,
+      s:"Gegenüberliegende Seiten sind gleich lang und gleich gerichtet: von D nach C wie von A nach B."
+    },
+    /* ---- 2 Rechnen mit Vektoren ---- */
+    {
+      b:2,
+      q:"Berechne "+agV(2, "−1", 3)+" + "+agV("−4", 5, 1)+".",
+      a:[agV("−2", 4, 4), agV(6, "−6", 2), agV("−8", "−5", 3), agV("−2", 4, 2)], r:0,
+      s:"Koordinatenweise addieren: 2 + (−4) = −2, −1 + 5 = 4, 3 + 1 = 4."
+    },
+    {
+      b:2,
+      q:"Berechne "+eM("3 · ")+agV(2, "−1", 0)+".",
+      a:[agV(6, "−3", 0), agV(5, 2, 3), agV(6, "−1", 0), agV(6, 3, 0)], r:0,
+      s:"Jede Koordinate wird mit 3 multipliziert. "+agV(5, 2, 3)+": 3 addiert statt multipliziert."
+    },
+    {
+      b:2,
+      q:"Es ist "+agP("a")+" = "+agV(1, 2, "−1")+" und "+agP("b")+" = "+agV(3, 0, 2)+". Berechne "+eM("2 · ")+agP("a")+" − "+agP("b")+".",
+      a:[agV("−1", 4, "−4"), agV(5, 4, 0), agV("−2", 2, "−3"), agV("−1", 4, 0)], r:0,
+      s:agV(2, 4, "−2")+" − "+agV(3, 0, 2)+" = "+agV("−1", 4, "−4")+". "+agV("−2", 2, "−3")+": Faktor 2 vergessen."
+    },
+    {
+      b:2,
+      q:"Welcher Vektor ist ein Vielfaches von "+agV(2, "−1", 3)+"?",
+      a:[agV("−4", 2, "−6"), agV(4, "−2", 3), agV(4, 1, 6), agV("−4", 2, 6)], r:0,
+      s:eM("−2 · ")+agV(2, "−1", 3)+" = "+agV("−4", 2, "−6")+". Bei den anderen passt der Faktor nicht für alle drei Koordinaten."
+    },
+    {
+      b:2,
+      q:"Es ist "+agP("a")+" = "+agV(1, 1, 1)+" und "+agP("b")+" = "+agV(2, 0, 1)+". Welcher Vektor ist "+agP("a")+" + "+eM("2 · ")+agP("b")+"?",
+      a:[agV(5, 1, 3), agV(3, 1, 2), agV(6, 2, 4), agV(5, 2, 3)], r:0,
+      s:agV(1, 1, 1)+" + "+agV(4, 0, 2)+" = "+agV(5, 1, 3)+". Eine solche Summe von Vielfachen heißt Linearkombination."
+    },
+    /* ---- 3 Betrag ---- */
+    {
+      b:3,
+      q:"Wie lang ist der Vektor "+agV(2, "−1", 2)+"?",
+      a:["3", "9", "5", "√3"], r:0,
+      s:"√(2² + (−1)² + 2²) = √(4 + 1 + 4) = √9 = 3. 9: Wurzel vergessen. 5: ohne Quadrate addiert."
+    },
+    {
+      b:3,
+      q:"Wie weit sind die Punkte "+qeP("A", 1, 2, 3)+" und "+qeP("B", 3, 5, 9)+" voneinander entfernt?",
+      a:["7", "49", "11", "√11"], r:0,
+      s:agP("AB")+" = "+agV(2, 3, 6)+", Länge √(4 + 9 + 36) = √49 = 7."
+    },
+    {
+      b:3,
+      q:"Welcher Vektor hat die Länge 1?",
+      a:[agV(0, "0,6", "0,8"), agV("0,5", "0,5", 0), agV(1, 1, 1), agV("0,3", "0,3", "0,4")], r:0,
+      s:"0,6² + 0,8² = 0,36 + 0,64 = 1. Bei "+agV("0,3", "0,3", "0,4")+" ist nur die Summe der Koordinaten 1."
+    },
+    {
+      b:3,
+      q:"Wie erhält man den Einheitsvektor zu einem Vektor "+agP("a")+"?",
+      a:["man teilt "+agP("a")+" durch seine Länge", "man multipliziert "+agP("a")+" mit seiner Länge", "man teilt jede Koordinate durch 3", "man teilt durch die Summe der Koordinaten"], r:0,
+      s:"Dann hat der Vektor die Länge 1 und zeigt in dieselbe Richtung wie "+agP("a")+"."
+    },
+    {
+      b:3,
+      q:"Ein Vektor "+agP("a")+" hat die Länge 3. Wie lang ist "+eM("−2 · ")+agP("a")+"?",
+      a:["6", "−6", "12", "9"], r:0,
+      s:"Der Faktor −2 verdoppelt die Länge. Das Minus kehrt nur die Richtung um, eine Länge ist nie negativ."
+    },
+    {
+      b:3,
+      q:"Ein Dreieck hat die Seitenlängen 6, 8 und 10. Hat es einen rechten Winkel?",
+      a:["ja, weil 6² + 8² = 10²", "nein", "nur, wenn zwei Seiten gleich lang sind", "das lässt sich ohne Winkel nicht entscheiden"], r:0,
+      s:"Umkehrung des Satzes von Pythagoras: 36 + 64 = 100. Der rechte Winkel liegt gegenüber der längsten Seite."
+    },
+    /* ---- 4 Skalarprodukt ---- */
+    {
+      b:4,
+      q:"Berechne das Skalarprodukt "+agV(1, "−2", 3)+" · "+agV(4, 1, 2)+".",
+      a:["8", "12", "9", agV(4, "−2", 6)], r:0,
+      s:"1 · 4 + (−2) · 1 + 3 · 2 = 4 − 2 + 6 = 8. Das Ergebnis ist eine Zahl, kein Vektor."
+    },
+    {
+      b:4,
+      q:"Wann stehen zwei Vektoren (beide nicht der Nullvektor) senkrecht aufeinander?",
+      a:["wenn ihr Skalarprodukt 0 ist", "wenn ihr Skalarprodukt 1 ist", "wenn sie gleich lang sind", "wenn einer ein Vielfaches des anderen ist"], r:0,
+      s:agP("a")+" · "+agP("b")+" = 0 genau dann, wenn die Vektoren senkrecht aufeinander stehen."
+    },
+    {
+      b:4,
+      q:"Für welche Zahl "+eM("z")+" stehen "+agV(2, "−1", "<i>z</i>")+" und "+agV(3, 4, 1)+" senkrecht aufeinander?",
+      a:[eM("z = −2"), eM("z = 2"), eM("z = −10"), eM("z = 10")], r:0,
+      s:"6 − 4 + "+eM("z")+" = 0, also "+eM("z = −2")+"."
+    },
+    {
+      b:4,
+      q:"Das Skalarprodukt zweier Vektoren ist negativ. Wie groß ist der Winkel zwischen ihnen?",
+      a:["größer als 90°", "kleiner als 90°", "genau 90°", "genau 0°"], r:0,
+      s:"Der Kosinus des Winkels hat dasselbe Vorzeichen wie das Skalarprodukt. Negativ heißt: stumpfer Winkel."
+    },
+    {
+      b:4,
+      q:"Es gilt "+agP("a")+" · "+agP("b")+" = 6, "+eM("|")+agP("a")+eM("| = 3")+" und "+eM("|")+agP("b")+eM("| = 4")+". Wie groß ist der Winkel zwischen "+agP("a")+" und "+agP("b")+"?",
+      a:["60°", "30°", "120°", "0,5°"], r:0,
+      s:"cos φ = 6 : (3 · 4) = 0,5, also φ = 60°."
+    },
+    /* ---- 5 Geraden ---- */
+    {
+      b:5,
+      q:"Welcher Punkt der Geraden "+qeGer("g", agV(1, 0, 2), "t", agV(2, "−1", 1))+" gehört zu "+eM("t = 3")+"?",
+      a:[qeP("P", 7, "−3", 5), qeP("P", 3, "−1", 3), qeP("P", 6, "−3", 3), qeP("P", 7, 3, 5)], r:0,
+      s:"1 + 3 · 2 = 7, 0 + 3 · (−1) = −3, 2 + 3 · 1 = 5. "+qeP("P", 6, "−3", 3)+": Stützvektor vergessen."
+    },
+    {
+      b:5,
+      q:"Liegt "+qeP("Q", 5, "−2", 4)+" auf der Geraden "+qeGer("g", agV(1, 0, 2), "t", agV(2, "−1", 1))+"?",
+      a:["ja, für "+eM("t = 2"), "nein", "ja, für "+eM("t = 5"), "ja, für "+eM("t = −2")], r:0,
+      s:"I: 1 + 2"+eM("t")+" = 5, II: −"+eM("t")+" = −2, III: 2 + "+eM("t")+" = 4. Alle drei Zeilen ergeben "+eM("t = 2")+"."
+    },
+    {
+      b:5,
+      q:"Welche Gleichung beschreibt die Gerade durch "+qeP("A", 1, 2, 3)+" und "+qeP("B", 4, 2, 1)+"?",
+      a:[qeGer("g", agV(1, 2, 3), "t", agV(3, 0, "−2")), qeGer("g", agV(1, 2, 3), "t", agV(4, 2, 1)), qeGer("g", agV(4, 2, 1), "t", agV(1, 2, 3)), qeGer("g", agV(1, 2, 3), "t", agV(5, 4, 4))], r:0,
+      s:"Stützvektor "+agP("OA")+", Richtungsvektor "+agP("AB")+" = "+agV(3, 0, "−2")+". Der Ortsvektor von B ist keine Richtung."
+    },
+    {
+      b:5,
+      q:"Welcher Punkt liegt <b>nicht</b> auf der Geraden "+qeGer("g", agV(2, 1, 0), "t", agV(1, 1, 1))+"?",
+      a:[qeP("D", 4, 3, 1), qeP("A", 2, 1, 0), qeP("B", 3, 2, 1), qeP("C", 0, "−1", "−2")], r:0,
+      s:"Für D liefern die ersten beiden Zeilen "+eM("t = 2")+", die dritte "+eM("t = 1")+". A, B und C gehören zu "+eM("t = 0")+", 1 und −2."
+    },
+    {
+      b:5,
+      q:"Welche Gleichung beschreibt dieselbe Gerade wie "+qeGer("g", agV(1, 0, 2), "t", agV(2, "−1", 1))+"?",
+      a:[qeGer("h", agV(3, "−1", 3), "t", agV("−4", 2, "−2")), qeGer("h", agV(1, 0, 2), "t", agV(2, 1, 1)), qeGer("h", agV(2, "−1", 1), "t", agV(1, 0, 2)), qeGer("h", agV(3, 1, 3), "t", agV(2, "−1", 1))], r:0,
+      s:agV(3, "−1", 3)+" ist der Punkt für "+eM("t = 1")+", "+agV("−4", 2, "−2")+" ist das (−2)-Fache des Richtungsvektors."
+    },
+    /* ---- 6 Lagebeziehungen ---- */
+    {
+      b:6,
+      q:"Die Richtungsvektoren von "+eM("g")+" und "+eM("h")+" sind Vielfache voneinander, der Stützpunkt von "+eM("h")+" liegt auf "+eM("g")+". Wie liegen die Geraden zueinander?",
+      a:["parallel und identisch", "parallel und verschieden", "sie schneiden sich", "windschief"], r:0, fest:1,
+      s:"Gleiche Richtung und ein gemeinsamer Punkt: Es ist dieselbe Gerade."
+    },
+    {
+      b:6,
+      q:"Die Richtungsvektoren sind keine Vielfachen voneinander. Das Gleichungssystem beim Gleichsetzen hat keine Lösung. Wie liegen die Geraden zueinander?",
+      a:["parallel und identisch", "parallel und verschieden", "sie schneiden sich", "windschief"], r:3, fest:1,
+      s:"Windschiefe Geraden sind nicht parallel und schneiden sich trotzdem nicht."
+    },
+    {
+      b:6,
+      q:"Wie liegen "+qeGer("g", agV(1, 0, 2), "t", agV(2, "−1", 1))+" und "+qeGer("h", agV(0, 0, 0), "s", agV(4, "−2", 2))+" zueinander?",
+      a:["parallel und identisch", "parallel und verschieden", "sie schneiden sich", "windschief"], r:1, fest:1,
+      s:"Der Richtungsvektor von "+eM("h")+" ist das Doppelte. Der Ursprung liegt nicht auf "+eM("g")+": aus Zeile I folgt "+eM("t = −0,5")+", aus Zeile II "+eM("t = 0")+"."
+    },
+    {
+      b:6,
+      q:"Wie liegen "+qeGer("g", agV(0, 0, 0), "t", agV(1, 1, 0))+" und "+qeGer("h", agV(0, 0, 1), "s", agV(1, "−1", 0))+" zueinander?",
+      a:["parallel und identisch", "parallel und verschieden", "sie schneiden sich", "windschief"], r:3, fest:1,
+      s:"Keine Vielfachen. Aus I und II folgt "+eM("t = s = 0")+", Zeile III liefert dann 0 = 1. Kein Schnittpunkt."
+    },
+    {
+      b:6,
+      q:"Wie liegen "+qeGer("g", agV(3, 1, 0), "t", agV("−1", 2, 1))+" und "+qeGer("h", agV("−2", 1, 3), "s", agV(2, 1, "−1"))+" zueinander?",
+      a:["parallel und identisch", "parallel und verschieden", "sie schneiden sich", "windschief"], r:2, fest:1,
+      s:"Keine Vielfachen. Für "+eM("t = 1")+" und "+eM("s = 2")+" erhält man beide Male "+qeP("S", 2, 3, 1)+"."
+    },
+    {
+      b:6,
+      q:"Welche Lage gibt es bei zwei Geraden im Raum, aber nicht in der Ebene?",
+      a:["windschief", "parallel und verschieden", "sie schneiden sich", "parallel und identisch"], r:0,
+      s:"In der Ebene schneiden sich nicht parallele Geraden immer. Im Raum können sie aneinander vorbeilaufen."
+    }
+  ]
+};
+
+var Q_SAETZE = [Q7_RATIONAL, Q7_BASAL, Q2_QUANTEN, QE_KINEMATIK, Q8_TERME, Q6_BRUECHE, Q8_FLAECHE, Q10_EXPONENTIAL, Q1_EBENEN, Q10_ENERGIEFORMEN, Q7_FUNKTIONEN, QE_KURVE, QQ1_SCHWINGUNGEN, QE_STOESSE, Q7_PROZENT, Q10_AEHNLICH, Q10_ENERGIEFORMELN, Q2_ATOM, QE_VEKTOREN];
 
 /* -----------------------------------------------------------------------
    LIVE-QUIZ: QR-Code
@@ -24448,7 +25130,90 @@ var MM10_AEHNLICH = {
   ]
 };
 
-var MM_SAETZE = [MM7_FUNKTIONEN, MM8_VIERECKE, MM10_EXPO, MME_KURVE, MMQ1_VEKTOREN, MM10_ENERGIE, MME_NEWTON, MMQ1_MAGNET, MMQ2_ABI, MMQ2_ATOM, MM8_FLAECHE, MMQ1_EBENEN, MMQ1_SCHWINGUNG, MME_IMPULS, MM7_PROZENT, MM10_AEHNLICH];
+/* E-Phase Mathematik: Punkte im Raum, Orts- und Verschiebungsvektoren, Rechnen,
+   Betrag. Nur Inhalte bis zum Betrag (Januar). Schreibweisen wie im Skript E:
+   Verschiebungsvektor = Ziel minus Start, Achsen x1, x2, x3. */
+/* Schraegbild wie mmQ1Ebene: Achsen mit Strichen, Punkt p mit gestricheltem Weg
+   erst laengs x1, dann x2, dann x3 */
+function mmEPunkt(p){
+  var S = 29, L = [5.1, 5, 4.2], s = "", i, k, q, e, nx = [18, 274, 136], ny = [190, 138, 18], weg = [[0, 0, 0], [p[0], 0, 0], [p[0], p[1], 0], p], d = "";
+  function P(x){ return [+(112 + (x[1] - 0.5 * x[0]) * S).toFixed(1), +(130 + (0.5 * x[0] - x[2]) * S).toFixed(1)]; }
+  function achse(n, w){ var x = [0, 0, 0]; x[n] = w; return P(x); }
+  for(i = 0; i < 3; i++){
+    e = achse(i, L[i]);
+    s += mmPfeil(112, 130, e[0], e[1], MM_DUNKEL, 2);
+    for(k = 1; k < L[i] - 0.6; k++){ q = achse(i, k); s += '<path d="M' + q[0] + " " + q[1] + (i === 1 ? "m0 -4v8" : "m-4 0h8") + '" stroke="var(--fg-1)" stroke-width="2"/>'; }
+    s += mmTxt(nx[i], ny[i], '<tspan font-style="italic">x</tspan><tspan dy="5" font-size="15">' + (i + 1) + '</tspan>', MM_DUNKEL);
+  }
+  weg.forEach(function(x, m){ d += (m ? "L" : "M") + P(x).join(" "); });
+  s += '<path d="' + d + '" fill="none" stroke="' + MM_BLAU + '" stroke-width="3" stroke-dasharray="7 6"/>';
+  q = P(p);
+  return mmBild(s + '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="6.5" fill="' + MM_ROT + '"/>');
+}
+var MME_VEKTOREN = {
+  kurz:"vektorene", fach:"Mathematik", stufe:"E", titel:"Punkte und Vektoren im Raum",
+  unter:"Koordinaten im Raum, Orts- und Verschiebungsvektoren, Rechnen mit Vektoren, Betrag, ohne Taschenrechner",
+  arten:mmArten(MM_ARTEN_MA),
+  paare:[
+    /* Fachbegriffe */
+    {art:"begriff", a:{t:"Begriff", h:"Ortsvektor"}, b:{t:"Bedeutung", h:"führt vom Ursprung zu einem Punkt"},
+      w:"Der Ortsvektor von " + mmE(eM("P(2 | −1 | 5)")) + " ist " + agV(2, "−1", 5) + "."},
+    {art:"begriff", a:{t:"Begriff", h:"Verschiebungs&shy;vektor"}, b:{t:"Bedeutung", h:"führt von einem Punkt zu einem anderen"},
+      w:"Man rechnet Ziel minus Start: " + mmF(agP("AB")) + " = B minus A."},
+    {art:"begriff", a:{t:"Begriff", h:"Gegenvektor"}, b:{t:"Bedeutung", h:"gleich lang, entgegengesetzt gerichtet"},
+      w:"Der Gegenvektor von " + mmF(agP("a")) + " ist " + mmF("−" + agP("a")) + ", zum Beispiel " + mmF(agP("BA") + " = −" + agP("AB")) + "."},
+    {art:"begriff", a:{t:"Begriff", h:"Betrag"}, b:{t:"Bedeutung", h:"Länge eines Vektors"},
+      w:"Man schreibt " + mmF("|" + agP("a") + "|") + " und rechnet mit dem Satz des Pythagoras."},
+    {art:"begriff", a:{t:"Begriff", h:"Einheits&shy;vektor"}, b:{t:"Bedeutung", h:"Vektor mit der Länge 1"},
+      w:"Man erhält ihn, indem man einen Vektor durch seine Länge teilt."},
+
+    /* Darstellungswechsel */
+    {art:"darst", a:{t:"Schrägbild", bild:1, h:mmEPunkt([2, 3, 2])}, b:{t:"Punkt", h:mmE(eM("P(2 | 3 | 2)"))},
+      w:"2 Einheiten schräg nach vorn, 3 nach rechts, 2 nach oben."},
+    {art:"darst", a:{t:"Schrägbild", bild:1, h:mmEPunkt([4, 2, 0])}, b:{t:"Punkt", h:mmE(eM("P(4 | 2 | 0)"))},
+      w:"4 Einheiten schräg nach vorn, 2 nach rechts, nicht nach oben. Der Punkt liegt in der " + agM("x1x2") + "-Ebene."},
+    {art:"darst", a:{t:"Schrägbild", bild:1, h:mmEPunkt([1, 4, 3])}, b:{t:"Punkt", h:mmE(eM("P(1 | 4 | 3)"))},
+      w:"1 Einheit schräg nach vorn, 4 nach rechts, 3 nach oben."},
+    {art:"darst", a:{t:"Punkt", h:mmE(eM("Q(0 | −2 | 5)"))}, b:{t:"Lage", h:"liegt in der " + agM("x2x3") + "-Ebene"},
+      w:"Die " + agM("x1") + "-Koordinate ist 0."},
+    {art:"darst", a:{t:"Punkt", h:mmE(eM("Q(−3 | 0 | 0)"))}, b:{t:"Lage", h:"liegt auf der " + agM("x1") + "-Achse"},
+      w:"Nur die " + agM("x1") + "-Koordinate ist nicht 0."},
+
+    /* Erklaerungen */
+    {art:"erkl", a:{t:"Frage", h:"Warum hat " + mmE(eM("P(3 | 1 | 5)")) + " von der " + agM("x1x2") + "-Ebene den Abstand 5?"}, b:{t:"Antwort", h:"Die " + agM("x3") + "-Koordinate gibt die Höhe über dieser Ebene an."},
+      w:"Der Lotfußpunkt ist " + mmE(eM("(3 | 1 | 0)")) + ", dazwischen liegen 5 Einheiten."},
+    {art:"erkl", a:{t:"Frage", h:"Warum gilt " + mmF(agP("BA") + " = −" + agP("AB")) + "?"}, b:{t:"Antwort", h:"Hin- und Rückweg sind gleich lang, aber entgegen&shy;gesetzt."},
+      w:"Bei " + mmF(agP("BA")) + " sind Start und Ziel vertauscht, alle Vorzeichen kehren sich um."},
+    {art:"erkl", a:{t:"Frage", h:"Warum ist ein Betrag nie negativ?"}, b:{t:"Antwort", h:"Er ist die Wurzel aus einer Summe von Quadraten."},
+      w:"Quadrate sind nie negativ, die Wurzel daraus auch nicht. Ein Betrag ist eine Länge."},
+    {art:"erkl", a:{t:"Frage", h:"Warum ist ABCD ein Parallelogramm, wenn " + mmF(agP("AB") + " = " + agP("DC")) + " gilt?"}, b:{t:"Antwort", h:"Zwei gegenüberliegende Seiten sind gleich lang und parallel."},
+      w:"Gleicher Vektor heißt gleiche Länge und gleiche Richtung."},
+
+    /* Verfahren */
+    {art:"verf", a:{t:"Aufgabe", h:"Vektor von " + mmE(eM("A(1 | 4 | 2)")) + " nach " + mmE(eM("B(3 | 1 | 5)"))}, b:{t:"Rechnung", h:agV("3 − 1", "1 − 4", "5 − 2")},
+      w:"Ziel minus Start. Das ergibt " + agV(2, "−3", 3) + "."},
+    {art:"verf", a:{t:"Aufgabe", h:"Betrag von " + agV(2, "−1", 2)}, b:{t:"Rechnung", h:mmF(mmWurzel("2² + (−1)² + 2²"))},
+      w:"√9 = 3. Der Vektor ist 3 Einheiten lang."},
+    {art:"verf", a:{t:"Aufgabe", h:"Abstand von " + mmE(eM("A(2 | 1 | 0)")) + " und " + mmE(eM("B(4 | 4 | 6)"))}, b:{t:"Rechnung", h:mmF(mmWurzel("2² + 3² + 6²"))},
+      w:"Erst " + mmF(agP("AB")) + " = " + agV(2, 3, 6) + ", dann der Betrag: √49 = 7."},
+    {art:"verf", a:{t:"Aufgabe", h:mmF("3 · " + agP("a") + " − " + agP("b")) + " mit " + mmF(agP("a") + " =") + " " + agV(1, 2, 0) + ", " + mmF(agP("b") + " =") + " " + agV(2, "−1", 4)}, b:{t:"Rechnung", h:agV("3 · 1 − 2", "3 · 2 + 1", "3 · 0 − 4")},
+      w:"Das ergibt " + agV(1, 7, "−4") + "."},
+    {art:"verf", a:{t:"Aufgabe", h:"Mittelpunkt von " + mmE(eM("A(2 | 0 | 4)")) + " und " + mmE(eM("B(6 | 2 | −2)"))}, b:{t:"Rechnung", h:agV("(2 + 6) : 2", "(0 + 2) : 2", "(4 − 2) : 2")},
+      w:"Das ergibt " + mmE(eM("M(4 | 1 | 1)")) + "."},
+
+    /* Fehlersuche */
+    {art:"fehler", a:{t:"Falsche Rechnung", h:mmE(eM("A(1 | 2 | 3)")) + ", " + mmE(eM("B(4 | 0 | 5)")) + "<br>" + mmF(agP("AB") + " =") + " " + agV("−3", 2, "−2")}, b:{t:"Fehler", h:"Start minus Ziel gerechnet"},
+      w:"Richtig ist Ziel minus Start: " + mmF(agP("AB") + " =") + " " + agV(3, "−2", 2) + "."},
+    {art:"fehler", a:{t:"Falsche Rechnung", h:mmF("|") + agV(1, 2, 2) + mmF("| = 1 + 2 + 2 = 5")}, b:{t:"Fehler", h:"Koordinaten nicht quadriert"},
+      w:"Richtig ist " + mmF(mmWurzel("1 + 4 + 4") + " = 3") + "."},
+    {art:"fehler", a:{t:"Falsche Rechnung", h:mmF("−2 · ") + agV(1, "−3", 4) + mmF(" =") + " " + agV("−2", "−6", "−8")}, b:{t:"Fehler", h:"Minus mal minus nicht beachtet"},
+      w:"(−2) · (−3) = 6, richtig ist " + agV("−2", 6, "−8") + "."},
+    {art:"fehler", a:{t:"Falsche Rechnung", h:mmF("|") + agV("−3", 4, 0) + mmF("|") + " = " + mmF(mmWurzel("−9 + 16 + 0") + " = √7")}, b:{t:"Fehler", h:"Quadrat einer negativen Zahl negativ gesetzt"},
+      w:"(−3)² = 9, richtig ist " + mmF(mmWurzel("9 + 16 + 0") + " = 5") + "."}
+  ]
+};
+
+var MM_SAETZE = [MM7_FUNKTIONEN, MM8_VIERECKE, MM10_EXPO, MME_KURVE, MMQ1_VEKTOREN, MM10_ENERGIE, MME_NEWTON, MMQ1_MAGNET, MMQ2_ABI, MMQ2_ATOM, MM8_FLAECHE, MMQ1_EBENEN, MMQ1_SCHWINGUNG, MME_IMPULS, MM7_PROZENT, MM10_AEHNLICH, MME_VEKTOREN];
 
 
 /* -----------------------------------------------------------------------
@@ -26164,8 +26929,259 @@ var DM_7_PROZENT = {
   ]
 };
 
+/* Klasse 10 Physik: Hoehen-, kinetische und Spannenergie an einer Seifenkiste.
+   Notation wie im Skript (E_Pot mit grossem H, E_sp mit D in N/m), g = 10 N/kg,
+   Hoehen ueber dem Ziel. Ohne W = F · s. Formelzeichen ueber dmSw (phM). */
+var DM_10_ENERGIE = {
+  id:"energieformeln10", fach:"Physik", stufe:"10",
+  titel:"Die Seifenkiste",
+  unter:"Höhen-, kinetische und Spannenergie, Energieerhaltung, umstellen, ohne Taschenrechner",
+  kopf:"Seifenkiste mit Fahrerin: "+dmU("40 kg")+", Start "+dmU("5 m")+" über dem Ziel, Reibung vernachlässigt, "+dmU(phM("g = [10 N/kg]")),
+  start:"Seifenkiste<br>"+dmU("40 kg")+"<br>Start "+dmU("5 m")+" hoch",
+  weit:3, streu:0,
+  schritte:[
+    { q:"Wie groß ist die Höhenenergie der Seifenkiste am Start, bezogen auf das Ziel?", k:"Höhen&shy;energie am Start?",
+      e:dmSw("E_Pot", "2000 J"), s:dmU(phM("E_Pot = m · g · H"))+" = 40 kg · 10 N/kg · 5 m = 2000 J",
+      h:"Masse mal Ortsfaktor mal Höhe.",
+      b:[[dmSw("E_Pot", "200 J"), "Der Ortsfaktor fehlt."],
+         [dmSw("E_Pot", "55 J"), "Du hast addiert statt malgenommen."]] },
+    { q:"Wie schnell ist die Seifenkiste im Ziel?", k:"Tempo im Ziel?",
+      e:dmSw("v", "10 m/s"), s:"Die ganze Höhenenergie wird kinetische Energie: "+dmU("½ · 40 kg · v² = 2000 J")+", also "+dmU(phM("v² = [100 m²/s²]"))+" und "+dmU(phM("v = [10 m/s]"))+".",
+      h:"Setze die kinetische Energie gleich der Höhenenergie und stelle nach v um.",
+      b:[[dmSw("v", "100 m/s"), "Am Ende fehlt noch die Wurzel."],
+         [dmSw("v", "50 m/s"), "Erst mal 2 (wegen ½), dann die Wurzel ziehen."]] },
+    { q:"Wie viel sind 10 m/s in km/h?", k:"10 m/s in km/h?",
+      e:dmSw("v", "36 km/h"), s:"10 · 3,6 = 36",
+      h:"Der Umrechnungsfaktor ist 3,6.",
+      b:[[dmSw("v", "2,8 km/h"), "In km/h ist die Zahl größer: mal 3,6."],
+         [dmSw("v", "13,6 km/h"), "Mal 3,6 rechnen, nicht 3,6 addieren."]] },
+    { q:"Wie groß ist die kinetische Energie, wenn die Seifenkiste nur noch 1 m über dem Ziel ist?", k:"In 1 m Höhe: kinetische Energie?",
+      e:dmSw("E_kin", "1600 J"), s:"In 1 m Höhe stecken noch 400 J Höhenenergie: 2000 J − 400 J = 1600 J",
+      h:"Ein Teil der Energie ist noch Höhenenergie.",
+      b:[[dmSw("E_kin", "400 J"), "Das ist die Höhenenergie in 1 m Höhe."],
+         [dmSw("E_kin", "2400 J"), "Die Gesamtenergie bleibt 2000 J."]] },
+    { q:"Eine schwerere Fahrerin startet am selben Ort, zusammen 60 kg. Wie schnell ist sie im Ziel?", k:"60 kg statt 40 kg: Tempo im Ziel?",
+      e:"genauso schnell", s:"Die Masse kürzt sich: "+dmU(phM("½ · v² = g · H"))+". Mehr Masse heißt mehr Energie, aber auch mehr zu beschleunigen.",
+      h:"Schreibe die Energieerhaltung auf. Was passiert mit der Masse?",
+      b:[["schneller", "Mehr Höhenenergie, aber auch mehr kinetische Energie für dasselbe Tempo."],
+         ["langsamer", "Die Masse kürzt sich heraus."]] },
+    { q:"Wie hoch müsste der Start liegen, damit die Seifenkiste im Ziel 20 m/s schnell ist?", k:"Für 20 m/s: Start&shy;höhe?",
+      e:dmSw("H", "20 m"), s:dmU(phM("H = v² : (2 · g)"))+" = 400 : 20 = 20 m. Doppelte Geschwindigkeit braucht vierfache Höhe.",
+      h:"Die Geschwindigkeit steht im Quadrat.",
+      b:[[dmSw("H", "10 m"), "Doppelte Höhe reicht nicht: Die Geschwindigkeit steht im Quadrat."],
+         [dmSw("H", "40 m"), "Das ½ fehlt: durch 2 · g teilen."]] },
+    { q:"Vom Start aus 5 m rollt die Seifenkiste über eine 3,2 m hohe Kuppe. Wie groß ist ihre kinetische Energie oben auf der Kuppe?", k:"Kuppe 3,2 m: kinetische Energie?",
+      e:dmSw("E_kin", "720 J"), s:"Höhenenergie auf der Kuppe: 40 · 10 · 3,2 = 1280 J. Rest: 2000 J − 1280 J = 720 J",
+      h:"Ein Teil der Energie steckt auf der Kuppe in der Höhenenergie.",
+      b:[[dmSw("E_kin", "1280 J"), "Das ist die Höhenenergie auf der Kuppe."],
+         [dmSw("E_kin", "3280 J"), "Die Gesamtenergie bleibt 2000 J, abziehen statt addieren."]] },
+    { q:"Wie schnell ist die Seifenkiste oben auf der Kuppe?", k:"Tempo auf der Kuppe?",
+      e:dmSw("v", "6 m/s"), s:dmU("½ · 40 kg · v² = 720 J")+", also "+dmU(phM("v² = 36"))+" und "+dmU(phM("v = [6 m/s]"))+".",
+      h:"Stelle die kinetische Energie nach v um.",
+      b:[[dmSw("v", "36 m/s"), "Am Ende fehlt noch die Wurzel."],
+         [dmSw("v", "18 m/s"), "Erst mal 2 (wegen ½), dann die Wurzel ziehen."]] },
+    { q:"Hinter der Kuppe rollt sie hinab und einen langen Hang hinauf. Wie hoch über dem Ziel kommt sie höchstens?", k:"Langer Hang: größte Höhe?",
+      e:dmSw("H", "5 m"), s:"Ohne Reibung bleibt die Energie erhalten. Sie kommt wieder auf die Starthöhe.",
+      h:"Wie viel Energie hat sie insgesamt?",
+      b:[[dmSw("H", "8,2 m"), "Die Höhen werden nicht addiert, die Energie bleibt 2000 J."],
+         [dmSw("H", "1,8 m"), "So viel höher als die Kuppe. Gefragt ist die Höhe über dem Ziel."]] },
+    { q:"Am Ende bremst ein Prellbock mit Feder die Seifenkiste (Tempo 10 m/s). Die Feder wird bis zum Stillstand um 0,4 m gestaucht. Wie groß ist ihre Federhärte?", k:"Prellbock: Feder&shy;härte?",
+      e:dmSw("D", "25 000 N/m"), s:"Die ganze Energie steckt in der Feder: "+dmU(phM("D = 2 · E_sp : s²"))+" = 4000 J : 0,16 m² = 25 000 N/m",
+      h:"Spannenergie = 2000 J, nach D umstellen.",
+      b:[[dmSw("D", "12 500 N/m"), "Das ½ fehlt: mal 2."],
+         [dmSw("D", "10 000 N/m"), "Die Stauchung steht im Quadrat."]] },
+    { q:"Wie viel Energie steckt in der Feder, wenn sie erst um 0,2 m gestaucht ist?", k:"Bei 0,2 m: Spann&shy;energie?",
+      e:dmSw("E_sp", "500 J"), s:dmU(phM("E_sp = ½ · D · s²"))+" = ½ · 25 000 · 0,04 = 500 J",
+      h:"Halb so weit gestaucht. Die Stauchung steht im Quadrat.",
+      b:[[dmSw("E_sp", "2500 J"), "Die Stauchung wird quadriert."],
+         [dmSw("E_sp", "1000 J"), "Das ½ fehlt."]] },
+    { q:"Welcher Anteil der Energie steckt bei halber Stauchung in der Feder?", k:"Halbe Stauchung: Anteil?",
+      e:"ein Viertel", s:"500 J von 2000 J. Halbe Stauchung, (½)² = ¼.",
+      h:"Vergleiche 500 J mit 2000 J.",
+      b:[["die Hälfte", "Die Stauchung steht im Quadrat."],
+         ["ein Drittel", "Vergleiche mit der ganzen Energie, nicht mit dem Rest."]] },
+    { q:"Wie weit würde die Feder gestaucht, wenn die Seifenkiste nur aus 1,25 m Höhe käme?", k:"Start in 1,25 m: Stauchung?",
+      e:dmSw("s", "0,2 m"), s:"Ein Viertel der Höhe, also ein Viertel der Energie (500 J). Dazu passt die halbe Stauchung.",
+      h:"Wie viel Energie bringt sie aus 1,25 m mit?",
+      b:[[dmSw("s", "0,1 m"), "Ein Viertel der Energie heißt nicht ein Viertel der Stauchung."],
+         [dmSw("s", "0,04 m"), "Am Ende fehlt noch die Wurzel."]] },
+    { q:"In Wirklichkeit ist die Seifenkiste vom Start aus 5 m im Ziel nur 9 m/s schnell. Wie viel Energie wurde durch Reibung in thermische Energie umgewandelt?", k:"Im Ziel 9 m/s: thermische Energie?",
+      e:dmSw("E_th", "380 J"), s:"Kinetische Energie im Ziel: ½ · 40 · 81 = 1620 J. 2000 J − 1620 J = 380 J",
+      h:"Berechne die kinetische Energie im Ziel und vergleiche mit 2000 J.",
+      b:[[dmSw("E_th", "1620 J"), "Das ist die kinetische Energie im Ziel."],
+         [dmSw("E_th", "1820 J"), "Die Geschwindigkeit wird quadriert."]] }
+  ]
+};
+
+/* Q2 Physik gN: Energieniveaus, Emission und Absorption am Wasserstoffatom.
+   E_n = −13,6 eV · 1/n², h · c ≈ 1240 eV · nm. Formelzeichen ueber dmSw (phM). */
+var DM_Q2_ATOM = {
+  id:"atommodellq2", fach:"Physik", stufe:"Q2",
+  titel:"Das Wasserstoffatom",
+  unter:"Energieniveaus, Emission und Absorption, Photonenenergie und Wellenlänge, Linien zählen, ohne Taschenrechner",
+  kopf:"Wasserstoffatom: "+dmU(phM("E_n = −[13,6 eV] : n²"))+", "+dmU(phM("h · c ≈ [1240 eV · nm]")),
+  start:"Wasser&shy;stoff&shy;atom",
+  weit:2, streu:0,
+  schritte:[
+    { q:"Welche Energie hat das Wasserstoffatom im Zustand "+dmU(phM("n = 2"))+"?", k:"Energie für "+dmU(phM("n = 2"))+"?",
+      e:dmSw("E_2", "−3,40 eV"), s:"−13,6 eV : 2² = −13,6 eV : 4 = −3,40 eV",
+      h:"Durch das Quadrat von n teilen.",
+      b:[[dmSw("E_2", "−6,80 eV"), "Durch n² teilen, nicht durch n."],
+         [dmSw("E_2", "−54,4 eV"), "Durch n² teilen, nicht malnehmen."]] },
+    { q:"Welche Energie hat das Wasserstoffatom im Zustand "+dmU(phM("n = 3"))+"?", k:"Energie für "+dmU(phM("n = 3"))+"?",
+      e:dmSw("E_3", "−1,51 eV"), s:"−13,6 eV : 9 = −1,51 eV",
+      h:"Durch das Quadrat von n teilen.",
+      b:[[dmSw("E_3", "−4,53 eV"), "Durch n² teilen, nicht durch n."],
+         [dmSw("E_3", "−122,4 eV"), "Durch n² teilen, nicht malnehmen."]] },
+    { q:"Das Atom geht von "+dmU(phM("n = 3"))+" nach "+dmU(phM("n = 2"))+" über. Welche Energie hat das ausgesandte Photon?", k:"Photon bei 3 → 2?",
+      e:dmSw("E_Ph", "1,89 eV"), s:"−1,51 eV − (−3,40 eV) = 1,89 eV",
+      h:"Differenz der beiden Energieniveaus.",
+      b:[[dmSw("E_Ph", "4,91 eV"), "Die Energien abziehen, nicht die Beträge addieren."],
+         [dmSw("E_Ph", "1,51 eV"), "Das ist nur der Betrag des oberen Niveaus."]] },
+    { q:"Welche Wellenlänge hat dieses Photon (1,89 eV)?", k:"Wellen&shy;länge bei 1,89 eV?",
+      e:dmSw("λ", "656 nm"), s:"1240 eV · nm : 1,89 eV ≈ 656 nm",
+      h:dmU(phM("λ = h · c : E_Ph")),
+      b:[[dmSw("λ", "2344 nm"), "Durch die Energie teilen, nicht malnehmen."],
+         [dmSw("λ", "0,0015 nm"), "Andersherum teilen: 1240 durch die Energie."]] },
+    { q:"In welchem Bereich liegt Licht mit 656 nm?", k:"656 nm: welche Farbe?",
+      e:"sichtbar, rot", s:"Sichtbares Licht reicht von etwa 380 nm bis 780 nm. 656 nm ist die rote Hα-Linie.",
+      h:"Sichtbares Licht liegt etwa zwischen 380 nm und 780 nm.",
+      b:[["sichtbar, violett", "Violett liegt am kurzwelligen Ende, bei etwa 400 nm."],
+         ["infrarot", "Infrarot beginnt erst oberhalb von etwa 780 nm."]] },
+    { q:"Wie viel Energie braucht man mindestens, um das Elektron aus dem Grundzustand abzulösen?", k:"Ionisierung aus "+dmU(phM("n = 1"))+"?",
+      e:dmSw("E_Ion", "13,6 eV"), s:"Von −13,6 eV bis 0 eV fehlen 13,6 eV.",
+      h:"Das abgelöste Elektron hat die Energie 0 eV.",
+      b:[[dmSw("E_Ion", "−13,6 eV"), "Zugeführte Energie ist positiv."],
+         [dmSw("E_Ion", "0 eV"), "Das ist die Energie danach. Gefragt ist, wie viel fehlt."]] },
+    { q:"Ein Photon mit 12,09 eV trifft ein Wasserstoffatom im Grundzustand. Welcher Zustand wird erreicht?", k:"Photon 12,09 eV: neuer Zustand?",
+      e:dmU(phM("n = 3")), s:"−13,6 eV + 12,09 eV = −1,51 eV, das ist "+dmU(phM("E_3"))+".",
+      h:"Addiere die Photonenenergie zur Energie des Grundzustands.",
+      b:[[dmU(phM("n = 2")), "Dafür würden 10,2 eV reichen. Hier bleiben 1,89 eV übrig."],
+         [dmU(phM("n = 4")), "Dafür wären 12,75 eV nötig."]] },
+    { q:"Viele Atome sind so bis "+dmU(phM("n = 3"))+" angeregt. Wie viele verschiedene Linien senden sie beim Zurückfallen aus?", k:"Bis "+dmU(phM("n = 3"))+": wie viele Linien?",
+      e:"3 Linien", s:"3 → 2, 3 → 1 und 2 → 1",
+      h:"Jedes Paar von Niveaus liefert eine Linie.",
+      b:[["2 Linien", "Der direkte Sprung 3 → 1 kommt dazu."],
+         ["1 Linie", "Das Atom kann auch in zwei Schritten zurückfallen."]] },
+    { q:"Welche Energie hat das Photon beim Übergang von "+dmU(phM("n = 2"))+" nach "+dmU(phM("n = 1"))+"?", k:"Photon bei 2 → 1?",
+      e:dmSw("E_Ph", "10,2 eV"), s:"−3,40 eV − (−13,6 eV) = 10,2 eV",
+      h:"Differenz der beiden Energieniveaus.",
+      b:[[dmSw("E_Ph", "17,0 eV"), "Die Energien abziehen, nicht die Beträge addieren."],
+         [dmSw("E_Ph", "3,40 eV"), "Das ist nur der Betrag des oberen Niveaus."]] },
+    { q:"Welche Wellenlänge hat dieses Photon (10,2 eV)?", k:"Wellen&shy;länge bei 10,2 eV?",
+      e:dmSw("λ", "122 nm"), s:"1240 eV · nm : 10,2 eV ≈ 122 nm. Das ist ultraviolett (Lyman-Serie).",
+      h:dmU(phM("λ = h · c : E_Ph")),
+      b:[[dmSw("λ", "12 648 nm"), "Durch die Energie teilen, nicht malnehmen."],
+         [dmSw("λ", "0,0082 nm"), "Andersherum teilen: 1240 durch die Energie."]] },
+    { q:"Ein Photon mit 11,0 eV trifft ein Wasserstoffatom im Grundzustand. Was passiert?", k:"Photon 11,0 eV auf "+dmU(phM("n = 1"))+"?",
+      e:"keine Absorption", s:"11,0 eV passen zu keinem Übergang (10,2 eV und 12,09 eV schon). Ein Photon wird ganz oder gar nicht absorbiert.",
+      h:"Passt 11,0 eV genau zu einer Energiedifferenz?",
+      b:[["Absorption bis "+dmU(phM("n = 2")), "Ein Photon wird ganz oder gar nicht absorbiert. Hier blieben 0,8 eV übrig."],
+         ["Ionisation", "Dafür wären mindestens 13,6 eV nötig."]] },
+    { q:"Ein Elektron mit 11,0 eV Bewegungsenergie stößt ein Wasserstoffatom im Grundzustand. Was kann passieren?", k:"Elektron 11,0 eV stößt auf "+dmU(phM("n = 1"))+"?",
+      e:dmU(phM("n = 2"))+"<br>Rest 0,8 eV", s:"Ein stoßendes Elektron kann einen Teil seiner Energie abgeben: 11,0 eV − 10,2 eV = 0,8 eV.",
+      h:"Anders als ein Photon kann ein Elektron nur einen Teil seiner Energie abgeben.",
+      b:[[dmU(phM("n = 2"))+"<br>Rest 10,2 eV", "Abgegeben werden die 10,2 eV für den Übergang, übrig bleiben 0,8 eV."],
+         [dmU(phM("n = 2"))+"<br>Rest 0 eV", "Das Elektron gibt nur die 10,2 eV ab, die der Übergang braucht."]] },
+    { q:"Atome sind bis "+dmU(phM("n = 4"))+" angeregt. Wie viele verschiedene Linien können sie aussenden?", k:"Bis "+dmU(phM("n = 4"))+": wie viele Linien?",
+      e:"6 Linien", s:"Je zwei der vier Niveaus: 3 + 2 + 1 = 6",
+      h:"Zähle alle Paare von Niveaus.",
+      b:[["4 Linien", "Nicht die Niveaus zählen, sondern die Paare von Niveaus."],
+         ["10 Linien", "Das gilt bis n = 5."]] },
+    { q:"Welche dieser Linien hat die größte Wellenlänge?", k:"Bis "+dmU(phM("n = 4"))+": größte Wellen&shy;länge?",
+      e:"4 → 3", s:"Kleinste Energiedifferenz: −0,85 eV − (−1,51 eV) = 0,66 eV, also etwa 1880 nm (infrarot).",
+      h:"Große Wellenlänge heißt kleine Photonenenergie.",
+      b:[["4 → 1", "Das ist die größte Energiedifferenz, also die kleinste Wellenlänge."],
+         ["2 → 1", "Der Abstand zwischen n = 1 und n = 2 ist der größte im Schema."]] }
+  ]
+};
+
+/* E-Phase Mathematik: Punkte, Verschiebungsvektoren und Betrag an drei Punkten.
+   Nur Inhalte bis zum Betrag (Januar), der rechte Winkel ueber Pythagoras. */
+var DM_E_AB = agP("AB"), DM_E_BC = agP("BC"), DM_E_AC = agP("AC");
+var DM_E_VEKTOREN = {
+  id:"vektorene", fach:"Mathematik", stufe:"E",
+  titel:"Drei Punkte im Raum",
+  unter:"Koordinatenebenen, Verschiebungsvektor, Betrag, Einheitsvektor, Mittelpunkt, Parallelogramm, ohne Taschenrechner",
+  kopf:"A(1|2|0), B(3|6|4), C(7|4|4)",
+  start:dmU("A(1|2|0)")+"<br>"+dmU("B(3|6|4)")+"<br>"+dmU("C(7|4|4)"),
+  weit:2, streu:0,
+  schritte:[
+    { q:"In welcher Koordinatenebene liegt der Punkt A?", k:"Ebene von A?",
+      e:agM("x1x2")+"-Ebene", s:"Die "+agM("x3")+"-Koordinate von A ist 0.",
+      h:"Welche Koordinate ist 0?",
+      b:[[agM("x1x3")+"-Ebene", "Dort müsste die "+agM("x2")+"-Koordinate 0 sein."],
+         [agM("x2x3")+"-Ebene", "Dort müsste die "+agM("x1")+"-Koordinate 0 sein."]] },
+    { q:"Berechne den Verschiebungsvektor "+DM_E_AB+".", k:"Vektor "+dmU(DM_E_AB+"?"),
+      e:agV(2, 4, 4), s:"Ziel minus Start: 3 − 1 = 2, 6 − 2 = 4, 4 − 0 = 4.",
+      h:"Ziel minus Start.",
+      b:[[agV("−2", "−4", "−4"), "Du hast Start minus Ziel gerechnet."],
+         [agV(4, 8, 4), "Du hast die Koordinaten addiert."]] },
+    { q:"Wie lang ist "+DM_E_AB+"?", k:"Betrag von "+dmU(DM_E_AB+"?"),
+      e:dmN("6"), s:dmN("√(2² + 4² + 4²) = √(4 + 16 + 16) = √36 = 6"),
+      h:"Quadrieren, addieren, Wurzel ziehen.",
+      b:[[dmN("10"), "Du hast die Koordinaten nur addiert. Zuerst quadrieren."],
+         [dmN("36"), "Am Ende fehlt noch die Wurzel."]] },
+    { q:"Welcher Vektor hat dieselbe Richtung wie "+DM_E_AB+" und die Länge 1?", k:"Einheits&shy;vektor zu "+dmU(DM_E_AB+"?"),
+      e:agV("⅓", "⅔", "⅔"), s:"Durch die Länge 6 teilen: 2 : 6 = ⅓, 4 : 6 = ⅔.",
+      h:"Teile durch die Länge.",
+      b:[[agV("−⅓", "−⅔", "−⅔"), "Der Vektor zeigt in die Gegenrichtung."],
+         [agV("⅕", "⅖", "⅖"), "Du hast durch 10 geteilt, die Länge ist aber 6."]] },
+    { q:"Wo liegt der Mittelpunkt M der Strecke AB?", k:"Mittelpunkt von "+dmU("AB")+"?",
+      e:dmU(eM("M(2|4|2)")), s:"Zu A die Hälfte von "+DM_E_AB+" addieren: "+dmU("(1 + 1 | 2 + 2 | 0 + 2)")+".",
+      h:"Von A aus die Hälfte des Weges nach B gehen.",
+      b:[[dmU(eM("M(1|2|2)")), "Das ist nur die Hälfte von "+DM_E_AB+". Der Startpunkt A fehlt."],
+         [dmU(eM("M(4|8|4)")), "Die Summe der Koordinaten muss noch halbiert werden."]] },
+    { q:"Die Strecke AB wird über B hinaus um die Hälfte verlängert. Wo endet sie im Punkt E?", k:"Verlänge&shy;rung: Punkt "+dmU("E")+"?",
+      e:dmU(eM("E(4|8|6)")), s:"Von A aus 1,5 · "+DM_E_AB+" = "+dmU("(3|6|6)")+" gehen: "+dmU("(1 + 3 | 2 + 6 | 0 + 6)")+".",
+      h:"Von A aus 1,5-mal den Vektor "+DM_E_AB+" gehen.",
+      b:[[dmU(eM("E(3|6|6)")), "Das ist nur 1,5 · "+DM_E_AB+". Der Startpunkt A fehlt."],
+         [dmU(eM("E(5|10|8)")), "Du hast 2 · "+DM_E_AB+" statt 1,5 · "+DM_E_AB+" genommen."]] },
+    { q:"Berechne den Verschiebungsvektor "+DM_E_BC+".", k:"Vektor "+dmU(DM_E_BC+"?"),
+      e:agV(4, "−2", 0), s:"Ziel minus Start: 7 − 3 = 4, 4 − 6 = −2, 4 − 4 = 0.",
+      h:"Ziel minus Start.",
+      b:[[agV("−4", 2, 0), "Du hast Start minus Ziel gerechnet."],
+         [agV(10, 10, 8), "Du hast die Koordinaten addiert."]] },
+    { q:"Wie lang ist "+DM_E_BC+"?", k:"Betrag von "+dmU(DM_E_BC+"?"),
+      e:dmN("√20"), s:dmN("√(4² + (−2)² + 0²) = √(16 + 4) = √20"),
+      h:"Quadrieren, addieren, Wurzel ziehen.",
+      b:[[dmN("20"), "Am Ende fehlt noch die Wurzel."],
+         [dmN("2"), "Du hast die Koordinaten nur addiert. Zuerst quadrieren."]] },
+    { q:"Berechne den Verschiebungsvektor "+DM_E_AC+".", k:"Vektor "+dmU(DM_E_AC+"?"),
+      e:agV(6, 2, 4), s:"Ziel minus Start: 7 − 1 = 6, 4 − 2 = 2, 4 − 0 = 4.",
+      h:"Ziel minus Start.",
+      b:[[agV("−6", "−2", "−4"), "Du hast Start minus Ziel gerechnet."],
+         [agV(8, 6, 4), "Du hast die Koordinaten addiert."]] },
+    { q:"Welcher Term ergibt ebenfalls "+DM_E_AC+"?", k:"Anderer Weg für "+dmU(DM_E_AC+"?"),
+      e:dmU(DM_E_AB+" + "+DM_E_BC), s:"Erst von A nach B, dann von B nach C: "+agV(2, 4, 4)+" + "+agV(4, "−2", 0)+" = "+agV(6, 2, 4)+".",
+      h:"Der Weg von A nach C führt auch über B.",
+      b:[[dmU(DM_E_AB+" − "+DM_E_BC), "Der zweite Teilweg wird addiert, nicht abgezogen."],
+         [dmU(DM_E_BC+" − "+DM_E_AB), "Damit kommt man von der Spitze von "+DM_E_AB+" nicht nach C."]] },
+    { q:"Wie lang ist "+DM_E_AC+"?", k:"Betrag von "+dmU(DM_E_AC+"?"),
+      e:dmN("√56"), s:dmN("√(6² + 2² + 4²) = √(36 + 4 + 16) = √56"),
+      h:"Quadrieren, addieren, Wurzel ziehen.",
+      b:[[dmN("12"), "Du hast die Koordinaten nur addiert. Zuerst quadrieren."],
+         [dmN("56"), "Am Ende fehlt noch die Wurzel."]] },
+    { q:"Hat das Dreieck ABC einen rechten Winkel? Prüfe mit dem Satz des Pythagoras.", k:"Rechter Winkel im Dreieck "+dmU("ABC")+"?",
+      e:"ja, bei B", s:dmN("6² + (√20)² = 36 + 20 = 56 = (√56)²")+". Die längste Seite AC liegt B gegenüber.",
+      h:"Vergleiche die Quadrate der drei Seitenlängen.",
+      b:[["ja, bei A", "Der rechte Winkel liegt der längsten Seite gegenüber."],
+         ["ja, bei C", "Der rechte Winkel liegt der längsten Seite gegenüber."]] },
+    { q:"ABCD soll ein Parallelogramm sein. Wo liegt D?", k:"Parallelo&shy;gramm "+dmU("ABCD")+": Punkt D?",
+      e:dmU(eM("D(5|0|0)")), s:"Von A aus um "+DM_E_BC+" verschieben: "+dmU("(1 + 4 | 2 − 2 | 0 + 0)")+".",
+      h:"Die Seite AD ist so lang und so gerichtet wie BC.",
+      b:[[dmU(eM("D(−3|4|0)")), "Du hast "+DM_E_BC+" abgezogen statt addiert."],
+         [dmU(eM("D(9|8|8)")), "Das wäre das Parallelogramm ABDC: Dann liegt D gegenüber von A."]] },
+    { q:"Berechne den Verschiebungsvektor "+agP("BD")+".", k:"Vektor "+dmU(agP("BD")+"?"),
+      e:agV(2, "−6", "−4"), s:"Ziel minus Start: 5 − 3 = 2, 0 − 6 = −6, 0 − 4 = −4.",
+      h:"Ziel minus Start.",
+      b:[[agV("−2", 6, 4), "Du hast Start minus Ziel gerechnet."],
+         [agV(2, 6, 4), "Prüfe die Vorzeichen: 0 − 6 und 0 − 4 sind negativ."]] }
+  ]
+};
+
 var DM_SAETZE = [DM_E_KURVE, DM_E_KETTE,
-  DM_7_DREISATZ, DM_8_WINKEL, DM_10_ABKUEHLUNG, DM_Q1_VEKTOREN, DM_10_STROM, DM_E_KAPSEL, DM_Q1_SPULE, DM_Q2_ELEKTRON, DM_8_FLAECHE, DM_Q1_EBENEN, DM_Q1_FEDER, DM_E_KISTE, DM_7_PROZENT];
+  DM_7_DREISATZ, DM_8_WINKEL, DM_10_ABKUEHLUNG, DM_Q1_VEKTOREN, DM_10_STROM, DM_E_KAPSEL, DM_Q1_SPULE, DM_Q2_ELEKTRON, DM_8_FLAECHE, DM_Q1_EBENEN, DM_Q1_FEDER, DM_E_KISTE, DM_7_PROZENT, DM_10_ENERGIE, DM_Q2_ATOM, DM_E_VEKTOREN];
 
 /* -----------------------------------------------------------------------
    MATHE-DOMINO: Zustand und Brett
@@ -28925,7 +29941,538 @@ var SR10_AEHNLICH = {
   ]
 };
 
-var SR_SAETZE = [SRE_ABLEITEN, SR7_FUNKTIONEN, SR8_TERME, SR10_EXPONENTIAL, SRQ1_VEKTOREN, SR10_STROM, SRE_KRAEFTE, SRQ1_MAGNETFELD, SRQ2_ABITUR, SR8_FLAECHE, SRQ1_EBENEN, SRQ1_SCHWINGUNGEN, SRE_STOESSE, SR10_ENERGIE, SR7_PROZENT, SR10_AEHNLICH];
+/* ---- Klasse 10 Physik: Hoehen-, kinetische und Spannenergie mit Formeln ----
+   Notation wie im Skript Energie: E_Pot = m · g · H (grosses H), E_kin = ½ · m · v²,
+   E_sp = ½ · D · s² mit D in N/m, Ortsfaktor g = 10 N/kg. Ohne W = F · s (in 10a/10c
+   nicht eingefuehrt). Eigener Satz neben dem Turniersatz energie10 (ohne Formeln).
+   Alle Bereiche sind feste Listen mit Schwierigkeit t, damit der Satz im Turnier
+   laeuft. Rechenaufgaben stehen als Zahlentabellen [t, ...]; srEnFest baut daraus
+   beim Laden die Aufgaben, die falschen Antworten waehlt srWerte. pr behaelt die
+   Zahlen fuer die Nachrechnung. Thermische Energie ist der letzte Bereich und
+   nicht vorgewaehlt (ab Februar). */
+function srEnJ(x){ return srE(x, "J"); }
+function srEnFest(fn, liste){
+  return liste.map(function(p, i){
+    var a = null, k;
+    for(k = 0; k < 4 && !a; k++) a = fn((i + k) % 4, p);
+    if(a){ a.t = p[0]; a.pr = p; }
+    return a;
+  }).filter(function(a){ return a; });
+}
+/* [t, Frage, richtig, drei falsche, Begruendung] */
+function srEnListe(auftrag, liste){ return liste.map(function(x){ return { t:x[0], auftrag:auftrag, q:x[1], a:x.slice(2, 6), s:x[6] }; }); }
+/* [t, Groesse, was sich aendert, Exponent, Faktor (negativ: verkleinert), Begruendung] */
+function srJeFest(liste){
+  return liste.map(function(x){
+    var e = x[3], k = Math.abs(x[4]), v = x[4] < 0 ? -1 : 1, g = e === 2 ? k * k : k, h = e === 2 ? k : (k === 2 ? 4 : 2);
+    return { t:x[0], auftrag:"Alles andere bleibt gleich", q:x[2] + " wird " + SR_WIRD[v * k] + ". " + x[1] + " ist dann …",
+      a:e ? [SR_MAL[v * g], SR_MAL[-v * g], SR_MAL[v * h], SR_MAL[-v * h]] : ["gleich groß", SR_MAL[g], SR_MAL[-g], SR_MAL[h]], w:["", x[5], x[5], x[5]], s:x[5] };
+  });
+}
+var SR10F_G = "g = 10 N/kg";
+
+/* [t, m in kg, H in m, Angabe: 0 kg und m, 1 Masse in g, 2 Hoehe in cm] */
+function srEnPot(t, p){
+  var m = p[1], H = p[2], u = p[3] || 0, r = 10 * m * H;
+  return srWerte(t, { auftrag:"Höhenenergie, " + SR10F_G, q:srG("m", u === 1 ? srE(1000 * m, "g") : srE(m, "kg")) + srGes(srG("H", u === 2 ? srE(100 * H, "cm") : srE(H, "m"))) + srGes(srG("E_Pot", "?")),
+    r:r, st:3, text:srEnJ, s:(u === 1 ? srE(1000 * m, "g") + " = " + srE(m, "kg") + ", " : u === 2 ? srE(100 * H, "cm") + " = " + srE(H, "m") + ", " : "") + srD(m) + " · 10 · " + srD(H) + " = " + srEnJ(r),
+    falsch:[[m * H, "Noch mit g = 10 N/kg malnehmen."], [5 * m * H, "Bei der Höhenenergie gibt es kein ½."], [10 * m + H, "Malnehmen, nicht addieren."], [m * H / 10, "Mit g malnehmen, nicht durch g teilen."],
+      [u === 1 ? 1000 * r : 10 * r, u === 1 ? "Erst Gramm in Kilogramm umrechnen." : "Das Komma ist verrutscht."], [u === 2 ? 100 * r : r / 10, u === 2 ? "Erst Zentimeter in Meter umrechnen." : "Das Komma ist verrutscht."], [2 * r], [r / 2]] });
+}
+/* [t, m in kg, H in m, gesucht: 0 Hoehe, 1 Masse] */
+function srEnPotUm(t, p){
+  var m = p[1], H = p[2], h = !p[3], E = 10 * m * H, r = h ? H : m, x = h ? m : H, e = h ? "m" : "kg";
+  return srWerte(t, { auftrag:"Höhenenergie umstellen, " + SR10F_G, q:srG("E_Pot", srEnJ(E)) + srGes(h ? srG("m", srE(m, "kg")) : srG("H", srE(H, "m"))) + srGes(srG(h ? "H" : "m", "?")),
+    r:r, st:3, text:function(v){ return srE(v, e); }, s:srD(E) + " : (" + (h ? srD(m) + " · 10" : "10 · " + srD(H)) + ") = " + srE(r, e),
+    falsch:[[E / x, "Auch durch g = 10 N/kg teilen."], [10 * x / E, "Andersherum teilen: Energie durch " + (h ? "(m · g)." : "(g · H).")], [E * x / 10, "Durch " + (h ? "die Masse" : "die Höhe") + " teilen, nicht malnehmen."],
+      [E / 10, "Auch durch " + (h ? "die Masse" : "die Höhe") + " teilen."], [10 * r], [r / 10], [2 * r], [r / 2]] });
+}
+/* [t, m in kg, v in m/s, 1: v in km/h angeben] */
+function srEnKin(t, p){
+  var m = p[1], v = p[2], k = p[3], r = m * v * v / 2;
+  return srWerte(t, { auftrag:"Kinetische Energie", q:srG("m", srE(m, "kg")) + srGes(srG("v", k ? srE(3.6 * v, "km/h") : srE(v, "m/s"))) + srGes(srG("E_kin", "?")),
+    r:r, st:3, text:srEnJ, s:(k ? srE(3.6 * v, "km/h") + " = " + srE(v, "m/s") + ", " : "") + "½ · " + srD(m) + " · " + srD(v) + "² = " + srEnJ(r),
+    falsch:[[m * v * v, "Das ½ fehlt."], [m * v / 2, "Die Geschwindigkeit wird quadriert."], [m * m * v * v / 2, "Nur die Geschwindigkeit wird quadriert."], [m * v * v / 4, "Nur v wird quadriert, nicht das ½."],
+      [k ? 6.48 * m * v * v : m * v, k ? "Erst km/h in m/s umrechnen: durch 3,6." : "v² heißt v · v, nicht 2 · v."], [r / 2], [3 * r]] });
+}
+/* [t, m in kg, v in m/s, gesucht: 0 Geschwindigkeit, 1 Masse] */
+function srEnKinUm(t, p){
+  var m = p[1], v = p[2], g = !p[3], E = m * v * v / 2, r = g ? v : m, e = g ? "m/s" : "kg";
+  return srWerte(t, { auftrag:"Kinetische Energie umstellen", q:srG("E_kin", srEnJ(E)) + srGes(g ? srG("m", srE(m, "kg")) : srG("v", srE(v, "m/s"))) + srGes(srG(g ? "v" : "m", "?")),
+    r:r, st:2, text:function(x){ return srE(x, e); }, s:g ? "√(2 · " + srD(E) + " : " + srD(m) + ") = √" + srD(2 * E / m) + " = " + srE(v, e) : "2 · " + srD(E) + " : " + srD(v) + "² = " + srE(m, e),
+    falsch:g ? [[2 * E / m, "Am Ende noch die Wurzel ziehen."], [Math.sqrt(E / m), "Das ½ nicht vergessen: erst mal 2."], [E / m, "Mal 2 und dann die Wurzel ziehen."], [v / 2, "Mal 2, nicht durch 2."], [v + 1], [v + 2], [v - 1], [v - 2], [2 * v]] :
+      [[E / (v * v), "Das ½ nicht vergessen: mal 2."], [2 * E / v, "Die Geschwindigkeit steht im Quadrat."], [E / (2 * v * v), "Mal 2, nicht durch 2."], [m * v, "Durch v² teilen."], [2 * m], [10 * m], [m / 10]] });
+}
+/* [t, D in N/m, s in m, 1: s in cm angeben] */
+function srEnSp(t, p){
+  var D = p[1], s = p[2], cm = p[3], r = D * s * s / 2;
+  return srWerte(t, { auftrag:"Spannenergie einer Feder", q:srG("D", srE(D, "N/m")) + srGes(srG("s", cm ? srE(100 * s, "cm") : srE(s, "m"))) + srGes(srG("E_sp", "?")),
+    r:r, st:4, text:srEnJ, s:(cm ? srE(100 * s, "cm") + " = " + srE(s, "m") + ", " : "") + "½ · " + srD(D) + " · " + srD(s) + "² = " + srEnJ(r),
+    falsch:[[D * s * s, "Das ½ fehlt."], [D * s / 2, "Die Auslenkung wird quadriert."], [cm ? 10000 * r : 100 * r, cm ? "Erst Zentimeter in Meter umrechnen." : "Das Komma ist verrutscht."],
+      [cm ? 100 * r : r / 100, cm ? "1 cm = 0,01 m, nicht 0,1 m." : "Das Komma ist verrutscht."], [D * s, "Das ½ und das Quadrat fehlen."], [10 * r], [r / 10]] });
+}
+/* [t, D in N/m, s in m, gesucht: 0 Federhaerte, 1 Auslenkung] */
+function srEnSpUm(t, p){
+  var D = p[1], s = p[2], E = D * s * s / 2;
+  if(!p[3]) return srWerte(t, { auftrag:"Spannenergie umstellen", q:srG("E_sp", srEnJ(E)) + srGes(srG("s", srE(s, "m"))) + srGes(srG("D", "?")), r:D, st:1, text:function(x){ return srE(x, "N/m"); },
+    s:"2 · " + srD(E) + " : " + srD(s) + "² = " + srE(D, "N/m"), falsch:[[E / (s * s), "Das ½ nicht vergessen: mal 2."], [2 * E / s, "Die Auslenkung steht im Quadrat."], [E / (2 * s * s), "Mal 2, nicht durch 2."],
+      [2 * E * s * s, "Durch s² teilen, nicht malnehmen."], [2 * D], [10 * D], [D / 10]] });
+  return srWerte(t, { auftrag:"Spannenergie umstellen", q:srG("E_sp", srEnJ(E)) + srGes(srG("D", srE(D, "N/m"))) + srGes(srG("s", "?")), r:s, st:3, text:function(x){ return srE(x, "m"); },
+    s:"√(2 · " + srD(E) + " : " + srD(D) + ") = √" + srD(2 * E / D) + " = " + srE(s, "m"), falsch:[[2 * E / D, "Am Ende noch die Wurzel ziehen."], [10 * s, "Das Komma ist verrutscht."], [s / 10, "Das Komma ist verrutscht."], [2 * s], [s / 2], [3 * s]] });
+}
+/* [t, H in m, 0: Fall aus H, 1: senkrechter Wurf, gesucht H] */
+function srEnFall(t, p){
+  var H = p[1], v = Math.sqrt(20 * H), V = function(x){ return srE(x, "m/s"); }, M = function(x){ return srE(x, "m"); };
+  if(!p[2]) return srWerte(t, { auftrag:"Energieerhaltung ohne Reibung, " + SR10F_G, q:"Ein Stein fällt aus " + srE(H, "m") + " Höhe. Wie schnell ist er unten?", r:v, st:1, text:V,
+    s:"½ · m · v² = m · g · H, also v² = 20 · " + srD(H) + " = " + srD(20 * H) + ", v = " + V(v), falsch:[[20 * H, "Noch die Wurzel ziehen."], [10 * H, "Aus ½ · v² = g · H folgt v² = 2 · g · H."],
+      [Math.sqrt(10 * H), "Das ½ nicht vergessen: v² = 2 · g · H."], [2 * v], [v / 2], [v + 5], [v - 5], [v + 10]] });
+  return srWerte(t, { auftrag:"Energieerhaltung ohne Reibung, " + SR10F_G, q:"Ein Ball wird mit " + V(v) + " senkrecht hochgeworfen. Wie hoch steigt er?", r:H, st:2, text:M,
+    s:"m · g · H = ½ · m · v², also H = " + srD(v) + "² : 20 = " + M(H), falsch:[[v * v / 10, "Das ½ nicht vergessen: H = v² : (2 · g)."], [v * v / 2, "Noch durch g = 10 N/kg teilen."], [v / 20, "Die Geschwindigkeit steht im Quadrat."],
+      [2 * H], [H / 2], [10 * H], [H / 10]] });
+}
+/* [t, D in N/m, s in m, m in kg]: Federstarter schiesst senkrecht hoch */
+function srEnFeder(t, p){
+  var D = p[1], s = p[2], m = p[3], E = D * s * s / 2, r = E / (10 * m);
+  return srWerte(t, { auftrag:"Feder schießt Kugel senkrecht hoch, ohne Reibung, " + SR10F_G, q:srG("D", srE(D, "N/m")) + srGes(srG("s", srE(100 * s, "cm"))) + srGes(srG("m", srE(1000 * m, "g"))) + srGes(srG("H", "?")),
+    r:r, st:2, text:function(x){ return srE(x, "m"); }, s:"½ · " + srD(D) + " · " + srD(s) + "² = " + srEnJ(E) + ", dann " + srD(E) + " : (" + srD(m) + " · 10) = " + srE(r, "m"),
+    falsch:[[E / m, "Auch durch g = 10 N/kg teilen."], [2 * r, "Das ½ der Spannenergie fehlt."], [r / 2], [10 * r, "Das Komma ist verrutscht."], [r / 10, "Das Komma ist verrutscht."], [3 * r]] });
+}
+/* [t, m in kg, c, Anfangs- und Endtemperatur in °C, Stoff] */
+function srEnWaerme(t, p){
+  var m = p[1], c = p[2], a = p[3], b = p[4], d = b - a, r = m * c * d / 1000;
+  return srWerte(t, { auftrag:p[5] + ", " + phM("c = [" + srD(c) + " J/(kg · K)]"), q:srE(m, "kg") + " von " + srE(a, "°C") + " auf " + srE(b, "°C") + " erwärmen" + srGes(srG("Q", "?")),
+    r:r, st:2, text:function(x){ return srE(x, "kJ"); }, s:srD(m) + " · " + srD(c) + " · " + d + " = " + srE(m * c * d, "J") + " = " + srE(r, "kJ"),
+    falsch:[[m * c * b / 1000, "Nur die Temperaturänderung zählt."], [c * d / 1000, "Noch mit der Masse malnehmen."], [m * c * (a + b) / 1000, "Die Temperaturen abziehen, nicht addieren."],
+      [10 * r, "Das Komma ist verrutscht."], [r / 10, "Das Komma ist verrutscht."], [2 * r], [r / 2]] });
+}
+
+var SR10F_POT = srEnFest(srEnPot, [
+  [1, 2, 5], [1, 3, 10], [1, 4, 2], [1, 5, 3], [1, 10, 2], [1, 1, 20], [1, 6, 5], [1, 20, 3],
+  [2, 0.5, 4], [2, 1.5, 2], [2, 60, 3], [2, 80, 10], [2, 0.2, 5, 1], [2, 0.5, 3, 1], [2, 2, 0.5, 2], [2, 4, 0.8, 2],
+  [3, 0.05, 2, 1], [3, 0.25, 1.2, 1], [3, 70, 2.5], [3, 0.3, 0.4, 2], [3, 1.2, 0.25, 2], [3, 0.8, 1.5, 1]
+]).concat(srJeFest([
+  [1, "Die Höhenenergie", "Die Masse", 1, 2, "Die Höhenenergie ist proportional zur Masse."],
+  [1, "Die Höhenenergie", "Die Höhe", 1, 3, "Die Höhenenergie ist proportional zur Höhe."],
+  [2, "Die Höhenenergie", "Die Höhe", 1, -2, "Die Höhenenergie ist proportional zur Höhe."],
+  [2, "Die Höhenenergie", "Die Masse", 1, -4, "Die Höhenenergie ist proportional zur Masse."]
+])).concat(srEnListe("Höhenenergie", [
+  [2, "Kiste A: 2 kg auf 6 m. Kiste B: 4 kg auf 3 m. Welche hat mehr Höhenenergie?", "beide gleich viel", "Kiste A", "Kiste B", "keine von beiden", "2 · 10 · 6 = 4 · 10 · 3 = 120 J"],
+  [2, "Dieselbe Kiste wird einmal über die Treppe und einmal mit dem Aufzug in den 3. Stock gebracht. Höhenenergie oben?", "gleich groß", "über die Treppe größer", "mit dem Aufzug größer", "hängt von der Zeit ab", "Nur Masse und Höhe zählen, nicht der Weg."],
+  [1, "Wovon hängt die Höhenenergie nicht ab?", "von der Geschwindigkeit", "von der Masse", "von der Höhe", "vom Ortsfaktor", phM("E_Pot = m · g · H")],
+  [3, "Auf dem Mond ist g etwa ein Sechstel so groß. Dieselbe Kiste, gleiche Höhe: Die Höhenenergie ist …", "ein Sechstel so groß", "gleich groß", "sechsmal so groß", "null", "Die Höhenenergie ist proportional zu g."]
+]));
+var SR10F_POTUM = srEnFest(srEnPotUm, [
+  [1, 2, 5, 0], [1, 5, 4, 0], [1, 10, 3, 0], [1, 4, 5, 1], [1, 2, 10, 1], [1, 3, 2, 1],
+  [2, 0.5, 6, 0], [2, 1.5, 4, 0], [2, 60, 3, 0], [2, 8, 0.5, 1], [2, 25, 4, 1], [2, 0.2, 5, 1], [2, 70, 20, 0], [2, 80, 2, 1],
+  [3, 0.4, 2.5, 0], [3, 0.25, 8, 0], [3, 1.2, 1.5, 1], [3, 0.05, 6, 1], [3, 0.8, 0.25, 0], [3, 2.5, 1.2, 1]
+]);
+var SR10F_KIN = srEnFest(srEnKin, [
+  [1, 2, 3], [1, 4, 5], [1, 10, 2], [1, 6, 2], [1, 2, 10], [1, 8, 3], [1, 1, 4], [1, 20, 1],
+  [2, 50, 4], [2, 80, 5], [2, 0.5, 6], [2, 60, 10], [2, 0.2, 10], [2, 1000, 20], [2, 2, 0.5], [2, 400, 3],
+  [3, 2, 10, 1], [3, 80, 5, 1], [3, 1000, 15, 1], [3, 60, 2, 1], [3, 0.4, 20, 1], [3, 1200, 30, 1]
+]).concat(srJeFest([
+  [1, "Die kinetische Energie", "Die Masse", 1, 2, "Die kinetische Energie ist proportional zur Masse."],
+  [2, "Die kinetische Energie", "Die Geschwindigkeit", 2, 2, "Die Geschwindigkeit steht im Quadrat."],
+  [3, "Die kinetische Energie", "Die Geschwindigkeit", 2, 3, "Die Geschwindigkeit steht im Quadrat."],
+  [2, "Die kinetische Energie", "Die Geschwindigkeit", 2, -2, "Die Geschwindigkeit steht im Quadrat."],
+  [2, "Die kinetische Energie", "Die Masse", 1, -3, "Die kinetische Energie ist proportional zur Masse."]
+])).concat(srEnListe("Kinetische Energie", [
+  [2, "Ein Rad fährt erst 2 m/s, dann 6 m/s. Wie ändert sich die kinetische Energie?", "neunmal so groß", "dreimal so groß", "sechsmal so groß", "viermal so groß", "Dreifache Geschwindigkeit, 3² = 9"],
+  [1, "Ein Auto steht still. Seine kinetische Energie ist …", "null", "so groß wie seine Masse", "so groß wie seine Höhenenergie", "negativ", "Ohne Geschwindigkeit keine kinetische Energie."],
+  [2, "Lkw (10 t) und Auto (1 t) fahren gleich schnell. Der Lkw hat …", "zehnmal so viel kinetische Energie", "gleich viel kinetische Energie", "hundertmal so viel kinetische Energie", "dreimal so viel kinetische Energie", "Die kinetische Energie ist proportional zur Masse."],
+  [3, "Auto A: 1 t mit 20 m/s. Auto B: 2 t mit 10 m/s. Welches hat mehr kinetische Energie?", "Auto A", "Auto B", "beide gleich viel", "keins von beiden", "A: ½ · 1000 · 400 = 200 000 J, B: ½ · 2000 · 100 = 100 000 J"]
+]));
+var SR10F_KINUM = srEnFest(srEnKinUm, [
+  [1, 2, 5, 0], [1, 2, 4, 0], [1, 4, 3, 0], [1, 8, 5, 0], [1, 2, 3, 1], [1, 4, 2, 1],
+  [2, 10, 4, 0], [2, 50, 6, 0], [2, 0.5, 10, 0], [2, 60, 5, 1], [2, 80, 10, 1], [2, 20, 8, 0], [2, 0.2, 20, 1], [2, 1000, 20, 1],
+  [3, 0.4, 15, 0], [3, 1200, 25, 0], [3, 0.05, 40, 0], [3, 75, 6, 1], [3, 0.6, 30, 1], [3, 2.5, 12, 0]
+]);
+var SR10F_SPANN = srEnFest(srEnSp, [
+  [1, 200, 0.1], [1, 100, 1], [1, 400, 0.5], [1, 50, 2], [1, 800, 0.1], [1, 1000, 0.2],
+  [2, 200, 0.1, 1], [2, 400, 0.05, 1], [2, 1000, 0.1, 1], [2, 800, 0.05, 1], [2, 50, 0.2, 1], [2, 600, 0.1, 1],
+  [3, 300, 0.04, 1], [3, 40, 0.3, 1], [3, 2000, 0.03, 1], [3, 500, 0.02, 1]
+]).concat(srEnFest(srEnSpUm, [
+  [2, 400, 0.1, 0], [2, 200, 0.2, 0], [2, 1000, 0.1, 0], [3, 800, 0.05, 0],
+  [2, 200, 0.1, 1], [2, 800, 0.2, 1], [3, 400, 0.05, 1], [3, 50, 0.4, 1]
+])).concat(srJeFest([
+  [1, "Die Spannenergie", "Die Federhärte D", 1, 2, "Die Spannenergie ist proportional zur Federhärte."],
+  [2, "Die Spannenergie", "Die Auslenkung", 2, 2, "Die Auslenkung steht im Quadrat."],
+  [3, "Die Spannenergie", "Die Auslenkung", 2, -3, "Die Auslenkung steht im Quadrat."],
+  [2, "Die Spannenergie", "Die Federhärte D", 1, -2, "Die Spannenergie ist proportional zur Federhärte."]
+])).concat(srEnListe("Spannenergie", [
+  [1, "In welcher Einheit gibt man die Federhärte D an?", "N/m", "N/kg", "J", "m/N", "Kraft pro Meter Auslenkung, also Newton durch Meter."],
+  [2, "Was ist die Auslenkung s einer Feder?", "Längenänderung gegenüber der Ruhelänge", "Länge der gedehnten Feder", "Länge der Feder in Ruhe", "Weg der Kugel nach dem Abschuss", "s misst, wie weit die Feder gedehnt oder gestaucht ist."],
+  [2, "Eine Feder wird zuerst gedehnt, dann gleich weit gestaucht. Die Spannenergie ist beide Male …", "gleich groß", "beim Dehnen größer", "beim Stauchen größer", "beim Stauchen negativ", "s steht im Quadrat, das Vorzeichen spielt keine Rolle."]
+]));
+var SR10F_ERHALT = srEnFest(srEnFall, [
+  [1, 5, 0], [1, 20, 0], [2, 45, 0], [2, 1.25, 0], [2, 0.8, 0], [3, 1.8, 0], [3, 3.2, 0], [3, 0.2, 0],
+  [1, 5, 1], [2, 20, 1], [2, 0.8, 1], [2, 1.8, 1], [3, 45, 1], [3, 3.2, 1]
+]).concat(srEnFest(srEnFeder, [
+  [2, 400, 0.1, 0.1], [2, 200, 0.2, 0.1], [3, 1000, 0.1, 0.5], [3, 800, 0.05, 0.05], [3, 100, 0.2, 0.04]
+])).concat(srEnListe("Energieerhaltung ohne Reibung", [
+  [1, "Ein Ball hat oben 60 J Höhenenergie und fällt. Wie groß ist seine kinetische Energie kurz vor dem Boden?", "60 J", "30 J", "0 J", "120 J", "Die Höhenenergie wird vollständig in kinetische Energie umgewandelt."],
+  [2, "Ein Ball fällt aus 8 m Höhe (Höhenenergie oben 80 J). Wie groß ist seine kinetische Energie in 2 m Höhe?", "60 J", "20 J", "80 J", "40 J", "Er hat 6 m verloren: 80 J − 20 J = 60 J"],
+  [2, "Kind (25 kg) und Erwachsener (75 kg) rutschen dieselbe reibungsfreie Rutsche hinab. Wer ist unten schneller?", "beide gleich schnell", "der Erwachsene", "das Kind", "hängt von der Masse ab", "Die Masse kürzt sich: ½ · v² = g · H."],
+  [2, "Ein Pendel startet in 20 cm Höhe ohne Schwung. Wie hoch kommt es ohne Reibung auf der anderen Seite?", "20 cm", "10 cm", "40 cm", "0 cm", "Die Energie bleibt erhalten, oben ist sie wieder ganz Höhenenergie."],
+  [3, "Ein Ball fällt aus 2 m auf den Boden und springt nur 1,5 m hoch. Wo ist ein Teil der Energie geblieben?", "thermische Energie", "vernichtet", "in der Höhenenergie", "im Ortsfaktor", "Beim Aufprall wird ein Teil in thermische Energie umgewandelt. Energie geht nicht verloren."],
+  [3, "Ein Wagen rollt reibungsfrei aus 5 m Höhe einen Hügel hinab und dann auf einen 3 m hohen Hügel. Kommt er hinauf?", "ja, mit Restgeschwindigkeit", "nein, er bleibt davor stehen", "genau bis oben, dort steht er", "nur mit Anschieben", "Oben auf 3 m hat er noch die Energie von 2 m Höhe als kinetische Energie."],
+  [1, "Welcher Satz beschreibt die Energieerhaltung?", "Energie wird nur umgewandelt.", "Energie wird verbraucht.", "Energie entsteht beim Bewegen.", "Energie verschwindet durch Reibung.", "Energie kann weder erzeugt noch vernichtet werden."]
+]));
+var SR10F_THERM = srEnFest(srEnWaerme, [
+  [1, 1, 4200, 20, 30, "Wasser"], [2, 2, 4200, 15, 25, "Wasser"], [2, 2, 900, 20, 30, "Aluminium"], [2, 4, 450, 20, 30, "Eisen"],
+  [3, 0.5, 4200, 20, 60, "Wasser"], [3, 3, 900, 10, 30, "Aluminium"], [3, 2, 2000, 20, 50, "Öl"], [3, 5, 800, 10, 20, "Sand"]
+]).concat(srEnListe("Thermische Energie", [
+  [1, "20 °C sind in Kelvin …", "293,15 K", "253,15 K", "−253,15 K", "20 K", "T in K = T in °C + 273,15"],
+  [2, "−10 °C sind in Kelvin …", "263,15 K", "283,15 K", "−263,15 K", "−10 K", "−10 + 273,15 = 263,15"],
+  [2, "373,15 K sind in °C …", "100 °C", "646,3 °C", "273,15 °C", "−100 °C", "373,15 − 273,15 = 100"],
+  [2, "Eine Temperaturdifferenz von 10 °C entspricht in Kelvin …", "10 K", "283,15 K", "263,15 K", "−263,15 K", "Ein Grad Celsius ist so groß wie ein Kelvin."],
+  [1, "Was passiert im Teilchenmodell, wenn ein Stoff wärmer wird?", "Die Teilchen bewegen sich schneller.", "Die Teilchen werden größer.", "Die Teilchen werden schwerer.", "Die Teilchen werden mehr.", "Die Temperatur ist ein Maß für die Bewegung der Teilchen."],
+  [2, "1 kg Wasser mit 20 °C und 1 kg Wasser mit 60 °C werden gemischt. Mischungstemperatur?", "40 °C", "80 °C", "60 °C", "20 °C", "Gleiche Massen: Mittelwert der Temperaturen."],
+  [3, "3 kg Wasser mit 20 °C und 1 kg Wasser mit 60 °C werden gemischt. Mischungstemperatur?", "30 °C", "40 °C", "80 °C", "50 °C", "(3 · 20 + 1 · 60) : 4 = 120 : 4 = 30"],
+  [3, "2 kg Wasser mit 10 °C und 2 kg Wasser mit 50 °C werden gemischt. Mischungstemperatur?", "30 °C", "60 °C", "40 °C", "20 °C", "Gleiche Massen: (10 + 50) : 2 = 30"],
+  [2, "Eis schmilzt. Dabei wird dem Eis Energie …", "zugeführt", "entzogen", "weder zugeführt noch entzogen", "vernichtet", "Die Teilchen brauchen Energie, um sich aus dem festen Verband zu lösen."],
+  [2, "Wasserdampf kondensiert an einer kalten Scheibe. Dabei gibt er Energie …", "an die Scheibe ab", "von der Scheibe auf", "gar nicht ab", "nur als Licht ab", "Beim Kondensieren wird Energie abgegeben."],
+  [3, "Je 1 kg Wasser und Aluminium erhalten dieselbe Energie. Welcher Stoff wird wärmer?", "Aluminium", "Wasser", "beide gleich", "keiner von beiden", "Aluminium hat die kleinere spezifische Wärmekapazität (900 statt 4200 J/(kg · K))."]
+]));
+var SR10_ENERGIEFORMELN = {
+  kurz:"energieformeln10", fach:"Physik", stufe:"10", titel:"Energie berechnen",
+  unter:"Höhen-, kinetische und Spannenergie mit Formeln, umstellen, Energieerhaltung, g = 10 N/kg. Thermische Energie ab Februar", standard:15,
+  bereiche:[
+    {name:"Höhenenergie", fragen:SR10F_POT},
+    {name:"Höhenenergie umstellen", fragen:SR10F_POTUM},
+    {name:"Kinetische Energie", fragen:SR10F_KIN},
+    {name:"Kinetische Energie umstellen", fragen:SR10F_KINUM},
+    {name:"Spannenergie", fragen:SR10F_SPANN},
+    {name:"Energieerhaltung", fragen:SR10F_ERHALT},
+    {name:"Thermische Energie", fragen:SR10F_THERM}
+  ]
+};
+
+/* ---- Q2 Physik gN: Quantenmechanisches Atommodell ----
+   Bereiche in der Reihenfolge des Planers: Orbital, qm Atommodell, Orbitale des
+   Wasserstoffatoms (vorgewaehlt), Emission und Absorption, Energieniveaus, Linien-
+   spektrum. E_n = −13,6 eV · 1/n², Niveaus mit zwei Nachkommastellen, h · c ≈ 1240 eV · nm.
+   Ohne Potenzialtopf, Quantenzahlen l und m, Franck-Hertz (gN). Feste Listen mit t. */
+var SRQ2_EN = [0, -13.6, -3.4, -1.51, -0.85, -0.54];
+function srAtZ(n){ return "−" + (n === 1 ? "13,6" : (-SRQ2_EN[n]).toFixed(2).replace(".", ",")); }
+function srAtE(n){ return srG("E_" + n, srAtZ(n) + " eV"); }
+/* [t, oberes Niveau m, unteres Niveau n, 1: Absorption] */
+function srAtDelta(t, p){
+  var m = p[1], n = p[2], a = -SRQ2_EN[m], b = -SRQ2_EN[n], r = +(b - a).toFixed(2);
+  return srWerte(t, { auftrag:p[3] ? "Absorption: Welche Photonenenergie braucht der Übergang?" : "Emission: Welche Energie hat das Photon?", q:(p[3] ? n + " → " + m : m + " → " + n) + srGes(srAtE(m)) + srGes(srAtE(n)) + srGes(srG("E_Ph", "?")),
+    r:r, st:2, text:srEv, s:srAtZ(m) + " eV − (" + srAtZ(n) + " eV) = " + srEv(r),
+    falsch:[[+(a + b).toFixed(2), "Die Energien abziehen: " + phM("E_Ph = E_m − E_n") + "."], [b, "Das ist nur der Betrag des unteren Niveaus."], [a, "Das ist nur der Betrag des oberen Niveaus."],
+      [+(r + 1).toFixed(2)], [+(r * 2).toFixed(2)], [+(r / 2).toFixed(2)], [+(r - 0.5).toFixed(2)]] });
+}
+/* [t, Photonenenergie in eV, Wellenlaenge in nm, 1: Energie gesucht] */
+function srAtLambda(t, p){
+  var E = p[1], l = p[2], e = p[3];
+  return srWerte(t, { auftrag:"Photon, " + phM("h · c ≈ [1240 eV · nm]"), q:e ? srG("λ", srE(l, "nm")) + srGes(srG("E_Ph", "?")) : srG("E_Ph", srEv(E)) + srGes(srG("λ", "?")), r:e ? E : l, st:2, text:function(x){ return srE(x, e ? "eV" : "nm"); },
+    s:"1240 : " + srD(e ? l : E) + " = " + srD(e ? E : l), falsch:e ? [[2 * E], [E / 2], [10 * E, "Das Komma ist verrutscht."], [E / 10, "Das Komma ist verrutscht."], [+(E + 1).toFixed(2)], [+(E - 0.5).toFixed(2)]] :
+      [[2 * l], [l / 2], [l + 100], [l - 100], [10 * l, "Das Komma ist verrutscht."], [l / 10, "Das Komma ist verrutscht."]] });
+}
+var SRQ2_ORBITAL = srEnListe("Orbital und Aufenthaltswahrscheinlichkeit", [
+  [1, "Ein Orbital ist …", "ein Bereich hoher Nachweis&shy;wahrscheinlichkeit", "die Bahn des Elektrons", "die Oberfläche, auf der es kreist", "der Ort des Elektrons", "Das Orbital veranschaulicht, wo das Elektron mit großer Wahrscheinlichkeit nachgewiesen wird."],
+  [1, "Punktbild aus vielen Ortsmessungen: Ein Bereich mit vielen Punkten bedeutet …", "Dort wird das Elektron oft nachgewiesen.", "Dort sind viele Elektronen.", "Dort ist das Elektron langsam.", "Dort kreist das Elektron.", "Jeder Punkt ist ein Nachweis an einem anderen, gleich präparierten Atom."],
+  [2, "Warum zeichnet man meist die 90-%-Grenze eines Orbitals?", "Eine 100-%-Grenze gibt es nicht.", "Außerhalb ist das Elektron nie.", "Dort endet die Bahn.", "Dort sitzt die Atomhülle.", "Die Nachweiswahrscheinlichkeit nimmt nach außen ab, wird aber nirgends null."],
+  [2, "Was lässt sich für ein Elektron im Atom vorhersagen?", "die Verteilung der Nachweisorte", "seine Bahn", "sein Ort zu jedem Zeitpunkt", "gar nichts", "Vorhersagbar ist die Verteilung, nicht der einzelne Nachweis."],
+  [2, "Welche Größe ist ein Maß für die Nachweiswahrscheinlichkeit?", '<span class="m">|<i>ψ</i>|²</span>', '<span class="m"><i>ψ</i></span>', phM("E_n"), phM("n"), "|ψ|² ist ein Maß für die Wahrscheinlichkeit, das Elektron an einem Ort nachzuweisen."],
+  [2, "Man misst den Ort des Elektrons an einem einzigen Atom zweimal hintereinander (neu präpariert). Die Messwerte sind …", "im Allgemeinen verschieden", "immer gleich", "immer auf einer Kreisbahn", "immer im Kern", "Jeder einzelne Nachweis ist zufällig."],
+  [3, "Wie ist der Rand eines gezeichneten Orbitals zu verstehen?", "Innerhalb wird das Elektron mit 90 % nachgewiesen.", "Dort bewegt sich das Elektron.", "Dort ist das Elektron immer.", "Dort beginnt der Kern.", "Die Grenzfläche ist eine Vereinbarung, keine Wand."],
+  [3, "Wo ist beim 1s-Orbital die Punktdichte im Punktbild am größten?", "am Kern", "auf einer Kugelschale", "ganz außen", "überall gleich", "Die Nachweiswahrscheinlichkeit pro Volumen ist am Kern am größten und nimmt nach außen ab."]
+]);
+var SRQ2_MODELL = srEnListe("Quantenmechanisches Atommodell", [
+  [1, "Was hat das quantenmechanische Atommodell nicht mehr?", "Bahnen", "Energieniveaus", "einen Kern", "Elektronen", "Statt Bahnen gibt es nur Wahrscheinlichkeiten für Nachweisorte."],
+  [1, "Kann ein gebundenes Elektron jede beliebige Energie haben?", "nein, nur bestimmte", "ja, jede", "nur positive", "nur ganze Zahlen in eV", "Im Atom sind nur bestimmte Energien möglich: Energieniveaus."],
+  [2, "Warum sind im Atom nur bestimmte Energien möglich?", "nur bestimmte stehende Materiewellen passen", "das Elektron kreist auf festen Bahnen", "der Kern lässt nur ganze Ladungen zu", "Photonen haben feste Farben", "Wie bei einer eingespannten Saite sind nur bestimmte Wellen möglich."],
+  [2, "Was beschreibt das Bohr’sche Modell beim Wasserstoff richtig?", "die Energieniveaus", "die Form der Orbitale", "die Bahn des Elektrons", "die Spektren aller Atome", "Die Energieniveaus des Wasserstoffs stimmen, die Bahnvorstellung nicht."],
+  [2, "Warum passt die Vorstellung einer Bahn nicht zum Elektron?", "Einzelne Nachweise sind zufällig verteilt.", "Das Elektron ist zu schnell.", "Bahnen sind zu klein.", "Das Elektron hat keine Masse.", "Wie beim Doppelspalt: festgelegt ist nur die Verteilung."],
+  [3, "Engt man eine Materiewelle auf einen kleineren Raum ein, wird ihre Wellenlänge …", "kleiner, die Energie größer", "größer, die Energie größer", "kleiner, die Energie kleiner", "größer, die Energie kleiner", "Kleinere Wellenlänge heißt nach de Broglie größerer Impuls, also mehr Bewegungsenergie."],
+  [3, "Warum stürzt das Elektron im Grundzustand nicht in den Kern?", "Im stationären Zustand gibt es keine Abstrahlung.", "Es kreist zu schnell.", "Der Kern stößt es ab.", "Es ist zu leicht.", "Die Verteilung ändert sich zeitlich nicht, es wird keine Energie abgestrahlt."],
+  [1, "Wie heißt der Zustand mit der niedrigsten Energie?", "Grundzustand", "angeregter Zustand", "Ionisierung", "Kontinuum", "Beim Wasserstoff ist das n = 1."]
+]);
+var SRQ2_WASSERSTOFF = srEnListe("Orbitale des Wasserstoffatoms", [
+  [1, "Welche Form hat das 1s-Orbital?", "Kugel", "Hantel", "Ring", "Scheibe", "s-Orbitale sind kugelsymmetrisch."],
+  [1, "Welche Form hat ein 2p-Orbital?", "Hantel mit Knotenebene", "Kugel", "Kugel mit Knotenkugel", "Ring", "Zwei Bereiche auf gegenüberliegenden Seiten des Kerns."],
+  [2, "Wodurch unterscheidet sich das 2s- vom 1s-Orbital?", "größer, mit Knotenkugel", "kleiner", "hantelförmig", "gar nicht", "Das 2s-Orbital ist größer und hat innen eine Knotenfläche."],
+  [2, "Was bedeutet eine Knotenfläche?", "Nachweis&shy;wahrscheinlichkeit null", "besonders viele Nachweise", "Dort sitzt der Kern.", "Dort kreist das Elektron.", "Auf der Knotenfläche wird das Elektron nicht nachgewiesen."],
+  [2, "Je größer n, desto …", "größer das Orbital", "kleiner das Orbital", "stärker gebunden", "kleiner die Energie", "Größeres n: größeres Orbital, höhere Energie, schwächer gebunden."],
+  [3, "Welches Orbital hat beim Wasserstoff dieselbe Energie wie 2s?", "2p", "1s", "3s", "keins", "Beim Wasserstoff hängt die Energie nur von n ab."],
+  [3, "Das Elektron ist im 2p-Orbital. Was ist richtig?", "Es pendelt nicht zwischen den Hälften.", "Es fliegt eine Acht.", "Es durchquert die Knotenebene schnell.", "Es ist halb in jeder Hälfte.", "Es gibt keine Bahn. Man weist es mal in der einen, mal in der anderen Hälfte nach."],
+  [1, "Wie viele Elektronen hat ein Wasserstoffatom?", "eins", "zwei", "keins", "so viele wie Orbitale", "Ein Proton, ein Elektron."]
+]);
+var SRQ2_EMISSION = srEnListe("Emission und Absorption", [
+  [1, "Ein Atom geht von n = 3 nach n = 2. Dabei …", "sendet es ein Photon aus", "nimmt es ein Photon auf", "wird es ionisiert", "verliert es den Kern", "Das Atom gibt Energie ab, das Photon trägt sie fort."],
+  [1, "Ein Atom nimmt ein Photon auf. Das heißt …", "Absorption", "Emission", "Ionisierung", "Reflexion", "Bei der Absorption wird das Atom angeregt."],
+  [2, "H im Grundzustand, Photon mit 10,2 eV. Was passiert?", "Absorption, n = 2", "keine Absorption", "Ionisation", "Absorption, n = 3", "E₂ − E₁ = −3,40 eV + 13,6 eV = 10,2 eV"],
+  [2, "H im Grundzustand, Photon mit 11,0 eV. Was passiert?", "keine Absorption", "Absorption, n = 2, Rest fliegt weiter", "Absorption, n = 3", "Ionisation", "11,0 eV passen zu keinem Übergang. Ein Photon wird ganz oder gar nicht absorbiert."],
+  [2, "H im Grundzustand, Photon mit 12,09 eV. Was passiert?", "Absorption, n = 3", "Absorption, n = 2", "keine Absorption", "Ionisation", "E₃ − E₁ = −1,51 eV + 13,6 eV = 12,09 eV"],
+  [3, "H im Grundzustand, Photon mit 15,0 eV. Was passiert?", "Ionisation, Elektron mit 1,4 eV", "keine Absorption", "Absorption, n = 4", "Ionisation, Elektron mit 15,0 eV", "13,6 eV reichen zum Ablösen, der Rest bleibt als Bewegungsenergie."],
+  [3, "Ein Elektron mit 11,0 eV stößt ein H-Atom im Grundzustand. Was kann passieren?", "Anregung auf n = 2, Rest 0,8 eV", "nichts, kein Übergang passt", "Ionisation", "Anregung auf n = 3", "Ein stoßendes Elektron kann einen Teil seiner Energie abgeben, ein Photon nicht."],
+  [2, "Wann sendet ein einzelnes angeregtes Atom sein Photon aus?", "zu einem zufälligen Zeitpunkt", "genau nach einer Sekunde", "sobald Licht darauf fällt", "nie von selbst", "Vorhersagbar ist nur die Verteilung vieler Emissionen."],
+  [2, "Was ist die Ionisierungsenergie?", "Mindestenergie zum Ablösen des Elektrons", "Energie des Grundzustands", "Energie eines Photons", "Energie des Kerns", "Beim Wasserstoff im Grundzustand sind es 13,6 eV."],
+  [3, "Kaltes Wasserstoffgas (Grundzustand) vor einer weißen Lampe: Wo liegen die Absorptionslinien?", "im Ultravioletten", "im Sichtbaren", "im Infraroten", "nirgends", "Alle Übergänge starten bei n = 1 und brauchen mindestens 10,2 eV."]
+]);
+var SRQ2_NIVEAUS = srEnFest(srAtDelta, [[1, 2, 1], [1, 3, 2], [2, 3, 1], [2, 4, 2], [2, 4, 1], [2, 4, 3], [3, 5, 2], [3, 5, 3], [2, 2, 1, 1], [2, 3, 2, 1], [3, 4, 2, 1], [3, 5, 1, 1]])
+  .concat(srEnListe("Energieniveaus, " + phM("E_n = −[13,6 eV] : n²"), [
+    [1, "Welche Energie hat das Wasserstoffatom für n = 2?", "−3,40 eV", "−6,80 eV", "−54,4 eV", "3,40 eV", "−13,6 eV : 2² = −3,40 eV"],
+    [2, "Welche Energie hat das Wasserstoffatom für n = 3?", "−1,51 eV", "−4,53 eV", "−122,4 eV", "1,51 eV", "−13,6 eV : 3² = −1,51 eV"],
+    [2, "Welche Energie hat das Wasserstoffatom für n = 4?", "−0,85 eV", "−3,40 eV", "−217,6 eV", "0,85 eV", "−13,6 eV : 4² = −0,85 eV"],
+    [1, "Ionisierungsenergie aus dem Grundzustand?", "13,6 eV", "−13,6 eV", "0 eV", "10,2 eV", "Von −13,6 eV bis 0 eV fehlen 13,6 eV."],
+    [2, "Ionisierungsenergie aus n = 2?", "3,40 eV", "13,6 eV", "10,2 eV", "−3,40 eV", "Von −3,40 eV bis 0 eV fehlen 3,40 eV."],
+    [3, "Ionisierungsenergie aus n = 3?", "1,51 eV", "12,09 eV", "13,6 eV", "−1,51 eV", "Von −1,51 eV bis 0 eV fehlen 1,51 eV."],
+    [2, "Was bedeutet das Minuszeichen bei " + phM("E_n") + "?", "Das Elektron ist gebunden.", "Die Energie fehlt dem Kern.", "Das Elektron ist positiv.", "Das Atom ist ionisiert.", "Null ist das abgelöste Elektron. Gebundene Zustände liegen darunter."],
+    [3, "Welches Niveau liegt näher an 0 eV?", "n = 3", "n = 1", "n = 2", "alle gleich", "Je größer n, desto näher an der Ionisierungsgrenze."]
+  ]));
+var SRQ2_SPEKTRUM = srEnFest(srAtLambda, [[1, 2, 620, 0], [1, 2.48, 500, 0], [2, 3.1, 400, 0], [2, 1.24, 1000, 0], [2, 6.2, 200, 0], [3, 1.55, 800, 0], [3, 4.96, 250, 0],
+    [1, 2, 620, 1], [2, 3.1, 400, 1], [2, 2.48, 500, 1], [3, 1.24, 1000, 1], [3, 12.4, 100, 1]])
+  .concat(srEnListe("Linienspektrum und Energieniveauschema", [
+    [1, "Wie viele verschiedene Linien können Atome aussenden, die bis n = 3 angeregt sind?", "3", "2", "1", "6", "3 → 2, 3 → 1, 2 → 1"],
+    [2, "Wie viele verschiedene Linien können Atome aussenden, die bis n = 4 angeregt sind?", "6", "4", "3", "10", "Je zwei der vier Niveaus: 3 + 2 + 1 = 6"],
+    [3, "Wie viele verschiedene Linien können Atome aussenden, die bis n = 5 angeregt sind?", "10", "5", "6", "15", "4 + 3 + 2 + 1 = 10"],
+    [2, "Atome bis n = 4 angeregt: Wie viele Linien gehören zur Balmer-Serie (Ende n = 2)?", "2", "3", "1", "6", "4 → 2 und 3 → 2"],
+    [2, "Welcher Balmer-Übergang hat die größte Wellenlänge?", "3 → 2", "4 → 2", "6 → 2", "∞ → 2", "Kleinste Energiedifferenz, größte Wellenlänge: Hα, rot."],
+    [2, "Welche Serie endet auf n = 1 und liegt im Ultravioletten?", "Lyman", "Balmer", "Paschen", "Hα", "Alle Übergänge nach n = 1 haben mindestens 10,2 eV."],
+    [1, "Ein leuchtendes Gas aus einzelnen Atomen liefert …", "ein Linienspektrum", "ein kontinuierliches Spektrum", "nur weißes Licht", "kein Spektrum", "Nur bestimmte Energiedifferenzen, also nur bestimmte Wellenlängen."],
+    [2, "Weißes Licht durch kühles Natriumgas: Man sieht …", "ein Absorptionsspektrum", "ein Emissionsspektrum", "ein Spektrum ohne Lücken", "nur gelbes Licht", "Dunkle Linien dort, wo Natrium Photonen absorbiert."],
+    [2, "Absorptions- und Emissionslinien desselben Gases liegen …", "bei denselben Wellenlängen", "bei größeren Wellenlängen", "bei kleineren Wellenlängen", "zufällig verteilt", "Es sind dieselben Energiedifferenzen."],
+    [3, "Die Linien der Balmer-Serie liegen zur Seriengrenze hin …", "immer dichter", "immer weiter auseinander", "gleichmäßig verteilt", "zufällig verteilt", "Die Niveaus rücken nach oben zusammen, die Energiedifferenzen unterscheiden sich immer weniger."],
+    [3, "Ein Photon mit 0,66 eV (4 → 3) liegt im …", "Infraroten", "Sichtbaren", "Ultravioletten", "Röntgenbereich", "1240 : 0,66 ≈ 1880 nm, länger als rotes Licht."],
+    [2, "Ein Photon mit 1,89 eV (3 → 2) liegt im …", "Sichtbaren (rot)", "Infraroten", "Ultravioletten", "Sichtbaren (blau)", "1240 : 1,89 ≈ 656 nm: Hα, rot."]
+  ]));
+var SRQ2_ATOM = {
+  kurz:"atommodellq2", fach:"Physik", stufe:"Q2", titel:"Quantenmechanisches Atommodell",
+  unter:"Orbitale, Atommodell, Emission und Absorption, Energieniveaus, Linienspektren im Kopf", standard:7,
+  bereiche:[
+    {name:"Orbital und Aufenthaltswahrscheinlichkeit", fragen:SRQ2_ORBITAL},
+    {name:"Quantenmechanisches Atommodell", fragen:SRQ2_MODELL},
+    {name:"Orbitale des Wasserstoffatoms", fragen:SRQ2_WASSERSTOFF},
+    {name:"Emission und Absorption", fragen:SRQ2_EMISSION},
+    {name:"Energieniveaus", fragen:SRQ2_NIVEAUS},
+    {name:"Linienspektrum", fragen:SRQ2_SPEKTRUM}
+  ]
+};
+
+/* ---- E-Phase Mathematik: Vektoren und Geraden (E.2) ----
+   Schreibweisen wie im Skript E: Achsen x1, x2, x3, Verschiebungsvektor = Ziel minus
+   Start, Skalarprodukt mit Malpunkt, Gerade g: x = p + t · u. Nutzt srV, srPunkt,
+   srTripel, srKlammer aus dem Q1-Satz vektoren. Feste Listen mit t (Turnier),
+   gebaut aus Zahlentabellen ueber srEnFest. Vorgewaehlt sind die Bereiche bis
+   zum Betrag (Januar), Skalarprodukt und Geraden ab Ende Januar. */
+function srEEb(k){ return agM(["x2x3", "x1x3", "x1x2"][k]) + "-Ebene"; }
+function srEAch(k){ return SRQ1_X[k] + "-Achse"; }
+function srEP(p){ return srPunkt("P", p); }
+/* [t, x1, x2, x3]: Lage des Punktes */
+function srELage(t, p){
+  var P = p.slice(1), n = [0, 1, 2].filter(function(k){ return !P[k]; }), k, a, s;
+  if(n.length === 1){
+    k = n[0];
+    a = ["in der " + srEEb(k)].concat([0, 1, 2].filter(function(x){ return x !== k; }).map(function(x){ return "in der " + srEEb(x); }), "auf der " + srEAch(k));
+    s = "Die " + SRQ1_X[k] + "-Koordinate ist 0, also liegt P in der Ebene der beiden anderen Achsen.";
+  } else if(n.length === 2){
+    k = [0, 1, 2].filter(function(x){ return P[x]; })[0];
+    a = ["auf der " + srEAch(k)].concat([0, 1, 2].filter(function(x){ return x !== k; }).map(function(x){ return "auf der " + srEAch(x); }), "in der " + srEEb(k));
+    s = "Nur die " + SRQ1_X[k] + "-Koordinate ist nicht 0.";
+  } else {
+    a = ["auf keiner Koordinatenebene", "in der " + srEEb(0), "in der " + srEEb(1), "in der " + srEEb(2)];
+    s = "Keine Koordinate ist 0.";
+  }
+  return srVier("Wo liegt der Punkt?", srEP(P), a, [s, s, s], s);
+}
+/* [t, x1, x2, x3, k]: Spiegelung an der Koordinatenebene, in der Koordinate k null ist */
+function srESpiegel(t, p){
+  var P = p.slice(1, 4), k = p[4], i = (k + 1) % 3, j = (k + 2) % 3;
+  function neg(l){ return P.map(function(x, m){ return l.indexOf(m) >= 0 ? -x : x; }); }
+  return srVier("Spiegle P an der " + srEEb(k), srEP(P), [neg([k]), neg([i]), neg([j]), neg([0, 1, 2])].map(srEP),
+    ["Bei der " + srEEb(k) + " ändert sich nur die " + SRQ1_X[k] + "-Koordinate.", "Bei der " + srEEb(k) + " ändert sich nur die " + SRQ1_X[k] + "-Koordinate.", "Das wäre die Spiegelung am Ursprung."],
+    "Nur das Vorzeichen der " + SRQ1_X[k] + "-Koordinate kehrt sich um.");
+}
+/* [t, x1, x2, x3, k]: Abstand von der Koordinatenebene, in der Koordinate k null ist */
+function srEAbstEb(t, p){
+  var P = p.slice(1, 4), k = p[4], s = "Der Abstand ist der Betrag der " + SRQ1_X[k] + "-Koordinate.";
+  return srVier("Abstand von der " + srEEb(k), srEP(P), [Math.abs(P[k]), Math.abs(P[(k + 1) % 3]), Math.abs(P[(k + 2) % 3]), Math.abs(P[0]) + Math.abs(P[1]) + Math.abs(P[2])].map(srD),
+    ["Das ist der Abstand von einer anderen Ebene.", "Das ist der Abstand von einer anderen Ebene.", "Nur eine Koordinate zählt."], s);
+}
+/* [t, A, B]: Verschiebungsvektor AB, Fehler: B − A vertauscht, A addiert */
+function srEVer(t, p){
+  var a = p[1], b = p[2], r = srDrei(function(k){ return b[k] - a[k]; }), i = [0, 1, 2].filter(function(k){ return a[k]; })[0], g = r.slice();
+  function neg(v){ return v.map(function(x){ return x ? -x : 0; }); }
+  g[i] = b[i] + a[i];
+  return srVier("Verschiebungsvektor (Ziel minus Start)", srPunkt("A", a) + srGes(srPunkt("B", b)) + srGes(agP("AB") + " = ?"), [srV(r), srV(neg(r)), srV(g), srV(neg(g))],
+    ["Das ist der Vektor von B nach A: Start minus Ziel.", (i + 1) + ". Koordinate: " + srD(b[i]) + " − " + srKlammer(a[i]) + " = " + srD(r[i]) + "."], "Koordinaten von B minus Koordinaten von A.");
+}
+/* [t, A, v]: A wird um v verschoben */
+function srEVerschieb(t, p){
+  var a = p[1], v = p[2];
+  function k(f){ return srPunkt("B", srDrei(f)); }
+  return srVier("A wird um den Vektor verschoben. Bildpunkt?", srPunkt("A", a) + srGes(agP("v") + " = " + srV(v)), [k(function(m){ return a[m] + v[m]; }), k(function(m){ return a[m] - v[m]; }), k(function(m){ return v[m] - a[m]; }), k(function(m){ return v[m]; })],
+    ["Verschieben heißt addieren.", "Zu A wird v addiert, A wird nicht abgezogen.", "Der Startpunkt A gehört dazu."], "Ortsvektor von A plus " + agP("v") + ".");
+}
+/* [t, a, b, r, s, i, j]: r · a + s · b, Fehler an Koordinate i und j */
+function srERech(t, p){
+  var a = p[1], b = p[2], r = p[3], s = p[4], i = p[5], j = p[6], e = srDrei(function(k){ return r * a[k] + s * b[k]; }), fi, fj, hi, hj, q;
+  function z(f, v){ return (f === 1 ? "" : f === -1 ? "−" : srD(f) + " · ") + v; }
+  if(!s){
+    fi = a[i] + r; hi = (i + 1) + ". Koordinate: malnehmen, nicht addieren.";
+    fj = a[j]; hj = "Jede Koordinate wird mit " + srD(r) + " multipliziert.";
+    q = z(r, srV(a));
+  } else {
+    fi = r * a[i] - s * b[i]; hi = (i + 1) + ". Koordinate: " + (s > 0 ? "addieren, nicht abziehen." : "abziehen, nicht addieren.");
+    if(r === 1 && Math.abs(s) === 1){ fj = a[j] * b[j]; hj = (j + 1) + ". Koordinate: " + (s > 0 ? "addieren" : "abziehen") + ", nicht malnehmen."; }
+    else if(r === 1){ fj = a[j] + (s > 0 ? b[j] : -b[j]); hj = (j + 1) + ". Koordinate: Der Faktor " + srD(Math.abs(s)) + " fehlt."; }
+    else { fj = a[j] + s * b[j]; hj = (j + 1) + ". Koordinate: Der Faktor " + srD(r) + " fehlt."; }
+    q = z(r, srV(a)) + (s < 0 ? " − " : " + ") + z(Math.abs(s), srV(b));
+  }
+  return srTripel("Berechne", q + " = ?", e, i, fi, j, fj, [hi, hj], "Koordinate für Koordinate rechnen.", srV);
+}
+/* [t, v] oder [t, A, B]: Betrag bzw. Abstand, nur ganzzahlige Laengen */
+function srEBetrag(t, p){
+  var ab = p.length > 2, v = ab ? srDrei(function(k){ return p[2][k] - p[1][k]; }) : p[1], S = 0, b = 0, m = 0, w;
+  v.forEach(function(x){ S += x * x; b += Math.abs(x); m += x < 0 ? -x * x : x * x; });
+  w = Math.sqrt(S);
+  return srWerte(t, { auftrag:ab ? "Abstand der Punkte" : "Betrag des Vektors", q:ab ? srPunkt("A", p[1]) + srGes(srPunkt("B", p[2])) + srGes("Abstand = ?") : "|" + srV(v) + "| = ?", r:w,
+    s:(ab ? agP("AB") + " = " + srV(v) + ", " : "") + v.map(function(x){ return srKlammer(x) + "²"; }).join(" + ") + " = " + S + ", √" + S + " = " + w,
+    falsch:[[S, "Am Ende noch die Wurzel ziehen."], [b, "Erst jede Koordinate quadrieren."], [m, "Auch das Quadrat einer negativen Zahl ist positiv."], [2 * b, "Quadrieren heißt nicht verdoppeln."], [w + 1], [w - 1], [w + 2], [w - 2]] });
+}
+/* [t, a, b, i, j]: Skalarprodukt, Fehler: Vorzeichen oder plus statt mal */
+function srESkalar(t, p){
+  var a = p[1], b = p[2], i = p[3], j = p[4], q = srDrei(function(k){ return a[k] * b[k]; }), r = q[0] + q[1] + q[2];
+  function d(k){ return a[k] < 0 || b[k] < 0 ? -2 * q[k] : a[k] + b[k] - q[k]; }
+  function h(k){ return (k + 1) + ". Produkt: " + srD(a[k]) + " · " + srKlammer(b[k]) + " = " + srD(q[k]) + "."; }
+  return srVier("Skalarprodukt", srV(a) + " · " + srV(b) + " = ?", [r, r + d(i), r + d(j), r + d(i) + d(j)].map(srD), [h(i), h(j)],
+    srDrei(function(k){ return k ? (q[k] < 0 ? " − " : " + ") + Math.abs(q[k]) : srD(q[k]); }).join("") + " = " + srD(r));
+}
+/* [t, a, b mit null an der Stelle k]: fuer welche Zahl z ist das Skalarprodukt 0? */
+function srEOrtho(t, p){
+  var a = p[1], b = p[2], k = p[3], S = 0, f, l;
+  b.forEach(function(x, m){ if(m !== k) S += a[m] * x; });
+  l = b.map(function(x, m){ return m === k ? "<i>z</i>" : srD(x); });
+  f = -S / a[k];
+  return srVorz("Für welche Zahl " + eM("z") + " sind die Vektoren senkrecht?", srV(a) + srGes(agV(l[0], l[1], l[2])), f, -S,
+    ["Prüfe das Vorzeichen: Das Skalarprodukt muss 0 sein.", "Am Ende noch durch " + srD(a[k]) + " teilen."], "Skalarprodukt " + srD(S) + (a[k] < 0 ? " − " : " + ") + Math.abs(a[k]) + " · " + eM("z") + " = 0, also " + eM("z = " + srD(f)));
+}
+/* [t, Stuetzpunkt, Richtung, Parameterwert, i, j] */
+function srEGer(t, p){
+  var P = p[1], u = p[2], w = p[3], i = p[4], j = p[5], o = srDrei(function(k){ return P[k] + w * u[k]; });
+  function h(k){ return (k + 1) + ". Koordinate: " + srD(P[k]) + " + " + srKlammer(w) + " · " + srKlammer(u[k]) + " = " + srD(o[k]) + "."; }
+  return srTripel("Welcher Punkt gehört zu " + eM("t = " + srD(w)) + "?", eM("g: ") + agP("x") + " = " + srV(P) + " + " + eM("t") + " · " + srV(u), o, i, P[i] + u[i], j, P[j] - w * u[j],
+    ["Für " + eM("t") + " den Wert " + srD(w) + " einsetzen, nicht 1. " + h(i), "Vorzeichen: " + h(j)], "Stützvektor plus " + srKlammer(w) + " mal Richtungsvektor.", srEP);
+}
+/* [t, Stuetzpunkt, Richtung, Q]: Punktprobe */
+function srEProbe(t, p){
+  var P = p[1], u = p[2], Q = p[3], k = [0, 1, 2].filter(function(m){ return u[m]; })[0], w = (Q[k] - P[k]) / u[k], ja = true, z = [];
+  [0, 1, 2].forEach(function(m){
+    if(u[m]){ z.push(srD((Q[m] - P[m]) / u[m])); if(Math.abs((Q[m] - P[m]) / u[m] - w) > 1e-9) ja = false; }
+    else { z.push(Q[m] === P[m] ? "beliebig" : "keine Lösung"); if(Q[m] !== P[m]) ja = false; }
+  });
+  function T(x){ return "ja, für " + eM("t = " + srD(x)); }
+  return srVier("Liegt der Punkt auf der Geraden?", eM("g: ") + agP("x") + " = " + srV(P) + " + " + eM("t") + " · " + srV(u) + srGes(srPunkt("Q", Q)), ja ? [T(w), "nein", T(-w), T(w + 1)] : ["nein", T(w), T(-w), T(w + 1)],
+    [ja ? "Alle drei Zeilen liefern denselben Wert." : "Die drei Zeilen liefern nicht denselben Wert.", "Prüfe das Vorzeichen.", "Setze den Wert zur Probe ein."], "Werte für " + eM("t") + " aus den drei Zeilen: " + z.join(", "));
+}
+/* [t, P, u, Q, v]: Lage der Geraden g: x = P + t · u und h: x = Q + s · v */
+var SRE_LAGEN = ["parallel und identisch", "parallel und verschieden", "schneiden sich", "windschief"];
+function srELage2(t, p){
+  var P = p[1], u = p[2], Q = p[3], v = p[4], d = srDrei(function(k){ return Q[k] - P[k]; }), k, m, x, y, det, l, s, par;
+  k = [0, 1, 2].filter(function(n){ return u[n]; })[0];
+  par = [0, 1, 2].every(function(n){ return Math.abs(v[n] * u[k] - u[n] * v[k]) < 1e-9; });
+  if(par){
+    x = d[k] / u[k];
+    l = [0, 1, 2].every(function(n){ return Math.abs(d[n] - x * u[n]) < 1e-9; }) ? 0 : 1;
+    s = "Die Richtungsvektoren sind Vielfache. Der Stützpunkt von h liegt " + (l ? "nicht " : "") + "auf g.";
+  } else {
+    for(k = 0; k < 3; k++){ m = (k + 1) % 3; det = -u[k] * v[m] + u[m] * v[k]; if(Math.abs(det) > 1e-9) break; }
+    x = (-d[k] * v[m] + d[m] * v[k]) / det; y = (u[k] * d[m] - u[m] * d[k]) / det;
+    l = [0, 1, 2].every(function(n){ return Math.abs(x * u[n] - y * v[n] - d[n]) < 1e-9; }) ? 2 : 3;
+    s = "Keine Vielfachen. Aus zwei Zeilen: " + eM("t = " + srD(x)) + ", " + eM("s = " + srD(y)) + ", die dritte Zeile " + (l === 2 ? "stimmt." : "stimmt nicht.");
+  }
+  return srVier("Wie liegen die Geraden zueinander?", eM("g: ") + agP("x") + " = " + srV(P) + " + " + eM("t") + " · " + srV(u) + "<br>" + eM("h: ") + agP("x") + " = " + srV(Q) + " + " + eM("s") + " · " + srV(v),
+    [SRE_LAGEN[l]].concat(SRE_LAGEN.filter(function(z, n){ return n !== l; })), [s, s, s], s);
+}
+
+var SRE_PUNKTE = srEnFest(srELage, [[1, 3, 0, -2], [1, 0, 4, 0], [1, 2, 5, 0], [1, 0, -1, 3], [2, 0, 0, -2], [2, -4, 0, 0], [2, 1, 2, 3], [2, 0, 3, -5], [2, -2, 6, 0], [3, 5, 0, 1], [3, -3, -1, -2]])
+  .concat(srEnFest(srESpiegel, [[2, 2, -3, 4, 2], [2, 1, 5, -2, 0], [3, -4, 2, 3, 1], [3, 3, 1, -5, 2]]))
+  .concat(srEnFest(srEAbstEb, [[1, 2, -3, 4, 2], [2, 5, 1, -3, 0], [2, -2, 6, 1, 1], [3, -1, -4, 7, 2]]))
+  .concat(srEnListe("Koordinatensystem", [
+    [1, "Wie viele Koordinaten hat ein Punkt im Raum?", "drei", "zwei", "vier", "eine", "x₁, x₂ und x₃"],
+    [2, "Im Schrägbild zeigt die " + SRQ1_X[0] + "-Achse …", "schräg nach vorn", "nach rechts", "nach oben", "nach hinten", "x₁ schräg nach vorn, x₂ nach rechts, x₃ nach oben."],
+    [2, "Welcher Punkt liegt in der " + srEEb(2) + "?", srEP([4, -1, 0]), srEP([4, 0, -1]), srEP([0, 4, -1]), srEP([4, -1, 1]), "Die " + SRQ1_X[2] + "-Koordinate muss 0 sein."],
+    [2, "Welcher Punkt liegt auf der " + srEAch(1) + "?", srEP([0, -3, 0]), srEP([-3, 0, 0]), srEP([0, 0, -3]), srEP([-3, -3, 0]), "Nur die " + SRQ1_X[1] + "-Koordinate ist nicht 0."],
+    [3, "Ein Quader hat die Kanten 2 (" + SRQ1_X[0] + "), 3 (" + SRQ1_X[1] + ") und 4 (" + SRQ1_X[2] + "), eine Ecke im Ursprung. Welche Ecke liegt dem Ursprung gegenüber?", srEP([2, 3, 4]), srEP([2, 3, 0]), srEP([0, 3, 4]), srEP([4, 3, 2]), "Jede Koordinate ist eine Kantenlänge."]
+  ]));
+var SRE_VEKTOREN = srEnFest(srEVer, [[1, [1, 2, 3], [4, 5, 6]], [1, [2, 0, 1], [5, 3, 4]], [1, [3, 1, 2], [4, 6, 2]], [2, [1, 2, 3], [4, 0, 5]], [2, [2, 5, 1], [0, 3, 4]], [2, [-1, 2, 0], [3, 1, 2]], [2, [3, 2, 0], [1, 6, 2]],
+    [3, [-2, 1, 4], [1, -3, 2]], [3, [1, -2, 3], [-2, 4, 0]], [3, [4, 2, -1], [1, 5, 3]], [2, [0, 3, 2], [2, 1, 5]], [3, [2, -1, -3], [-1, 3, 1]]])
+  .concat(srEnFest(srEVerschieb, [[1, [1, 2, 3], [2, 1, 1]], [2, [2, 1, 0], [3, -1, 4]], [2, [4, -2, 1], [-1, 3, 2]], [3, [-1, 3, 2], [2, -4, 1]], [3, [3, 0, -2], [-2, 1, 5]]]))
+  .concat(srEnListe("Orts- und Verschiebungsvektoren", [
+    [1, "Was ist der Ortsvektor des Punktes " + srEP([2, -1, 5]) + "?", srV([2, -1, 5]), srV([-2, 1, -5]), srV([5, -1, 2]), srV([0, 0, 0]), "Der Ortsvektor führt vom Ursprung zum Punkt, seine Koordinaten sind die des Punktes."],
+    [2, agP("AB") + " = " + srV([2, -1, 3]) + ". Dann ist " + agP("BA") + " = ?", srV([-2, 1, -3]), srV([2, -1, 3]), srV([-2, -1, 3]), srV([3, -1, 2]), "Gegenvektor: gleich lang, entgegengesetzte Richtung."],
+    [2, "Was haben alle Pfeile eines Vektors gemeinsam?", "Länge und Richtung", "den Anfangspunkt", "den Endpunkt", "nur die Länge", "Ein Vektor ist die Menge aller gleich langen, gleich gerichteten Pfeile."],
+    [3, "Im Parallelogramm ABCD gilt " + agP("AB") + " = …", agP("DC"), agP("CD"), agP("BC"), agP("AD"), "Gegenüberliegende Seiten sind gleich lang und gleich gerichtet: von D nach C."]
+  ]));
+var SRE_RECHNEN = srEnFest(srERech, [
+  [1, [2, -1, 3], [1, 4, 2], 1, 1, 1, 2], [1, [3, 0, 2], [1, 2, -1], 1, 1, 2, 1], [1, [4, 2, 1], [1, 3, 2], 1, -1, 0, 1], [2, [2, 5, -1], [3, 1, 2], 1, -1, 2, 0],
+  [1, [2, -1, 0], [0, 0, 0], 3, 0, 0, 1], [1, [1, 4, -2], [0, 0, 0], 2, 0, 2, 0], [2, [3, -2, 5], [0, 0, 0], -2, 0, 1, 2], [2, [-1, 3, 2], [0, 0, 0], 4, 0, 2, 1],
+  [2, [1, 2, -1], [3, 0, 2], 2, -1, 2, 1], [2, [2, 1, 0], [1, -1, 3], 2, 1, 1, 0], [3, [1, -2, 3], [2, 1, -1], 3, -2, 0, 2], [3, [0, 2, 1], [1, -1, 2], 2, 3, 2, 1]
+]).concat(srEnListe("Rechnen mit Vektoren", [
+  [1, "Welcher Vektor ist ein Vielfaches von " + srV([2, -1, 3]) + "?", srV([-4, 2, -6]), srV([4, -2, 3]), srV([4, 1, 6]), srV([-4, 2, 6]), "−2 · " + srV([2, -1, 3]) + " = " + srV([-4, 2, -6])],
+  [2, "Für welches " + eM("r") + " gilt " + eM("r") + " · " + srV([2, -1, 4]) + " = " + srV([-6, 3, -12]) + "?", eM("r = −3"), eM("r = 3"), eM("r = −2"), "für kein " + eM("r"), "2 · (−3) = −6, (−1) · (−3) = 3, 4 · (−3) = −12"],
+  [3, "Gibt es ein " + eM("r") + " mit " + eM("r") + " · " + srV([1, 2, 3]) + " = " + srV([2, 4, 5]) + "?", "nein", eM("ja, r = 2"), eM("ja, r = 0,5"), eM("ja, r = 3"), "Aus der 1. und 2. Koordinate folgt r = 2, die 3. passt nicht: 2 · 3 ≠ 5."],
+  [2, "Gilt " + agP("a") + " + " + agP("b") + " = " + agP("b") + " + " + agP("a") + " für alle Vektoren?", "ja, immer", "nur bei gleich langen Vektoren", "nur in der Ebene", "nein, nie", "Das Kommutativgesetz gilt auch für Vektoren."]
+]));
+var SRE_BETRAG = srEnFest(srEBetrag, [[1, [1, 2, 2]], [1, [0, 3, 4]], [1, [2, 3, 6]], [2, [-2, 1, 2]], [2, [4, 0, -3]], [2, [-1, -4, 8]], [2, [6, -2, 3]], [3, [2, -6, 9]], [3, [-4, 4, -2]],
+    [2, [1, 2, 3], [3, 4, 4]], [2, [0, 1, 2], [3, 5, 2]], [3, [2, -1, 3], [4, 2, 9]], [3, [-1, 3, 0], [1, 2, -2]], [2, [5, 0, 1], [5, 3, 5]]])
+  .concat(srEnListe("Betrag", [
+    [1, "Was gibt der Betrag eines Vektors an?", "seine Länge", "seine Richtung", "seinen Anfangspunkt", "die Summe der Koordinaten", "Der Betrag ist die Länge jedes Pfeils des Vektors."],
+    [2, "Welcher Vektor hat die Länge 1?", srV([0, 0.6, 0.8]), srV([0.5, 0.5, 0]), srV([1, 1, 1]), srV([0.3, 0.3, 0.4]), "0,6² + 0,8² = 0,36 + 0,64 = 1"],
+    [2, "Es gilt " + eM("|") + agP("a") + eM("| = 3") + ". Wie groß ist " + eM("|−2 · ") + agP("a") + eM("|") + "?", "6", "−6", "12", "9", "Der Faktor −2 verdoppelt die Länge, das Minus dreht nur die Richtung."],
+    [3, "Wie erhält man den Einheitsvektor zu " + agP("a") + "?", agP("a") + " durch " + eM("|") + agP("a") + eM("|") + " teilen", agP("a") + " mit " + eM("|") + agP("a") + eM("|") + " malnehmen", "jede Koordinate durch 3 teilen", "durch die Summe der Koordinaten teilen", "Dann hat er die Länge 1 und dieselbe Richtung."],
+    [3, "Ein Dreieck hat die Seitenlängen 3, 4 und 5. Hat es einen rechten Winkel?", "ja, weil 3² + 4² = 5²", "nein", "nur, wenn es gleichschenklig ist", "ja, weil 3 + 4 > 5", "Umkehrung des Satzes von Pythagoras: 9 + 16 = 25."]
+  ]));
+var SRE_SKALAR = srEnFest(srESkalar, [[1, [1, 2, 3], [4, 1, 3], 0, 2], [1, [2, 0, 1], [3, 5, 4], 1, 2], [2, [1, -2, 3], [4, 1, 2], 1, 2], [2, [3, 1, -1], [2, 4, 5], 2, 0], [2, [-2, 3, 1], [4, 1, 3], 0, 1],
+    [2, [2, 2, -1], [1, -3, 4], 1, 2], [3, [-1, 4, 2], [3, -2, 5], 0, 1], [3, [3, -2, 4], [-1, 3, 2], 1, 0], [3, [2, -3, -1], [-4, 1, 3], 0, 1]])
+  .concat(srEnFest(srEOrtho, [[2, [2, -1, 2], [3, 4, 0], 2], [2, [1, 3, 2], [4, 0, 1], 1], [3, [2, 1, -1], [0, 5, 3], 0], [3, [3, -2, 4], [2, -1, 0], 2]]))
+  .concat(srEnListe("Skalarprodukt", [
+    [1, "Wann stehen zwei Vektoren (nicht der Nullvektor) senkrecht zueinander?", "Skalarprodukt 0", "Skalarprodukt 1", "gleich lang", "Vielfache voneinander", "Senkrecht genau dann, wenn " + agP("a") + " · " + agP("b") + " = 0."],
+    [2, "Das Skalarprodukt zweier Vektoren ist negativ. Der Winkel zwischen ihnen ist …", "stumpf", "spitz", "ein rechter", "null", "Der Kosinus ist dann negativ, also liegt der Winkel zwischen 90° und 180°."],
+    [2, "Was ist das Ergebnis eines Skalarprodukts?", "eine Zahl", "ein Vektor", "ein Punkt", "ein Winkel", "Man addiert die drei Produkte."],
+    [3, agP("a") + " · " + agP("a") + " ist gleich …", eM("|") + agP("a") + eM("|²"), eM("|") + agP("a") + eM("|"), "0", "1", "a₁² + a₂² + a₃² ist das Quadrat der Länge."],
+    [3, agP("a") + " · " + agP("b") + " = 6, " + eM("|") + agP("a") + eM("| = 3") + ", " + eM("|") + agP("b") + eM("| = 4") + ". Winkel?", "60°", "30°", "120°", "0,5°", "cos φ = 6 : 12 = 0,5, also φ = 60°."]
+  ]));
+var SRE_GERADEN = srEnFest(srEGer, [[1, [1, 0, 2], [2, -1, 1], 3, 0, 2], [1, [2, 1, 0], [1, 2, 3], 2, 1, 2], [2, [0, 3, 1], [2, 1, -1], -1, 0, 1], [2, [1, -2, 4], [3, 2, -1], 2, 1, 0],
+    [2, [3, 1, -2], [-1, 2, 2], 3, 2, 0], [3, [-2, 4, 1], [2, -3, 1], -2, 0, 2], [3, [5, -1, 0], [-2, 1, 3], 4, 2, 1]])
+  .concat(srEnFest(srEProbe, [[1, [1, 0, 2], [2, -1, 1], [5, -2, 4]], [2, [1, 0, 2], [2, -1, 1], [5, -2, 3]], [2, [2, 1, 0], [1, 1, 1], [4, 3, 2]], [2, [2, 1, 0], [1, 1, 1], [4, 3, 1]],
+    [3, [0, 2, -1], [3, 0, 2], [-3, 2, -3]], [3, [0, 2, -1], [3, 0, 2], [6, 2, 4]], [3, [1, -1, 2], [-2, 3, 1], [-3, 5, 4]]]))
+  .concat(srEnListe("Geraden", [
+    [1, "Wie heißt " + srV([1, 0, 2]) + " in " + eM("g: ") + agP("x") + " = " + srV([1, 0, 2]) + " + " + eM("t") + " · " + srV([2, -1, 1]) + "?", "Stützvektor", "Richtungsvektor", "Parameter", "Normalenvektor", "Der Stützvektor führt vom Ursprung zu einem Punkt der Geraden."],
+    [2, "Gerade durch " + srPunkt("A", [1, 2, 3]) + " und " + srPunkt("B", [4, 2, 1]) + ": Welcher Richtungsvektor passt?", srV([3, 0, -2]), srV([4, 2, 1]), srV([5, 4, 4]), srV([3, 0, 2]), agP("AB") + " = B minus A."],
+    [3, "Welche Gleichung beschreibt dieselbe Gerade wie " + eM("g: ") + agP("x") + " = " + srV([1, 0, 2]) + " + " + eM("t") + " · " + srV([2, -1, 1]) + "?", srV([3, -1, 3]) + " + " + eM("t") + " · " + srV([-4, 2, -2]), srV([1, 0, 2]) + " + " + eM("t") + " · " + srV([2, 1, 1]),
+      srV([2, -1, 1]) + " + " + eM("t") + " · " + srV([1, 0, 2]), srV([3, 1, 3]) + " + " + eM("t") + " · " + srV([2, -1, 1]), "Anderer Punkt der Geraden (t = 1) und ein Vielfaches des Richtungsvektors."]
+  ]));
+var SRE_LAGE = srEnFest(srELage2, [
+  [2, [1, 0, 2], [2, -1, 1], [3, -1, 3], [-4, 2, -2]], [2, [1, 0, 2], [2, -1, 1], [0, 0, 0], [4, -2, 2]], [2, [2, 1, 0], [1, 2, -1], [4, 5, -2], [3, 6, -3]],
+  [2, [1, 1, 0], [1, 0, 1], [2, 1, 1], [0, 1, 1]], [3, [0, 0, 0], [1, 1, 0], [0, 0, 1], [1, -1, 0]], [2, [1, 2, 3], [1, 0, -1], [1, 2, 3], [0, 1, 2]],
+  [3, [2, 0, 1], [1, 1, 1], [0, 3, 0], [1, -1, 2]], [3, [3, 1, 0], [-1, 2, 1], [-2, 1, 3], [2, 1, -1]], [3, [1, -1, 2], [2, 1, 0], [5, 1, 3], [-4, -2, 0]], [3, [0, 1, 1], [1, 2, -1], [2, 0, 3], [1, 1, 1]]
+]).concat(srEnListe("Lagebeziehungen", [
+  [1, "Die Richtungsvektoren sind keine Vielfachen, das Gleichungssystem hat genau eine Lösung. Die Geraden …", "schneiden sich", "sind windschief", "sind parallel", "sind identisch", "Genau eine Lösung heißt genau ein gemeinsamer Punkt."],
+  [2, "Die Richtungsvektoren sind keine Vielfachen, das Gleichungssystem hat keine Lösung. Die Geraden sind …", "windschief", "parallel und verschieden", "identisch", "senkrecht", "Nicht parallel und trotzdem kein Schnittpunkt."],
+  [2, "Wie viele gemeinsame Punkte haben zwei parallele, verschiedene Geraden?", "keinen", "genau einen", "unendlich viele", "genau zwei", "Sie verlaufen im gleichen Abstand nebeneinander."],
+  [2, "Was gibt es im Raum, aber nicht in der Ebene?", "windschiefe Geraden", "parallele Geraden", "sich schneidende Geraden", "identische Geraden", "Windschiefe Geraden sind nicht parallel und schneiden sich trotzdem nicht."],
+  [3, "Zwei Geraden sind identisch. Wie viele Lösungen hat das Gleichungssystem beim Gleichsetzen?", "unendlich viele", "keine", "genau eine", "genau zwei", "Jeder Punkt ist ein gemeinsamer Punkt."]
+]));
+var SRE_VEKTOREN_E = {
+  kurz:"vektorene", fach:"Mathematik", stufe:"E", titel:"Vektoren und Geraden",
+  unter:"Punkte im Raum, Verschiebungsvektoren, Rechnen, Betrag, Skalarprodukt, Geraden, Lage im Kopf", standard:15,
+  bereiche:[
+    {name:"Punkte im Raum", fragen:SRE_PUNKTE},
+    {name:"Orts- und Verschiebungsvektoren", fragen:SRE_VEKTOREN},
+    {name:"Rechnen mit Vektoren", fragen:SRE_RECHNEN},
+    {name:"Betrag und Abstand", fragen:SRE_BETRAG},
+    {name:"Skalarprodukt", fragen:SRE_SKALAR},
+    {name:"Geraden", fragen:SRE_GERADEN},
+    {name:"Lage zweier Geraden", fragen:SRE_LAGE}
+  ]
+};
+
+var SR_SAETZE = [SRE_ABLEITEN, SR7_FUNKTIONEN, SR8_TERME, SR10_EXPONENTIAL, SRQ1_VEKTOREN, SR10_STROM, SRE_KRAEFTE, SRQ1_MAGNETFELD, SRQ2_ABITUR, SR8_FLAECHE, SRQ1_EBENEN, SRQ1_SCHWINGUNGEN, SRE_STOESSE, SR10_ENERGIE, SR7_PROZENT, SR10_AEHNLICH, SR10_ENERGIEFORMELN, SRQ2_ATOM, SRE_VEKTOREN_E];
 
 
 /* -----------------------------------------------------------------------
