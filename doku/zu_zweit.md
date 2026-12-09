@@ -35,7 +35,7 @@ Block `MATHE-MEMORY: Bilder und Formeln fuer die Kurssaetze`, direkt hinter `MM7
 - Formeln brechen nicht um. Lange Gleichungen deshalb in zwei Formeln mit Leerzeichen teilen, sonst wird die kleine Karte unter 11 px klein.
 - Spaltenvektoren und Vektorpfeile: `agV`, `agP` aus dem Live-Quiz, mit eigenen Abständen im Memory-CSS.
 
-Sätze: `vierecke8`, `expo10`, `ekurve`, `vektorenq1`, `energie10`, `newtone`, `magnetq1`, `abiq2`, `atomq2` (Atommodell, eigener Satz, weil erst in Q2.2 dran), `flaeche8`, `ebenenq1`, `schwingungq1`, `impulse`. Figuren mit Höhen: `mm8Figur`, Ebene mit Spurpunkten: `mmQ1Ebene`, t-y-Diagramm: `mmSwDia`, Stoß- und Kreisbilder: `mmEStoss`, `mmEKreis`. Kurve ohne Zahlen: `mmQ2Kurve`.
+Sätze: `vierecke8`, `expo10`, `ekurve`, `vektorenq1`, `energie10`, `newtone`, `magnetq1`, `abiq2`, `atomq2` (Atommodell, eigener Satz, weil erst in Q2.2 dran), `flaeche8`, `ebenenq1`, `schwingungq1`, `impulse`, `prozent7`, `aehnlich10` (ohne Trigonometrie, Memory hat keine Bereichswahl), `vektorene` (E, bis Betrag). Hunderterfeld/Streifen: `mm7Anteil(n, teile)`, Strecke mit Überstrich `mmS`, SVG-Text `mmT`, Streckung mit Maßlinien `mm10Strahl`, Schrägbild mit Weg zum Punkt `mmEPunkt([x1, x2, x3])`. Figuren mit Höhen: `mm8Figur`, Ebene mit Spurpunkten: `mmQ1Ebene`, t-y-Diagramm: `mmSwDia`, Stoß- und Kreisbilder: `mmEStoss`, `mmEKreis`. Kurve ohne Zahlen: `mmQ2Kurve`.
 
 ### Domino
 
@@ -114,7 +114,7 @@ Pages, neue Sätze wirken dort erst nach dem Push.
 - `dmU(html)`: Text oder Einheit, bricht nicht um (wie `dmN`, aber ohne Formelsatz).
 - `dmX("70")`: „x = 70°“ für die Winkelkette. `dmLog(basis, zahl)`: Logarithmus mit tiefgestellter Basis. `dmGer(p, u)`: Parameterform p + r · u aus Vektoren mit Pfeil.
 - Vektoren über `agV` und `agP` aus der Analytischen Geometrie; `.agp` hat im Domino Abstand nach oben, damit der Pfeil nicht in die Zeile darüber ragt.
-- Sätze: `dreisatz7`, `winkel8`, `abkuehlung10`, `vektorenq1`, `strom10`, `kapsele`, `spuleq1`, `elektronq2`, `flaeche8`, `ebenenq1`, `schwingungq1`, `kistee`. `dmEbene(s1, s2, s3)` zeichnet ein Spurdreieck.
+- Sätze: `dreisatz7`, `winkel8`, `abkuehlung10`, `vektorenq1`, `strom10`, `kapsele`, `spuleq1`, `elektronq2`, `flaeche8`, `ebenenq1`, `schwingungq1`, `kistee`, `prozent7`, `energieformeln10`, `atommodellq2`, `vektorene` (E, bis Betrag; Pfeile `DM_E_AB`, `DM_E_BC`, `DM_E_AC`). `dmEbene(s1, s2, s3)` zeichnet ein Spurdreieck.
 - Falle: „Cambria Math“ läuft bei kleiner Schrift breiter als in `dmAnteil` gemessen. Lösungen im Formelsatz höchstens etwa 8 Zeichen in einer Zeile.
 
 ### Speedrechnen
@@ -152,5 +152,7 @@ Acht neue Sätze hinter `SRE_ABLEITEN` in `SR_SAETZE`: `funktionen7`, `terme8`, 
 **Weitere Sätze:** `flaeche8`, `ebenenq1`, `schwingungen`, `impulse`; Bereiche in Unterrichtsreihenfolge, vorgewählt ist nur der Anfang. `srEb(n, d, name)` Koordinatenform, `srCmG("ha", 4)` für h_a = 4 cm, `srSwBild(T, a, u)` flaches t-y-Diagramm (`.sr-kurve`).
 
 **Turniersatz** `energie10` (09.12.2026, 208 feste Fragen mit `t`): Energieformen (`SR10_FORMEN` + `SRT_FORMEN`), Umwandlungen (`SR10_WANDLER`, über `srFormFrage`/`srWandelFrage` mit `strom10` geteilt), Begriffe, Arbeit als Energie zu-/abführen, Leistung (8 Rechnungen mit 1 W = 1 J/s, alle t3), Einheiten, Ketten. Ohne W = F · s (in 10a/10c noch nicht behandelt).
+
+**Sätze vom 09.12.2026 (Januar-Themen):** `prozent7`, `aehnlich10` (Trigonometrie-Bereiche ab Februar, nicht vorgewählt), `energieformeln10` (E_Pot = m · g · H, E_kin, E_sp, g = 10 N/kg, ohne W = F · s; thermische Energie zuletzt, nicht vorgewählt; eigener Satz neben dem Turniersatz `energie10`), `atommodellq2`, `vektorene` (E, vorgewählt bis Betrag). Alle festen Fragen mit `t`. Helfer: `srEnFest(fn, tabelle)` baut feste Listen aus Zahlentabellen `[t, …]` und setzt `t` und `pr` (Aufgaben, für die `fn` `null` liefert, fallen still weg: nach Änderungen die Anzahl prüfen), `srEnListe(auftrag, [[t, Frage, richtig, f1, f2, f3, Begründung]])` für Handgeschriebenes; `srEnFest` steht im Physik-10-Block und wird von Q2 und E mitbenutzt. Klasse 7: `srWert7`, `srSatz7`, `srGrund7`, `srPreis7`, `srZins7`, `srAnteil7`, Liste `SRT_GWP`. Klasse 10: `srRwBild(d)` rechtwinklige Dreiecke in drei Lagen, `SR_VFIG`, Listen `SRT_VERH`, `SRT_WINKEL`, `SRT_SATZ`. Q2: `SRQ2_EN` (Niveaus mit zwei Nachkommastellen), `srAtDelta`, `srAtLambda` (h · c ≈ 1240 eV · nm). E: Generatoren `srERech`, `srEBetrag`, `srESkalar`, `srEOrtho`, `srEGer`, `srELage2` u. a., nutzen `srV`, `srPunkt` aus dem Q1-Satz.
 
 **Standard:** `kraefte` ohne Wechselwirkungsprinzip (Maske 31), `magnetfeld` ohne die beiden Induktionsbereiche (Maske 15). Wenn behandelt: im Setup anhaken.

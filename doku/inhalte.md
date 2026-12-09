@@ -97,8 +97,18 @@ Satzwahl, gezogen wird nur aus den angehakten (`qIndizes(satz, maske)`, Maske
 als Bitfeld, 0 = alle). Mindestens ein Häkchen bleibt immer gesetzt; die Wahl
 merkt sich der Beamer je Satz in `quiz_bereiche_v1`. Höchstens 7 Bereiche, mehr
 passen nicht in den Offline-Code. Ohne gespeicherte Wahl ist nur der erste
-Bereich angehakt; `alleBereiche:true` am Satz hakt dann alle an (etwa beim
-Trainingssatz einer Einheit).
+Bereich angehakt; `standard` (Bitmaske, wie beim Speedrechnen) hakt die
+Bereiche an, die zuerst dran sind, `alleBereiche:true` am Satz hakt alle an (etwa beim
+Trainingssatz einer Einheit). `standard` geht vor `alleBereiche` (09.12.2026).
+
+**Sätze vom 09.12.2026 (Januar-Themen).** `Q7_PROZENT` (7, Prozent- und Zinsrechnung),
+`Q10_AEHNLICH` (10, Ähnlichkeit und Trigonometrie), `Q10_ENERGIEFORMELN` (10 Physik,
+Höhen-, kinetische, Spannenergie, thermische Energie), `Q2_ATOM` (Q2, quantenmechanisches
+Atommodell), `QE_VEKTOREN` (E, Vektoren und Geraden); Bingo `B7_PROZENT`. Helfer:
+`aeDia(o)` Geometrie-SVG aus Einheitenkoordinaten (`fl` Flächen, `li` Linien, `pk` Punkte,
+`rw` rechte Winkel, `bo` Winkelbögen, `t` Beschriftungen), `aeS(s)` Strecke mit Überstrich,
+`aeM(s)` wie `aM` mit aufrechtem sin/cos/tan, `aeBr(z, n)` Bruch, `q10Rw(...)` rechtwinkliges
+Dreieck; `qeP(name, a, b, c)` Punkt, `qeEb(k)` Koordinatenebene, `qeGer(name, p, t, u)` Gerade.
 
 **Basale Kompetenzen aus dem Mathe-Trainer.** `Q7_BASAL` ist kein
 handgeschriebener Satz, sondern ein Export aus dem Trainingsprogramm

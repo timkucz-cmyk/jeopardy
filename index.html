@@ -17600,7 +17600,7 @@ var Q10_AEHNLICH = {
     {b:4, q:"Die Ankathete von "+aM("α")+" ist 4 cm lang, und es gilt "+aeM("tan(α) = 2")+". Wie lang ist die Gegenkathete?",
       a:["8 cm", "2 cm", "6 cm", "0,5 cm"], r:0,
       s:aeM("tan(α)")+" = Gegenkathete : Ankathete, also Gegenkathete = 4 cm · 2 = 8 cm."},
-    {b:4, q:"Was steht in der Checklist „Seitenlänge bestimmen“ ganz am Anfang?",
+    {b:4, q:"Was steht in der Checkliste „Seitenlänge bestimmen“ ganz am Anfang?",
       a:["Alle Seiten und Winkel benennen.", "Nach der unbekannten Größe umformen.", "Die Gleichung auswählen.", "Das Ergebnis runden."], r:0,
       s:"Erst benennen (Gegenkathete, Ankathete, Hypotenuse), dann sin, cos und tan aufschreiben, die Gleichung wählen und umformen."},
 
@@ -25017,7 +25017,7 @@ var MM7_PROZENT = {
       b:{t:"Fehler", h:"Durch die Prozentzahl geteilt statt mit 0,2 malgenommen"},
       w:"20 % ist ein Fünftel: 60 € : 5 = 12 €."},
     {art:"fehler", a:{t:"Falsche Rechnung", h:"Preis steigt von 40 € auf 50 €:<br>" + M("10 : 50 = 0,2") + ", also 20 %"},
-      b:{t:"Fehler", h:"Auf den neuen Preis bezogen statt auf den alten"},
+      b:{t:"Fehler", h:"Durch den neuen statt durch den alten Preis geteilt"},
       w:"Grundwert ist der alte Preis: 10 : 40 = 0,25 = 25 %."},
     {art:"fehler", a:{t:"Falsche Rechnung", h:"Nach 25 % Rabatt 30 €. Vorher:<br>" + M("30 + 7,5 = 37,5") + ", also 37,50 €"},
       b:{t:"Fehler", h:"Die 25 % vom neuen Preis berechnet"},
@@ -29914,15 +29914,15 @@ var SRT_SATZ = [
   ["kein rechter Winkel", "a, b, α", "β", [0, 2, 3, 4], 3],
   ["kein rechter Winkel", "b, c, α", "a", [1, 0, 2, 4], 2],
   ["rechter Winkel bei C", "a, b", "c", [2, 0, 3, 5], 1],
-  ["rechter Winkel bei C", "c, a", "b", [2, 0, 3, 5], 1],
+  ["rechter Winkel bei C", "c, a", "b", [2, 1, 3, 5], 1],
   ["rechter Winkel bei C", "c, α", "a", [4, 2, 1, 3], 1],
   ["rechter Winkel bei C", "a, b", "α", [4, 0, 2, 3], 2],
   ["beliebiges Dreieck", "α, β", "γ", [3, 0, 1, 2], 1]
 ].map(function(x){
   var tipp = ["Der Sinussatz braucht eine Seite mit ihrem Gegenwinkel.", "Der Kosinussatz braucht zwei Seiten und den Winkel dazwischen oder alle drei Seiten.",
-    "Pythagoras gilt nur im rechtwinkligen Dreieck und liefert nur Seiten.", "Die Winkelsumme hilft nur, wenn zwei Winkel bekannt sind.",
+    "Pythagoras braucht ein rechtwinkliges Dreieck mit zwei bekannten Seiten und liefert nur Seiten.", "Die Winkelsumme hilft nur, wenn zwei Winkel bekannt sind.",
     "Sinus, Kosinus und Tangens gelten nur im rechtwinkligen Dreieck.", "Für Strahlensätze braucht man Parallelen."];
-  return { t:x[4], auftrag:"Welcher Satz hilft?", q:x[0] + srGes("gegeben: " + srM(x[1])) + srGes("gesucht: " + srM(x[2])),
+  return { t:x[4], auftrag:"Welcher Satz hilft direkt?", q:x[0] + srGes("gegeben: " + srM(x[1])) + srGes("gesucht: " + srM(x[2])),
     a:x[3].map(function(i){ return SR10_SATZ[i]; }), w:[""].concat(x[3].slice(1).map(function(i){ return tipp[i]; })),
     s:SR10_SATZ[x[3][0]] + ": " + tipp[x[3][0]] };
 });
@@ -30198,7 +30198,7 @@ var SRQ2_WASSERSTOFF = srEnListe("Orbitale des Wasserstoffatoms", [
   [2, "Was bedeutet eine Knotenfläche?", "Nachweis&shy;wahrscheinlichkeit null", "besonders viele Nachweise", "Dort sitzt der Kern.", "Dort kreist das Elektron.", "Auf der Knotenfläche wird das Elektron nicht nachgewiesen."],
   [2, "Je größer n, desto …", "größer das Orbital", "kleiner das Orbital", "stärker gebunden", "kleiner die Energie", "Größeres n: größeres Orbital, höhere Energie, schwächer gebunden."],
   [3, "Welches Orbital hat beim Wasserstoff dieselbe Energie wie 2s?", "2p", "1s", "3s", "keins", "Beim Wasserstoff hängt die Energie nur von n ab."],
-  [3, "Das Elektron ist im 2p-Orbital. Was ist richtig?", "Es pendelt nicht zwischen den Hälften.", "Es fliegt eine Acht.", "Es durchquert die Knotenebene schnell.", "Es ist halb in jeder Hälfte.", "Es gibt keine Bahn. Man weist es mal in der einen, mal in der anderen Hälfte nach."],
+  [3, "Das Elektron ist im 2p-Orbital. Was ist richtig?", "Es pendelt nicht zwischen den Hälften.", "Es fliegt eine Acht.", "Es durchquert die Knotenebene schnell.", "Es hält sich nur in der Knotenebene auf.", "Es gibt keine Bahn. Man weist es mal in der einen, mal in der anderen Hälfte nach."],
   [1, "Wie viele Elektronen hat ein Wasserstoffatom?", "eins", "zwei", "keins", "so viele wie Orbitale", "Ein Proton, ein Elektron."]
 ]);
 var SRQ2_EMISSION = srEnListe("Emission und Absorption", [
@@ -30327,12 +30327,14 @@ function srERech(t, p){
 }
 /* [t, v] oder [t, A, B]: Betrag bzw. Abstand, nur ganzzahlige Laengen */
 function srEBetrag(t, p){
-  var ab = p.length > 2, v = ab ? srDrei(function(k){ return p[2][k] - p[1][k]; }) : p[1], S = 0, b = 0, m = 0, w;
+  var ab = p.length > 2, v = ab ? srDrei(function(k){ return p[2][k] - p[1][k]; }) : p[1], S = 0, b = 0, m = 0, w, mw;
   v.forEach(function(x){ S += x * x; b += Math.abs(x); m += x < 0 ? -x * x : x * x; });
   w = Math.sqrt(S);
+  /* Fehler "negatives Quadrat" nur, wenn er einen anderen, glatten Betrag ergibt */
+  mw = m > 0 && m !== S && Math.sqrt(m) % 1 === 0 ? Math.sqrt(m) : 0;
   return srWerte(t, { auftrag:ab ? "Abstand der Punkte" : "Betrag des Vektors", q:ab ? srPunkt("A", p[1]) + srGes(srPunkt("B", p[2])) + srGes("Abstand = ?") : "|" + srV(v) + "| = ?", r:w,
     s:(ab ? agP("AB") + " = " + srV(v) + ", " : "") + v.map(function(x){ return srKlammer(x) + "²"; }).join(" + ") + " = " + S + ", √" + S + " = " + w,
-    falsch:[[S, "Am Ende noch die Wurzel ziehen."], [b, "Erst jede Koordinate quadrieren."], [m, "Auch das Quadrat einer negativen Zahl ist positiv."], [2 * b, "Quadrieren heißt nicht verdoppeln."], [w + 1], [w - 1], [w + 2], [w - 2]] });
+    falsch:[[S, "Am Ende noch die Wurzel ziehen."], [b, "Erst jede Koordinate quadrieren."]].concat(mw ? [[mw, "Auch das Quadrat einer negativen Zahl ist positiv."]] : [], [[2 * b, "Quadrieren heißt nicht verdoppeln."], [w + 1], [w - 1], [w + 2], [w - 2]]) });
 }
 /* [t, a, b, i, j]: Skalarprodukt, Fehler: Vorzeichen oder plus statt mal */
 function srESkalar(t, p){
