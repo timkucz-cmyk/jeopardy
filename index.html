@@ -1398,6 +1398,28 @@
   /* ---------- Speedrechnen (Praefix sr) ----------
      srBrett liegt immer mit der langen Kante zu den beiden Personen, auch
      wenn das Tablet hochkant meldet: srLage() setzt Groesse und Drehung. */
+  /* Speedrechnen-Turnier: Spielerpass auf dem eigenen Tablet */
+  #srPass{padding:20px 16px 40px;}
+  .pt-karte{max-width:620px; margin:0 auto; display:flex; flex-direction:column; gap:16px; text-align:center;}
+  .pt-name{font-size:34px; font-weight:700; line-height:1.15; margin:0;}
+  .pt-siege{display:flex; justify-content:center; gap:10px; flex-wrap:wrap;}
+  .pt-siege i{display:block; width:30px; height:30px; border-radius:50%; border:3px solid var(--qa1);}
+  .pt-siege i.an{background:var(--qa1);}
+  .pt-zahl{margin:0; font-size:22px; color:var(--fg-2);}
+  .pt-auftrag{margin:0; font-size:20px; color:var(--fg-1);}
+  .pt-qr{width:100%; max-width:340px; margin:0 auto; padding:8px; border:1px solid var(--line-1); border-radius:10px; background:var(--surface-page);}
+  .pt-qr svg{display:block; width:100%; height:auto;}
+  .pt-box{display:flex; flex-direction:column; gap:12px; padding:16px; border:2px solid var(--line-2); border-radius:10px; background:var(--surface-page);}
+  .pt-box.ok{border-color:var(--ok); background:var(--ok-soft);}
+  .pt-box.warn{border-color:var(--warn); background:var(--warn-soft);}
+  .pt-meldung{margin:0; font-size:19px; font-weight:600;}
+  .pt-knoepfe{display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+  .pt-karte .btn, .pt-scan .btn{min-height:54px; font-size:19px;}
+  .pt-verlauf{margin:0; font-size:16px; color:var(--fg-3);}
+  .pt-eingabe{width:100%; max-width:360px; margin:0 auto; padding:10px 14px; font:inherit; font-size:24px; text-align:center; border:2px solid var(--line-2); border-radius:8px;}
+  .pt-sieg{margin:0; font-size:44px; font-weight:700; color:var(--ok);}
+  .pt-scan{max-width:620px; margin:0 auto; display:flex; flex-direction:column; gap:12px; text-align:center;}
+  .pt-scan .sub{font-size:19px;}
   #srGame{
     --sr-blau:var(--qa1); --sr-blau-soft:#e3edf4; --sr-orange:#b8500a; --sr-orange-soft:#faeadd;
     position:fixed; top:0; left:0; right:0; bottom:0; z-index:5; overflow:hidden; background:var(--surface-soft);
@@ -2692,8 +2714,20 @@
       <div class="st-inhalt">
         <h2 class="st-frage">Partie einstellen</h2>
         <div class="katalogwahl">
+          <label class="feld"><span class="label">Modus</span>
+            <select id="srModus">
+              <option value="">Einzelne Partien</option>
+              <option value="t">Turnier, alle mit eigenem Tablet</option>
+            </select></label>
+          <label class="feld sr-tur" style="display:none"><span class="label">Anwesend</span>
+            <select id="srAnzahl"></select></label>
+          <label class="feld sr-tur" style="display:none"><span class="label">Turniersieg bei</span>
+            <select id="srSiege"></select></label>
+        </div>
+        <div class="katalogwahl">
           <label class="feld"><span class="label">Länge</span>
             <select id="srZiel">
+              <option value="p3">Wer zuerst 3 Punkte hat</option>
               <option value="p5">Wer zuerst 5 Punkte hat</option>
               <option value="p10">Wer zuerst 10 Punkte hat</option>
               <option value="p15">Wer zuerst 15 Punkte hat</option>
@@ -2715,9 +2749,19 @@
           <ol>
             <li>Das Tablet liegt quer zwischen Blau und Orange. Beide sehen dieselbe Aufgabe, die Antworten stehen verschieden angeordnet.</li>
             <li>Wer zuerst die richtige Antwort antippt, bekommt den Punkt. Bei Gleichstand (höchstens 25 Millisekunden) bekommen ihn beide.</li>
-            <li>Falsche Antwort: gesperrt bis zur nächsten Aufgabe, die andere Person darf weiter antworten.</li>
+            <li>Falsche Antwort: ein Punkt Abzug (der Stand kann unter null fallen) und gesperrt bis zur nächsten Aufgabe, die andere Person darf weiter antworten.</li>
             <li>„Überspringen“ gilt, wenn niemand mehr antworten will. Danach steht die Lösung da.</li>
             <li>Am Ende stehen auf jeder Seite die eigenen Fehler zum Nachlesen.</li>
+          </ol>
+        </details>
+        <details class="ek-regeln sr-tur" style="display:none">
+          <summary>So läuft das Turnier</summary>
+          <ol>
+            <li>Alle scannen den Code unten mit dem eigenen Tablet und tragen ihren Vornamen ein.</li>
+            <li>Gespielt wird nur gegen jemanden mit gleich vielen Siegen. Eine Person scannt den Spielerpass der anderen, gespielt wird auf ihrem Tablet.</li>
+            <li>Sieg: ein Punkt im Turnier. Niederlage: der Stand bleibt. Danach scannt die andere Person den Ergebnis-Code.</li>
+            <li>Keine Frage kommt für jemanden doppelt. Mit jedem Sieg werden die Fragen schwerer.</li>
+            <li>Wer zuerst die eingestellte Zahl an Siegen hat, gewinnt das Turnier. Gleichstand in einer Partie gibt es nicht: Es geht weiter, bis eine Person vorn liegt.</li>
           </ol>
         </details>
       </div>
@@ -2730,14 +2774,16 @@
         <div class="sr-qrzeile">
           <div class="sr-qr" id="srQr"></div>
           <div style="flex:1 1 260px; min-width:0">
-            <p class="sub">Zu zweit ein Tablet, flach auf dem Tisch. Der Code öffnet die Partie mit diesen Einstellungen, jedes Tablet stellt eigene Aufgaben.</p>
+            <p class="sub sr-einzel">Zu zweit ein Tablet, flach auf dem Tisch. Der Code öffnet die Partie mit diesen Einstellungen, jedes Tablet stellt eigene Aufgaben.</p>
+            <p class="sub sr-tur" style="display:none">Alle scannen den Code mit dem eigenen Tablet. Für die nächste Klasse „Neues Turnier“ wählen, sonst spielt sie im selben Turnier weiter.</p>
+            <p class="sr-tur" style="display:none"><button class="btn btn-quiet" id="srNeuTurnierBtn">Neues Turnier</button></p>
             <p class="sr-link" id="srLink"></p>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="ek-start">
+    <div class="ek-start sr-einzel">
       <button class="btn btn-primary" id="srStartBtn"></button>
     </div>
 
@@ -2751,6 +2797,18 @@
         <button type="button" class="sr-pause" id="srPauseBtn" data-sr="pause" aria-label="Pause"></button>
       </div>
       <div class="sr-seite sr-p0" id="srSeite0"></div>
+    </div>
+  </section>
+
+  <section id="srPass" style="display:none">
+    <div class="pt-karte" id="ptInhalt"></div>
+    <div class="pt-scan" id="ptScan" style="display:none">
+      <div class="qvideo" id="ptVideoRahmen"><video id="ptVideo" playsinline muted></video></div>
+      <p class="sub" id="ptScanStatus"></p>
+      <div class="pt-knoepfe">
+        <select id="ptKameraSel" aria-label="Kamera"></select>
+        <button type="button" class="btn btn-quiet" data-pt="aus">Abbrechen</button>
+      </div>
     </div>
   </section>
 
@@ -19506,7 +19564,7 @@ function qKameraStarten(){
     v.srcObject = stream;
     v.play().catch(function(){});
     qKameraListe();
-    qScanStatus("Kamera läuft. Tablets mit der Endkarte davorhalten.");
+    qScanStatus(ziel.laeuft || "Kamera läuft. Tablets mit der Endkarte davorhalten.");
     qDetektorHolen().then(function(){ if(lauf === qoff.lauf) qScanSchritt(lauf); });
   }, function(err){
     if(lauf !== qoff.lauf) return;
@@ -26899,6 +26957,14 @@ var SR10_WANDLER = [
   ["Bogen schießt den Pfeil ab", "s", "k", "c"], ["Ball wird beim Aufprall zusammengedrückt", "k", "s", "c"], ["Pflanze wächst im Sonnenlicht", "l", "c", "e"], ["Sonne erwärmt den Asphalt", "l", "t", "c"],
   ["Elektrischer Aufzug fährt nach oben", "e", "p", "s"]
 ];
+function srFormFrage(x){
+  return { auftrag:"Welche Energieform ist es vor allem?", q:x[0], a:x[1].split("").map(function(k){ return SR_EF[k]; }), s:x[2] };
+}
+function srWandelFrage(x){
+  function p(a, b){ return SR_EK[a] + " → " + SR_EK[b]; }
+  return { auftrag:"Welche Energieumwandlung passt?", q:x[0], a:[p(x[1], x[2]), p(x[2], x[1]), p(x[3], x[2]), p(x[2], x[3])], s:"Vorher " + SR_EF[x[1]] + ", nachher " + SR_EF[x[2]] + ".",
+    w:["", "Genau andersherum.", "Vorher ist es " + SR_EF[x[1]] + ".", "Vorher " + SR_EF[x[1]] + ", nachher " + SR_EF[x[2]] + "."] };
+}
 var SR10_STROM = {
   kurz:"strom10", fach:"Physik", stufe:"10", titel:"Strom und Energie",
   unter:"Einheiten, Ohm’sches Gesetz, Schaltungen, Energieformen",
@@ -26906,14 +26972,216 @@ var SR10_STROM = {
     {name:"Einheiten umrechnen", neu:srUmrechnen([["mA", "A"], ["mV", "V"], ["V", "kV"], ["Ω", "kΩ"], ["J", "kJ"], ["kJ", "MJ"]])},
     {name:"Ohm’sches Gesetz", neu:srGesetz("Ohm’sches Gesetz", [["U", "V"], ["R", "Ω"], ["I", "A"]], [2, 3, 4, 5, 6, 8, 10, 12, 20, 30, 40, 50], [2, 3, 4, 5, 6, 0.5, 0.2, 0.1])},
     {name:"Reihen- und Parallelschaltung", neu:srSchaltung},
-    {name:"Energieformen", fragen:SR10_FORMEN.map(function(x){
-      return { auftrag:"Welche Energieform ist es vor allem?", q:x[0], a:x[1].split("").map(function(k){ return SR_EF[k]; }), s:x[2] };
-    })},
-    {name:"Energieumwandlungen", fragen:SR10_WANDLER.map(function(x){
-      function p(a, b){ return SR_EK[a] + " → " + SR_EK[b]; }
-      return { auftrag:"Welche Energieumwandlung passt?", q:x[0], a:[p(x[1], x[2]), p(x[2], x[1]), p(x[3], x[2]), p(x[2], x[3])], s:"Vorher " + SR_EF[x[1]] + ", nachher " + SR_EF[x[2]] + ".",
-        w:["", "Genau andersherum.", "Vorher ist es " + SR_EF[x[1]] + ".", "Vorher " + SR_EF[x[1]] + ", nachher " + SR_EF[x[2]] + "."] };
-    })}
+    {name:"Energieformen", fragen:SR10_FORMEN.map(srFormFrage)},
+    {name:"Energieumwandlungen", fragen:SR10_WANDLER.map(srWandelFrage)}
+  ]
+};
+
+/* ---- Klasse 10 Physik: Energie, Arbeit, Leistung (Turnier 09.12.2026) ----
+   Ohne Formeln: Arbeit = Energie, die einem System zugefuehrt oder
+   entzogen wird; Leistung = wie schnell Energie umgewandelt wird.
+   W = F * s ist noch nicht behandelt. t = Schwierigkeit 1 bis 3 fuer das
+   Turnier. Fragen und Bereiche nur hinten ergaenzen (Bitfeld im Turnier). */
+/* Speedrechnen-Turnier Physik Klasse 10: Energie, Arbeit, Leistung */
+var SRT_FORMEN = [
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Ein Skispringer sitzt ganz oben still auf dem Startbalken.", a:["potenzielle Energie", "kinetische Energie", "Spannenergie", "elektrische Energie"], s:"Er ruht noch, ist aber hoch oben."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Ein Eishockey-Puck gleitet schnell über das Eis.", a:["kinetische Energie", "potenzielle Energie", "Spannenergie", "Strahlungsenergie"], s:"Der Puck bewegt sich schnell."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Eine gespannte Mausefalle, die noch nicht zugeschnappt ist.", a:["Spannenergie", "kinetische Energie", "elektrische Energie", "Strahlungsenergie"], s:"Die Feder der Falle ist elastisch verformt."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Ein Lineal ist stark gebogen, kurz bevor es losschnellt.", a:["Spannenergie", "elektrische Energie", "Strahlungsenergie", "kinetische Energie"], s:"Das Lineal ist elastisch verformt und ruht noch."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Der Stab eines Stabhochspringers ist maximal gebogen. Was steckt im Stab?", a:["Spannenergie", "elektrische Energie", "Strahlungsenergie", "chemische Energie"], s:"Der Stab ist elastisch verformt."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Ein Sprungbrett ist unter der Springerin ganz nach unten durchgebogen.", a:["Spannenergie", "kinetische Energie", "elektrische Energie", "Strahlungsenergie"], s:"Das Brett ist elastisch verformt."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Ein glühendes Hufeisen liegt frisch aus dem Schmiedefeuer auf dem Amboss.", a:["thermische Energie", "Spannenergie", "elektrische Energie", "kinetische Energie"], s:"Das Eisen ist sehr heiß."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Heißes Wasser in einer Wärmflasche.", a:["thermische Energie", "Spannenergie", "elektrische Energie", "kinetische Energie"], s:"Das Wasser ist heiß."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Holzscheite liegen im Kamin und sind noch nicht angezündet.", a:["chemische Energie", "elektrische Energie", "Spannenergie", "Strahlungsenergie"], s:"Holz ist ein Brennstoff und speichert chemische Energie."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Das Gas in der Kartusche eines Campingkochers.", a:["chemische Energie", "elektrische Energie", "kinetische Energie", "Strahlungsenergie"], s:"Das Gas ist ein Brennstoff und speichert chemische Energie."},
+  {t:2, auftrag:"Welche Energieform vor allem?", q:"Eine neue Batterie liegt in der Schublade.", a:["chemische Energie", "elektrische Energie", "Spannenergie", "Strahlungsenergie"], w:["", "Elektrische Energie wird erst übertragen, wenn ein Strom fließt.", "In der Batterie ist nichts elastisch verformt.", "Die Batterie gibt kein Licht ab."], s:"Die Batterie speichert die Energie in ihren Stoffen."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Das wird über die Oberleitung zur E-Lok übertragen.", a:["elektrische Energie", "chemische Energie", "Strahlungsenergie", "Spannenergie"], s:"Durch die Leitung fließt Strom."},
+  {t:2, auftrag:"Welche Energieform vor allem?", q:"Das liefert der Akku eines E-Bikes über das Kabel an den Motor.", a:["elektrische Energie", "chemische Energie", "kinetische Energie", "Strahlungsenergie"], w:["", "Im Akku ist sie chemisch gespeichert, durch das Kabel fließt elektrische Energie.", "Kinetische Energie entsteht erst im Motor.", "Das Kabel gibt kein Licht weiter."], s:"Durch das Kabel wird elektrische Energie übertragen."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Das trifft aus dem Lichtkegel einer Taschenlampe auf die Wand.", a:["Strahlungsenergie", "elektrische Energie", "chemische Energie", "kinetische Energie"], w:["", "Elektrische Energie fließt nur im Stromkreis der Lampe, nicht im Lichtkegel.", "Chemisch gespeichert ist sie in der Batterie, nicht im Licht.", "Licht ist kein bewegter Körper."], s:"Licht überträgt Strahlungsenergie."},
+  {t:2, auftrag:"Welche Energieform vor allem?", q:"Eine Infrarot-Wärmelampe wärmt Küken aus 50 cm Abstand. Was überträgt sie?", a:["Strahlungsenergie", "elektrische Energie", "chemische Energie", "Spannenergie"], w:["", "Elektrische Energie bekommt die Lampe aus dem Kabel; zu den Küken gelangt Strahlung.", "Die Lampe gibt keine Stoffe ab.", "Nichts wird elastisch verformt."], s:"Infrarotstrahlung überträgt Energie über den Abstand hinweg."},
+  {t:2, auftrag:"Welche Energieform vor allem?", q:"Das gibt der Mikrowellenherd im Garraum an das Essen ab.", a:["Strahlungsenergie", "elektrische Energie", "kinetische Energie", "Spannenergie"], w:["", "Das Kabel liefert elektrische Energie, ins Essen gelangt Strahlung.", "Das Essen wird nicht in Bewegung versetzt.", "Nichts wird elastisch verformt."], s:"Mikrowellen sind Strahlung, ähnlich wie Licht."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Ein Kind sitzt still oben auf der Rutsche.", a:["potenzielle Energie", "kinetische Energie", "Spannenergie", "Strahlungsenergie"], s:"Das Kind ruht, ist aber hoch oben."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Eine Fahrstuhlkabine steht still im 10. Stock.", a:["potenzielle Energie", "kinetische Energie", "Spannenergie", "chemische Energie"], s:"Die Kabine ruht hoch oben."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Ein Skateboarder rollt schnell über den ebenen Schulhof.", a:["kinetische Energie", "potenzielle Energie", "Spannenergie", "Strahlungsenergie"], s:"Er bewegt sich schnell auf gleicher Höhe."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Ein Güterzug rollt mit voller Fahrt durch den Bahnhof.", a:["kinetische Energie", "Spannenergie", "Strahlungsenergie", "potenzielle Energie"], s:"Der Zug bewegt sich schnell."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Eine Kletterin hängt ruhig ganz oben an der Kletterwand.", a:["potenzielle Energie", "kinetische Energie", "elektrische Energie", "Strahlungsenergie"], s:"Sie ruht, ist aber hoch oben."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Ein Dartpfeil fliegt auf die Scheibe zu.", a:["kinetische Energie", "Spannenergie", "elektrische Energie", "chemische Energie"], s:"Der Pfeil bewegt sich schnell."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Das gibt ein Bildschirm an deine Augen ab.", a:["Strahlungsenergie", "elektrische Energie", "kinetische Energie", "Spannenergie"], s:"Der Bildschirm sendet Licht aus."},
+  {t:1, auftrag:"Welche Energieform vor allem?", q:"Ein Topf mit heißem Nudelwasser steht auf dem Tisch.", a:["thermische Energie", "elektrische Energie", "Spannenergie", "kinetische Energie"], s:"Das Wasser ist heiß."},
+  {t:2, auftrag:"Wovon hängt die Energie ab?", q:"Wovon hängt die potenzielle Energie eines Steins ab?", a:["von Masse und Höhe", "von Masse und Tempo", "von Höhe und Tempo", "von Temperatur und Höhe"], w:["", "Das Tempo bestimmt die kinetische Energie, nicht die potenzielle.", "Das Tempo spielt für die potenzielle Energie keine Rolle.", "Die Temperatur gehört zur thermischen Energie."], s:"Je schwerer und je höher, desto mehr potenzielle Energie."},
+  {t:1, auftrag:"Wovon hängt die Energie ab?", q:"Wovon hängt die kinetische Energie eines Körpers ab?", a:["Masse und Geschwindigkeit", "Höhe und Geschwindigkeit", "Masse und Höhe", "Temperatur und Masse"], w:["", "Die Höhe gehört zur potenziellen Energie.", "Masse und Höhe bestimmen die potenzielle Energie.", "Die Temperatur gehört zur thermischen Energie."], s:"Je schwerer und je schneller, desto mehr kinetische Energie."},
+  {t:1, auftrag:"Wer hat mehr?", q:"Zwei gleiche Federn, eine wird weiter gedehnt. Welche hat mehr Spannenergie?", a:["die weiter gedehnte", "die weniger gedehnte", "beide gleich viel", "die zuerst gedehnte"], s:"Je stärker die Verformung, desto mehr Spannenergie."},
+  {t:1, auftrag:"Wer hat mehr?", q:"Ein Radfahrer fährt erst 10 km/h, dann 20 km/h. Wann hat er mehr kinetische Energie?", a:["bei 20 km/h", "bei 10 km/h", "beide Male gleich viel", "nur beim Bremsen"], s:"Je schneller, desto mehr kinetische Energie."},
+  {t:1, auftrag:"Wer hat mehr?", q:"Je 1 Liter Wasser mit 20 °C und mit 60 °C: Welches hat mehr thermische Energie?", a:["das mit 60 °C", "das mit 20 °C", "beide gleich viel", "hängt vom Gefäß ab"], s:"Gleiche Menge, höhere Temperatur: mehr thermische Energie."},
+  {t:2, auftrag:"Wer hat mehr?", q:"Eimer und volle Badewanne, je mit Wasser von 30 °C. Wo ist mehr thermische Energie?", a:["in der Badewanne", "im Eimer", "in beiden gleich viel", "in keinem, 30 °C ist kühl"], w:["", "Gleiche Temperatur, aber im Eimer ist viel weniger Wasser.", "Gleiche Temperatur heißt nicht gleiche Energie: Es kommt auch auf die Menge an.", "Auch Wasser von 30 °C hat thermische Energie."], s:"Gleiche Temperatur, aber viel mehr Wasser: mehr thermische Energie."},
+  {t:1, auftrag:"Was passiert mit der Energie?", q:"Ein Blumentopf wird vom Boden auf die Fensterbank gestellt. Seine potenzielle Energie …", a:["nimmt zu", "nimmt ab", "bleibt gleich", "wird null"], s:"Der Topf steht danach höher."},
+  {t:2, auftrag:"Wer hat mehr?", q:"Zwei gleiche Gläser im selben Fach, eins voll, eins leer. Wo ist mehr potenzielle Energie?", a:["das volle Glas", "das leere Glas", "beide gleich viel", "keins, beide stehen still"], w:["", "Das leere Glas ist leichter.", "Gleiche Höhe, aber das volle Glas hat mehr Masse.", "Auch ruhende Körper haben potenzielle Energie, wenn sie hoch liegen."], s:"Gleiche Höhe, größere Masse: mehr potenzielle Energie."},
+  {t:3, auftrag:"Welche Energieformen?", q:"Ein Ball rollt über einen 1 m hohen Tisch. Welche Energie hat er, bezogen auf den Boden?", a:["potenzielle und kinetische", "nur kinetische", "nur potenzielle", "kinetische und Spannenergie"], w:["", "Er liegt 1 m über dem Boden, hat also auch potenzielle Energie.", "Er rollt, hat also auch kinetische Energie.", "Der Ball ist nicht verformt."], s:"Er ist in Bewegung und liegt höher als der Boden."},
+  {t:3, auftrag:"Welche Energieformen?", q:"Eine gezupfte Gitarrensaite schwingt. Welche Energieformen wechseln sich ab?", a:["Spannenergie und kinetische", "potenzielle und kinetische", "Spannenergie und elektrische", "thermische und kinetische"], w:["", "Die Saite wird gespannt ausgelenkt, die Höhe spielt kaum eine Rolle.", "In der Saite fließt kein Strom.", "Die Saite wird nicht abwechselnd heiß und kalt."], s:"Ausgelenkt ist sie gespannt, in der Mitte am schnellsten."}
+];
+
+var SRT_BEGRIFFE = [
+  {t:1, auftrag:"Energie, Arbeit oder Leistung?", q:"Welche Größe gibt an, wie schnell Energie umgewandelt wird?", a:["Leistung", "Arbeit", "Energie", "Kraft"], w:["", "Arbeit ist zugeführte oder entzogene Energie, kein Tempo.", "Energie sagt nichts über die Zeit aus.", "Kraft ist keine Energiegröße."], s:"Leistung ist Energie pro Zeit."},
+  {t:1, auftrag:"Energie, Arbeit oder Leistung?", q:"Wie nennt man das Hinzufügen oder Wegnehmen von Energie bei einem System?", a:["Arbeit", "Leistung", "Kraft", "Masse"], w:["", "Leistung sagt, wie schnell das geht.", "Kraft ist keine Energiegröße.", "Die Masse ist eine Eigenschaft des Körpers."], s:"Arbeit fügt einem System Energie hinzu oder nimmt sie weg."},
+  {t:1, auftrag:"Welche Einheit?", q:"In welcher Einheit gibt man Leistung an?", a:["Watt", "Joule", "Newton", "Kilowattstunde"], w:["", "Joule ist die Einheit der Energie.", "Newton ist die Einheit der Kraft.", "Die Kilowattstunde ist eine Energieeinheit."], s:"Leistung misst man in Watt (W)."},
+  {t:1, auftrag:"Welche Einheit?", q:"In welcher Einheit misst man Arbeit?", a:["Joule", "Watt", "Newton", "Grad Celsius"], w:["", "Watt ist die Einheit der Leistung.", "Newton ist die Einheit der Kraft.", "Grad Celsius ist eine Temperatur."], s:"Arbeit wird wie Energie in Joule gemessen."},
+  {t:1, auftrag:"Welche Einheit?", q:"Welche dieser Größen misst man in Joule?", a:["Energie", "Leistung", "Kraft", "Temperatur"], s:"Energie misst man in Joule (J)."},
+  {t:2, auftrag:"Energie, Arbeit oder Leistung?", q:"Leistung bedeutet …", a:["Energie pro Zeit", "Energie mal Zeit", "Zeit pro Energie", "Energie pro Strecke"], s:"Leistung gibt an, wie viel Energie pro Zeit umgewandelt wird."},
+  {t:1, auftrag:"Welche Einheit?", q:"Arbeit hat dieselbe Einheit wie …", a:["Energie", "Leistung", "Kraft", "Zeit"], s:"Arbeit und Energie misst man beide in Joule."},
+  {t:2, auftrag:"Energie, Arbeit oder Leistung?", q:"Du hebst einen Rucksack auf den Tisch und führst ihm so Energie zu. Wie nennt man das?", a:["Arbeit verrichten", "Leistung speichern", "Kraft erzeugen", "Energie verbrauchen"], s:"Wer einem System Energie zuführt, verrichtet Arbeit."},
+  {t:1, auftrag:"Was stimmt?", q:"Energie wird nicht verbraucht, sondern …", a:["umgewandelt", "vernichtet", "erzeugt", "aufgelöst"], s:"Energie geht nicht verloren, sie ändert nur ihre Form."},
+  {t:2, auftrag:"Energie, Arbeit oder Leistung?", q:"Dieselbe Energie wird in kürzerer Zeit umgewandelt. Das bedeutet …", a:["größere Leistung", "kleinere Leistung", "mehr Arbeit", "weniger Energie"], w:["", "Schneller umwandeln heißt größere, nicht kleinere Leistung.", "Die Energie ist gleich, also auch die Arbeit.", "Die Energie ist laut Aufgabe gleich."], s:"Gleiche Energie in kürzerer Zeit: größere Leistung."},
+  {t:2, auftrag:"Energie, Arbeit oder Leistung?", q:"Ein Gerät hat eine große Leistung. Das heißt, es …", a:["wandelt Energie schnell um", "speichert viel Energie", "wandelt Energie langsam um", "läuft besonders lange"], w:["", "Leistung ist kein Vorrat, sondern ein Tempo.", "Große Leistung heißt schnell, nicht langsam.", "Die Laufzeit sagt nichts über die Leistung."], s:"Große Leistung: viel Energie pro Sekunde."},
+  {t:1, auftrag:"Energie, Arbeit oder Leistung?", q:"Wann wird an einem System Arbeit verrichtet?", a:["wenn ihm Energie zugeführt wird", "wenn man sich dabei anstrengt", "wenn man es still festhält", "wenn man dabei schwitzt"], w:["", "Anstrengung allein ändert die Energie des Systems nicht.", "Beim Festhalten ändert sich die Energie des Systems nicht.", "Schwitzen zeigt nur, dass dein Körper warm wird."], s:"Arbeit heißt: Dem System wird Energie zugeführt oder entzogen."},
+  {t:2, auftrag:"Welche Einheit?", q:"Was bedeutet 1 Watt?", a:["1 Joule pro Sekunde", "1 Joule pro Stunde", "1 Sekunde pro Joule", "1 Kilojoule pro Sekunde"], s:"1 W heißt: 1 J Energie wird pro Sekunde umgewandelt."},
+  {t:1, auftrag:"Welche Größe ist gemeint?", q:"„Der Staubsauger hat 800 W.“ Welche Größe ist gemeint?", a:["Leistung", "Energie", "Arbeit", "Spannung"], s:"Watt ist die Einheit der Leistung."},
+  {t:1, auftrag:"Welche Größe ist gemeint?", q:"„Die Pizza enthält 3000 kJ.“ Welche Größe ist gemeint?", a:["Energie", "Leistung", "Kraft", "Temperatur"], s:"Kilojoule ist eine Einheit der Energie."},
+  {t:2, auftrag:"Welche Größe ist gemeint?", q:"„Auf der Stromrechnung stehen 300 kWh.“ Welche Größe ist gemeint?", a:["Energie", "Leistung", "Stromstärke", "Spannung"], w:["", "Die Kilowattstunde ist trotz „Watt“ im Namen eine Energieeinheit.", "Die Stromstärke misst man in Ampere.", "Die Spannung misst man in Volt."], s:"Bezahlt wird die übertragene Energie, gemessen in kWh."},
+  {t:1, auftrag:"Welche Größe ist gemeint?", q:"„Der Motor hat 75 kW.“ Welche Größe ist gemeint?", a:["Leistung", "Energie", "Arbeit", "Geschwindigkeit"], s:"Kilowatt ist eine Einheit der Leistung."},
+  {t:2, auftrag:"Was stimmt?", q:"Welche Aussage über Arbeit stimmt?", a:["Sie wird in Joule gemessen", "Sie wird in Watt gemessen", "Sie ist dasselbe wie Leistung", "Sie gibt es nur bei Maschinen"], w:["", "Watt ist die Einheit der Leistung.", "Leistung sagt, wie schnell Arbeit verrichtet wird.", "Auch Menschen, Federn oder Wind verrichten Arbeit."], s:"Arbeit ist zugeführte oder entzogene Energie, also in Joule."},
+  {t:2, auftrag:"Was stimmt?", q:"Welche Aussage über Leistung stimmt?", a:["Sie wird in Watt gemessen", "Sie wird in Joule gemessen", "Sie ist gespeicherte Energie", "Sie ist dasselbe wie Arbeit"], w:["", "Joule ist die Einheit von Energie und Arbeit.", "Leistung ist ein Tempo, kein Vorrat.", "Arbeit ist eine Energiemenge, Leistung Energie pro Zeit."], s:"Leistung misst man in Watt."},
+  {t:1, auftrag:"Was stimmt?", q:"Welche Aussage über Energie stimmt?", a:["Sie kann gespeichert werden", "Sie wird in Watt gemessen", "Sie geht beim Umwandeln verloren", "Sie entsteht im Kraftwerk"], w:["", "Watt ist die Einheit der Leistung.", "Energie bleibt erhalten, sie ändert nur ihre Form.", "Das Kraftwerk wandelt Energie nur um."], s:"Energie kann z. B. chemisch im Akku gespeichert werden."},
+  {t:1, auftrag:"Welche Einheit?", q:"Welche Größe wird in Watt statt in Joule gemessen?", a:["Leistung", "Energie", "Arbeit", "Spannenergie"], s:"Energie und Arbeit in Joule, Leistung in Watt."},
+  {t:2, auftrag:"Was stimmt?", q:"Was meint man in der Physik mit einem „System“?", a:["den betrachteten Bereich", "jedes Gerät mit Strom", "nur ein Lebewesen", "eine Maschine mit Motor"], s:"Das System ist der Teil, den man gerade betrachtet, z. B. die Kiste."},
+  {t:2, auftrag:"Energie, Arbeit oder Leistung?", q:"„Der Föhn wandelt in jeder Sekunde 1500 J um.“ Das beschreibt seine …", a:["Leistung", "Energie", "Arbeit", "Spannung"], s:"Energie pro Sekunde ist die Leistung: 1500 W."},
+  {t:1, auftrag:"Was stimmt?", q:"Energie kann man …", a:["speichern und übertragen", "erzeugen und vernichten", "verbrauchen und erzeugen", "vernichten und verbrauchen"], s:"Energie wird gespeichert, übertragen und umgewandelt, aber nie erzeugt oder vernichtet."},
+  {t:3, auftrag:"Energie, Arbeit oder Leistung?", q:"Welche Größe kann in einem System gespeichert sein?", a:["Energie", "Leistung", "Arbeit", "Zeit"], w:["", "Leistung ist ein Tempo, kein Vorrat.", "Arbeit ist der Vorgang des Zuführens oder Entziehens, kein Vorrat.", "Zeit kann man nicht speichern."], s:"Ein System hat Energie; Arbeit ändert sie."},
+  {t:1, auftrag:"Welche Einheit?", q:"Welches Paar aus Größe und Einheit stimmt?", a:["Leistung – Watt", "Energie – Watt", "Arbeit – Watt", "Leistung – Joule"], s:"Leistung in Watt, Energie und Arbeit in Joule."},
+  {t:1, auftrag:"Welche Einheit?", q:"Welche Zuordnung von Größe und Einheit stimmt?", a:["Arbeit – Joule", "Arbeit – Watt", "Leistung – Joule", "Energie – Watt"], s:"Arbeit wird wie Energie in Joule gemessen."},
+  {t:3, auftrag:"Was ist falsch?", q:"„Mein Handy-Akku hat 1000 Watt gespeichert.“ Was ist falsch daran?", a:["Watt ist keine Energieeinheit", "1000 W sind viel zu wenig", "Akkus speichern keine Energie", "Es müsste „kW“ heißen"], w:["", "Nicht die Zahl, sondern die Einheit ist das Problem.", "Akkus speichern sehr wohl Energie, chemisch.", "Auch kW ist eine Einheit der Leistung."], s:"Gespeichert wird Energie (J, kJ, kWh); Watt misst die Leistung."},
+  {t:2, auftrag:"Was stimmt?", q:"Was haben Arbeit und Energie gemeinsam?", a:["die Einheit Joule", "die Einheit Watt", "Beide sind Leistungen", "Beide sind Kräfte"], s:"Arbeit ist zugeführte oder entzogene Energie, beide in Joule."}
+];
+
+var SRT_ARBEIT = [
+  {t:2, auftrag:"Welche Energie ändert sich?", q:"Du hebst eine Kiste vom Boden aufs Regal, dort liegt sie still. System: Kiste.", a:["potenzielle Energie nimmt zu", "potenzielle Energie nimmt ab", "kinetische Energie nimmt zu", "ihre Energie bleibt gleich"], w:["", "Die Kiste liegt danach höher, nicht tiefer.", "Am Ende ruht die Kiste wieder.", "Die Kiste liegt höher, ihr wurde Energie zugeführt."], s:"Die Kiste liegt höher: Ihr wurde potenzielle Energie zugeführt."},
+  {t:2, auftrag:"Wird Arbeit verrichtet?", q:"Du hältst eine schwere Kiste eine Minute lang still. Arbeit an der Kiste?", a:["Nein, Energie bleibt gleich", "Ja, du strengst dich an", "Ja, du brauchst viel Kraft", "Ja, deine Arme ermüden"], w:["", "Anstrengung zählt nicht: Die Energie der Kiste ändert sich nicht.", "Die Kiste bekommt trotzdem keine Energie dazu.", "Deine Muskeln werden warm, aber die Kiste bekommt keine Energie."], s:"Höhe und Tempo der Kiste bleiben gleich, ihre Energie ändert sich nicht."},
+  {t:3, auftrag:"Wird Arbeit verrichtet?", q:"Ein Regal trägt seit Jahren schwere Bücher. Verrichtet es Arbeit an ihnen?", a:["Nein, Energie bleibt gleich", "Ja, es trägt sie ständig", "Ja, es hält sie oben", "Ja, es ist schwer belastet"], w:["", "Tragen allein ändert die Energie der Bücher nicht.", "Die Bücher bleiben auf gleicher Höhe, ihre Energie ändert sich nicht.", "Belastung ist keine Energieänderung der Bücher."], s:"Die Bücher ändern weder Höhe noch Tempo, ihre Energie bleibt gleich."},
+  {t:2, auftrag:"Welche Energie ändert sich?", q:"Ein Kind zieht einen Schlitten gleichmäßig bergauf. Was nimmt beim Schlitten zu?", a:["potenzielle Energie", "chemische Energie", "Spannenergie", "Strahlungsenergie"], s:"Der Schlitten kommt höher, seine potenzielle Energie nimmt zu."},
+  {t:3, auftrag:"Zugeführt oder entzogen?", q:"Du fängst einen geworfenen Ball, bis er ruht. System: Ball.", a:["Ihm wird Energie entzogen", "Ihm wird Energie zugeführt", "Seine Energie bleibt gleich", "Seine Energie wird vernichtet"], w:["", "Er wird langsamer, seine kinetische Energie nimmt ab.", "Er wird langsamer, also ändert sich seine Energie.", "Energie wird nicht vernichtet, sie wird übertragen und umgewandelt."], s:"Der Ball wird langsamer: Seine kinetische Energie wird ihm entzogen."},
+  {t:2, auftrag:"Welche Energie ändert sich?", q:"Du ziehst ein Fitnessband auseinander und hältst es gedehnt. System: Band.", a:["Spannenergie nimmt zu", "Spannenergie nimmt ab", "chemische Energie nimmt zu", "Energie bleibt gleich"], s:"Das Band ist stärker verformt, es hat mehr Spannenergie."},
+  {t:3, auftrag:"Zugeführt oder entzogen?", q:"Ein gespanntes Gummiband schleudert eine Papierkugel weg. System: Gummiband.", a:["Ihm wird Energie entzogen", "Ihm wird Energie zugeführt", "Seine Energie bleibt gleich", "Es erzeugt neue Energie"], w:["", "Das Band entspannt sich, es gibt Energie ab.", "Das Band ist danach entspannt, seine Spannenergie ist weg.", "Energie wird nie erzeugt, nur übertragen."], s:"Das Band entspannt sich und gibt seine Spannenergie an die Kugel ab."},
+  {t:2, auftrag:"Zugeführt oder entzogen?", q:"Ein gespanntes Gummiband schleudert eine Papierkugel weg. System: Papierkugel.", a:["Ihr wird Energie zugeführt", "Ihr wird Energie entzogen", "Ihre Energie bleibt gleich", "Sie gibt Spannenergie ab"], s:"Die Kugel wird schnell: Ihr wird kinetische Energie zugeführt."},
+  {t:2, auftrag:"Welche Energie ändert sich?", q:"Ein Curlingstein gleitet übers Eis und bleibt stehen. Welche Energie des Steins nimmt ab?", a:["kinetische Energie", "thermische Energie", "potenzielle Energie", "Spannenergie"], w:["", "Durch Reibung wird es eher wärmer, thermische Energie nimmt nicht ab.", "Der Stein bleibt auf gleicher Höhe.", "Der Stein ist nicht verformt."], s:"Der Stein wird langsamer, bis er ruht."},
+  {t:2, auftrag:"Welche Energie ändert sich?", q:"Du schiebst einen stehenden Einkaufswagen an, bis er rollt. System: Wagen.", a:["kinetische Energie nimmt zu", "kinetische Energie nimmt ab", "potenzielle Energie nimmt zu", "Spannenergie nimmt zu"], s:"Der Wagen wird schneller: Ihm wird kinetische Energie zugeführt."},
+  {t:2, auftrag:"Zugeführt oder entzogen?", q:"Ein Bagger hebt Erde vom Boden auf die Ladefläche eines LKW. System: Erde.", a:["Ihr wird Energie zugeführt", "Ihr wird Energie entzogen", "Ihre Energie bleibt gleich", "Sie verliert Spannenergie"], s:"Die Erde liegt danach höher, sie hat mehr potenzielle Energie."},
+  {t:2, auftrag:"Welche Energie ändert sich?", q:"Ein Fahrstuhl bringt dich ruhig vom 5. Stock ins Erdgeschoss. Was nimmt bei dir ab?", a:["potenzielle Energie", "kinetische Energie", "Spannenergie", "Strahlungsenergie"], w:["", "Du ruhst vorher und nachher, die kinetische Energie ist am Ende nicht kleiner.", "Du bist nicht verformt.", "Du sendest kein Licht aus."], s:"Du bist danach tiefer, deine potenzielle Energie ist kleiner."},
+  {t:3, auftrag:"Welche Energie ändert sich?", q:"Ein Fallschirmspringer sinkt mit gleichbleibendem Tempo. Was nimmt bei ihm ab?", a:["potenzielle Energie", "kinetische Energie", "Spannenergie", "Strahlungsenergie"], w:["", "Sein Tempo bleibt gleich, also auch seine kinetische Energie.", "Er ist nicht verformt.", "Er sendet kein Licht aus."], s:"Er kommt tiefer, aber nicht schneller."},
+  {t:3, auftrag:"Zugeführt oder entzogen?", q:"Ein Hammer trifft einen Nagel und bleibt darauf liegen. System: Hammer.", a:["Ihm wird Energie entzogen", "Ihm wird Energie zugeführt", "Seine Energie bleibt gleich", "Er erzeugt dabei Energie"], w:["", "Der Hammer wird gebremst, er gibt Energie an Nagel und Holz ab.", "Der Hammer kommt zur Ruhe, seine kinetische Energie ist weg.", "Energie wird nie erzeugt."], s:"Der Hammer kommt zur Ruhe: Seine kinetische Energie wird ihm entzogen."},
+  {t:2, auftrag:"Zugeführt oder entzogen?", q:"Ein Kind wirft einen Ball. Wem wird beim Wurf Energie zugeführt?", a:["dem Ball", "dem Kind", "dem Boden", "der Turnhalle"], s:"Der Ball wird schnell: Das Kind verrichtet Arbeit am Ball."},
+  {t:3, auftrag:"Welche Energie ändert sich?", q:"Ein Kind wirft einen Ball. Was passiert dabei mit der chemischen Energie des Kindes?", a:["Sie nimmt ab", "Sie nimmt zu", "Sie bleibt gleich", "Sie verdoppelt sich"], s:"Das Kind gibt Energie ab: Seine chemische Energie nimmt ab."},
+  {t:3, auftrag:"Zugeführt oder entzogen?", q:"Du trägst eine Kiste ruhig die Treppe hinunter. System: Kiste.", a:["Ihr wird Energie entzogen", "Ihr wird Energie zugeführt", "Ihre Energie bleibt gleich", "Sie gewinnt Spannenergie"], w:["", "Du strengst dich an, aber die Kiste kommt tiefer und verliert Energie.", "Die Kiste ist danach tiefer, ihre Energie hat sich geändert.", "Die Kiste ist nicht verformt."], s:"Die Kiste kommt tiefer: Ihre potenzielle Energie nimmt ab."},
+  {t:3, auftrag:"Welche Energie ändert sich?", q:"Eine Seilbahn-Gondel fährt mit gleichem Tempo bergauf. Welche ihrer Energien ändert sich?", a:["nur die potenzielle", "nur die kinetische", "potenzielle und kinetische", "weder noch"], w:["", "Das Tempo bleibt gleich, die kinetische Energie also auch.", "Das Tempo bleibt gleich, nur die Höhe ändert sich.", "Die Gondel kommt höher, ihre potenzielle Energie steigt."], s:"Höhe steigt, Tempo bleibt: nur die potenzielle Energie ändert sich."},
+  {t:3, auftrag:"Zugeführt oder entzogen?", q:"Wind dreht ein Windrad. System: die Luft, die durch das Windrad strömt.", a:["Ihr wird Energie entzogen", "Ihr wird Energie zugeführt", "Ihre Energie bleibt gleich", "Sie erzeugt neue Energie"], w:["", "Die Luft treibt das Windrad an und gibt dabei Energie ab.", "Hinter dem Windrad ist die Luft langsamer.", "Energie wird nie erzeugt, nur übertragen."], s:"Hinter dem Windrad ist die Luft langsamer: Sie hat kinetische Energie abgegeben."},
+  {t:2, auftrag:"Wird Arbeit verrichtet?", q:"Du drehst den Schlüssel einer Spieluhr auf. Verrichtest du Arbeit an ihrer Feder?", a:["Ja, ihre Spannenergie steigt", "Ja, sie kommt höher", "Nein, sie bleibt am Platz", "Nein, nur der Schlüssel dreht"], w:["", "Die Feder kommt nicht höher, sie wird gespannt.", "Die Feder muss sich nicht fortbewegen: Sie wird gespannt.", "Über den Schlüssel wird die Feder gespannt."], s:"Die Feder wird gespannt: Ihr wird Spannenergie zugeführt."},
+  {t:2, auftrag:"Wird Arbeit verrichtet?", q:"Eine Schülerin drückt mit aller Kraft gegen eine Wand. Arbeit an der Wand?", a:["Nein, Energie bleibt gleich", "Ja, sie strengt sich an", "Ja, sie drückt sehr stark", "Ja, ihr wird dabei warm"], w:["", "Anstrengung allein ändert die Energie der Wand nicht.", "Drücken allein ändert die Energie der Wand nicht.", "Warm wird die Schülerin, nicht die Wand."], s:"Die Wand bewegt sich nicht, ihre Energie ändert sich nicht."},
+  {t:3, auftrag:"Wird Arbeit verrichtet?", q:"Ein Magnet hält eine Postkarte am Kühlschrank fest. Arbeit an der Karte?", a:["Nein, Energie bleibt gleich", "Ja, er hält sie ständig", "Ja, er zieht sie ja an", "Ja, sonst fiele sie herunter"], w:["", "Festhalten allein ändert die Energie der Karte nicht.", "Anziehen allein ändert die Energie der ruhenden Karte nicht.", "Er verhindert das Fallen, führt ihr aber keine Energie zu."], s:"Die Karte ändert weder Höhe noch Tempo."},
+  {t:2, auftrag:"Wird Arbeit verrichtet?", q:"Bei welchem Vorgang wird einer Kiste Energie zugeführt?", a:["Sie wird angehoben", "Sie wird still gehalten", "Sie steht auf dem Boden", "Sie hängt ruhig am Seil"], s:"Nur beim Anheben ändert sich ihre Energie: Sie kommt höher."},
+  {t:2, auftrag:"Zugeführt oder entzogen?", q:"Wann wird einem Ball Energie entzogen?", a:["beim Auffangen", "beim Abwerfen", "beim Hochheben", "beim Anstoßen"], s:"Beim Auffangen wird der Ball langsamer, er gibt Energie ab."},
+  {t:3, auftrag:"Wird Arbeit verrichtet?", q:"Anna hebt eine Kiste hoch, Ben hält sie dann still. Wer verrichtet Arbeit an der Kiste?", a:["nur Anna", "nur Ben", "beide", "keiner"], w:["", "Beim Stillhalten ändert sich die Energie der Kiste nicht.", "Ben ändert die Energie der Kiste nicht.", "Anna hebt die Kiste: Sie führt ihr Energie zu."], s:"Nur beim Anheben bekommt die Kiste Energie."},
+  {t:2, auftrag:"Welche Energie ändert sich?", q:"Ein Tennisschläger schlägt den Ball schneller zurück. Was hat der Ball danach mehr?", a:["kinetische Energie", "Spannenergie", "chemische Energie", "elektrische Energie"], s:"Der Ball ist schneller: Ihm wurde kinetische Energie zugeführt."},
+  {t:2, auftrag:"Zugeführt oder entzogen?", q:"Ein Skilift zieht eine Skifahrerin den Hang hinauf. Wer führt ihr dabei Energie zu?", a:["der Lift", "die Skifahrerin selbst", "der Schnee", "die Skier"], s:"Der Lift verrichtet Arbeit, ihre potenzielle Energie steigt."},
+  {t:2, auftrag:"Zugeführt oder entzogen?", q:"Ein Gewichtheber stemmt die Hantel vom Boden über den Kopf. System: Hantel.", a:["Ihr wird Energie zugeführt", "Ihr wird Energie entzogen", "Ihre Energie bleibt gleich", "Sie gibt Energie ab"], s:"Die Hantel kommt höher: Ihr wird potenzielle Energie zugeführt."},
+  {t:3, auftrag:"Zugeführt oder entzogen?", q:"Ein Kran senkt eine Last langsam auf den Boden ab. System: Last.", a:["Ihr wird Energie entzogen", "Ihr wird Energie zugeführt", "Ihre Energie bleibt gleich", "Sie gewinnt Energie dazu"], w:["", "Der Kran arbeitet, aber die Last kommt tiefer und verliert Energie.", "Die Last ist danach tiefer, ihre Energie hat sich geändert.", "Tiefer heißt weniger potenzielle Energie."], s:"Die Last kommt tiefer: Ihre potenzielle Energie nimmt ab."}
+];
+
+var SRT_LEISTUNG = [
+  {t:2, auftrag:"Wer hat die größere Leistung?", q:"Gleich schwer, gleiche Treppe, Anna ist schneller oben als Ben. Wer hat mehr Leistung?", a:["Anna", "Ben", "beide gleich", "keiner"], w:["", "Ben braucht für dieselbe Energie länger.", "Gleiche Energie, aber Anna braucht weniger Zeit.", "Beide wandeln Energie um, also haben beide eine Leistung."], s:"Gleiche Energie in kürzerer Zeit: größere Leistung."},
+  {t:3, auftrag:"Leistung oder Energie?", q:"Gleich schwer, gleiche Treppe, Anna schneller: Wessen potenzielle Energie steigt mehr?", a:["bei beiden gleich", "bei Anna", "bei Ben", "bei keinem"], w:["", "Schneller heißt größere Leistung, nicht mehr Energie.", "Langsamer heißt nicht mehr Energie.", "Beide kommen höher, also steigt die potenzielle Energie."], s:"Gleiche Masse, gleiche Höhe: gleiche Energie. Nur die Leistung ist verschieden."},
+  {t:2, auftrag:"Doppelte Leistung", q:"Ein Gerät hat die doppelte Leistung. Für dieselbe Energie braucht es …", a:["die halbe Zeit", "die doppelte Zeit", "dieselbe Zeit", "ein Viertel der Zeit"], s:"Doppelt so viel Energie pro Sekunde: halb so lange."},
+  {t:2, auftrag:"Doppelte Leistung", q:"Doppelte Leistung, gleiche Zeit: Die umgewandelte Energie ist …", a:["doppelt so groß", "halb so groß", "gleich groß", "viermal so groß"], s:"In jeder Sekunde doppelt so viel, also insgesamt doppelt so viel."},
+  {t:3, auftrag:"Doppelte Leistung", q:"Halbe Leistung, aber doppelt so lange: Die umgewandelte Energie ist …", a:["gleich groß", "doppelt so groß", "halb so groß", "viermal so groß"], s:"Pro Sekunde halb so viel, dafür doppelt so viele Sekunden."},
+  {t:2, auftrag:"Typenschild", q:"Auf dem Wasserkocher steht „2000 W“. Das bedeutet:", a:["2000 J pro Sekunde", "2000 J insgesamt", "2000 J pro Stunde", "2000 J pro Liter"], w:["", "Watt ist keine Energiemenge, sondern Energie pro Zeit.", "1 W bedeutet 1 J pro Sekunde, nicht pro Stunde.", "Die Leistung hängt nicht von der Wassermenge ab."], s:"1 W = 1 J pro Sekunde: Er wandelt in jeder Sekunde 2000 J um."},
+  {t:2, auftrag:"Typenschild", q:"Typenschild eines Föhns: „230 V ~ 50 Hz 6,5 A 1500 W“. Welche Angabe ist die Leistung?", a:["1500 W", "230 V", "50 Hz", "6,5 A"], s:"Leistung erkennt man an der Einheit Watt (W)."},
+  {t:2, auftrag:"Wer ist schneller?", q:"Kocher A: 2000 W, B: 1000 W, gleich viel Wasser. Wer bringt es schneller zum Kochen?", a:["Kocher A", "Kocher B", "beide gleich schnell", "hängt nur vom Wasser ab"], s:"A wandelt pro Sekunde doppelt so viel Energie um."},
+  {t:3, auftrag:"Leistung oder Energie?", q:"Je 1 l Wasser, ohne Verluste: Welcher Kocher wandelt bis zum Kochen mehr Energie um?", a:["beide gleich viel", "der 2000-W-Kocher", "der 1000-W-Kocher", "der, der lauter ist"], w:["", "Er ist schneller, braucht aber nicht mehr Energie.", "Er braucht länger, aber nicht mehr Energie.", "Die Lautstärke sagt nichts über die Energie."], s:"Gleiches Wasser, gleiche Erwärmung: gleiche Energie, nur verschieden schnell."},
+  {t:2, auftrag:"Wer hat die größere Leistung?", q:"Welches Gerät hat typischerweise die größte Leistung?", a:["Wasserkocher", "LED-Lampe", "Handy-Ladegerät", "Taschenrechner"], s:"Ein Wasserkocher hat etwa 2000 W, die anderen viel weniger."},
+  {t:3, auftrag:"Leistung", q:"Eine 10-W-LED und eine 60-W-Glühlampe leuchten gleich hell. Was stimmt?", a:["LED: weniger Energie pro s", "LED: mehr Energie pro s", "beide: gleich viel pro s", "Glühlampe: mehr Licht"], w:["", "10 W sind weniger als 60 W.", "60 W bedeutet 60 J pro Sekunde, 10 W nur 10 J.", "Sie leuchten gleich hell; die Glühlampe gibt mehr thermische Energie ab."], s:"Die LED wandelt pro Sekunde 10 J um, die Glühlampe 60 J."},
+  {t:2, auftrag:"Leistung oder Energie?", q:"Zwei Kräne heben dieselbe Last 20 m hoch, A in 10 s, B in 20 s. Was ist bei beiden gleich?", a:["die zugeführte Energie", "die Leistung", "die benötigte Zeit", "das Tempo der Last"], s:"Gleiche Last, gleiche Höhe: gleiche Energie; A hat die größere Leistung."},
+  {t:3, auftrag:"Wer hat die größere Leistung?", q:"Zwei Kräne heben dieselbe Last in je 10 s, A auf 20 m, B auf 40 m. Wer hat mehr Leistung?", a:["Kran B", "Kran A", "beide gleich", "keiner"], w:["", "A führt in derselben Zeit weniger Energie zu.", "Gleiche Zeit, aber B führt mehr Energie zu.", "Beide führen Energie zu, also haben beide eine Leistung."], s:"Gleiche Zeit, aber B führt der Last mehr Energie zu."},
+  {t:2, auftrag:"Doppelte Leistung", q:"Ein Handy wird mit 20 W statt mit 5 W geladen, sonst ist alles gleich. Was ändert sich?", a:["Es ist schneller voll", "Es speichert mehr Energie", "Es dauert länger", "Es ist gleich schnell voll"], w:["", "Der volle Akku speichert gleich viel, er ist nur schneller voll.", "Mehr Leistung heißt schneller, nicht langsamer.", "Mehr Energie pro Sekunde macht den Akku schneller voll."], s:"Mehr Energie pro Sekunde: Der Akku ist schneller voll."},
+  {t:3, auftrag:"Leistung oder Energie?", q:"Ladegerät mit 20 W oder mit 5 W: Wie viel Energie speichert der volle Akku jeweils?", a:["gleich viel", "mit 20 W mehr", "mit 5 W mehr", "mit 20 W viermal so viel"], w:["", "Das stärkere Ladegerät ist nur schneller.", "Langsamer laden füllt den Akku nicht stärker.", "Die Leistung bestimmt das Tempo, nicht die gespeicherte Energie."], s:"Voll ist voll: Die Leistung ändert nur die Ladezeit."},
+  {t:3, auftrag:"Doppelte Leistung", q:"Zwei Motoren heben gleiche Lasten gleich hoch, A in 4 s, B in 8 s. Leistung von A?", a:["doppelt so groß wie bei B", "halb so groß wie bei B", "gleich groß wie bei B", "viermal so groß wie bei B"], s:"Gleiche Energie in der halben Zeit: doppelte Leistung."},
+  {t:3, auftrag:"Wer hat die größere Leistung?", q:"Föhn: 1800 W, läuft 2 min. Kühlschrank: 150 W, läuft 1 h. Wer hat die größere Leistung?", a:["der Föhn", "der Kühlschrank", "beide gleich", "hängt von der Zeit ab"], w:["", "Länger laufen ändert die Leistung nicht, nur die Energie.", "1800 W sind mehr als 150 W.", "Die Leistung ist Energie pro Sekunde, egal wie lange das Gerät läuft."], s:"Leistung sagt, wie viel pro Sekunde umgewandelt wird: 1800 W sind mehr als 150 W."},
+  {t:2, auftrag:"Wer hat die größere Leistung?", q:"Lampe A wandelt in jeder Sekunde 40 J um, Lampe B 60 J. Wer hat die größere Leistung?", a:["Lampe B", "Lampe A", "beide gleich", "keine"], s:"Mehr Energie pro Sekunde: größere Leistung."},
+  {t:2, auftrag:"Wer hat die größere Leistung?", q:"Zwei Lampen wandeln je 100 J um, A in 2 s, B in 4 s. Wer hat die größere Leistung?", a:["Lampe A", "Lampe B", "beide gleich", "keine"], s:"Gleiche Energie in kürzerer Zeit: größere Leistung."},
+  {t:2, auftrag:"Wer hat die größere Leistung?", q:"Welches Gerät wandelt pro Sekunde am meisten Energie um?", a:["Kochplatte, 1,5 kW", "Toaster, 900 W", "Föhn, 1200 W", "Lampe, 60 W"], s:"1,5 kW = 1500 W ist die größte Leistung."},
+  {t:2, auftrag:"Leistung", q:"Wann ist die Leistung am größten?", a:["viel Energie, kurze Zeit", "wenig Energie, kurze Zeit", "viel Energie, lange Zeit", "wenig Energie, lange Zeit"], s:"Viel Energie in kurzer Zeit umwandeln heißt große Leistung."},
+  {t:3, auftrag:"Wer hat die größere Leistung?", q:"Gewichtheber: 100 kg in 1 s auf 2 m. Kran: 100 kg in 10 s auf 2 m. Wer hat mehr Leistung?", a:["der Gewichtheber", "der Kran", "beide gleich viel", "keiner von beiden"], w:["", "Der Kran braucht für dieselbe Energie zehnmal so lange.", "Gleiche Energie, aber der Gewichtheber ist zehnmal schneller.", "Beide führen Energie zu, also haben beide eine Leistung."], s:"Gleiche Energie in einem Zehntel der Zeit: größere Leistung."},
+  {t:2, auftrag:"Leistung oder Energie?", q:"Mixer: 500 W, Stabmixer: 250 W, beide laufen 1 Minute. Wer wandelt mehr Energie um?", a:["der Mixer", "der Stabmixer", "beide gleich viel", "keiner von beiden"], s:"Gleiche Zeit, doppelte Leistung: doppelte Energie."},
+  {t:3, auftrag:"Leistung oder Energie?", q:"Gleiche Last, gleiche Höhe: Was bewirkt ein Aufzug mit größerer Leistung?", a:["Er ist schneller oben", "Er braucht länger", "Er führt mehr Energie zu", "Er führt weniger Energie zu"], w:["", "Größere Leistung heißt schneller, nicht langsamer.", "Gleiche Last, gleiche Höhe: gleiche Energie.", "Gleiche Last, gleiche Höhe: gleiche Energie."], s:"Gleiche Energie, aber in kürzerer Zeit."},
+  {t:3, auftrag:"Rechne: 1 W = 1 J pro Sekunde", q:"Eine 50-W-Lampe leuchtet 4 s. Wie viel Energie wandelt sie um?", a:["200 J", "54 J", "12,5 J", "20 J"], s:"50 J pro Sekunde, 4 Sekunden lang: 200 J."},
+  {t:3, auftrag:"Rechne: 1 W = 1 J pro Sekunde", q:"Ein 1000-W-Föhn läuft 1 Minute. Wie viel Energie wandelt er um?", a:["60 kJ", "1 kJ", "6 kJ", "600 kJ"], s:"1000 J pro Sekunde, 60 Sekunden lang: 60 000 J = 60 kJ."},
+  {t:3, auftrag:"Rechne: 1 W = 1 J pro Sekunde", q:"Ein Motor wandelt in 5 s genau 500 J um. Welche Leistung hat er?", a:["100 W", "2500 W", "500 W", "50 W"], s:"500 J in 5 s sind 100 J pro Sekunde, also 100 W."},
+  {t:3, auftrag:"Rechne: 1 W = 1 J pro Sekunde", q:"Ein 2000-W-Wasserkocher soll 10 000 J umwandeln. Wie lange dauert das?", a:["5 s", "20 s", "50 s", "2 s"], s:"2000 J pro Sekunde: Nach 5 s sind es 10 000 J."},
+  {t:3, auftrag:"Rechne: 1 W = 1 J pro Sekunde", q:"Ein 10-W-Ladegerät läuft 1 Minute. Wie viel Energie überträgt es?", a:["600 J", "10 J", "60 J", "6000 J"], s:"10 J pro Sekunde, 60 Sekunden lang: 600 J."},
+  {t:3, auftrag:"Rechne: 1 W = 1 J pro Sekunde", q:"Ein 1-kW-Heizlüfter läuft 10 s. Wie viel Energie wandelt er um?", a:["10 kJ", "10 J", "100 J", "1 kJ"], s:"1 kW = 1000 J pro Sekunde, 10 s lang: 10 000 J = 10 kJ."},
+  {t:3, auftrag:"Rechne: 1 W = 1 J pro Sekunde", q:"Gerät A wandelt 100 J in 1 s um, Gerät B 300 J in 5 s. Wer hat die größere Leistung?", a:["Gerät A", "Gerät B", "beide gleich", "keins"], w:["", "B wandelt nur 60 J pro Sekunde um, A 100 J.", "A: 100 J pro Sekunde, B: 60 J pro Sekunde.", "Beide wandeln Energie um, also haben beide eine Leistung."], s:"A: 100 J pro Sekunde = 100 W, B: 60 J pro Sekunde = 60 W."},
+  {t:3, auftrag:"Rechne: 1 W = 1 J pro Sekunde", q:"Ohne Verluste: Ein 2000-W-Kocher braucht 2 min. Wie lange braucht ein 1000-W-Kocher dafür?", a:["4 min", "1 min", "2 min", "8 min"], s:"Halbe Leistung, gleiche Energie: doppelte Zeit."}
+];
+
+var SRT_EINHEITEN = [
+  {t:1, auftrag:"Umrechnen", q:"Wie viele Joule sind 1 kJ?", a:["1000 J", "100 J", "10 J", "1 000 000 J"], s:"Kilo bedeutet mal 1000."},
+  {t:1, auftrag:"Umrechnen", q:"Wie viele Watt sind 1 kW?", a:["1000 W", "100 W", "1000 J", "10 W"], w:["", "Kilo bedeutet mal 1000, nicht mal 100.", "Joule ist die Einheit der Energie, nicht der Leistung.", "Kilo bedeutet mal 1000, nicht mal 10."], s:"1 kW = 1000 W."},
+  {t:2, auftrag:"Umrechnen", q:"Rechne um: 2500 J = …", a:["2,5 kJ", "25 kJ", "250 kJ", "0,25 kJ"], s:"2500 J : 1000 = 2,5 kJ."},
+  {t:2, auftrag:"Umrechnen", q:"Rechne um: 0,8 kJ = …", a:["800 J", "80 J", "8 J", "8000 J"], s:"0,8 kJ · 1000 = 800 J."},
+  {t:1, auftrag:"Welche Einheit?", q:"Welche Einheit gehört zur Leistung?", a:["kW", "kJ", "kWh", "J"], w:["", "kJ ist eine Einheit der Energie.", "kWh ist trotz „W“ eine Einheit der Energie.", "J ist die Einheit der Energie."], s:"Leistung misst man in W oder kW."},
+  {t:2, auftrag:"Umrechnen", q:"Rechne um: 2,5 kW = …", a:["2500 W", "250 W", "25 W", "2500 J"], s:"2,5 kW · 1000 = 2500 W."},
+  {t:3, auftrag:"Einheiten vergleichen", q:"Was ist mehr Energie: 1 kWh oder 1000 kJ?", a:["1 kWh", "1000 kJ", "beide gleich viel", "nicht vergleichbar"], w:["", "1000 kJ sind weniger als 1 kWh = 3600 kJ.", "1 kWh sind 3600 kJ, nicht 1000 kJ.", "Beides sind Energien, man kann sie vergleichen."], s:"1 kWh = 3 600 000 J = 3600 kJ, also mehr als 1000 kJ."},
+  {t:1, auftrag:"Welche Einheit?", q:"Welche Angabe ist eine Energie?", a:["50 kJ", "50 kW", "50 W", "50 °C"], s:"Kilojoule ist eine Einheit der Energie."},
+  {t:2, auftrag:"Welche Einheit?", q:"Welche Angabe ist eine Leistung?", a:["3 kW", "3 kJ", "3 kWh", "3 J"], w:["", "kJ ist eine Einheit der Energie.", "kWh ist trotz „W“ eine Einheit der Energie.", "J ist die Einheit der Energie."], s:"Kilowatt ist eine Einheit der Leistung."},
+  {t:2, auftrag:"Einheiten vergleichen", q:"Was ist mehr: 5000 J oder 4 kJ?", a:["5000 J", "4 kJ", "beide gleich viel", "nicht vergleichbar"], s:"4 kJ = 4000 J, also weniger als 5000 J."},
+  {t:2, auftrag:"Einheiten vergleichen", q:"Welche Energie ist am größten?", a:["2 kJ", "1500 J", "900 J", "0,5 kJ"], s:"2 kJ = 2000 J ist am meisten."},
+  {t:2, auftrag:"Größenordnung", q:"Etwa welche Leistung hat ein Wasserkocher?", a:["2 kW", "2 W", "20 W", "200 kW"], s:"Wasserkocher haben meist etwa 2000 W."},
+  {t:2, auftrag:"Größenordnung", q:"Etwa welche Leistung hat eine LED-Lampe im Zimmer?", a:["8 W", "800 W", "8 kW", "0,08 W"], s:"LED-Lampen haben meist nur wenige Watt."},
+  {t:2, auftrag:"Größenordnung", q:"Etwa welche Leistung bringt ein Mensch beim Radfahren über längere Zeit?", a:["100 W", "1 W", "10 kW", "100 kW"], s:"Über längere Zeit schafft ein Mensch etwa 100 W."},
+  {t:2, auftrag:"Größenordnung", q:"Wie viel Energie nimmt ein Jugendlicher pro Tag etwa mit der Nahrung auf?", a:["10 000 kJ", "10 kJ", "100 kJ", "1 kJ"], s:"Ein Schokoriegel hat schon rund 1000 kJ; pro Tag sind es etwa 10 000 kJ."},
+  {t:2, auftrag:"Größenordnung", q:"Etwa 1 J braucht man, um … 1 m hochzuheben.", a:["eine Tafel Schokolade", "einen Kleinwagen", "einen vollen Koffer", "einen Kühlschrank"], s:"1 J ist wenig: so viel, wie man braucht, um 100 g um 1 m zu heben."},
+  {t:2, auftrag:"Welche Einheit?", q:"In welcher Einheit zählt der Stromzähler im Haus?", a:["kWh", "kW", "W", "V"], w:["", "kW ist eine Leistung; der Zähler zählt die Energie.", "W ist eine Leistung; der Zähler zählt die Energie.", "Volt ist die Einheit der Spannung."], s:"Der Zähler zählt die übertragene Energie in kWh."},
+  {t:1, auftrag:"Umrechnen", q:"Was bedeutet die Vorsilbe „Kilo“ (k)?", a:["mal 1000", "mal 100", "mal 10", "durch 1000"], s:"1 kJ = 1000 J, 1 kW = 1000 W."},
+  {t:2, auftrag:"Umrechnen", q:"Ein Akku speichert 40 kJ. Wie viele Joule sind das?", a:["40 000 J", "4000 J", "400 J", "400 000 J"], s:"40 kJ · 1000 = 40 000 J."},
+  {t:1, auftrag:"Einheiten vergleichen", q:"Was ist größer: 1 kW oder 900 W?", a:["1 kW", "900 W", "beide gleich", "nicht vergleichbar"], s:"1 kW = 1000 W, also mehr als 900 W."},
+  {t:2, auftrag:"Größenordnung", q:"Wie viel Energie speichert ein voller Smartphone-Akku etwa?", a:["50 kJ", "50 J", "50 kWh", "50 W"], w:["", "50 J wären viel zu wenig, etwa tausendmal zu klein.", "50 kWh speichert der Akku eines Elektroautos.", "Watt ist eine Einheit der Leistung, nicht der Energie."], s:"Ein Handy-Akku speichert etwa 40 bis 70 kJ."}
+];
+
+var SRT_KETTEN = [
+  {t:2, auftrag:"Was fehlt in der Kette?", q:"Kohlekraftwerk: chemisch → thermisch → ? → elektrisch", a:["kinetische Energie", "potenzielle Energie", "Strahlungsenergie", "Spannenergie"], s:"Heißer Dampf dreht die Turbine, sie treibt den Generator an."},
+  {t:2, auftrag:"Was fehlt in der Kette?", q:"Kurbel-Taschenlampe: chemisch (Muskeln) → kinetisch → ? → Strahlung", a:["elektrische Energie", "potenzielle Energie", "Spannenergie", "chemische Energie"], s:"Die Kurbel dreht einen Generator, der die Lampe mit Strom versorgt."},
+  {t:2, auftrag:"Was fehlt in der Kette?", q:"Ein Windrad lädt einen Akku: kinetisch → elektrisch → ?", a:["chemische Energie", "Strahlungsenergie", "potenzielle Energie", "Spannenergie"], s:"Der Akku speichert die Energie chemisch."},
+  {t:3, auftrag:"Was fehlt in der Kette?", q:"Solarlampe im Garten: Strahlung → elektrisch → ? → elektrisch → Strahlung", a:["chemische Energie", "thermische Energie", "kinetische Energie", "Spannenergie"], w:["", "Thermische Energie lässt sich so nicht bis zur Nacht speichern.", "In der Lampe bewegt sich nichts.", "In der Lampe wird nichts gespannt."], s:"Tagsüber lädt die Solarzelle einen Akku, nachts speist er die LED."},
+  {t:2, auftrag:"Woher kommt die Energie?", q:"Woher stammt die chemische Energie in einem Brot ursprünglich?", a:["vom Sonnenlicht", "aus dem Backofen", "aus dem Ackerboden", "aus dem Regenwasser"], w:["", "Der Ofen backt das Brot; die chemische Energie stammt aus dem Getreide.", "Der Boden liefert Wasser und Mineralstoffe, nicht die Energie.", "Wasser braucht die Pflanze, die Energie liefert das Licht."], s:"Das Getreide hat Strahlungsenergie der Sonne chemisch gespeichert."},
+  {t:3, auftrag:"Woher kommt die Energie?", q:"Woher stammt die chemische Energie im Benzin ursprünglich?", a:["vom Sonnenlicht", "aus der Raffinerie", "von der Tankstelle", "aus dem Erdkern"], w:["", "Die Raffinerie trennt das Erdöl nur auf.", "Die Tankstelle gibt das Benzin nur weiter.", "Erdöl entstand aus Lebewesen, nicht aus dem Erdkern."], s:"Erdöl entstand aus urzeitlichen Lebewesen, die Sonnenenergie gespeichert hatten."},
+  {t:2, auftrag:"Was fehlt in der Kette?", q:"Radfahrer mit Dynamolicht: chemisch → kinetisch → elektrisch → ?", a:["Strahlungsenergie", "potenzielle Energie", "Spannenergie", "chemische Energie"], s:"Die Lampe gibt Licht ab."},
+  {t:3, auftrag:"Wohin geht die Energie?", q:"Ein Pendel schwingt immer weniger weit aus. Wohin geht seine Energie?", a:["wird zu thermischer Energie", "wird verbraucht und ist weg", "wird zu chemischer Energie", "wird zu Spannenergie"], w:["", "Energie geht nie verloren, sie wird umgewandelt.", "Es entstehen keine neuen Stoffe.", "Nichts bleibt dauerhaft gespannt."], s:"Reibung und Luftwiderstand wandeln sie in thermische Energie um."},
+  {t:2, auftrag:"Umwandlung", q:"Ein Kind schaukelt, ohne Schwung zu holen. Welche Energieformen wechseln sich ab?", a:["potenzielle und kinetische", "Spannenergie und kinetische", "thermische und kinetische", "potenzielle und chemische"], s:"Oben ist es hoch und langsam, unten tief und schnell."},
+  {t:3, auftrag:"Wohin geht die Energie?", q:"Ein Flummi springt immer weniger hoch. Was stimmt?", a:["Ein Teil wird thermische Energie", "Ein Teil wird verbraucht", "Ein Teil verschwindet einfach", "Ein Teil wird chemische Energie"], w:["", "Energie wird nicht verbraucht, sondern umgewandelt.", "Energie verschwindet nicht.", "Im Flummi entstehen keine neuen Stoffe."], s:"Bei jedem Aufprall wird ein Teil zu nicht nutzbarer thermischer Energie."},
+  {t:2, auftrag:"Was fehlt in der Kette?", q:"Ein Elektroauto fährt los: chemisch → elektrisch → ?", a:["kinetische Energie", "potenzielle Energie", "Strahlungsenergie", "Spannenergie"], s:"Der Motor macht das Auto schneller."},
+  {t:3, auftrag:"Was fehlt in der Kette?", q:"Ein E-Auto bremst und lädt dabei seinen Akku: kinetisch → elektrisch → ?", a:["chemische Energie", "potenzielle Energie", "Strahlungsenergie", "Spannenergie"], s:"Der Motor arbeitet als Generator, der Akku speichert chemisch."},
+  {t:2, auftrag:"Umwandlung", q:"Du steigst eine Treppe hoch und bleibst oben stehen. Was ist jetzt größer als unten?", a:["deine potenzielle Energie", "deine kinetische Energie", "deine chemische Energie", "deine Spannenergie"], s:"Du bist höher; dafür hast du chemische Energie umgewandelt."},
+  {t:2, auftrag:"Was fehlt in der Kette?", q:"Bungee-Sprung bis zum tiefsten Punkt: potenziell → kinetisch → ?", a:["Spannenergie", "chemische Energie", "Strahlungsenergie", "elektrische Energie"], s:"Am tiefsten Punkt ist das Seil maximal gedehnt."},
+  {t:2, auftrag:"Umwandlung", q:"Eine Kerze brennt. Ihre chemische Energie wird vor allem zu …", a:["thermischer Energie und Licht", "elektrischer Energie und Licht", "kinetischer und potenzieller", "Spannenergie und Licht"], s:"Die Flamme ist heiß und leuchtet."},
+  {t:3, auftrag:"Wohin geht die Energie?", q:"Ein Auto fährt gleich schnell auf ebener Straße. Wohin geht die Energie des Benzins?", a:["vor allem in thermische", "vor allem in kinetische", "vor allem in potenzielle", "Sie wird einfach verbraucht"], w:["", "Das Tempo bleibt gleich, also auch die kinetische Energie.", "Die Straße ist eben, die Höhe bleibt gleich.", "Energie wird nicht verbraucht, sondern umgewandelt."], s:"Tempo und Höhe bleiben gleich; Motor, Reifen und Luft werden warm."},
+  {t:2, auftrag:"Speichern und übertragen", q:"Womit kann man elektrische Energie für später speichern?", a:["mit einem Akku", "mit einem Kabel", "mit einer Glühlampe", "mit einem Föhn"], s:"Der Akku speichert sie chemisch und gibt sie später elektrisch wieder ab."},
+  {t:2, auftrag:"Speichern und übertragen", q:"Wie gelangt die Energie vom Kraftwerk bis zur Steckdose?", a:["als elektrische Energie", "als thermische Energie", "als Strahlungsenergie", "als chemische Energie"], s:"Über Leitungen wird elektrische Energie übertragen."},
+  {t:2, auftrag:"Energie bleibt erhalten", q:"Was gilt bei jeder Umwandlungskette für die gesamte Energie?", a:["Sie bleibt erhalten", "Sie wird weniger", "Sie wird mehr", "Sie wird verbraucht"], s:"Energie wird nur umgewandelt, nie erzeugt oder vernichtet."},
+  {t:2, auftrag:"Energie bleibt erhalten", q:"Was ändert sich bei einer Energieumwandlung?", a:["die Form der Energie", "die Menge der Energie", "die Einheit der Energie", "gar nichts"], s:"Die Form ändert sich, die Menge bleibt gleich."},
+  {t:3, auftrag:"Energie bleibt erhalten", q:"Ein Laptop wird beim Arbeiten warm. Was gilt für diese thermische Energie?", a:["Sie ist da, aber nicht nutzbar", "Sie ist vernichtet worden", "Sie wurde verbraucht", "Sie entstand aus dem Nichts"], w:["", "Energie wird nie vernichtet.", "Energie wird nicht verbraucht, sondern umgewandelt.", "Sie stammt aus der elektrischen Energie des Akkus."], s:"Die elektrische Energie wird teils zu nicht nutzbarer thermischer Energie."},
+  {t:2, auftrag:"Was fehlt in der Kette?", q:"Ein Aufzieh-Auto fährt los und rollt aus: Spannenergie → ? → thermisch", a:["kinetische Energie", "potenzielle Energie", "chemische Energie", "elektrische Energie"], s:"Die Feder treibt das Auto an, Reibung bremst es."},
+  {t:3, auftrag:"Wohin geht die Energie?", q:"Ein Stein fällt in Sand und bleibt liegen. Wo steckt die Energie am Ende vor allem?", a:["in thermischer Energie", "in Spannenergie im Sand", "in kinetischer Energie", "in chemischer Energie"], w:["", "Sand federt nicht zurück, er bleibt verformt.", "Am Ende ruht alles.", "Es entstehen keine neuen Stoffe."], s:"Stein und Sand werden beim Aufprall ein wenig wärmer."},
+  {t:3, auftrag:"Woher kommt die Energie?", q:"Woher stammt die Energie des Windes ursprünglich?", a:["von der Sonne", "vom Windrad selbst", "aus dem Stromnetz", "aus dem Erdinneren"], w:["", "Das Windrad nimmt Energie aus dem Wind auf, es liefert keine.", "Das Stromnetz bekommt Energie vom Windrad, nicht umgekehrt.", "Wind entsteht durch die Sonne, die die Luft ungleich erwärmt."], s:"Die Sonne erwärmt die Luft ungleich, dadurch entsteht Wind."},
+  {t:2, auftrag:"Speichern und übertragen", q:"Gras → Kuh → Milch → Mensch: In welcher Form wird die Energie weitergegeben?", a:["chemische Energie", "thermische Energie", "Strahlungsenergie", "elektrische Energie"], s:"Nahrung speichert Energie chemisch."},
+  {t:3, auftrag:"Wohin geht die Energie?", q:"Mit eingeschaltetem Dynamo muss man stärker treten. Warum?", a:["Die Lampe erhält Energie von dir", "Der Dynamo erzeugt Energie neu", "Das Licht macht das Rad schwerer", "Der Dynamo vernichtet Energie"], w:["", "Energie wird nie erzeugt, nur umgewandelt.", "Licht macht nichts schwerer.", "Energie wird nie vernichtet."], s:"Die Energie für das Licht muss von deinen Muskeln kommen."}
+];
+var SR10_ENERGIE = {
+  kurz:"energie10", fach:"Physik", stufe:"10", titel:"Energie, Arbeit, Leistung",
+  unter:"Energieformen, Umwandlungen, Arbeit als Energie zu- und abführen, Leistung, Einheiten. Ohne Formeln",
+  bereiche:[
+    {name:"Energieformen", t:1, fragen:SR10_FORMEN.map(srFormFrage).concat(SRT_FORMEN)},
+    {name:"Energieumwandlungen", t:2, fragen:SR10_WANDLER.map(srWandelFrage)},
+    {name:"Energie, Arbeit, Leistung", fragen:SRT_BEGRIFFE},
+    {name:"Arbeit: Energie zu- oder abführen", fragen:SRT_ARBEIT},
+    {name:"Leistung", fragen:SRT_LEISTUNG},
+    {name:"Einheiten", fragen:SRT_EINHEITEN},
+    {name:"Ketten, Speicher, Erhaltung", fragen:SRT_KETTEN}
   ]
 };
 
@@ -27630,7 +27898,7 @@ var SRQ1_EBENEN = {
   ]
 };
 
-var SR_SAETZE = [SRE_ABLEITEN, SR7_FUNKTIONEN, SR8_TERME, SR10_EXPONENTIAL, SRQ1_VEKTOREN, SR10_STROM, SRE_KRAEFTE, SRQ1_MAGNETFELD, SRQ2_ABITUR, SR8_FLAECHE, SRQ1_EBENEN, SRQ1_SCHWINGUNGEN, SRE_STOESSE];
+var SR_SAETZE = [SRE_ABLEITEN, SR7_FUNKTIONEN, SR8_TERME, SR10_EXPONENTIAL, SRQ1_VEKTOREN, SR10_STROM, SRE_KRAEFTE, SRQ1_MAGNETFELD, SRQ2_ABITUR, SR8_FLAECHE, SRQ1_EBENEN, SRQ1_SCHWINGUNGEN, SRE_STOESSE, SR10_ENERGIE];
 
 
 /* -----------------------------------------------------------------------
@@ -27649,12 +27917,12 @@ var SR_GLEICH = 25;     /* ms Unterschied, die das Tablet nicht sicher misst */
 var SR_KURZ = 2000, SR_LANG = 5000, SR_TAKT = 800;
 var SR_NAMEN = ["Blau", "Orange"];
 var SR_ZEICHEN = ['<circle cx="12" cy="12" r="9"/>', '<path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/>'];
-var SR_ZIELE = ["p5", "p10", "p15", "a10", "a15", "a20"], SR_ZEITEN = [15, 30, 60, 0];
+var SR_ZIELE = ["p3", "p5", "p10", "p15", "a10", "a15", "a20"], SR_ZEITEN = [15, 30, 60, 0];
 
 var srstate = { satz:0, maske:0, ziel:"p10", zeit:30, punkte:[0, 0], nr:0, fehler:[[], []],
                 aufgabe:null, ordnung:null, wahl:[-1, -1], skip:[false, false], rest:0 };
 var srlauf = { phase:"", uhr:null, fenster:null, grenze:null, ab:0, bis:0, t:[0, 0], bereit:[false, false],
-               raus:[false, false], blatt:[0, 0], titel:"", neu:null, winkel:null, dreh:0, zuletzt:[], beutel:[], stapel:{} };
+               raus:[false, false], blatt:[0, 0], titel:"", neu:null, winkel:null, dreh:0, zuletzt:[], beutel:[], stapel:{}, turnier:false };
 
 function srSatz(){ return SR_SAETZE[srstate.satz]; }
 function srAlle(s){ return Math.pow(2, s.bereiche.length) - 1; }
@@ -27668,6 +27936,7 @@ function srZeichen(p, g){
 }
 function srZielZahl(){ return +srstate.ziel.slice(1); }
 function srFertig(){
+  if(srlauf.turnier && srstate.punkte[0] === srstate.punkte[1]) return false;   /* Turnier: kein Unentschieden */
   return srstate.ziel.charAt(0) === "p" ? Math.max(srstate.punkte[0], srstate.punkte[1]) >= srZielZahl() :
     !srstate.aufgabe && srstate.nr >= srZielZahl();
 }
@@ -27692,7 +27961,7 @@ function srLoad(){
   try{
     var s = JSON.parse(localStorage.getItem(SR_KEY) || "null"), a = s.aufgabe;
     return srIndex(s.satz) >= 0 && SR_ZIELE.indexOf(s.ziel) >= 0 && SR_ZEITEN.indexOf(s.zeit) >= 0 && ganz(s.nr, 1, 1e6) &&
-      zwei(s.punkte, function(x){ return ganz(x, 0, 99); }) &&
+      zwei(s.punkte, function(x){ return ganz(x, -999, 99); }) &&
       zwei(s.fehler, function(x){ return Array.isArray(x) && x.every(function(y){ return y && y.q && y.r; }); }) &&
       (!a || (a.q && a.s && Array.isArray(a.a) && a.a.length === 4 && typeof s.rest === "number" &&
         zwei(s.wahl, function(x){ return ganz(x, -1, 3); }) &&
@@ -27711,6 +27980,7 @@ function srStandText(s){ return "Blau " + s.punkte[0] + " : " + s.punkte[1] + " 
    der letzten zehn. */
 function srZiehen(){
   var b = srSatz().bereiche, i, k, a = null, neu;
+  if(srlauf.turnier && ptstate.partie && (a = ptZiehen())) return a;
   if(!srlauf.beutel.length){
     for(i = 0; i < b.length; i++) if((srstate.maske >> i) & 1) srlauf.beutel.push(i);
     qMischen(srlauf.beutel);
@@ -27737,11 +28007,11 @@ function srPhase(p){
   srlauf.phase = p; srlauf.bereit = [false, false]; srlauf.raus = [false, false];
 }
 
-function srNeu(){
+function srNeu(titel){
   srstate.punkte = [0, 0]; srstate.nr = 0; srstate.fehler = [[], []]; srstate.aufgabe = null;
   srlauf.beutel = []; srlauf.stapel = {}; srlauf.blatt = [0, 0]; srlauf.neu = null;
   srVergessen();
-  srZeigen("Speedrechnen");
+  srZeigen(titel || "Speedrechnen");
 }
 /* neu: Funktion fuer den Knopf "Neue Partie", wenn ein anderer Link
    gescannt wurde als der zur liegen gebliebenen Partie. */
@@ -27754,7 +28024,7 @@ function srFortsetzen(s, neu){
   srZeigen("Angefangene Partie");
 }
 function srZeigen(titel){
-  srHash(srCode());
+  if(!srlauf.turnier) srHash(srCode());
   srKopf();
   if(el("srGame").style.display === "none") srlauf.winkel = null;   /* bei "Nochmal" sitzen beide schon */
   zeigeSeite("srGame");
@@ -27829,6 +28099,7 @@ function srAufloesen(){
   if(r[0] && r[1] && Math.abs(t[0] - t[1]) > SR_GLEICH) r[t[0] < t[1] ? 1 : 0] = false;
   for(s = 0; s < 2; s++){
     if(r[s]) srstate.punkte[s]++;
+    if(w[s] > 0) srstate.punkte[s]--;   /* gegen schnelles Raten: falsch kostet einen Punkt */
     if(w[s] > 0) srstate.fehler[s].push({ q:a.q, r:a.a[0], f:a.a[w[s]], w:(a.w && a.w[w[s]]) || a.s });
     else if(!r[0] && !r[1]) srstate.fehler[s].push({ q:a.q, r:a.a[0], f:"", w:a.s });
   }
@@ -27842,6 +28113,7 @@ function srAufloesen(){
 function srWeiter(){
   if(!srFertig()){ srFrage(); return; }
   srPhase("ende");
+  if(srlauf.turnier) ptPartieEnde();
   srRender();
 }
 
@@ -27897,7 +28169,7 @@ function srZeilePassend(z, max, min){
 
 function srStand(s){
   function p(i){
-    var n = '<b>' + srstate.punkte[i] + '</b>', wer = [srZeichen(i, 22), SR_NAMEN[i]];
+    var n = '<b>' + String(srstate.punkte[i]).replace("-", "−") + '</b>', wer = [srZeichen(i, 22), SR_NAMEN[i]];
     return '<span class="sr-p' + i + '">' + (i === s ? wer[0] + wer[1] + n : n + wer[1] + wer[0]) + '</span>';
   }
   return p(s) + ":" + p(1 - s);
@@ -27931,11 +28203,11 @@ function srFrageHtml(s){
 }
 function srBereitHtml(s){
   return '<div class="sr-menue">' + (srlauf.raus[s] ?
-    '<h2>Partie verlassen?</h2><p>Der Stand bleibt auf diesem Gerät gespeichert.</p>' +
+    '<h2>Partie verlassen?</h2><p>' + (srlauf.turnier ? 'Die Partie zählt dann nicht.' : 'Der Stand bleibt auf diesem Gerät gespeichert.') + '</p>' +
     '<div class="sr-knoepfe">' + srKnopf("ja", s, "Ja, verlassen") + srKnopf("nein", s, "Nein", "leise") + '</div>' :
     '<h2>' + srlauf.titel + '</h2>' +
     (srstate.nr ? '<div class="sr-stand">' + srStand(s) + '</div>' :
-      '<p>' + srSatz().titel + '. ' + srZielText() + '.</p><p>Den Punkt bekommt, wer zuerst die richtige Antwort antippt.</p>') +
+      '<p>' + srSatz().titel + '. ' + srZielText() + '.</p><p>Den Punkt bekommt, wer zuerst die richtige Antwort antippt. Eine falsche Antwort kostet einen Punkt.</p>') +
     '<div class="sr-knoepfe">' + srBereitKnopf(s, srlauf.neu ? "Fortsetzen" : "Bereit") +
       (srlauf.neu ? srKnopf("neu", s, "Neue Partie") : srKnopf("raus", s, "Verlassen", "leise")) + '</div>') + '</div>';
 }
@@ -27944,7 +28216,7 @@ function srEndeHtml(s){
   var f = srstate.fehler[s], n = Math.ceil(f.length / 3), b = srlauf.blatt[s];
   return '<div class="sr-ende"><div class="sr-menue">' +
       '<h2 class="' + (g < 0 ? "sr-neutral" : "sr-p" + g) + '">' + (g < 0 ? "Unentschieden" : SR_NAMEN[g] + " gewinnt") + '</h2>' +
-      '<div class="sr-stand">' + srStand(s) + '</div><div class="sr-knoepfe">' + (srlauf.raus[s] ?
+      '<div class="sr-stand">' + srStand(s) + '</div><div class="sr-knoepfe">' + (srlauf.turnier ? srKnopf("pass", s, "Weiter", "voll") : srlauf.raus[s] ?
         srKnopf("ja", s, "Ja, beenden") + srKnopf("nein", s, "Nein", "leise") :
         srBereitKnopf(s, "Nochmal") + srKnopf("raus", s, "Andere Einstellungen", "leise")) + '</div></div>' +
     '<div class="sr-lesen"><div class="sr-lesekopf"><span>' + (f.length ? "Zum Nachlesen (" + f.length + ")" : "Nichts zum Nachlesen") + '</span>' +
@@ -27977,9 +28249,10 @@ function srMarken(s){
   if(l){
     zeile = l.r[0] && l.r[1] ? '<b>Gleichzeitig, Punkt für beide.</b> ' :
       l.r[0] || l.r[1] ? '<b class="sr-p' + (l.r[0] ? 0 : 1) + '">Punkt für ' + SR_NAMEN[l.r[0] ? 0 : 1] + '.</b> ' : '<b>Kein Punkt.</b> ';
+    if(ich > 0) zeile += '<b>Minuspunkt für dich.</b> ';
     zeile += ich > 0 && a.w && a.w[ich] ? a.w[ich] : a.s;
   }
-  else if(ich > 0) zeile = "<b>Falsch.</b> " + er + " darf noch antworten.";
+  else if(ich > 0) zeile = "<b>Falsch, ein Punkt Abzug.</b> " + er + " darf noch antworten.";
   else if(ich < 0 && du > 0) zeile += " · <b>" + er + " lag falsch, du darfst noch antworten.</b>";
   else if(ich < 0 && srstate.skip[s]) zeile += " · Du darfst weiter antworten, bis auch " + er + " überspringt.";
   else if(ich < 0 && srstate.skip[1 - s]) zeile += " · <b>" + er + " will überspringen.</b>";
@@ -28059,13 +28332,14 @@ function srSetupFuellen(){
   el("srZiel").value = srstate.ziel; el("srZeit").value = srstate.zeit;
   el("srResume").style.display = alt ? "block" : "none";
   if(alt) el("srResumeInfo").textContent = SR_SAETZE[srIndex(alt.satz)].titel + ", " + srStandText(alt) + ".";
+  ptSetupFuellen();
   srLinkZeigen();
   srKopf();
 }
 function srLinkZeigen(){
-  var n = srZielZahl() * (srstate.ziel.charAt(0) === "p" ? 1.5 : 1), link = qBasisUrl() + srCode();
-  el("srSchaetzung").textContent = "Geschätzt " + Math.max(2, Math.round(n * 13 / 60)) + " Minuten.";
-  el("srQr").innerHTML = qrSvg(link, "QR-Code zum Speedrechnen");
+  var n = srZielZahl() * (srstate.ziel.charAt(0) === "p" ? 1.5 : 1), link = qBasisUrl() + (srtur.an ? ptCode() : srCode());
+  el("srSchaetzung").textContent = srtur.an ? ptSchaetzung() : "Geschätzt " + Math.max(2, Math.round(n * 13 / 60)) + " Minuten.";
+  el("srQr").innerHTML = qrSvg(link, srtur.an ? "QR-Code zum Turnier" : "QR-Code zum Speedrechnen");
   el("srLink").textContent = link;
 }
 function srZumSetup(){
@@ -28100,6 +28374,335 @@ function srHashStart(){
 
 
 /* -----------------------------------------------------------------------
+   SPEEDRECHNEN: Turnier
+   Jede Person hat ein eigenes Tablet mit einem Spielerpass (ptstate).
+   Gespielt wird nur gegen jemanden mit gleich vielen Siegen, Sieg +1,
+   Niederlage 0. Wer zuerst ptstate.k Siege hat, gewinnt das Turnier.
+   Ohne Server, alles laeuft ueber QR-Codes von Tablet zu Tablet:
+     Pass      SRT1|P|tid|id|siege|name|gesehen
+     Ergebnis  SRT1|E|tid|an|vorher|nachher|mid|gefragt|von
+   Wer den Pass der anderen Person scannt, spielt auf seinem Tablet
+   (Seite 0 = Besitzer, Seite 1 = Gast). Danach scannt der Gast den
+   Ergebnis-Code. gesehen/gefragt: Bitfeld der festen Fragen, gezaehlt
+   ueber alle Bereiche des Satzes (darum Bereiche und Fragen nur hinten
+   ergaenzen). Frage t (1 bis 3, sonst Bereich t, sonst 2) steigt mit
+   den Siegen. Generator-Bereiche zieht das Turnier erst, wenn keine
+   feste Frage mehr frei ist.
+   Link: #turnier=KURZ-pZIEL-zSEK-bMASKE-sSIEGE-tTID
+   ----------------------------------------------------------------------- */
+
+var PT_KEY = "speed_turnier_v1";            /* Spielerpass am Schuelertablet */
+var PT_LEHRER = "speed_turnier_lehrer_v1";  /* Turnier-ID am Lehrergeraet, je Tag */
+var PT_NAMEN = SR_NAMEN.slice();
+var ptstate = null;
+var ptlauf = { meldung:"", art:"" };
+var srtur = { an:false, anzahl:22, siege:5, fest:false, tid:"" };
+
+function ptZufall(n){ var s = ""; while(s.length < n) s += Math.random().toString(36).slice(2); return s.slice(0, n); }
+function ptAuto(n){ return Math.max(1, Math.ceil(Math.log(n) / Math.LN2 - 1e-9)); }
+function ptSiegText(n){ return n === 1 ? "1 Sieg" : n + " Siegen"; }
+function ptSiege(n){ return n === 1 ? "1 Sieg" : n + " Siege"; }
+function ptStufe(){ return Math.min(3, 1 + Math.floor(3 * ptstate.siege / ptstate.k)); }
+function ptKurzName(s){ s = String(s || "").trim(); return s.length > 12 ? s.slice(0, 11) + "…" : s; }
+
+/* Bitfeld als base64url, damit der Code kurz bleibt */
+function ptBits(ids){
+  var b = [], s = "", i;
+  ids.forEach(function(n){ b[n >> 3] = (b[n >> 3] || 0) | (1 << (n & 7)); });
+  for(i = 0; i < b.length; i++) s += String.fromCharCode(b[i] || 0);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function ptAusBits(t){
+  var ids = [], s, i, k;
+  try{ s = atob(String(t || "").replace(/-/g, "+").replace(/_/g, "/")); }catch(err){ return []; }
+  for(i = 0; i < s.length; i++) for(k = 0; k < 8; k++) if((s.charCodeAt(i) >> k) & 1) ids.push(8 * i + k);
+  return ids;
+}
+function ptVereinigen(a, b){
+  var da = {}, r = [];
+  a.concat(b).forEach(function(n){ if(!da[n]){ da[n] = 1; r.push(n); } });
+  return r;
+}
+
+function ptSpeichern(){ try{ localStorage.setItem(PT_KEY, JSON.stringify(ptstate)); }catch(err){} }
+function ptLaden(){
+  try{
+    var p = JSON.parse(localStorage.getItem(PT_KEY) || "null");
+    return p && typeof p.tid === "string" && typeof p.id === "string" && typeof p.siege === "number" &&
+      Array.isArray(p.gesehen) && Array.isArray(p.fertig) && Array.isArray(p.verlauf) ? p : null;
+  }catch(err){ return null; }
+}
+function ptLeer(tid, kurz){
+  return { tid:tid, kurz:kurz, id:ptZufall(6), name:"", siege:0, gesehen:[], fertig:[], verlauf:[],
+           offen:null, letztes:null, partie:null, sieg:0 };
+}
+
+/* ---- Lehrergeraet: Einstellungen und Code ---- */
+
+/* Eine Turnier-ID je Tag; "Neues Turnier" (naechste Klasse) wuerfelt neu. */
+function ptLehrerTid(neu){
+  var heute = new Date().toISOString().slice(0, 10), x = null;
+  try{ x = JSON.parse(localStorage.getItem(PT_LEHRER) || "null"); }catch(err){}
+  if(neu || !x || x.tag !== heute || !/^[0-9a-z]{4,8}$/.test(x.tid)) x = { tag:heute, tid:ptZufall(5) };
+  try{ localStorage.setItem(PT_LEHRER, JSON.stringify(x)); }catch(err){}
+  return x.tid;
+}
+function ptCode(){
+  return "#turnier=" + srSatz().kurz + "-" + srstate.ziel + "-z" + srstate.zeit + "-b" + srstate.maske + "-s" + srtur.siege + "-t" + srtur.tid;
+}
+function ptSchaetzung(){
+  var runden = srtur.siege + 1, je = srZielZahl() * 2 * 13 / 60 + 1.5;
+  return "Turniersieg bei " + ptSiegText(srtur.siege) + ": etwa " + runden + " Runden, geschätzt " + Math.round(runden * je) + " Minuten.";
+}
+function ptSetupFuellen(){
+  var i, n = [], s = [];
+  for(i = 4; i <= 40; i++) n.push(i);
+  srOptionen("srAnzahl", n, function(x){ return x + " Personen"; }, srtur.anzahl);
+  for(i = 1; i <= Math.min(10, srtur.anzahl - 1); i++) s.push(i);
+  srtur.siege = Math.min(srtur.siege, srtur.anzahl - 1);
+  srOptionen("srSiege", s, function(x){ return ptSiegText(x) + (x === ptAuto(srtur.anzahl) ? " (empfohlen)" : ""); }, srtur.siege);
+  el("srModus").value = srtur.an ? "t" : "";
+  Array.prototype.forEach.call(el("srZiel").options, function(o){ o.disabled = srtur.an && o.value.charAt(0) !== "p"; });
+  Array.prototype.forEach.call(document.querySelectorAll(".sr-tur"), function(x){ x.style.display = srtur.an ? "" : "none"; });
+  Array.prototype.forEach.call(document.querySelectorAll(".sr-einzel"), function(x){ x.style.display = srtur.an ? "none" : ""; });
+}
+
+/* ---- Schuelertablet: Pass ---- */
+
+function ptHashStart(){
+  if(location.hash.indexOf("#turnier=") !== 0) return false;
+  var t = location.hash.slice(9).toLowerCase().split("-"), i = srIndex(t[0]), e = { ziel:"p3", zeit:30, maske:0, k:5, tid:"" }, alt = ptLaden(), s;
+  if(i < 0){ srZumSetup(); return true; }
+  t.slice(1).forEach(function(x){
+    if(/^p\d+$/.test(x) && SR_ZIELE.indexOf(x) >= 0) e.ziel = x;
+    if(/^z\d+$/.test(x) && SR_ZEITEN.indexOf(+x.slice(1)) >= 0) e.zeit = +x.slice(1);
+    if(/^b\d+$/.test(x)) e.maske = +x.slice(1);
+    if(/^s\d+$/.test(x)) e.k = Math.max(1, Math.min(20, +x.slice(1)));
+    if(/^t[0-9a-z]+$/.test(x)) e.tid = x.slice(1);
+  });
+  srstate.satz = i;
+  if(!alt || alt.tid !== e.tid || alt.kurz !== SR_SAETZE[i].kurz) alt = ptLeer(e.tid, SR_SAETZE[i].kurz);
+  ptstate = alt;
+  ptstate.ziel = e.ziel; ptstate.zeit = e.zeit; ptstate.maske = srMaske(SR_SAETZE[i], e.maske); ptstate.k = e.k;
+  ptSpeichern();
+  if(ptstate.partie){
+    s = srLoad();
+    if(s && s.satz === ptstate.kurz){ ptNamen(); srFortsetzen(s); return true; }
+    ptstate.partie = null; ptSpeichern();
+  }
+  ptAnzeigen();
+  return true;
+}
+
+function ptNamen(){
+  var a = ptKurzName(ptstate.name), b = ptKurzName(ptstate.partie.gast.name);
+  if(a === b) b += " 2";
+  SR_NAMEN = [qEsc(a), qEsc(b)];
+  srlauf.turnier = true;
+}
+
+function ptAnzeigen(){
+  SR_NAMEN = PT_NAMEN.slice();
+  srlauf.turnier = false;
+  srPhase("");
+  ptScanAus();
+  zeigeSeite("srPass");
+  document.title = "Turnier – " + srSatz().titel;
+  ptRender();
+}
+
+function ptRender(){
+  var p = ptstate, h, i, punkte = "";
+  if(!p.name){
+    el("ptInhalt").innerHTML = '<h1 class="pt-name">Turnier</h1>' +
+      '<p class="pt-auftrag">' + srSatz().titel + '. Wer zuerst ' + ptSiege(p.k) + ' hat, gewinnt das Turnier.</p>' +
+      '<input class="pt-eingabe" id="ptNameIn" maxlength="14" autocomplete="off" autocapitalize="words" placeholder="Dein Vorname">' +
+      '<div class="pt-knoepfe"><button type="button" class="btn btn-primary" data-pt="name">Mitspielen</button></div>';
+    return;
+  }
+  for(i = 0; i < p.k; i++) punkte += '<i' + (i < p.siege ? ' class="an"' : '') + '></i>';
+  h = '<h1 class="pt-name">' + qEsc(p.name) + '</h1>' +
+    '<div class="pt-siege" aria-hidden="true">' + punkte + '</div>' +
+    '<p class="pt-zahl">' + p.siege + ' von ' + p.k + ' Siegen</p>';
+  if(p.sieg) h += '<p class="pt-sieg">Turniersieg!</p><p class="pt-auftrag">Zeig das deiner Lehrkraft.</p>';
+  if(ptlauf.meldung) h += '<div class="pt-box ' + ptlauf.art + '"><p class="pt-meldung">' + ptlauf.meldung + '</p></div>';
+  if(p.offen){
+    h += '<div class="pt-box warn"><p class="pt-meldung">' + qEsc(p.offen.name) + ': Scanne diesen Code mit deinem Tablet (Knopf „Code scannen“), sonst zählt die Partie für dich nicht.</p>' +
+      '<div class="pt-qr">' + qrSvg(ptErgebnisCode(p.offen), "Ergebnis zum Scannen") + '</div>' +
+      '<div class="pt-knoepfe"><button type="button" class="btn btn-primary" data-pt="erledigt">' + qEsc(p.offen.name) + ' hat gescannt</button></div></div>';
+  }
+  else if(!p.sieg){
+    h += '<p class="pt-auftrag">Such dir jemanden mit ' + ptSiegText(p.siege) + '. Eine Person scannt den Code der anderen. Gespielt wird auf dem Tablet, das gescannt hat.</p>' +
+      '<div class="pt-qr">' + qrSvg(ptPassCode(), "Dein Spielerpass") + '</div>' +
+      '<div class="pt-knoepfe"><button type="button" class="btn btn-primary" data-pt="scan">Code scannen</button></div>';
+  }
+  if(p.verlauf.length) h += '<p class="pt-verlauf">' + p.verlauf.map(function(v){
+    return (v.sieg ? "Sieg" : "Niederlage") + " gegen " + qEsc(v.gegner);
+  }).join(" · ") + '</p>';
+  h += '<div class="pt-knoepfe">' + (p.letztes && !p.offen ? '<button type="button" class="btn btn-quiet" data-pt="letztes">Letztes Ergebnis zeigen</button>' : '') +
+    '<button type="button" class="btn btn-quiet" data-pt="neu">Neu anmelden</button></div>';
+  el("ptInhalt").innerHTML = h;
+}
+
+function ptPassCode(){ return ["SRT1", "P", ptstate.tid, ptstate.id, ptstate.siege, ptstate.name, ptBits(ptstate.gesehen)].join("|"); }
+function ptErgebnisCode(o){ return ["SRT1", "E", ptstate.tid, o.an, o.vorher, o.nachher, o.mid, ptBits(o.gefragt), ptstate.name].join("|"); }
+
+/* ---- Scannen ---- */
+
+var PT_SCAN = { video:"ptVideo", sel:"ptKameraSel", status:"ptScanStatus", rahmen:"ptVideoRahmen",
+                laeuft:"Kamera läuft. Halte sie auf den Code der anderen Person.",
+                aktiv:function(){ return el("ptScan").style.display !== "none"; },
+                nimm:function(t){ ptNimm(t); } };
+function ptScanAn(){
+  ptlauf.meldung = "";
+  el("ptInhalt").style.display = "none";
+  el("ptScan").style.display = "block";
+  qTonBereit();
+  qoff.zuletzt = {};
+  qoff.ziel = PT_SCAN;
+  qKameraStarten();
+}
+function ptScanAus(){
+  if(qoff.ziel === PT_SCAN) qKameraStoppen();
+  el("ptScan").style.display = "none";
+  el("ptInhalt").style.display = "";
+}
+function ptScanStatus(t){ el("ptScanStatus").textContent = t; }
+
+function ptNimm(text){
+  var d = String(text).split("|"), p = ptstate, n, m;
+  function melde(t, art){ ptlauf.meldung = t; ptlauf.art = art; ptScanAus(); ptRender(); }
+  if(d[0] !== "SRT1" || (d[1] !== "P" && d[1] !== "E")){ ptScanStatus("Das ist kein Code aus dem Turnier."); return; }
+  if(d[2] !== p.tid){ ptScanStatus("Dieser Code gehört zu einem anderen Turnier. Scannt beide noch einmal den Code der Lehrkraft."); return; }
+  if(d[1] === "P"){
+    n = parseInt(d[4], 10);
+    if(d.length < 7 || isNaN(n)) return;
+    if(d[3] === p.id){ ptScanStatus("Das ist dein eigener Code. Scanne den Code der anderen Person."); return; }
+    if(p.offen || p.sieg) return;
+    if(n !== p.siege){ ptScanStatus(d[5] + " hat " + ptSiege(n) + ", du hast " + ptSiege(p.siege) + ". Ihr dürft nicht gegeneinander spielen."); return; }
+    qScanTreffer(); qPiep();
+    ptScanAus();
+    ptPartieStart({ id:d[3], name:d[5], siege:n, gesehen:ptAusBits(d[6]) });
+    return;
+  }
+  n = parseInt(d[5], 10); m = parseInt(d[4], 10);
+  if(d.length < 9 || isNaN(n) || isNaN(m)) return;
+  if(d[3] !== p.id){ ptScanStatus("Dieses Ergebnis ist für jemand anderen."); return; }
+  qScanTreffer(); qPiep();
+  if(p.fertig.indexOf(d[6]) >= 0){ melde("Dieses Ergebnis ist schon eingetragen.", ""); return; }
+  if(m !== p.siege){ melde("Das Ergebnis passt nicht zu deinem Stand (" + ptSiege(p.siege) + "). Frag deine Lehrkraft.", "warn"); return; }
+  p.verlauf.push({ gegner:d[8], sieg:n > m });
+  p.siege = n;
+  p.gesehen = ptVereinigen(p.gesehen, ptAusBits(d[7]));
+  p.fertig.push(d[6]);
+  if(p.siege >= p.k && !p.sieg) p.sieg = Date.now();
+  ptSpeichern();
+  melde(n > m ? "Sieg gegen " + qEsc(d[8]) + " eingetragen." : "Niederlage gegen " + qEsc(d[8]) + " eingetragen. Such dir die nächste Partie.", "ok");
+}
+
+/* ---- Partie ---- */
+
+function ptPartieStart(gast){
+  var p = ptstate;
+  p.partie = { mid:ptZufall(6), gast:gast, gefragt:[] };
+  ptSpeichern();
+  srstate.satz = srIndex(p.kurz); srstate.maske = p.maske; srstate.ziel = p.ziel; srstate.zeit = p.zeit;
+  ptNamen();
+  srNeu(SR_NAMEN[0] + " gegen " + SR_NAMEN[1]);
+}
+
+/* Feste Fragen, die keiner der beiden schon hatte, moeglichst in der
+   Schwierigkeit zur Siegzahl. null: dann zieht srZiehen wie sonst. */
+function ptZiehen(){
+  var p = ptstate.partie, s = srSatz(), pool = [], n = 0, ges = {}, frei, wahl = null, d, ziel = ptStufe(), x;
+  s.bereiche.forEach(function(b, i){
+    if(!b.fragen) return;
+    b.fragen.forEach(function(f){
+      if((srstate.maske >> i) & 1) pool.push({ id:n, t:f.t || b.t || 2, f:f });
+      n++;
+    });
+  });
+  [ptstate.gesehen, p.gast.gesehen, p.gefragt].forEach(function(l){ l.forEach(function(k){ ges[k] = 1; }); });
+  frei = pool.filter(function(y){ return !ges[y.id]; });
+  for(d = 0; d <= 2 && !wahl; d++){
+    wahl = frei.filter(function(y){ return Math.abs(y.t - ziel) === d; });
+    if(!wahl.length) wahl = null;
+  }
+  if(!wahl) return null;
+  x = wahl[Math.floor(Math.random() * wahl.length)];
+  p.gefragt.push(x.id);
+  ptSpeichern();
+  return x.f;
+}
+
+function ptPartieEnde(){
+  var p = ptstate, t = p.partie, x = srstate.punkte, ich = x[0] > x[1];
+  if(!t) return;
+  p.gesehen = ptVereinigen(p.gesehen, t.gefragt);
+  p.verlauf.push({ gegner:t.gast.name, sieg:ich });
+  if(ich) p.siege++;
+  if(p.siege >= p.k && !p.sieg) p.sieg = Date.now();
+  p.offen = { an:t.gast.id, name:t.gast.name, vorher:t.gast.siege, nachher:t.gast.siege + (ich ? 0 : 1), mid:t.mid, gefragt:t.gefragt };
+  p.letztes = p.offen;
+  p.partie = null;
+  ptlauf.meldung = (ich ? "Gewonnen gegen " : "Verloren gegen ") + qEsc(t.gast.name) + ".";
+  ptlauf.art = ich ? "ok" : "";
+  ptSpeichern();
+}
+
+function ptAbbruch(){
+  ptstate.partie = null;
+  ptSpeichern();
+  srVergessen();
+  ptlauf.meldung = "Partie abgebrochen, sie zählt nicht."; ptlauf.art = "";
+  ptAnzeigen();
+}
+
+/* ---- Bedienung ---- */
+
+el("srPass").addEventListener("click", function(e){
+  var k = e.target.closest ? e.target.closest("[data-pt]") : null, a = k && k.getAttribute("data-pt"), n;
+  if(!a) return;
+  if(a === "name"){
+    n = el("ptNameIn").value.replace(/[|<>&"]/g, "").replace(/\s+/g, " ").trim().slice(0, 14);
+    if(!n){ el("ptNameIn").focus(); return; }
+    ptstate.name = n; ptSpeichern(); ptRender();
+  }
+  else if(a === "scan") ptScanAn();
+  else if(a === "aus"){ ptScanAus(); ptRender(); }
+  else if(a === "erledigt"){ ptstate.offen = null; ptlauf.meldung = ""; ptSpeichern(); ptRender(); }
+  else if(a === "letztes"){ ptstate.offen = ptstate.letztes; ptlauf.meldung = ""; ptSpeichern(); ptRender(); }
+  else if(a === "neu") askConfirm("Neu anmelden", "Dein Pass mit allen Siegen wird gelöscht. Nur nötig, wenn jemand anderes dieses Tablet übernimmt.", function(){
+    var alt = ptstate;
+    ptstate = ptLeer(alt.tid, alt.kurz);
+    ptstate.ziel = alt.ziel; ptstate.zeit = alt.zeit; ptstate.maske = alt.maske; ptstate.k = alt.k;
+    ptlauf.meldung = ""; ptSpeichern(); ptRender();
+  }, "Löschen");
+});
+el("srPass").addEventListener("keydown", function(e){
+  if(e.key === "Enter" && e.target.id === "ptNameIn"){ e.preventDefault(); el("srPass").querySelector('[data-pt="name"]').click(); }
+});
+
+el("srModus").addEventListener("change", function(){
+  srtur.an = el("srModus").value === "t";
+  if(srtur.an && !srtur.tid) srtur.tid = ptLehrerTid(false);
+  if(srtur.an && srstate.ziel !== "p5"){ srstate.ziel = "p3"; el("srZiel").value = "p3"; }   /* Turnier: kurze Partien */
+  ptSetupFuellen(); srLinkZeigen();
+});
+el("srAnzahl").addEventListener("change", function(){
+  srtur.anzahl = +el("srAnzahl").value;
+  if(!srtur.fest) srtur.siege = ptAuto(srtur.anzahl);
+  ptSetupFuellen(); srLinkZeigen();
+});
+el("srSiege").addEventListener("change", function(){ srtur.siege = +el("srSiege").value; srtur.fest = true; ptSetupFuellen(); srLinkZeigen(); });
+el("srNeuTurnierBtn").addEventListener("click", function(){
+  askConfirm("Neues Turnier", "Es entsteht ein neuer Code. Wer ihn scannt, beginnt wieder bei 0 Siegen. Für jede Klasse ein neues Turnier starten.", function(){
+    srtur.tid = ptLehrerTid(true); srLinkZeigen();
+  }, "Neues Turnier");
+});
+
+
+/* -----------------------------------------------------------------------
    SPEEDRECHNEN: Bedienung
    Gewertet wird pointerdown jedes Fingers, auch wenn andere Finger auf dem
    Glas liegen (nicht auf isPrimary pruefen). Alles ausser den Antworten
@@ -28120,7 +28723,8 @@ function srAktion(knopf, t){
     if(art === "pause") srPause();
     else if(art === "skip") srSkip(s);
     else if(art === "neu") srlauf.neu();
-    else if(art === "ja") srZumSetup();
+    else if(art === "ja"){ if(srlauf.turnier) ptAbbruch(); else srZumSetup(); }
+    else if(art === "pass") ptAnzeigen();
     else if(art === "bereit"){
       srlauf.bereit[s] = true;
       if(!srlauf.bereit[1 - s]){ srSeite(s); return; }
@@ -28618,7 +29222,7 @@ var SEITEN = ["startseite", "setup", "bingoSetup", "game", "bingoGame",
               "fehlerSetup", "fehlerGame", "quizSetup", "quizGame", "quizHandy",
               "diagSetup", "diagGame",
               "mmSetup", "mmGame",
-              "srSetup", "srGame"];
+              "srSetup", "srGame", "srPass"];
 
 SEITEN.push("dominoSetup", "dominoGame");
 function zeigeSeite(name){
@@ -28632,11 +29236,11 @@ function zeigeSeite(name){
   if(name === "mmSetup") document.body.classList.add("einstellung");
   if(name === "mmGame") document.body.classList.add("handy");
   if(name === "srSetup") document.body.classList.add("einstellung");
-  if(name === "srGame") document.body.classList.add("handy");
+  if(name === "srGame" || name === "srPass") document.body.classList.add("handy");
   el("hStartBtn").style.display = (name === "startseite") ? "inline-flex" : "none";
   /* Wer waehrend des Einsammelns die Seite verlaesst, soll keine Kamera
      im Hintergrund laufen lassen. */
-  if(qoff.stream && name !== "quizGame" && name !== "fehlerGame" && name !== "diagGame") qKameraStoppen();
+  if(qoff.stream && name !== "quizGame" && name !== "fehlerGame" && name !== "diagGame" && name !== "srPass") qKameraStoppen();
   if(name === "startseite"){
     el("kopfTitel").textContent = "Spielesammlung";
     el("kopfUnter").textContent = "Mathematik und Physik am Beamer";
@@ -28679,7 +29283,7 @@ el("jZurueckBtn").addEventListener("click", function(){ zeigeSeite("startseite")
 /* Ein Link mit #quiz=CODE oder #solo=CODE kommt vom QR-Code am Beamer:
    direkt zum Tablet. */
 var qStartParam = qHashLesen();
-if(qStartParam) hStart(qStartParam); else if(!mmHashStart() && !srHashStart()) zeigeSeite("startseite");
+if(qStartParam) hStart(qStartParam); else if(!mmHashStart() && !srHashStart() && !ptHashStart()) zeigeSeite("startseite");
 dmHashStart();   /* #domino=SATZ.MODUS */
 
 })();

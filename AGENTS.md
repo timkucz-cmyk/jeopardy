@@ -96,9 +96,9 @@ STARTSEITE: Stufe > Fach > Spiel   ST_STUFEN, stSaetze(), stRender(), stStarte()
 SEITENWECHSEL            SEITEN, zeigeSeite()
 ```
 
-Im `<body>` gibt es 18 `<section>`. Je Zwei-Personen-Spiel eine Einstellungs- und
+Im `<body>` gibt es 19 `<section>`. Je Zwei-Personen-Spiel eine Einstellungs- und
 eine Spielansicht (`mmSetup`/`mmGame`, `dominoSetup`/`dominoGame`,
-`srSetup`/`srGame`), dazu: `startseite`, `setup`, `bingoSetup`,
+`srSetup`/`srGame`, beim Speedrechnen-Turnier dazu `srPass`), dazu: `startseite`, `setup`, `bingoSetup`,
 `game`, `bingoGame`, `fehlerSetup`, `fehlerGame`, `quizSetup`, `quizGame`,
 `quizHandy`, `diagSetup`, `diagGame`. `quizHandy` ist die Tablet-Ansicht für
 Live-Quiz, Fehlerjagd und Diagnose: `zeigeSeite()` setzt dafür
@@ -141,6 +141,7 @@ Jedes Spiel hat seinen **eigenen** Zustand und localStorage-Key:
 | Memory | `mmstate` | `memory_v1` (dazu `memory_sitzung` im sessionStorage) |
 | Domino | `dmst` | `domino_v1` (auch im sessionStorage) |
 | Speedrechnen | `srstate`, `srlauf` (nur für den Moment) | `speed_v1` (dazu `speed_sitzung` im sessionStorage) |
+| Speedrechnen-Turnier (Spielerpass am Schülertablet / Turnier-ID am Lehrergerät) | `ptstate`, `srtur` | `speed_turnier_v1` / `speed_turnier_lehrer_v1` |
 
 Die Uhr ist die Ausnahme: `bTimerStart(sek, label, prefix)` steuert seine
 Timerbox über das ID-Präfix und ist damit ohnehin allgemein. Die Fehlerjagd
