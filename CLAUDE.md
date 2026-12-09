@@ -37,7 +37,7 @@ Nur die Datei lesen, um die es gerade geht:
 |---|---|
 | neues Spiel, neuer Aufgabensatz (Bingo, Fehlerjagd, Live-Quiz, Jeopardy) | `doku/inhalte.md` |
 | Fehlerjagd mit Tablets, Live-Quiz, Diagnose: Ablauf, Verbindung, Tests | `doku/tablet_runden.md` |
-| Memory, Domino, Speedrechnen: Aufbau, Sätze, Tests | `doku/zu_zweit.md` |
+| Memory, Domino, Speedrechnen, Kreuzworträtsel: Aufbau, Sätze, Tests | `doku/zu_zweit.md` |
 | Startseite, Einstellungsseiten, Seitenklassen | `doku/startseite.md` |
 
 Neue Regeln zu einem Spiel kommen in seine Datei in `doku/`, nicht hierher.
@@ -91,14 +91,15 @@ DIAGNOSE                 Kopfkommentar mit Protokoll, D_HILFEN, D_SKALEN,
                          Anzeige, Ausgabe als Text, Einsammeln ohne Server,
                          Vorbereitung, Bedienung, Tablet (dtstate)
 MATHE-MEMORY, MATHE-DOMINO, SPEEDRECHNEN   zu zweit an einem Tablet (doku/zu_zweit.md)
+KREUZWORTRAETSEL         KW_SAETZE, Gitter (kwLegen), Zustand, Ablauf, Anzeige, …
 STARTSEITE               Registry SPIELE, Kacheln, Thumbnails
 STARTSEITE: Stufe > Fach > Spiel   ST_STUFEN, stSaetze(), stRender(), stStarte()
 SEITENWECHSEL            SEITEN, zeigeSeite()
 ```
 
-Im `<body>` gibt es 19 `<section>`. Je Zwei-Personen-Spiel eine Einstellungs- und
+Im `<body>` gibt es 21 `<section>`. Je Zwei-Personen-Spiel eine Einstellungs- und
 eine Spielansicht (`mmSetup`/`mmGame`, `dominoSetup`/`dominoGame`,
-`srSetup`/`srGame`, beim Speedrechnen-Turnier dazu `srPass`), dazu: `startseite`, `setup`, `bingoSetup`,
+`srSetup`/`srGame`, `kwSetup`/`kwGame`, beim Speedrechnen-Turnier dazu `srPass`), dazu: `startseite`, `setup`, `bingoSetup`,
 `game`, `bingoGame`, `fehlerSetup`, `fehlerGame`, `quizSetup`, `quizGame`,
 `quizHandy`, `diagSetup`, `diagGame`. `quizHandy` ist die Tablet-Ansicht für
 Live-Quiz, Fehlerjagd und Diagnose: `zeigeSeite()` setzt dafür

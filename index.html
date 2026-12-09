@@ -1529,6 +1529,108 @@
   .sr-qr svg{display:block; width:100%; height:auto;}
   .sr-link{font-family:var(--mono); font-size:15px; color:var(--fg-2); overflow-wrap:anywhere;}
 
+  /* ---------- Kreuzwortraetsel (Praefix kw) ----------
+     Fuellt den Schirm wie das Memory. Hoehe und Lage setzt kwViewport,
+     damit bei offener Tablet-Tastatur alles darueber bleibt. */
+  #kwGame{
+    position:fixed; top:0; left:0; right:0; bottom:0; z-index:5; overflow:hidden; background:var(--surface-soft);
+    -webkit-tap-highlight-color:transparent;
+  }
+  #kwGame button{touch-action:manipulation;}
+  .kw-wrap{
+    height:100%; display:grid; gap:10px; padding:10px;
+    grid-template-columns:minmax(0, 1fr) minmax(0, 34%); grid-template-rows:auto minmax(0, 1fr);
+    grid-template-areas:"kopf kopf" "feld liste";
+  }
+  .kw-kopf{grid-area:kopf; display:flex; gap:10px; align-items:stretch; min-width:0;}
+  .kw-frage{
+    flex:1; min-width:0; display:flex; gap:14px; align-items:center; padding:8px 12px;
+    background:var(--surface-page); border:2px solid var(--mathe-line); border-radius:10px;
+  }
+  .kw-bild{width:132px; height:92px; flex:none;}
+  .kw-bild svg{display:block; width:100%; height:100%;}
+  .kw-mitte{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;}
+  .kw-nr{font-size:15px; font-weight:700; color:var(--mathe); text-transform:uppercase; letter-spacing:.04em;}
+  .kw-text{font-size:clamp(17px, 2.1vw, 23px); line-height:1.25; color:var(--fg-1);}
+  .kw-anz{color:var(--fg-3); font-weight:600; white-space:nowrap;}
+  .kw-loesung{display:inline-block; margin-left:6px; font-weight:700; color:var(--ok);}
+  .kw-meldung{font-size:17px; min-height:1.3em; color:var(--fg-2);}
+  .kw-meldung.kw-ok{color:var(--ok);}
+  .kw-meldung.kw-nein{color:var(--mathe);}
+  .kw-eingabe{flex:none; display:flex; flex-direction:column; gap:6px; width:min(340px, 30vw); margin:0;}
+  .kw-eingabe input{
+    width:100%; font-family:var(--mono); font-size:26px; letter-spacing:.12em; text-transform:uppercase;
+    padding:6px 10px; border:2px solid var(--line-3); border-radius:8px; background:var(--surface-page); color:var(--fg-1);
+  }
+  .kw-eingabe input:focus{outline:none; border-color:var(--mathe);}
+  .kw-eingabe input::placeholder{color:var(--fg-4); letter-spacing:.12em;}
+  .kw-knoepfe{display:flex; gap:6px;}
+  .kw-knoepfe .btn{flex:1; min-height:42px; padding:6px 8px; font-size:16px; justify-content:center;}
+  .kw-stand{flex:none; display:grid; grid-template-columns:repeat(2, auto); gap:4px 14px; align-content:center;
+    padding:6px 12px; background:var(--surface-page); border:1px solid var(--line-2); border-radius:10px;}
+  .kw-stand div{display:flex; flex-direction:column; align-items:center; line-height:1.1;}
+  .kw-stand b{font-size:22px; color:var(--fg-1); font-variant-numeric:tabular-nums;}
+  .kw-stand small{font-size:12px; color:var(--fg-3);}
+  .kw-raus{width:52px; flex:none; display:flex; align-items:center; justify-content:center; border:1px solid var(--line-2);
+    border-radius:8px; background:var(--surface-page); color:var(--fg-3);}
+  .kw-feld{grid-area:feld; min-height:0; min-width:0; display:flex; align-items:center; justify-content:center;}
+  .kw-gitter{display:grid; --kw-z:32px;}
+  .kw-leer{visibility:hidden;}
+  .kw-z{
+    position:relative; padding:0; margin:0; border:0; border-radius:0; background:var(--surface-page);
+    box-shadow:0 0 0 1px var(--fg-2); display:flex; align-items:center; justify-content:center; color:var(--fg-1);
+  }
+  .kw-z.kw-an{background:var(--mathe-soft);}
+  .kw-n{position:absolute; top:1px; left:2px; font-size:calc(var(--kw-z) * .27); line-height:1; color:var(--fg-3); font-weight:600;}
+  .kw-b{font-size:calc(var(--kw-z) * .58); font-weight:700; line-height:1; font-family:var(--sans, inherit);}
+  .kw-z.kw-vor .kw-b{color:var(--fg-3);}
+  .kw-z.kw-tipp .kw-b{color:var(--qa1);}
+  .kw-z.kw-widerspruch{background:var(--mathe-line);}
+  .kw-liste{grid-area:liste; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+    background:var(--surface-page); border:1px solid var(--line-2); border-radius:10px; padding:4px 8px 10px;}
+  .kw-liste h3{margin:10px 4px 4px; font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--fg-3);}
+  .kw-h{
+    width:100%; display:flex; gap:8px; align-items:center; text-align:left; padding:6px; margin:0; border:0;
+    border-radius:6px; background:none; color:var(--fg-1); font:inherit; font-size:16px; line-height:1.25;
+  }
+  .kw-h + .kw-h{border-top:1px solid var(--line-1);}
+  .kw-h.an{background:var(--mathe-soft);}
+  .kw-h.ok .kw-ht{color:var(--fg-3);}
+  .kw-hnr{flex:none; min-width:24px; font-weight:700; color:var(--mathe); align-self:flex-start;}
+  .kw-mini{flex:none; width:64px; height:45px;}
+  .kw-mini svg{display:block; width:100%; height:100%;}
+  .kw-mini svg text{display:none;}
+  .kw-ht{flex:1; min-width:0;}
+  .kw-ht .kw-loesung{display:block; margin-left:0;}
+  .kw-ende{
+    position:absolute; top:0; left:0; right:0; bottom:0; z-index:3; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:20px; padding:24px; text-align:center; background:var(--surface-soft);
+  }
+  .kw-ende h2{font-size:clamp(34px, 6vw, 56px); margin:0; line-height:1.15; color:var(--fg-1);}
+  .kw-ende .sub{font-size:22px;}
+  .kw-endstand{display:flex; flex-wrap:wrap; justify-content:center; gap:16px;}
+  .kw-endstand span{display:flex; flex-direction:column; align-items:center; font-size:34px; font-weight:700; color:var(--fg-1);
+    background:var(--surface-page); border:1px solid var(--line-2); border-radius:10px; padding:12px 24px; font-variant-numeric:tabular-nums;}
+  .kw-endstand small{font-size:15px; font-weight:600; color:var(--fg-3);}
+  .kw-ende .btn{min-height:56px; font-size:21px; padding:12px 26px;}
+  .kw-ende .row{justify-content:center; margin-top:12px;}
+  @media (orientation:portrait){
+    .kw-wrap{grid-template-columns:minmax(0, 1fr); grid-template-rows:auto minmax(0, 1fr) minmax(0, 32%);
+      grid-template-areas:"kopf" "feld" "liste";}
+    .kw-kopf{flex-wrap:wrap;}
+    .kw-frage{flex:1 1 100%; flex-wrap:wrap;}
+    .kw-eingabe{width:100%;}
+    .kw-stand{flex:1; grid-template-columns:repeat(4, auto); justify-content:space-around;}
+  }
+  /* Niedriger Ausschnitt (Tastatur offen, Klasse von kwViewport): Hinweis knapper */
+  #kwGame.kw-eng .kw-wrap{gap:6px; padding:6px;}
+  #kwGame.kw-eng .kw-bild{width:96px; height:66px;}
+  #kwGame.kw-eng .kw-text{font-size:17px;}
+  #kwGame.kw-eng .kw-meldung{font-size:15px;}
+  #kwGame.kw-eng .kw-eingabe input{font-size:22px; padding:3px 8px;}
+  #kwGame.kw-eng .kw-knoepfe .btn{min-height:36px;}
+  #kwGame.kw-eng .kw-stand b{font-size:18px;}
+
 </style>
 </head>
 <body>
@@ -2817,6 +2919,108 @@
   </section>
 
   <!-- ============ LIVE-QUIZ: TABLET ============ -->
+  <!-- ============ KREUZWORTRAETSEL ============ -->
+  <section id="kwSetup" style="display:none">
+
+    <div class="ek-hinweis" id="kwResume" style="display:none">
+      <p class="ek-hinweis-titel">Angefangenes Rätsel</p>
+      <p class="sub" id="kwResumeInfo"></p>
+      <div class="row">
+        <button class="btn btn-primary" id="kwResumeBtn">Rätsel fortsetzen</button>
+        <button class="btn btn-quiet" id="kwVerwerfenBtn">Verwerfen</button>
+      </div>
+    </div>
+
+    <div class="st-schritt aktiv">
+      <div class="st-leitung" aria-hidden="true"><span class="st-nr">1</span><span class="st-linie"></span></div>
+      <div class="st-inhalt">
+        <h2 class="st-frage">Rätselsatz</h2>
+        <div class="katalogwahl">
+          <label class="feld"><span class="label">Fach</span>
+            <select id="kwFachSel"></select></label>
+          <label class="feld"><span class="label">Klassenstufe</span>
+            <select id="kwStufeSel"></select></label>
+          <label class="feld"><span class="label">Rätselsatz</span>
+            <select id="kwSatzSel"></select></label>
+        </div>
+        <p class="note" id="kwSatzInfo"></p>
+      </div>
+    </div>
+
+    <div class="st-schritt aktiv">
+      <div class="st-leitung" aria-hidden="true"><span class="st-nr">2</span><span class="st-linie"></span></div>
+      <div class="st-inhalt">
+        <h2 class="st-frage">Rätsel einstellen</h2>
+        <div class="katalogwahl">
+          <label class="feld"><span class="label">Größe</span>
+            <select id="kwAnzahl">
+              <option value="8">8 Wörter</option>
+              <option value="10" selected>10 Wörter</option>
+              <option value="12">12 Wörter</option>
+            </select></label>
+        </div>
+        <p class="note" id="kwSchaetzung"></p>
+        <details class="ek-regeln">
+          <summary>So läuft das Rätsel</summary>
+          <ol>
+            <li>Zwei Personen lösen das Rätsel gemeinsam an einem Tablet.</li>
+            <li>Hinweis oder Kästchen antippen, das Wort eintippen, „Prüfen“. Zweimal auf ein Kreuzungskästchen tippen wechselt die Richtung.</li>
+            <li>Ä, Ö, Ü und ß stehen im Gitter als AE, OE, UE und SS. Man darf sie normal eintippen.</li>
+            <li>Ein falsches Wort zählt als Fehlversuch. Wer nicht weiterkommt, deckt einen Buchstaben auf.</li>
+            <li>Am Ende stehen Zeit, Fehlversuche und aufgedeckte Buchstaben.</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+
+    <div class="st-schritt aktiv">
+      <div class="st-leitung" aria-hidden="true"><span class="st-nr">3</span></div>
+      <div class="st-inhalt">
+        <h2 class="st-frage">Tablets starten</h2>
+        <div class="mm-qrzeile">
+          <div class="mm-qr" id="kwQr"></div>
+          <div style="flex:1 1 260px; min-width:0">
+            <p class="sub">Zu zweit ein Tablet. Der Code öffnet das Rätsel mit diesen Einstellungen, jedes Tablet legt sein eigenes Gitter.</p>
+            <p class="mm-link" id="kwLink"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ek-start">
+      <button class="btn btn-primary" id="kwStartBtn"></button>
+    </div>
+
+  </section>
+
+  <section id="kwGame" style="display:none">
+    <div class="kw-wrap">
+      <div class="kw-kopf">
+        <div class="kw-frage">
+          <div class="kw-bild" id="kwBild"></div>
+          <div class="kw-mitte">
+            <div class="kw-nr" id="kwNr"></div>
+            <div class="kw-text" id="kwText"></div>
+            <div class="kw-meldung" id="kwMeldung" aria-live="polite"></div>
+          </div>
+          <form class="kw-eingabe" id="kwForm" autocomplete="off">
+            <input id="kwEin" type="text" aria-label="Lösungswort" autocomplete="off" autocorrect="off"
+                   autocapitalize="characters" spellcheck="false" enterkeyhint="done">
+            <div class="kw-knoepfe">
+              <button type="submit" class="btn btn-primary" id="kwPruefBtn"></button>
+              <button type="button" class="btn" id="kwTippBtn"></button>
+            </div>
+          </form>
+        </div>
+        <div class="kw-stand" id="kwStand"></div>
+        <button type="button" class="kw-raus" id="kwRausBtn" aria-label="Rätsel verlassen"></button>
+      </div>
+      <div class="kw-feld" id="kwFeld"><div class="kw-gitter" id="kwGitter"></div></div>
+      <div class="kw-liste" id="kwListe"></div>
+    </div>
+    <div class="kw-ende" id="kwEnde" style="display:none"></div>
+  </section>
+
   <!-- ============ MATHE-MEMORY ============ -->
   <section id="mmSetup" style="display:none">
 
@@ -31454,6 +31658,710 @@ el("srVerwerfenBtn").addEventListener("click", function(){ srVergessen(); srSetu
 document.addEventListener("visibilitychange", function(){ if(document.hidden) srPause(); });
 
 
+/* =======================================================================
+   KREUZWORTRAETSEL
+   Zu zweit an einem Tablet, gemeinsam: Hinweis oder Kaestchen antippen,
+   Wort mit der Tablet-Tastatur eingeben. Gezaehlt werden Fehlversuche,
+   aufgedeckte Buchstaben und die Zeit. Ohne Internet.
+
+   Aufbau eines Satzes (KW_SAETZE):
+   { kurz, fach, stufe, titel, unter, woerter:[ {w:"Raute", h:"Hinweis", b:SVG} ] }
+   - w: Loesungswort wie geschrieben, genau ein Wort, 3 bis 15 Buchstaben.
+     Im Gitter stehen Grossbuchstaben, Ae/Oe/Ue/ss als AE/OE/UE/SS (kwNorm).
+   - h: Hinweis als HTML (M() fuer Formeln), b: optional ein Bild (mmBild,
+     mm8Viereck, mm8Figur ...). Die Laenge steht automatisch dabei.
+   - Eindeutigkeit: Zum Hinweis darf mit dieser Laenge nur ein Wort passen.
+   - kurz nie aendern, woerter nur hinten ergaenzen (Spielstand speichert
+     Indizes). Mindestens 16 Woerter, damit 12 ins Gitter passen.
+   Das Gitter legt kwLegen bei jeder Partie neu.
+   ======================================================================= */
+
+ICONS.kreuzwort = '<path d="M3 9h12v6H3zM9 3h6v18H9zM15 9h6v6h-6"/>';
+
+/* Rechte Winkel als kleine Quadrate, w = [x, y, Richtung x, Richtung y] */
+function kwRechte(w){
+  return w.map(function(r){ return mmWeg("M" + (r[0] + 16 * r[2]) + " " + r[1] + "v" + 16 * r[3] + "h" + -16 * r[2], MM_BLAU, 3); }).join("");
+}
+function kwMit(svg, mehr){ return svg.replace("</svg>", mehr + "</svg>"); }
+
+var KW_GENAU = "Genauester Name dieses Vierecks";
+var KW_KONG = "Kongruenzsatz zu den markierten Stücken (rot: gegebene Seiten, blau: gegebene Winkel)";
+
+/* Klasse 8: Vierecke, Kongruenz, Konstruieren (wie Memory vierecke8,
+   ohne Flaecheninhalt). */
+var KW8_VIERECKE = {
+  kurz:"vierecke8", fach:"Mathematik", stufe:"8", titel:"Vierecke und Kongruenz",
+  unter:"Haus der Vierecke, Kongruenzsätze, Konstruieren, Fachbegriffe",
+  woerter:[
+    {w:"kongruent", h:"deckungsgleich: gleiche Form und gleiche Größe"},
+    {w:"Planfigur", h:"Skizze, in der man vor dem Konstruieren alles Gegebene farbig markiert"},
+    {w:"Diagonale", h:"Wie heißt die rote Strecke?",
+      b:mmBild(mmWeg("M30 165L250 180L270 50L90 30Z", MM_DUNKEL, 4) + mmWeg("M30 165L270 50", MM_ROT, 6))},
+    {w:"Raute", h:KW_GENAU, b:mm8Viereck([[20, 105], [150, 30], [280, 105], [150, 180]], [1, 1, 1, 1])},
+    {w:"Drachen", h:KW_GENAU, b:mm8Viereck([[20, 105], [110, 35], [280, 105], [110, 175]], [1, 2, 2, 1])},
+    {w:"Trapez", h:KW_GENAU + " (Pfeile: parallele Seiten)", b:mm8Viereck([[25, 170], [275, 170], [245, 45], [70, 45]], [0, 0, 0, 0], [0, 2])},
+    {w:"Rechteck", h:KW_GENAU, b:kwMit(mm8Viereck([[40, 170], [260, 170], [260, 45], [40, 45]], [1, 2, 1, 2]),
+      kwRechte([[40, 170, 1, -1], [260, 170, -1, -1], [260, 45, -1, 1], [40, 45, 1, 1]]))},
+    {w:"Quadrat", h:KW_GENAU, b:kwMit(mm8Viereck([[80, 180], [220, 180], [220, 40], [80, 40]], [1, 1, 1, 1]),
+      kwRechte([[80, 180, 1, -1], [220, 180, -1, -1], [220, 40, -1, 1], [80, 40, 1, 1]]))},
+    {w:"Parallelogramm", h:KW_GENAU, b:mm8Viereck([[20, 165], [200, 165], [280, 45], [100, 45]], [1, 2, 1, 2])},
+    {w:"Symmetrieachse", h:"Gerade, an der man eine Figur spiegeln kann, ohne dass sie sich verändert"},
+    {w:"Kongruenzsatz", h:"Regel wie SSS oder WSW, mit der man zeigt, dass zwei Dreiecke deckungsgleich sind"},
+    {w:"Zirkel", h:"Werkzeug, mit dem man beim Konstruieren Kreise und gleich lange Strecken zeichnet"},
+    {w:"Geodreieck", h:"Werkzeug zum Messen von Winkeln und zum Zeichnen von Senkrechten"},
+    {w:"senkrecht", h:"So stehen zwei Geraden zueinander, die einen rechten Winkel bilden"},
+    {w:"parallel", h:"So liegen zwei Geraden in der Ebene, die sich nie schneiden"},
+    {w:"Winkelsumme", h:"Sie beträgt im Dreieck 180° und im Viereck 360°"},
+    {w:"Scheitelpunkt", h:"Punkt, an dem die beiden Schenkel eines Winkels beginnen"},
+    {w:"Schenkel", h:"Die beiden Strahlen, die einen Winkel einschließen"},
+    {w:"gleichschenklig", h:"So heißt ein Dreieck mit (mindestens) zwei gleich langen Seiten"},
+    {w:"gleichseitig", h:"So heißt ein Dreieck mit drei gleich langen Seiten"},
+    {w:"Ecke", h:"Punkt, an dem zwei Seiten eines Vielecks zusammenstoßen"},
+    {w:"SWS", h:KW_KONG, b:mm8Dreieck(["b", "c"], ["A"])},
+    {w:"WSW", h:KW_KONG, b:mm8Dreieck(["c"], ["A", "B"])},
+    {w:"SSS", h:KW_KONG, b:mm8Dreieck(["a", "b", "c"], [])},
+    {w:"eindeutig", h:"So heißt eine Konstruktion, wenn alle Dreiecke mit den gegebenen Stücken deckungsgleich sind"},
+    {w:"Innenwinkel", h:"Winkel im Inneren einer Figur zwischen zwei benachbarten Seiten"},
+    {w:"Mittelpunkt", h:"Punkt, der eine Strecke in zwei gleich lange Teile teilt"}
+  ]
+};
+
+/* Klasse 8: Flaecheninhalt (wie Memory flaeche8, ohne Kreis und Pythagoras). */
+var KW8_FLAECHE = {
+  kurz:"flaeche8", fach:"Mathematik", stufe:"8", titel:"Flächeninhalt",
+  unter:"Höhen, Parallelogramm, Dreieck, Trapez, Drachen, Vielecke, Einheiten",
+  woerter:[
+    {w:"Flächeninhalt", h:"gibt an, wie groß eine Fläche ist, zum Beispiel in cm²"},
+    {w:"Umfang", h:"Summe aller Seitenlängen einer Figur"},
+    {w:"Höhe", h:"Wie heißt die blau gestrichelte Strecke?",
+      b:mm8Figur([[60, 165], [240, 165], [120, 45]], [[120, 45, 120, 165]], [], [[120, 165, 1, -1]])},
+    {w:"Grundseite", h:"Seite, auf der die Höhe senkrecht steht"},
+    {w:"zerlegen", h:"Eine Figur in Teilfiguren aufteilen, deren Flächeninhalte man berechnen kann"},
+    {w:"ergänzen", h:"Eine Figur zu einem Rechteck vervollständigen und die zugefügten Stücke wieder abziehen"},
+    {w:"Hektar", h:"Flächeneinheit für Felder und Wälder: 10 000 m²"},
+    {w:"Trapez", h:"Viereck mit " + M("A = ½ · (a + c) · h")},
+    {w:"Parallelogramm", h:"Genauester Name dieser Figur",
+      b:mm8Figur([[24, 160], [192, 160], [276, 48], [108, 48]], [[108, 48, 108, 160]], [[108, 186, 6], [136, 115, 4], [264, 122, 5]], [[108, 160, 1, -1]])},
+    {w:"Dreieck", h:"Sein Flächeninhalt ist halb so groß wie der des Parallelogramms mit gleicher Grundseite und Höhe"},
+    {w:"Drachen", h:"Viereck mit " + M("A = ½ · e · f") + ", bei dem nicht alle Seiten gleich lang sind"},
+    {w:"Diagonalen", h:"In " + M("A = ½ · e · f") + " sind " + M("e") + " und " + M("f") + " die Längen der beiden …"},
+    {w:"Vieleck", h:"Figur mit vielen Ecken, die man zum Berechnen in Dreiecke zerlegt"},
+    {w:"Quadrat", h:"Figur mit " + M("A = a²")},
+    {w:"Rechteck", h:"Figur mit " + M("A = a · b") + ", wenn " + M("a") + " und " + M("b") + " verschieden lang sind"},
+    {w:"senkrecht", h:"So steht die Höhe auf der Grundseite"},
+    {w:"Verlängerung", h:"Im stumpfwinkligen Dreieck trifft manche Höhe nicht die Grundseite selbst, sondern ihre …"},
+    {w:"Quadratmeter", h:"Flächeninhalt eines Quadrats mit 1 m Seitenlänge"},
+    {w:"stumpfwinklig", h:"So heißt ein Dreieck mit einem Winkel über 90°"},
+    {w:"rechtwinklig", h:"So heißt ein Dreieck, in dem zwei Seiten schon Grundseite und Höhe sind"},
+    {w:"Breite", h:"Rechteck: Flächeninhalt = Länge mal …"},
+    {w:"halbieren", h:"Eine Diagonale teilt ein Parallelogramm in zwei gleich große Dreiecke, sie … seine Fläche"},
+    {w:"Einheitsquadrat", h:"Quadrat mit 1 cm Seitenlänge, mit dem man Flächen auslegt und zählt"}
+  ]
+};
+
+var KW_SAETZE = [KW8_VIERECKE, KW8_FLAECHE];
+
+
+/* -----------------------------------------------------------------------
+   KREUZWORTRAETSEL: Gitter
+   Lage eines Worts: {i: Index im Satz, x, y: erstes Kaestchen, r: 0 waagerecht,
+   1 senkrecht}. Woerter beruehren sich nur an Kreuzungen.
+   ----------------------------------------------------------------------- */
+
+var KW_BREIT = 17, KW_HOCH = 13;   /* groesstes Gitter */
+
+function kwNorm(t){
+  return String(t).toUpperCase().replace(/Ä/g, "AE").replace(/Ö/g, "OE").replace(/Ü/g, "UE")
+    .replace(/ẞ/g, "SS").replace(/[^A-Z]/g, "");
+}
+
+/* Ein Versuch: Woerter in der Reihenfolge von liste legen, bis n liegen. */
+function kwVersuch(satz, liste, n){
+  var zellen = {}, lage = [], x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, kreuz = 0;
+  function z(x, y){ return zellen[x + "," + y]; }
+  function wort(i){ return kwNorm(satz.woerter[i].w); }
+  /* Anzahl Kreuzungen, -1 wenn das Wort dort nicht liegen darf */
+  function passt(w, x, y, r){
+    var dx = r ? 0 : 1, dy = r ? 1 : 0, k, cx, cy, c, n = 0, l = w.length;
+    if(lage.length && (Math.max(x1, x + dx * (l - 1)) - Math.min(x0, x) >= KW_BREIT ||
+                       Math.max(y1, y + dy * (l - 1)) - Math.min(y0, y) >= KW_HOCH)) return -1;
+    if(z(x - dx, y - dy) || z(x + dx * l, y + dy * l)) return -1;
+    for(k = 0; k < l; k++){
+      cx = x + dx * k; cy = y + dy * k; c = z(cx, cy);
+      if(c){ if(c.b !== w[k] || c.r[r]) return -1; n++; }
+      else if(z(cx + dy, cy + dx) || z(cx - dy, cy - dx)) return -1;
+    }
+    return n;
+  }
+  function setze(i, x, y, r, n){
+    var w = wort(i), dx = r ? 0 : 1, dy = r ? 1 : 0, k, key;
+    for(k = 0; k < w.length; k++){
+      key = (x + dx * k) + "," + (y + dy * k);
+      if(!zellen[key]) zellen[key] = { b:w[k], r:[0, 0] };
+      zellen[key].r[r] = 1;
+    }
+    lage.push({ i:i, x:x, y:y, r:r });
+    x0 = Math.min(x0, x); y0 = Math.min(y0, y);
+    x1 = Math.max(x1, x + dx * (w.length - 1)); y1 = Math.max(y1, y + dy * (w.length - 1));
+    kreuz += n;
+  }
+  /* Beste Stelle: viele Kreuzungen, Gitter waechst wenig und bleibt breiter als hoch */
+  function stelle(i){
+    var w = wort(i), best = null, bestWert = -1e9;
+    Object.keys(zellen).forEach(function(key){
+      var c = zellen[key], p = key.split(","), cx = +p[0], cy = +p[1];
+      for(var r = 0; r < 2; r++){
+        if(c.r[r]) continue;
+        for(var k = 0; k < w.length; k++){
+          if(w[k] !== c.b) continue;
+          var x = cx - (r ? 0 : k), y = cy - (r ? k : 0), n = passt(w, x, y, r);
+          if(n < 1) continue;
+          var b = Math.max(x1, x + (r ? 0 : w.length - 1)) - Math.min(x0, x) + 1,
+              h = Math.max(y1, y + (r ? w.length - 1 : 0)) - Math.min(y0, y) + 1;
+          var wert = n * 12 - (b * h - (x1 - x0 + 1) * (y1 - y0 + 1)) * 0.4 - Math.abs(b / h - 1.35) * 6 + Math.random() * 4;
+          if(wert > bestWert){ bestWert = wert; best = { x:x, y:y, r:r, n:n }; }
+        }
+      }
+    });
+    return best;
+  }
+
+  /* Erstes Wort: das laengste unter den ersten vier, waagerecht */
+  var start = 0, j, runde, i, s;
+  for(j = 1; j < Math.min(4, liste.length); j++) if(wort(liste[j]).length > wort(liste[start]).length) start = j;
+  setze(liste[start], 0, 0, 0, 0);
+  var rest = liste.filter(function(x, k){ return k !== start; });
+  for(runde = 0; runde < 2 && lage.length < n; runde++){
+    for(j = 0; j < rest.length && lage.length < n; j++){
+      i = rest[j];
+      if(i < 0) continue;
+      s = stelle(i);
+      if(s){ setze(i, s.x, s.y, s.r, s.n); rest[j] = -1; }
+    }
+  }
+  lage.forEach(function(o){ o.x -= x0; o.y -= y0; });
+  return { woerter:lage, b:x1 - x0 + 1, h:y1 - y0 + 1, kreuz:kreuz };
+}
+
+/* Mehrere Versuche, der beste gewinnt. Woerter der letzten Partie kommen
+   nur dran, wenn die neuen nicht reichen. */
+function kwLegen(satz, n, zuletzt){
+  var neu = [], alt = [], best = null, bestWert = -1e9, v, t, wert;
+  satz.woerter.forEach(function(w, i){ (zuletzt.indexOf(i) < 0 ? neu : alt).push(i); });
+  for(t = 0; t < 60; t++){
+    v = kwVersuch(satz, qMischen(neu.slice()).concat(qMischen(alt.slice())), n);
+    wert = v.woerter.length * 1000 + v.kreuz * 6 - v.b * v.h * 0.5 - Math.abs(v.b / v.h - 1.35) * 20;
+    if(wert > bestWert){ bestWert = wert; best = v; }
+  }
+  return best;
+}
+
+/* Aus der Lage: Buchstaben je Kaestchen, Woerter je Kaestchen, Nummern.
+   Liefert null, wenn sich Buchstaben widersprechen. */
+function kwRaster(satz, lage){
+  var zellen = {}, wort = [], nr = [], start = {}, ok = true;
+  lage.forEach(function(o, j){
+    var w = kwNorm(satz.woerter[o.i].w), dx = o.r ? 0 : 1, dy = o.r ? 1 : 0;
+    wort.push(w);
+    for(var k = 0; k < w.length; k++){
+      var key = (o.x + dx * k) + "," + (o.y + dy * k);
+      if(!zellen[key]) zellen[key] = { b:w[k], j:[] };
+      else if(zellen[key].b !== w[k]) ok = false;
+      zellen[key].j.push(j);
+    }
+    start[o.x + "," + o.y] = 1;
+  });
+  if(!ok) return null;
+  var reihe = Object.keys(start).sort(function(a, b){
+    var p = a.split(","), q = b.split(",");
+    return (+p[1] - +q[1]) || (+p[0] - +q[0]);
+  });
+  lage.forEach(function(o){ nr.push(reihe.indexOf(o.x + "," + o.y) + 1); });
+  return { zellen:zellen, wort:wort, nr:nr };
+}
+
+
+/* -----------------------------------------------------------------------
+   KREUZWORTRAETSEL: Zustand
+   geloest[j] je Wort der Lage, auf = von Hand aufgedeckte Kaestchen "x,y",
+   zeit = gespielte Millisekunden bis zum letzten Speichern.
+   ----------------------------------------------------------------------- */
+
+var KW_KEY = "kreuzwort_v1";
+var KW_SITZUNG = "kreuzwort_sitzung";   /* sessionStorage: Neuladen statt neuer Scan */
+var KW_RUHE = 400;                       /* ms nach Ansichtswechsel, gegen Doppeltipp */
+var KW_GROESSEN = [8, 10, 12];
+
+var kwst = { satz:0, n:10, woerter:[], b:0, h:0, geloest:[], auf:[], fehler:0, tipps:0, zeit:0, zuletzt:[] };
+var kwg = null;                                          /* kwRaster der laufenden Partie */
+var kwui = { wahl:-1, seit:0, uhr:null, ruhe:0 };        /* seit: Start der Zeitmessung, 0 = Pause */
+
+function kwSatz(){ return KW_SAETZE[kwst.satz]; }
+function kwIndex(kurz){
+  for(var i = 0; i < KW_SAETZE.length; i++) if(KW_SAETZE[i].kurz === kurz) return i;
+  return -1;
+}
+function kwZeit(){ return kwst.zeit + (kwui.seit ? Date.now() - kwui.seit : 0); }
+function kwPause(){ kwst.zeit = kwZeit(); kwui.seit = 0; }
+function kwWeiterZaehlen(){ if(!kwui.seit) kwui.seit = Date.now(); }
+function kwFertig(){ return kwst.geloest.length > 0 && kwst.geloest.indexOf(false) < 0; }
+function kwAnzahlGeloest(){ return kwst.geloest.filter(function(g){ return g; }).length; }
+
+function kwSave(){
+  try{
+    if(kwFertig()){ localStorage.removeItem(KW_KEY); return; }
+    localStorage.setItem(KW_KEY, JSON.stringify({
+      satz:kwSatz().kurz, n:kwst.n, woerter:kwst.woerter, b:kwst.b, h:kwst.h, geloest:kwst.geloest,
+      auf:kwst.auf, fehler:kwst.fehler, tipps:kwst.tipps, zeit:kwZeit(), ts:Date.now()
+    }));
+    sessionStorage.setItem(KW_SITZUNG, "1");
+  }catch(err){}
+}
+function kwLoad(){
+  try{
+    var s = JSON.parse(localStorage.getItem(KW_KEY) || "null"), i = s ? kwIndex(s.satz) : -1;
+    return i >= 0 && kwGueltig(s, KW_SAETZE[i]) ? s : null;
+  }catch(err){ return null; }
+}
+/* Lage passt zum Satz und ins Gitter, nichts widerspricht sich, es ist
+   noch etwas zu loesen. Sonst wie "kein Stand". */
+function kwGueltig(s, satz){
+  if(KW_GROESSEN.indexOf(s.n) < 0 || !(s.woerter instanceof Array) || !s.woerter.length) return false;
+  if(!(s.geloest instanceof Array) || s.geloest.length !== s.woerter.length || s.geloest.indexOf(false) < 0) return false;
+  if(!(s.auf instanceof Array) || typeof s.fehler !== "number" || typeof s.tipps !== "number" || typeof s.zeit !== "number") return false;
+  var gesehen = {}, gut = s.woerter.every(function(o){
+    if(!o || o.i !== (o.i | 0) || o.i < 0 || o.i >= satz.woerter.length || gesehen[o.i] || (o.r !== 0 && o.r !== 1)) return false;
+    gesehen[o.i] = 1;
+    var l = kwNorm(satz.woerter[o.i].w).length;
+    return o.x >= 0 && o.y >= 0 && o.x + (o.r ? 1 : l) <= s.b && o.y + (o.r ? l : 1) <= s.h;
+  });
+  var r = gut ? kwRaster(satz, s.woerter) : null;
+  return !!r && s.auf.every(function(k){ return !!r.zellen[k]; });
+}
+function kwVergessen(){ try{ localStorage.removeItem(KW_KEY); }catch(err){} }
+function kwStandText(s){
+  return s.geloest.filter(function(g){ return g; }).length + " von " + s.woerter.length + " Wörtern gelöst, " +
+    s.fehler + " Fehlversuch" + (s.fehler === 1 ? "" : "e");
+}
+
+
+/* -----------------------------------------------------------------------
+   KREUZWORTRAETSEL: Ablauf
+   ----------------------------------------------------------------------- */
+
+function kwNeu(){
+  var g = kwLegen(kwSatz(), kwst.n, kwst.zuletzt);
+  kwst.woerter = g.woerter; kwst.b = g.b; kwst.h = g.h;
+  kwst.zuletzt = g.woerter.map(function(o){ return o.i; });
+  kwst.geloest = g.woerter.map(function(){ return false; });
+  kwst.auf = []; kwst.fehler = 0; kwst.tipps = 0; kwst.zeit = 0; kwui.seit = 0;
+  kwZeigen();
+  kwSave();
+}
+
+function kwFortsetzen(s){
+  kwst.satz = kwIndex(s.satz); kwst.n = s.n; kwst.woerter = s.woerter; kwst.b = s.b; kwst.h = s.h;
+  kwst.geloest = s.geloest; kwst.auf = s.auf; kwst.fehler = s.fehler; kwst.tipps = s.tipps; kwst.zeit = s.zeit;
+  kwst.zuletzt = s.woerter.map(function(o){ return o.i; });
+  kwui.seit = 0;
+  kwZeigen();
+  kwSave();
+}
+
+function kwCode(){ return "#kreuzwort=" + kwSatz().kurz + "-" + kwst.n; }
+function kwHash(h){ try{ history.replaceState(null, "", h || location.pathname + location.search); }catch(err){} }
+
+/* Reihenfolge der Hinweisliste: erst waagerecht, dann senkrecht, je nach Nummer */
+function kwReihe(){
+  return kwst.woerter.map(function(o, j){ return j; }).sort(function(a, b){
+    return (kwst.woerter[a].r - kwst.woerter[b].r) || (kwg.nr[a] - kwg.nr[b]);
+  });
+}
+function kwNaechstes(j){
+  var r = kwReihe(), p = r.indexOf(j);
+  for(var k = 1; k <= r.length; k++){
+    var q = r[(p + k) % r.length];
+    if(!kwst.geloest[q]) return q;
+  }
+  return -1;
+}
+
+function kwZeigen(){
+  kwg = kwRaster(kwSatz(), kwst.woerter);
+  kwHash(kwCode());
+  kwKopf();
+  zeigeSeite("kwGame");
+  el("kwEnde").style.display = "none";
+  kwui.ruhe = Date.now() + KW_RUHE;
+  kwui.wahl = kwNaechstes(kwReihe()[kwReihe().length - 1]);
+  el("kwEin").value = "";
+  kwWeiterZaehlen();
+  kwUhrStarten();
+  kwViewport();
+  kwMeldung("");
+  kwRender();
+}
+
+/* Kaestchen bekannt: gehoert zu einem geloesten Wort oder wurde aufgedeckt */
+function kwBekannt(key){
+  var c = kwg.zellen[key];
+  return kwst.auf.indexOf(key) >= 0 || c.j.some(function(j){ return kwst.geloest[j]; });
+}
+function kwKaestchen(j){
+  var o = kwst.woerter[j], dx = o.r ? 0 : 1, dy = o.r ? 1 : 0, k, z = [];
+  for(k = 0; k < kwg.wort[j].length; k++) z.push((o.x + dx * k) + "," + (o.y + dy * k));
+  return z;
+}
+/* Woerter, deren Buchstaben alle bekannt sind, gelten als geloest */
+function kwVollstaendig(){
+  kwst.woerter.forEach(function(o, j){
+    if(!kwst.geloest[j] && kwKaestchen(j).every(kwBekannt)) kwst.geloest[j] = true;
+  });
+}
+
+function kwWaehle(j){
+  if(j < 0 || j >= kwst.woerter.length) return;
+  if(j !== kwui.wahl) el("kwEin").value = "";
+  kwui.wahl = j;
+  kwMeldung("");
+  kwRender();
+}
+
+function kwPruefen(){
+  var j = kwui.wahl;
+  if(j < 0 || kwst.geloest[j]) return;
+  var ein = kwNorm(el("kwEin").value), soll = kwg.wort[j];
+  if(!ein){ kwMeldung("Tippt das Wort in das Feld.", ""); return; }
+  if(ein.length !== soll.length){
+    kwMeldung("Das Wort hat " + soll.length + " Buchstaben, eingegeben sind " + ein.length + ".", "");
+    return;
+  }
+  if(ein === soll){
+    kwst.geloest[j] = true;
+    kwVollstaendig();
+    el("kwEin").value = "";
+    kwSave();
+    if(kwFertig()){ kwEnde(); return; }
+    kwui.wahl = kwNaechstes(j);
+    kwRender();
+    kwMeldung("Richtig: <b>" + kwSatz().woerter[kwst.woerter[j].i].w + "</b>", "ok");
+    return;
+  }
+  kwst.fehler++;
+  kwSave();
+  kwRender();
+  kwMeldung("Das passt nicht. Versucht es noch einmal oder deckt einen Buchstaben auf.", "nein");
+  try{ el("kwEin").select(); }catch(err){}
+}
+
+/* Den ersten unbekannten Buchstaben des gewaehlten Worts aufdecken */
+function kwTipp(){
+  var j = kwui.wahl;
+  if(j < 0 || kwst.geloest[j]) return;
+  var frei = kwKaestchen(j).filter(function(k){ return !kwBekannt(k); });
+  if(!frei.length) return;
+  kwst.auf.push(frei[0]);
+  kwst.tipps++;
+  kwVollstaendig();
+  kwSave();
+  if(kwFertig()){ kwEnde(); return; }
+  if(kwst.geloest[j]){
+    kwMeldung("Jetzt steht das ganze Wort da: <b>" + kwSatz().woerter[kwst.woerter[j].i].w + "</b>", "");
+    kwui.wahl = kwNaechstes(j);
+    el("kwEin").value = "";
+  } else kwMeldung("Ein Buchstabe ist aufgedeckt.", "");
+  kwRender();
+}
+
+
+/* -----------------------------------------------------------------------
+   KREUZWORTRAETSEL: Anzeige
+   ----------------------------------------------------------------------- */
+
+function kwMeldung(html, art){
+  var m = el("kwMeldung");
+  m.className = "kw-meldung" + (art ? " kw-" + art : "");
+  m.innerHTML = html;
+}
+function kwLaenge(j){ return '<span class="kw-anz">(' + kwg.wort[j].length + ')</span>'; }
+function kwRichtung(j){ return kwst.woerter[j].r ? "senkrecht" : "waagerecht"; }
+
+function kwUhrText(){
+  var s = Math.floor(kwZeit() / 1000);
+  return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2);
+}
+function kwStand(){
+  el("kwStand").innerHTML =
+    '<div><b>' + kwAnzahlGeloest() + '/' + kwst.woerter.length + '</b><small>gelöst</small></div>' +
+    '<div><b>' + kwst.fehler + '</b><small>Fehl&shy;versuche</small></div>' +
+    '<div><b>' + kwst.tipps + '</b><small>Buch&shy;staben</small></div>' +
+    '<div><b class="num">' + kwUhrText() + '</b><small>Zeit</small></div>';
+}
+function kwUhrStarten(){
+  clearInterval(kwui.uhr);
+  kwui.uhr = setInterval(function(){
+    if(el("kwGame").style.display === "none" || kwFertig()){ clearInterval(kwui.uhr); return; }
+    kwStand();
+  }, 1000);
+}
+
+/* Kaestchengroesse aus dem freien Platz */
+function kwGroesse(){
+  var f = el("kwFeld"), g = el("kwGitter");
+  if(!kwst.b || !f.clientWidth) return;
+  var z = Math.floor(Math.min((f.clientWidth - 6) / kwst.b, (f.clientHeight - 6) / kwst.h, 66));
+  z = Math.max(z, 12);
+  g.style.setProperty("--kw-z", z + "px");
+  g.style.gridTemplateColumns = "repeat(" + kwst.b + ", " + z + "px)";
+  g.style.gridTemplateRows = "repeat(" + kwst.h + ", " + z + "px)";
+}
+
+function kwRender(){
+  var j = kwui.wahl, satz = kwSatz(), wahlZ = j >= 0 ? kwKaestchen(j) : [];
+  var ein = j >= 0 && !kwst.geloest[j] ? kwNorm(el("kwEin").value) : "";
+
+  /* Gitter */
+  var startNr = {}, x, y, h = "";
+  kwst.woerter.forEach(function(o, k){ startNr[o.x + "," + o.y] = kwg.nr[k]; });
+  for(y = 0; y < kwst.h; y++) for(x = 0; x < kwst.b; x++){
+    var key = x + "," + y, c = kwg.zellen[key];
+    if(!c){ h += '<div class="kw-leer"></div>'; continue; }
+    var pos = wahlZ.indexOf(key), bekannt = kwBekannt(key), b = "", cls = "kw-z";
+    if(bekannt){
+      b = c.b;
+      if(!c.j.some(function(q){ return kwst.geloest[q]; })) cls += " kw-tipp";
+    } else if(pos >= 0 && pos < ein.length){ b = ein[pos]; cls += " kw-vor"; }
+    if(pos >= 0) cls += " kw-an";
+    if(bekannt && pos >= 0 && pos < ein.length && ein[pos] !== c.b) cls += " kw-widerspruch";
+    h += '<button type="button" class="' + cls + '" data-k="' + key + '" aria-label="Kästchen">' +
+      (startNr[key] ? '<span class="kw-n">' + startNr[key] + '</span>' : '') + '<span class="kw-b">' + b + '</span></button>';
+  }
+  el("kwGitter").innerHTML = h;
+  kwGroesse();
+
+  /* Hinweisliste */
+  var r = kwReihe(), liste = "";
+  r.forEach(function(q, p){
+    var o = kwst.woerter[q], w = satz.woerter[o.i];
+    if(p === 0 || kwst.woerter[r[p - 1]].r !== o.r) liste += '<h3>' + (o.r ? "Senkrecht" : "Waagerecht") + '</h3>';
+    liste += '<button type="button" class="kw-h' + (q === j ? " an" : "") + (kwst.geloest[q] ? " ok" : "") + '" data-w="' + q + '">' +
+      '<span class="kw-hnr">' + kwg.nr[q] + '</span>' +
+      (w.b ? '<span class="kw-mini">' + w.b + '</span>' : '') +
+      '<span class="kw-ht">' + w.h + ' ' + kwLaenge(q) +
+      (kwst.geloest[q] ? '<span class="kw-loesung">' + w.w + '</span>' : '') + '</span></button>';
+  });
+  el("kwListe").innerHTML = liste;
+  var an = el("kwListe").querySelector(".kw-h.an");
+  if(an && an.scrollIntoView){
+    var lb = el("kwListe").getBoundingClientRect(), ab = an.getBoundingClientRect();
+    if(ab.top < lb.top || ab.bottom > lb.bottom) an.scrollIntoView({ block:"nearest" });
+  }
+
+  /* Gewaehlter Hinweis oben */
+  if(j >= 0){
+    var o = kwst.woerter[j], w = satz.woerter[o.i], fertig = kwst.geloest[j];
+    el("kwNr").innerHTML = kwg.nr[j] + ' ' + kwRichtung(j) + ' ' + kwLaenge(j);
+    el("kwBild").innerHTML = w.b || "";
+    el("kwBild").style.display = w.b ? "" : "none";
+    el("kwText").innerHTML = w.h + (fertig ? ' <span class="kw-loesung">' + w.w + '</span>' : '');
+    el("kwEin").disabled = fertig;
+    el("kwEin").placeholder = kwKaestchen(j).map(function(k){ return kwBekannt(k) ? kwg.zellen[k].b : "·"; }).join("");
+    el("kwPruefBtn").disabled = fertig;
+    el("kwTippBtn").disabled = fertig;
+  }
+  kwStand();
+}
+
+function kwEnde(){
+  kwPause();
+  clearInterval(kwui.uhr);
+  try{ el("kwEin").blur(); }catch(err){}
+  kwui.ruhe = Date.now() + KW_RUHE;
+  kwRender();
+  var f = kwst.fehler, t = kwst.tipps;
+  el("kwEnde").innerHTML =
+    '<h2>Rätsel gelöst</h2>' +
+    '<div class="kw-endstand"><span>' + kwUhrText() + '<small>Zeit</small></span>' +
+      '<span>' + f + '<small>Fehlversuch' + (f === 1 ? '' : 'e') + '</small></span>' +
+      '<span>' + t + '<small>Buchstabe' + (t === 1 ? '' : 'n') + ' aufgedeckt</small></span></div>' +
+    '<div class="row"><button class="btn btn-primary" id="kwNochmalBtn">' + ic("rotate") + 'Neues Rätsel</button>' +
+      '<button class="btn" id="kwAndereBtn">Andere Einstellungen</button></div>';
+  el("kwNochmalBtn").addEventListener("click", function(){ if(Date.now() >= kwui.ruhe) kwNeu(); });
+  el("kwAndereBtn").addEventListener("click", function(){ if(Date.now() >= kwui.ruhe) kwZumSetup(); });
+  el("kwEnde").style.display = "flex";
+}
+
+/* Neuer Scan auf einem Tablet, auf dem noch ein Raetsel liegt */
+function kwFrage(s, satz, n){
+  el("kwEnde").innerHTML = '<h2>Angefangenes Rätsel</h2><p class="sub">' + kwStandText(s) + '</p>' +
+    '<div class="row"><button class="btn btn-primary" id="kwFrNeu">Neues Rätsel</button>' +
+    '<button class="btn" id="kwFrAlt">Fortsetzen</button></div>';
+  el("kwFrNeu").addEventListener("click", function(){ kwst.satz = satz; kwst.n = n; kwNeu(); });
+  el("kwFrAlt").addEventListener("click", function(){ kwFortsetzen(s); });
+  zeigeSeite("kwGame");
+  el("kwEnde").style.display = "flex";
+}
+
+/* Die Tablet-Tastatur verkleinert nur den sichtbaren Ausschnitt. Das Spiel
+   rueckt in diesen Ausschnitt, damit Hinweis und Gitter ueber der Tastatur
+   bleiben. */
+function kwViewport(){
+  var g = el("kwGame"), vv = window.visualViewport;
+  if(g.style.display === "none") return;
+  if(vv){ g.style.top = vv.offsetTop + "px"; g.style.height = vv.height + "px"; g.style.bottom = "auto"; }
+  g.classList.toggle("kw-eng", (vv ? vv.height : window.innerHeight) < 470);
+  kwGroesse();
+}
+
+
+/* -----------------------------------------------------------------------
+   KREUZWORTRAETSEL: Vorbereitung
+   ----------------------------------------------------------------------- */
+
+function kwKopf(){
+  el("kopfUnter").textContent = fTitelLang(kwSatz());
+  document.title = "Kreuzworträtsel – " + fTitelLang(kwSatz());
+}
+function kwSaetzeDer(fach, stufe){
+  var idx = [];
+  KW_SAETZE.forEach(function(s, i){ if(fFach(s) === fach && (!stufe || s.stufe === stufe)) idx.push(i); });
+  return idx;
+}
+
+/* Selbstkontrolle: fehlender Hinweis, doppelte Woerter, Laenge, Zeichen */
+function kwSatzInfoText(){
+  var s = kwSatz(), gesehen = {}, doppelt = 0, luecke = 0, laenge = 0, zeichen = 0, bilder = 0;
+  s.woerter.forEach(function(w){
+    var n = kwNorm(w.w);
+    if(!w.h || !n){ luecke++; return; }
+    if(gesehen[n]) doppelt++;
+    gesehen[n] = 1;
+    if(n.length < 3 || n.length > 15) laenge++;
+    if(/[^A-Za-zÄÖÜäöüß]/.test(w.w)) zeichen++;
+    if(w.b) bilder++;
+  });
+  var txt = s.unter + " · " + s.woerter.length + " Wörter, davon " + bilder + " mit Bild";
+  if(luecke)  txt += " · Achtung: " + luecke + " Wort/Wörter ohne Hinweis";
+  if(doppelt) txt += " · Achtung: " + doppelt + " Wort/Wörter doppelt";
+  if(laenge)  txt += " · Achtung: " + laenge + " Wort/Wörter kürzer als 3 oder länger als 15 Buchstaben";
+  if(zeichen) txt += " · Achtung: " + zeichen + " Wort/Wörter mit Leerzeichen oder Sonderzeichen";
+  if(s.woerter.length < 16) txt += " · Achtung: weniger als 16 Wörter";
+  el("kwSatzInfo").textContent = txt;
+}
+
+function kwSetupFuellen(){
+  var s = kwSatz(), faecher = [], stufen = [];
+  KW_SAETZE.forEach(function(x){
+    if(faecher.indexOf(fFach(x)) < 0) faecher.push(fFach(x));
+    if(fFach(x) === fFach(s) && stufen.indexOf(x.stufe) < 0) stufen.push(x.stufe);
+  });
+  stufen.sort(function(a, b){ return fStufeRang(a) - fStufeRang(b); });
+  mmOptionen("kwFachSel", faecher.sort(), String, fFach(s));
+  mmOptionen("kwStufeSel", stufen, fStufeName, s.stufe);
+  mmOptionen("kwSatzSel", kwSaetzeDer(fFach(s), s.stufe), function(i){ return KW_SAETZE[i].titel; }, kwst.satz);
+  el("kwAnzahl").value = kwst.n;
+  kwSatzInfoText();
+  el("kwSchaetzung").textContent = "Geschätzt " + Math.round(kwst.n * 1.2) + " Minuten. Jedes Tablet legt sein eigenes Gitter.";
+  var link = qBasisUrl() + kwCode();
+  el("kwQr").innerHTML = qrSvg(link, "QR-Code zum Kreuzworträtsel");
+  el("kwLink").textContent = link;
+  var alt = kwLoad();
+  el("kwResume").style.display = alt ? "block" : "none";
+  if(alt) el("kwResumeInfo").textContent = KW_SAETZE[kwIndex(alt.satz)].titel + ", " + kwStandText(alt) + ".";
+  kwKopf();
+}
+function kwZumSetup(){
+  kwPause();
+  if(kwst.woerter.length && !kwFertig()) kwSave();
+  clearInterval(kwui.uhr);
+  try{ el("kwEin").blur(); }catch(err){}
+  kwHash("");
+  kwSetupFuellen();
+  zeigeSeite("kwSetup");
+}
+
+/* #kreuzwort=KURZ-ANZAHL, z. B. #kreuzwort=vierecke8-10. Liefert true, wenn
+   der Link zum Kreuzwortraetsel gehoert. Unbekannter Satz: Einstellungen. */
+function kwHashStart(){
+  if(location.hash.indexOf("#kreuzwort") !== 0) return false;
+  var t = /^#kreuzwort=([a-z0-9]+)(?:-(\d+))?$/i.exec(location.hash);
+  var i = t ? kwIndex(t[1].toLowerCase()) : -1, n = t ? +t[2] : 0, alt = kwLoad(), reload = false;
+  if(i < 0){ kwZumSetup(); return true; }
+  if(KW_GROESSEN.indexOf(n) < 0) n = 10;
+  try{ reload = sessionStorage.getItem(KW_SITZUNG) === "1"; }catch(err){}
+  if(alt && reload && alt.satz === KW_SAETZE[i].kurz && alt.n === n) kwFortsetzen(alt);
+  else if(alt) kwFrage(alt, i, n);
+  else { kwst.satz = i; kwst.n = n; kwNeu(); }
+  return true;
+}
+
+
+/* -----------------------------------------------------------------------
+   KREUZWORTRAETSEL: Bedienung
+   Antippen waehlt ein Wort und setzt den Cursor ins Eingabefeld; das muss
+   im selben Tipp passieren, sonst oeffnet das iPad die Tastatur nicht.
+   ----------------------------------------------------------------------- */
+
+el("kwStartBtn").innerHTML = ic("play") + "Auf diesem Gerät spielen";
+el("kwRausBtn").innerHTML  = ic("cross", 26);
+el("kwPruefBtn").innerHTML = "Prüfen";
+el("kwTippBtn").innerHTML  = "Buchstabe aufdecken";
+
+el("kwFachSel").addEventListener("change", function(){
+  kwst.satz = kwSaetzeDer(el("kwFachSel").value)[0]; kwSetupFuellen();
+});
+el("kwStufeSel").addEventListener("change", function(){
+  kwst.satz = kwSaetzeDer(el("kwFachSel").value, el("kwStufeSel").value)[0]; kwSetupFuellen();
+});
+el("kwSatzSel").addEventListener("change", function(){ kwst.satz = +el("kwSatzSel").value; kwSetupFuellen(); });
+el("kwAnzahl").addEventListener("change", function(){ kwst.n = +el("kwAnzahl").value; kwSetupFuellen(); });
+el("kwStartBtn").addEventListener("click", function(){
+  if(!kwLoad()){ kwNeu(); return; }
+  askConfirm("Neues Rätsel", "Das angefangene Rätsel auf diesem Gerät wird verworfen.", kwNeu, "Neues Rätsel");
+});
+el("kwResumeBtn").addEventListener("click", function(){ var s = kwLoad(); if(s) kwFortsetzen(s); });
+el("kwVerwerfenBtn").addEventListener("click", function(){ kwVergessen(); kwSetupFuellen(); });
+
+function kwFokus(){ if(!el("kwEin").disabled) try{ el("kwEin").focus(); }catch(err){} }
+
+el("kwGitter").addEventListener("click", function(e){
+  if(Date.now() < kwui.ruhe) return;
+  var b = e.target.closest ? e.target.closest(".kw-z") : null;
+  if(!b) return;
+  var woerter = kwg.zellen[b.getAttribute("data-k")].j, offen = woerter.filter(function(q){ return !kwst.geloest[q]; });
+  var p = woerter.indexOf(kwui.wahl), j;
+  if(p >= 0 && woerter.length > 1) j = woerter[1 - p];               /* zweiter Tipp: Richtung wechseln */
+  else j = offen.length ? offen[0] : woerter[0];
+  if(p >= 0 && woerter.length > 1 && kwst.geloest[j] && !kwst.geloest[kwui.wahl]) j = kwui.wahl;
+  kwWaehle(j);
+  kwFokus();
+});
+el("kwListe").addEventListener("click", function(e){
+  if(Date.now() < kwui.ruhe) return;
+  var b = e.target.closest ? e.target.closest(".kw-h") : null;
+  if(!b) return;
+  kwWaehle(+b.getAttribute("data-w"));
+  kwFokus();
+});
+el("kwForm").addEventListener("submit", function(e){ e.preventDefault(); kwPruefen(); });
+el("kwPruefBtn").addEventListener("click", function(e){ e.preventDefault(); kwPruefen(); kwFokus(); });
+el("kwTippBtn").addEventListener("click", function(){ kwTipp(); kwFokus(); });
+el("kwEin").addEventListener("input", function(){ kwRender(); });
+el("kwRausBtn").addEventListener("click", function(){
+  try{ el("kwEin").blur(); }catch(err){}
+  askConfirm("Rätsel verlassen", "Der Stand bleibt auf diesem Gerät gespeichert.", kwZumSetup, "Verlassen");
+});
+window.addEventListener("resize", function(){ if(el("kwGame").style.display !== "none") kwViewport(); });
+if(window.visualViewport){
+  window.visualViewport.addEventListener("resize", kwViewport);
+  window.visualViewport.addEventListener("scroll", kwViewport);
+}
+document.addEventListener("visibilitychange", function(){
+  if(el("kwGame").style.display === "none" || kwFertig()) return;
+  if(document.hidden){ kwPause(); kwSave(); } else kwWeiterZaehlen();
+});
+
+
 /* -----------------------------------------------------------------------
    STARTSEITE
    Die Spiele stehen in SPIELE. Ein weiteres Spiel braucht dort einen
@@ -31580,6 +32488,20 @@ function thumbDomino(){
   return '<svg viewBox="-17 0 160 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + s + '</svg>';
 }
 
+function thumbKreuzwort(){
+  /* Zwei Woerter kreuzen sich, das gewaehlte ist hinterlegt. */
+  var s = "", z = 17, i, c = [[1, 2, "R", 1], [2, 2, "A", 1], [3, 2, "U", 1], [4, 2, "T", 1], [5, 2, "E", 1],
+    [3, 0, "Q", 0], [3, 1, "", 0], [3, 3, "", 0], [3, 4, "", 0], [5, 1, "", 0], [5, 3, "", 0]];
+  for(i = 0; i < c.length; i++){
+    s += '<rect x="' + (20 + c[i][0] * z) + '" y="' + (6 + c[i][1] * z) + '" width="' + z + '" height="' + z + '" fill="' +
+      (c[i][3] ? "var(--mathe-soft)" : "var(--surface-page)") + '" stroke="var(--fg-3)" stroke-width="1.2"/>';
+    if(c[i][2]) s += '<text x="' + (20 + c[i][0] * z + z / 2) + '" y="' + (6 + c[i][1] * z + 13) + '" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="700" fill="var(--fg-1)">' + c[i][2] + '</text>';
+  }
+  s += '<rect x="132" y="12" width="24" height="5" rx="2" fill="var(--line-3)"/><rect x="132" y="24" width="18" height="5" rx="2" fill="var(--line-3)"/>' +
+    '<rect x="132" y="36" width="22" height="5" rx="2" fill="var(--mathe)"/><rect x="132" y="48" width="16" height="5" rx="2" fill="var(--line-3)"/>';
+  return '<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + s + '</svg>';
+}
+
 function thumbSpeed(){
   /* Tablet mit zwei gespiegelten Haelften, je eine Aufgabe und vier Antworten. */
   function halb(farbe){
@@ -31645,6 +32567,12 @@ var SPIELE = [
     text:"Eins gegen eins an einem Tablet, das zwischen beiden liegt. Dieselbe Aufgabe, vier Antworten: Wer zuerst richtig tippt, bekommt den Punkt.",
     badge:function(){ return srLoad() ? "Angefangene Partie" : ""; },
     start:function(){ srSetupFuellen(); zeigeSeite("srSetup"); }
+  },
+  {
+    id:"kreuzwort", name:"Kreuzworträtsel", icon:"kreuzwort", bild:thumbKreuzwort,
+    text:"Zu zweit an einem Tablet. Hinweise zu Fachbegriffen und Bildern lösen und die Wörter ins Gitter tippen, gemeinsam und mit möglichst wenigen Fehlversuchen.",
+    badge:function(){ return kwLoad() ? "Angefangenes Rätsel" : ""; },
+    start:function(){ kwSetupFuellen(); zeigeSeite("kwSetup"); }
   }
 ];
 
@@ -31680,6 +32608,7 @@ var ST_EINHEIT = {
   speed:["Aufgabensatz", "Aufgabensätze"]
 };
 ST_EINHEIT.domino = ["Dominosatz", "Dominosätze"];
+ST_EINHEIT.kreuzwort = ["Rätselsatz", "Rätselsätze"];
 var ST_PFEIL = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 var stWahl = null;
 
@@ -31694,6 +32623,7 @@ function stSaetze(spiel, stufe, fach){
   if(spiel === "memory") liste = MM_SAETZE;
   if(spiel === "domino") liste = DM_SAETZE;
   if(spiel === "speed") liste = SR_SAETZE;
+  if(spiel === "kreuzwort") liste = KW_SAETZE;
   var fachName = fach === "physik" ? "Physik" : "Mathematik";
   var idx = [];
   liste.forEach(function(s, i){
@@ -31847,6 +32777,8 @@ function stStarte(sp, stufe, fach){
     if(idx.indexOf(mmstate.satz) < 0) mmstate.satz = idx[0];
   } else if(sp.id === "speed"){
     if(idx.indexOf(srstate.satz) < 0) srWaehle(idx[0]);
+  } else if(sp.id === "kreuzwort"){
+    if(idx.indexOf(kwst.satz) < 0) kwst.satz = idx[0];
   }
   if(sp.id === "domino" && !idx.some(function(i){ return DM_SAETZE[i].id === dmwahl.satz; })) dmwahl.satz = DM_SAETZE[idx[0]].id;
   sp.start();
@@ -31888,6 +32820,7 @@ var SEITEN = ["startseite", "setup", "bingoSetup", "game", "bingoGame",
               "srSetup", "srGame", "srPass"];
 
 SEITEN.push("dominoSetup", "dominoGame");
+SEITEN.push("kwSetup", "kwGame");
 function zeigeSeite(name){
   SEITEN.forEach(function(id){
     el(id).style.display = (id === name) ? "block" : "none";
@@ -31930,6 +32863,10 @@ function zeigeSeite(name){
   } else if(name === "srSetup"){
     el("kopfTitel").textContent = "Speedrechnen";
   }
+  if(name === "kwSetup" || name === "kwGame"){
+    document.body.classList.add(name === "kwSetup" ? "einstellung" : "handy");
+    el("kopfTitel").textContent = "Kreuzworträtsel";
+  }
   if(name === "dominoSetup" || name === "dominoGame"){
     document.body.classList.add(name === "dominoSetup" ? "einstellung" : "handy");
     el("kopfTitel").textContent = "Domino";
@@ -31948,6 +32885,7 @@ el("jZurueckBtn").addEventListener("click", function(){ zeigeSeite("startseite")
 var qStartParam = qHashLesen();
 if(qStartParam) hStart(qStartParam); else if(!mmHashStart() && !srHashStart() && !ptHashStart()) zeigeSeite("startseite");
 dmHashStart();   /* #domino=SATZ.MODUS */
+kwHashStart();   /* #kreuzwort=SATZ-ANZAHL */
 
 })();
 </script>
