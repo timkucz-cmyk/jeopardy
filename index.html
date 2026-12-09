@@ -8895,11 +8895,59 @@ var B6_ERWEITERN = {
 /* Neue Saetze kommen ans Ende, damit gespeicherte Runden ihren Index
    behalten. Die Reihenfolge der Dropdowns entsteht ohnehin erst in
    bSetupFuellen aus dem Feld stufe. */
+/* Prozent- und Zinsrechnung, Klasse 7. Im Pool stehen nur Zahlen, die
+   Einheit (€, %, Stück) steht in der Aufgabe. So passt zu jeder Zahl eine
+   Aufgabe mit einer anderen Art (Prozentwert, Prozentsatz, Grundwert). */
+var B7_PS = "wie viel Prozent?";
+var B7_GW = "wie groß ist der Grundwert?";
+var B7_NEU = "neuer Preis in Euro?";
+
+var B7_PROZENT = {
+  stufe:"7",
+  titel:"Prozent- und Zinsrechnung",
+  unter:"Klasse 7, Prozentwert, Prozentsatz, Grundwert, Rabatt, Preiserhöhung und Zinsen, im Pool nur die Zahl",
+  pool:["5","8","9","12","15","16","18","20","24","25","30","36","40","45","60","75"],
+  aufgaben:[
+    {e:"5",  q:"10 % von 50 €",                         s:"10 % ist ein Zehntel: 50 € : 10 = 5 €."},
+    {e:"5",  auftrag:B7_PS, q:"3 von 60",               s:f(3, 60)+" = "+f(1, 20)+" = "+f(5, 100)+", also 5 %."},
+    {e:"8",  q:"20 % von 40 kg",                        s:"20 % ist ein Fünftel: 40 kg : 5 = 8 kg."},
+    {e:"8",  auftrag:B7_GW, q:"25 % ≙ 2 €",             s:"25 % ist ein Viertel, das Ganze ist 4 · 2 € = 8 €."},
+    {e:"9",  q:"15 % von 60 €",                         s:"10 % sind 6 €, 5 % sind 3 €, zusammen 9 €."},
+    {e:"9",  auftrag:"Jahreszinsen in Euro?", q:"300 €, 3 %", s:"1 % von 300 € sind 3 €, also 3 % sind 9 €."},
+    {e:"12", auftrag:B7_GW, q:"50 % ≙ 6 m",             s:"50 % ist die Hälfte, das Ganze ist 2 · 6 m = 12 m."},
+    {e:"12", q:"30 % von 40 €",                         s:"10 % sind 4 €, 30 % sind 3 · 4 € = 12 €."},
+    {e:"15", auftrag:B7_PS, q:"6 von 40",               s:f(6, 40)+" = "+f(15, 100)+", also 15 %."},
+    {e:"15", auftrag:"in Prozent?", q:f(3, 20),         s:f(3, 20)+" = "+f(15, 100)+" = 15 %."},
+    {e:"16", q:"25 % von 64 €",                         s:"25 % ist ein Viertel: 64 € : 4 = 16 €."},
+    {e:"16", auftrag:B7_NEU, q:"20 €, 20 % Rabatt",     s:"Es bleiben 80 %: 20 % von 20 € sind 4 €, 20 € − 4 € = 16 €."},
+    {e:"18", q:"45 % von 40 €",                         s:"10 % sind 4 €, 40 % sind 16 €, 5 % sind 2 €, zusammen 18 €."},
+    {e:"18", auftrag:B7_NEU, q:"15 €, 20 % teurer",     s:"20 % von 15 € sind 3 €, 15 € + 3 € = 18 €."},
+    {e:"20", auftrag:B7_PS, q:"7 von 35",               s:f(7, 35)+" = "+f(1, 5)+" = 20 %."},
+    {e:"20", auftrag:B7_GW, q:"40 % ≙ 8 kg",            s:"10 % ≙ 2 kg, also 100 % ≙ 20 kg."},
+    {e:"24", q:"120 % von 20 €",                        s:"100 % sind 20 €, 20 % sind 4 €, zusammen 24 €."},
+    {e:"24", auftrag:"Jahreszinsen in Euro?", q:"1200 €, 2 %", s:"1 % von 1200 € sind 12 €, also 2 % sind 24 €."},
+    {e:"25", auftrag:B7_PS, q:"9 von 36",               s:f(9, 36)+" = "+f(1, 4)+" = 25 %."},
+    {e:"25", auftrag:"um wie viel Prozent teurer?", q:"8 € → 10 €", s:"2 € mehr, bezogen auf den alten Preis: "+f(2, 8)+" = "+f(1, 4)+" = 25 %."},
+    {e:"30", auftrag:B7_GW, q:"10 % ≙ 3 €",             s:"10 % ist ein Zehntel, das Ganze ist 10 · 3 € = 30 €."},
+    {e:"30", q:"60 % von 50 €",                         s:"10 % sind 5 €, 60 % sind 6 · 5 € = 30 €."},
+    {e:"36", auftrag:B7_GW, q:"25 % ≙ 9 kg",            s:"25 % ist ein Viertel, das Ganze ist 4 · 9 kg = 36 kg."},
+    {e:"36", q:"90 % von 40 €",                         s:"10 % sind 4 €, 90 % sind 9 · 4 € = 36 €."},
+    {e:"40", auftrag:"in Prozent?", q:"0,4",            s:"Komma zwei Stellen nach rechts: 0,4 = 0,40 = 40 %."},
+    {e:"40", auftrag:B7_NEU, q:"50 €, 20 % Rabatt",     s:"20 % von 50 € sind 10 €, 50 € − 10 € = 40 €."},
+    {e:"45", auftrag:B7_GW, q:"20 % ≙ 9 €",             s:"20 % ist ein Fünftel, das Ganze ist 5 · 9 € = 45 €."},
+    {e:"45", q:"75 % von 60 €",                         s:"25 % sind 15 €, 75 % sind 3 · 15 € = 45 €."},
+    {e:"60", auftrag:B7_PS, q:"12 von 20",              s:f(12, 20)+" = "+f(6, 10)+" = 60 %."},
+    {e:"60", auftrag:B7_GW, q:"80 % ≙ 48 €",            s:"80 % : 8 = 10 % ≙ 6 €, also 100 % ≙ 60 €."},
+    {e:"75", auftrag:"in Prozent?", q:f(3, 4),          s:f(3, 4)+" = "+f(75, 100)+" = 75 %."},
+    {e:"75", auftrag:B7_PS, q:"18 von 24",              s:f(18, 24)+" = "+f(3, 4)+" = 75 %."}
+  ]
+};
+
 var B_SAETZE = [B_GANZE, B_DEZIMAL, B_BRUECHE, B_GEMISCHT,
                 B5_LEICHT, B5_MITTEL, B5_SCHWER,
                 B8_LEICHT, B8_MITTEL, B8_SCHWER,
                 B8_DIST_LEICHT, B8_DIST_MITTEL, B8_DIST_SCHWER,
-                B6_BRUECHE, B6_ERWEITERN];
+                B6_BRUECHE, B6_ERWEITERN, B7_PROZENT];
 
 
 /* -----------------------------------------------------------------------
@@ -11306,6 +11354,8 @@ el("fTimerResetBtn").addEventListener("click", function(){
                gezogen wird nur aus den angehakten.
      alleBereiche  optional: true hakt ohne gespeicherte Wahl alle Bereiche
                an statt nur den ersten (Trainingssatz einer Einheit).
+     standard  optional: Bitmaske der ohne gespeicherte Wahl angehakten
+               Bereiche, geht vor alleBereiche (wie beim Speedrechnen).
 
    Neue Saetze hinten an Q_SAETZE anhaengen, der Index landet im
    localStorage.
@@ -17156,7 +17206,456 @@ var QE_STOESSE = {
   ]
 };
 
-var Q_SAETZE = [Q7_RATIONAL, Q7_BASAL, Q2_QUANTEN, QE_KINEMATIK, Q8_TERME, Q6_BRUECHE, Q8_FLAECHE, Q10_EXPONENTIAL, Q1_EBENEN, Q10_ENERGIEFORMEN, Q7_FUNKTIONEN, QE_KURVE, QQ1_SCHWINGUNGEN, QE_STOESSE];
+/* Prozent- und Zinsrechnung, Klasse 7 (Januar). Ohne Taschenrechner,
+   "Funktion" statt "Zuordnung". Bezeichnungen wie im Skript: Grundwert G,
+   Prozentwert W, Prozentsatz p %, Kapital K, Zinsen Z, Zinssatz p %.
+   Kein Wachstumsfaktor, kein Zinseszins. */
+var Q7_PG = ["Grundwert", "Prozentwert", "Prozentsatz"];
+
+var Q7_PROZENT = {
+  fach:"Mathematik",
+  stufe:"7",
+  titel:"Prozent- und Zinsrechnung",
+  unter:"Klasse 7: Anteile in Prozent, Grundwert, Prozentwert und Prozentsatz, Rabatte und Preiserhöhungen, Zinsen. Ohne Taschenrechner.",
+  sekunden:60, standard:7,
+  bereiche:["Bruch, Dezimalzahl, Prozent", "Grundwert, Prozentwert, Prozentsatz", "Prozentwert berechnen", "Grundwert und Prozentsatz berechnen", "Rabatte und Preiserhöhungen", "Zinsen", "Prozentangaben beurteilen"],
+  fragen:[
+    /* ---- 0 Bruch, Dezimalzahl, Prozent ---- */
+    {b:0, q:"Wie viel Prozent sind "+f(3, 20)+"?",
+      a:["15 %", "32 %", "60 %", "1,5 %"], r:0,
+      s:f(3, 20)+" = "+f(15, 100)+" = 15 %. Bei 32 % wurden nur die Ziffern abgelesen, 60 % ist "+aM("3 · 20")+"."},
+    {b:0, q:"Schreibe "+aM("0,08")+" in Prozent.",
+      a:["8 %", "80 %", "0,8 %", "0,08 %"], r:0,
+      s:"Das Komma rückt zwei Stellen nach rechts: "+aM("0,08")+" = "+f(8, 100)+" = 8 %."},
+    {b:0, q:"Welche Dezimalzahl gehört zu 120 %?",
+      a:["1,2", "0,12", "12", "120"], r:0,
+      s:"120 % = "+f(120, 100)+" = 1,2. Mehr als 100 % heißt: mehr als das Ganze."},
+    {b:0, q:"Welcher Bruch ist 40 %?",
+      a:[f(2, 5), f(1, 4), f(4, 100), f(1, 40)], r:0,
+      s:"40 % = "+f(40, 100)+", gekürzt "+f(2, 5)+". "+f(4, 100)+" sind nur 4 %."},
+    {b:0, q:"Wie viel Prozent sind "+f(7, 25)+"?",
+      a:["28 %", "7,25 %", "18 %", "32 %"], r:0,
+      s:"Mit 4 erweitern: "+f(7, 25)+" = "+f(28, 100)+" = 28 %."},
+    {b:0, q:"Wie viel Prozent sind "+f(1, 8)+"?",
+      a:["12,5 %", "8 %", "18 %", "1,8 %"], r:0,
+      s:f(1, 4)+" sind 25 %, "+f(1, 8)+" ist die Hälfte davon: 12,5 %."},
+    {b:0, q:"Welche Zahl ist am größten?",
+      a:["0,7", "65 %", f(2, 3), f(3, 5)], r:0,
+      s:"Alles in Prozent: 70 %, 65 %, ungefähr 66,7 % und 60 %."},
+    {b:0, q:"In einer Gruppe sind 9 von 12 Kindern Mädchen. Wie viel Prozent sind das?",
+      a:["75 %", "25 %", "9 %", "12 %"], r:0,
+      s:f(9, 12)+" = "+f(3, 4)+" = 75 %. 25 % sind die Jungen."},
+
+    /* ---- 1 Grundwert, Prozentwert, Prozentsatz ---- */
+    {b:1, q:"„30 % der 600 Plätze im Theater sind besetzt.“<br>Was ist der Grundwert?",
+      a:["600 Plätze", "30 %", "die besetzten Plätze", "100 Plätze"], r:0,
+      s:"Der Grundwert ist das Ganze, auf das sich die 30 % beziehen: alle 600 Plätze. Die besetzten Plätze sind der Prozentwert."},
+    {b:1, q:"„Von 25 Pflanzen im Beet blühen 15, das sind 60 %.“<br>Was ist der Prozentwert?",
+      a:["15 Pflanzen", "25 Pflanzen", "60 %", "10 Pflanzen"], r:0,
+      s:"Der Prozentwert ist der Teil, der betrachtet wird: die 15 blühenden Pflanzen."},
+    {b:1, q:"Was gibt der Prozentsatz an?",
+      a:["den Anteil am Ganzen", "das Ganze", "den Teil in Stück oder Euro", "den Rest bis zum Ganzen"], r:0,
+      s:"Grundwert: das Ganze. Prozentwert: der Teil. Prozentsatz: der Anteil am Ganzen, also "+aM("W : G")+"."},
+    {b:1, q:"Welche Größe ist gesucht?<br>„Wie viel Euro sind 20 % von 45 €?“",
+      a:Q7_PG, r:1, fest:true,
+      s:"Das Ganze (45 €) und der Anteil (20 %) sind gegeben, gesucht ist der Teil in Euro."},
+    {b:1, q:"Welche Größe ist gesucht?<br>„Bei einer Umfrage sagen 18 Personen Ja. Das sind 12 % aller Befragten. Wie viele wurden befragt?“",
+      a:Q7_PG, r:0, fest:true,
+      s:"Teil (18 Personen) und Anteil (12 %) sind gegeben, gesucht ist das Ganze: alle Befragten."},
+    {b:1, q:"Welche Größe ist gesucht?<br>„Paul wirft 50-mal auf den Korb und trifft 35-mal. Wie viel Prozent sind das?“",
+      a:Q7_PG, r:2, fest:true,
+      s:"Ganzes (50 Würfe) und Teil (35 Treffer) sind gegeben, gesucht ist der Anteil in Prozent."},
+    {b:1, q:"Mit welcher Formel berechnet man den Grundwert?",
+      a:[aM("G = W : p %"), aM("G = W · p %"), aM("G = p % : W"), aM("G = W − p %")], r:0,
+      s:"Aus "+aM("W = p % · G")+" folgt "+aM("G = W : p %")+"."},
+
+    /* ---- 2 Prozentwert berechnen ---- */
+    {b:2, q:"Berechne 25 % von 64 €.",
+      a:["16 €", "48 €", "39 €", "160 €"], r:0,
+      s:"25 % ist ein Viertel: 64 € : 4 = 16 €. 48 € sind die anderen 75 %."},
+    {b:2, q:"Wie viel sind 10 % von 370 m?",
+      a:["37 m", "3,7 m", "360 m", "3700 m"], r:0,
+      s:"10 % ist ein Zehntel: 370 m : 10 = 37 m."},
+    {b:2, q:"Berechne 15 % von 80 kg.",
+      a:["12 kg", "8 kg", "65 kg", "1,2 kg"], r:0,
+      s:"10 % sind 8 kg, 5 % sind 4 kg, zusammen 12 kg. 8 kg sind erst 10 %."},
+    {b:2, q:"Wie viel ist 1 % von 2500 €?",
+      a:["25 €", "250 €", "2,50 €", "100 €"], r:0,
+      s:"1 % ist ein Hundertstel: 2500 € : 100 = 25 €. 250 € wären 10 %."},
+    {b:2, q:"Berechne 120 % von 50.",
+      a:["60", "70", "170", "6"], r:0,
+      s:"100 % sind 50, 20 % sind 10, zusammen 60. Oder "+aM("1,2 · 50 = 60")+"."},
+    {b:2, q:"Grundformel: "+aM("W = p % · G")+" mit "+aM("p % = 0,35")+" und "+aM("G = 40")+". Wie groß ist "+aM("W")+"?",
+      a:["14", "140", "5", "75"], r:0,
+      s:aM("0,35 · 40 = 14")+". 5 und 75 entstehen durch Abziehen und Addieren."},
+    {b:2, q:"Dreisatz: 100 % ≙ 240 €. Wie viel Euro sind 5 %?",
+      a:["12 €", "48 €", "2,40 €", "1200 €"], r:0,
+      s:"100 % : 20 = 5 %, also 240 € : 20 = 12 €. 2,40 € ist erst 1 %."},
+    {b:2, q:"An einer Schule mit 800 Kindern kommen 45 % mit dem Rad. Wie viele sind das?",
+      a:["360", "440", "36", "755"], r:0,
+      s:"10 % sind 80, 40 % also 320, 5 % sind 40. Zusammen 360. 440 sind die anderen 55 %."},
+
+    /* ---- 3 Grundwert und Prozentsatz berechnen ---- */
+    {b:3, q:"Wie viel Prozent sind 12 € von 48 €?",
+      a:["25 %", "400 %", "36 %", "12 %"], r:0,
+      s:aM("p % = W : G")+" = 12 : 48 = "+f(1, 4)+" = 25 %. 400 % kommt heraus, wenn man 48 : 12 rechnet."},
+    {b:3, q:"Im Park stehen 30 Bäume, 18 davon sind Linden. Wie viel Prozent sind Linden?",
+      a:["60 %", "18 %", "40 %", "12 %"], r:0,
+      s:f(18, 30)+" = "+f(6, 10)+" = 60 %. 40 % sind die anderen Bäume."},
+    {b:3, q:"20 % sind 9 €. Wie groß ist der Grundwert?",
+      a:["45 €", "1,80 €", "180 €", "29 €"], r:0,
+      s:"20 % ≙ 9 €, also 100 % ≙ 5 · 9 € = 45 €. Mit der Formel: "+aM("G = 9 : 0,2 = 45")+"."},
+    {b:3, q:"Dreisatz: 30 % ≙ 21 kg. Wie viel sind 100 %?",
+      a:["70 kg", "6,3 kg", "63 kg", "51 kg"], r:0,
+      s:"30 % : 3 = 10 % ≙ 7 kg, mal 10 ergibt 100 % ≙ 70 kg."},
+    {b:3, q:"Grundformel: "+aM("G = W : p %")+" mit "+aM("W = 12")+" und "+aM("p % = 0,4")+". Wie groß ist "+aM("G")+"?",
+      a:["30", "4,8", "3", "300"], r:0,
+      s:aM("12 : 0,4 = 120 : 4 = 30")+". 4,8 ist "+aM("12 · 0,4")+"."},
+    {b:3, q:"Ein Glas Honig enthält 80 % Zucker, das sind 400 g. Wie viel Gramm Honig sind im Glas?",
+      a:["500 g", "320 g", "480 g", "720 g"], r:0,
+      s:"80 % ≙ 400 g, 20 % ≙ 100 g, 100 % ≙ 500 g. 320 g wären 80 % von 400 g."},
+    {b:3, q:"Wie viel Prozent sind 45 von 36?",
+      a:["125 %", "80 %", "9 %", "25 %"], r:0,
+      s:"45 : 36 = "+f(5, 4)+" = 1,25 = 125 %. Der Teil ist größer als das Ganze. 80 % kommt heraus, wenn man 36 : 45 rechnet."},
+    {b:3, q:"In der Theater-AG spielen 24 Kinder, das sind 8 % aller Kinder der Schule. Wie viele Kinder hat die Schule?",
+      a:["300", "192", "1,92", "32"], r:0,
+      s:"8 % ≙ 24, 1 % ≙ 3, 100 % ≙ 300. Oder "+aM("G = 24 : 0,08 = 300")+"."},
+
+    /* ---- 4 Rabatte und Preiserhoehungen ---- */
+    {b:4, q:"Ein Rucksack kostet 60 €. Im Angebot gibt es 30 % Rabatt. Was kostet er jetzt?",
+      a:["42 €", "18 €", "30 €", "78 €"], r:0,
+      s:"100 % − 30 % = 70 %, und 70 % von 60 € sind 42 €. 18 € ist der Rabatt."},
+    {b:4, q:"Eine Monatskarte kostet 40 €. Der Preis steigt um 15 %. Was kostet sie jetzt?",
+      a:["46 €", "55 €", "6 €", "34 €"], r:0,
+      s:"15 % von 40 € sind 6 €, also 40 € + 6 € = 46 €. Prozent nicht einfach als Euro addieren."},
+    {b:4, q:"Mit 25 % Rabatt kostet ein Paar Schuhe 45 €. Wie teuer war es vorher?",
+      a:["60 €", "56,25 €", "70 €", "33,75 €"], r:0,
+      s:"45 € ≙ 75 %, also 25 % ≙ 15 € und 100 % ≙ 60 €. 56,25 € entsteht, wenn man 25 % vom neuen Preis dazurechnet."},
+    {b:4, q:"Eine Kinokarte kostet statt 8 € jetzt 10 €. Um wie viel Prozent ist sie teurer geworden?",
+      a:["25 %", "20 %", "2 %", "125 %"], r:0,
+      s:"Grundwert ist der alte Preis: 2 € von 8 € sind "+f(1, 4)+" = 25 %. 20 % wäre auf den neuen Preis bezogen."},
+    {b:4, q:"Ein Preis sinkt von 50 € auf 40 €. Um wie viel Prozent ist er gesunken?",
+      a:["20 %", "25 %", "10 %", "80 %"], r:0,
+      s:"10 € von 50 € sind "+f(1, 5)+" = 20 %. 80 % ist der neue Preis im Vergleich zum alten."},
+    {b:4, q:"Welche Rechnung gibt den Preis nach 15 % Rabatt auf 80 € an?",
+      a:[aM("0,85 · 80"), aM("0,15 · 80"), aM("1,15 · 80"), aM("80 − 15")], r:0,
+      s:"100 % − 15 % = 85 % bleiben übrig. "+aM("0,15 · 80")+" ist nur der Rabatt."},
+    {b:4, q:"Nach einer Preiserhöhung um 20 % kostet ein Fahrradhelm 48 €. Was hat er vorher gekostet?",
+      a:["40 €", "38,40 €", "28 €", "57,60 €"], r:0,
+      s:"48 € ≙ 120 %, also 10 % ≙ 4 € und 100 % ≙ 40 €. 38,40 € entsteht, wenn man 20 % vom neuen Preis abzieht."},
+
+    /* ---- 5 Zinsen ---- */
+    {b:5, q:"Kapital 700 €, Zinssatz 3 %. Wie viel Euro Jahreszinsen gibt es?",
+      a:["21 €", "721 €", "210 €", "703 €"], r:0,
+      s:aM("Z = K · p %")+" = 700 € · 0,03 = 21 €. 721 € ist das Guthaben nach einem Jahr."},
+    {b:5, q:"1500 € liegen ein Jahr lang zu 2 % auf dem Konto. Wie hoch ist das Guthaben nach einem Jahr?",
+      a:["1530 €", "30 €", "1502 €", "1800 €"], r:0,
+      s:"Zinsen: 1 % sind 15 €, 2 % sind 30 €. Guthaben: 1500 € + 30 € = 1530 €."},
+    {b:5, q:"Bei einem Zinssatz von 3 % gibt es 18 € Jahreszinsen. Wie groß ist das Kapital?",
+      a:["600 €", "54 €", "6 €", "0,54 €"], r:0,
+      s:"3 % ≙ 18 €, 1 % ≙ 6 €, 100 % ≙ 600 €. Oder "+aM("K = Z : p %")+" = 18 € : 0,03 = 600 €."},
+    {b:5, q:"Für 400 € Kapital gibt es 6 € Jahreszinsen. Wie hoch ist der Zinssatz?",
+      a:["1,5 %", "15 %", "6 %", "0,15 %"], r:0,
+      s:aM("p % = Z : K")+" = 6 : 400. 1 % von 400 € sind 4 €, 6 € sind also 1,5 %."},
+    {b:5, q:"Welche Größe der Zinsrechnung entspricht dem Grundwert?",
+      a:["das Kapital", "die Zinsen", "der Zinssatz", "das Guthaben nach einem Jahr"], r:0,
+      s:"Kapital ↔ Grundwert, Zinssatz ↔ Prozentsatz, Zinsen ↔ Prozentwert."},
+    {b:5, q:"Nach einem Jahr mit 4 % Zinsen sind 260 € auf dem Konto. Wie viel Euro waren es am Anfang?",
+      a:["250 €", "249,60 €", "256 €", "270,40 €"], r:0,
+      s:"260 € ≙ 104 %, also 1 % ≙ 2,50 € und 100 % ≙ 250 €. Die Zinsen werden vom Anfangsguthaben berechnet, nicht von 260 €."},
+    {b:5, q:"Ein Kapital bringt bei 2 % Zinsen 12 € im Jahr. Wie viel bringt es bei 3 %?",
+      a:["18 €", "13 €", "36 €", "8 €"], r:0,
+      s:"1 % ≙ 6 €, also 3 % ≙ 18 €. Zinsen und Zinssatz sind proportional."},
+    {b:5, q:"Gleicher Zinssatz, aber doppelt so viel Kapital. Was passiert mit den Jahreszinsen?",
+      a:["Sie verdoppeln sich.", "Sie bleiben gleich.", "Sie halbieren sich.", "Sie vervierfachen sich."], r:0,
+      s:"Zinsen sind proportional zum Kapital: "+aM("Z = K · p %")+"."},
+
+    /* ---- 6 Prozentangaben beurteilen ---- */
+    {b:6, q:"Schule A: 30 % von 400 Kindern fahren Bus. Schule B: 40 % von 250 Kindern. Wo fahren mehr Kinder Bus?",
+      a:["an Schule A", "an Schule B", "an beiden gleich viele"], r:0, fest:true,
+      s:"30 % von 400 sind 120, 40 % von 250 sind 100. Der größere Prozentsatz gehört hier zum kleineren Grundwert."},
+    {b:6, q:"Ein Preis steigt erst um 10 % und sinkt dann um 10 %. Was gilt für den Endpreis?",
+      a:["Er ist kleiner als vorher.", "Er ist so groß wie vorher.", "Er ist größer als vorher."], r:0, fest:true,
+      s:"Beispiel: 100 € → 110 € → 99 €. Die 10 % Rabatt werden vom höheren Preis berechnet."},
+    {b:6, q:"Ein Laden wirbt: „Bis zu 50 % reduziert!“ Was folgt daraus sicher?",
+      a:["Keine Ware ist um mehr als 50 % reduziert.", "Alle Waren kosten die Hälfte.", "Alle Waren sind um mindestens 50 % reduziert.", "Jede Ware kostet höchstens 50 €."], r:0,
+      s:"„Bis zu“ nennt nur die größte Ermäßigung. Viele Waren können weniger oder gar nicht reduziert sein."},
+    {b:6, q:"Tom rechnet: „20 % von 45 € sind 45 : 20 = 2,25 €.“ Was ist falsch?",
+      a:["Er teilt durch 20 statt durch 5.", "Er hätte "+aM("45 · 20")+" rechnen müssen.", "Er hätte "+aM("45 − 20")+" rechnen müssen.", "Nichts, es stimmt."], r:0,
+      s:"20 % ist ein Fünftel: 45 € : 5 = 9 €. Oder "+aM("0,2 · 45 = 9")+"."},
+    {b:6, q:"Sara: „Der Preis stieg von 20 € auf 30 €, also um 50 %. Fällt er wieder auf 20 €, sinkt er um 50 %.“",
+      a:["Falsch, er sinkt um etwa 33 %.", "Das stimmt.", "Falsch, er sinkt um 10 %.", "Falsch, er sinkt um 150 %."], r:0,
+      s:"Grundwert ist jeweils der alte Preis. Beim Sinken sind 10 € von 30 € ein Drittel, also etwa 33 %."},
+    {b:6, q:"Was ist mehr: 30 % von 90 oder 90 % von 30?",
+      a:["beide gleich viel", "30 % von 90", "90 % von 30"], r:0, fest:true,
+      s:aM("0,3 · 90 = 27")+" und "+aM("0,9 · 30 = 27")+". Beim Malnehmen darf man tauschen."}
+  ]
+};
+
+/* Ebene Figur fuer Aehnlichkeit und Trigonometrie (Klasse 10). Koordinaten
+   in Einheiten, y nach oben. o.b, o.h: Ausschnitt; o.fl: gefuellte Vielecke;
+   o.li: Linien [x1,y1,x2,y2]; o.ak: hervorgehobene Linien; o.st: gestrichelt;
+   o.pk: Punkte [x,y]; o.rw: rechte Winkel [x,y,ux,uy,vx,vy] wie bei flDia;
+   o.bo: Winkelboegen [x,y,von,bis] in Grad, gegen den Uhrzeigersinn;
+   o.t: Beschriftungen [x,y,Text,Ausrichtung], einzelne Buchstaben kursiv. */
+function aeDia(o){
+  var S = o.s || 40, R = 22, W = o.b*S + 2*R, H = o.h*S + 2*R;
+  function X(x){ return +(R + x*S).toFixed(1); }
+  function Y(y){ return +(R + (o.h - y)*S).toFixed(1); }
+  function weg(l){ return "M" + X(l[0]) + " " + Y(l[1]) + "L" + X(l[2]) + " " + Y(l[3]); }
+  var s = '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + W + ' ' + H +
+    '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">';
+  (o.fl || []).forEach(function(p){
+    s += '<polygon points="' + p.map(function(q){ return X(q[0]) + "," + Y(q[1]); }).join(" ") + '" style="fill:var(--mathe-soft); stroke:none"/>';
+  });
+  (o.st || []).forEach(function(l){ s += '<path d="' + weg(l) + '" style="stroke:var(--fg-2); stroke-width:2; stroke-dasharray:7 5; fill:none"/>'; });
+  (o.li || []).forEach(function(l){ s += '<path d="' + weg(l) + '" style="stroke:var(--fg-1); stroke-width:2.5; fill:none; stroke-linecap:round"/>'; });
+  (o.ak || []).forEach(function(l){ s += '<path d="' + weg(l) + '" style="stroke:var(--mathe); stroke-width:3.5; fill:none; stroke-linecap:round"/>'; });
+  (o.rw || []).forEach(function(w){
+    var d = 0.35;
+    s += '<path d="M' + X(w[0] + w[2]*d) + ' ' + Y(w[1] + w[3]*d) + 'L' + X(w[0] + (w[2] + w[4])*d) + ' ' + Y(w[1] + (w[3] + w[5])*d) +
+      'L' + X(w[0] + w[4]*d) + ' ' + Y(w[1] + w[5]*d) + '" style="stroke:var(--fg-2); stroke-width:1.6; fill:none"/>';
+  });
+  (o.bo || []).forEach(function(b){
+    var r = 0.8, a1 = b[2]*Math.PI/180, a2 = b[3]*Math.PI/180;
+    s += '<path d="M' + X(b[0] + r*Math.cos(a1)) + ' ' + Y(b[1] + r*Math.sin(a1)) + 'A' + (r*S) + ' ' + (r*S) + ' 0 0 0 ' +
+      X(b[0] + r*Math.cos(a2)) + ' ' + Y(b[1] + r*Math.sin(a2)) + '" style="stroke:var(--mathe); stroke-width:2; fill:none"/>';
+  });
+  (o.pk || []).forEach(function(p){ s += '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="4.5" style="fill:var(--fg-1)"/>'; });
+  (o.t || []).forEach(function(t){
+    var txt = t[2].replace(/(^|[^A-Za-z])([A-Za-z])(?![A-Za-z])/g, '$1<tspan style="font-style:italic">$2</tspan>').replace(/′/g, '<tspan dx="0.12em">′</tspan>');
+    s += '<text x="' + X(t[0]) + '" y="' + (Y(t[1]) + 7) + '" text-anchor="' + (t[3] || "middle") +
+      '" style="fill:var(--fg-1); paint-order:stroke; stroke:var(--surface-page); stroke-width:4px; stroke-linejoin:round">' + txt + '</text>';
+  });
+  return s + '</svg></div>';
+}
+/* Strecke mit Ueberstrich, z. B. aeS("SA′"). aeM: wie aM, aber sin, cos,
+   tan, arcsin, arccos, arctan aufrecht. */
+function aeS(s){ return '<span class="m"><span class="ol">' + s.replace(/([A-Za-z])/g, "<i>$1</i>") + '</span></span>'; }
+function aeM(s){
+  return aM(s).replace(/(?:<i>[a-z]<\/i>){3,6}/g, function(m){
+    var w = m.replace(/<\/?i>/g, "");
+    return /^(arc)?(sin|cos|tan)$/.test(w) ? w : m;
+  });
+}
+function aeBr(z, n){ return f(aeM(z), aeM(n)); }
+
+/* Strahl mit S, P, P′; V-Figur; X-Figur; rechtwinklige Dreiecke */
+var Q10_STRAHL = aeDia({ b:10, h:4.2, li:[[0.6, 0.6, 9.84, 3.9]], pk:[[0.6, 0.6], [3.4, 1.6], [9, 3.6]],
+  t:[[0.6, 0.0, "S"], [3.4, 1.0, "P"], [9.0, 3.0, "P′"]] });
+var Q10_V = { b:8.9, h:5.5, li:[[0.5, 0.6, 8.62, 0.6], [0.5, 0.6, 7.65, 5.15]], ak:[[5.5, 0.6, 4.9, 3.4], [8, 0.6, 7.1, 4.8]],
+  pk:[[0.5, 0.6], [5.5, 0.6], [8, 0.6], [4.9, 3.4], [7.1, 4.8]],
+  t:[[0.25, 0.75, "S", "end"], [5.5, 0.0, "A"], [8, 0.0, "A′"], [4.55, 3.55, "B", "end"], [6.8, 4.95, "B′", "end"]] };
+var Q10_V0 = aeDia(Q10_V);
+var Q10_V1 = aeDia({ b:Q10_V.b, h:Q10_V.h, li:Q10_V.li, ak:Q10_V.ak, pk:Q10_V.pk,
+  t:Q10_V.t.concat([[3.0, 0.15, "4 cm"], [6.75, 0.15, "2 cm"], [5.6, 2.0, "3 cm", "start"], [7.95, 2.7, "x", "start"]]) });
+var Q10_X = aeDia({ b:7.2, h:4.9, li:[[1, 1.3, 6.5, 4.33], [1, 3.2, 6.5, 1]], ak:[[1.5, 1.57, 1.5, 3], [6, 4.05, 6, 1.2]],
+  pk:[[3, 2.4], [1.5, 1.57], [1.5, 3], [6, 4.05], [6, 1.2]],
+  t:[[3, 2.95, "S"], [1.45, 1.0, "A"], [1.45, 3.5, "B"], [6.35, 4.2, "A′", "start"], [6.35, 1.0, "B′", "start"],
+    [2.5, 1.55, "3 cm"], [4.3, 3.7, "6 cm"], [6.25, 2.62, "5 cm", "start"], [1.25, 2.28, "x", "end"]] });
+var Q10_AEHN = aeDia({ b:10.3, h:4.5, fl:[[[1.3, 0.4], [3.7, 0.4], [1.3, 2.2]], [[4.9, 0.4], [9.7, 0.4], [4.9, 4]]],
+  li:[[1.3, 0.4, 3.7, 0.4], [3.7, 0.4, 1.3, 2.2], [1.3, 2.2, 1.3, 0.4], [4.9, 0.4, 9.7, 0.4], [9.7, 0.4, 4.9, 4], [4.9, 4, 4.9, 0.4]],
+  rw:[[1.3, 0.4, 1, 0, 0, 1], [4.9, 0.4, 1, 0, 0, 1]],
+  t:[[2.5, -0.15, "4 cm"], [1.15, 1.3, "3 cm", "end"], [2.65, 1.6, "5 cm", "start"], [7.3, -0.15, "8 cm"], [4.75, 2.2, "6 cm", "end"], [7.45, 2.5, "x", "start"]] });
+/* Dreieck ABC, rechter Winkel bei C, alpha bei A; t: Beschriftungen von a, b, c und alpha */
+function q10Rw(ta, tb, tc, tw){
+  return aeDia({ b:7.4, h:4.6, fl:[[[0.5, 0.5], [6.5, 0.5], [6.5, 4.5]]],
+    li:[[0.5, 0.5, 6.5, 0.5], [6.5, 0.5, 6.5, 4.5], [6.5, 4.5, 0.5, 0.5]], rw:[[6.5, 0.5, -1, 0, 0, 1]], bo:[[0.5, 0.5, 0, 33.7]],
+    t:[[0.3, 0.1, "A", "end"], [6.8, 0.1, "C", "start"], [6.8, 4.5, "B", "start"], [6.75, 2.5, ta, "start"], [3.5, 0.0, tb], [3.2, 3.0, tc, "end"], [1.5, 0.85, tw, "start"]] });
+}
+var Q10_PQR = aeDia({ b:7.2, h:3.8, fl:[[[0.5, 0.5], [6.5, 0.5], [2, 3.098]]],
+  li:[[0.5, 0.5, 6.5, 0.5], [6.5, 0.5, 2, 3.098], [2, 3.098, 0.5, 0.5]], rw:[[2, 3.098, -0.5, -0.866, 0.866, -0.5]], bo:[[0.5, 0.5, 0, 60]],
+  t:[[0.3, 0.1, "P", "end"], [6.7, 0.1, "R", "start"], [2, 3.4, "Q"], [3.5, 0.0, "q"], [1.0, 2.0, "r", "end"], [4.45, 2.1, "p", "start"], [1.45, 0.85, "α", "start"]] });
+var Q10_345 = aeDia({ b:5.4, h:3.8, fl:[[[0.5, 0.5], [4.5, 0.5], [4.5, 3.5]]],
+  li:[[0.5, 0.5, 4.5, 0.5], [4.5, 0.5, 4.5, 3.5], [4.5, 3.5, 0.5, 0.5]], rw:[[4.5, 0.5, -1, 0, 0, 1]], bo:[[0.5, 0.5, 0, 36.9]],
+  t:[[2.5, 0.0, "4 cm"], [4.75, 2.0, "3 cm", "start"], [2.3, 2.4, "5 cm", "end"], [1.45, 0.85, "α", "start"]] });
+var Q10_WAHL = ["Sinussatz", "Kosinussatz", "Satz des Pythagoras", "Sinus, Kosinus oder Tangens"];
+
+var Q10_AEHNLICH = {
+  fach:"Mathematik",
+  stufe:"10",
+  titel:"Ähnlichkeit und Trigonometrie",
+  unter:"Klasse 10: zentrische Streckung, Ähnlichkeit, Strahlensätze, dazu Trigonometrie (erst ab Februar anhaken): Seitenverhältnisse, Ansatz wählen, Sinus- und Kosinussatz. Ohne Taschenrechner.",
+  sekunden:60,
+  standard:7,
+  bereiche:["Zentrische Streckung", "Ähnlichkeit", "Strahlensätze", "Sinus, Kosinus, Tangens", "Seitenlänge bestimmen", "Winkelgröße bestimmen", "Sinussatz und Kosinussatz"],
+  fragen:[
+    /* ---- 0 Zentrische Streckung ---- */
+    {b:0, q:aeS("SP")+" = 2 cm, "+aeS("SP′")+" = 6 cm. Wie groß ist der Streckfaktor "+aM("k")+"?"+Q10_STRAHL,
+      a:["3", "4", f(1, 3), "12"], r:0,
+      s:aM("k")+" = "+aeS("SP′")+" : "+aeS("SP")+" = 6 : 2 = 3. 4 ist nur der Unterschied, "+f(1, 3)+" ist falsch herum geteilt."},
+    {b:0, q:"Eine 4 cm lange Strecke wird mit "+aM("k = 2,5")+" zentrisch gestreckt. Wie lang ist die Bildstrecke?",
+      a:["10 cm", "6,5 cm", "1,6 cm", "8 cm"], r:0,
+      s:"Alle Längen werden mit "+aM("k")+" malgenommen: 4 cm · 2,5 = 10 cm."},
+    {b:0, q:"Eine Figur wird mit "+aM("k = 0,5")+" zentrisch gestreckt. Was passiert?",
+      a:["Sie wird verkleinert.", "Sie wird vergrößert.", "Sie bleibt gleich groß.", "Sie wird nur verschoben."], r:0,
+      s:"Für "+aM("0 < k < 1")+" wird die Figur verkleinert, hier auf die halbe Länge."},
+    {b:0, q:"Welche Eigenschaft hat die Bildfigur einer zentrischen Streckung immer?",
+      a:["Entsprechende Seiten sind parallel.", "Alle Seiten sind so lang wie vorher.", "Die Winkel werden "+aM("k")+"-mal so groß.", "Sie ist größer als die Urfigur."], r:0,
+      s:"Winkel bleiben gleich, Seiten werden "+aM("k")+"-mal so lang und liegen parallel zu den alten."},
+    {b:0, q:"Bei "+aM("k = −2")+" liegt der Bildpunkt "+aM("P′")+" …",
+      a:["auf der anderen Seite von "+aM("S")+", doppelt so weit weg.", "auf derselben Seite von "+aM("S")+", doppelt so weit weg.", "auf der anderen Seite von "+aM("S")+", halb so weit weg.", "genau auf "+aM("S")+"."], r:0,
+      s:"Negatives "+aM("k")+": Strahl über "+aM("S")+" hinaus verlängern und die 2-fache Länge auf der anderen Seite abtragen."},
+    {b:0, q:"Bildstrecke 12 cm, Streckfaktor "+aM("k = 4")+". Wie lang war die Strecke vorher?",
+      a:["3 cm", "48 cm", "8 cm", "16 cm"], r:0,
+      s:"Rückwärts durch "+aM("k")+" teilen: 12 cm : 4 = 3 cm."},
+    {b:0, q:"Für welchen Streckfaktor ist die Bildfigur genauso groß wie die Urfigur?",
+      a:[aM("k = 1")+" oder "+aM("k = −1"), "nur "+aM("k = 0"), "nur "+aM("k = 2"), "für keinen"], r:0,
+      s:"Bei "+aM("k = 1")+" bleibt alles, wie es ist, bei "+aM("k = −1")+" wird an "+aM("S")+" gespiegelt. Beide Male bleiben die Längen gleich."},
+
+    /* ---- 1 Aehnlichkeit ---- */
+    {b:1, q:"Zwei Dreiecke stimmen in allen drei Winkeln überein. Was folgt daraus?",
+      a:["Sie sind ähnlich zueinander.", "Sie sind kongruent.", "Sie haben denselben Flächeninhalt.", "Nichts."], r:0,
+      s:"Ähnlichkeitssatz (1). Kongruent sind sie nur, wenn sie zusätzlich gleich groß sind."},
+    {b:1, q:"Was unterscheidet kongruente von ähnlichen Figuren?",
+      a:["Kongruente Figuren sind auch gleich groß.", "Ähnliche Figuren haben gleich lange Seiten.", "Kongruente Figuren haben andere Winkel.", "Es gibt keinen Unterschied."], r:0,
+      s:"Ähnlich: gleiche Form. Kongruent: gleiche Form und gleiche Größe, also deckungsgleich."},
+    {b:1, q:"Die Dreiecke sind ähnlich. Wie lang ist "+aM("x")+"?"+Q10_AEHN,
+      a:["10 cm", "7 cm", "2,5 cm", "8 cm"], r:0,
+      s:"Streckfaktor 6 : 3 = 2 (auch 8 : 4 = 2), also "+aM("x")+" = 2 · 5 cm = 10 cm. 7 cm entsteht durch Addieren."},
+    {b:1, q:"Welches Rechteck ist ähnlich zu einem Rechteck mit 2 cm × 3 cm?",
+      a:["4 cm × 6 cm", "3 cm × 4 cm", "4 cm × 5 cm", "2 cm × 6 cm"], r:0,
+      s:"Beide Seiten mit demselben Faktor 2: 4 : 2 = 6 : 3. Bei 3 cm × 4 cm kommt nur jeweils 1 cm dazu."},
+    {b:1, q:"Sind alle Quadrate zueinander ähnlich?",
+      a:["ja", "nein"], r:0, fest:true,
+      s:"Alle Winkel sind 90°, und das Verhältnis zweier Seiten ist immer 1."},
+    {b:1, q:"Sind alle Rechtecke zueinander ähnlich?",
+      a:["ja", "nein"], r:1, fest:true,
+      s:"Die Winkel stimmen, aber die Seitenverhältnisse nicht immer: 1 cm × 1 cm und 1 cm × 4 cm."},
+    {b:1, q:"Ein Kopierer vergrößert ein Dreieck mit den Seiten 4 cm, 5 cm und 6 cm. Die kürzeste Seite ist danach 6 cm lang. Wie lang ist jetzt die längste?",
+      a:["9 cm", "8 cm", "7,5 cm", "10 cm"], r:0,
+      s:"Faktor 6 : 4 = 1,5, also 6 cm · 1,5 = 9 cm. 8 cm entsteht, wenn man nur 2 cm addiert."},
+    {b:1, q:"Ein Dreieck wird mit "+aM("k = 3")+" zentrisch gestreckt. Wie ändert sich sein Flächeninhalt?",
+      a:["9-mal so groß", "3-mal so groß", "6-mal so groß", "bleibt gleich"], r:0,
+      s:"Grundseite und Höhe werden je 3-mal so lang, der Flächeninhalt also 3 · 3 = 9-mal so groß."},
+
+    /* ---- 2 Strahlensaetze ---- */
+    {b:2, q:"Die Geraden "+aM("AB")+" und "+aM("A′B′")+" sind parallel. Wie lang ist "+aM("x")+"?"+Q10_V1,
+      a:["4,5 cm", "5 cm", "1,5 cm", "2 cm"], r:0,
+      s:"2. Strahlensatz mit "+aeS("SA′")+" = 6 cm: "+aM("x")+" : 3 = 6 : 4, also "+aM("x")+" = 4,5 cm. 1,5 cm entsteht mit 2 cm statt 6 cm."},
+    {b:2, q:aeS("SA")+" = 2 cm, "+aeS("SA′")+" = 5 cm, "+aeS("SB")+" = 3 cm, "+aM("AB")+" ∥ "+aM("A′B′")+". Wie lang ist "+aeS("SB′")+"?"+Q10_V0,
+      a:["7,5 cm", "6 cm", "1,2 cm", "4,5 cm"], r:0,
+      s:"1. Strahlensatz: "+aeS("SB′")+" : 3 = 5 : 2, also 7,5 cm. 4,5 cm ist "+aeS("BB′")+", 6 cm entsteht durch Addieren."},
+    {b:2, q:"Die Geraden "+aM("AB")+" und "+aM("A′B′")+" sind parallel. Wie lang ist "+aM("x")+"?"+Q10_X,
+      a:["2,5 cm", "10 cm", "2 cm", "8 cm"], r:0,
+      s:"Faktor "+aeS("SA′")+" : "+aeS("SA")+" = 6 : 3 = 2, also "+aM("x")+" = 5 cm : 2 = 2,5 cm. 10 cm entsteht, wenn man mit 2 malnimmt."},
+    {b:2, q:"Für die Figur gilt "+aM("a_{1}")+" = "+aeS("SA")+", "+aM("a_{2}")+" = "+aeS("SA′")+", "+aM("b_{1}")+" = "+aeS("SB")+" und "+aM("b_{2}")+" = "+aeS("SB′")+". Welche Gleichung ist der 1. Strahlensatz?"+Q10_V0,
+      a:[aeBr("a_{1}", "a_{2}")+" = "+aeBr("b_{1}", "b_{2}"), aeBr("a_{1}", "a_{2}")+" = "+aeBr("b_{2}", "b_{1}"), aM("a_{1} + a_{2} = b_{1} + b_{2}"), aM("a_{1} · a_{2} = b_{1} · b_{2}")], r:0,
+      s:"Die Abschnitte auf dem einen Strahl verhalten sich wie die entsprechenden Abschnitte auf dem anderen."},
+    {b:2, q:"Unter welcher Bedingung darf man die Strahlensätze anwenden?",
+      a:["Die beiden Geraden, die die Strahlen schneiden, sind parallel.", "Die beiden Strahlen sind gleich lang.", "Das Dreieck ist rechtwinklig.", "Immer, ohne Bedingung."], r:0,
+      s:"Nur mit parallelen Geraden entstehen zwei ähnliche Dreiecke."},
+    {b:2, q:"Lea hält einen 6 cm langen Stift 60 cm vor ihr Auge. Er verdeckt genau ein Haus, das 50 m entfernt ist. Wie breit ist das Haus?",
+      a:["5 m", "50 m", "0,5 m", "6 m"], r:0,
+      s:"Strahlensatz: Breite : 6 cm = 5000 cm : 60 cm, also Breite = 6 cm · 5000 : 60 = 500 cm = 5 m."},
+    {b:2, q:aeS("SA")+" = 6 cm, "+aeS("AA′")+" = 3 cm, "+aeS("SB")+" = 4 cm, "+aM("AB")+" ∥ "+aM("A′B′")+". Wie lang ist "+aeS("BB′")+"?"+Q10_V0,
+      a:["2 cm", "6 cm", "4,5 cm", "1 cm"], r:0,
+      s:aeS("BB′")+" : 4 = 3 : 6, also 2 cm. 6 cm ist "+aeS("SB′")+", 4,5 cm entsteht mit dem Verhältnis falsch herum."},
+
+    /* ---- 3 Sinus, Kosinus, Tangens ---- */
+    {b:3, q:"Welche Seite ist die Hypotenuse?"+Q10_PQR,
+      a:[aM("q"), aM("p"), aM("r")], r:0, fest:true,
+      s:"Die Hypotenuse liegt dem rechten Winkel gegenüber, hier bei "+aM("Q")+"."},
+    {b:3, q:"Welche Seite ist die Ankathete von "+aM("α")+"?"+Q10_PQR,
+      a:[aM("q"), aM("p"), aM("r")], r:2, fest:true,
+      s:aM("r")+" liegt an "+aM("α")+" an und ist keine Hypotenuse. "+aM("p")+" liegt "+aM("α")+" gegenüber."},
+    {b:3, q:"Wie lautet "+aeM("sin(α)")+"?"+q10Rw("a", "b", "c", "α"),
+      a:[aeBr("a", "c"), aeBr("b", "c"), aeBr("a", "b"), aeBr("c", "a")], r:0,
+      s:"Gegenkathete von "+aM("α")+" durch Hypotenuse: "+aM("a")+" : "+aM("c")+"."},
+    {b:3, q:"Wie lautet "+aeM("cos(β)")+"? (β liegt bei "+aM("B")+")"+q10Rw("a", "b", "c", "α"),
+      a:[aeBr("a", "c"), aeBr("b", "c"), aeBr("b", "a"), aeBr("c", "b")], r:0,
+      s:"Ankathete von β ist "+aM("a")+", also "+aeM("cos(β)")+" = "+aM("a")+" : "+aM("c")+". Das ist dasselbe wie "+aeM("sin(α)")+"."},
+    {b:3, q:"Wie groß ist "+aeM("tan(α)")+"?"+Q10_345,
+      a:["0,75", "0,6", "0,8", f(4, 3)], r:0,
+      s:"Gegenkathete durch Ankathete: 3 : 4 = 0,75. 0,6 ist "+aeM("sin(α)")+", 0,8 ist "+aeM("cos(α)")+"."},
+    {b:3, q:"Ein Punkt "+aM("P")+" liegt auf dem Einheitskreis, die Strecke "+aM("OP")+" bildet mit der "+aM("x")+"-Achse den Winkel "+aM("α")+". Was ist "+aeM("sin(α)")+"?",
+      a:["die "+aM("y")+"-Koordinate von "+aM("P"), "die "+aM("x")+"-Koordinate von "+aM("P"), "die Länge von "+aM("OP"), "der Winkel "+aM("α")], r:0,
+      s:aM("P")+"("+aeM("cos(α)")+" | "+aeM("sin(α)")+"): Der Sinus ist die senkrechte, der Kosinus die waagerechte Koordinate."},
+    {b:3, q:"Welchen Wert hat "+aeM("sin(90°)")+"? Denke an den Einheitskreis.",
+      a:["1", "0", "−1", "90"], r:0,
+      s:"Bei 90° liegt "+aM("P")+" ganz oben auf dem Einheitskreis: "+aM("P")+"(0 | 1), also "+aeM("sin(90°)")+" = 1."},
+    {b:3, q:"Welchen Wert hat "+aeM("cos(180°)")+"? Denke an den Einheitskreis.",
+      a:["−1", "0", "1", "180"], r:0,
+      s:"Bei 180° liegt "+aM("P")+" ganz links: "+aM("P")+"(−1 | 0), also "+aeM("cos(180°)")+" = −1."},
+    {b:3, q:"Warum ist "+aeM("sin(α)")+" im rechtwinkligen Dreieck nie größer als 1?",
+      a:["Die Hypotenuse ist die längste Seite.", "Die Katheten sind gleich lang.", aM("α")+" ist immer kleiner als 45°.", "Weil man durch 1 teilt."], r:0,
+      s:"Eine Kathete ist immer kürzer als die Hypotenuse, deshalb ist Gegenkathete : Hypotenuse kleiner als 1."},
+
+    /* ---- 4 Seitenlaenge bestimmen ---- */
+    {b:4, q:"Welcher Ansatz passt für "+aM("x")+"?"+q10Rw("x", "", "10 cm", "37°"),
+      a:[aeM("x = 10 · sin(37°)"), aeM("x = 10 · cos(37°)"), aeM("x = 10 : sin(37°)"), aeM("x = 10 · tan(37°)")], r:0,
+      s:aM("x")+" ist Gegenkathete von 37°, 10 cm die Hypotenuse: "+aeM("sin(37°)")+" = "+aM("x")+" : 10."},
+    {b:4, q:"Die Hypotenuse ist 10 cm lang, und es gilt "+aeM("sin(α) = 0,6")+". Wie lang ist die Gegenkathete von "+aM("α")+"?",
+      a:["6 cm", "16,7 cm", "10,6 cm", "0,6 cm"], r:0,
+      s:"Gegenkathete = Hypotenuse · "+aeM("sin(α)")+" = 10 cm · 0,6 = 6 cm."},
+    {b:4, q:"Welcher Ansatz passt für "+aM("x")+"?"+q10Rw("x", "8 m", "", "40°"),
+      a:[aeM("x = 8 · tan(40°)"), aeM("x = 8 : tan(40°)"), aeM("x = 8 · sin(40°)"), aeM("x = 8 · cos(40°)")], r:0,
+      s:"Gegenkathete "+aM("x")+" und Ankathete 8 m gehören zum Tangens: "+aeM("tan(40°)")+" = "+aM("x")+" : 8."},
+    {b:4, q:"Die Gegenkathete von "+aM("α")+" ist 3 cm lang, und es gilt "+aeM("sin(α) = 0,6")+". Wie lang ist die Hypotenuse?",
+      a:["5 cm", "1,8 cm", "3,6 cm", "0,2 cm"], r:0,
+      s:aeM("sin(α)")+" = 3 : Hypotenuse = 0,6, also Hypotenuse = 3 cm : 0,6 = 5 cm."},
+    {b:4, q:"Die Hypotenuse ist 15 cm lang, und es gilt "+aeM("cos(α) = 0,8")+". Wie lang ist die Ankathete von "+aM("α")+"?",
+      a:["12 cm", "18,75 cm", "9 cm", "14,2 cm"], r:0,
+      s:"Ankathete = 15 cm · 0,8 = 12 cm. 9 cm wäre die Gegenkathete."},
+    {b:4, q:"Die Ankathete von "+aM("α")+" ist 4 cm lang, und es gilt "+aeM("tan(α) = 2")+". Wie lang ist die Gegenkathete?",
+      a:["8 cm", "2 cm", "6 cm", "0,5 cm"], r:0,
+      s:aeM("tan(α)")+" = Gegenkathete : Ankathete, also Gegenkathete = 4 cm · 2 = 8 cm."},
+    {b:4, q:"Was steht in der Checklist „Seitenlänge bestimmen“ ganz am Anfang?",
+      a:["Alle Seiten und Winkel benennen.", "Nach der unbekannten Größe umformen.", "Die Gleichung auswählen.", "Das Ergebnis runden."], r:0,
+      s:"Erst benennen (Gegenkathete, Ankathete, Hypotenuse), dann sin, cos und tan aufschreiben, die Gleichung wählen und umformen."},
+
+    /* ---- 5 Winkelgroesse bestimmen ---- */
+    {b:5, q:"Welcher Ansatz passt für "+aM("α")+"?"+q10Rw("5 cm", "", "10 cm", "α"),
+      a:[aeM("α = arcsin(5 : 10)"), aeM("α = arccos(5 : 10)"), aeM("α = arctan(5 : 10)"), aeM("α = sin(5 : 10)")], r:0,
+      s:"Gegenkathete und Hypotenuse sind bekannt, also Sinus. Den Winkel liefert die Umkehrung arcsin."},
+    {b:5, q:"Ankathete 4 cm, Hypotenuse 8 cm. Welcher Ansatz passt für "+aM("α")+"?",
+      a:[aeM("α = arccos(4 : 8)"), aeM("α = arcsin(4 : 8)"), aeM("α = arctan(4 : 8)"), aeM("α = arccos(8 : 4)")], r:0,
+      s:"Ankathete und Hypotenuse gehören zum Kosinus: "+aeM("cos(α)")+" = 4 : 8."},
+    {b:5, q:"Gegenkathete 6 cm, Ankathete 2 cm. Welcher Ansatz passt für "+aM("α")+"?",
+      a:[aeM("α = arctan(6 : 2)"), aeM("α = arctan(2 : 6)"), aeM("α = arcsin(6 : 2)"), aeM("α = arccos(2 : 6)")], r:0,
+      s:"Gegenkathete durch Ankathete ist der Tangens: "+aeM("tan(α)")+" = 6 : 2 = 3."},
+    {b:5, q:"Was liefert "+aeM("arccos(0,5)")+"?",
+      a:["einen Winkel", "eine Seitenlänge", "ein Seitenverhältnis", "einen Flächeninhalt"], r:0,
+      s:"Die Arcusfunktionen machen aus einem Seitenverhältnis wieder den Winkel."},
+    {b:5, q:"Ein rechtwinkliges Dreieck hat die Katheten 7 cm und 7 cm. Wie groß ist "+aM("α")+"?",
+      a:["45°", "30°", "60°", "90°"], r:0,
+      s:"Das Dreieck ist gleichschenklig, beide spitzen Winkel sind gleich: (180° − 90°) : 2 = 45°."},
+    {b:5, q:"In einem rechtwinkligen Dreieck ist "+aM("α")+" = 62°. Wie groß ist der dritte Winkel "+aM("β")+"?",
+      a:["28°", "118°", "62°", "38°"], r:0,
+      s:"Innenwinkelsumme: 180° − 90° − 62° = 28°."},
+    {b:5, q:"Warum kann es kein "+aM("α")+" mit "+aeM("sin(α) = 1,2")+" im rechtwinkligen Dreieck geben?",
+      a:["Die Gegenkathete wäre länger als die Hypotenuse.", "1,2 ist keine ganze Zahl.", "Der Winkel wäre negativ.", "Der Sinus ist immer kleiner als 0,5."], r:0,
+      s:"Gegenkathete : Hypotenuse = 1,2 hieße: Die Kathete ist länger als die längste Seite."},
+
+    /* ---- 6 Sinussatz und Kosinussatz ---- */
+    {b:6, q:"Gegeben sind zwei Seiten und der Winkel zwischen ihnen. Gesucht ist die dritte Seite. Das Dreieck ist nicht rechtwinklig.",
+      a:Q10_WAHL, r:1, fest:true,
+      s:"Kosinussatz: "+aeM("c^{2} = a^{2} + b^{2} − 2ab · cos(γ)")+". Für den Sinussatz fehlt ein Paar aus Seite und Gegenwinkel."},
+    {b:6, q:"Gegeben sind "+aM("a")+", "+aM("α")+" und "+aM("β")+". Gesucht ist "+aM("b")+". Das Dreieck ist nicht rechtwinklig.",
+      a:Q10_WAHL, r:0, fest:true,
+      s:"Seite "+aM("a")+" mit Gegenwinkel "+aM("α")+" ist bekannt, dazu "+aM("β")+": "+aeBr("b", "a")+" = "+aeBr("sin(β)", "sin(α)")+"."},
+    {b:6, q:"Gegeben sind alle drei Seiten. Gesucht ist ein Winkel. Das Dreieck ist nicht rechtwinklig.",
+      a:Q10_WAHL, r:1, fest:true,
+      s:"Ohne bekannten Winkel hilft der Sinussatz nicht. Der Kosinussatz lässt sich nach "+aeM("cos(γ)")+" umstellen."},
+    {b:6, q:"Gegeben sind die beiden Katheten eines rechtwinkligen Dreiecks. Gesucht ist die Hypotenuse.",
+      a:["Satz des Pythagoras", "Sinussatz", "Innenwinkelsumme", "Strahlensatz"], r:0,
+      s:aM("c^{2} = a^{2} + b^{2}")+". Für den Sinussatz fehlt ein Winkel zu einer bekannten Seite."},
+    {b:6, q:"Welche Gleichung ist der Sinussatz?",
+      a:[aeBr("a", "b")+" = "+aeBr("sin(α)", "sin(β)"), aeBr("a", "b")+" = "+aeBr("sin(β)", "sin(α)"), aeBr("a", "b")+" = "+aeBr("cos(α)", "cos(β)"), aeM("a · b = sin(α) · sin(β)")], r:0,
+      s:"Die Seiten verhalten sich wie die Sinuswerte ihrer Gegenwinkel."},
+    {b:6, q:"Im Dreieck gilt "+aM("a")+" = 6 cm, "+aeM("sin(α) = 0,6")+" und "+aeM("sin(β) = 0,4")+". Wie lang ist "+aM("b")+"?",
+      a:["4 cm", "9 cm", "2,4 cm", "3,6 cm"], r:0,
+      s:aeBr("b", "6")+" = "+aeBr("0,4", "0,6")+", also "+aM("b")+" = 6 cm · 0,4 : 0,6 = 4 cm. 9 cm entsteht mit dem Bruch falsch herum."},
+    {b:6, q:"Kosinussatz mit "+aM("a")+" = 3, "+aM("b")+" = 5 und "+aeM("cos(γ) = 0,5")+". Wie groß ist "+aM("c^{2}")+"?",
+      a:["19", "34", "49", "4"], r:0,
+      s:aM("9 + 25 − 2 · 3 · 5 · 0,5 = 34 − 15 = 19")+". 49 entsteht mit Plus statt Minus."},
+    {b:6, q:"Der Sinussatz liefert "+aeM("sin(β) = 0,7")+". Was muss man beachten?",
+      a:[aM("β")+" kann spitz oder stumpf sein.", aM("β")+" ist sicher spitz.", aM("β")+" ist sicher stumpf.", "Es gibt kein solches "+aM("β")+"."], r:0,
+      s:"Der Sinussatz liefert den Sinuswert, aber nicht, ob der Winkel spitz oder stumpf ist."}
+  ]
+};
+
+var Q_SAETZE = [Q7_RATIONAL, Q7_BASAL, Q2_QUANTEN, QE_KINEMATIK, Q8_TERME, Q6_BRUECHE, Q8_FLAECHE, Q10_EXPONENTIAL, Q1_EBENEN, Q10_ENERGIEFORMEN, Q7_FUNKTIONEN, QE_KURVE, QQ1_SCHWINGUNGEN, QE_STOESSE, Q7_PROZENT, Q10_AEHNLICH];
 
 /* -----------------------------------------------------------------------
    LIVE-QUIZ: QR-Code
@@ -18202,7 +18701,8 @@ function qMaskeLaden(satz){
     var m = JSON.parse(localStorage.getItem(Q_BEREICH_KEY) || "{}")[satz];
     if(m > 0) return m;
   }catch(err){}
-  /* ohne gespeicherte Wahl: erster Bereich, bei alleBereiche alle */
+  /* ohne gespeicherte Wahl: standard, sonst erster Bereich, bei alleBereiche alle */
+  if(Q_SAETZE[satz].standard) return Q_SAETZE[satz].standard;
   return Q_SAETZE[satz].alleBereiche ? (1 << Q_SAETZE[satz].bereiche.length) - 1 : 1;
 }
 function qMaskeMerken(satz, m){
@@ -23754,7 +24254,201 @@ var MMQ1_EBENEN = {
   ]
 };
 
-var MM_SAETZE = [MM7_FUNKTIONEN, MM8_VIERECKE, MM10_EXPO, MME_KURVE, MMQ1_VEKTOREN, MM10_ENERGIE, MME_NEWTON, MMQ1_MAGNET, MMQ2_ABI, MMQ2_ATOM, MM8_FLAECHE, MMQ1_EBENEN, MMQ1_SCHWINGUNG, MME_IMPULS];
+/* Klasse 7: Prozent- und Zinsrechnung, ohne Taschenrechner. Alle
+   Prozentkarten haben verschiedene Werte, alle Rechnungen verschiedene
+   Ergebnisse. mm7Anteil: n von 100 Kaestchen (teile 100) oder ein Streifen
+   aus teile gleichen Teilen, davon n gefaerbt. */
+function mm7Anteil(n, teile){
+  var s = "", i, x, y, w;
+  if(teile === 100){
+    for(i = 0; i < 100; i++){
+      x = 60 + (i % 10) * 18; y = 15 + Math.floor(i / 10) * 18;
+      s += '<rect x="' + x + '" y="' + y + '" width="18" height="18" fill="' + (i < n ? "var(--mathe-soft)" : "none") + '" stroke="var(--fg-3)" stroke-width="1"/>';
+    }
+    return mmBild(s + mmWeg("M60 15h180v180h-180Z", MM_DUNKEL, 2.5));
+  }
+  w = 260 / teile;
+  for(i = 0; i < teile; i++){
+    x = +(20 + i * w).toFixed(1);
+    s += '<rect x="' + x + '" y="70" width="' + w.toFixed(1) + '" height="70" fill="' + (i < n ? "var(--mathe-soft)" : "none") + '"/>';
+    if(i) s += mmWeg("M" + x + " 70v70", MM_DUNKEL, 2);
+  }
+  return mmBild(s + mmWeg("M20 70h260v70h-260Z", MM_DUNKEL, 3));
+}
+var MM7_PROZENT = {
+  kurz:"prozent7", fach:"Mathematik", stufe:"7", titel:"Prozent- und Zinsrechnung",
+  unter:"Grundwert, Prozentwert, Prozentsatz, Rabatt, Preiserhöhung und Zinsen, ohne Taschenrechner",
+  arten:mmArten(MM_ARTEN_MA),
+  paare:[
+    /* Fachbegriffe */
+    {art:"begriff", a:{t:"Begriff", h:"Grundwert"}, b:{t:"Bedeutung", h:"das Ganze, auf das sich die Prozent&shy;angabe bezieht"},
+      w:"Der Grundwert entspricht 100 %. Bei „20 % von 50 €“ sind es die 50 €."},
+    {art:"begriff", a:{t:"Begriff", h:"Prozent&shy;wert"}, b:{t:"Bedeutung", h:"der Teil des Ganzen, der betrachtet wird"},
+      w:"Bei „20 % von 50 € sind 10 €“ ist der Prozentwert 10 €."},
+    {art:"begriff", a:{t:"Begriff", h:"Prozent&shy;satz"}, b:{t:"Bedeutung", h:"der Anteil am Ganzen, angegeben in Prozent"},
+      w:"Der Prozentsatz ist " + M("W : G") + ", zum Beispiel 10 € : 50 € = 0,2 = 20 %."},
+    {art:"begriff", a:{t:"Begriff", h:"Kapital"}, b:{t:"Bedeutung", h:"das Geld, das am Anfang auf dem Konto liegt"},
+      w:"Das Kapital ist der Grundwert der Zinsrechnung."},
+    {art:"begriff", a:{t:"Begriff", h:"Jahres&shy;zinsen"}, b:{t:"Bedeutung", h:"das Geld, das die Bank nach einem Jahr für das Guthaben zahlt"},
+      w:"Die Zinsen sind der Prozentwert der Zinsrechnung: " + M("Z = K · p %") + "."},
+
+    /* Darstellungswechsel: 15 %, 120 %, 8 %, 35 %, 40 % */
+    {art:"darst", a:{t:"Bruch", h:f(3, 20)}, b:{t:"Prozent", h:"15 %"},
+      w:"Mit 5 erweitern: " + f(3, 20) + " = " + f(15, 100) + " = 15 %."},
+    {art:"darst", a:{t:"Bruch", h:f(6, 5)}, b:{t:"Prozent", h:"120 %"},
+      w:"Mit 20 erweitern: " + f(6, 5) + " = " + f(120, 100) + ". Mehr als das Ganze."},
+    {art:"darst", a:{t:"Dezimal&shy;zahl", h:M("0,08")}, b:{t:"Prozent", h:"8 %"},
+      w:"Das Komma rückt zwei Stellen nach rechts: 0,08 = 8 %."},
+    {art:"darst", a:{t:"Bild", bild:1, h:mm7Anteil(35, 100)}, b:{t:"Prozent", h:"35 %"},
+      w:"35 von 100 Kästchen sind gefärbt, also 35 %."},
+    {art:"darst", a:{t:"Bild", bild:1, h:mm7Anteil(2, 5)}, b:{t:"Prozent", h:"40 %"},
+      w:"2 von 5 gleichen Teilen: " + f(2, 5) + " = " + f(40, 100) + " = 40 %."},
+
+    /* Erklaerungen */
+    {art:"erkl", a:{t:"Frage", h:"Warum kann ein Prozentsatz größer als 100 % sein?"},
+      b:{t:"Antwort", h:"Der Teil kann größer sein als der Grundwert, etwa nach einer Preis&shy;erhöhung."},
+      w:"Steigt ein Preis von 20 € auf 30 €, ist der neue Preis 150 % des alten."},
+    {art:"erkl", a:{t:"Frage", h:"Warum kann man 70 % im Verein A und 40 % im Verein B nicht einfach vergleichen?"},
+      b:{t:"Antwort", h:"Die Grundwerte können verschieden groß sein."},
+      w:"70 % von 10 Mitgliedern sind 7, 40 % von 50 Mitgliedern sind 20."},
+    {art:"erkl", a:{t:"Frage", h:"Warum ist ein Preis nach 10 % teurer und dann 10 % billiger kleiner als vorher?"},
+      b:{t:"Antwort", h:"Der Rabatt wird vom höheren Preis berechnet."},
+      w:"100 € → 110 € → 99 €. Der zweite Grundwert ist größer als der erste."},
+    {art:"erkl", a:{t:"Frage", h:"Warum gibt es für doppelt so viel Kapital doppelt so viele Zinsen?"},
+      b:{t:"Antwort", h:"Bei gleichem Zinssatz sind Zinsen und Kapital proportional."},
+      w:M("Z = K · p %") + ": Zum doppelten Kapital gehören doppelte Zinsen."},
+
+    /* Verfahren: Ergebnisse 21, 300, 15 %, 68, 510 */
+    {art:"verf", a:{t:"Aufgabe", h:"Wie viel Euro sind 30 % von 70 €?"}, b:{t:"Rechnung", h:M("0,3 · 70")},
+      w:M("W = p % · G") + " = 0,3 · 70 € = 21 €."},
+    {art:"verf", a:{t:"Aufgabe", h:"45 € sind 15 % eines Betrags. Wie groß ist der Betrag?"}, b:{t:"Rechnung", h:M("45 : 0,15")},
+      w:M("G = W : p %") + " = 45 € : 0,15 = 300 €."},
+    {art:"verf", a:{t:"Aufgabe", h:"Wie viel Prozent sind 12 von 80?"}, b:{t:"Rechnung", h:M("12 : 80")},
+      w:M("p % = W : G") + " = 12 : 80 = 0,15 = 15 %."},
+    {art:"verf", a:{t:"Aufgabe", h:"Neuer Preis: 80 € mit 15 % Rabatt"}, b:{t:"Rechnung", h:M("0,85 · 80")},
+      w:"100 % − 15 % = 85 % bleiben: 0,85 · 80 € = 68 €."},
+    {art:"verf", a:{t:"Aufgabe", h:"Guthaben nach einem Jahr: 500 € mit 2 % Zinsen"}, b:{t:"Rechnung", h:M("500 + 0,02 · 500")},
+      w:"Kapital plus Zinsen: 500 € + 10 € = 510 €."},
+
+    /* Fehlersuche */
+    {art:"fehler", a:{t:"Falsche Rechnung", h:"20 % von 60 €:<br>" + M("60 : 20 = 3") + ", also 3 €"},
+      b:{t:"Fehler", h:"Durch die Prozentzahl geteilt statt mit 0,2 malgenommen"},
+      w:"20 % ist ein Fünftel: 60 € : 5 = 12 €."},
+    {art:"fehler", a:{t:"Falsche Rechnung", h:"Preis steigt von 40 € auf 50 €:<br>" + M("10 : 50 = 0,2") + ", also 20 %"},
+      b:{t:"Fehler", h:"Auf den neuen Preis bezogen statt auf den alten"},
+      w:"Grundwert ist der alte Preis: 10 : 40 = 0,25 = 25 %."},
+    {art:"fehler", a:{t:"Falsche Rechnung", h:"Nach 25 % Rabatt 30 €. Vorher:<br>" + M("30 + 7,5 = 37,5") + ", also 37,50 €"},
+      b:{t:"Fehler", h:"Die 25 % vom neuen Preis berechnet"},
+      w:"30 € ≙ 75 %, also 25 % ≙ 10 € und 100 % ≙ 40 €."},
+    {art:"fehler", a:{t:"Falsche Rechnung", h:"9 von 12 in Prozent:<br>" + M("12 : 9 ≈ 1,33") + ", also 133 %"},
+      b:{t:"Fehler", h:"Grundwert und Prozentwert vertauscht"},
+      w:"Teil durch Ganzes: 9 : 12 = 0,75 = 75 %."},
+    {art:"fehler", a:{t:"Falsche Rechnung", h:"Kapital 300 €, Zinssatz 2 %:<br>" + M("300 · 2 = 600") + ", also 600 € Zinsen"},
+      b:{t:"Fehler", h:"Mit 2 statt mit 0,02 malgenommen"},
+      w:"2 % = 0,02, also 300 € · 0,02 = 6 €."}
+  ]
+};
+
+/* Klasse 10: zentrische Streckung, Aehnlichkeit, Strahlensaetze (Januar).
+   Ohne Trigonometrie: Memory hat keine Bereiche zum Abwaehlen. Alle
+   Streckfaktoren und Laengen sind verschieden, alle Rechnungen haben
+   verschiedene Ergebnisse. Strecken mit Ueberstrich ueber mmS. */
+function mmS(s){ return '<span class="ol">' + s.replace(/([A-Za-z])/g, "<i>$1</i>") + '</span>'; }
+function mmT(s){ return s.replace(/(^|[^A-Za-z])([A-Za-z])(?![A-Za-z])/g, '$1<tspan font-style="italic">$2</tspan>').replace(/′/g, '<tspan dx="0.12em">′</tspan>'); }
+/* Strahl durch S, P und P′. a = SP, b = SP′ in cm, neg: P′ auf der anderen Seite.
+   Die Laengen stehen an Masslinien neben der Geraden. */
+function mm10Strahl(a, b, neg){
+  var dx = 0.906, dy = -0.423, nx = -0.423, ny = -0.906, u = (neg ? 105 : 215) / Math.max(a, b), sx = neg ? 150 : 45, sy = neg ? 135 : 180, s = "";
+  function p(l, o){ o = o || 0; return [+(sx + l * u * dx + o * nx).toFixed(1), +(sy + l * u * dy + o * ny).toFixed(1)]; }
+  function mass(l, o, txt){
+    var A = p(0, o), B = p(l, o), M = p(l / 2, o + 9);
+    return mmWeg("M" + A.join(" ") + "L" + B.join(" ") + "M" + p(0, o - 6).join(" ") + "L" + p(0, o + 6).join(" ") + "M" + p(l, o - 6).join(" ") + "L" + p(l, o + 6).join(" "), MM_BLAU, 2) +
+      mmTxt(M[0], M[1], txt, MM_BLAU, 'transform="rotate(-25 ' + M[0] + " " + M[1] + ')"');
+  }
+  var P = p(a), Q = p(neg ? -b : b), A = p(neg ? -b * 1.15 : -0.12 * Math.max(a, b)), E = p(neg ? a * 1.25 : Math.max(a, b) * 1.08);
+  s += mmWeg("M" + A.join(" ") + "L" + E.join(" "), MM_DUNKEL, 3);
+  s += mass(a, 18, String(a).replace(".", ",") + " cm") + mass(neg ? -b : b, neg ? 18 : 56, String(b).replace(".", ",") + " cm");
+  [[sx, sy], P, Q].forEach(function(q, i){ s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="6" fill="' + (i ? MM_ROT : MM_DUNKEL) + '"/>'; });
+  s += mmTxt(sx + 4, sy + 28, mmT("S")) + mmTxt(P[0] + 4, P[1] + 28, mmT("P")) + mmTxt(Q[0] + 4, Q[1] + 28, mmT("P′"));
+  return mmBild(s);
+}
+var MM10_V = mmBild(mmWeg("M25 185H288", MM_DUNKEL, 3) + mmWeg("M25 185L232 33", MM_DUNKEL, 3) +
+  mmWeg("M185 185L145 97", MM_ROT, 4) + mmWeg("M265 185L205 53", MM_ROT, 4) +
+  mmTxt(16, 178, mmT("S")) + mmTxt(105, 206, "4 cm") + mmTxt(225, 206, "2 cm") + mmTxt(194, 146, "3 cm") + mmTxt(250, 124, mmT("x")));
+var MM10_X = mmBild(mmWeg("M70 149L285 31", MM_DUNKEL, 3) + mmWeg("M70 73L285 159", MM_DUNKEL, 3) +
+  mmWeg("M90 138L90 81", MM_ROT, 4) + mmWeg("M270 39L270 153", MM_ROT, 4) +
+  mmTxt(150, 86, mmT("S")) + mmTxt(126, 150, "3 cm") + mmTxt(200, 58, "6 cm") + mmTxt(244, 104, "5 cm") + mmTxt(74, 116, mmT("x")));
+var MM10_AEHNLICH = {
+  kurz:"aehnlich10", fach:"Mathematik", stufe:"10", titel:"Zentrische Streckung, Ähnlichkeit, Strahlensätze",
+  unter:"Streckzentrum und Streckfaktor, ähnliche Figuren, Strahlensätze, ohne Trigonometrie",
+  arten:mmArten(MM_ARTEN_MA),
+  paare:[
+    /* Fachbegriffe */
+    {art:"begriff", a:{t:"Begriff", h:"Streck&shy;zentrum"}, b:{t:"Bedeutung", h:"der feste Punkt, von dem aus alle Abstände gestreckt werden"},
+      w:"Bei der zentrischen Streckung bleibt nur das Streckzentrum " + M("S") + " an seinem Platz."},
+    {art:"begriff", a:{t:"Begriff", h:"Streck&shy;faktor"}, b:{t:"Bedeutung", h:"gibt an, wie viel Mal so lang die Bildstrecken sind"},
+      w:mmS("SP′") + " = " + M("k") + " · " + mmS("SP") + ". Für 0 < " + M("k") + " < 1 wird verkleinert."},
+    {art:"begriff", a:{t:"Begriff", h:"ähnlich"}, b:{t:"Bedeutung", h:"gleiche Winkel und gleiche Verhältnisse entsprechender Seiten"},
+      w:"Ähnliche Figuren haben dieselbe Form, aber nicht unbedingt dieselbe Größe."},
+    {art:"begriff", a:{t:"Begriff", h:"kongruent"}, b:{t:"Bedeutung", h:"deckungs&shy;gleich: gleiche Form und gleiche Größe"},
+      w:"Kongruente Figuren sind ähnlich mit dem Faktor 1."},
+
+    /* Darstellungswechsel */
+    {art:"darst", a:{t:"Bild", bild:1, h:mm10Strahl(2, 6)}, b:{t:"Streck&shy;faktor", h:M("k = 3")},
+      w:M("k") + " = 6 : 2 = 3, " + M("P′") + " liegt auf derselben Seite von " + M("S") + "."},
+    {art:"darst", a:{t:"Bild", bild:1, h:mm10Strahl(4, 2)}, b:{t:"Streck&shy;faktor", h:M("k = 0,5")},
+      w:M("k") + " = 2 : 4 = 0,5. Der Bildpunkt liegt näher an " + M("S") + "."},
+    {art:"darst", a:{t:"Bild", bild:1, h:mm10Strahl(2, 4, true)}, b:{t:"Streck&shy;faktor", h:M("k = −2")},
+      w:M("P′") + " liegt auf der anderen Seite von " + M("S") + ", doppelt so weit weg: " + M("k = −2") + "."},
+    {art:"darst", a:{t:"Strahlensatz&shy;figur", bild:1, h:MM10_V}, b:{t:"Länge", h:M("x") + " = 4,5 cm"},
+      w:"2. Strahlensatz: " + M("x") + " : 3 = 6 : 4, also " + M("x") + " = 4,5 cm."},
+    {art:"darst", a:{t:"Strahlensatz&shy;figur", bild:1, h:MM10_X}, b:{t:"Länge", h:M("x") + " = 2,5 cm"},
+      w:"Faktor 6 : 3 = 2, also " + M("x") + " = 5 cm : 2 = 2,5 cm."},
+
+    /* Erklaerungen */
+    {art:"erkl", a:{t:"Frage", h:"Warum sind zwei Dreiecke mit zwei gleichen Winkeln schon ähnlich?"},
+      b:{t:"Antwort", h:"Wegen der Winkelsumme stimmt dann auch der dritte Winkel."},
+      w:"180° minus die beiden gleichen Winkel ergibt in beiden Dreiecken denselben dritten Winkel."},
+    {art:"erkl", a:{t:"Frage", h:"Warum sind nicht alle Rechtecke zueinander ähnlich?"},
+      b:{t:"Antwort", h:"Die Winkel stimmen, die Seiten&shy;verhältnisse aber nicht immer."},
+      w:"1 cm × 1 cm und 1 cm × 4 cm haben gleiche Winkel, aber verschiedene Form."},
+    {art:"erkl", a:{t:"Frage", h:"Warum sind Bild und Urbild einer zentrischen Streckung ähnlich?"},
+      b:{t:"Antwort", h:"Alle Längen werden mit demselben Faktor gestreckt, die Winkel bleiben."},
+      w:"Das ist genau die Bedingung für Ähnlichkeit."},
+    {art:"erkl", a:{t:"Frage", h:"Warum braucht man beim Strahlensatz parallele Geraden?"},
+      b:{t:"Antwort", h:"Nur dann entstehen zwei ähnliche Dreiecke."},
+      w:"Durch die Parallelen sind die Winkel an den Schnittpunkten gleich (Stufenwinkel)."},
+    {art:"erkl", a:{t:"Frage", h:"Warum wird der Flächen&shy;inhalt bei " + M("k = 2") + " viermal so groß?"},
+      b:{t:"Antwort", h:"Grundseite und Höhe werden beide doppelt so lang."},
+      w:"2 · 2 = 4. Allgemein wird der Flächeninhalt " + M("k") + "²-mal so groß."},
+
+    /* Verfahren: Ergebnisse 10, 3,5, 54, 3, 5 */
+    {art:"verf", a:{t:"Aufgabe", h:"Eine 4 cm lange Strecke wird mit " + M("k = 2,5") + " gestreckt. Bildstrecke?"}, b:{t:"Rechnung", h:M("4 · 2,5")},
+      w:"Bildstrecke = " + M("k") + " · Strecke = 10 cm."},
+    {art:"verf", a:{t:"Aufgabe", h:mmS("SP") + " = 2 cm, " + mmS("SP′") + " = 7 cm. Streckfaktor?"}, b:{t:"Rechnung", h:M("7 : 2")},
+      w:M("k") + " = " + mmS("SP′") + " : " + mmS("SP") + " = 3,5."},
+    {art:"verf", a:{t:"Aufgabe", h:"Ein Dreieck mit 6 cm² wird mit " + M("k = 3") + " gestreckt. Flächeninhalt?"}, b:{t:"Rechnung", h:M("6 · 3²")},
+      w:"Der Flächeninhalt wird " + M("k") + "²-mal so groß: 6 cm² · 9 = 54 cm²."},
+    {art:"verf", a:{t:"Aufgabe", h:mmS("SA") + " = 2, " + mmS("SA′") + " = 6, " + mmS("A′B′") + " = 9. Wie lang ist " + mmS("AB") + "?"}, b:{t:"Rechnung", h:M("9 · 2 : 6")},
+      w:"2. Strahlensatz: " + mmS("AB") + " : 9 = 2 : 6, also 3."},
+    {art:"verf", a:{t:"Aufgabe", h:mmS("SA") + " = 4, " + mmS("AA′") + " = 2, " + mmS("SB") + " = 10. Wie lang ist " + mmS("BB′") + "?"}, b:{t:"Rechnung", h:M("10 · 2 : 4")},
+      w:"1. Strahlensatz mit Abschnitten: " + mmS("BB′") + " : 10 = 2 : 4, also 5."},
+
+    /* Fehlersuche */
+    {art:"fehler", a:{t:"Falsche Rechnung", h:"Strecke 3 cm, " + M("k = 2") + ":<br>Bildstrecke 3 + 2 = 5 cm"},
+      b:{t:"Fehler", h:"Den Streck&shy;faktor addiert statt malgenommen"}, w:"Richtig: 3 cm · 2 = 6 cm."},
+    {art:"fehler", a:{t:"Falsche Rechnung", h:mmS("SP") + " = 2, " + mmS("SP′") + " = 8:<br>" + M("k") + " = 2 : 8 = 0,25"},
+      b:{t:"Fehler", h:"Bild und Urbild vertauscht"}, w:"Richtig: " + M("k") + " = 8 : 2 = 4."},
+    {art:"fehler", a:{t:"Falsche Rechnung", h:mmS("SA") + " = 2, " + mmS("AA′") + " = 4, " + mmS("AB") + " = 3:<br>" + mmS("A′B′") + " = 3 · 4 : 2 = 6"},
+      b:{t:"Fehler", h:"Beim 2. Strahlensatz das Teilstück " + mmS("AA′") + " statt " + mmS("SA′") + " genommen"}, w:"Richtig: " + mmS("SA′") + " = 6, also " + mmS("A′B′") + " = 3 · 6 : 2 = 9."},
+    {art:"fehler", a:{t:"Falsche Rechnung", h:"Dreieck mit 4 cm², " + M("k = 3") + ":<br>" + M("A′") + " = 12 cm²"},
+      b:{t:"Fehler", h:"Den Flächen&shy;inhalt mit " + M("k") + " statt mit " + M("k") + "² malgenommen"}, w:"Richtig: 4 cm² · 9 = 36 cm²."},
+    {art:"fehler", a:{t:"Falsche Aussage", h:"2 cm × 3 cm und 3 cm × 4 cm sind ähnlich, beide Seiten sind 1 cm länger."},
+      b:{t:"Fehler", h:"Um dieselbe Länge verlängert statt mit demselben Faktor gestreckt"}, w:"3 : 2 = 1,5, aber 4 : 3 ≈ 1,33. Die Rechtecke sind nicht ähnlich."}
+  ]
+};
+
+var MM_SAETZE = [MM7_FUNKTIONEN, MM8_VIERECKE, MM10_EXPO, MME_KURVE, MMQ1_VEKTOREN, MM10_ENERGIE, MME_NEWTON, MMQ1_MAGNET, MMQ2_ABI, MMQ2_ATOM, MM8_FLAECHE, MMQ1_EBENEN, MMQ1_SCHWINGUNG, MME_IMPULS, MM7_PROZENT, MM10_AEHNLICH];
 
 
 /* -----------------------------------------------------------------------
@@ -25396,8 +26090,82 @@ var DM_Q1_EBENEN = {
 };
 
 /* Gespeichert und verlinkt wird die id, nicht der Index. */
+/* Prozentkette, Klasse 7. Alle Loesungen und Blindsteine sind verschieden
+   (37 Zahlen), Einheiten stehen nur in der Aufgabe. */
+var DM_7_PROZENT = {
+  id:"prozent7", fach:"Mathematik", stufe:"7",
+  titel:"Prozentkette",
+  unter:"Prozentwert, Prozentsatz, Grundwert, Rabatt, Preiserhöhung und Zinsen, ohne Taschenrechner",
+  kopf:"Jede Lösung heißt "+dmM("a")+" und steckt in der nächsten Aufgabe.",
+  start:dmA("80"),
+  traegt:true,
+  weit:5, streu:2,
+  schritte:[
+    { q:"Ein Fahrrad kostet "+dmM("a")+" €. Es gibt 25 % Rabatt. Wie viel Euro spart man?", k:dmM("a")+" €<br>25 % Rabatt<br>Erspartes?",
+      e:dmA("20"), s:"25 % ist ein Viertel: 80 € : 4 = 20 €.",
+      h:"25 % ist ein Viertel des Preises.",
+      b:[[dmA("60"), "Das ist der neue Preis. Gefragt ist, wie viel man spart."],
+         [dmA("3,2"), "Du hast durch 25 geteilt. 25 % ist ein Viertel."]] },
+    { q:"Wie viel Prozent sind "+dmM("a")+" € von 80 €?", k:dmM("a")+" € von 80 €<br>Prozent?",
+      e:dmA("25"), s:"20 : 80 = "+f(1, 4)+" = 25 %.",
+      h:"Teil durch Ganzes: Prozentwert durch Grundwert.",
+      b:[[dmA("400"), "Du hast das Ganze durch den Teil geteilt."],
+         [dmA("75"), "Das ist der Anteil, der übrig bleibt."]] },
+    { q:dmM("a")+" % der Kinder einer Schule fahren Bus, das sind 150 Kinder. Wie viele Kinder hat die Schule?", k:dmM("a")+" % ≙ 150<br>100 % ≙ ?",
+      e:dmA("600"), s:"25 % ≙ 150, also 100 % ≙ 4 · 150 = 600.",
+      h:"Gesucht ist der Grundwert. Wie oft passen 25 % in 100 %?",
+      b:[[dmA("37,5"), "Das sind 25 % von 150. Die 150 Kinder sind schon der Teil."],
+         [dmA("175"), "Prozent und Anzahl darf man nicht addieren."]] },
+    { q:dmM("a")+" € liegen ein Jahr lang zu 2 % auf dem Konto. Wie viel Euro Zinsen gibt es?", k:"Kapital "+dmM("a")+" €<br>Zinssatz 2 %<br>Zinsen?",
+      e:dmA("12"), s:"1 % von 600 € sind 6 €, also 2 % sind 12 €.",
+      h:"Rechne zuerst 1 % des Kapitals aus.",
+      b:[[dmA("1200"), "Du hast mit 2 malgenommen statt mit 0,02."],
+         [dmA("612"), "Das ist das Guthaben nach einem Jahr. Gefragt sind die Zinsen."]] },
+    { q:dmM("a")+" € sind 30 % eines Betrags. Wie groß ist der Betrag?", k:"30 % ≙ "+dmM("a")+" €<br>100 % ≙ ?",
+      e:dmA("40"), s:"30 % ≙ 12 €, 10 % ≙ 4 €, 100 % ≙ 40 €.",
+      h:"Gehe über 10 %: Teile durch 3, dann mal 10.",
+      b:[[dmA("3,6"), "Das sind 30 % von 12 €. Die 12 € sind schon der Teil."],
+         [dmA("42"), "Prozent und Euro darf man nicht addieren."]] },
+    { q:"Ein Preis steigt von "+dmM("a")+" € auf 54 €. Um wie viel Prozent steigt er?", k:dmM("a")+" € → 54 €<br>Prozent?",
+      e:dmA("35"), s:"14 € mehr, bezogen auf den alten Preis: 14 : 40 = 0,35 = 35 %.",
+      h:"Der alte Preis ist der Grundwert.",
+      b:[[dmA("14"), "So viele Euro sind es mehr. Gefragt sind Prozent."],
+         [dmA("135"), "Das ist der neue Preis in Prozent des alten."]] },
+    { q:"Wie viel Euro sind "+dmM("a")+" % von 60 €?", k:dmM("a")+" % von 60 €",
+      e:dmA("21"), s:"10 % sind 6 €, 30 % sind 18 €, 5 % sind 3 €, zusammen 21 €.",
+      h:"Zerlege den Prozentsatz in 10 % und 5 %.",
+      b:[[dmA("210"), "Das Komma steht falsch. 10 % von 60 € sind 6 €."],
+         [dmA("39"), "Das ist der Rest, also 65 % von 60 €."]] },
+    { q:"Nach 30 % Rabatt kostet eine Jacke noch "+dmM("a")+" €. Wie viel Euro hat sie vorher gekostet?", k:"nach 30 % Rabatt<br>"+dmM("a")+" €<br>vorher?",
+      e:dmA("30"), s:"21 € ≙ 70 %, also 10 % ≙ 3 € und 100 % ≙ 30 €.",
+      h:"Der neue Preis entspricht 100 % − 30 %.",
+      b:[[dmA("27,30"), "Du hast 30 % vom neuen Preis dazugerechnet. Der Rabatt kommt vom alten Preis."],
+         [dmA("51"), "Prozent und Euro darf man nicht addieren."]] },
+    { q:"Wie viel Prozent sind "+dmM("a")+" von 200?", k:dmM("a")+" von 200<br>Prozent?",
+      e:dmA("15"), s:"30 : 200 = 15 : 100 = 15 %.",
+      h:"Teil durch Ganzes, dann in Hundertstel umrechnen.",
+      b:[[dmA("170"), "Du hast abgezogen. Teile den Teil durch das Ganze."],
+         [dmA("85"), "Das ist der Anteil, der übrig bleibt."]] },
+    { q:"Eine Fahrkarte kostet 40 €. Der Preis steigt um "+dmM("a")+" %. Was kostet sie jetzt?", k:"40 €<br>"+dmM("a")+" % teurer",
+      e:dmA("46"), s:"15 % von 40 € sind 6 €, 40 € + 6 € = 46 €.",
+      h:"Rechne zuerst aus, wie viel Euro die Erhöhung ist.",
+      b:[[dmA("55"), "Du hast die Prozentzahl als Euro addiert."],
+         [dmA("6"), "Das ist nur die Erhöhung. Gefragt ist der neue Preis."]] },
+    { q:"Ein Konto bringt bei 2 % Zinssatz "+dmM("a")+" € Jahreszinsen. Wie groß ist das Kapital?", k:"2 % ≙ "+dmM("a")+" €<br>Kapital?",
+      e:dmA("2300"), s:"2 % ≙ 46 €, 1 % ≙ 23 €, 100 % ≙ 2300 €.",
+      h:"Gesucht ist das Kapital, also der Grundwert.",
+      b:[[dmA("0,92"), "Das sind 2 % von 46 €. Die 46 € sind schon die Zinsen."],
+         [dmA("92"), "Du hast mit 2 malgenommen. Rechne über 1 %."]] },
+    { q:dmM("a")+" € liegen ein Jahr lang zu 3 % auf dem Konto. Wie hoch ist das Guthaben nach einem Jahr?", k:"Kapital "+dmM("a")+" €<br>Zinssatz 3 %<br>Guthaben?",
+      e:dmA("2369"), s:"Zinsen: 1 % sind 23 €, 3 % sind 69 €. Guthaben: 2300 € + 69 € = 2369 €.",
+      h:"Das Guthaben ist Kapital plus Zinsen.",
+      b:[[dmA("69"), "Das sind nur die Zinsen. Gefragt ist das Guthaben."],
+         [dmA("2303"), "Du hast die Prozentzahl als Euro addiert."]] }
+  ]
+};
+
 var DM_SAETZE = [DM_E_KURVE, DM_E_KETTE,
-  DM_7_DREISATZ, DM_8_WINKEL, DM_10_ABKUEHLUNG, DM_Q1_VEKTOREN, DM_10_STROM, DM_E_KAPSEL, DM_Q1_SPULE, DM_Q2_ELEKTRON, DM_8_FLAECHE, DM_Q1_EBENEN, DM_Q1_FEDER, DM_E_KISTE];
+  DM_7_DREISATZ, DM_8_WINKEL, DM_10_ABKUEHLUNG, DM_Q1_VEKTOREN, DM_10_STROM, DM_E_KAPSEL, DM_Q1_SPULE, DM_Q2_ELEKTRON, DM_8_FLAECHE, DM_Q1_EBENEN, DM_Q1_FEDER, DM_E_KISTE, DM_7_PROZENT];
 
 /* -----------------------------------------------------------------------
    MATHE-DOMINO: Zustand und Brett
@@ -27898,7 +28666,266 @@ var SRQ1_EBENEN = {
   ]
 };
 
-var SR_SAETZE = [SRE_ABLEITEN, SR7_FUNKTIONEN, SR8_TERME, SR10_EXPONENTIAL, SRQ1_VEKTOREN, SR10_STROM, SRE_KRAEFTE, SRQ1_MAGNETFELD, SRQ2_ABITUR, SR8_FLAECHE, SRQ1_EBENEN, SRQ1_SCHWINGUNGEN, SRE_STOESSE, SR10_ENERGIE];
+/* ---- Klasse 7 Mathematik: Prozent- und Zinsrechnung ----
+   Bereiche in Unterrichtsreihenfolge (Prozentrechnung, Grundformel,
+   Zinsrechnung), vorgewaehlt die ersten drei. Ohne Wachstumsfaktor. */
+function srPz(x){ return srE(x, "%"); }
+function srEu(x){ return (Math.abs(x % 1) > 1e-9 ? x.toFixed(2).replace(".", ",") : srD(x)) + " €"; }
+function srP7(x){ return '<span class="m"><i>p</i> % = ' + srPz(x) + "</span>"; }
+function srIn(u){ return u === "€" ? srEu : function(x){ return srE(x, u); }; }
+var SR7_BRUECHE = [[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 10], [3, 10], [7, 10], [9, 10], [1, 20], [3, 20], [7, 20], [9, 20],
+  [1, 25], [2, 25], [4, 25], [7, 25], [1, 50], [3, 50], [1, 8], [3, 8], [5, 8], [6, 5], [3, 2], [5, 4], [7, 4]];
+var srAnteil7 = srRang(function(t){
+  var art = srZufall(0, 2), b, z, n, r, d, p;
+  if(art === 0){
+    b = srAus(SR7_BRUECHE); z = b[0]; n = b[1]; r = 100 * z / n;
+    return srWerte(t, { auftrag:"Wie viel Prozent?", q:srBr(z, n), r:r, st:1, text:srPz, s:"Auf Hundertstel bringen: " + srBr(z, n) + " = " + srD(r) + " %.", falsch:[
+      [+(String(z) + String(n)), "Nicht die Ziffern ablesen, sondern auf Hundertstel bringen."], [100 - r, "Das ist der Rest bis zum Ganzen."],
+      [r / 10, "Das Komma steht falsch."], [r * 10, "Das Komma steht falsch."], [100 / n, "Das ist erst " + srBr(1, n) + "."], [z + n], [n - z], [z * n]] });
+  }
+  d = srAus([0.05, 0.08, 0.12, 0.15, 0.3, 0.35, 0.45, 0.6, 0.75, 0.04, 0.9, 1.2, 1.5, 0.025, 0.125, 2]); p = Math.round(d * 1000) / 10;
+  if(art === 1) return srWerte(t, { auftrag:"Wie viel Prozent?", q:srD(d), r:p, st:1, text:srPz, s:"Komma zwei Stellen nach rechts: " + srD(d) + " = " + srD(p) + " %.", falsch:[
+    [p / 10, "Mal 100, nicht mal 10."], [p * 10, "Mal 100, nicht mal 1000."], [d, "Das Komma muss zwei Stellen nach rechts."], [100 - p, "Das ist der Rest bis zum Ganzen."], [p + 10], [p * 2]] });
+  return srWerte(t, { auftrag:"Welche Dezimalzahl?", q:srPz(p), r:d, st:3, s:srD(p) + " % = " + srD(p) + " : 100 = " + srD(d) + ".", falsch:[
+    [d / 10, "Durch 100, nicht durch 1000."], [d * 10, "Durch 100, nicht durch 10."], [p, "Das Prozentzeichen heißt: durch 100."], [1 - d, "Das ist der Rest bis zum Ganzen."]] });
+});
+
+/* Saetze mit Grundwert, Prozentwert, Prozentsatz: [Satz, G, W, p, 100 in derselben Einheit, t] */
+var SR7_GWP = [
+  ["Von 40 Äpfeln sind 6 faul, das sind 15 %.", "40 Äpfel", "6 Äpfel", 15, "100 Äpfel", 1],
+  ["In einer Klasse mit 25 Kindern haben 5 im Mai Geburtstag, das sind 20 %.", "25 Kinder", "5 Kinder", 20, "100 Kinder", 1],
+  ["Von 600 Zuschauern kommen 240 aus der Stadt, das sind 40 %.", "600 Zuschauer", "240 Zuschauer", 40, "100 Zuschauer", 1],
+  ["35 % der 200 Lose sind Gewinne, also 70 Lose.", "200 Lose", "70 Lose", 35, "100 Lose", 2],
+  ["Ein Saft enthält 12 % Zucker. In 500 g Saft sind das 60 g.", "500 g", "60 g", 12, "100 g", 2],
+  ["Lena hat 48 € gespart. 75 % davon, also 36 €, gibt sie für ein Spiel aus.", "48 €", "36 €", 75, "100 €", 2],
+  ["16 Mitglieder eines Vereins spielen Tischtennis. Das sind 8 % aller 200 Mitglieder.", "200 Mitglieder", "16 Mitglieder", 8, "100 Mitglieder", 3],
+  ["Mit 30 % Rabatt spart Tim beim Kauf einer Jacke für 40 € genau 12 €.", "40 €", "12 €", 30, "100 €", 3]
+];
+var SRT_GWP = [];
+SR7_GWP.forEach(function(x){
+  var p = srPz(x[3]), s = "Grundwert " + x[1] + " (das Ganze), Prozentwert " + x[2] + " (der Teil), Prozentsatz " + p + ".";
+  SRT_GWP.push({ t:x[5], auftrag:"Was ist der Grundwert?", q:x[0], a:[x[1], x[2], p, x[4]], s:s,
+    w:["", "Das ist der Teil, nicht das Ganze.", "Das ist der Prozentsatz.", "Der Grundwert ist nicht immer 100."] });
+  SRT_GWP.push({ t:x[5], auftrag:"Was ist der Prozentwert?", q:x[0], a:[x[2], x[1], p, srPz(100)], s:s,
+    w:["", "Das ist das Ganze, nicht der Teil.", "Das ist der Prozentsatz.", "100 % gehören zum Grundwert."] });
+  SRT_GWP.push({ t:x[5], auftrag:"Was ist der Prozentsatz?", q:x[0], a:[p, srPz(parseInt(x[2], 10)), x[1], x[2]], s:s,
+    w:["", "Der Prozentwert ist keine Prozentangabe.", "Das ist der Grundwert.", "Das ist der Prozentwert."] });
+});
+
+var SR7_EINHEIT = ["€", "€", "kg", "m", "g"];
+var srWert7 = srRang(function(t){
+  var p = srAus([1, 2, 4, 5, 10, 20, 25, 50, 75, 15, 30, 40, 60, 12, 35, 120, 150]), G = srAus([20, 40, 50, 60, 80, 120, 150, 200, 240, 300, 400, 500, 600, 800, 1200]),
+    W = p * G / 100, u = srAus(SR7_EINHEIT);
+  if(W % 1 || W === p) return null;
+  return srWerte(t, { auftrag:"Berechne den Prozentwert", q:srPz(p) + " von " + srIn(u)(G), r:W, st:1, text:srIn(u),
+    s:srD(p / 100) + " · " + srD(G) + " = " + srD(W), falsch:[
+      [W * 10, "Das Komma steht falsch."], [W / 10, "Das Komma steht falsch."], [G - W, "Das ist der Rest, also " + srD(100 - p) + " %."], [G - p, "Prozent nicht einfach abziehen."],
+      [G / p, "Nicht durch die Prozentzahl teilen."], [G + p, "Prozent nicht einfach addieren."], [2 * W], [W / 2]] });
+});
+var srSatz7 = srRang(function(t){
+  var p = srAus([4, 5, 10, 12, 15, 20, 25, 30, 35, 40, 50, 60, 75, 80, 120, 125, 150]), G = srAus([20, 25, 40, 50, 60, 80, 120, 200, 300, 400, 500]), W = p * G / 100, u = srAus(SR7_EINHEIT);
+  if(W % 1 || W === p) return null;
+  return srWerte(t, { auftrag:"Wie viel Prozent?", q:srIn(u)(W) + " von " + srIn(u)(G), r:p, st:1, text:srPz,
+    s:"Teil durch Ganzes: " + srD(W) + " : " + srD(G) + " = " + srD(p / 100) + " = " + srD(p) + " %", falsch:[
+      [100 * G / W, "Ganzes durch Teil ist falsch herum."], [100 - p, "Das ist der Anteil des Rests."], [W, "Die Zahl des Prozentwerts ist kein Prozentsatz."],
+      [G - W, "Teilen, nicht abziehen."], [p / 10, "Das Komma steht falsch."], [p * 10, "Das Komma steht falsch."]] });
+});
+var srGrund7 = srRang(function(t){
+  var p = srAus([2, 4, 5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 80, 120]), G = srAus([20, 40, 50, 60, 80, 120, 150, 200, 240, 300, 400, 600, 800]), W = p * G / 100, u = srAus(SR7_EINHEIT);
+  if(W % 1 || W === p || W === G) return null;
+  return srWerte(t, { auftrag:"Wie groß ist der Grundwert?", q:srPz(p) + " ≙ " + srIn(u)(W), r:G, st:1, text:srIn(u),
+    s:srD(W) + " : " + srD(p / 100) + " = " + srD(G) + ", also 100 % ≙ " + srIn(u)(G), falsch:[
+      [W * p / 100, srIn(u)(W) + " ist schon der Teil, nicht das Ganze."], [W + p, "Prozent und Größe nicht addieren."], [W + 100 - p, "Prozent und Größe nicht addieren."],
+      [W * p, "Durch " + srD(p / 100) + " teilen, nicht mit " + p + " malnehmen."], [G * 10, "Das Komma steht falsch."], [G / 10, "Das Komma steht falsch."], [2 * G], [G / 2]] });
+});
+var srPreis7 = srRang(function(t){
+  var art = srZufall(0, 3), A = srAus([20, 30, 40, 50, 60, 80, 120, 150, 200, 250]), p = srAus([5, 10, 15, 20, 25, 30, 40, 50, 75]), d = A * p / 100, N;
+  if(art === 0) return srWerte(t, { auftrag:"Neuer Preis nach Rabatt", q:srEu(A) + ", " + srPz(p) + " Rabatt", r:A - d, st:2, text:srEu,
+    s:"100 % − " + p + " % = " + (100 - p) + " %, also " + srD((100 - p) / 100) + " · " + A + " = " + srD(A - d), falsch:[
+      [d, "Das ist der Rabatt, nicht der neue Preis."], [A - p, "Prozent nicht als Euro abziehen."], [A + d, "Das wäre teurer, nicht billiger."], [A - d / 10, "Das Komma steht falsch."]] });
+  if(art === 1) return srWerte(t, { auftrag:"Neuer Preis nach Preiserhöhung", q:srEu(A) + ", " + srPz(p) + " teurer", r:A + d, st:2, text:srEu,
+    s:"100 % + " + p + " % = " + (100 + p) + " %, also " + srD((100 + p) / 100) + " · " + A + " = " + srD(A + d), falsch:[
+      [d, "Das ist nur die Erhöhung."], [A + p, "Prozent nicht als Euro addieren."], [A - d, "Das wäre billiger, nicht teurer."], [A + d / 10, "Das Komma steht falsch."]] });
+  N = A - d;
+  if(art === 2) return srWerte(t, { auftrag:"Alter Preis vor dem Rabatt", q:"nach " + srPz(p) + " Rabatt " + srEu(N), r:A, st:2, text:srEu,
+    s:srEu(N) + " ≙ " + (100 - p) + " %, also 100 % ≙ " + srEu(A), falsch:[
+      [N + N * p / 100, "Der Rabatt wurde vom alten Preis berechnet, nicht vom neuen."], [N + p, "Prozent nicht als Euro addieren."], [N - N * p / 100, "Rückwärts rechnen, nicht noch einmal Rabatt."]] });
+  N = srAus([A - d, A + d]);
+  return srWerte(t, { auftrag:"Um wie viel Prozent " + (N > A ? "steigt" : "sinkt") + " der Preis?", q:srEu(A) + " → " + srEu(N), r:p, st:1, text:srPz,
+    s:"Grundwert ist der alte Preis: " + srD(d) + " : " + A + " = " + srD(p / 100) + " = " + p + " %", falsch:[
+      [100 * d / N, "Grundwert ist der alte Preis, nicht der neue."], [d, "Das sind Euro, keine Prozent."], [100 * N / A, "Das ist der neue Preis in Prozent des alten."]] });
+});
+var srZins7 = srRang(function(t){
+  var art = srZufall(0, 3), K = srAus([200, 300, 400, 500, 600, 800, 1000, 1200, 1500, 2000, 2500, 3000]), p = srAus([0.5, 1, 1.5, 2, 2.5, 3, 4, 5]), Z = K * p / 100;
+  if(Z * 100 % 1) return null;
+  if(art === 0) return srWerte(t, { auftrag:"Jahreszinsen", q:srG("K", srEu(K)) + srGes(srP7(p)), r:Z, st:2, text:srEu,
+    s:"Z = " + srD(p / 100) + " · " + srD(K) + " = " + srD(Z), falsch:[
+      [K * p, "Mit " + srD(p) + " statt mit " + srD(p / 100) + " malgenommen."], [K + Z, "Das ist das Guthaben nach einem Jahr."], [Z * 10, "Das Komma steht falsch."], [Z / 10, "Das Komma steht falsch."]] });
+  if(art === 1) return srWerte(t, { auftrag:"Kapital", q:srG("Z", srEu(Z)) + srGes(srP7(p)), r:K, st:2, text:srEu,
+    s:"K = " + srD(Z) + " : " + srD(p / 100) + " = " + srD(K), falsch:[
+      [Z * p / 100, "Die Zinsen sind schon der Prozentwert."], [Z * p, "Durch " + srD(p / 100) + " teilen."], [K * 10, "Das Komma steht falsch."], [K / 10, "Das Komma steht falsch."], [K + Z]] });
+  if(art === 2) return srWerte(t, { auftrag:"Zinssatz", q:srG("K", srEu(K)) + srGes(srG("Z", srEu(Z))), r:p, st:1, text:srPz,
+    s:"p % = " + srD(Z) + " : " + srD(K) + " = " + srD(p / 100) + " = " + srD(p) + " %", falsch:[
+      [Z, "Euro sind keine Prozent."], [p * 10, "Das Komma steht falsch."], [p / 10, "Das Komma steht falsch."], [100 * K / Z, "Kapital durch Zinsen ist falsch herum."]] });
+  return srWerte(t, { auftrag:"Guthaben nach einem Jahr", q:srG("K", srEu(K)) + srGes(srP7(p)), r:K + Z, st:2, text:srEu,
+    s:"Zinsen " + srEu(Z) + ", Guthaben " + srD(K) + " + " + srD(Z) + " = " + srD(K + Z), falsch:[
+      [Z, "Das sind nur die Zinsen."], [K + p, "Prozent nicht als Euro addieren."], [K + 10 * Z, "Das Komma steht falsch."], [K - Z, "Zinsen kommen dazu."]] });
+});
+var SR7_PROZENT = {
+  kurz:"prozent7", fach:"Mathematik", stufe:"7", titel:"Prozent- und Zinsrechnung",
+  unter:"Bruch, Dezimalzahl und Prozent, Grundwert, Prozentwert, Prozentsatz, Rabatt und Zinsen im Kopf", standard:7,
+  bereiche:[
+    {name:"Bruch, Dezimalzahl, Prozent", neu:srAnteil7},
+    {name:"Grundwert, Prozentwert, Prozentsatz erkennen", fragen:SRT_GWP},
+    {name:"Prozentwert", neu:srWert7},
+    {name:"Prozentsatz", neu:srSatz7},
+    {name:"Grundwert", neu:srGrund7},
+    {name:"Rabatt und Preiserhöhung", neu:srPreis7},
+    {name:"Zinsen", neu:srZins7}
+  ]
+};
+
+/* ---- Klasse 10 Mathematik: Aehnlichkeit und Trigonometrie ----
+   Bereiche in Unterrichtsreihenfolge. Vorgewaehlt sind zentrische
+   Streckung, Aehnlichkeit und Strahlensaetze; die Trigonometrie kommt
+   ab Februar dazu. Ohne Taschenrechner: Seitenverhaeltnisse sind gegeben. */
+function srStr(s, wert){ return '<span class="m"><span class="ol">' + s.replace(/([A-Za-z])/g, "<i>$1</i>") + "</span> = " + srE(wert, "cm") + "</span>"; }
+function srOl(s){ return '<span class="m"><span class="ol">' + s.replace(/([A-Za-z])/g, "<i>$1</i>") + "</span></span>"; }
+function srK(x){ return eM("k = " + srD(x)); }
+function srTr(s){ return srM(s).replace(/(?:<i>[a-z]<\/i>){3,6}/g, function(m){ var w = m.replace(/<\/?i>/g, ""); return /^(arc)?(sin|cos|tan)$/.test(w) ? w : m; }); }
+function srLb(z, n){ return '<span class="m">' + f("<i>" + z + "</i>", "<i>" + n + "</i>") + "</span>"; }
+var srStreck10 = srRang(function(t){
+  var art = srZufall(0, 2), a = srAus([2, 3, 4, 5, 6, 8, 10, 12]), k = srAus([0.5, 1.5, 2, 2.5, 3, 4, 0.25, 1.25]), b = a * k;
+  if(b * 10 % 1 || b === a) return null;
+  if(art === 0) return srWerte(t, { auftrag:"Streckfaktor bestimmen", q:srStr("SP", a) + srGes(srStr("SP′", b)), r:k, st:2, text:srK,
+    s:srD(b) + " : " + srD(a) + " = " + srD(k), falsch:[[a / b, "Bildstrecke durch Urstrecke, nicht umgekehrt."], [b - a, "Teilen, nicht abziehen."], [a * b, "Teilen, nicht malnehmen."], [2 * k], [k / 2], [k + 1]] });
+  if(art === 1) return srWerte(t, { auftrag:"Wie lang ist die Bildstrecke?", q:"Strecke " + srCm(a) + srGes(srK(k)), r:b, st:2, text:srCm,
+    s:srD(a) + " · " + srD(k) + " = " + srD(b), falsch:[[a + k, "Mit " + eM("k") + " malnehmen, nicht addieren."], [a / k, "Malnehmen, nicht teilen."], [b * k, "Nur einmal mit " + eM("k") + " malnehmen."], [b + 1], [b - 1], [2 * b]] });
+  return srWerte(t, { auftrag:"Wie lang war die Strecke vorher?", q:"Bildstrecke " + srCm(b) + srGes(srK(k)), r:a, st:2, text:srCm,
+    s:srD(b) + " : " + srD(k) + " = " + srD(a), falsch:[[b * k, "Rückwärts: durch " + eM("k") + " teilen."], [b - k, "Durch " + eM("k") + " teilen, nicht abziehen."], [b + k, "Durch " + eM("k") + " teilen."], [a + 1], [a - 1], [2 * a]] });
+});
+var srAehn10 = srRang(function(t){
+  var a = srZufall(2, 8), b = srZufall(2, 9), k = srAus([1.5, 2, 2.5, 3, 4, 0.5]), A = srAus([2, 3, 4, 5, 6, 8, 10]);
+  if(a === b || a * k * 10 % 1 || b * k * 10 % 1) return null;
+  if(Math.random() < 0.7) return srWerte(t, { auftrag:"Die Dreiecke sind ähnlich", q:eM("a") + " = " + srCm(a) + ", " + eM("b") + " = " + srCm(b) + srGes(eM("a′") + " = " + srCm(a * k) + ", " + eM("b′") + " = ?"),
+    r:b * k, st:2, text:srCm, s:"Faktor " + srD(a * k) + " : " + a + " = " + srD(k) + ", also " + b + " · " + srD(k) + " = " + srD(b * k),
+    falsch:[[b + a * k - a, "Ähnlich heißt: mit demselben Faktor malnehmen, nicht dieselbe Länge addieren."], [b / k, "Der Faktor ist falsch herum."], [a * k * b / a / k / k, "Der Faktor ist falsch herum."], [b * k * k, "Nur einmal mit dem Faktor malnehmen."], [b * k + 1], [b * k - 1]] });
+  if(k === 0.5) return null;
+  return srWerte(t, { auftrag:"Flächeninhalt der gestreckten Figur", q:eM("A") + " = " + srE(A, "cm²") + srGes(srK(k)), r:A * k * k, st:2, text:function(x){ return srE(x, "cm²"); },
+    s:srD(A) + " · " + srD(k) + "² = " + srD(A * k * k), falsch:[[A * k, "Der Flächeninhalt wächst mit " + eM("k") + "², nicht mit " + eM("k") + "."], [A * 2 * k, "Nicht mit 2 · " + eM("k") + ", sondern mit " + eM("k") + "²."], [A + k * k, "Malnehmen, nicht addieren."], [A * k * k * k, eM("k") + "³ gehört zum Volumen."]] });
+});
+/* V-Figur ohne Zahlen: S links, A und A′ unten, B und B′ oben */
+var SR_VFIG = '<svg class="sr-bild sr-kurve" viewBox="0 0 132 72" aria-hidden="true"><path d="M6 62H128M6 62L110 0" stroke="currentColor" stroke-width="2" fill="none"/>' +
+  '<path d="M68.4 62L57.6 30.8M110 62L92 10" stroke="var(--mathe)" stroke-width="2.6" fill="none"/><g fill="currentColor" font-family="Source Sans 3, system-ui, sans-serif" font-size="12" font-weight="600" font-style="italic">' +
+  '<text x="1" y="58">S</text><text x="64" y="72">A</text><text x="104" y="72">A′</text><text x="47" y="30">B</text><text x="80" y="10">B′</text></g></svg>';
+var srStrahl10 = srRang(function(t){
+  var art = srZufall(0, 3), a = srAus([2, 3, 4, 5, 6, 8]), k = srAus([1.5, 2, 2.5, 3, 4]), a2 = a * k, d = a2 - a, b = srZufall(2, 10), b2 = b * k, q, r, fa, s;
+  if(a2 % 1 || b2 * 10 % 1) return null;
+  if(art === 0){ q = srStr("SA", a) + ", " + srStr("SA′", a2) + ", " + srStr("SB", b); r = b2;
+    s = "1. Strahlensatz: " + b + " · " + srD(a2) + " : " + a + " = " + srD(r); fa = [[b + d, "Verhältnis, nicht Differenz."], [b * a / a2, "Das Verhältnis ist falsch herum."], [b * d / a, "Das ist " + srOl("BB′") + ", nicht " + srOl("SB′") + "."]]; }
+  else if(art === 1){ q = srStr("SA", a) + ", " + srStr("AA′", d) + ", " + srStr("AB", b); r = b2;
+    s = "2. Strahlensatz mit " + srOl("SA′") + " = " + srD(a2) + ": " + b + " · " + srD(a2) + " : " + a + " = " + srD(r); fa = [[b * d / a, "Beim 2. Strahlensatz " + srOl("SA′") + " nehmen, nicht " + srOl("AA′") + "."], [b + d, "Verhältnis, nicht Summe."], [b * a / a2, "Das Verhältnis ist falsch herum."]]; }
+  else if(art === 2){ q = srStr("SA", a) + ", " + srStr("AA′", d) + ", " + srStr("SB", b); r = b * d / a;
+    s = "1. Strahlensatz für Abschnitte: " + b + " · " + srD(d) + " : " + a + " = " + srD(r); fa = [[b2, "Das ist " + srOl("SB′") + ", gesucht ist " + srOl("BB′") + "."], [b * a / d, "Das Verhältnis ist falsch herum."], [b + d - a, "Verhältnis, nicht Differenz."]]; }
+  else { q = srStr("SA", a) + ", " + srStr("SA′", a2) + ", " + srStr("A′B′", b2); r = b;
+    s = "2. Strahlensatz: " + srD(b2) + " · " + a + " : " + srD(a2) + " = " + srD(r); fa = [[b2 * k, "Das Verhältnis ist falsch herum."], [b2 - d, "Verhältnis, nicht Differenz."], [b2 * d / a2, "Gebraucht wird " + srOl("SA") + ", nicht " + srOl("AA′") + "."]]; }
+  return srWerte(t, { auftrag:"Gesucht: " + srOl(["SB′", "A′B′", "BB′", "AB"][art]) + " (" + srM("AB") + " ∥ " + srM("A′B′") + ")", q:q + SR_VFIG, r:r, st:2, text:srCm, s:s,
+    falsch:fa.concat([[r + 1], [r - 1], [2 * r], [r / 2]]) });
+});
+
+/* Rechtwinklige Dreiecke in drei Lagen: Ecken [x, y, Name], Ecke 0 traegt alpha, Ecke 1 den rechten Winkel.
+   Seiten heissen wie die gegenueberliegende Ecke, klein geschrieben. */
+var SR_RW = [
+  {e:[[8, 64, "A"], [112, 64, "C"], [112, 8, "B"]], rw:"M112 52H100V64", bo:"M30 64A22 22 0 0 0 27.4 53.6", t:1},
+  {e:[[8, 64, "P"], [40.6, 10, "Q"], [130, 64, "R"]], rw:"M35.4 18.6L44 23.7L49.2 15.2", bo:"M30 64A22 22 0 0 0 19.4 45.2", t:2},
+  {e:[[10, 8, "K"], [10, 64, "M"], [122, 64, "L"]], rw:"M10 52H22V64", bo:"M10 30A22 22 0 0 0 29.7 17.8", t:3}
+];
+function srRwBild(d){
+  var p = d.e, s = '<path d="M' + p[0][0] + " " + p[0][1] + "L" + p[1][0] + " " + p[1][1] + "L" + p[2][0] + " " + p[2][1] + 'Z" fill="none" stroke="currentColor" stroke-width="2"/>' +
+    '<path d="' + d.rw + '" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="' + d.bo + '" fill="none" stroke="var(--mathe)" stroke-width="2"/>', i, j, mx, my;
+  for(i = 0; i < 3; i++){
+    s += '<text x="' + (p[i][0] + (p[i][0] < 60 ? -7 : 5)) + '" y="' + (p[i][1] + (p[i][1] > 40 ? 9 : -1)) + '">' + p[i][2] + "</text>";
+    j = [[1, 2], [0, 2], [0, 1]][i];
+    mx = (p[j[0]][0] + p[j[1]][0]) / 2; my = (p[j[0]][1] + p[j[1]][1]) / 2;
+    s += '<text x="' + (mx + (mx < 66 ? -9 : 4)) + '" y="' + (my + (my > 50 ? 11 : -2)) + '" fill="var(--mathe)">' + p[i][2].toLowerCase() + "</text>";
+  }
+  return '<svg class="sr-bild sr-kurve" viewBox="-12 -6 162 84" aria-hidden="true"><g font-family="Source Sans 3, system-ui, sans-serif" font-size="13" font-weight="600" font-style="italic" fill="currentColor">' + s +
+    '<text x="' + (p[0][0] + (p[0][1] > 40 ? 22 : 4)) + '" y="' + (p[0][1] + (p[0][1] > 40 ? -4 : 30)) + '" fill="var(--mathe)">α</text></g></svg>';
+}
+var SRT_VERH = [];
+SR_RW.forEach(function(d){
+  var n = d.e.map(function(x){ return x[2].toLowerCase(); }), gk = n[0], hy = n[1], ak = n[2], b = srRwBild(d);
+  SRT_VERH.push({ t:d.t, auftrag:"Seitenverhältnis", q:srTr("sin(α) = ?") + b, a:[srLb(gk, hy), srLb(ak, hy), srLb(gk, ak), srLb(hy, gk)], s:"Gegenkathete durch Hypotenuse",
+    w:["", "Das ist der Kosinus.", "Das ist der Tangens.", "Das ist der Kehrwert."] });
+  SRT_VERH.push({ t:d.t, auftrag:"Seitenverhältnis", q:srTr("cos(α) = ?") + b, a:[srLb(ak, hy), srLb(gk, hy), srLb(ak, gk), srLb(hy, ak)], s:"Ankathete durch Hypotenuse",
+    w:["", "Das ist der Sinus.", "Ankathete durch Gegenkathete ist kein Kosinus.", "Das ist der Kehrwert."] });
+  SRT_VERH.push({ t:d.t, auftrag:"Seitenverhältnis", q:srTr("tan(α) = ?") + b, a:[srLb(gk, ak), srLb(ak, gk), srLb(gk, hy), srLb(ak, hy)], s:"Gegenkathete durch Ankathete",
+    w:["", "Das ist der Kehrwert.", "Das ist der Sinus.", "Das ist der Kosinus."] });
+});
+
+var srSeite10 = srRang(function(t){
+  var art = srZufall(0, 5), v = srAus(art % 3 === 2 ? [0.25, 0.5, 0.75, 1.5, 2, 2.5, 3, 4] : [0.2, 0.25, 0.4, 0.5, 0.6, 0.75, 0.8]), x = srZufall(2, 20),
+    fn = ["sin", "cos", "tan"][art % 3], gg = ["Hypotenuse", "Hypotenuse", "Ankathete", "Gegenkathete", "Ankathete", "Gegenkathete"][art],
+    ges = ["Gegenkathete", "Ankathete", "Gegenkathete", "Hypotenuse", "Hypotenuse", "Ankathete"][art], mal = art < 3, r = mal ? x * v : x / v;
+  if(r * 10 % 1 || r === x) return null;
+  return srWerte(t, { auftrag:ges + " von " + srM("α") + " gesucht", q:gg + " " + srCm(x) + srGes(srTr(fn + "(α) = " + srD(v))), r:r, st:1, text:srCm,
+    s:srTr(fn + "(α)") + " = " + ["Gegenkathete : Hypotenuse", "Ankathete : Hypotenuse", "Gegenkathete : Ankathete"][art % 3] + ", also " + srD(x) + (mal ? " · " : " : ") + srD(v) + " = " + srD(r),
+    falsch:[[mal ? x / v : x * v, mal ? "Malnehmen, nicht teilen." : "Teilen, nicht malnehmen."], [x + v, "Nicht addieren."], [x - v, "Nicht abziehen."], [r * 10, "Das Komma steht falsch."], [r / 10, "Das Komma steht falsch."], [2 * r], [r / 2]] });
+});
+
+/* Winkel aus zwei Seiten: [bekannt 1, bekannt 2, Funktion, Zaehler, Nenner, t] */
+var SR10_WINKEL = [
+  ["Gegenkathete 3 cm", "Hypotenuse 5 cm", "arcsin", 3, 5, 1], ["Gegenkathete 2 cm", "Hypotenuse 7 cm", "arcsin", 2, 7, 1],
+  ["Ankathete 4 cm", "Hypotenuse 9 cm", "arccos", 4, 9, 2], ["Ankathete 5 cm", "Hypotenuse 13 cm", "arccos", 5, 13, 2],
+  ["Gegenkathete 6 cm", "Ankathete 11 cm", "arctan", 6, 11, 2], ["Gegenkathete 8 cm", "Ankathete 3 cm", "arctan", 8, 3, 2],
+  ["Hypotenuse 10 cm", "Gegenkathete 7 cm", "arcsin", 7, 10, 3], ["Hypotenuse 6 cm", "Ankathete 1 cm", "arccos", 1, 6, 3],
+  ["Ankathete 9 cm", "Gegenkathete 4 cm", "arctan", 4, 9, 3]
+];
+var SRT_WINKEL = SR10_WINKEL.map(function(x){
+  var andere = ["arcsin", "arccos", "arctan"].filter(function(g){ return g !== x[2]; });
+  function a(fn, z, n){ return srTr("α = " + fn + "(" + z + " : " + n + ")"); }
+  return { t:x[5], auftrag:"Welcher Ansatz für " + srM("α") + "?", q:x[0] + srGes(x[1]), a:[a(x[2], x[3], x[4]), a(andere[0], x[3], x[4]), a(andere[1], x[3], x[4]), a(x[2], x[4], x[3])],
+    s:{ arcsin:"Gegenkathete und Hypotenuse: Sinus", arccos:"Ankathete und Hypotenuse: Kosinus", arctan:"Gegenkathete und Ankathete: Tangens" }[x[2]] + ", dann " + x[2],
+    w:["", "Welche Seiten sind bekannt?", "Welche Seiten sind bekannt?", "Der Bruch ist falsch herum."] };
+});
+
+/* Welcher Satz hilft? [Lage, gegeben, gesucht, Antworten mit der richtigen zuerst, t] */
+var SR10_SATZ = ["Sinussatz", "Kosinussatz", "Satz des Pythagoras", "Innenwinkelsumme", "Sinus, Kosinus, Tangens", "Strahlensatz"];
+var SRT_SATZ = [
+  ["kein rechter Winkel", "a, b, γ", "c", [1, 0, 2, 3], 2],
+  ["kein rechter Winkel", "a, b, c", "α", [1, 0, 3, 4], 3],
+  ["kein rechter Winkel", "a, α, β", "b", [0, 1, 2, 4], 2],
+  ["kein rechter Winkel", "a, b, α", "β", [0, 2, 3, 4], 3],
+  ["kein rechter Winkel", "b, c, α", "a", [1, 0, 2, 4], 2],
+  ["rechter Winkel bei C", "a, b", "c", [2, 0, 3, 5], 1],
+  ["rechter Winkel bei C", "c, a", "b", [2, 0, 3, 5], 1],
+  ["rechter Winkel bei C", "c, α", "a", [4, 2, 1, 3], 1],
+  ["rechter Winkel bei C", "a, b", "α", [4, 0, 2, 3], 2],
+  ["beliebiges Dreieck", "α, β", "γ", [3, 0, 1, 2], 1]
+].map(function(x){
+  var tipp = ["Der Sinussatz braucht eine Seite mit ihrem Gegenwinkel.", "Der Kosinussatz braucht zwei Seiten und den Winkel dazwischen oder alle drei Seiten.",
+    "Pythagoras gilt nur im rechtwinkligen Dreieck und liefert nur Seiten.", "Die Winkelsumme hilft nur, wenn zwei Winkel bekannt sind.",
+    "Sinus, Kosinus und Tangens gelten nur im rechtwinkligen Dreieck.", "Für Strahlensätze braucht man Parallelen."];
+  return { t:x[4], auftrag:"Welcher Satz hilft?", q:x[0] + srGes("gegeben: " + srM(x[1])) + srGes("gesucht: " + srM(x[2])),
+    a:x[3].map(function(i){ return SR10_SATZ[i]; }), w:[""].concat(x[3].slice(1).map(function(i){ return tipp[i]; })),
+    s:SR10_SATZ[x[3][0]] + ": " + tipp[x[3][0]] };
+});
+
+var SR10_AEHNLICH = {
+  kurz:"aehnlich10", fach:"Mathematik", stufe:"10", titel:"Ähnlichkeit und Trigonometrie",
+  unter:"Zentrische Streckung, Ähnlichkeit, Strahlensätze, dazu ab Februar Seitenverhältnisse, Ansätze und Sätze im Dreieck", standard:7,
+  bereiche:[
+    {name:"Zentrische Streckung", neu:srStreck10},
+    {name:"Ähnlichkeit", neu:srAehn10},
+    {name:"Strahlensätze", neu:srStrahl10},
+    {name:"Sinus, Kosinus, Tangens als Seitenverhältnis", fragen:SRT_VERH},
+    {name:"Seitenlänge bestimmen", neu:srSeite10},
+    {name:"Winkelgröße: Ansatz wählen", fragen:SRT_WINKEL},
+    {name:"Sinussatz, Kosinussatz oder …?", fragen:SRT_SATZ}
+  ]
+};
+
+var SR_SAETZE = [SRE_ABLEITEN, SR7_FUNKTIONEN, SR8_TERME, SR10_EXPONENTIAL, SRQ1_VEKTOREN, SR10_STROM, SRE_KRAEFTE, SRQ1_MAGNETFELD, SRQ2_ABITUR, SR8_FLAECHE, SRQ1_EBENEN, SRQ1_SCHWINGUNGEN, SRE_STOESSE, SR10_ENERGIE, SR7_PROZENT, SR10_AEHNLICH];
 
 
 /* -----------------------------------------------------------------------
