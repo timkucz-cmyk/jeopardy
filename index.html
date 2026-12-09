@@ -30956,10 +30956,17 @@ function srHashStart(){
    Niederlage 0. Wer zuerst ptstate.k Siege hat, gewinnt das Turnier.
    Ohne Server, alles laeuft ueber QR-Codes von Tablet zu Tablet:
      Pass      SRT1|P|tid|id|siege|name|gesehen
-     Ergebnis  SRT1|E|tid|an|vorher|nachher|mid|gefragt|von
-   Wer den Pass der anderen Person scannt, spielt auf seinem Tablet
-   (Seite 0 = Besitzer, Seite 1 = Gast). Danach scannt der Gast den
-   Ergebnis-Code. gesehen/gefragt: Bitfeld der festen Fragen, gezaehlt
+     Partie    SRT1|S|tid|an|siege|mid|vonId|von|gesehen
+     Ergebnis  SRT1|E|tid|an|vorher|nachher|mid|gefragt|von|vonId
+     Quittung  SRT1|Q|tid|an|mid|von
+   Vor und nach der Partie scannen beide (Tim, 09.12.2026), damit kein
+   Tablet eine Partie verpasst: A scannt den Pass von B (A wartet, ptstate.
+   wartet), B scannt den Partie-Code von A und spielt auf seinem Tablet
+   (Seite 0 = B, Seite 1 = A). Danach scannt A den Ergebnis-Code von B
+   (ptstate.offen) und zeigt eine Quittung (ptstate.quittung), die B
+   scannt. Wartet A oder fehlt B die Quittung, ist keine neue Partie
+   moeglich. Ein doppelt gescanntes Ergebnis zeigt die Quittung erneut.
+   gesehen/gefragt: Bitfeld der festen Fragen, gezaehlt
    ueber alle Bereiche des Satzes (darum Bereiche und Fragen nur hinten
    ergaenzen). Frage t (1 bis 3, sonst Bereich t, sonst 2) steigt mit
    den Siegen. Generator-Bereiche zieht das Turnier erst, wenn keine
@@ -31010,7 +31017,7 @@ function ptLaden(){
 }
 function ptLeer(tid, kurz){
   return { tid:tid, kurz:kurz, id:ptZufall(6), name:"", siege:0, gesehen:[], fertig:[], verlauf:[],
-           offen:null, letztes:null, partie:null, sieg:0 };
+           offen:null, letztes:null, partie:null, wartet:null, quittung:null, sieg:0 };
 }
 
 /* ---- Lehrergeraet: Einstellungen und Code ---- */
@@ -31102,26 +31109,42 @@ function ptRender(){
     '<p class="pt-zahl">' + p.siege + ' von ' + p.k + ' Siegen</p>';
   if(p.sieg) h += '<p class="pt-sieg">Turniersieg!</p><p class="pt-auftrag">Zeig das deiner Lehrkraft.</p>';
   if(ptlauf.meldung) h += '<div class="pt-box ' + ptlauf.art + '"><p class="pt-meldung">' + ptlauf.meldung + '</p></div>';
-  if(p.offen){
-    h += '<div class="pt-box warn"><p class="pt-meldung">' + qEsc(p.offen.name) + ': Scanne diesen Code mit deinem Tablet (Knopf „Code scannen“), sonst zählt die Partie für dich nicht.</p>' +
+  if(p.quittung){
+    h += '<div class="pt-box ok"><p class="pt-meldung">' + qEsc(p.quittung.name) + ': Scanne diese Quittung, dann ist die Partie fertig.</p>' +
+      '<div class="pt-qr">' + qrSvg(ptQuittungCode(p.quittung), "Quittung zum Scannen") + '</div>' +
+      '<div class="pt-knoepfe"><button type="button" class="btn btn-primary" data-pt="quittungzu">' + qEsc(p.quittung.name) + ' hat gescannt</button></div></div>';
+  }
+  else if(p.offen){
+    h += '<div class="pt-box warn"><p class="pt-meldung">1. ' + qEsc(p.offen.name) + ' scannt diesen Code. Sonst fehlt die Partie im Pass von ' + qEsc(p.offen.name) + '.</p>' +
       '<div class="pt-qr">' + qrSvg(ptErgebnisCode(p.offen), "Ergebnis zum Scannen") + '</div>' +
-      '<div class="pt-knoepfe"><button type="button" class="btn btn-primary" data-pt="erledigt">' + qEsc(p.offen.name) + ' hat gescannt</button></div></div>';
+      '<p class="pt-meldung">2. Du scannst danach die Quittung von ' + qEsc(p.offen.name) + '.</p>' +
+      '<div class="pt-knoepfe"><button type="button" class="btn btn-primary" data-pt="scan">Quittung scannen</button>' +
+      '<button type="button" class="btn btn-quiet" data-pt="ohnequittung">' + qEsc(p.offen.name) + ' kann nicht scannen</button></div></div>';
+  }
+  else if(p.wartet){
+    h += '<div class="pt-box warn"><p class="pt-meldung">1. ' + qEsc(p.wartet.gast.name) + ' scannt diesen Partie-Code. Gespielt wird auf dem Tablet von ' + qEsc(p.wartet.gast.name) + '.</p>' +
+      '<div class="pt-qr">' + qrSvg(ptPartieCode(p.wartet), "Partie-Code zum Scannen") + '</div>' +
+      '<p class="pt-meldung">2. Nach der Partie scannst du das Ergebnis.</p>' +
+      '<div class="pt-knoepfe"><button type="button" class="btn btn-primary" data-pt="scan">Ergebnis scannen</button>' +
+      '<button type="button" class="btn btn-quiet" data-pt="abbrechen">Partie abbrechen</button></div></div>';
   }
   else if(!p.sieg){
-    h += '<p class="pt-auftrag">Such dir jemanden mit ' + ptSiegText(p.siege) + '. Eine Person scannt den Code der anderen. Gespielt wird auf dem Tablet, das gescannt hat.</p>' +
+    h += '<p class="pt-auftrag">Such dir jemanden mit ' + ptSiegText(p.siege) + '. Eine Person scannt den Pass der anderen, dann scannt die andere den Partie-Code.</p>' +
       '<div class="pt-qr">' + qrSvg(ptPassCode(), "Dein Spielerpass") + '</div>' +
       '<div class="pt-knoepfe"><button type="button" class="btn btn-primary" data-pt="scan">Code scannen</button></div>';
   }
   if(p.verlauf.length) h += '<p class="pt-verlauf">' + p.verlauf.map(function(v){
-    return (v.sieg ? "Sieg" : "Niederlage") + " gegen " + qEsc(v.gegner);
+    return (v.abbruch ? "abgebrochen" : v.sieg ? "Sieg" : "Niederlage") + " gegen " + qEsc(v.gegner);
   }).join(" · ") + '</p>';
-  h += '<div class="pt-knoepfe">' + (p.letztes && !p.offen ? '<button type="button" class="btn btn-quiet" data-pt="letztes">Letztes Ergebnis zeigen</button>' : '') +
+  h += '<div class="pt-knoepfe">' + (p.letztes && !p.offen && !p.wartet && !p.quittung ? '<button type="button" class="btn btn-quiet" data-pt="letztes">Letztes Ergebnis zeigen</button>' : '') +
     '<button type="button" class="btn btn-quiet" data-pt="neu">Neu anmelden</button></div>';
   el("ptInhalt").innerHTML = h;
 }
 
 function ptPassCode(){ return ["SRT1", "P", ptstate.tid, ptstate.id, ptstate.siege, ptstate.name, ptBits(ptstate.gesehen)].join("|"); }
-function ptErgebnisCode(o){ return ["SRT1", "E", ptstate.tid, o.an, o.vorher, o.nachher, o.mid, ptBits(o.gefragt), ptstate.name].join("|"); }
+function ptPartieCode(w){ return ["SRT1", "S", ptstate.tid, w.gast.id, w.gast.siege, w.mid, ptstate.id, ptstate.name, ptBits(ptstate.gesehen)].join("|"); }
+function ptErgebnisCode(o){ return ["SRT1", "E", ptstate.tid, o.an, o.vorher, o.nachher, o.mid, ptBits(o.gefragt), ptstate.name, ptstate.id].join("|"); }
+function ptQuittungCode(q){ return ["SRT1", "Q", ptstate.tid, q.an, q.mid, ptstate.name].join("|"); }
 
 /* ---- Scannen ---- */
 
@@ -31146,41 +31169,88 @@ function ptScanAus(){
 function ptScanStatus(t){ el("ptScanStatus").textContent = t; }
 
 function ptNimm(text){
-  var d = String(text).split("|"), p = ptstate, n, m;
+  var d = String(text).split("|"), p = ptstate, w = p.wartet, n, m;
   function melde(t, art){ ptlauf.meldung = t; ptlauf.art = art; ptScanAus(); ptRender(); }
-  if(d[0] !== "SRT1" || (d[1] !== "P" && d[1] !== "E")){ ptScanStatus("Das ist kein Code aus dem Turnier."); return; }
+  function besetzt(){
+    if(p.offen){ ptScanStatus("Erst die letzte Partie gegen " + p.offen.name + " fertig machen."); return true; }
+    return !!p.sieg;
+  }
+  if(d[0] !== "SRT1" || ["P", "S", "E", "Q"].indexOf(d[1]) < 0){ ptScanStatus("Das ist kein Code aus dem Turnier."); return; }
   if(d[2] !== p.tid){ ptScanStatus("Dieser Code gehört zu einem anderen Turnier. Scannt beide noch einmal den Code der Lehrkraft."); return; }
+
+  /* Pass der anderen Person: Partie anmelden, dieses Tablet wartet dann */
   if(d[1] === "P"){
     n = parseInt(d[4], 10);
     if(d.length < 7 || isNaN(n)) return;
     if(d[3] === p.id){ ptScanStatus("Das ist dein eigener Code. Scanne den Code der anderen Person."); return; }
-    if(p.offen || p.sieg) return;
+    if(w){ ptScanStatus("Du wartest noch auf das Ergebnis gegen " + w.gast.name + ". Scanne das Ergebnis."); return; }
+    if(besetzt()) return;
     if(n !== p.siege){ ptScanStatus(d[5] + " hat " + ptSiege(n) + ", du hast " + ptSiege(p.siege) + ". Ihr dürft nicht gegeneinander spielen."); return; }
     qScanTreffer(); qPiep();
-    ptScanAus();
-    ptPartieStart({ id:d[3], name:d[5], siege:n, gesehen:ptAusBits(d[6]) });
+    p.wartet = { mid:ptZufall(6), gast:{ id:d[3], name:d[5], siege:n } };
+    p.quittung = null;
+    ptSpeichern();
+    melde("", "");
     return;
   }
+
+  /* Partie-Code: auf diesem Tablet wird gespielt */
+  if(d[1] === "S"){
+    n = parseInt(d[4], 10);
+    if(d.length < 9 || isNaN(n)) return;
+    if(d[6] === p.id){ ptScanStatus("Das ist dein eigener Partie-Code. Den scannt die andere Person."); return; }
+    if(d[3] !== p.id){ ptScanStatus("Dieser Partie-Code ist für jemand anderen."); return; }
+    if(w && w.gast.id !== d[6]){ ptScanStatus("Du wartest noch auf das Ergebnis gegen " + w.gast.name + ". Scanne das Ergebnis."); return; }
+    if(besetzt()) return;
+    if(n !== p.siege){ ptScanStatus(d[7] + " hat " + ptSiege(n) + ", du hast " + ptSiege(p.siege) + ". Ihr dürft nicht gegeneinander spielen."); return; }
+    qScanTreffer(); qPiep();
+    p.wartet = null; p.quittung = null;   /* haben sich beide gegenseitig angemeldet, spielt dieses Tablet */
+    ptScanAus();
+    ptPartieStart({ id:d[6], name:d[7], siege:n, gesehen:ptAusBits(d[8]) }, d[5]);
+    return;
+  }
+
+  /* Quittung: die andere Person hat das Ergebnis eingetragen */
+  if(d[1] === "Q"){
+    if(d.length < 6) return;
+    if(d[3] !== p.id){ ptScanStatus("Diese Quittung ist für jemand anderen."); return; }
+    qScanTreffer(); qPiep();
+    if(p.offen && p.offen.mid === d[4]){
+      p.offen = null; ptSpeichern();
+      melde("Fertig. " + qEsc(d[5]) + " hat das Ergebnis eingetragen." + (p.sieg ? "" : " Such dir die nächste Partie."), "ok");
+    }
+    else melde("Diese Partie ist schon fertig.", "");
+    return;
+  }
+
+  /* Ergebnis der Partie auf dem anderen Tablet */
   n = parseInt(d[5], 10); m = parseInt(d[4], 10);
-  if(d.length < 9 || isNaN(n) || isNaN(m)) return;
+  if(d.length < 10 || isNaN(n) || isNaN(m)) return;
   if(d[3] !== p.id){ ptScanStatus("Dieses Ergebnis ist für jemand anderen."); return; }
   qScanTreffer(); qPiep();
-  if(p.fertig.indexOf(d[6]) >= 0){ melde("Dieses Ergebnis ist schon eingetragen.", ""); return; }
+  if(p.fertig.indexOf(d[6]) >= 0){
+    p.quittung = { an:d[9], mid:d[6], name:d[8] }; ptSpeichern();
+    melde("Dieses Ergebnis ist schon eingetragen.", "");
+    return;
+  }
+  if(w && w.mid !== d[6]){ melde("Dieses Ergebnis gehört nicht zur Partie gegen " + qEsc(w.gast.name) + ".", "warn"); return; }
   if(m !== p.siege){ melde("Das Ergebnis passt nicht zu deinem Stand (" + ptSiege(p.siege) + "). Frag deine Lehrkraft.", "warn"); return; }
   p.verlauf.push({ gegner:d[8], sieg:n > m });
   p.siege = n;
   p.gesehen = ptVereinigen(p.gesehen, ptAusBits(d[7]));
   p.fertig.push(d[6]);
+  p.wartet = null;
+  p.quittung = { an:d[9], mid:d[6], name:d[8] };
   if(p.siege >= p.k && !p.sieg) p.sieg = Date.now();
   ptSpeichern();
-  melde(n > m ? "Sieg gegen " + qEsc(d[8]) + " eingetragen." : "Niederlage gegen " + qEsc(d[8]) + " eingetragen. Such dir die nächste Partie.", "ok");
+  melde(n > m ? "Sieg gegen " + qEsc(d[8]) + " eingetragen." : "Niederlage gegen " + qEsc(d[8]) + " eingetragen.", "ok");
 }
 
 /* ---- Partie ---- */
 
-function ptPartieStart(gast){
+function ptPartieStart(gast, mid){
   var p = ptstate;
-  p.partie = { mid:ptZufall(6), gast:gast, gefragt:[] };
+  p.partie = { mid:mid, gast:gast, gefragt:[] };
   ptSpeichern();
   srstate.satz = srIndex(p.kurz); srstate.maske = p.maske; srstate.ziel = p.ziel; srstate.zeit = p.zeit;
   ptNamen();
@@ -31227,10 +31297,11 @@ function ptPartieEnde(){
 }
 
 function ptAbbruch(){
+  var g = ptstate.partie ? ptstate.partie.gast.name : "";
   ptstate.partie = null;
   ptSpeichern();
   srVergessen();
-  ptlauf.meldung = "Partie abgebrochen, sie zählt nicht."; ptlauf.art = "";
+  ptlauf.meldung = "Partie abgebrochen, sie zählt nicht." + (g ? " " + qEsc(g) + " tippt am eigenen Tablet auf „Partie abbrechen“." : ""); ptlauf.art = "";
   ptAnzeigen();
 }
 
@@ -31246,7 +31317,16 @@ el("srPass").addEventListener("click", function(e){
   }
   else if(a === "scan") ptScanAn();
   else if(a === "aus"){ ptScanAus(); ptRender(); }
-  else if(a === "erledigt"){ ptstate.offen = null; ptlauf.meldung = ""; ptSpeichern(); ptRender(); }
+  else if(a === "quittungzu"){ ptstate.quittung = null; ptlauf.meldung = ""; ptSpeichern(); ptRender(); }
+  else if(a === "ohnequittung") askConfirm("Ohne Quittung weiter",
+    "Nur, wenn " + ptstate.offen.name + " das Ergebnis nicht mehr scannen kann. Dann fehlt die Partie im Pass von " + ptstate.offen.name + ".", function(){
+      ptstate.offen = null; ptlauf.meldung = ""; ptSpeichern(); ptRender();
+    }, "Weiter");
+  else if(a === "abbrechen") askConfirm("Partie abbrechen",
+    "Nur, wenn ihr noch nicht gespielt habt. Nach einer Partie scanne das Ergebnis, sonst fehlt sie in deinem Pass.", function(){
+      ptstate.verlauf.push({ gegner:ptstate.wartet.gast.name, abbruch:true });
+      ptstate.wartet = null; ptlauf.meldung = ""; ptSpeichern(); ptRender();
+    }, "Abbrechen");
   else if(a === "letztes"){ ptstate.offen = ptstate.letztes; ptlauf.meldung = ""; ptSpeichern(); ptRender(); }
   else if(a === "neu") askConfirm("Neu anmelden", "Dein Pass mit allen Siegen wird gelöscht. Nur nötig, wenn jemand anderes dieses Tablet übernimmt.", function(){
     var alt = ptstate;
