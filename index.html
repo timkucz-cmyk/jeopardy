@@ -28594,16 +28594,224 @@ function srBruch7(){
   for(k = 0; !a && k < 400; k++) a = srBruchArt(art);
   return a;
 }
+/* Flaches Diagramm fuer Klasse 7: 8 Einheiten nach rechts, 4 Kaestchen nach oben.
+   o.xs, o.ys: Wert je Einheit bzw. Kaestchen; o.xe, o.ye: Einheit an der Achse (bei
+   reinen Zahlen xe "x" und ye ""). o.pfad: Knickpunkte in Einheiten, o.fn: Funktion
+   in Einheiten, o.punkt: markierter Punkt mit Hilfslinien. */
+function srDiag7(o){
+  var s = "", d = "", i, u, v, an = 0;
+  function X(x){ return +(64 + x * 44).toFixed(1); }
+  function Y(y){ return +(62 - y * 14).toFixed(1); }
+  function z(x, y, t, a){ return '<text x="' + x + '" y="' + y + '" text-anchor="' + (a || "middle") + '">' + t + "</text>"; }
+  for(i = 1; i <= 8; i++) s += "M" + X(i) + " " + Y(4) + "V" + Y(0);
+  for(i = 1; i <= 4; i++) s += "M" + X(0) + " " + Y(i) + "H" + X(8);
+  s = '<path d="' + s + '" stroke="currentColor" stroke-opacity=".35" stroke-width=".8"/><path d="M' + X(0) + " " + (Y(4) - 4) + "V" + Y(0) + "H" + (X(8) + 6) + '" stroke="currentColor" stroke-width="1.5" fill="none"/>';
+  if(o.pfad) d = o.pfad.map(function(p, k){ return (k ? "L" : "M") + X(p[0]) + " " + Y(p[1]); }).join("");
+  if(o.fn) for(i = 1; i <= 8 * 48; i++){
+    u = i / 48; v = o.fn(u);
+    if(v > 4.2) continue;
+    d += (an++ ? "L" : "M") + X(u) + " " + Y(v);
+  }
+  s += '<path d="' + d + '" fill="none" stroke="var(--mathe)" stroke-width="2.6" stroke-linejoin="round"/>';
+  if(o.punkt) s += '<path d="M' + X(0) + " " + Y(o.punkt[1]) + "H" + X(o.punkt[0]) + "V" + Y(0) + '" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="' + X(o.punkt[0]) + '" cy="' + Y(o.punkt[1]) + '" r="4.5" fill="var(--mathe)"/>';
+  for(i = 0; i <= 8; i++) s += z(X(i), 77, srD(i * o.xs));
+  for(i = 1; i <= 4; i++) s += z(X(0) - 6, Y(i) + 4.5, srD(i * o.ys) + (o.ye ? " " + o.ye : ""), "end");
+  s += z(X(8) + 10, Y(0) + 4.5, o.xe, "start");
+  if(!o.ye) s += z(0, Y(2) + 4.5, "y", "start");
+  return '<svg class="sr-bild sr-kurve" viewBox="0 0 452 80" aria-hidden="true"><g fill="currentColor" font-size="13.5" font-weight="600">' + s + "</g></svg>";
+}
+
+/* Diagramme lesen: Geschichten. Weg aus vier Abschnitten (Dauer 1 bis 3 Einheiten,
+   zusammen 8), genau eine Pause unterwegs, hoechstens ein Rueckweg, hoechstens
+   2 Kaestchen je Einheit (sonst unrealistisch schnell). */
+var SR7_WEGE = [
+  { wer:"Mia", verb:"fährt", titel:"Mias Schulweg mit dem Rad", xs:5, xe:"min", ys:500, ye:"m" },
+  { wer:"Ben", verb:"fährt", titel:"Bens Radtour", xs:1, xe:"h", ys:10, ye:"km" },
+  { wer:"Lea", verb:"wandert", titel:"Leas Wanderung", xs:1, xe:"h", ys:2, ye:"km" },
+  { wer:"Tom", verb:"läuft", titel:"Tom geht joggen", xs:10, xe:"min", ys:1, ye:"km" },
+  { wer:"Ida", verb:"fährt", titel:"Idas Weg zum Training mit dem Roller", xs:2, xe:"min", ys:200, ye:"m" }
+];
+function srWegPfad7(){
+  for(var k = 0, p = null; !p && k < 300; k++) p = srWegVersuch7();
+  return p;
+}
+function srWegVersuch7(){
+  var d = [srZufall(1, 3), srZufall(1, 3), srZufall(1, 3), srZufall(1, 3)], p = [[0, 0]], y = 0, flach = 0, fall = 0, i, dy;
+  if(d[0] + d[1] + d[2] + d[3] !== 8) return null;
+  for(i = 0; i < 4; i++){
+    dy = srZufall(-Math.min(y, 2 * d[i]), Math.min(4 - y, 2 * d[i]));
+    if(!i && dy <= 0) return null;
+    if(!dy){ if(!y) return null; flach++; }
+    if(dy < 0) fall++;
+    y += dy;
+    p.push([p[i][0] + d[i], y]);
+  }
+  return flach === 1 && fall <= 1 ? p : null;
+}
+function srWegWert(p, u){
+  for(var i = 0; i < p.length - 1; i++) if(u >= p[i][0] && u <= p[i + 1][0]) return p[i][1] + (p[i + 1][1] - p[i][1]) * (u - p[i][0]) / (p[i + 1][0] - p[i][0]);
+  return NaN;
+}
+function srGeschArt7(art, t){
+  var c = srAus(SR7_WEGE), p = srWegPfad7(), ab = [], hoch = 0, runter = 0, u, v, L, w, i, x, sp, auf;
+  if(!p) return null;
+  for(i = 0; i < 4; i++){
+    ab.push({ a:p[i][0], b:p[i + 1][0], dy:p[i + 1][1] - p[i][1] });
+    if(ab[i].dy > 0) hoch += ab[i].dy; else runter -= ab[i].dy;
+  }
+  var bild = srDiag7({ xs:c.xs, xe:c.xe, ys:c.ys, ye:c.ye, pfad:p }), auftrag = c.titel + ": Entfernung von zu Hause";
+  function ze(x){ return srE(x * c.xs, c.xe); }
+  function en(y){ return srE(y * c.ys, c.ye); }
+  function tz(x){ return srE(x, c.xe); }
+  function te(y){ return srE(y, c.ye); }
+  function strecke(s){ return srD(s.a * c.xs) + " bis " + ze(s.b); }
+  var kaestchen = "Ein Kästchen nach oben sind " + en(1) + ".";
+  if(art === 0){
+    u = srZufall(1, 8); v = srWegWert(p, u);
+    if(!v || v % 1) return null;
+    return srWerte(t, { auftrag:auftrag, q:"Entfernung nach " + ze(u) + "?" + bild, r:v * c.ys, text:te,
+      s:"Bei " + ze(u) + " hoch bis zum Graphen, dann waagerecht zur Achse: " + en(v) + ".", falsch:[
+        [srWegWert(p, u - 1) * c.ys, "Das ist die Entfernung nach " + ze(u - 1) + "."], [srWegWert(p, u + 1) * c.ys, "Das ist die Entfernung nach " + ze(u + 1) + "."],
+        [(v + 1) * c.ys, kaestchen], [(v - 1) * c.ys, kaestchen], [v, kaestchen], [u * c.xs, "Das ist die Zeit. Die Entfernung steht an der senkrechten Achse."],
+        [(v + 2) * c.ys, kaestchen], [(v - 2) * c.ys, kaestchen], [(v + 0.5) * c.ys, kaestchen], [(v - 0.5) * c.ys, kaestchen]] });
+  }
+  if(art === 1){
+    L = srZufall(1, 4);
+    for(u = 0; u <= 8 * 48 && srWegWert(p, u / 48) < L - 1e-9; u++);
+    if(u > 8 * 48 || u % 48) return null;
+    u /= 48; x = 0;
+    for(i = u + 1; i <= 8; i++) if(Math.abs(srWegWert(p, i) - L) < 1e-9 && Math.abs(srWegWert(p, i - 1) - L) > 1e-9){ x = i; break; }
+    return srWerte(t, { auftrag:auftrag, q:"Wann zum ersten Mal " + en(L) + " entfernt?" + bild, r:u * c.xs, text:tz,
+      s:"Bei " + en(L) + " waagerecht bis zum Graphen, dann nach unten: " + ze(u) + ".", falsch:[
+        [x * c.xs, "Da ist " + c.wer + " zum zweiten Mal so weit weg."], [(u - 1) * c.xs, "Ein Kästchen nach rechts sind " + ze(1) + "."], [(u + 1) * c.xs, "Ein Kästchen nach rechts sind " + ze(1) + "."],
+        [(u + 2) * c.xs], [(u - 2) * c.xs], [L * c.xs, "An der Zeitachse ablesen, nicht Kästchen nach oben zählen."], [(u + 3) * c.xs], [(u - 3) * c.xs]] });
+  }
+  if(art === 2){
+    x = ab.filter(function(s){ return !s.dy; })[0];
+    return srWerte(t, { auftrag:auftrag, q:"Wie lange macht " + c.wer + " Pause?" + bild, r:(x.b - x.a) * c.xs, text:tz,
+      s:"Waagerecht von " + ze(x.a) + " bis " + ze(x.b) + ": " + ze(x.b - x.a) + " Pause.", falsch:[
+        [x.a * c.xs, "Da beginnt die Pause."], [x.b * c.xs, "Da endet die Pause."], [(x.b - x.a + 1) * c.xs, "Ein Kästchen nach rechts sind " + ze(1) + "."],
+        [(x.b - x.a - 1) * c.xs, "Ein Kästchen nach rechts sind " + ze(1) + "."], [x.b - x.a, "Ein Kästchen nach rechts sind " + ze(1) + "."], [(x.b - x.a + 2) * c.xs],
+        [(x.b - x.a - 2) * c.xs], [(x.b - x.a) * c.xs / 2], [(x.b - x.a) * c.xs * 2]] });
+  }
+  if(art === 3){
+    if(!runter) return null;
+    v = Math.max.apply(null, p.map(function(q){ return q[1]; }));
+    return srWerte(t, { auftrag:auftrag, q:"Wie weit " + c.verb + " " + c.wer + " insgesamt?" + bild, r:(hoch + runter) * c.ys, text:te,
+      s:"Hinweg " + en(hoch) + ", Rückweg " + en(runter) + ": zusammen " + en(hoch + runter) + ".", falsch:[
+        [v * c.ys, "Das ist die größte Entfernung. Der Rückweg zählt mit."], [p[4][1] * c.ys, "Das ist die Entfernung am Ende."], [hoch * c.ys, "Der Rückweg fehlt."],
+        [(hoch + runter + 1) * c.ys, kaestchen], [(hoch + runter - 1) * c.ys, kaestchen], [hoch + runter, kaestchen],
+        [(hoch + runter + 2) * c.ys, kaestchen], [2 * hoch * c.ys, "Hin- und Rückweg sind nicht gleich lang."], [(hoch + runter) * c.ys * 2]] });
+  }
+  if(art === 4){
+    sp = ab.map(function(s){ return Math.abs(s.dy) / (s.b - s.a); });
+    x = Math.max.apply(null, sp);
+    /* deutlich steiler als der Rest, sonst ist es am Tablet Ratespiel */
+    if(sp.filter(function(y){ return y > x / 1.5 + 1e-9; }).length > 1) return null;
+    i = sp.indexOf(x);
+    w = ab.map(function(s){ return s.dy ? "Hier schafft " + c.wer + " nur " + en(Math.abs(s.dy)) + " in " + ze(s.b - s.a) + "." : "Hier macht " + c.wer + " Pause."; });
+    auf = [i].concat([0, 1, 2, 3].filter(function(k){ return k !== i; }));
+    return { auftrag:auftrag, q:"Wann " + c.verb + " " + c.wer + " am schnellsten?" + bild, a:auf.map(function(k){ return strecke(ab[k]); }),
+      w:[""].concat(auf.slice(1).map(function(k){ return w[k]; })), s:"Am steilsten: " + en(Math.abs(ab[i].dy)) + " in " + ze(ab[i].b - ab[i].a) + "." };
+  }
+  L = runter && Math.random() < 0.5 ? -1 : 0;
+  for(i = 0; i < 4 && (L ? ab[i].dy >= 0 : ab[i].dy); i++);
+  w = ab.map(function(s){ return s.dy > 0 ? "Hier wird die Entfernung größer." : s.dy < 0 ? "Hier wird die Entfernung kleiner: Rückweg." : "Hier bleibt die Entfernung gleich: Pause."; });
+  auf = [i].concat([0, 1, 2, 3].filter(function(k){ return k !== i; }));
+  return { auftrag:auftrag, q:(L ? "Wann " + c.verb + " " + c.wer + " zurück?" : "Wann macht " + c.wer + " Pause?") + bild, a:auf.map(function(k){ return strecke(ab[k]); }),
+    w:[""].concat(auf.slice(1).map(function(k){ return w[k]; })), s:L ? "Die Entfernung von zu Hause wird kleiner: " + strecke(ab[i]) + "." : "Die Entfernung bleibt gleich: " + strecke(ab[i]) + "." };
+}
+/* Erst Art und Rang, dann wuerfeln: sonst kaemen fast nur Arten vor, die selten null liefern. */
+function srGeschichte7(){
+  var art = srAus([0, 0, 1, 1, 2, 3, 4, 5]), t = srZufall(0, 3), a = null, k;
+  for(k = 0; !a && k < 400; k++) a = srGeschArt7(art, t);
+  return a;
+}
+
+/* Darstellungswechsel proportional und antiproportional: Graph, Tabelle, Gleichung, Text.
+   "Linear" heisst in Klasse 7 proportional, y = m · x (Skript 2 kennt keinen
+   y-Achsenabschnitt). Antworten wie bei srGleichung7: Art richtig/falsch mal
+   Zahl richtig/falsch (Quotient oder Produkt). */
+var SR7_SCHRITT = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30];
+function srGl7(k, anti){ return eM("y = " + srD(k) + (anti ? " : x" : " · x")); }
+function srGlVier7(auftrag, q, anti, qu, pr, w, s){
+  if(Math.abs(qu * 10 - Math.round(qu * 10)) > 1e-9) return null;
+  return srVier(auftrag, q, anti ? [srGl7(pr, 1), srGl7(qu, 0), srGl7(qu, 1), srGl7(pr, 0)] : [srGl7(qu, 0), srGl7(pr, 1), srGl7(pr, 0), srGl7(qu, 1)], w, s);
+}
+function srGraphGl7(){
+  var anti = Math.random() < 0.5, k = srZufall(1, 4), a, y, ys, q, p;
+  if(anti){
+    p = srAus([12, 16, 18, 20, 24, 30, 36, 40, 48, 60]); a = srZufall(2, 6); y = p / a;
+    if(y % 1 || y < 2) return null;
+  } else {
+    q = srZufall(2, 9); a = srZufall(2, 6); y = q * a; p = a * y;
+  }
+  ys = y / k; q = y / a;
+  if(SR7_SCHRITT.indexOf(ys) < 0) return null;
+  return srGlVier7("Welche Gleichung gehört zum Graphen?", srDiag7({ xs:1, xe:"x", ys:ys, ye:"", punkt:[a, k], fn:anti ? function(u){ return p / u / ys; } : function(u){ return q * u / ys; } }), anti, q, p,
+    [anti ? "Keine Gerade durch (0|0), sondern eine Hyperbel: antiproportional." : "Eine Gerade durch (0|0) ist proportional.", anti ? "Produkt bilden: " + a + " · " + y + " = " + p + "." : "Quotient bilden: " + y + " : " + a + " = " + srD(q) + "."],
+    "Punkt (" + a + "|" + y + "): " + (anti ? "Hyperbel, " + a + " · " + y + " = " + p + "." : "Gerade durch (0|0), " + y + " : " + a + " = " + srD(q) + "."));
+}
+/* [antiproportional, Bedeutung von x und y, Satz mit a und b, Werte fuer q bzw. p, Hinweis zur Art] */
+var SR7_TEXTE = [
+  [0, "x: Anzahl Hefte, y: Preis in €", "a Hefte kosten b €.", [2, 3, 4], "Doppelt so viele Hefte kosten doppelt so viel: proportional."],
+  [0, "x: Zeit in min, y: Wasser in Litern", "In a min fließen b Liter Wasser.", [5, 6, 8, 12], "In doppelter Zeit fließt doppelt so viel: proportional."],
+  [0, "x: Anzahl Kinokarten, y: Preis in €", "a Kinokarten kosten b €.", [7, 8, 9, 11], "Doppelt so viele Karten kosten doppelt so viel: proportional."],
+  [0, "x: Zeit in h, y: Strecke in km", "Der Zug fährt gleich schnell, in a h b km.", [60, 80, 90, 120], "In doppelter Zeit fährt der Zug doppelt so weit: proportional."],
+  [1, "x: Anzahl Pumpen, y: Zeit in h", "a gleiche Pumpen brauchen b h.", [12, 18, 24, 36], "Doppelt so viele Pumpen brauchen halb so lange: antiproportional."],
+  [1, "x: Anzahl Kinder, y: Betrag je Kind in €", "Bei a Kindern bekommt jedes b €.", [24, 30, 36, 48, 60], "Bei doppelt so vielen Kindern bekommt jedes die Hälfte: antiproportional."],
+  [1, "x: Anzahl Hasen, y: Anzahl Tage", "Für a Hasen reicht das Futter b Tage.", [24, 30, 36, 40], "Doppelt so viele Hasen: Das Futter reicht halb so lange, antiproportional."],
+  [1, "x: Anzahl Helfer, y: Zeit in h", "a Helfer brauchen für den Zaun b h.", [12, 18, 24, 30], "Doppelt so viele Helfer brauchen halb so lange: antiproportional."]
+];
+function srTextGl7(){
+  var v = srAus(SR7_TEXTE), k = srAus(v[3]), a = srZufall(2, 6), b = v[0] ? k / a : k * a, q = b / a, p = a * b;
+  if(b % 1 || b < 2) return null;
+  return srGlVier7(v[1], v[2].replace(/\b[ab]\b/g, function(m){ return srD(m === "a" ? a : b); }), v[0], q, p,
+    [v[4], v[0] ? "Produkt bilden: " + a + " · " + b + " = " + p + "." : "Quotient bilden: " + b + " : " + a + " = " + srD(q) + "."],
+    v[0] ? "Antiproportional: " + a + " · " + b + " = " + p + ", also y = " + p + " : x." : "Proportional: " + b + " : " + a + " = " + srD(q) + ", also y = " + srD(q) + " · x.");
+}
+/* Kleine Graphen ohne Zahlen: 0 Gerade durch (0|0), 1 Hyperbel, 2 Gerade mit Achsenabschnitt, 3 fallende Gerade */
+function srForm7(art){
+  var d = "", i, u;
+  if(art === 1) for(i = 0; i <= 60; i++){ u = 0.25 + i * 3.75 / 60; d += (i ? "L" : "M") + (10 + u * 21.5).toFixed(1) + " " + (52 - 12 / u).toFixed(1); }
+  else d = ["M10 52L96 8", "", "M10 36L96 8", "M10 10L88 52"][art];
+  return '<svg class="sr-bild" style="margin:0" viewBox="0 0 106 56" aria-hidden="true"><path d="M10 2V52H104" stroke="currentColor" stroke-width="2" fill="none"/><path d="' + d + '" stroke="var(--mathe)" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>';
+}
+var SR7_JE = [
+  ["Doppelt so viele Hefte kosten doppelt so viel.", "In doppelter Zeit fließt doppelt so viel Wasser.", "Dreimal so viele Brötchen kosten dreimal so viel.", "In der halben Zeit fährt der Zug halb so weit."],
+  ["Doppelt so viele Pumpen brauchen halb so lange.", "Bei doppelt so vielen Kindern bekommt jedes die Hälfte.", "Doppelt so schnell gefahren dauert die Fahrt halb so lange.", "Bei dreimal so vielen Hasen reicht das Futter ein Drittel so lange."]
+];
+function srTyp7(){
+  var anti = Math.random() < 0.5 ? 1 : 0, art = srZufall(0, 2), k = srZufall(2, 12), x1 = srZufall(1, 4), m = srAus([2, 3]), x2 = x1 * m, q, s, auf;
+  if(art === 0){
+    q = srGl7(k, anti);
+    s = anti ? "Konstante durch x: antiproportional, Hyperbel." : "Konstante mal x: proportional, Gerade durch (0|0).";
+  } else if(art === 1){
+    if(anti){ k = srAus([12, 24, 36, 48, 60]); if(k % x2) return null; q = srTab(x1, x2, k / x1, k / x2); }
+    else { k = srZufall(2, 9); q = srTab(x1, x2, k * x1, k * x2); }
+    s = (m === 2 ? "Doppeltes x, " + (anti ? "halbes" : "doppeltes") : "Dreifaches x, " + (anti ? "ein Drittel" : "dreifaches")) + " y: " + (anti ? "antiproportional, Hyperbel." : "proportional, Gerade durch (0|0).");
+  } else {
+    q = srAus(SR7_JE[anti]);
+    s = anti ? "Antiproportional: Der Graph ist eine Hyperbel." : "Proportional: Der Graph ist eine Gerade durch (0|0).";
+  }
+  auf = [anti, 1 - anti, 2, 3];
+  return { auftrag:"Welcher Graph passt?", q:q, a:auf.map(srForm7), s:s,
+    w:anti ? ["", "Das ist proportional: mehr x, mehr y.", "Hier wird y mit x größer.", "Eine fallende Gerade trifft die x-Achse. Antiproportional wird y nie 0."] :
+      ["", "Das ist antiproportional: mehr x, weniger y.", "Proportional geht durch (0|0).", "Hier wird y kleiner, wenn x größer wird."] };
+}
+var srWechsel7 = srMix([srGraphGl7, srGraphGl7, srTextGl7, srTextGl7, srTyp7]);
 var SR7_FUNKTIONEN = {
   kurz:"funktionen7", fach:"Mathematik", stufe:"7", titel:"Funktionen, Dreisatz und Brüche",
-  unter:"Proportional, antiproportional, Dreisatz, rationale Zahlen im Kopf",
+  unter:"Proportional, antiproportional, Dreisatz, rationale Zahlen, Diagramme lesen, Darstellungswechsel im Kopf",
   bereiche:[
     {name:"Proportionale Funktion: Wertetabelle", neu:srProp},
     {name:"Antiproportionale Funktion: Wertetabelle", neu:srAnti},
     {name:"Dreisatz", neu:srDreisatz},
     {name:"Funktionsgleichung finden", neu:srGleichung7},
     {name:"Negative Zahlen", neu:srNeg7},
-    {name:"Brüche", neu:srBruch7}
+    {name:"Brüche", neu:srBruch7},
+    {name:"Diagramme lesen: Geschichten", neu:srGeschichte7},
+    {name:"Darstellungswechsel: Tabelle, Graph, Gleichung, Text", neu:srWechsel7}
   ]
 };
 
