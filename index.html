@@ -1630,6 +1630,35 @@
   #kwGame.kw-eng .kw-eingabe input{font-size:22px; padding:3px 8px;}
   #kwGame.kw-eng .kw-knoepfe .btn{min-height:36px;}
   #kwGame.kw-eng .kw-stand b{font-size:18px;}
+  /* ---------- Buchstabenrunde ---------- */
+  .br-stand{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;}
+  .br-team{flex:1 1 130px; padding:8px 14px; border:1px solid var(--line-2); border-left:5px solid var(--line-3); background:var(--surface-page);}
+  .br-team b{display:flex; justify-content:space-between; font-size:20px;}
+  .br-team span{font-size:16px; color:var(--fg-3);}
+  .br-team.dran{border-color:var(--mathe); background:var(--mathe-soft);}
+  .br-team.raus{opacity:.55;}
+  .br-kopf{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px 32px; margin:8px 0 16px;}
+  .br-bst{min-width:1.3em; text-align:center; background:var(--mathe); color:var(--surface-page); font-weight:700; font-size:clamp(90px, 13vw, 170px); line-height:1.15;}
+  .br-bst.dreht{opacity:.55;}
+  .br-dran{font-size:clamp(28px, 4vw, 48px); font-weight:700; line-height:1.15;}
+  .br-uhr{display:flex; align-items:center; gap:16px; max-width:760px; margin:0 auto 16px;}
+  .br-uhr b{min-width:1.4em; text-align:right; font-size:56px; line-height:1; font-variant-numeric:tabular-nums;}
+  .br-balken{flex:1; height:14px; background:var(--surface-sunken);}
+  .br-balken i{display:block; height:100%; background:var(--ok);}
+  .br-uhr.knapp b{color:var(--mathe);}
+  .br-uhr.knapp .br-balken i{background:var(--mathe);}
+  .br-mitte{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; margin:14px 0; text-align:center;}
+  .br-ein{font:inherit; font-size:26px; padding:8px 14px; width:min(420px, 100%); border:2px solid var(--line-3); background:var(--surface-page); color:var(--fg-1);}
+  .br-meldung{min-height:1.5em; margin:0; text-align:center; font-weight:600; color:var(--mathe);}
+  .br-worte{display:flex; flex-wrap:wrap; justify-content:center; gap:6px;}
+  .br-worte span{padding:2px 12px; border:1px solid var(--line-2); background:var(--surface-soft); font-size:20px;}
+  .br-karte{max-width:900px; margin:0 auto; padding:24px; border:1px solid var(--line-2); text-align:center;}
+  .br-karte h2{font-size:clamp(36px, 5vw, 64px); margin:4px 0 8px;}
+  .br-karte .br-loesung{font-size:26px; margin:12px 0 0; padding:12px; background:var(--ok-soft);}
+  .br-liste{display:grid; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); gap:6px 20px; margin-top:12px;}
+  .br-liste div{padding:4px 10px; border-left:4px solid var(--line-2);}
+  .br-liste div.ja{border-color:var(--ok); background:var(--ok-soft);}
+  .br-liste small{display:block; color:var(--fg-3); font-size:16px;}
 
   /* ---------- Stirnraten (Praefix sn) ---------- */
   #snGame{position:fixed; top:0; left:0; right:0; bottom:0; z-index:5; overflow:hidden; background:var(--surface-soft);
@@ -3065,6 +3094,67 @@
   </section>
 
   <!-- ============ STIRNRATEN ============ -->
+  <section id="brSetup" style="display:none">
+
+    <div class="ek-hinweis" id="brResume" style="display:none">
+      <p class="ek-hinweis-titel">Angefangenes Spiel</p>
+      <p class="sub" id="brResumeInfo"></p>
+      <div class="row">
+        <button class="btn btn-primary" id="brResumeBtn">Spiel fortsetzen</button>
+        <button class="btn btn-quiet" id="brVerwerfenBtn">Verwerfen</button>
+      </div>
+    </div>
+
+    <div class="st-schritt aktiv">
+      <div class="st-leitung" aria-hidden="true"><span class="st-nr">1</span><span class="st-linie"></span></div>
+      <div class="st-inhalt">
+        <h2 class="st-frage">Fachbegriffe</h2>
+        <div class="katalogwahl">
+          <label class="feld"><span class="label">Fach</span>
+            <select id="brFachSel"></select></label>
+          <label class="feld"><span class="label">Klassenstufe</span>
+            <select id="brStufeSel"></select></label>
+        </div>
+        <p class="note" id="brSatzInfo"></p>
+      </div>
+    </div>
+
+    <div class="st-schritt aktiv">
+      <div class="st-leitung" aria-hidden="true"><span class="st-nr">2</span></div>
+      <div class="st-inhalt">
+        <h2 class="st-frage">Spiel einstellen</h2>
+        <div class="katalogwahl">
+          <label class="feld"><span class="label">Teams</span>
+            <select id="brTeams"></select></label>
+          <label class="feld"><span class="label">Zeit je Antwort</span>
+            <select id="brZeit"></select></label>
+          <label class="feld"><span class="label">Danach erklären</span>
+            <select id="brErkl"></select></label>
+        </div>
+        <details class="ek-regeln">
+          <summary>So läuft das Spiel</summary>
+          <ol>
+            <li>Die App lost einen Buchstaben. Reihum nennt je ein Team einen Fachbegriff, der damit beginnt.</li>
+            <li>Wer in der Zeit nichts weiß, ist für diese Runde raus. Doppelt genannt zählt nicht.</li>
+            <li>Das letzte Team bekommt 3 Punkte, das vorletzte 2, das drittletzte 1.</li>
+            <li>Danach werden genannte Begriffe ausgelost. Wer einen richtig erklärt, bekommt 2 Punkte. Zuerst erklären die Teams, die früh raus waren.</li>
+            <li>Tipp: Begriffe beim Spielen mitschreiben. Nur mitgeschriebene lassen sich auslosen und auf Doppelte prüfen.</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+
+    <div class="ek-start">
+      <button class="btn btn-primary" id="brStartBtn"></button>
+    </div>
+
+  </section>
+
+  <section id="brGame" style="display:none">
+    <div class="br-stand" id="brStand"></div>
+    <div id="brFeld"></div>
+  </section>
+
   <section id="snSetup" style="display:none">
 
     <div class="ek-hinweis" id="snResume" style="display:none">
@@ -32700,6 +32790,792 @@ document.addEventListener("visibilitychange", function(){
 
 
 /* -----------------------------------------------------------------------
+   BUCHSTABENRUNDE
+   Die App lost einen Anfangsbuchstaben, reihum nennt je ein Team einen
+   Fachbegriff. Wem nichts einfaellt, der ist raus (3 / 2 / 1 Punkte fuer
+   die letzten drei). Danach werden genannte Begriffe zum Erklaeren gelost.
+
+   Aufbau der Begriffe (BR_MATHE, BR_PHYSIK): je Zeile
+     "Begriff|Stufe, ab der er bekannt ist|Kurzerklaerung"
+   Ein Satz je Fach und Stufe entsteht daraus von selbst: alle Begriffe bis
+   zu dieser Stufe. Gelost werden nur Buchstaben mit mindestens BR_MIN
+   Begriffen; A/O/U gelten auch fuer Umlaute.
+   ----------------------------------------------------------------------- */
+
+ICONS.buchstabe = '<path d="M3 19 8.5 5 14 19M5 14h7"/><circle cx="18" cy="8" r="3.5"/><path d="M18 6.5V8l1 .8"/>';
+
+var BR_MATHE = [
+  "Abstand|5|Länge der kürzesten Verbindung",
+  "Achse|5|Gerade im Koordinatensystem, auf der die Werte abgetragen werden",
+  "Achsensymmetrie|5|Die Figur kommt beim Spiegeln an einer Geraden mit sich zur Deckung",
+  "Addition|5|Zusammenzählen, das Ergebnis heißt Summe",
+  "Assoziativgesetz|5|Beim Addieren und beim Multiplizieren darf man beliebig Klammern setzen",
+  "Anteil|6|Teil eines Ganzen, als Bruch oder in Prozent",
+  "Ausklammern|7|Einen gemeinsamen Faktor vor die Klammer ziehen",
+  "Ausmultiplizieren|7|Jeden Summanden in der Klammer mit dem Faktor multiplizieren",
+  "Antiproportional|7|Verdoppelt sich die eine Größe, halbiert sich die andere",
+  "Äquivalenzumformung|7|Umformung einer Gleichung, die die Lösungsmenge nicht ändert",
+  "Ankathete|9|Kathete, die am betrachteten Winkel anliegt",
+  "Ableitung|E|Momentane Änderungsrate, Steigung des Graphen an einer Stelle",
+  "Asymptote|10|Gerade, der sich ein Graph beliebig annähert",
+  "Amplitude|10|Größter Ausschlag einer Sinusfunktion von der Mittellage",
+  "Bruch|5|Anteil, geschrieben mit Zähler und Nenner",
+  "Balkendiagramm|5|Schaubild, das Werte durch die Länge waagerechter Balken zeigt",
+  "Basis|5|Grundzahl einer Potenz, die mehrfach mit sich multipliziert wird",
+  "Betrag|7|Abstand einer Zahl von null",
+  "Brutto|7|Betrag mit allen Abzügen oder Steuern, vor dem Abziehen",
+  "Binomische Formel|8|Regel für Produkte wie (a + b)²",
+  "Baumdiagramm|7|Darstellung mehrstufiger Zufallsversuche mit Pfaden",
+  "Bogenmaß|10|Winkelmaß über die Länge des Bogens im Einheitskreis",
+  "Bernoulli-Kette|Q1|Unabhängige Wiederholungen mit genau zwei Ausgängen und gleicher Wahrscheinlichkeit",
+  "Binomialverteilung|Q1|Verteilung der Trefferzahl in einer Bernoulli-Kette",
+  "Diagramm|5|Zeichnerische Darstellung von Daten",
+  "Differenz|5|Ergebnis einer Subtraktion",
+  "Dividend|5|Zahl, die geteilt wird",
+  "Division|5|Teilen, das Ergebnis heißt Quotient",
+  "Divisor|5|Zahl, durch die geteilt wird",
+  "Drachenviereck|5|Viereck mit zwei Paaren gleich langer benachbarter Seiten",
+  "Dreieck|5|Figur mit drei Ecken und drei Seiten",
+  "Durchmesser|5|Strecke durch den Mittelpunkt von Kreisrand zu Kreisrand",
+  "Distributivgesetz|5|Regel zum Ausmultiplizieren und Ausklammern: a·(b + c) = a·b + a·c",
+  "Dezimalzahl|6|Zahl in Kommaschreibweise",
+  "Durchschnitt|6|Summe aller Werte geteilt durch ihre Anzahl",
+  "Definitionsmenge|8|Alle Zahlen, die man in die Funktion einsetzen darf",
+  "Diskriminante|9|Term unter der Wurzel der Lösungsformel, zeigt die Anzahl der Lösungen",
+  "Differenzenquotient|E|Mittlere Änderungsrate, Steigung der Sekante",
+  "Ecke|5|Punkt, in dem Seiten oder Kanten zusammentreffen",
+  "Einheit|5|Maß, in dem eine Größe angegeben wird, z. B. cm",
+  "Exponent|5|Hochzahl, zählt die Faktoren der Potenz",
+  "Erweitern|6|Zähler und Nenner mit derselben Zahl multiplizieren",
+  "Ereignis|7|Zusammenfassung von Ergebnissen eines Zufallsversuchs",
+  "Ergebnis|5|Resultat einer Rechnung oder Ausgang eines Zufallsversuchs",
+  "Einsetzungsverfahren|8|Eine Gleichung nach einer Variablen auflösen und in die andere einsetzen",
+  "Einheitskreis|10|Kreis mit Radius 1 um den Ursprung",
+  "Exponentialfunktion|10|Funktion mit der Variablen im Exponenten",
+  "Extremstelle|E|Stelle mit einem lokalen Hoch- oder Tiefpunkt",
+  "Ebene|Q2|Flache, unbegrenzte Fläche im Raum",
+  "Erwartungswert|Q1|Mittelwert, der sich auf lange Sicht einstellt",
+  "Eulersche Zahl|Q1|Zahl e ≈ 2,718, Basis der natürlichen Exponentialfunktion",
+  "Faktor|5|Zahl, die in einem Produkt multipliziert wird",
+  "Fläche|5|Von Linien begrenzter Teil der Ebene",
+  "Flächeninhalt|5|Größe einer Fläche, z. B. in cm²",
+  "Formel|5|Gleichung, die einen allgemeinen Zusammenhang angibt",
+  "Figur|5|Geometrische Form in der Ebene",
+  "Funktion|8|Zuordnung, die jedem x genau einen y-Wert zuordnet",
+  "Funktionsgleichung|8|Vorschrift, mit der man y aus x berechnet",
+  "Funktionswert|8|Der y-Wert zu einer eingesetzten Zahl",
+  "Faktorisieren|8|Eine Summe in ein Produkt umwandeln",
+  "Gerade|5|Gerade Linie ohne Anfang und Ende",
+  "Geodreieck|5|Werkzeug zum Zeichnen und Messen von Winkeln und Parallelen",
+  "Größe|5|Maßzahl mit Einheit",
+  "Geometrie|5|Teilgebiet der Mathematik zu Formen, Flächen und Körpern",
+  "Grundfläche|5|Fläche, auf der ein Körper steht",
+  "Ganze Zahl|7|Natürliche Zahl, ihre Gegenzahl oder null",
+  "Gegenzahl|7|Zahl mit anderem Vorzeichen und gleichem Betrag",
+  "Gleichung|7|Zwei Terme, die durch ein Gleichheitszeichen verbunden sind",
+  "Grundwert|7|Das Ganze in der Prozentrechnung, 100 %",
+  "Graph|8|Alle Punkte einer Funktion im Koordinatensystem",
+  "Gleichungssystem|8|Mehrere Gleichungen, die zugleich gelten sollen",
+  "Gleichsetzungsverfahren|8|Zwei nach derselben Variablen aufgelöste Terme gleichsetzen",
+  "Gegenkathete|9|Kathete, die dem betrachteten Winkel gegenüberliegt",
+  "Grenzwert|E|Zahl, der sich ein Term beliebig annähert",
+  "Halbgerade|5|Gerade Linie mit Anfang, aber ohne Ende",
+  "Höhe|5|Senkrechter Abstand von der Grundseite oder Grundfläche",
+  "Halbieren|5|In zwei gleich große Teile zerlegen",
+  "Hauptnenner|6|Kleinster gemeinsamer Nenner mehrerer Brüche",
+  "Häufigkeit|6|Angabe, wie oft ein Wert vorkommt",
+  "Hypotenuse|9|Längste Seite im rechtwinkligen Dreieck, gegenüber dem rechten Winkel",
+  "Hyperbel|9|Graph einer Funktion wie y = 1/x",
+  "Halbkreis|5|Hälfte eines Kreises",
+  "Hochpunkt|E|Punkt des Graphen, der höher liegt als alle in seiner Nähe",
+  "Hauptsatz|Q1|Verbindet Ableiten und Integrieren: Integral über eine Stammfunktion berechnen",
+  "Histogramm|Q1|Diagramm, in dem Säulenflächen Häufigkeiten oder Wahrscheinlichkeiten zeigen",
+  "Kante|5|Linie, an der zwei Flächen eines Körpers zusammenstoßen",
+  "Kegel|5|Körper mit Kreis als Grundfläche und einer Spitze",
+  "Klammer|5|Zeichen, das angibt, was zuerst gerechnet wird",
+  "Kommutativgesetz|5|Beim Addieren und Multiplizieren darf man vertauschen",
+  "Koordinatensystem|5|Zwei Achsen, mit denen man Punkte in der Ebene angibt",
+  "Körper|5|Räumliche Form, z. B. ein Quader",
+  "Kreis|5|Alle Punkte mit gleichem Abstand zum Mittelpunkt",
+  "Kugel|5|Körper, dessen Oberfläche überall gleich weit vom Mittelpunkt entfernt ist",
+  "Kürzen|6|Zähler und Nenner durch dieselbe Zahl teilen",
+  "Kehrwert|6|Bruch mit vertauschtem Zähler und Nenner",
+  "Kapital|7|Geldbetrag, der verzinst wird",
+  "Kongruent|7|Deckungsgleich",
+  "Kathete|9|Seite am rechten Winkel im rechtwinkligen Dreieck",
+  "Kosinus|9|Ankathete geteilt durch Hypotenuse",
+  "Kettenregel|Q1|Ableitungsregel für verkettete Funktionen",
+  "Länge|5|Ausdehnung in eine Richtung, z. B. in m",
+  "Lineal|5|Werkzeug zum Zeichnen und Messen von Strecken",
+  "Lot|5|Senkrechte zu einer Geraden durch einen Punkt",
+  "Lösung|5|Zahl, die eine Aufgabe oder Gleichung erfüllt",
+  "Liter|5|Einheit für das Volumen, 1 dm³",
+  "Laplace-Versuch|7|Zufallsversuch, bei dem alle Ergebnisse gleich wahrscheinlich sind",
+  "Lineare Funktion|8|Funktion der Form y = m·x + b, der Graph ist eine Gerade",
+  "Linearfaktor|9|Faktor der Form (x − a)",
+  "Logarithmus|10|Exponent, mit dem man die Basis potenziert, um die Zahl zu erhalten",
+  "Lösungsformel|9|Formel für quadratische Gleichungen, z. B. die pq-Formel",
+  "Lösungsmenge|7|Alle Zahlen, die eine Gleichung erfüllen",
+  "Maßstab|5|Verhältnis der Länge im Bild zur Länge in Wirklichkeit",
+  "Minuend|5|Zahl, von der abgezogen wird",
+  "Mittelpunkt|5|Punkt, der von allen Kreispunkten gleich weit entfernt ist",
+  "Multiplikation|5|Malnehmen, das Ergebnis heißt Produkt",
+  "Median|6|Wert in der Mitte der geordneten Liste",
+  "Mittelwert|6|Summe aller Werte geteilt durch ihre Anzahl",
+  "Mittelsenkrechte|7|Senkrechte durch den Mittelpunkt einer Strecke",
+  "Maximum|5|Größter Wert",
+  "Minimum|5|Kleinster Wert",
+  "Mantelfläche|9|Oberfläche eines Körpers ohne Grund- und Deckfläche",
+  "Monotonie|E|Verhalten einer Funktion: steigend oder fallend",
+  "Menge|5|Zusammenfassung von Dingen, z. B. Zahlen",
+  "Natürliche Zahl|5|Zahl zum Zählen: 0, 1, 2, 3 …",
+  "Netz|5|Aufgeklappte Oberfläche eines Körpers",
+  "Nenner|5|Zahl unter dem Bruchstrich",
+  "Null|5|Zahl, die beim Addieren nichts ändert",
+  "Nachfolger|5|Die um 1 größere natürliche Zahl",
+  "Negative Zahl|7|Zahl kleiner als null",
+  "Nebenwinkel|7|Benachbarte Winkel an einer Geradenkreuzung, zusammen 180°",
+  "Netto|7|Betrag ohne Steuern oder nach allen Abzügen",
+  "Nullstelle|8|Stelle, an der der Funktionswert null ist",
+  "Normalparabel|9|Graph von y = x²",
+  "Näherungswert|5|Zahl, die einen genauen Wert ungefähr angibt",
+  "Normale|E|Gerade senkrecht zur Tangente im Berührpunkt",
+  "Normalenvektor|Q2|Vektor, der senkrecht auf einer Ebene steht",
+  "Normalverteilung|Q2|Glockenförmige Verteilung um den Erwartungswert",
+  "Parallel|5|Überall gleicher Abstand, kein Schnittpunkt",
+  "Parallelogramm|5|Viereck, dessen Gegenseiten parallel sind",
+  "Potenz|5|Kurzschreibweise für ein Produkt gleicher Faktoren",
+  "Primzahl|5|Zahl mit genau zwei Teilern: 1 und sich selbst",
+  "Primfaktor|5|Primzahl in der Zerlegung einer Zahl",
+  "Produkt|5|Ergebnis einer Multiplikation",
+  "Punkt|5|Genaue Stelle ohne Ausdehnung, z. B. P(2|3)",
+  "Pyramide|5|Körper mit Vieleck als Grundfläche und einer Spitze",
+  "Prozent|6|Hundertstel",
+  "Proportional|7|Verdoppelt sich die eine Größe, verdoppelt sich auch die andere",
+  "Prozentsatz|7|Anteil am Grundwert in Prozent",
+  "Prozentwert|7|Teil des Grundwerts, der zum Prozentsatz gehört",
+  "Prisma|8|Körper mit zwei parallelen, deckungsgleichen Vielecken",
+  "Pfadregel|7|Wahrscheinlichkeiten entlang eines Pfades multiplizieren",
+  "Parabel|9|Graph einer quadratischen Funktion",
+  "Pythagoras|9|Im rechtwinkligen Dreieck gilt a² + b² = c²",
+  "Periode|6|Ziffernfolge, die sich nach dem Komma endlos wiederholt",
+  "Polynom|E|Summe aus Vielfachen von Potenzen von x",
+  "Produktregel|Q1|(u·v)′ = u′·v + u·v′",
+  "Radius|5|Abstand vom Mittelpunkt zum Kreisrand",
+  "Raute|5|Viereck mit vier gleich langen Seiten",
+  "Rechteck|5|Viereck mit vier rechten Winkeln",
+  "Rechter Winkel|5|Winkel von 90°",
+  "Rest|5|Was beim Teilen übrig bleibt",
+  "Runden|5|Eine Zahl durch einen einfacheren Näherungswert ersetzen",
+  "Rauminhalt|5|Größe eines Körpers, z. B. in cm³",
+  "Relative Häufigkeit|6|Absolute Häufigkeit geteilt durch die Gesamtzahl",
+  "Rationale Zahl|7|Zahl, die sich als Bruch ganzer Zahlen schreiben lässt",
+  "Rabatt|7|Preisnachlass, meist in Prozent",
+  "Reelle Zahl|9|Jede Zahl auf dem Zahlenstrahl, auch irrationale",
+  "Richtungsvektor|Q2|Vektor, der die Richtung einer Geraden angibt",
+  "Säulendiagramm|5|Schaubild, das Werte durch die Höhe von Säulen zeigt",
+  "Schnittpunkt|5|Gemeinsamer Punkt zweier Linien",
+  "Senkrecht|5|Im rechten Winkel zueinander",
+  "Strecke|5|Gerade Linie mit Anfang und Ende",
+  "Subtraktion|5|Abziehen, das Ergebnis heißt Differenz",
+  "Summand|5|Zahl, die addiert wird",
+  "Summe|5|Ergebnis einer Addition",
+  "Symmetrie|5|Eigenschaft, durch Spiegeln oder Drehen mit sich zur Deckung zu kommen",
+  "Spannweite|6|Größter Wert minus kleinster Wert",
+  "Scheitelwinkel|7|Gegenüberliegende, gleich große Winkel an einer Geradenkreuzung",
+  "Stufenwinkel|7|Gleich liegende Winkel an zwei geschnittenen Geraden, bei Parallelen gleich groß",
+  "Steigung|8|Änderung von y, wenn x um 1 wächst",
+  "Scheitelpunkt|9|Höchster oder tiefster Punkt einer Parabel",
+  "Sinus|9|Gegenkathete geteilt durch Hypotenuse",
+  "Satz des Thales|8|Jeder Winkel im Halbkreis ist ein rechter Winkel",
+  "Sekante|E|Gerade durch zwei Punkte eines Graphen",
+  "Stammfunktion|Q1|Funktion, deren Ableitung die gegebene Funktion ist",
+  "Standardabweichung|Q1|Maß für die Streuung um den Mittelwert",
+  "Skalarprodukt|Q2|Produkt zweier Vektoren, null bei senkrechten Vektoren",
+  "Tabelle|5|Übersicht in Zeilen und Spalten",
+  "Teiler|5|Zahl, durch die sich eine andere ohne Rest teilen lässt",
+  "Teilbarkeitsregel|5|Regel, mit der man ohne Rechnen sieht, ob eine Division aufgeht",
+  "Term|5|Rechenausdruck aus Zahlen, Variablen und Rechenzeichen",
+  "Trapez|5|Viereck mit mindestens zwei parallelen Seiten",
+  "Teilmenge|7|Menge, deren Elemente alle in einer anderen Menge liegen",
+  "Tonne|5|1000 Kilogramm",
+  "Tangens|9|Gegenkathete geteilt durch Ankathete",
+  "Tangente|E|Gerade, die den Graphen an einer Stelle berührt",
+  "Tiefpunkt|E|Punkt des Graphen, der tiefer liegt als alle in seiner Nähe",
+  "Umfang|5|Länge des Randes einer Figur",
+  "Umrechnen|5|Eine Größe in einer anderen Einheit angeben",
+  "Überschlag|5|Rechnung mit gerundeten Zahlen zur Kontrolle",
+  "Ursprung|5|Punkt (0|0) im Koordinatensystem",
+  "Ungleichung|7|Zwei Terme, verbunden mit < oder >",
+  "Urliste|6|Ungeordnete Sammlung aller erhobenen Daten",
+  "Umkehrfunktion|10|Funktion, die die Zuordnung rückgängig macht",
+  "Unabhängigkeit|10|Ein Ereignis ändert die Wahrscheinlichkeit des anderen nicht",
+  "Variable|5|Platzhalter für eine Zahl, meist ein Buchstabe",
+  "Vieleck|5|Figur mit mehreren Ecken und geraden Seiten",
+  "Vielfaches|5|Ergebnis, wenn man eine Zahl mit 1, 2, 3 … multipliziert",
+  "Viereck|5|Figur mit vier Ecken",
+  "Volumen|5|Größe eines Körpers, z. B. in cm³",
+  "Vorgänger|5|Die um 1 kleinere natürliche Zahl",
+  "Vorzeichen|7|Plus oder Minus vor einer Zahl",
+  "Verhältnis|7|Quotient zweier Größen",
+  "Vierfeldertafel|10|Tabelle für zwei Merkmale mit je zwei Ausprägungen",
+  "Vektor|Q2|Größe mit Länge und Richtung, dargestellt als Pfeil",
+  "Vertrauensintervall|Q2|Bereich, in dem ein unbekannter Anteil mit vorgegebener Sicherheit vermutet wird",
+  "Winkel|5|Öffnung zwischen zwei Schenkeln, gemessen in Grad",
+  "Würfel|5|Körper aus sechs gleich großen Quadraten",
+  "Wert|5|Zahl, die ein Term oder eine Größe annimmt",
+  "Wahrscheinlichkeit|7|Zahl von 0 bis 1 dafür, wie sicher ein Ereignis eintritt",
+  "Winkelsumme|7|Im Dreieck 180°, im Viereck 360°",
+  "Wechselwinkel|7|Entgegengesetzt liegende Winkel an geschnittenen Parallelen, gleich groß",
+  "Winkelhalbierende|7|Halbgerade, die einen Winkel in zwei gleiche teilt",
+  "Wertetabelle|8|Tabelle mit x-Werten und zugehörigen y-Werten",
+  "Wertemenge|8|Alle y-Werte, die eine Funktion annimmt",
+  "Wurzel|9|Nicht negative Zahl, deren Quadrat die gegebene Zahl ist",
+  "Wachstumsfaktor|10|Faktor, mit dem sich ein Bestand je Schritt vervielfacht",
+  "Wendepunkt|E|Punkt, in dem der Graph seine Krümmung wechselt",
+  "Zahl|5|Angabe für eine Menge, z. B. 7",
+  "Zahlenstrahl|5|Linie, auf der Zahlen der Größe nach geordnet sind",
+  "Zähler|5|Zahl über dem Bruchstrich",
+  "Ziffer|5|Zeichen von 0 bis 9, aus denen Zahlen bestehen",
+  "Zirkel|5|Werkzeug zum Zeichnen von Kreisen",
+  "Zylinder|5|Körper mit zwei parallelen, gleich großen Kreisen",
+  "Zehnerpotenz|5|Zahl wie 10, 100 oder 1000, geschrieben als 10 hoch n",
+  "Zinsen|7|Geld, das man für geliehenes oder angelegtes Geld zahlt oder bekommt",
+  "Zinssatz|7|Prozentsatz, mit dem ein Kapital verzinst wird",
+  "Zufallsversuch|7|Versuch, dessen Ausgang man nicht vorhersagen kann",
+  "Zuordnung|7|Vorschrift, die jedem Wert einen anderen Wert zuweist",
+  "Zufallsgröße|Q1|Ordnet jedem Ergebnis eines Zufallsversuchs eine Zahl zu"
+];
+var BR_PHYSIK = [
+  "Absorption|7|Licht wird von einem Körper aufgenommen",
+  "Akku|7|Wiederaufladbare Quelle elektrischer Energie",
+  "Ampere|7|Einheit der elektrischen Stromstärke",
+  "Amperemeter|7|Messgerät für die Stromstärke",
+  "Anziehung|7|Kraft, die Körper zueinander zieht",
+  "Auge|7|Sinnesorgan, in dem eine Linse ein Bild auf der Netzhaut erzeugt",
+  "Auftrieb|8|Kraft nach oben auf einen Körper in Flüssigkeit oder Gas",
+  "Arbeit|8|Energie, die durch eine Kraft entlang eines Weges übertragen wird",
+  "Atom|7|Baustein der Materie aus Kern und Hülle",
+  "Aggregatzustand|7|Fest, flüssig oder gasförmig",
+  "Aktivität|9|Anzahl der Kernzerfälle pro Sekunde",
+  "Alphastrahlung|9|Radioaktive Strahlung aus Heliumkernen",
+  "Anode|9|Pluspol einer Elektronenröhre",
+  "Amplitude|E|Größter Ausschlag einer Schwingung",
+  "Ausdehnung|7|Körper werden beim Erwärmen meist größer",
+  "Batterie|7|Quelle elektrischer Energie aus chemischer Energie",
+  "Brechung|7|Richtungsänderung des Lichts beim Übergang in ein anderes Medium",
+  "Brennpunkt|7|Punkt, in dem parallele Strahlen hinter einer Sammellinse zusammentreffen",
+  "Brennweite|7|Abstand vom Brennpunkt zur Linse",
+  "Bild|7|Entsteht, wo sich Lichtbündel eines Gegenstands wieder treffen",
+  "Blitz|7|Elektrische Entladung zwischen Wolken oder zur Erde",
+  "Beschleunigung|9|Änderung der Geschwindigkeit pro Zeit",
+  "Bewegungsenergie|8|Energie eines Körpers durch seine Geschwindigkeit",
+  "Betastrahlung|9|Radioaktive Strahlung aus schnellen Elektronen",
+  "Bremsweg|9|Strecke vom Beginn des Bremsens bis zum Stillstand",
+  "Becquerel|9|Einheit der Aktivität: ein Zerfall pro Sekunde",
+  "Beugung|Q1|Wellen breiten sich hinter Hindernissen in den Schattenraum aus",
+  "Braunsche Röhre|Q1|Röhre, in der ein Elektronenstrahl abgelenkt und sichtbar gemacht wird",
+  "Dichte|8|Masse pro Volumen",
+  "Dauermagnet|7|Körper, der dauerhaft magnetisch ist",
+  "Draht|7|Leitung aus Metall",
+  "Druck|8|Kraft pro Fläche",
+  "Diode|9|Bauteil, das Strom nur in einer Richtung durchlässt",
+  "Drehmoment|8|Kraft mal Hebelarm",
+  "Dynamo|8|Kleiner Generator, z. B. am Fahrrad",
+  "Dampf|7|Wasser im gasförmigen Zustand",
+  "Dezibel|7|Einheit für den Schallpegel",
+  "Doppelspalt|Q1|Zwei enge Spalte, hinter denen ein Interferenzmuster entsteht",
+  "De-Broglie-Wellenlänge|Q2|Wellenlänge eines Teilchens: h geteilt durch den Impuls",
+  "Dotierung|10|Gezielter Einbau von Fremdatomen in einen Halbleiter",
+  "Drehspiegel|Q1|Rotierender Spiegel, mit dem man die Lichtgeschwindigkeit messen kann",
+  "Echo|7|Zurückgeworfener Schall, den man getrennt hört",
+  "Einfallswinkel|7|Winkel zwischen einfallendem Strahl und Lot",
+  "Elektrizität|7|Erscheinungen rund um ruhende und bewegte Ladungen",
+  "Elektromagnet|7|Spule, die nur bei Stromfluss magnetisch ist",
+  "Elektron|7|Negativ geladenes Teilchen der Atomhülle",
+  "Energie|7|Fähigkeit, etwas zu bewegen, zu erwärmen oder zum Leuchten zu bringen",
+  "Energieerhaltung|8|Energie geht nicht verloren, sie wird nur umgewandelt",
+  "Elementarladung|9|Kleinste freie Ladung, 1,6·10⁻¹⁹ C",
+  "Erdbeschleunigung|9|Fallbeschleunigung auf der Erde, rund 9,81 m/s²",
+  "Elektromotor|8|Wandelt elektrische Energie in Bewegungsenergie um",
+  "Energieniveau|Q2|Fester Energiewert, den ein Elektron im Atom haben kann",
+  "Elektrisches Feld|Q1|Raum, in dem auf Ladungen eine Kraft wirkt",
+  "Farbe|7|Eindruck, der vom Spektrum des Lichts abhängt",
+  "Frequenz|7|Anzahl der Schwingungen pro Sekunde",
+  "Fernrohr|7|Gerät mit Linsen, das entfernte Dinge vergrößert zeigt",
+  "Feldlinie|7|Linie, die die Richtung der Kraft im Feld zeigt",
+  "Feder|8|Elastisches Bauteil, dessen Dehnung zur Kraft passt",
+  "Federkraftmesser|8|Messgerät für Kräfte",
+  "Flaschenzug|8|Seil mit mehreren Rollen, das Kraft spart",
+  "Freier Fall|9|Fallbewegung ohne Luftwiderstand",
+  "Fahrenheit|7|Temperaturskala, z. B. in den USA",
+  "Fadenstrahlrohr|Q1|Röhre, in der ein Magnetfeld Elektronen auf eine Kreisbahn zwingt",
+  "Fotoeffekt|Q2|Licht löst Elektronen aus einer Metalloberfläche",
+  "Farad|Q1|Einheit der Kapazität",
+  "Gewitter|7|Wetterlage mit Blitz und Donner",
+  "Glühlampe|7|Lampe, in der ein heißer Draht leuchtet",
+  "Geschwindigkeit|7|Zurückgelegter Weg pro Zeit",
+  "Gewichtskraft|8|Kraft, mit der ein Körper von der Erde angezogen wird",
+  "Gravitation|8|Anziehung zwischen Körpern durch ihre Masse",
+  "Generator|8|Wandelt Bewegungsenergie in elektrische Energie um",
+  "Goldene Regel|8|Was man an Kraft spart, muss man an Weg zusetzen",
+  "Gleichstrom|8|Strom, der immer in dieselbe Richtung fließt",
+  "Gammastrahlung|9|Energiereiche elektromagnetische Strahlung aus Atomkernen",
+  "Geiger-Müller-Zählrohr|9|Messgerät für radioaktive Strahlung",
+  "Gleichgewicht|8|Zustand, in dem sich alle Kräfte ausgleichen",
+  "Grenzwinkel|7|Winkel, ab dem Totalreflexion auftritt",
+  "Gitter|Q1|Viele enge Spalte zur Zerlegung von Licht",
+  "Halbschatten|7|Bereich, in den nur ein Teil des Lichts gelangt",
+  "Hertz|7|Einheit der Frequenz, Schwingungen pro Sekunde",
+  "Hohlspiegel|7|Nach innen gewölbter Spiegel, der Licht bündelt",
+  "Heizung|7|Gibt Wärme an einen Raum ab",
+  "Hebel|8|Drehbarer Körper, mit dem man Kraft sparen kann",
+  "Hebelgesetz|8|Kraft mal Kraftarm gleich Last mal Lastarm",
+  "Hookesches Gesetz|8|Dehnung einer Feder ist proportional zur Kraft",
+  "Höhenenergie|8|Energie eines Körpers durch seine Lage",
+  "Halbleiter|9|Stoff, dessen Leitfähigkeit zwischen Leiter und Isolator liegt",
+  "Halbwertszeit|9|Zeit, in der die Hälfte der Kerne zerfällt",
+  "Hangabtriebskraft|9|Teil der Gewichtskraft, der parallel zum Hang wirkt",
+  "Hall-Effekt|Q1|Spannung quer zum Strom im Magnetfeld",
+  "Harmonische Schwingung|E|Schwingung, deren Rückstellkraft proportional zur Auslenkung ist",
+  "Kabel|7|Isolierte Leitung für elektrischen Strom",
+  "Kernschatten|7|Bereich, in den kein Licht der Quelle gelangt",
+  "Kompass|7|Magnetnadel, die sich im Erdmagnetfeld ausrichtet",
+  "Kurzschluss|7|Verbindung fast ohne Widerstand zwischen den Polen",
+  "Kelvin|7|Temperatureinheit, beginnt beim absoluten Nullpunkt",
+  "Kraft|8|Ursache für Verformung oder Änderung einer Bewegung",
+  "Kilogramm|7|Einheit der Masse",
+  "Kilowattstunde|8|Energieeinheit, 3,6 Millionen Joule",
+  "Kolbendruck|8|Druck, den ein Kolben auf Gas oder Flüssigkeit ausübt",
+  "Kernspaltung|9|Schwerer Atomkern zerfällt in leichtere und setzt Energie frei",
+  "Kernfusion|9|Leichte Atomkerne verschmelzen und setzen Energie frei",
+  "Kettenreaktion|9|Neutronen einer Spaltung lösen weitere Spaltungen aus",
+  "Kondensator|Q1|Bauteil, das Ladung und Energie im elektrischen Feld speichert",
+  "Kapazität|Q1|Ladung pro Spannung eines Kondensators",
+  "Kathode|9|Minuspol einer Elektronenröhre",
+  "Kreisbewegung|E|Bewegung auf einer Kreisbahn",
+  "Ladung|7|Eigenschaft von Körpern, positiv oder negativ",
+  "Lautsprecher|7|Wandelt elektrische Signale in Schall um",
+  "Lautstärke|7|Wie laut ein Ton klingt, wächst mit der Amplitude",
+  "Leiter|7|Stoff, der elektrischen Strom gut leitet",
+  "Licht|7|Sichtbarer Teil der elektromagnetischen Strahlung",
+  "Lichtquelle|7|Körper, der selbst Licht erzeugt",
+  "Lichtstrahl|7|Modell für den geraden Weg des Lichts",
+  "Linse|7|Durchsichtiger Körper, der Licht bündelt oder zerstreut",
+  "Lochkamera|7|Kasten mit kleinem Loch, der ein umgekehrtes Bild erzeugt",
+  "Lot|7|Hilfslinie senkrecht zur Oberfläche",
+  "Leistung|8|Energie pro Zeit",
+  "Luftdruck|8|Druck durch das Gewicht der Luft über uns",
+  "Lageenergie|8|Energie eines Körpers durch seine Höhe",
+  "Leuchtdiode|7|Halbleiterbauteil, das bei Stromfluss leuchtet",
+  "Lorentzkraft|Q1|Kraft auf bewegte Ladungen im Magnetfeld",
+  "Längswelle|E|Welle, die in Ausbreitungsrichtung schwingt",
+  "Magnet|7|Körper, der Eisen, Nickel und Cobalt anzieht",
+  "Magnetfeld|7|Raum, in dem magnetische Kräfte wirken",
+  "Membran|7|Dünne Haut, die Schall aufnimmt oder abgibt",
+  "Mikrofon|7|Wandelt Schall in elektrische Signale um",
+  "Mondfinsternis|7|Der Mond läuft durch den Schatten der Erde",
+  "Messgerät|7|Gerät, das den Wert einer Größe anzeigt",
+  "Masse|7|Eigenschaft eines Körpers, gemessen in kg",
+  "Mechanik|8|Lehre von Kräften und Bewegungen",
+  "Motor|8|Wandelt zugeführte Energie in Bewegung um",
+  "Manometer|8|Messgerät für Druck",
+  "Momentangeschwindigkeit|9|Geschwindigkeit in einem Augenblick",
+  "Massenzahl|9|Anzahl der Protonen und Neutronen im Kern",
+  "Moderator|9|Stoff, der Neutronen im Reaktor abbremst",
+  "Mikroskop|7|Gerät, das kleine Dinge stark vergrößert zeigt",
+  "Millikan-Versuch|Q1|Bestimmung der Elementarladung mit Öltröpfchen",
+  "Netzhaut|7|Schicht im Auge, auf der das Bild entsteht",
+  "Nordpol|7|Ende eines Magneten, das sich nach Norden ausrichtet",
+  "Nichtleiter|7|Stoff, der Strom praktisch nicht leitet",
+  "Netzgerät|7|Einstellbare Spannungsquelle für Versuche",
+  "Neumond|7|Mondphase, in der uns die unbeleuchtete Seite zugewandt ist",
+  "Neutron|7|Ungeladenes Teilchen im Atomkern",
+  "Newton|8|Einheit der Kraft",
+  "Normalkraft|8|Kraft senkrecht zur Unterlage",
+  "Nullpunkt|7|Beginn einer Skala, absolut bei −273,15 °C",
+  "Nebelkammer|9|Gerät, das Spuren radioaktiver Strahlung sichtbar macht",
+  "Nuklid|9|Atomkernsorte mit bestimmter Protonen- und Neutronenzahl",
+  "Netzebene|Q2|Ebene aus Atomen im Kristall, wichtig bei der Bragg-Reflexion",
+  "Optik|7|Lehre vom Licht",
+  "Oberton|7|Höherer Ton, der im Klang mitschwingt",
+  "Ohr|7|Sinnesorgan, das Schall wahrnimmt",
+  "Objektiv|7|Linse eines Geräts, die dem Gegenstand zugewandt ist",
+  "Ohm|8|Einheit des elektrischen Widerstands",
+  "Ohmsches Gesetz|8|Bei konstantem Widerstand sind Spannung und Stromstärke proportional",
+  "Oszilloskop|9|Gerät, das Spannungsverläufe sichtbar macht",
+  "Ortsfaktor|8|Gewichtskraft pro Masse, auf der Erde rund 9,81 N/kg",
+  "Oszillator|E|Körper oder System, das schwingen kann",
+  "Orbital|Q2|Aufenthaltsbereich eines Elektrons im Atom",
+  "Parallelschaltung|7|Schaltung mit mehreren Stromwegen nebeneinander",
+  "Pluspol|7|Anschluss einer Quelle mit Elektronenmangel",
+  "Pol|7|Ende eines Magneten oder Anschluss einer Quelle",
+  "Prisma|7|Glaskörper, der weißes Licht in Farben zerlegt",
+  "Proton|7|Positiv geladenes Teilchen im Atomkern",
+  "Pendel|7|Aufgehängter Körper, der hin und her schwingt",
+  "Pascal|8|Einheit des Drucks",
+  "Potenzielle Energie|8|Energie eines Körpers durch seine Lage",
+  "Periodendauer|E|Zeit für eine vollständige Schwingung",
+  "Photon|Q2|Energieportion des Lichts",
+  "Plattenkondensator|Q1|Kondensator aus zwei parallelen Platten",
+  "Phase|E|Augenblicklicher Zustand einer Schwingung",
+  "Plancksches Wirkungsquantum|Q2|Konstante h, verbindet Energie und Frequenz",
+  "Regenbogen|7|Farbband durch Brechung und Reflexion in Wassertropfen",
+  "Reflexion|7|Zurückwerfen von Licht oder Schall",
+  "Reihenschaltung|7|Schaltung, in der alle Bauteile hintereinander liegen",
+  "Reflexionsgesetz|7|Einfallswinkel gleich Reflexionswinkel",
+  "Reibung|8|Kraft, die eine Bewegung hemmt",
+  "Rolle|8|Rad mit Seil, das die Richtung einer Kraft ändert",
+  "Radioaktivität|9|Atomkerne zerfallen und senden Strahlung aus",
+  "Reaktionsweg|9|Strecke, die man vor dem Bremsen noch zurücklegt",
+  "Reaktor|9|Anlage für eine kontrollierte Kettenreaktion",
+  "Reichweite|9|Strecke, die Strahlung in einem Stoff zurücklegt",
+  "Resonanz|E|Starkes Mitschwingen bei passender Frequenz",
+  "Röntgenstrahlung|Q2|Energiereiche Strahlung, die Weichteile durchdringt",
+  "Rückstoß|9|Kraft entgegen der Richtung, in die etwas ausgestoßen wird",
+  "Sammellinse|7|Linse, die paralleles Licht im Brennpunkt bündelt",
+  "Schall|7|Schwingungen, die sich z. B. durch Luft ausbreiten",
+  "Schalter|7|Bauteil, das einen Stromkreis öffnet und schließt",
+  "Schaltplan|7|Zeichnung eines Stromkreises mit Symbolen",
+  "Schatten|7|Bereich, in den das Licht einer Quelle nicht gelangt",
+  "Schwingung|7|Regelmäßige Hin- und Herbewegung",
+  "Sicherung|7|Unterbricht den Stromkreis bei zu großer Stromstärke",
+  "Sonnenfinsternis|7|Der Mond verdeckt die Sonne",
+  "Spannung|7|Antrieb des elektrischen Stroms, gemessen in Volt",
+  "Spektrum|7|Farbband, in das sich Licht zerlegen lässt",
+  "Spiegel|7|Glatte Fläche, die Licht regelmäßig zurückwirft",
+  "Spule|7|Aufgewickelter Draht, bei Stromfluss magnetisch",
+  "Stromkreis|7|Geschlossener Weg für den elektrischen Strom",
+  "Stromstärke|7|Ladung, die pro Sekunde durch den Leiter fließt",
+  "Schweredruck|8|Druck durch das Gewicht der Flüssigkeit darüber",
+  "Spannenergie|8|Energie einer verformten Feder",
+  "Schiefe Ebene|8|Geneigte Fläche, mit der man Kraft spart",
+  "Strahlung|7|Energietransport ohne Stoff, z. B. Licht",
+  "Stehende Welle|Q1|Welle mit festen Knoten und Bäuchen",
+  "Taschenlampe|7|Tragbare Lampe mit Batterie",
+  "Temperatur|7|Maß dafür, wie heiß oder kalt etwas ist",
+  "Thermometer|7|Messgerät für die Temperatur",
+  "Ton|7|Schall aus einer gleichmäßigen Schwingung",
+  "Tonhöhe|7|Hängt von der Frequenz ab",
+  "Totalreflexion|7|Licht wird an der Grenzfläche vollständig zurückgeworfen",
+  "Teilchenmodell|7|Vorstellung, dass alles aus kleinsten Teilchen besteht",
+  "Trägheit|8|Körper behält ohne Kraft seine Bewegung bei",
+  "Transformator|9|Ändert Wechselspannungen mit zwei Spulen",
+  "Transistor|10|Halbleiterbauteil zum Schalten und Verstärken",
+  "Treibhauseffekt|9|Gase halten Wärmestrahlung in der Atmosphäre zurück",
+  "Turbine|8|Rad, das von Wasser, Dampf oder Wind angetrieben wird",
+  "Trägheitssatz|8|Ohne Kraft bleibt ein Körper in Ruhe oder gleichförmiger Bewegung",
+  "Volt|7|Einheit der elektrischen Spannung",
+  "Voltmeter|7|Messgerät für die Spannung",
+  "Vakuum|7|Raum ohne Stoff, in dem sich kein Schall ausbreitet",
+  "Vollmond|7|Mondphase, in der die ganze beleuchtete Seite sichtbar ist",
+  "Verdampfen|7|Übergang von flüssig zu gasförmig",
+  "Vergrößerung|7|Verhältnis von Bildgröße zu Gegenstandsgröße",
+  "Verbraucher|7|Gerät, das elektrische Energie umwandelt",
+  "Verformung|8|Änderung der Form durch eine Kraft",
+  "Volumen|7|Rauminhalt eines Körpers",
+  "Verzögerung|9|Abnahme der Geschwindigkeit pro Zeit",
+  "Verbrennungsmotor|9|Wandelt chemische Energie eines Brennstoffs in Bewegung um",
+  "Wärme|7|Energie, die von heiß nach kalt übergeht",
+  "Wärmeleitung|7|Wärme wandert durch einen Stoff, ohne dass er sich bewegt",
+  "Wärmestrahlung|7|Wärmetransport ohne Stoff, z. B. von der Sonne",
+  "Wölbspiegel|7|Nach außen gewölbter Spiegel mit großem Blickfeld",
+  "Wasserkraftwerk|8|Gewinnt elektrische Energie aus fließendem Wasser",
+  "Watt|8|Einheit der Leistung, Joule pro Sekunde",
+  "Widerstand|8|Spannung geteilt durch Stromstärke",
+  "Wirkungsgrad|8|Genutzte Energie geteilt durch zugeführte Energie",
+  "Wechselwirkung|8|Zwei Körper üben gleich große, entgegengesetzte Kräfte aufeinander aus",
+  "Wechselstrom|8|Strom, der ständig die Richtung wechselt",
+  "Welle|7|Schwingung, die sich ausbreitet und Energie transportiert",
+  "Wellenlänge|E|Abstand zweier benachbarter Wellenberge",
+  "Weg-Zeit-Diagramm|7|Zeigt, welcher Weg zu welcher Zeit zurückgelegt ist",
+  "Winkelgeschwindigkeit|E|Überstrichener Winkel pro Zeit",
+  "Welle-Teilchen-Dualismus|Q2|Quantenobjekte zeigen Wellen- und Teilcheneigenschaften"
+];
+var BR_MIN = 6, BR_RANG = ["5", "6", "7", "8", "9", "10", "E", "Q1", "Q2"];
+
+function brNorm(s){
+  return String(s).toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/[^a-z0-9]/g, "");
+}
+function brAnfang(s){ return brNorm(s).charAt(0).toUpperCase(); }
+
+var BR_SAETZE = [];
+[["Mathematik", BR_MATHE], ["Physik", BR_PHYSIK]].forEach(function(f){
+  var alle = f[1].map(function(z){ var t = z.split("|"); return { w:t[0], ab:BR_RANG.indexOf(t[1]), h:t[2], b:brAnfang(t[0]) }; });
+  BR_RANG.forEach(function(st, r){
+    var liste = alle.filter(function(x){ return x.ab <= r; }), zahl = {}, bst;
+    liste.forEach(function(x){ zahl[x.b] = (zahl[x.b] || 0) + 1; });
+    bst = Object.keys(zahl).filter(function(b){ return zahl[b] >= BR_MIN; }).sort();
+    if(bst.length) BR_SAETZE.push({ fach:f[0], stufe:st, titel:"Fachbegriffe", begriffe:liste, buchstaben:bst });
+  });
+});
+
+/* -----------------------------------------------------------------------
+   BUCHSTABENRUNDE: Zustand
+   ----------------------------------------------------------------------- */
+
+var BR_KEY = "buchstabenrunde_v1", BR_PUNKTE = [3, 2, 1], BR_ERKLAERT = 2;
+var brst = { satz:0, teams:4, zeit:15, erkl:3, punkte:[], phase:"", bst:"", weg:[], start:0,
+             dran:0, raus:[], worte:[], schritte:[], aufgaben:[], nr:0, offen:false };
+var brTakt = null, brRest = 0;
+
+function brSatz(){ return BR_SAETZE[brst.satz]; }
+function brSave(){ try { localStorage.setItem(BR_KEY, JSON.stringify(brst)); } catch(err){} }
+function brLoad(){
+  try {
+    var s = JSON.parse(localStorage.getItem(BR_KEY));
+    return s && s.phase && BR_SAETZE[s.satz] ? s : null;
+  } catch(err){ return null; }
+}
+function brVergessen(){ try { localStorage.removeItem(BR_KEY); } catch(err){} }
+function brMisch(a){
+  var b = a.slice(), i, j, t;
+  for(i = b.length - 1; i > 0; i--){ j = Math.floor(Math.random() * (i + 1)); t = b[i]; b[i] = b[j]; b[j] = t; }
+  return b;
+}
+function brTeam(i){ return "Team " + (i + 1); }
+function brFinde(w){
+  var n = brNorm(w), l = brSatz().begriffe, i;
+  for(i = 0; i < l.length; i++) if(brNorm(l[i].w) === n) return l[i];
+  return null;
+}
+
+/* -----------------------------------------------------------------------
+   BUCHSTABENRUNDE: Ablauf
+   ----------------------------------------------------------------------- */
+
+function brHalt(){ if(brTakt) clearInterval(brTakt); brTakt = null; }
+function brNeu(){
+  brst.punkte = [];
+  for(var i = 0; i < brst.teams; i++) brst.punkte.push(0);
+  brst.weg = []; brst.start = 0;
+  zeigeSeite("brGame");
+  brLosen();
+}
+function brLosen(){
+  var alle = brSatz().buchstaben.filter(function(b){ return b !== brst.bst; });
+  var frisch = alle.filter(function(b){ return brst.weg.indexOf(b) < 0; });
+  if(!frisch.length){ brst.weg = []; frisch = alle; }
+  brst.bst = brMisch(frisch)[0];
+  brst.phase = "los"; brst.raus = []; brst.worte = []; brst.schritte = []; brst.aufgaben = []; brst.nr = 0;
+  brst.dran = brst.start % brst.teams;
+  brSave(); brRender();
+  var e = el("brBst"), l = brMisch(brSatz().buchstaben), k = 0;
+  e.className = "br-bst dreht";
+  brTakt = setInterval(function(){
+    if(++k > 14){ brHalt(); e.textContent = brst.bst; e.className = "br-bst"; return; }
+    e.textContent = l[k % l.length];
+  }, 70);
+}
+function brStarte(){ brst.phase = "runde"; brst.weg.push(brst.bst); brZug(); }
+function brZug(){ brRest = brst.zeit; brSave(); brRender(); brUhr(); }
+function brNaechstes(von){
+  for(var k = 1, i; k <= brst.teams; k++){ i = (von + k) % brst.teams; if(brst.raus.indexOf(i) < 0) return i; }
+  return von;
+}
+function brMerke(){
+  brst.schritte.push({ dran:brst.dran, raus:brst.raus.slice(), worte:brst.worte.slice(), punkte:brst.punkte.slice() });
+}
+function brUhr(){
+  brHalt();
+  var ende = Date.now() + brRest * 1000;
+  brTakt = setInterval(function(){
+    if(el("brGame").style.display === "none"){ brHalt(); return; }
+    brRest = Math.max(0, (ende - Date.now()) / 1000);
+    if(brRest <= 0){ brHalt(); beep(); }
+    brUhrZeigen();
+  }, 80);
+  brUhrZeigen();
+}
+function brUhrZeigen(){
+  if(!el("brZahl")) return;
+  el("brZahl").textContent = Math.ceil(brRest);
+  el("brBalken").style.width = 100 * brRest / brst.zeit + "%";
+  el("brUhrBox").className = "br-uhr" + (brRest <= 3 ? " knapp" : "");
+  el("brPauseBtn").textContent = brTakt ? "Pause" : "Weiter zählen";
+  el("brPauseBtn").style.display = brRest > 0 ? "" : "none";
+  if(brRest <= 0) el("brMeldung").textContent = "Zeit ist um!";
+}
+function brGilt(){
+  var w = el("brWort").value.trim(), n = brNorm(w), doppelt;
+  if(n){
+    doppelt = brst.worte.some(function(x){ return brNorm(x) === n; });
+    if(doppelt || brAnfang(w) !== brst.bst){
+      el("brMeldung").textContent = doppelt ? "„" + w + "“ gab es schon." : "„" + w + "“ beginnt nicht mit " + brst.bst + ".";
+      el("brWort").select();
+      return;
+    }
+  }
+  brMerke();
+  if(n){ var treffer = brFinde(w); brst.worte.push(treffer ? treffer.w : w); }
+  brst.dran = brNaechstes(brst.dran);
+  brZug();
+}
+function brRaus(){
+  var platz = brst.teams - brst.raus.length;
+  brMerke();
+  brst.punkte[brst.dran] += BR_PUNKTE[platz - 1] || 0;
+  brst.raus.push(brst.dran);
+  brst.dran = brNaechstes(brst.dran);
+  if(platz > 2){ brZug(); return; }
+  brst.punkte[brst.dran] += BR_PUNKTE[0];
+  brst.raus.push(brst.dran);
+  brHalt();
+  brst.phase = "sieg";
+  brSave(); brRender();
+}
+function brZurueck(){
+  var s = brst.schritte.pop();
+  if(!s) return;
+  brHalt();
+  brst.dran = s.dran; brst.raus = s.raus; brst.worte = s.worte; brst.punkte = s.punkte;
+  brst.phase = "runde"; brRest = brst.zeit;
+  brSave(); brRender(); brUhrZeigen();
+}
+/* Genannte Begriffe zuerst, fehlende aus der Liste; die frueh Ausgeschiedenen beginnen */
+function brErklaeren(){
+  var worte = brMisch(brst.worte), rest = brMisch(brSatz().begriffe.filter(function(x){
+    return x.b === brst.bst && brst.worte.indexOf(x.w) < 0;
+  })).map(function(x){ return x.w; });
+  brst.aufgaben = worte.concat(rest).slice(0, brst.erkl);
+  brst.nr = 0; brst.offen = false;
+  brst.phase = "erkl";
+  brSave(); brRender();
+}
+function brErklaert(ok){
+  if(ok) brst.punkte[brst.raus[brst.nr % brst.teams]] += BR_ERKLAERT;
+  brst.nr++; brst.offen = false;
+  if(brst.nr >= brst.aufgaben.length) brst.phase = "ende";
+  brSave(); brRender();
+}
+
+/* -----------------------------------------------------------------------
+   BUCHSTABENRUNDE: Anzeige
+   ----------------------------------------------------------------------- */
+
+function brText(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function brKnopf(id, text, haupt){ return '<button type="button" class="btn ' + (haupt ? "btn-primary" : "btn-quiet") + '" id="' + id + '">' + text + '</button>'; }
+function brRender(){
+  brHalt();
+  var p = brst.phase, s = "", jetzt = p === "erkl" ? brst.raus[brst.nr % brst.teams] : p === "runde" ? brst.dran : -1;
+  el("brStand").innerHTML = brst.punkte.map(function(x, i){
+    var k = brst.raus.indexOf(i), platz = brst.teams - k;
+    var info = i === jetzt ? (p === "erkl" ? "erklärt" : "ist dran") : k < 0 ? "drin" : platz + ". Platz";
+    return '<div class="br-team' + (i === jetzt ? " dran" : p === "runde" && k >= 0 ? " raus" : "") + '"><b>' + brTeam(i) +
+      '<i style="font-style:normal">' + x + '</i></b><span>' + info + '</span></div>';
+  }).join("");
+  var kopf = function(text){
+    return '<div class="br-kopf"><div class="br-bst" id="brBst">' + brst.bst + '</div><div class="br-dran">' + text + '</div></div>';
+  };
+  var zurueck = brst.schritte.length ? brKnopf("brZurueckBtn", "Letzter Schritt zurück") : "";
+  var worte = '<div class="br-worte">' + brst.worte.map(function(w){ return "<span>" + brText(w) + "</span>"; }).join("") + "</div>";
+
+  if(p === "los"){
+    s = kopf("Fachbegriffe " + brSatz().fach) + '<p class="sub" style="text-align:center">' + brTeam(brst.dran) + ' beginnt.</p>' +
+      '<div class="br-mitte">' + brKnopf("brLosBtn", "Runde starten", true) + brKnopf("brNeuBstBtn", "Anderer Buchstabe") + brKnopf("brRausBtn", "Einstellungen") + '</div>';
+  } else if(p === "runde"){
+    s = kopf(brTeam(brst.dran)) +
+      '<div class="br-uhr" id="brUhrBox"><b id="brZahl"></b><div class="br-balken"><i id="brBalken"></i></div></div>' +
+      '<p class="br-meldung" id="brMeldung" aria-live="polite"></p>' +
+      '<div class="br-mitte"><input class="br-ein" id="brWort" autocomplete="off" spellcheck="false" aria-label="Begriff mitschreiben" placeholder="Begriff mitschreiben, dann Enter">' +
+      brKnopf("brGiltBtn", "Gilt, weiter", true) + brKnopf("brAusBtn", "Raus") + '</div>' + worte +
+      '<div class="br-mitte">' + brKnopf("brPauseBtn", "Pause") + zurueck + '</div>';
+  } else if(p === "sieg"){
+    s = kopf(brTeam(brst.raus[brst.teams - 1]) + " gewinnt die Runde") + worte + '<div class="br-mitte">' +
+      brKnopf("brErklBtn", brst.erkl ? "Begriffe erklären" : "Alle Begriffe zeigen", true) + zurueck + '</div>';
+  } else if(p === "erkl"){
+    var w = brst.aufgaben[brst.nr], t = brFinde(w);
+    s = '<div class="br-karte"><p class="label">Begriff ' + (brst.nr + 1) + ' von ' + brst.aufgaben.length + '</p><h2>' + brText(w) + '</h2>' +
+      '<p class="sub">' + brTeam(jetzt) + ' erklärt in ein bis zwei Sätzen.</p>' +
+      (brst.offen ? '<p class="br-loesung">' + (t ? brText(t.h) : "Nicht in der Liste, bitte selbst entscheiden.") + '</p>' : "") +
+      '<div class="br-mitte">' + (brst.offen ? "" : brKnopf("brZeigBtn", "Erklärung zeigen")) +
+      brKnopf("brJaBtn", "Richtig erklärt, +" + BR_ERKLAERT, true) + brKnopf("brNeinBtn", "Nicht richtig") + '</div></div>';
+  } else if(p === "ende"){
+    var da = brst.worte.map(brNorm), l = brSatz().begriffe.filter(function(x){ return x.b === brst.bst; })
+      .sort(function(a, b){ return brNorm(a.w) < brNorm(b.w) ? -1 : 1; });
+    var eigene = brst.worte.filter(function(x){ return !brFinde(x); });
+    s = '<h2>Fachbegriffe mit ' + brst.bst + '</h2><p class="sub">Grün hinterlegt: in dieser Runde genannt.' +
+      (eigene.length ? " Außerdem genannt: " + brText(eigene.join(", ")) + "." : "") + '</p>' +
+      '<div class="br-mitte">' + brKnopf("brWeiterBtn", "Nächster Buchstabe", true) + brKnopf("brRausBtn", "Einstellungen") + '</div>' +
+      '<div class="br-liste">' + l.map(function(x){
+        return '<div' + (da.indexOf(brNorm(x.w)) >= 0 ? ' class="ja"' : "") + '><b>' + brText(x.w) + '</b><small>' + brText(x.h) + '</small></div>';
+      }).join("") + '</div>';
+  }
+  el("brFeld").innerHTML = s;
+  if(p === "runde") el("brWort").focus();
+}
+
+/* -----------------------------------------------------------------------
+   BUCHSTABENRUNDE: Vorbereitung und Bedienung
+   ----------------------------------------------------------------------- */
+
+function brSetupFuellen(){
+  var s = brSatz(), alt = brLoad(), stufen = [], idx = {};
+  BR_SAETZE.forEach(function(x, i){ if(x.fach === s.fach){ stufen.push(x.stufe); idx[x.stufe] = i; } });
+  mmOptionen("brFachSel", ["Mathematik", "Physik"], String, s.fach);
+  mmOptionen("brStufeSel", stufen, fStufeName, s.stufe);
+  mmOptionen("brTeams", [2, 3, 4, 5, 6, 7, 8], String, brst.teams);
+  mmOptionen("brZeit", [5, 8, 10, 15, 20, 30, 45, 60], function(z){ return z + " Sekunden"; }, brst.zeit);
+  mmOptionen("brErkl", [0, 2, 3, 4, 6, 8], function(n){ return n ? n + " Begriffe" : "nichts"; }, brst.erkl);
+  el("brSatzInfo").textContent = s.begriffe.length + " Begriffe mit Kurzerklärung, alles bis zu dieser Stufe. Buchstaben: " + s.buchstaben.join(" ");
+  el("brResume").style.display = alt ? "block" : "none";
+  if(alt) el("brResumeInfo").textContent = BR_SAETZE[alt.satz].fach + ", " + stOhneTrenner(fStufeName(BR_SAETZE[alt.satz].stufe)) +
+    ", Punkte: " + alt.punkte.join(" : ");
+  el("kopfUnter").textContent = s.fach + ", " + stOhneTrenner(fStufeName(s.stufe));
+  document.title = "Buchstabenrunde";
+}
+function brWaehle(fach, stufe){
+  var erster = -1;
+  BR_SAETZE.forEach(function(x, i){
+    if(x.fach !== fach) return;
+    if(erster < 0) erster = i;
+    if(x.stufe === stufe) brst.satz = i;
+  });
+  if(brSatz().fach !== fach) brst.satz = erster;
+  brSetupFuellen();
+}
+function brZumSetup(){ brHalt(); brSetupFuellen(); zeigeSeite("brSetup"); }
+function brFortsetzen(){
+  var s = brLoad();
+  if(!s) return;
+  brst = s; brRest = brst.zeit;
+  zeigeSeite("brGame");
+  brRender(); brUhrZeigen();
+}
+
+el("brStartBtn").innerHTML = ic("play") + "Spiel starten";
+el("brFachSel").addEventListener("change", function(){ brWaehle(el("brFachSel").value, brSatz().stufe); });
+el("brStufeSel").addEventListener("change", function(){ brWaehle(brSatz().fach, el("brStufeSel").value); });
+[["brTeams", "teams"], ["brZeit", "zeit"], ["brErkl", "erkl"]].forEach(function(p){
+  el(p[0]).addEventListener("change", function(){ brst[p[1]] = +el(p[0]).value; });
+});
+el("brStartBtn").addEventListener("click", function(){
+  if(!brLoad()){ brNeu(); return; }
+  askConfirm("Neues Spiel", "Das angefangene Spiel mit seinen Punkten wird verworfen.", brNeu, "Neues Spiel");
+});
+el("brResumeBtn").addEventListener("click", brFortsetzen);
+el("brVerwerfenBtn").addEventListener("click", function(){ brVergessen(); brSetupFuellen(); });
+el("brFeld").addEventListener("keydown", function(e){
+  if(e.target.id === "brWort" && e.key === "Enter" && el("brWort").value.trim()){ e.preventDefault(); brGilt(); }
+});
+el("brFeld").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("button") : null;
+  if(!b) return;
+  if(b.id === "brLosBtn") brStarte();
+  else if(b.id === "brNeuBstBtn") brLosen();
+  else if(b.id === "brRausBtn") brZumSetup();
+  else if(b.id === "brGiltBtn") brGilt();
+  else if(b.id === "brAusBtn") brRaus();
+  else if(b.id === "brPauseBtn"){ if(brTakt){ brHalt(); brUhrZeigen(); } else brUhr(); el("brWort").focus(); }
+  else if(b.id === "brZurueckBtn") brZurueck();
+  else if(b.id === "brErklBtn"){ if(brst.erkl) brErklaeren(); else { brst.phase = "ende"; brSave(); brRender(); } }
+  else if(b.id === "brZeigBtn"){ brst.offen = true; brSave(); brRender(); }
+  else if(b.id === "brJaBtn") brErklaert(true);
+  else if(b.id === "brNeinBtn") brErklaert(false);
+  else if(b.id === "brWeiterBtn"){ brst.start++; brLosen(); }
+});
+
+/* -----------------------------------------------------------------------
    STIRNRATEN
    Kleine Gruppe, ein Tablet. Eine Person haelt es an die Stirn, die anderen
    sehen die Karte. Zwei Kategorien:
@@ -35376,6 +36252,18 @@ function thumbDomino(){
   return '<svg viewBox="-17 0 160 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + s + '</svg>';
 }
 
+function thumbBuchstaben(){
+  /* Buchstabenkarte, daneben Begriffe mit diesem Anfang */
+  var s = "", b = [46, 34, 52];
+  b.forEach(function(w, i){
+    var y = 22 + i * 21;
+    s += '<text x="84" y="' + (y + 10) + '" font-size="14" font-weight="700" fill="var(--mathe)">S</text>' +
+      '<path d="M96 ' + (y + 6) + 'h' + w + '" stroke="var(--line-3)" stroke-width="3" stroke-linecap="round"/>';
+  });
+  return '<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    '<rect x="16" y="20" width="54" height="60" rx="4" fill="var(--mathe-soft)" stroke="var(--mathe)" stroke-width="1.6"/>' +
+    '<text x="43" y="65" font-size="44" font-weight="700" text-anchor="middle" fill="var(--mathe)">S</text>' + s + '</svg>';
+}
 function thumbStirn(){
   /* Kopf mit Karte an der Stirn, zwei Sprechblasen */
   return '<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
@@ -35475,6 +36363,12 @@ var SPIELE = [
     start:function(){ kwSetupFuellen(); zeigeSeite("kwSetup"); }
   },
   {
+    id:"buchstaben", name:"Buchstabenrunde", icon:"buchstabe", bild:thumbBuchstaben,
+    text:"Ein Anfangsbuchstabe, reihum nennt je ein Team einen Fachbegriff. Wer nichts mehr weiß, ist raus. Danach werden genannte Begriffe erklärt.",
+    badge:function(){ return brLoad() ? "Angefangenes Spiel" : ""; },
+    start:function(){ brSetupFuellen(); zeigeSeite("brSetup"); }
+  },
+  {
     id:"stirn", name:"Stirnraten", icon:"stirn", bild:thumbStirn,
     text:"In kleinen Gruppen mit einem Tablet an der Stirn. Die anderen erklären den Fachbegriff oder denken sich zur gezeigten Lösung eine passende Aufgabe aus.",
     badge:function(){ return snLoad() ? "Angefangene Partie" : ""; },
@@ -35515,6 +36409,7 @@ var ST_EINHEIT = {
 };
 ST_EINHEIT.domino = ["Dominosatz", "Dominosätze"];
 ST_EINHEIT.kreuzwort = ["Rätselsatz", "Rätselsätze"];
+ST_EINHEIT.buchstaben = ["Begriffsliste", "Begriffslisten"];
 ST_EINHEIT.stirn = ["Kartensatz", "Kartensätze"];
 var ST_PFEIL = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 var stWahl = null;
@@ -35531,6 +36426,7 @@ function stSaetze(spiel, stufe, fach){
   if(spiel === "domino") liste = DM_SAETZE;
   if(spiel === "speed") liste = SR_SAETZE;
   if(spiel === "kreuzwort") liste = KW_SAETZE;
+  if(spiel === "buchstaben") liste = BR_SAETZE;
   if(spiel === "stirn") liste = SN_SAETZE;
   var fachName = fach === "physik" ? "Physik" : "Mathematik";
   var idx = [];
@@ -35687,6 +36583,8 @@ function stStarte(sp, stufe, fach){
     if(idx.indexOf(srstate.satz) < 0) srWaehle(idx[0]);
   } else if(sp.id === "kreuzwort"){
     if(idx.indexOf(kwst.satz) < 0) kwst.satz = idx[0];
+  } else if(sp.id === "buchstaben"){
+    if(idx.indexOf(brst.satz) < 0) brst.satz = idx[0];
   } else if(sp.id === "stirn"){
     if(idx.indexOf(snst.satz) < 0) snst.satz = idx[0];
   }
@@ -35731,6 +36629,7 @@ var SEITEN = ["startseite", "setup", "bingoSetup", "game", "bingoGame",
 
 SEITEN.push("dominoSetup", "dominoGame");
 SEITEN.push("kwSetup", "kwGame");
+SEITEN.push("brSetup", "brGame");
 SEITEN.push("snSetup", "snGame");
 function zeigeSeite(name){
   SEITEN.forEach(function(id){
@@ -35777,6 +36676,10 @@ function zeigeSeite(name){
   if(name === "kwSetup" || name === "kwGame"){
     document.body.classList.add(name === "kwSetup" ? "einstellung" : "handy");
     el("kopfTitel").textContent = "Kreuzworträtsel";
+  }
+  if(name === "brSetup" || name === "brGame"){
+    if(name === "brSetup") document.body.classList.add("einstellung");
+    el("kopfTitel").textContent = "Buchstabenrunde";
   }
   if(name === "snSetup" || name === "snGame"){
     document.body.classList.add(name === "snSetup" ? "einstellung" : "handy");
