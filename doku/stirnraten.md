@@ -10,6 +10,24 @@ Kleine Gruppe, ein Tablet, ohne Internet. Eine Person hält es an die Stirn, die
 
 **Link.** `#stirnraten=KURZ-KATEGORIE-ZEIT`, z. B. `#stirnraten=quadrat9-loesungen-60` (Zeit 60, 90 oder 120, gilt für Begriffe). Neuladen setzt fort, ein neuer Scan beginnt neu.
 
-Sätze: `quadrat9` (32 Begriffe, 31 Lösungen). Schreibweisen nach Tims Skript 9b: Scheitelpunktsform, Normalform, faktorisierte Form, p,q-Formel.
+**Kurzform.** Alle Sätze außer `quadrat9` stehen als `snSatzAus(kurz, fach, stufe, titel, unter, [Begriffe], [Lösungen])` mit einer Karte je Zeile: `Begriff # Erklärung` bzw. `Lösung # Art # Beispielaufgabe`. `$…$` ist Formelsatz: `^{ }`, `_{ }`, `{a/b}`, `√( )`; außerhalb davon gehen `{a/b}` und der Spaltenvektor `[a;b;c]`. Lange Wörter mit weichem Trennstrich an der Wortfuge.
 
-Die Fassung für die Spielstunde (16 Off-Topic-Kategorien, Punkte per QR-Code) liegt im Projekt `Spielstunde`.
+Sätze (55; Physik Klasse 8 fehlt, weil dort laut Stoffverteilung kein Physikunterricht ist):
+
+- Mathematik Klasse 7: `rational7`, `funktionen7`, `prozent7`, `winkel7`
+- Mathematik Klasse 9: `wahrsch9`, `reell9`, `kreis9`, `pythagoras9`, `zylinder9`
+- Mathematik Klasse 8: `terme8`, `gleich8`, `flaeche8`, `linear8`, `lgs8`
+- Mathematik Klasse 10: `potenzen10`, `expo10`, `aehnlich10`, `trigo10`, `koerper10`, `ganzrat10`
+- Mathematik E: `ableitunge`, `kurvee`, `vektorene`, `stoche`
+- Mathematik Q1: `integralq1`, `efunktionq1`, `ebenenq1`, `binomialq1`
+- Mathematik Q2: `scharenq2`, `testenq2`
+- Physik Klasse 7: `strom7`, `optik7`, `waerme7`, `magnet7`
+- Physik Klasse 9: `bewegung9`, `kraft9`, `emag9`, `linsen9`, `radio9`
+- Physik Klasse 10: `elektr10`, `energie10`, `kern10`, `klima10`, `beweg10`
+- Physik E: `kinematike`, `dynamike`, `kreise`, `gravitation`, `efelde`
+- Physik Q1: `induktionq1`, `schwingq1`, `wellenq1`
+- Physik Q2: `quantenq2`, `atomq2`
+
+`quadrat9` (Klasse 9, 32 Begriffe, 31 Lösungen) war der Pilot. Schreibweisen nach Tims Skript 9b: Scheitelpunktsform, Normalform, faktorisierte Form, p,q-Formel.
+
+Die Fassung für die Spielstunde (26 Off-Topic-Kategorien, Punkte per QR-Code) liegt im Projekt `Spielstunde`.
