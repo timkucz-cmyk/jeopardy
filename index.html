@@ -1631,6 +1631,49 @@
   #kwGame.kw-eng .kw-knoepfe .btn{min-height:36px;}
   #kwGame.kw-eng .kw-stand b{font-size:18px;}
 
+  /* ---------- Stirnraten (Praefix sn) ---------- */
+  #snGame{position:fixed; top:0; left:0; right:0; bottom:0; z-index:5; overflow:hidden; background:var(--surface-soft);
+    -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none;}
+  #snGame button{touch-action:manipulation;}
+  .sn-raus{position:absolute; top:12px; right:12px; z-index:2; width:52px; height:52px; display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line-2); border-radius:8px; background:var(--surface-page); color:var(--fg-3);}
+  .sn-wrap{height:100%; overflow-y:auto; padding:16px;}
+  .sn-mitte{min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; text-align:center;}
+  #snGame h2{margin:0; font-size:clamp(34px, 6vw, 56px); line-height:1.15; color:var(--fg-1);}
+  .sn-klein{margin:0; font-size:19px; color:var(--fg-3);}
+  .sn-regel{margin:0; max-width:34em; font-size:21px; line-height:1.4; color:var(--fg-2);}
+  .sn-wahl{display:flex; flex-wrap:wrap; justify-content:center; gap:10px;}
+  .sn-wahl .btn{min-height:52px; font-size:19px;}
+  .btn.sn-gross{min-height:64px; padding:12px 34px; font-size:24px; justify-content:center;}
+  .sn-zahl{font-size:min(50vw, 50vh); line-height:1; font-weight:700; color:var(--mathe); font-variant-numeric:tabular-nums;}
+  .sn-spiel{height:100%; display:flex; flex-direction:column; gap:12px;}
+  .sn-oben{display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:52px; padding-right:66px; font-size:22px; color:var(--fg-2);}
+  .sn-uhr{font-size:36px; font-weight:700; color:var(--fg-1); font-variant-numeric:tabular-nums;}
+  .sn-uhr.knapp{color:var(--mathe);}
+  .sn-art{text-align:center;}
+  .sn-punkte{white-space:nowrap;}
+  .sn-feld{flex:1; min-height:0; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .sn-wort{max-width:100%; text-align:center; font-weight:700; line-height:1.12; color:var(--fg-1); hyphens:manual;}
+  .sn-wort .m{white-space:nowrap;}
+  .sn-hilfe{min-height:64px; padding-top:8px; text-align:center; font-size:22px; line-height:1.35; color:var(--fg-2);}
+  .sn-hilfe .m, .sn-zeile .m{white-space:nowrap;}
+  .sn-knoepfe{display:flex; justify-content:center; gap:16px;}
+  .sn-knoepfe .btn{flex:0 1 280px;}
+  .sn-blitz{display:none; position:absolute; top:0; left:0; right:0; bottom:0; z-index:3; align-items:center; justify-content:center;
+    font-size:min(16vw, 130px); font-weight:700; color:var(--surface-page);}
+  .sn-blitz.an{display:flex;}
+  .sn-blitz.ok{background:var(--ok);}
+  .sn-blitz.weiter{background:var(--fg-3);}
+  .sn-ende{max-width:820px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center;}
+  .sn-liste{width:100%; background:var(--surface-page); border:1px solid var(--line-2); border-radius:10px; overflow:hidden;}
+  .sn-zeile{width:100%; display:flex; gap:12px; align-items:flex-start; padding:12px 14px; margin:0; border:0; background:none;
+    text-align:left; font:inherit; font-size:20px; line-height:1.3; color:var(--fg-2);}
+  .sn-zeile + .sn-zeile{border-top:1px solid var(--line-1);}
+  .sn-zeile.ok b{color:var(--ok);}
+  .sn-zeile small{display:block; font-size:17px; color:var(--fg-3);}
+  .sn-haken{flex:none; width:26px; text-align:center; color:var(--fg-3);}
+  .sn-zeile.ok .sn-haken{color:var(--ok);}
+
 </style>
 </head>
 <body>
@@ -3019,6 +3062,92 @@
       <div class="kw-liste" id="kwListe"></div>
     </div>
     <div class="kw-ende" id="kwEnde" style="display:none"></div>
+  </section>
+
+  <!-- ============ STIRNRATEN ============ -->
+  <section id="snSetup" style="display:none">
+
+    <div class="ek-hinweis" id="snResume" style="display:none">
+      <p class="ek-hinweis-titel">Angefangene Partie</p>
+      <p class="sub" id="snResumeInfo"></p>
+      <div class="row">
+        <button class="btn btn-primary" id="snResumeBtn">Partie fortsetzen</button>
+        <button class="btn btn-quiet" id="snVerwerfenBtn">Verwerfen</button>
+      </div>
+    </div>
+
+    <div class="st-schritt aktiv">
+      <div class="st-leitung" aria-hidden="true"><span class="st-nr">1</span><span class="st-linie"></span></div>
+      <div class="st-inhalt">
+        <h2 class="st-frage">Kartensatz</h2>
+        <div class="katalogwahl">
+          <label class="feld"><span class="label">Fach</span>
+            <select id="snFachSel"></select></label>
+          <label class="feld"><span class="label">Klassenstufe</span>
+            <select id="snStufeSel"></select></label>
+          <label class="feld"><span class="label">Kartensatz</span>
+            <select id="snSatzSel"></select></label>
+        </div>
+        <p class="note" id="snSatzInfo"></p>
+      </div>
+    </div>
+
+    <div class="st-schritt aktiv">
+      <div class="st-leitung" aria-hidden="true"><span class="st-nr">2</span><span class="st-linie"></span></div>
+      <div class="st-inhalt">
+        <h2 class="st-frage">Partie einstellen</h2>
+        <div class="katalogwahl">
+          <label class="feld"><span class="label">Kategorie zu Beginn</span>
+            <select id="snKat">
+              <option value="begriffe">Fachbegriffe erklären</option>
+              <option value="loesungen">Lösungen: Aufgabe dazu ausdenken</option>
+            </select></label>
+          <label class="feld"><span class="label">Zeit je Runde</span>
+            <select id="snZeit">
+              <option value="60">Begriffe 1 min, Lösungen 2 min</option>
+              <option value="90">Begriffe 1:30 min, Lösungen 3 min</option>
+              <option value="120">Begriffe 2 min, Lösungen 4 min</option>
+            </select></label>
+        </div>
+        <p class="note">Die Kategorie lässt sich vor jeder Runde wechseln.</p>
+        <details class="ek-regeln">
+          <summary>So läuft das Spiel</summary>
+          <ol>
+            <li>Drei bis fünf Personen, ein Tablet. Eine Person rät und hält es an die Stirn, die anderen sehen die Karte.</li>
+            <li><b>Fachbegriffe:</b> Die anderen erklären den Begriff, ohne ihn oder Teile davon zu nennen.</li>
+            <li><b>Lösungen:</b> Auf der Karte steht eine Lösung. Die anderen denken sich eine Aufgabe aus, die genau darauf führt. Die ratende Person rechnet.</li>
+            <li>Nach unten kippen heißt erraten, nach oben weiter. Danach das Tablet wieder aufrecht halten. Die Knöpfe gehen auch.</li>
+            <li>Das Kippen braucht beim ersten Start die Erlaubnis für den Bewegungssensor. Dreht sich das Bild, hilft die Ausrichtungssperre.</li>
+            <li>Am Beamer: Eine Person steht mit dem Rücken zur Tafel, die Klasse erklärt.</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+
+    <div class="st-schritt aktiv">
+      <div class="st-leitung" aria-hidden="true"><span class="st-nr">3</span></div>
+      <div class="st-inhalt">
+        <h2 class="st-frage">Tablets starten</h2>
+        <div class="mm-qrzeile">
+          <div class="mm-qr" id="snQr"></div>
+          <div style="flex:1 1 260px; min-width:0">
+            <p class="sub">Je Gruppe ein Tablet. Der Code öffnet das Spiel mit diesen Einstellungen.</p>
+            <p class="mm-link" id="snLink"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ek-start">
+      <button class="btn btn-primary" id="snStartBtn"></button>
+    </div>
+
+  </section>
+
+  <section id="snGame" style="display:none">
+    <button type="button" class="sn-raus" id="snRausBtn" aria-label="Stirnraten verlassen"></button>
+    <div class="sn-wrap" id="snFeld"></div>
+    <div class="sn-blitz" id="snBlitz" aria-live="polite"></div>
   </section>
 
   <!-- ============ MATHE-MEMORY ============ -->
@@ -32571,6 +32700,434 @@ document.addEventListener("visibilitychange", function(){
 
 
 /* -----------------------------------------------------------------------
+   STIRNRATEN
+   Kleine Gruppe, ein Tablet. Eine Person haelt es an die Stirn, die anderen
+   sehen die Karte. Zwei Kategorien:
+     begriffe    die anderen erklaeren den Fachbegriff
+     loesungen   auf der Karte steht eine Loesung, die anderen denken sich
+                 eine passende Aufgabe aus, die ratende Person rechnet
+   Aufbau eines Satzes (SN_SAETZE):
+     { kurz, fach, stufe, titel, unter,
+       begriffe:  [{ w:Begriff, h:Erklaerung }],
+       loesungen: [{ w:Loesung als HTML, art:was es ist, b:Beispielaufgabe }] }
+   h und b erscheinen nur ueber "Hilfe" und in der Auswertung. Jede
+   Beispielaufgabe muss genau auf w fuehren und im Kopf loesbar sein.
+   kurz nie aendern, Karten nur hinten anhaengen (gespeicherte Nummern).
+   ----------------------------------------------------------------------- */
+
+ICONS.stirn = '<circle cx="12" cy="15" r="6"/><rect x="5" y="3" width="14" height="6" rx="1"/><path d="M10 15h.01M14 15h.01M10 18h4"/>';
+
+var SN_QUADRAT9 = {
+  kurz:"quadrat9", fach:"Mathematik", stufe:"9", titel:"Quadratische Funktionen",
+  unter:"Parabeln, Formen der Funktionsgleichung, Nullstellen",
+  begriffe:[
+    { w:"Parabel", h:"Graph einer quadratischen Funktion" },
+    { w:"Normalparabel", h:"Graph von " + M("f(x) = x²") },
+    { w:"Scheitelpunkt", h:"höchster oder tiefster Punkt einer Parabel" },
+    { w:"Nullstelle", h:"Stelle, an der der Graph die " + M("x") + "-Achse schneidet oder berührt" },
+    { w:M("y") + "-Achsen­abschnitt", h:"Funktionswert an der Stelle " + M("x = 0") },
+    { w:"Symmetrie­achse", h:"senkrechte Gerade durch den Scheitelpunkt, teilt die Parabel in zwei spiegelgleiche Hälften" },
+    { w:"Scheitelpunkts­form", h:M("f(x) = a(x − d)² + e") },
+    { w:"Normalform", h:M("f(x) = ax² + bx + c") },
+    { w:"Faktorisierte Form", h:"Form, an der man die Nullstellen ablesen kann, z. B. " + M("f(x) = (x − 2)(x + 5)") },
+    { w:M("p,q") + "-Formel", h:"liefert die Lösungen von " + M("x² + px + q = 0") },
+    { w:"Quadratische Ergänzung", h:"Verfahren, um von der Normalform zur Scheitelpunktsform zu kommen" },
+    { w:"Binomische Formel", h:"z. B. " + M("(a + b)² = a² + 2ab + b²") },
+    { w:"Ausklammern", h:"einen gemeinsamen Faktor vor die Klammer ziehen: " + M("x² − 6x = x(x − 6)") },
+    { w:"Aus­multiplizieren", h:"Klammern auflösen, z. B. " + M("(x + 1)(x + 2) = x² + 3x + 2") },
+    { w:"Wurzel ziehen", h:"Rechenschritt, der bei " + M("x² = 16") + " auf " + M("x = 4") + " und " + M("x = −4") + " führt" },
+    { w:"Quadratische Gleichung", h:"Gleichung, in der " + M("x²") + " als höchste Potenz vorkommt" },
+    { w:"Quadratische Funktion", h:"Funktion, deren Graph eine Parabel ist" },
+    { w:"gestreckt", h:"Parabel ist schmaler als die Normalparabel: " + M("a > 1") + " oder " + M("a < −1") },
+    { w:"gestaucht", h:"Parabel ist breiter als die Normalparabel: " + M("a") + " liegt zwischen −1 und 1, ohne 0" },
+    { w:"nach unten geöffnet", h:"Der Faktor " + M("a") + " vor " + M("x²") + " ist negativ" },
+    { w:"Verschiebung", h:"Die Parabel wandert nach links, rechts, oben oder unten, ihre Form bleibt gleich" },
+    { w:"Spiegelung", h:"Aus " + M("f(x) = x²") + " wird " + M("f(x) = −x²") },
+    { w:"Funktionswert", h:"das Ergebnis, wenn man eine Zahl für " + M("x") + " einsetzt" },
+    { w:"Argument", h:"die Zahl, die man für " + M("x") + " einsetzt" },
+    { w:"Wertetabelle", h:"Übersicht aus " + M("x") + "- und " + M("y") + "-Werten, hilft beim Zeichnen" },
+    { w:"Koordinaten­system", h:"zwei Achsen, die im rechten Winkel aufeinander stehen" },
+    { w:"Funktions­gleichung", h:"Rechenvorschrift der Funktion, z. B. " + M("f(x) = x² + 3") },
+    { w:"Schnittpunkt", h:"Punkt, den zwei Graphen gemeinsam haben" },
+    { w:"Punktprobe", h:"Koordinaten einsetzen und prüfen, ob der Punkt auf dem Graphen liegt" },
+    { w:"Quadratzahl", h:"Ergebnis, wenn man eine ganze Zahl mit sich selbst multipliziert, z. B. 49" },
+    { w:"Vorzeichen", h:"Plus oder Minus vor einer Zahl" },
+    { w:"Brückenbogen", h:"Bauwerk, dessen Form man oft mit einer Parabel beschreibt" }
+  ],
+  loesungen:[
+    { w:M("S(0 | 0)"), art:"Scheitelpunkt", b:"Welchen Scheitelpunkt hat die Normalparabel?" },
+    { w:M("S(3 | −2)"), art:"Scheitelpunkt", b:"Lies den Scheitelpunkt ab: " + M("f(x) = (x − 3)² − 2") },
+    { w:M("S(−4 | 1)"), art:"Scheitelpunkt", b:"Lies den Scheitelpunkt ab: " + M("f(x) = (x + 4)² + 1") },
+    { w:M("S(0 | 5)"), art:"Scheitelpunkt", b:"Welchen Scheitelpunkt hat " + M("f(x) = x² + 5") + "?" },
+    { w:M("S(1 | −4)"), art:"Scheitelpunkt", b:"Die Normalparabel wird um 1 nach rechts und um 4 nach unten verschoben. Wo liegt der Scheitelpunkt?" },
+    { w:M("x₁ = 2, x₂ = −2"), art:"Lösungen einer Gleichung", b:"Löse " + M("x² − 4 = 0") + "." },
+    { w:M("x₁ = 0, x₂ = 6"), art:"Lösungen einer Gleichung", b:"Löse " + M("x² − 6x = 0") + "." },
+    { w:M("x₁ = 5, x₂ = −3"), art:"Lösungen einer Gleichung", b:"Löse " + M("(x − 5)(x + 3) = 0") + "." },
+    { w:M("x₁ = 1, x₂ = 4"), art:"Nullstellen", b:"Bestimme die Nullstellen von " + M("f(x) = x² − 5x + 4") + "." },
+    { w:M("x₁ = 3, x₂ = 7"), art:"Nullstellen", b:"Bestimme die Nullstellen von " + M("f(x) = (x − 5)² − 4") + "." },
+    { w:"nur " + M("x = −1"), art:"Lösung einer Gleichung", b:"Löse " + M("(x + 1)² = 0") + "." },
+    { w:"keine Nullstelle", art:"Anzahl der Nullstellen", b:"Wie viele Nullstellen hat " + M("f(x) = x² + 3") + "?" },
+    { w:"zwei Nullstellen", art:"Anzahl der Nullstellen", b:"Wie viele Nullstellen hat " + M("f(x) = x² − 7") + "?" },
+    { w:"genau eine Nullstelle", art:"Anzahl der Nullstellen", b:"Wie viele Nullstellen hat " + M("f(x) = (x − 2)²") + "?" },
+    { w:M("x = 4"), art:"Symmetrieachse", b:"Welche Gleichung hat die Symmetrieachse von " + M("f(x) = (x − 4)² + 1") + "?" },
+    { w:M("(0 | −3)"), art:"Schnittpunkt mit der " + M("y") + "-Achse", b:"Wo schneidet " + M("f(x) = x² + 2x − 3") + " die " + M("y") + "-Achse?" },
+    { w:M("f(x) = x² + 2"), art:"Funktionsgleichung", b:"Verschiebe die Normalparabel um 2 nach oben. Wie heißt die Funktionsgleichung?" },
+    { w:M("f(x) = (x − 3)²"), art:"Funktionsgleichung", b:"Verschiebe die Normalparabel um 3 nach rechts. Wie heißt die Funktionsgleichung?" },
+    { w:M("f(x) = (x + 1)² − 4"), art:"Funktionsgleichung", b:"Verschiebe die Normalparabel um 1 nach links und um 4 nach unten. Wie heißt die Funktionsgleichung?" },
+    { w:M("f(x) = −x²"), art:"Funktionsgleichung", b:"Spiegele die Normalparabel an der " + M("x") + "-Achse. Wie heißt die Funktionsgleichung?" },
+    { w:M("f(x) = x² + 6x + 9"), art:"Normalform", b:"Schreibe " + M("f(x) = (x + 3)²") + " in Normalform." },
+    { w:M("f(x) = (x − 2)(x + 5)"), art:"Faktorisierte Form", b:"Eine verschobene Normalparabel hat die Nullstellen 2 und −5. Gib die faktorisierte Form an." },
+    { w:M("a = 2"), art:"Streckungsfaktor", b:"Der Graph von " + M("f(x) = ax²") + " geht durch den Punkt " + M("(1 | 2)") + ". Bestimme " + M("a") + "." },
+    { w:M("a = 0,5"), art:"Streckungsfaktor", b:"Der Graph von " + M("f(x) = ax²") + " geht durch den Punkt " + M("(2 | 2)") + ". Bestimme " + M("a") + "." },
+    { w:"9", art:"Zahl", b:"Berechne " + M("f(−3)") + " für " + M("f(x) = x²") + "." },
+    { w:M("p = −4, q = 3"), art:"Werte für die " + M("p,q") + "-Formel", b:"Gib " + M("p") + " und " + M("q") + " an: " + M("x² − 4x + 3 = 0") },
+    { w:"nach unten geöffnet", art:"Eigenschaft einer Parabel", b:"In welche Richtung ist " + M("f(x) = −3x² + 1") + " geöffnet?" },
+    { w:"gestaucht", art:"Eigenschaft einer Parabel", b:"Ist " + M("f(x) = 0,2x²") + " gegenüber der Normalparabel gestreckt oder gestaucht?" },
+    { w:"3 nach links, 2 nach oben", art:"Verschiebung", b:"Wie wurde die Normalparabel verschoben: " + M("f(x) = (x + 3)² + 2") + "?" },
+    { w:"8", art:"größter Funktionswert", b:"Welchen größten Funktionswert hat " + M("f(x) = −x² + 8") + "?" },
+    { w:"40 m", art:"Breite", b:"Ein Brückenbogen hat die Nullstellen −20 und 20 (in Metern). Wie breit ist er am Boden?" }
+  ]
+};
+
+var SN_SAETZE = [SN_QUADRAT9];
+
+
+/* -----------------------------------------------------------------------
+   STIRNRATEN: Zustand
+   snst wird gespeichert (Runden, gespielte Karten), snui gilt nur fuer die
+   laufende Runde. Eine abgebrochene Runde zaehlt nicht.
+   ----------------------------------------------------------------------- */
+
+var SN_KEY = "stirnraten_v1";
+var SN_SITZUNG = "stirnraten_sitzung";   /* sessionStorage: Neuladen statt neuer Scan */
+var SN_ZEITEN = [60, 90, 120];           /* Sekunden bei Begriffen, Loesungen doppelt */
+var SN_KAT = { begriffe:"Fachbegriffe", loesungen:"Lösungen" };
+var snst = { satz:0, kat:"begriffe", zeit:60, runden:[], gespielt:{ begriffe:[], loesungen:[] } };
+var snui = { phase:"", karte:-1, log:[], bis:0, uhr:null, sperre:0, frei:false, lage:null, hilfe:false, wach:null };
+
+function snSatz(){ return SN_SAETZE[snst.satz]; }
+function snIndex(kurz){
+  for(var i = 0; i < SN_SAETZE.length; i++) if(SN_SAETZE[i].kurz === kurz) return i;
+  return -1;
+}
+function snKarten(){ return snSatz()[snst.kat]; }
+function snSekunden(kat){ return snst.zeit * ((kat || snst.kat) === "loesungen" ? 2 : 1); }
+function snErraten(){ return snui.log.filter(function(x){ return x.ok; }).length; }
+function snSumme(){ return snst.runden.reduce(function(a, r){ return a + r.n; }, 0); }
+
+function snSave(){
+  try{
+    localStorage.setItem(SN_KEY, JSON.stringify({
+      satz:snSatz().kurz, kat:snst.kat, zeit:snst.zeit, runden:snst.runden, gespielt:snst.gespielt }));
+    sessionStorage.setItem(SN_SITZUNG, "1");
+  }catch(err){}
+}
+function snLoad(){
+  try{
+    var s = JSON.parse(localStorage.getItem(SN_KEY) || "null");
+    return s && snIndex(s.satz) >= 0 && SN_KAT[s.kat] && SN_ZEITEN.indexOf(s.zeit) >= 0 && s.runden.length &&
+      Array.isArray(s.gespielt.begriffe) && Array.isArray(s.gespielt.loesungen) ? s : null;
+  }catch(err){ return null; }
+}
+function snVergessen(){ try{ localStorage.removeItem(SN_KEY); }catch(err){} }
+
+
+/* -----------------------------------------------------------------------
+   STIRNRATEN: Ablauf
+   bereit > zaehlen > spiel > auswertung > bereit ...
+   ----------------------------------------------------------------------- */
+
+function snCode(){ return "#stirnraten=" + snSatz().kurz + "-" + snst.kat + "-" + snst.zeit; }
+
+function snNeu(){
+  snst.runden = [];
+  snst.gespielt = { begriffe:[], loesungen:[] };
+  snVergessen();
+  snOeffnen();
+}
+function snFortsetzen(s){
+  snst = { satz:snIndex(s.satz), kat:s.kat, zeit:s.zeit, runden:s.runden, gespielt:s.gespielt };
+  snOeffnen();
+}
+function snOeffnen(){
+  kwHash(snCode());
+  zeigeSeite("snGame");
+  snKopf();
+  snBereit();
+}
+function snBereit(){
+  snStopp();
+  snui.phase = "bereit";
+  snRender();
+}
+
+/* Muss direkt im Tipp laufen, sonst fragt iOS nicht nach dem Lagesensor. */
+function snStart(){
+  var D = window.DeviceOrientationEvent;
+  if(D && typeof D.requestPermission === "function"){
+    try{ D.requestPermission().then(snZaehlen, snZaehlen); return; }catch(err){}
+  }
+  snZaehlen();
+}
+function snZaehlen(){
+  if(snui.phase !== "bereit") return;
+  snui.phase = "zaehlen";
+  snui.bis = Date.now() + 5000;
+  snui.lage = null;
+  window.addEventListener("deviceorientation", snLage);
+  try{ if(navigator.wakeLock) navigator.wakeLock.request("screen").then(function(w){
+    if(snui.phase === "zaehlen" || snui.phase === "spiel") snui.wach = w; else w.release();
+  }, function(){}); }catch(err){}
+  snRender();
+  clearInterval(snui.uhr);
+  snui.uhr = setInterval(snTick, 200);
+}
+function snTick(){
+  if(el("snGame").style.display === "none"){ snStopp(); return; }
+  var rest = Math.max(0, snui.bis - Date.now());
+  if(snui.phase === "zaehlen"){
+    if(rest) el("snZahl").textContent = Math.ceil(rest / 1000);
+    else {
+      snui.phase = "spiel"; snui.log = []; snui.frei = false; snui.sperre = 0;
+      snui.bis = Date.now() + snSekunden() * 1000;
+      snNaechste();
+    }
+  } else if(snui.phase === "spiel"){
+    if(!rest){ snEnde(); return; }
+    el("snUhr").textContent = fmt(Math.ceil(rest / 1000) * 1000);
+    el("snUhr").classList.toggle("knapp", rest <= 10000);
+  }
+}
+function snStopp(){
+  clearInterval(snui.uhr);
+  window.removeEventListener("deviceorientation", snLage);
+  if(snui.wach){ try{ snui.wach.release(); }catch(err){} snui.wach = null; }
+}
+
+/* Zufaellige Karte, die in dieser Partie noch nicht dran war. Ist der
+   Vorrat leer, kommen alle wieder ausser denen der laufenden Runde. */
+function snNaechste(){
+  var n = snKarten().length, weg = snst.gespielt[snst.kat], offen = [], i;
+  for(i = 0; i < n; i++) if(weg.indexOf(i) < 0) offen.push(i);
+  if(!offen.length){
+    weg = snst.gespielt[snst.kat] = snui.log.map(function(x){ return x.i; });
+    for(i = 0; i < n; i++) if(weg.indexOf(i) < 0) offen.push(i);
+  }
+  if(!offen.length){ snui.karte = -1; snEnde(); return; }
+  snui.karte = offen[Math.floor(Math.random() * offen.length)];
+  weg.push(snui.karte);
+  snui.hilfe = false;
+  snRender();
+}
+function snWerte(ok){
+  if(snui.phase !== "spiel" || Date.now() < snui.sperre) return;
+  if(el("confirmOverlay").classList.contains("open")) return;
+  snui.log.push({ i:snui.karte, ok:ok });
+  snui.sperre = Date.now() + 900;
+  snui.frei = false;
+  var b = el("snBlitz");
+  b.className = "sn-blitz an " + (ok ? "ok" : "weiter");
+  b.textContent = ok ? "Erraten!" : "Weiter";
+  clearTimeout(snui.blitz);
+  snui.blitz = setTimeout(function(){ b.className = "sn-blitz"; }, 800);
+  snNaechste();
+}
+function snEnde(){
+  snStopp();
+  if(snui.karte >= 0) snui.log.push({ i:snui.karte, ok:false, offen:true });
+  snui.phase = "auswertung";
+  snst.runden.push({ k:snst.kat, n:snErraten() });
+  snSave();
+  beep();
+  snRender();
+}
+
+/* cos(beta) * cos(gamma) ist die senkrechte Komponente der Bildschirm-
+   normalen: 0 = Schirm steht aufrecht, 1 = zeigt zur Decke, -1 = zum Boden.
+   Das gilt hochkant wie quer. Nach jeder Wertung muss das Tablet erst
+   wieder aufrecht sein, sonst zaehlt ein Kippen mehrfach. */
+function snLage(e){
+  if(e.beta === null || e.gamma === null || e.beta === undefined) return;
+  var v = Math.cos(e.beta * Math.PI / 180) * Math.cos(e.gamma * Math.PI / 180);
+  snui.lage = v;
+  if(snui.phase !== "spiel") return;
+  if(Math.abs(v) < .4) snui.frei = true;
+  else if(snui.frei && v < -.7) snWerte(true);
+  else if(snui.frei && v > .7) snWerte(false);
+}
+
+
+/* -----------------------------------------------------------------------
+   STIRNRATEN: Anzeige
+   ----------------------------------------------------------------------- */
+
+function snHilfe(k){ return snst.kat === "loesungen" ? "Zum Beispiel: " + k.b : k.h; }
+
+/* Schrift so gross wie moeglich, damit die Gruppe sie von weitem liest */
+function snPassen(){
+  var w = el("snWort"), f = w ? w.parentNode : null, g;
+  if(!w || !f.clientWidth) return;
+  for(g = 150; g > 26; g -= 4){
+    w.style.fontSize = g + "px";
+    if(w.scrollWidth <= f.clientWidth && w.offsetHeight <= f.clientHeight) break;
+  }
+}
+
+function snRender(){
+  var h = "", p = snui.phase, los = snst.kat === "loesungen", k;
+  if(p === "bereit"){
+    h = '<div class="sn-mitte"><p class="sn-klein">Runde ' + (snst.runden.length + 1) + ' · ' + fmt(snSekunden() * 1000) + ' min</p>' +
+      '<h2>Wer rät?</h2><div class="sn-wahl">' + Object.keys(SN_KAT).map(function(x){
+        return '<button type="button" class="btn' + (x === snst.kat ? " btn-primary" : "") + '" data-kat="' + x + '" aria-pressed="' + (x === snst.kat) + '">' + SN_KAT[x] + '</button>';
+      }).join("") + '</div><p class="sn-regel">' + (los ?
+        "Auf der Karte steht eine Lösung. Die anderen stellen dir eine Aufgabe, die genau darauf führt. Du rechnest und nennst die Lösung." :
+        "Auf der Karte steht ein Fachbegriff. Die anderen erklären ihn, ohne ihn oder Teile davon zu nennen.") + '</p>' +
+      '<p class="sn-regel">Tablet an die Stirn, Bildschirm zu den anderen.<br><b>Nach unten kippen: erraten. Nach oben kippen: weiter.</b><br>Die anderen können auch die Knöpfe antippen.</p>' +
+      '<button type="button" class="btn btn-primary sn-gross" id="snLosBtn">' + ic("play") + 'Start</button></div>';
+  } else if(p === "zaehlen"){
+    h = '<div class="sn-mitte"><p class="sn-regel">Tablet an die Stirn</p><div class="sn-zahl" id="snZahl">5</div></div>';
+  } else if(p === "spiel"){
+    k = snKarten()[snui.karte];
+    h = '<div class="sn-spiel"><div class="sn-oben"><span class="sn-uhr" id="snUhr">' + fmt(Math.ceil(Math.max(0, snui.bis - Date.now()) / 1000) * 1000) + '</span>' +
+      '<span class="sn-art">' + (los ? k.art : "Fachbegriff") + '</span><span class="sn-punkte">' + snErraten() + ' erraten</span></div>' +
+      '<div class="sn-feld"><div class="sn-wort" id="snWort">' + k.w + '</div></div>' +
+      '<div class="sn-hilfe">' + (snui.hilfe ? snHilfe(k) :
+        '<button type="button" class="btn btn-quiet" id="snHilfeBtn">' + (los ? "Beispielaufgabe zeigen" : "Hilfe zeigen") + '</button>') + '</div>' +
+      '<div class="sn-knoepfe"><button type="button" class="btn sn-gross" id="snWeiterBtn">Weiter</button>' +
+      '<button type="button" class="btn btn-primary sn-gross" id="snOkBtn">Erraten</button></div></div>';
+  } else {
+    h = '<div class="sn-ende"><h2>' + snErraten() + ' erraten</h2><p class="sn-klein">' +
+      (snst.runden.length > 1 ? "Alle " + snst.runden.length + " Runden zusammen: " + snSumme() + " · " : "") +
+      'Falsch gezählt? Karte antippen.</p><div class="sn-liste">' + snui.log.map(function(x, j){
+        k = snKarten()[x.i];
+        return '<button type="button" class="sn-zeile' + (x.ok ? " ok" : "") + '" data-j="' + j + '" aria-pressed="' + !!x.ok + '"><span class="sn-haken">' +
+          (x.ok ? ic("check", 24) : "–") + '</span><span><b>' + k.w + '</b><small>' + snHilfe(k) + '</small></span></button>';
+      }).join("") + '</div><button type="button" class="btn btn-primary sn-gross" id="snNaechstBtn">Nächste Person</button></div>';
+  }
+  el("snFeld").innerHTML = h;
+  el("snFeld").className = "sn-wrap sn-" + p;
+  if(p === "spiel") snPassen();
+}
+
+
+/* -----------------------------------------------------------------------
+   STIRNRATEN: Vorbereitung
+   ----------------------------------------------------------------------- */
+
+function snKopf(){
+  el("kopfUnter").textContent = fTitelLang(snSatz());
+  document.title = "Stirnraten – " + fTitelLang(snSatz());
+}
+function snSaetzeDer(fach, stufe){
+  var idx = [];
+  SN_SAETZE.forEach(function(s, i){ if(fFach(s) === fach && (!stufe || s.stufe === stufe)) idx.push(i); });
+  return idx;
+}
+
+/* Selbstkontrolle: doppelte Karten, fehlende Hilfe oder Beispielaufgabe */
+function snSatzInfoText(){
+  var s = snSatz(), gesehen = {}, doppelt = 0, luecke = 0;
+  s.begriffe.concat(s.loesungen).forEach(function(k, i){
+    var id = (i < s.begriffe.length ? "b" : "l") + k.w;
+    if(gesehen[id]) doppelt++;
+    gesehen[id] = 1;
+    if(!k.w || !(i < s.begriffe.length ? k.h : k.b && k.art)) luecke++;
+  });
+  el("snSatzInfo").textContent = s.unter + " · " + s.begriffe.length + " Fachbegriffe, " + s.loesungen.length + " Lösungen" +
+    (doppelt ? " · Achtung: " + doppelt + " Karte(n) doppelt" : "") + (luecke ? " · Achtung: " + luecke + " Karte(n) unvollständig" : "");
+}
+function snSetupFuellen(){
+  var s = snSatz(), faecher = [], stufen = [];
+  SN_SAETZE.forEach(function(x){
+    if(faecher.indexOf(fFach(x)) < 0) faecher.push(fFach(x));
+    if(fFach(x) === fFach(s) && stufen.indexOf(x.stufe) < 0) stufen.push(x.stufe);
+  });
+  stufen.sort(function(a, b){ return fStufeRang(a) - fStufeRang(b); });
+  mmOptionen("snFachSel", faecher.sort(), String, fFach(s));
+  mmOptionen("snStufeSel", stufen, fStufeName, s.stufe);
+  mmOptionen("snSatzSel", snSaetzeDer(fFach(s), s.stufe), function(i){ return SN_SAETZE[i].titel; }, snst.satz);
+  el("snKat").value = snst.kat;
+  el("snZeit").value = snst.zeit;
+  snSatzInfoText();
+  var link = qBasisUrl() + snCode(), alt = snLoad();
+  el("snQr").innerHTML = qrSvg(link, "QR-Code zum Stirnraten");
+  el("snLink").textContent = link;
+  el("snResume").style.display = alt ? "block" : "none";
+  if(alt) el("snResumeInfo").textContent = SN_SAETZE[snIndex(alt.satz)].titel + ", " +
+    (alt.runden.length === 1 ? "1 Runde" : alt.runden.length + " Runden") + " gespielt.";
+  snKopf();
+}
+function snZumSetup(){
+  snStopp();
+  snui.phase = "";
+  kwHash("");
+  snSetupFuellen();
+  zeigeSeite("snSetup");
+}
+
+/* #stirnraten=KURZ-KATEGORIE-ZEIT, z. B. #stirnraten=quadrat9-loesungen-60.
+   Ein neuer Scan beginnt eine neue Partie, Neuladen setzt sie fort. */
+function snHashStart(){
+  if(location.hash.indexOf("#stirnraten") !== 0) return false;
+  var t = /^#stirnraten=([a-z0-9]+)(?:-([a-z]+))?(?:-(\d+))?$/i.exec(location.hash);
+  var i = t ? snIndex(t[1].toLowerCase()) : -1, alt = snLoad(), reload = false;
+  if(i < 0){ snZumSetup(); return true; }
+  try{ reload = sessionStorage.getItem(SN_SITZUNG) === "1"; }catch(err){}
+  if(alt && reload && alt.satz === SN_SAETZE[i].kurz){ snFortsetzen(alt); return true; }
+  snst.satz = i;
+  snst.kat = SN_KAT[t[2]] ? t[2] : "begriffe";
+  snst.zeit = SN_ZEITEN.indexOf(+t[3]) >= 0 ? +t[3] : 60;
+  snNeu();
+  return true;
+}
+
+
+/* -----------------------------------------------------------------------
+   STIRNRATEN: Bedienung
+   ----------------------------------------------------------------------- */
+
+el("snStartBtn").innerHTML = ic("play") + "Auf diesem Gerät spielen";
+el("snRausBtn").innerHTML  = ic("cross", 26);
+
+el("snFachSel").addEventListener("change", function(){ snst.satz = snSaetzeDer(el("snFachSel").value)[0]; snSetupFuellen(); });
+el("snStufeSel").addEventListener("change", function(){
+  snst.satz = snSaetzeDer(el("snFachSel").value, el("snStufeSel").value)[0]; snSetupFuellen();
+});
+el("snSatzSel").addEventListener("change", function(){ snst.satz = +el("snSatzSel").value; snSetupFuellen(); });
+el("snKat").addEventListener("change", function(){ snst.kat = el("snKat").value; snSetupFuellen(); });
+el("snZeit").addEventListener("change", function(){ snst.zeit = +el("snZeit").value; snSetupFuellen(); });
+el("snStartBtn").addEventListener("click", function(){
+  if(!snLoad()){ snNeu(); return; }
+  askConfirm("Neue Partie", "Die angefangene Partie auf diesem Gerät wird verworfen.", snNeu, "Neue Partie");
+});
+el("snResumeBtn").addEventListener("click", function(){ var s = snLoad(); if(s) snFortsetzen(s); });
+el("snVerwerfenBtn").addEventListener("click", function(){ snVergessen(); snSetupFuellen(); });
+el("snRausBtn").addEventListener("click", function(){
+  askConfirm("Stirnraten verlassen", "Fertige Runden bleiben auf diesem Gerät gespeichert.", snZumSetup, "Verlassen");
+});
+el("snFeld").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("button") : null, x;
+  if(!b) return;
+  if(b.id === "snLosBtn") snStart();
+  else if(b.id === "snOkBtn") snWerte(true);
+  else if(b.id === "snWeiterBtn") snWerte(false);
+  else if(b.id === "snNaechstBtn") snBereit();
+  else if(b.id === "snHilfeBtn"){ snui.hilfe = true; snRender(); }
+  else if(b.getAttribute("data-kat")){ snst.kat = b.getAttribute("data-kat"); kwHash(snCode()); snRender(); }
+  else if(b.getAttribute("data-j")){
+    x = snui.log[+b.getAttribute("data-j")];
+    x.ok = !x.ok;
+    snst.runden[snst.runden.length - 1].n = snErraten();
+    snSave();
+    var s = el("snFeld").scrollTop;
+    snRender();
+    el("snFeld").scrollTop = s;
+  }
+});
+window.addEventListener("resize", function(){ if(snui.phase === "spiel") snPassen(); });
+
+
+/* -----------------------------------------------------------------------
    STARTSEITE
    Die Spiele stehen in SPIELE. Ein weiteres Spiel braucht dort einen
    Eintrag mit Vorschaubild und Startfunktion, sonst nichts.
@@ -32696,6 +33253,18 @@ function thumbDomino(){
   return '<svg viewBox="-17 0 160 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + s + '</svg>';
 }
 
+function thumbStirn(){
+  /* Kopf mit Karte an der Stirn, zwei Sprechblasen */
+  return '<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    '<circle cx="80" cy="66" r="24" fill="var(--surface-page)" stroke="var(--fg-3)" stroke-width="1.6"/>' +
+    '<circle cx="72" cy="68" r="2" fill="var(--fg-2)"/><circle cx="88" cy="68" r="2" fill="var(--fg-2)"/>' +
+    '<path d="M73 78q7 5 14 0" fill="none" stroke="var(--fg-2)" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<rect x="50" y="22" width="60" height="34" rx="4" fill="var(--mathe-soft)" stroke="var(--mathe)" stroke-width="1.6"/>' +
+    '<path d="M66 28q14 40 28 0" fill="none" stroke="var(--mathe)" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M10 34h26v18H24l-6 6v-6h-8z" fill="var(--surface-page)" stroke="var(--fg-3)" stroke-width="1.2"/>' +
+    '<path d="M124 34h26v18h-8v6l-6-6h-12z" fill="var(--surface-page)" stroke="var(--fg-3)" stroke-width="1.2"/>' +
+    '<path d="M15 40h16M15 46h10M129 40h16M129 46h10" stroke="var(--line-3)" stroke-width="2.4" stroke-linecap="round"/></svg>';
+}
 function thumbKreuzwort(){
   /* Zwei Woerter kreuzen sich, das gewaehlte ist hinterlegt. */
   var s = "", z = 17, i, c = [[1, 2, "R", 1], [2, 2, "A", 1], [3, 2, "U", 1], [4, 2, "T", 1], [5, 2, "E", 1],
@@ -32781,6 +33350,12 @@ var SPIELE = [
     text:"Zu zweit an einem Tablet. Hinweise zu Fachbegriffen und Bildern lösen und die Wörter ins Gitter tippen, gemeinsam und mit möglichst wenigen Fehlversuchen.",
     badge:function(){ return kwLoad() ? "Angefangenes Rätsel" : ""; },
     start:function(){ kwSetupFuellen(); zeigeSeite("kwSetup"); }
+  },
+  {
+    id:"stirn", name:"Stirnraten", icon:"stirn", bild:thumbStirn,
+    text:"In kleinen Gruppen mit einem Tablet an der Stirn. Die anderen erklären den Fachbegriff oder denken sich zur gezeigten Lösung eine passende Aufgabe aus.",
+    badge:function(){ return snLoad() ? "Angefangene Partie" : ""; },
+    start:function(){ snSetupFuellen(); zeigeSeite("snSetup"); }
   }
 ];
 
@@ -32817,6 +33392,7 @@ var ST_EINHEIT = {
 };
 ST_EINHEIT.domino = ["Dominosatz", "Dominosätze"];
 ST_EINHEIT.kreuzwort = ["Rätselsatz", "Rätselsätze"];
+ST_EINHEIT.stirn = ["Kartensatz", "Kartensätze"];
 var ST_PFEIL = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 var stWahl = null;
 
@@ -32832,6 +33408,7 @@ function stSaetze(spiel, stufe, fach){
   if(spiel === "domino") liste = DM_SAETZE;
   if(spiel === "speed") liste = SR_SAETZE;
   if(spiel === "kreuzwort") liste = KW_SAETZE;
+  if(spiel === "stirn") liste = SN_SAETZE;
   var fachName = fach === "physik" ? "Physik" : "Mathematik";
   var idx = [];
   liste.forEach(function(s, i){
@@ -32987,6 +33564,8 @@ function stStarte(sp, stufe, fach){
     if(idx.indexOf(srstate.satz) < 0) srWaehle(idx[0]);
   } else if(sp.id === "kreuzwort"){
     if(idx.indexOf(kwst.satz) < 0) kwst.satz = idx[0];
+  } else if(sp.id === "stirn"){
+    if(idx.indexOf(snst.satz) < 0) snst.satz = idx[0];
   }
   if(sp.id === "domino" && !idx.some(function(i){ return DM_SAETZE[i].id === dmwahl.satz; })) dmwahl.satz = DM_SAETZE[idx[0]].id;
   sp.start();
@@ -33029,6 +33608,7 @@ var SEITEN = ["startseite", "setup", "bingoSetup", "game", "bingoGame",
 
 SEITEN.push("dominoSetup", "dominoGame");
 SEITEN.push("kwSetup", "kwGame");
+SEITEN.push("snSetup", "snGame");
 function zeigeSeite(name){
   SEITEN.forEach(function(id){
     el(id).style.display = (id === name) ? "block" : "none";
@@ -33075,6 +33655,10 @@ function zeigeSeite(name){
     document.body.classList.add(name === "kwSetup" ? "einstellung" : "handy");
     el("kopfTitel").textContent = "Kreuzworträtsel";
   }
+  if(name === "snSetup" || name === "snGame"){
+    document.body.classList.add(name === "snSetup" ? "einstellung" : "handy");
+    el("kopfTitel").textContent = "Stirnraten";
+  }
   if(name === "dominoSetup" || name === "dominoGame"){
     document.body.classList.add(name === "dominoSetup" ? "einstellung" : "handy");
     el("kopfTitel").textContent = "Domino";
@@ -33094,6 +33678,7 @@ var qStartParam = qHashLesen();
 if(qStartParam) hStart(qStartParam); else if(!mmHashStart() && !srHashStart() && !ptHashStart()) zeigeSeite("startseite");
 dmHashStart();   /* #domino=SATZ.MODUS */
 kwHashStart();   /* #kreuzwort=SATZ-ANZAHL */
+snHashStart();   /* #stirnraten=SATZ-KATEGORIE-ZEIT */
 
 })();
 </script>

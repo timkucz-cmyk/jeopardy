@@ -38,6 +38,7 @@ Nur die Datei lesen, um die es gerade geht:
 | neues Spiel, neuer Aufgabensatz (Bingo, Fehlerjagd, Live-Quiz, Jeopardy) | `doku/inhalte.md` |
 | Fehlerjagd mit Tablets, Live-Quiz, Diagnose: Ablauf, Verbindung, Tests | `doku/tablet_runden.md` |
 | Memory, Domino, Speedrechnen, Kreuzworträtsel: Aufbau, Sätze, Tests | `doku/zu_zweit.md` |
+| Stirnraten (Gruppe, Tablet an der Stirn) | `doku/stirnraten.md` |
 | Startseite, Einstellungsseiten, Seitenklassen | `doku/startseite.md` |
 
 Neue Regeln zu einem Spiel kommen in seine Datei in `doku/`, nicht hierher.
@@ -92,12 +93,13 @@ DIAGNOSE                 Kopfkommentar mit Protokoll, D_HILFEN, D_SKALEN,
                          Vorbereitung, Bedienung, Tablet (dtstate)
 MATHE-MEMORY, MATHE-DOMINO, SPEEDRECHNEN   zu zweit an einem Tablet (doku/zu_zweit.md)
 KREUZWORTRAETSEL         KW_SAETZE, Gitter (kwLegen), Zustand, Ablauf, Anzeige, …
+STIRNRATEN               SN_SAETZE, Zustand, Ablauf mit Lagesensor, Anzeige, … (doku/stirnraten.md)
 STARTSEITE               Registry SPIELE, Kacheln, Thumbnails
 STARTSEITE: Stufe > Fach > Spiel   ST_STUFEN, stSaetze(), stRender(), stStarte()
 SEITENWECHSEL            SEITEN, zeigeSeite()
 ```
 
-Im `<body>` gibt es 21 `<section>`. Je Zwei-Personen-Spiel eine Einstellungs- und
+Im `<body>` gibt es 23 `<section>` (Stirnraten: `snSetup`/`snGame`). Je Zwei-Personen-Spiel eine Einstellungs- und
 eine Spielansicht (`mmSetup`/`mmGame`, `dominoSetup`/`dominoGame`,
 `srSetup`/`srGame`, `kwSetup`/`kwGame`, beim Speedrechnen-Turnier dazu `srPass`), dazu: `startseite`, `setup`, `bingoSetup`,
 `game`, `bingoGame`, `fehlerSetup`, `fehlerGame`, `quizSetup`, `quizGame`,
@@ -140,6 +142,7 @@ Jedes Spiel hat seinen **eigenen** Zustand und localStorage-Key:
 | Diagnose (Vorbereitung: Satzanfänge, Skala, Antworten, Server) | `dgwahl` | `diagnose_wahl_v1` |
 | Diagnose (Tablet) | `dtstate` | `diagnose_tablet_v1` |
 | Memory | `mmstate` | `memory_v1` (dazu `memory_sitzung` im sessionStorage) |
+| Stirnraten | `snst`, `snui` (nur laufende Runde) | `stirnraten_v1` (dazu `stirnraten_sitzung` im sessionStorage) |
 | Domino | `dmst` | `domino_v1` (auch im sessionStorage) |
 | Speedrechnen | `srstate`, `srlauf` (nur für den Moment) | `speed_v1` (dazu `speed_sitzung` im sessionStorage) |
 | Speedrechnen-Turnier (Spielerpass am Schülertablet / Turnier-ID am Lehrergerät) | `ptstate`, `srtur` | `speed_turnier_v1` / `speed_turnier_lehrer_v1` |
