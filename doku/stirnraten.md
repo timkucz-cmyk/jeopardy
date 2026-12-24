@@ -30,4 +30,4 @@ Sätze (55; Physik Klasse 8 fehlt, weil dort laut Stoffverteilung kein Physikunt
 
 `quadrat9` (Klasse 9, 32 Begriffe, 31 Lösungen) war der Pilot. Schreibweisen nach Tims Skript 9b: Scheitelpunktsform, Normalform, faktorisierte Form, p,q-Formel.
 
-Die Fassung für die Spielstunde (26 Off-Topic-Kategorien, Punkte per QR-Code) liegt im Projekt `Spielstunde`.
+Die Fassung für die Spielstunde (25 Off-Topic-Kategorien, Punkte per QR-Code) liegt im Projekt `Spielstunde`.
