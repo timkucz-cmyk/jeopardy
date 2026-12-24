@@ -39,6 +39,7 @@ Nur die Datei lesen, um die es gerade geht:
 | Fehlerjagd mit Tablets, Live-Quiz, Diagnose: Ablauf, Verbindung, Tests | `doku/tablet_runden.md` |
 | Memory, Domino, Speedrechnen, Kreuzworträtsel: Aufbau, Sätze, Tests | `doku/zu_zweit.md` |
 | Stirnraten (Gruppe, Tablet an der Stirn) | `doku/stirnraten.md` |
+| Buchstabenrunde (Teams am Beamer) | `doku/buchstabenrunde.md` |
 | Startseite, Einstellungsseiten, Seitenklassen | `doku/startseite.md` |
 
 Neue Regeln zu einem Spiel kommen in seine Datei in `doku/`, nicht hierher.
@@ -94,6 +95,7 @@ DIAGNOSE                 Kopfkommentar mit Protokoll, D_HILFEN, D_SKALEN,
 MATHE-MEMORY, MATHE-DOMINO, SPEEDRECHNEN   zu zweit an einem Tablet (doku/zu_zweit.md)
 KREUZWORTRAETSEL         KW_SAETZE, Gitter (kwLegen), Zustand, Ablauf, Anzeige, …
 STIRNRATEN               SN_SAETZE, Zustand, Ablauf mit Lagesensor, Anzeige, … (doku/stirnraten.md)
+BUCHSTABENRUNDE          BR_MATHE, BR_PHYSIK, Zustand, Ablauf, Anzeige, … (doku/buchstabenrunde.md)
 STARTSEITE               Registry SPIELE, Kacheln, Thumbnails
 STARTSEITE: Stufe > Fach > Spiel   ST_STUFEN, stSaetze(), stRender(), stStarte()
 SEITENWECHSEL            SEITEN, zeigeSeite()
