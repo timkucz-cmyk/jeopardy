@@ -20,7 +20,7 @@ Ausgelagert aus CLAUDE.md (08.12.2026), Wortlaut unverändert.
    `start`.
 8. In `stSaetze()` die Satzliste des Spiels ergänzen, in `stStarte()` die
    Vorauswahl und in `ST_EINHEIT` das Zählwort — sonst steht die Kachel auf
-   der Startseite immer auf „noch nichts da“.
+   der Startseite immer auf „noch leer“.
 
 Fehlt Schritt 4, 7 oder 8, ist das Spiel unerreichbar, ohne dass ein Fehler auftritt.
 

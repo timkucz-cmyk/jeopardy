@@ -19,5 +19,6 @@ sind `st-schritt`-Zeitleisten, der Start-Knopf steht in `.ek-start`, Hinweise
 auf angefangene Runden in `.ek-hinweis`, die Spielregeln eingeklappt in
 `details.ek-regeln`. Das Jeopardy wechselt zwischen `setup` und `game` ohne
 `zeigeSeite()` (`showGame`, `backToSetupBtn`) und setzt die Klasse dort selbst.
-Texte auf diesen Seiten kurz halten. Dazu Overlays (`qOverlay`,
+Texte auf diesen Seiten kurz halten: Kacheltext eine Zeile, Regeln in Stichpunkten,
+leere Spiele zeigen nur Name und „noch leer“ (Tim, 25.12.2026). Dazu Overlays (`qOverlay`,
 `podestOverlay`, `bCheckOverlay`, `confirmOverlay`) außerhalb von `.app`.
