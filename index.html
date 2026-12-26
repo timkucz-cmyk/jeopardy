@@ -896,7 +896,8 @@
   .qbildbox{margin:14px 0 0; text-align:center;}
   .qbild{display:inline-block; width:100%; max-width:360px; height:auto;}
   .qbild.kdia{max-width:min(600px, 54vh);}
-  .qtext .qbild, #quizGame .qbild{max-height:44vh;}   /* hohe Figuren auf dem iPad */
+  .qtext .qbild{max-height:44vh;} #quizGame .qbild{max-height:37vh;}   /* hohe Figuren auf dem iPad */
+  @media (max-height:900px){ .qtext .qbild{max-height:36vh;} #quizGame .qbild{max-height:30vh;} }
   .sfragetext .qbild{max-width:260px;}
   .sfragetext .qbild.kdia{max-width:100%;}
   /* Diagramme der Physik-Saetze: am Tablet so klein, dass die Antworten mit auf den Schirm passen */
@@ -7214,7 +7215,8 @@ function jM(s){
     }
     return o;
   }
-  return '<span class="m agm">' + teil(s) + "</span>";
+  /* kursiver letzter Buchstabe ragt nach rechts: Haarspatium anfuegen */
+  return '<span class="m agm">' + teil(s).replace(/<\/i>(<\/span>)?$/, "$&\u200a\u200a") + "</span>";
 }
 
 /* Text mit $Formel$ und **Operator** in HTML */
