@@ -8796,6 +8796,137 @@ KATALOGE.push({ id:"maq1_analysis",
 ]});
 /* ENDE PAKET maq1_analysis */
 
+/* PAKET JEOPARDY ph10_induktion */
+/* Rahmen, Pfeil, Text, Teilchen, Feldsymbole fuer eigene Zeichnungen */
+function ph10InSvg(w, h, inhalt){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h +
+    '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' + inhalt + '</svg></div>';
+}
+function ph10InPf(x1, y1, x2, y2, farbe){
+  var w = Math.atan2(y2 - y1, x2 - x1), d = "M" + x1 + " " + y1 + "L" + x2 + " " + y2;
+  [2.6, -2.6].forEach(function(a){ d += "M" + x2 + " " + y2 + "l" + (12*Math.cos(w + a)).toFixed(1) + " " + (12*Math.sin(w + a)).toFixed(1); });
+  return '<path d="' + d + '" style="stroke:var(' + (farbe || "--mathe") + '); stroke-width:3; fill:none; stroke-linecap:round"/>';
+}
+function ph10InTxt(x, y, t, kursiv){
+  return '<text x="' + x + '" y="' + y + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:600; paint-order:stroke; stroke:var(--surface-page); stroke-width:4px' + (kursiv ? "; font-style:italic" : "") + '">' + t + '</text>';
+}
+function ph10InLin(d, farbe, b){ return '<path d="' + d + '" style="stroke:var(' + (farbe || "--fg-1") + '); stroke-width:' + (b || 3) + '; fill:none; stroke-linejoin:round"/>'; }
+function ph10InTeil(x, y, r, t){
+  return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/>' +
+    (t ? '<text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:700">' + t + '</text>' : "");
+}
+/* Magnetfeld senkrecht zur Zeichenebene: Kreuze (hinein) oder Punkte (heraus) */
+function ph10InFeld(x1, y1, x2, y2, s, hinein){
+  var d = "", p = "", x, y;
+  for(y = y1; y <= y2; y += s) for(x = x1; x <= x2; x += s){
+    d += "M" + (x - 5) + " " + (y - 5) + "l10 10M" + (x + 5) + " " + (y - 5) + "l-10 10";
+    p += '<circle cx="' + x + '" cy="' + y + '" r="3.5" style="fill:var(--fg-3)"/>';
+  }
+  return hinein ? ph10InLin(d, "--fg-3", 2) : p;
+}
+/* Transformator: Kern mit n1 und n2 gezeichneten Windungen */
+function ph10InTrafo(n1, n2, t1, t2){
+  var s = '<path d="M130 30H350V230H130ZM180 80H300V180H180Z" style="fill:var(--mathe-soft); fill-rule:evenodd; stroke:var(--fg-1); stroke-width:2.5"/>';
+  function spule(x, n, seite){
+    var a = "", i, y, h = 10;
+    for(i = 0; i < n; i++){ y = 130 + (i - (n - 1)/2)*h; a += "M" + (x - 32) + " " + (y + 2) + "L" + (x + 32) + " " + (y - 2); }
+    y = (n - 1)/2*h;
+    a += "M" + (x + 32*seite) + " " + (130 - y - 2*seite) + "H" + (x + 80*seite) + "M" + (x + 25*seite) + " " + (130 + y + 9) + "H" + (x + 80*seite);
+    return ph10InLin(a, "--mathe", 3.5);
+  }
+  return ph10InSvg(480, 260, s + spule(155, n1, -1) + spule(325, n2, 1) + ph10InTxt(42, 137, t1) + ph10InTxt(438, 137, t2));
+}
+/* vier kleine U-t-Graphen A bis D, Nulllinie in der Mitte */
+function ph10InVier(b){
+  return ph10InSvg(480, 330, b.map(function(f, i){
+    var d = "", x;
+    for(x = 0; x <= 150; x += 2) d += (d ? "L" : "M") + (50 + x) + " " + (80 - f(x)).toFixed(1);
+    return '<g transform="translate(' + (i % 2)*240 + ' ' + (i > 1 ? 168 : 0) + ')">' + ph10InPf(50, 80, 220, 80, "--fg-3") + ph10InPf(50, 146, 50, 14, "--fg-3") +
+      ph10InLin(d, "--mathe", 3.5) + ph10InTxt(216, 103, "t", 1) + ph10InTxt(70, 24, "U", 1) + ph10InTxt(16, 24, "ABCD".charAt(i)) + '</g>';
+  }).join(""));
+}
+/* Spannung, wenn ein Magnet durch eine 10 cm lange Spule faellt (Ein- und Austritt) */
+function ph10InFall(t){
+  var z = t/1000, s = 5*z*z, v = 10*z;
+  function g(x){ return Math.pow(1 + x*x/0.0004, -1.5); }
+  return 40*v*(g(s - 0.05) - g(s - 0.15));
+}
+KATALOGE.push({ id:"ph10_induktion",
+  titel:"Physik — Induktion und Transformator", fach:"Physik", stufe:"10", inhalt:"Induktion und Transformator",
+  unter:"Klasse 10, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift", bezug:"Fachcurriculum 10",
+  kategorien:[
+  jK("Induktion erzeugen", [
+    ["I", "Nenne", "Fachwissen", 1, "Induktion", "Du bewegst einen Magneten in eine Spule. Ein Voltmeter zeigt eine Spannung an.<br><br>**Nenne** drei Möglichkeiten, sie zu vergrößern.",
+      ["Magnet schneller bewegen", "stärkeren Magneten nehmen", "Spule mit mehr Windungen nehmen", "Auch möglich: Eisenkern in die Spule"]],
+    ["I–II", "Entscheide", "Fachwissen", 2, "Bedingung für Induktion", "**Entscheide** jeweils begründet, ob in der Spule eine Spannung induziert wird.<br>a) Ein Magnet liegt still in ihr.<br>b) Sie wird über einen ruhenden Magneten geschoben.<br>c) Magnet und Spule fahren gemeinsam auf einem Wagen.<br>d) Ein Elektromagnet in ihr wird ausgeschaltet.",
+      ["Entscheidend ist, ob sich das **Magnetfeld in der Spule ändert**.", "a) nein, das Feld bleibt gleich", "b) ja, das Feld in der Spule wird stärker", "c) nein, Magnet und Spule ruhen zueinander", "d) ja, kurz beim Ausschalten: Das Feld verschwindet."]],
+    ["II", "Erkläre", "Kommunikation", 3, "Diagramm deuten", "Ein Stabmagnet fällt senkrecht durch eine lange Spule. Das Diagramm zeigt die induzierte Spannung.<br><br>**Erkläre**, warum es zwei Ausschläge gibt, warum sie verschiedene Vorzeichen haben und warum der zweite höher ist.",
+      ["**Zwei Ausschläge:** Das Feld in der Spule ändert sich beim Eintauchen und beim Verlassen. Dazwischen ändert es sich kaum.", "**Vorzeichen:** Erst wird das Feld in der Spule stärker, dann schwächer.", "**Höhe:** Der Magnet wird beim Fallen schneller. Beim Verlassen ändert sich das Feld schneller, die Spannung ist größer."],
+      eDia({xmin:0, xmax:250, ymin:-80, ymax:80, gx:50, gy:20, ly:40, vorn:1, xname:"t in ms", yname:"U in mV", fn:[ph10InFall]})],
+    ["II–III", "Plane", "Erkenntnisgewinnung", 4, "Experiment planen", "Vermutung: Doppelt so viele Windungen ergeben eine doppelt so große Induktionsspannung.<br><br>**Plane** ein Experiment, das sie überprüft. Gib an, was du änderst, was du misst und was gleich bleiben muss.",
+      ["**Ändern:** Windungszahl, z. B. Spulen mit 300, 600 und 1200 Windungen", "**Messen:** größte Spannung beim Eintauchen des Magneten", "**Gleich:** derselbe Magnet, gleiche Fallhöhe (also gleiche Geschwindigkeit), gleiche Länge und Fläche der Spulen", "Jede Messung wiederholen. Die Vermutung passt, wenn sich die Spannung bei 600 und 1200 Windungen jeweils etwa verdoppelt."]],
+    ["III", "Begründe", "Fachwissen", 5, "Kopfhörer als Mikrofon", "In einem Kopfhörer sitzt eine kleine Spule an einer beweglichen Membran, im Feld eines Dauermagneten. Spricht man hinein, funktioniert er auch als Mikrofon.<br><br>**Begründe** das und **erkläre**, wie sich lauteres Sprechen im Signal zeigt.",
+      ["Schall lässt die **Membran schwingen**, die Spule schwingt mit.", "Sie bewegt sich im Feld des Dauermagneten, also ändert sich das Feld in ihr: Eine **Spannung wird induziert**. Sie wechselt im Takt des Schalls.", "**Lauter:** Die Membran schwingt weiter aus und ist dabei schneller. Die Spannung wird größer.", "Es ist die Umkehrung zum Kopfhörer: Dort bewegt ein Strom die Spule, hier erzeugt die Bewegung eine Spannung."]]
+  ]),
+  jK("Lenz’sche Regel", [
+    ["I", "Gib an", "Fachwissen", 1, "Lenz’sche Regel", "**Gib** die Lenz’sche Regel **an** und **nenne** das Naturgesetz, das dahintersteckt.",
+      ["Der Induktionsstrom ist so gerichtet, dass er seiner **Ursache entgegenwirkt**.", "Dahinter steckt die **Energieerhaltung**."]],
+    ["I–II", "Bestimme", "Fachwissen", 2, "Pole der Spule", "Vor einer geschlossenen Spule befindet sich ein Stabmagnet, sein Nordpol zeigt zur Spule.<br><br>**Bestimme** den Pol am linken Spulenende, wenn der Magnet<br>a) nach rechts zur Spule bewegt wird,<br>b) vor ihr ruht,<br>c) nach links weggezogen wird.",
+      ["a) **Nordpol:** Die Spule stößt den Magneten ab und hemmt die Annäherung.", "b) **kein Pol:** Ohne Feldänderung fließt kein Induktionsstrom.", "c) **Südpol:** Die Spule zieht den Magneten an und hemmt das Entfernen."],
+      ph10InSvg(480, 170, '<rect x="30" y="55" width="80" height="44" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2.5"/><rect x="110" y="55" width="80" height="44" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/>' + ph10InTxt(70, 84, "S") + ph10InTxt(150, 84, "N") +
+        '<rect x="270" y="45" width="170" height="64" rx="4" style="fill:var(--surface-page); stroke:var(--fg-3); stroke-width:2"/>' +
+        ph10InLin([0, 1, 2, 3, 4, 5, 6, 7].map(function(i){ return "M" + (282 + 20*i) + " 112L" + (288 + 20*i) + " 42"; }).join("") + "M282 112V145H422V112", "--mathe", 3.5))],
+    ["II", "Erkläre", "Fachwissen", 3, "Magnet im Kupferrohr", "Ein starker Magnet fällt durch zwei senkrechte, 1 m lange Rohre. Im Kunststoffrohr braucht er 0,45 s, im Kupferrohr 5 s.<br><br>**Erkläre** den Unterschied und **gib an**, wie lange ein gleich großes Kupferstück im Kupferrohr etwa braucht.",
+      ["Der fallende Magnet ändert das Magnetfeld im Kupfer: Dort fließen **Induktionsströme**.", "Ihr Magnetfeld wirkt nach Lenz der Ursache entgegen und **bremst** den Magneten.", "Kunststoff leitet nicht, dort fließt kein Strom.", "Das Kupferstück ist kein Magnet, es induziert nichts: etwa **0,45 s**."]],
+    ["II–III", "Begründe", "Erkenntnisgewinnung", 4, "Hängende Ringe", "Drei leichte Ringe hängen an Fäden: Aluminium, Aluminium mit durchgehendem Schlitz, Kunststoff. Ein Magnet wird schnell in jeden Ring hineingestoßen und später herausgezogen.<br><br>**Begründe**, wie sich die Ringe jeweils bewegen.",
+      ["**Aluminium:** Beim Hineinstoßen fließt ein Induktionsstrom. Der Ring weicht aus, bewegt sich also **mit dem Magneten** weg.", "Beim Herausziehen wird er angezogen und **folgt** dem Magneten.", "**Mit Schlitz:** Es entsteht eine Spannung, aber kein Strom rund um den Ring. Er bleibt fast in Ruhe.", "**Kunststoff:** Er leitet nicht und bleibt in Ruhe."]],
+    ["III", "Beurteile", "Bewertung", 5, "Bremse der Achterbahn", "Am Ende einer Achterbahn gleiten Metallplatten am Wagen berührungslos zwischen starken Dauermagneten hindurch.<br><br>**Beurteile** die Aussagen:<br>a) „Bei Stromausfall versagt die Bremse.“<br>b) „Sie kann den Wagen auch auf einer schrägen Strecke festhalten.“",
+      ["Die Platten bewegen sich durch das Magnetfeld. In ihnen fließen **Wirbelströme**, die nach Lenz die Bewegung hemmen.", "a) **Falsch:** Dauermagnete brauchen keinen Strom, die Wirbelströme entstehen durch die Bewegung selbst.", "b) **Falsch:** Je langsamer der Wagen, desto kleiner die Ströme und die Bremskraft. Im Stillstand ist sie null.", "Zum Festhalten braucht man zusätzlich eine Reibungsbremse."]]
+  ]),
+  jK("Drei-Finger-Regel", [
+    ["I", "Gib an", "Fachwissen", 1, "Linke Hand", "Die Drei-Finger-Regel der **linken** Hand gilt für bewegte Elektronen.<br><br>**Gib an**, was Daumen, Zeigefinger und Mittelfinger zeigen.",
+      ["Daumen: Bewegungsrichtung der **Elektronen**", "Zeigefinger: Richtung des **Magnetfelds** (von Nord nach Süd)", "Mittelfinger: Richtung der **Kraft**"]],
+    ["I–II", "Bestimme", "Fachwissen", 2, "Kraft auf ein Elektron", "Ein Elektron fliegt nach links durch ein Magnetfeld. Die Punkte bedeuten: Das Feld zeigt aus der Zeichenebene heraus.<br><br>**Bestimme** die Richtung der Lorentzkraft auf das Elektron.",
+      ["Linke Hand: Daumen nach links, Zeigefinger zu dir", "Der Mittelfinger zeigt **nach unten**. Dorthin wirkt die Kraft."],
+      ph10InSvg(480, 220, ph10InFeld(60, 35, 420, 185, 50, false) + ph10InPf(300, 110, 200, 110) + ph10InTeil(316, 110, 17, "e⁻") + ph10InTxt(240, 98, "v", 1))],
+    ["II", "Bestimme", "Fachwissen", 3, "Bewegter Leiter", "Ein Metallstab wird nach rechts durch ein Magnetfeld bewegt. Die Kreuze bedeuten: Das Feld zeigt in die Zeichenebene hinein.<br><br>**Bestimme**, welches Ende negativ wird, und **gib an**, was sich bei doppelter Geschwindigkeit und was sich bei Bewegung nach links ändert.",
+      ["Die Elektronen im Stab bewegen sich mit nach rechts.", "Linke Hand: Daumen nach rechts, Zeigefinger ins Blatt, Mittelfinger nach unten. **Ende B** wird negativ.", "Doppelte Geschwindigkeit: doppelte Spannung", "Bewegung nach links: Ende A wird negativ."],
+      ph10InSvg(480, 260, ph10InFeld(65, 30, 415, 230, 50, true) + '<rect x="205" y="45" width="20" height="170" rx="4" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/>' + ph10InPf(228, 130, 318, 130) + ph10InTxt(275, 118, "v", 1) + ph10InTxt(190, 62, "A") + ph10InTxt(190, 212, "B"))],
+    ["II–III", "Bestimme", "Erkenntnisgewinnung", 4, "Vom Strahl zum Feld", "Ein Elektronenstrahl kommt von links in ein Magnetfeld, das senkrecht zur Zeichenebene steht.<br><br>**Bestimme** die Richtung des Feldes und **begründe**, wie ein Strahl aus Protonen abgelenkt würde.",
+      ["Beim Eintritt fliegen die Elektronen nach rechts, die Kraft wirkt nach oben.", "Linke Hand: Daumen nach rechts, Mittelfinger nach oben. Der Zeigefinger zeigt zu dir: Das Feld zeigt **aus der Zeichenebene heraus**.", "Protonen sind positiv geladen. Die Kraft wirkt entgegengesetzt, der Strahl biegt nach **unten** ab."],
+      ph10InSvg(480, 240, '<rect x="170" y="20" width="250" height="200" rx="4" style="fill:var(--mathe-soft); stroke:var(--fg-3); stroke-width:2; stroke-dasharray:7 5"/>' + ph10InTxt(355, 195, "Magnetfeld") + ph10InLin("M50 170H170A190 190 0 0 0 334.5 75", "--mathe", 3.5) + ph10InPf(80, 170, 130, 170) + ph10InPf(324, 91, 337, 69) + ph10InTeil(40, 170, 17, "e⁻"))],
+    ["III", "Untersuche", "Fachwissen", 5, "Teilchen von der Sonne", "Schnelle Elektronen von der Sonne fliegen am Äquator senkrecht auf den Erdboden zu. Das Magnetfeld der Erde zeigt dort waagerecht nach Norden.<br><br>**Untersuche**, wohin sie abgelenkt werden, und **begründe**, warum solche Teilchen eher in der Nähe der Pole in die Lufthülle eindringen.",
+      ["Linke Hand: Daumen zum Boden, Zeigefinger nach Norden", "Der Mittelfinger zeigt nach **Westen**. Die Elektronen werden seitlich abgelenkt.", "Nahe den Polen verlaufen die Feldlinien fast senkrecht zum Boden.", "Teilchen, die sich **entlang der Feldlinien** bewegen, spüren keine Lorentzkraft. Sie gelangen bis in die Lufthülle, dort entstehen Polarlichter."]]
+  ]),
+  jK("Generator und Wechselstrom", [
+    ["I", "Nenne", "Fachwissen", 1, "Generator", "**Nenne** die beiden Hauptteile eines Generators und **gib an**, welche Energieform er in welche umwandelt.",
+      ["**Rotor** (dreht sich) und **Stator** (steht fest). Der eine trägt Magnete, der andere Spulen.", "kinetische Energie → elektrische Energie"]],
+    ["I–II", "Bestimme", "Kommunikation", 2, "Diagramm ablesen", "Das Diagramm zeigt die Spannung eines Generators.<br><br>**Bestimme** die größte Spannung, die Periodendauer und die Frequenz.",
+      ["größte Spannung: 12 V", "Periodendauer: $T = 40 [ms] = 0,04 [s]$", "$f = ~{1|T} = ~{1|0,04 [s]} = 25 [Hz]$"],
+      eDia({xmin:0, xmax:80, ymin:-16, ymax:16, gx:10, gy:4, lx:20, vorn:1, xname:"t in ms", yname:"U in V", fn:[function(x){ return 12*Math.sin(2*Math.PI*x/40); }]})],
+    ["II", "Skizziere", "Kommunikation", 3, "Schneller drehen", "Ein Fahrraddynamo ohne Lampe liefert eine sinusförmige Spannung: höchstens 5 V, Periodendauer 60 ms.<br><br>**Skizziere** für 60 ms die Spannung, wenn sich der Dynamo doppelt so schnell dreht. **Begründe** die Änderungen.",
+      ["**Periodendauer 30 ms:** Jede Umdrehung dauert halb so lange. In 60 ms passen zwei volle Schwingungen.", "**Höchstens 10 V:** Das Magnetfeld in der Spule ändert sich doppelt so schnell.", "Skizze: Sinuskurve mit Nullstellen bei 0, 15, 30, 45 und 60 ms"]],
+    ["II–III", "Begründe", "Fachwissen", 4, "Handgenerator", "Du drehst einen Handgenerator immer gleich schnell. Ohne Lampe geht das leicht, mit einer Lampe schwerer, mit zwei Lampen parallel noch schwerer.<br><br>**Begründe** das mit der Energie und mit der Lenz’schen Regel.",
+      ["**Energie:** Die Lampen geben Energie ab. Diese Energie musst du beim Drehen zuführen, bei zwei Lampen doppelt so viel.", "**Lenz:** Mit Lampe fließt ein Induktionsstrom. Er hemmt seine Ursache, also die Drehung.", "Zwei Lampen parallel: größerer Strom, stärkere Hemmung.", "Ohne Lampe gibt es eine Spannung, aber keinen Strom. Es bleibt nur die Reibung."]],
+    ["III", "Beurteile", "Bewertung", 5, "Bremsen im E-Auto", "Beim Bremsen arbeitet der Motor eines E-Autos als Generator und lädt den Akku.<br>Milan: „Dann muss man in der Stadt nie laden. Man bremst ja ständig.“<br><br>**Erkläre**, warum das Laden das Auto bremst, und **beurteile** Milans Aussage.",
+      ["Die Räder drehen den Generator. Der Induktionsstrom hemmt die Drehung (Lenz), das **Auto wird langsamer**.", "Dabei wird kinetische Energie in elektrische und im Akku in chemische Energie umgewandelt.", "Milans Aussage ist **falsch:** Zurück kommt höchstens die kinetische Energie, die vorher aus dem Akku stammt.", "Ein Teil geht durch Rollreibung, Luftwiderstand und Erwärmung an die Umgebung. Das Auto fährt mit Rückgewinnung weiter, aber nicht ohne Laden."]]
+  ]),
+  jK("Trafo und Stromnetz", [
+    ["I", "Nenne", "Fachwissen", 1, "Aufbau", "**Nenne** die drei Hauptteile eines Transformators und **gib an**, welche Aufgabe der Eisenkern hat.",
+      ["**Primärspule**, **Sekundärspule**, **Eisenkern**", "Der Kern verstärkt das Magnetfeld und führt es durch beide Spulen."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Klingeltrafo", "Ein Klingeltrafo hat 1150 Windungen auf der Primärseite und 60 auf der Sekundärseite. Er hängt an 230 V Wechselspannung.<br><br>**Berechne** die Sekundärspannung (ideal, unbelastet).",
+      ["$~{U_{2}|U_{1}} = ~{N_{2}|N_{1}}$", "Je Windung: $230 [V] : 1150 = 0,2 [V]$", "$U_{2} = 60·0,2 [V] = 12 [V]$"]],
+    ["II", "Berechne", "Fachwissen", 3, "Schweißtrafo", "Schweißtrafo (ideal, ohne Verluste): $N_{1} = 460$, $N_{2} = 46$, $U_{1} = 230 [V]$. Auf der Primärseite fließen 10 A.<br><br>**Berechne** $U_{2}$ und $I_{2}$ und **begründe**, warum der Draht der Sekundärspule sehr dick ist.",
+      ["$U_{2} = 230 [V] : 10 = 23 [V]$", "Gleiche Leistung auf beiden Seiten: $U_{1}·I_{1} = U_{2}·I_{2}$", "$I_{2} = ~{2300 [W]|23 [V]} = 100 [A]$", "Dicker Draht hat einen kleinen Widerstand. Trotz des großen Stroms wird er nicht zu heiß."]],
+    ["II–III", "Beurteile", "Bewertung", 4, "Trafo an der Autobatterie", "Leo will unterwegs ein Gerät für 230 V betreiben. Er schließt einen Trafo mit $N_{1} = 100$ und $N_{2} = 2000$ an eine Autobatterie mit 12 V an und erwartet 240 V.<br><br>**Beurteile** Leos Plan. Beschreibe, was die Sekundärspannung beim Einschalten und danach macht.",
+      ["Der Plan **funktioniert nicht:** Die Batterie liefert Gleichspannung.", "**Einschalten:** Das Magnetfeld baut sich auf, kurz entsteht eine Sekundärspannung.", "**Danach:** Das Feld bleibt gleich, die Sekundärspannung ist null.", "Durch die Primärspule fließt dauerhaft ein großer Strom, sie kann überhitzen. Leo braucht einen Wechselrichter, der erst eine Wechselspannung erzeugt."]],
+    ["III", "Beurteile", "Bewertung", 5, "Leitung vom Windrad", "Ein Windrad liefert 2 MW. Die Leitung zum Umspannwerk hat insgesamt 5 Ω.<br><br>**Berechne** Stromstärke und Verlustleistung bei 20 kV. **Beurteile**, ob auch 1 kV möglich wäre.<br>Rechne mit $I = ~{P|U}$ und $P_{V} = R·I^{2}$.",
+      ["20 kV: $I = ~{2 000 000 [W]|20 000 [V]} = 100 [A]$", "$P_{V} = 5 [Ω]·(100 [A])^{2} = 50 [kW]$, das sind 2,5 % von 2 MW.", "1 kV: $I = 2000 [A]$ und $P_{V} = 5 [Ω]·(2000 [A])^{2} = 20 [MW]$", "Das wäre zehnmal so viel, wie das Windrad liefert. Mit dieser Leitung ist es **unmöglich**.", "Ein Zwanzigstel der Spannung bedeutet rechnerisch 400-mal so große Verluste."]]
+  ])
+]});
+/* ENDE PAKET ph10_induktion */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -20730,6 +20861,51 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"Q1", titel:"e-Funktion und Ableitungsr
   ])
 });
 /* ENDE PAKET maq1_analysis */
+
+/* PAKET QUIZ ph10_induktion */
+Q_SAETZE.push({ fach:"Physik", stufe:"10", titel:"Induktion und Transformator",
+  unter:"Klasse 10, Training: Induktion, Lenz’sche Regel, Drei-Finger-Regel, Generator, Transformator, Stromnetz. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Induktion", "Lenz’sche Regel", "Drei-Finger-Regel", "Generator und Wechselspannung", "Transformator", "Stromnetz und Hochspannung"],
+  fragen:jQ([
+    [0, "Was muss sich ändern, damit in einer Spule eine Spannung induziert wird?", ["das Magnetfeld in der Spule", "der Widerstand des Drahtes", "die Temperatur der Spule", "die Ladung der Elektronen"], "Ein starkes, aber gleichbleibendes Magnetfeld induziert nichts."],
+    [0, "Ein Magnet induziert in einer Spule mit 300 Windungen 20 mV. Welche Spannung entsteht bei 900 Windungen und gleicher Bewegung?", ["60 mV", "20 mV", "180 mV", "620 mV"], "Dreifache Windungszahl, dreifache Spannung."],
+    [0, "Ein Magnet wird schneller in eine Spule geschoben als vorher. Wie ist der Spannungsausschlag?", ["höher und kürzer", "höher und länger", "niedriger und länger", "gleich hoch und kürzer"], "Das Feld ändert sich schneller, der Vorgang ist aber früher vorbei."],
+    [0, "Der Nordpol taucht in eine Spule ein, der Zeiger schlägt nach rechts aus. Nun taucht der Südpol gleich schnell ein. Was macht der Zeiger?", ["Er schlägt gleich weit nach links aus.", "Er schlägt gleich weit nach rechts aus.", "Er schlägt weniger weit nach links aus.", "Er bleibt in der Mitte stehen."], "Das Magnetfeld ist umgekehrt gerichtet, also hat die Spannung das andere Vorzeichen."],
+    [0, "Warum wird ein Topf auf dem Induktionsherd heiß?", ["Im Topfboden fließen induzierte Ströme.", "Unter dem Glas glüht ein heißer Draht.", "Der Topf wird vom Magneten gerieben.", "Der Topf ist direkt am Netz angeschlossen."], "Eine Spule unter dem Glas erzeugt ein wechselndes Magnetfeld. Es induziert Ströme im Metall."],
+    [0, "Wer entdeckte 1831 die elektromagnetische Induktion?", ["Michael Faraday", "Hans Christian Oersted", "Alessandro Volta", "Georg Simon Ohm"], "Oersted fand 1820 das Umgekehrte: Strom erzeugt ein Magnetfeld."],
+    [1, "Ein Magnet wird von einem hängenden Kupferring weggezogen. Wie wirkt die magnetische Kraft auf den Ring?", ["Er wird zum Magneten hingezogen.", "Er wird vom Magneten weggestoßen.", "Es gibt keine magnetische Kraft.", "Er wird nur zur Seite gedreht."], "Der Induktionsstrom hemmt das Entfernen."],
+    [1, "Ein Magnet fällt durch eine Spule, an die nichts angeschlossen ist. Bremst die Spule ihn merklich?", ["Nein, es fließt kein Strom.", "Nein, es entsteht keine Spannung.", "Ja, durch die induzierte Spannung.", "Ja, denn Kupfer ist magnetisch."], "Eine Spannung entsteht, aber der Stromkreis ist offen. Erst ein Strom erzeugt ein bremsendes Feld."],
+    [1, "Ein Magnet sinkt langsam und gleichmäßig durch ein Kupferrohr. Worin wird seine Lageenergie vor allem umgewandelt?", ["in innere Energie des Rohrs", "in kinetische Energie des Magneten", "in chemische Energie des Kupfers", "in Lageenergie des Rohrs"], "Die Geschwindigkeit bleibt gleich. Die Induktionsströme erwärmen das Kupfer ein wenig."],
+    [1, "Ein Magnet rutscht eine schräge Aluplatte hinunter. Wie bewegt er sich im Vergleich zu einer gleich glatten Holzplatte?", ["langsamer", "schneller", "gleich schnell", "gar nicht, er haftet"], "Aluminium ist nicht magnetisch, aber es leitet. Die Induktionsströme hemmen die Bewegung."],
+    [1, "Was wäre, wenn der Induktionsstrom seine Ursache verstärken würde?", ["Energie entstünde aus dem Nichts.", "Es gäbe keine Magnete mehr.", "Jeder Magnet würde sofort gebremst.", "Strom würde keine Wärme abgeben."], "Ein kleiner Stoß würde den Magneten immer schneller machen. Das widerspricht der Energieerhaltung."],
+    [2, "Wie muss ein Elektron fliegen, damit im Magnetfeld keine Lorentzkraft wirkt?", ["parallel zu den Feldlinien", "senkrecht zu den Feldlinien", "schräg zu den Feldlinien", "möglichst schnell"], "Senkrecht zu den Feldlinien ist die Kraft am größten."],
+    [2, "Das Magnetfeld zeigt in die Zeichenebene hinein, das Elektron fliegt nach oben. Wohin wirkt die Kraft?", ["nach rechts", "nach links", "nach oben", "nach unten"], "Linke Hand: Daumen nach oben, Zeigefinger ins Blatt, Mittelfinger nach rechts.",
+      ph10InSvg(480, 240, ph10InFeld(90, 30, 390, 210, 60, true) + ph10InPf(240, 150, 240, 60) + ph10InTeil(240, 168, 17, "e⁻") + ph10InTxt(258, 108, "v", 1))],
+    [2, "Welchen Winkel bildet die Lorentzkraft mit der Bewegungsrichtung des Teilchens?", ["90°", "45°", "0°", "180°"], "Die Kraft steht immer senkrecht zur Bewegung und zum Magnetfeld."],
+    [2, "Ein Elektron wird nach oben abgelenkt. Nun zeigt das Magnetfeld andersherum **und** das Elektron kommt aus der Gegenrichtung. Wohin wird es abgelenkt?", ["nach oben", "nach unten", "zur Seite", "gar nicht"], "Zwei Umkehrungen heben sich auf."],
+    [2, "Warum entsteht an einem Metallstab eine Spannung, wenn er quer durch ein Magnetfeld bewegt wird?", ["Elektronen sammeln sich an einem Ende.", "Protonen wandern zu einem Ende.", "Im Metall entstehen neue Elektronen.", "Der Stab wird zum Dauermagneten."], "Die Lorentzkraft verschiebt die beweglichen Elektronen."],
+    [2, "Das Magnetfeld zeigt aus der Zeichenebene heraus. $I$ ist die technische Stromrichtung. Wohin wirkt die Kraft auf den Leiter?", ["nach unten", "nach oben", "nach links", "nach rechts"], "Rechte Hand (technische Stromrichtung): Daumen nach rechts, Zeigefinger zu dir, Mittelfinger nach unten.",
+      ph10InSvg(480, 220, ph10InFeld(60, 35, 420, 185, 50, false) + ph10InLin("M30 110H450", "--fg-1", 7) + ph10InPf(190, 92, 280, 92) + ph10InTxt(300, 90, "I", 1))],
+    [3, "Unser Stromnetz hat die Frequenz 50 Hz. Wie lange dauert eine Schwingung?", ["20 ms", "50 ms", "2 ms", "500 ms"], "$T = ~{1|f} = ~{1|50} [s] = 0,02 [s]$"],
+    [3, "Welcher Graph zeigt eine Wechselspannung?", ["Graph A", "Graph B", "Graph C", "Graph D"], "Die Spannung wechselt regelmäßig das Vorzeichen. In B schwankt sie zwar, die Polung bleibt aber gleich.",
+      ph10InVier([function(){ return 40; }, function(x){ return 50*Math.abs(Math.sin(Math.PI*x/37.5)); }, function(x){ return 50*Math.sin(Math.PI*x/37.5); }, function(x){ return 0.36*x; }]), {fest:1, r:2}],
+    [3, "Welche Anlage erzeugt elektrische Energie ohne Generator?", ["Solarzellen", "Windrad", "Wasserkraftwerk", "Kohlekraftwerk"], "Solarzellen wandeln Licht direkt um. In den anderen drei dreht sich ein Generator."],
+    [3, "Wie oft wechselt eine Wechselspannung mit 10 Hz in einer Sekunde ihre Polung?", ["20-mal", "10-mal", "5-mal", "100-mal"], "In jeder Schwingung wechselt sie zweimal."],
+    [3, "Ein Generator soll eine höhere Spannung mit gleicher Frequenz liefern. Was hilft?", ["stärkere Magnete einbauen", "den Rotor schneller drehen", "Spulen mit weniger Windungen", "den Eisenkern entfernen"], "Schnelleres Drehen erhöht die Spannung, aber auch die Frequenz."],
+    [4, "Die gezeichneten Windungen zählen. An der linken Spule liegen 4 V Wechselspannung. Wie groß ist die rechte Spannung (ideal, unbelastet)?", ["12 V", "7 V", "36 V", "1,3 V"], "3 und 9 Windungen: Die Spannung verdreifacht sich.", ph10InTrafo(3, 9, "4 V", "?")],
+    [4, "Wie kommt die Energie im Transformator von der einen Spule zur anderen?", ["durch das wechselnde Magnetfeld", "durch Strom im Eisenkern", "durch einen Draht zwischen den Spulen", "durch Wärme im Eisenkern"], "Die Spulen sind elektrisch voneinander getrennt."],
+    [4, "Ein Trafo macht aus 240 V eine Spannung von 12 V. Wie ist $N_{1}:N_{2}$ (ideal)?", ["20 : 1", "1 : 20", "12 : 1", "228 : 1"], "Windungszahlen verhalten sich wie die Spannungen: $240 : 12 = 20$"],
+    [4, "Ein idealer Trafo verfünffacht die Spannung. Vergleiche die Stromstärke der Sekundärseite mit der Primärseite.", ["Sekundär ist sie ein Fünftel so groß.", "Sekundär ist sie fünfmal so groß.", "Sie ist auf beiden Seiten gleich.", "Sekundär ist sie 25-mal so groß."], "Die Leistung $U·I$ ist auf beiden Seiten gleich."],
+    [4, "Primärseite: 50 Hz und 100 Windungen. Sekundärseite: 200 Windungen. Welche Frequenz hat die Sekundärspannung?", ["50 Hz", "100 Hz", "25 Hz", "200 Hz"], "Das Magnetfeld wechselt mit 50 Hz, also auch die induzierte Spannung. Nur die Höhe ändert sich."],
+    [4, "Warum besteht der Eisenkern aus dünnen, voneinander isolierten Blechen?", ["Das verringert Wirbelströme.", "Das verstärkt Wirbelströme.", "Das macht aus Wechselstrom Gleichstrom.", "Das erhöht die Windungszahl."], "Weniger Wirbelströme heißt weniger Erwärmung des Kerns."],
+    [5, "In einer Leitung wird die Stromstärke halbiert. Wie ändert sich die Verlustleistung?", ["Sie sinkt auf ein Viertel.", "Sie sinkt auf die Hälfte.", "Sie bleibt gleich.", "Sie verdoppelt sich."], "$P_{V} = R·I^{2}$, also Faktor $(~{1|2})^{2} = ~{1|4}$"],
+    [5, "Eine Fernleitung überträgt 2 MW bei 100 kV. Wie groß ist die Stromstärke (vereinfacht $I = ~{P|U}$)?", ["20 A", "200 A", "50 A", "2 A"], "$~{2 000 000 [W]|100 000 [V]} = 20 [A]$"],
+    [5, "Ein Kabel hat 3 Ω, es fließen 20 A. Wie groß ist die Verlustleistung?", ["1200 W", "60 W", "180 W", "3600 W"], "$P_{V} = R·I^{2} = 3·20^{2} [W] = 1200 [W]$"],
+    [5, "Ein Vogel sitzt mit beiden Füßen auf einer Hochspannungsleitung. Warum passiert ihm nichts?", ["Zwischen den Füßen ist kaum Spannung.", "Seine Füße isolieren vollständig.", "Das Seil hat eine dicke Isolierung.", "Vögel leiten keinen Strom."], "Beide Füße berühren dasselbe Seil. Gefährlich wäre die Berührung von zwei Leitungen oder von Seil und Mast."],
+    [5, "Welche Spannung haben die größten Freileitungen im deutschen Stromnetz?", ["380 kV", "230 V", "20 kV", "3800 kV"], "Ortsnetze haben 400 V und 230 V, regionale Leitungen z. B. 20 kV."]
+  ])
+});
+/* ENDE PAKET ph10_induktion */
 
 /* == ENDE QUIZ-PAKETE == */
 
