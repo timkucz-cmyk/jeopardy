@@ -13132,6 +13132,111 @@ KATALOGE.push({ id:"ma5_zahlen",
 ]});
 /* ENDE PAKET ma5_zahlen */
 
+/* PAKET JEOPARDY ma5_figuren */
+/* Kästchengitter: aeDia mit dünnem Gitter dahinter */
+function ma5fiGitter(o){
+  var S = o.s || 40, g = "", i;
+  for(i = 0; i <= o.b; i++) g += "M" + (22 + i*S) + " 22V" + (22 + o.h*S);
+  for(i = 0; i <= o.h; i++) g += "M22 " + (22 + i*S) + "H" + (22 + o.b*S);
+  return aeDia(o).replace(/<svg[^>]*>/, function(m){ return m + '<path d="' + g + '" style="stroke:var(--line-2); stroke-width:1; fill:none"/>'; });
+}
+/* geschlossener Streckenzug als Linienliste */
+function ma5fiZug(p){ return p.map(function(q, i){ var r = p[(i + 1) % p.length]; return [q[0], q[1], r[0], r[1]]; }); }
+/* Koordinatensystem ab 0 bis x und y, alle Angaben in Koordinaten; pn = [[x, y, Name, dx, dy]] */
+function ma5fiKo(o){
+  var S = o.s || 40, d = 0.6, g = "", i, li = [], t = [], pk = [], H = o.y + 1.3, ex = o.x + 1.2, ey = o.y + 1.2;
+  function L(l){ return [l[0] + d, l[1] + d, l[2] + d, l[3] + d]; }
+  for(i = 1; i <= o.x; i++){ g += "M" + (22 + (i + d)*S) + " " + (22 + (H - d)*S) + "V" + (22 + (H - d - o.y)*S); t.push([i + d, 0.2, String(i)]); }
+  for(i = 1; i <= o.y; i++){ g += "M" + (22 + d*S) + " " + (22 + (H - d - i)*S) + "H" + (22 + (d + o.x)*S); t.push([0.22, i + d, String(i)]); }
+  t.push([0.22, 0.2, "0"], [ex, 0.2, "x"], [0.22, ey, "y"]);
+  li.push([d, d, ex, d], [ex - 0.2, d + 0.12, ex, d], [ex - 0.2, d - 0.12, ex, d], [d, d, d, ey], [d - 0.12, ey - 0.2, d, ey], [d + 0.12, ey - 0.2, d, ey]);
+  (o.pn || []).forEach(function(p){ pk.push([p[0] + d, p[1] + d]); t.push([p[0] + d + (p[3] === undefined ? 0.32 : p[3]), p[1] + d + (p[4] === undefined ? 0.36 : p[4]), p[2]]); });
+  (o.t || []).forEach(function(q){ t.push([q[0] + d, q[1] + d, q[2]]); });
+  return aeDia({b:o.x + 1.3, h:H, s:S, li:li.concat((o.li || []).map(L)), ak:(o.ak || []).map(L), st:(o.st || []).map(L), pk:pk, t:t,
+    fl:(o.fl || []).map(function(p){ return p.map(function(q){ return [q[0] + d, q[1] + d]; }); })})
+    .replace(/<svg[^>]*>/, function(m){ return m + '<path d="' + g + '" style="stroke:var(--line-2); stroke-width:1; fill:none"/>'; });
+}
+KATALOGE.push({ id:"ma5_figuren",
+  titel:"Mathematik — Figuren, Koordinatensystem, Symmetrie", fach:"Mathematik", stufe:"5", inhalt:"Figuren, Koordinatensystem, Symmetrie",
+  unter:"Klasse 5, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Karopapier, Stift und Geodreieck genügen", bezug:"Fachcurriculum 5",
+  kategorien:[
+  jK("Linien und Abstände", [
+    ["I", "Ordne zu", "K2, K5", 1, "Strecke, Strahl, Gerade", "**Ordne** den Linien $a$, $b$ und $c$ die Namen Strecke, Strahl (Halbgerade) und Gerade **zu**. Woran erkennst du sie?",
+      ["$a$: **Strahl**, er hat einen Anfang, aber kein Ende.", "$b$: **Gerade**, sie hat keinen Anfang und kein Ende.", "$c$: **Strecke**, sie hat zwei Endpunkte."],
+      aeDia({b:9, h:3, s:42, li:[[1, 2.7, 9.4, 2.7], [-0.4, 1.5, 9.4, 1.5], [2, 0.3, 7, 0.3]], pk:[[1, 2.7], [2, 0.3], [7, 0.3]], t:[[4.5, 3.05, "a"], [4.5, 1.85, "b"], [4.5, 0.65, "c"]]})],
+    ["I–II", "Gib an", "K5, K1", 2, "Parallel und orthogonal erkennen", "Nutze die Kästchen. **Gib an**, welche Geraden parallel und welche orthogonal zueinander sind.",
+      ["$g$ und $h$ sind **parallel**: Beide gehen 2 Kästchen nach rechts und 1 nach oben.", "$k$ und $l$ sind **orthogonal**: $l$ geht 3 nach rechts und 1 nach oben, $k$ geht 1 nach rechts und 3 nach unten.", "$l$ ist nicht parallel zu $g$. Die beiden treffen sich außerhalb des Bildes."],
+      ma5fiGitter({b:10, h:6, s:38, li:[[0, 1, 10, 6], [2, 0, 10, 4], [3, 6, 5, 0], [0, 4, 6, 6]], t:[[9.4, 5.05, "g"], [9.4, 3.05, "h"], [5.15, 0.55, "k"], [0.5, 4.75, "l"]]})],
+    ["II", "Korrigiere", "K1, K6", 2, "Abstand richtig messen", "Ole sagt: „Der Abstand von $P$ zur Geraden $g$ ist 5 cm. Ich habe ja von $P$ bis zur Geraden gemessen.“<br><br>**Erkläre** seinen Fehler und **korrigiere**.",
+      ["Ole hat **schräg** gemessen, von $P$ nach $A$.", "Der Abstand ist die **kürzeste** Strecke. Sie steht orthogonal auf der Geraden.", "Das ist die Strecke $!{PB}$. Der Abstand ist **4 cm**."],
+      aeDia({b:9.4, h:4.6, s:38, li:[[0, 0.5, 9.4, 0.5], [4.2, 4.5, 1.2, 0.5], [4.2, 4.5, 4.2, 0.5], [4.2, 4.5, 8.672, 0.5]], rw:[[4.2, 0.5, 1, 0, 0, 1]], pk:[[4.2, 4.5], [1.2, 0.5], [4.2, 0.5], [8.672, 0.5]], t:[[4.65, 4.65, "P"], [1.2, 0, "A"], [4.2, 0, "B"], [8.67, 0, "C"], [0.2, 0.9, "g"], [1.95, 2.7, "5 cm"], [4.95, 1.9, "4 cm"], [7.35, 2.7, "6 cm"]]})],
+    ["II–III", "Begründe", "K1, K3", 4, "Drei Geraden", "Auf einem Blatt liegen drei verschiedene Geraden: $g$ ist orthogonal zu $k$, und $h$ ist auch orthogonal zu $k$.<br><br>Wie liegen $g$ und $h$ zueinander? Zeichne und **begründe**.",
+      ["$g$ und $h$ sind **parallel**.", "Beide gehen im rechten Winkel von $k$ ab, also in dieselbe Richtung.", "Darum kommen sie sich nie näher. Ihr Abstand ist überall gleich."]],
+    ["III", "Untersuche", "K3, K1", 5, "Schnittpunkte zählen", "Du zeichnest drei verschiedene Geraden. **Untersuche**, wie viele Schnittpunkte es insgesamt geben kann.<br><br>Zeichne zu jeder möglichen Zahl ein Beispiel. **Begründe**, warum es nicht mehr sein können.",
+      ["**0:** Alle drei sind parallel.", "**1:** Alle drei gehen durch denselben Punkt.", "**2:** Zwei sind parallel, die dritte schneidet beide.", "**3:** Jede schneidet jede andere, immer an einer anderen Stelle.", "Mehr geht nicht: Es gibt nur drei Paare, und zwei Geraden schneiden sich höchstens einmal."]]
+  ]),
+  jK("Vierecke und Vielecke", [
+    ["I", "Nenne", "K2", 1, "Figuren benennen", "**Nenne** jeweils den Namen der Figur:<br>a) ein Vieleck mit fünf Ecken<br>b) ein Viereck mit vier rechten Winkeln, das länger als breit ist<br>c) ein Viereck mit vier gleich langen Seiten, aber ohne rechten Winkel",
+      ["a) **Fünfeck**", "b) **Rechteck**", "c) **Raute**"]],
+    ["I–II", "Bestimme", "K5, K2", 2, "Vierecke auf Kästchen", "**Bestimme** für jedes Viereck den Namen, der am genauesten passt.",
+      ["1: **Parallelogramm**, gegenüberliegende Seiten sind parallel.", "2: **Quadrat**, es steht nur auf der Spitze. Alle Seiten sind gleich lang, alle Winkel sind rechte Winkel.", "3: **Raute**, vier gleich lange Seiten ohne rechten Winkel", "4: **Trapez**, nur zwei Seiten sind parallel."],
+      ma5fiGitter({b:17, h:4, s:27, fl:[[[0, 1], [3, 1], [4, 3], [1, 3]], [[5, 2], [7, 0], [9, 2], [7, 4]], [[10, 2], [11, 0], [12, 2], [11, 4]], [[13, 1], [17, 1], [16, 3], [14, 3]]],
+        li:ma5fiZug([[0, 1], [3, 1], [4, 3], [1, 3]]).concat(ma5fiZug([[5, 2], [7, 0], [9, 2], [7, 4]]), ma5fiZug([[10, 2], [11, 0], [12, 2], [11, 4]]), ma5fiZug([[13, 1], [17, 1], [16, 3], [14, 3]])), t:[[2, 2, "1"], [7, 2, "2"], [11, 2, "3"], [15, 2, "4"]]})],
+    ["II", "Beurteile", "K1", 3, "Quadrat und Rechteck", "Jonas sagt: „Ein Quadrat ist kein Rechteck. Bei einem Rechteck sind zwei Seiten länger als die anderen.“<br><br>**Beurteile** seine Aussage. Gilt umgekehrt: Jedes Rechteck ist ein Quadrat?",
+      ["Jonas hat **nicht recht**.", "Ein Rechteck braucht nur vier rechte Winkel. Die hat das Quadrat auch, also ist jedes Quadrat ein **besonderes Rechteck**.", "Umgekehrt gilt es **nicht**: Ein Rechteck mit 5 cm und 3 cm ist kein Quadrat."]],
+    ["II–III", "Korrigiere", "K1, K3", 4, "Diagonalen im Sechseck", "Malik sagt: „In einem Sechseck gehen von jeder Ecke 3 Diagonalen aus. Es gibt 6 Ecken, also $6 · 3 = 18$ Diagonalen.“<br><br>**Erkläre** seinen Fehler und **korrigiere**. Eine Zeichnung hilft.",
+      ["Die 3 Diagonalen je Ecke stimmen: Zu sich selbst und zu den zwei Nachbarn gibt es keine Diagonale.", "Jede Diagonale hat aber **zwei** Endpunkte. Malik zählt sie an beiden Ecken, also **doppelt**.", "Richtig: $18 : 2 = 9$ Diagonalen"]],
+    ["III", "Untersuche", "K1, K2", 5, "Ein Quadrat beschreiben", "Drei Kinder beschreiben ein Quadrat:<br>Ada: „Alle vier Seiten sind gleich lang.“<br>Ben: „Es hat vier rechte Winkel.“<br>Can: „Es hat vier rechte Winkel, und zwei Nachbarseiten sind gleich lang.“<br><br>**Untersuche**, welche Beschreibung nur auf Quadrate passt.",
+      ["Ada: **reicht nicht**. Gegenbeispiel: ein schiefes Viereck mit vier gleich langen Seiten", "Ben: **reicht nicht**. Gegenbeispiel: ein Rechteck mit 6 cm und 2 cm", "Can: **passt nur auf Quadrate**. Wegen der rechten Winkel ist es ein Rechteck, gegenüberliegende Seiten sind also gleich lang.", "Sind dann auch zwei Nachbarseiten gleich lang, sind es alle vier."]]
+  ]),
+  jK("Koordinaten", [
+    ["I", "Lies ab", "K5", 1, "Punkte ablesen", "**Lies** die Koordinaten der Punkte $A$, $B$, $C$ und $D$ **ab**.",
+      ["Zuerst nach rechts, dann nach oben:", "$A(3|1)$ und $B(6|4)$", "$C(0|3)$, denn man geht 0 nach rechts.", "$D(5|0)$, denn man geht 0 nach oben."],
+      ma5fiKo({x:8, y:4, pn:[[3, 1, "A"], [6, 4, "B"], [0, 3, "C"], [5, 0, "D"]]})],
+    ["I–II", "Erkläre", "K1, K5", 2, "Falsch eingetragen", "Nina sollte $A(2|4)$ und $B(3|0)$ einzeichnen. Das Bild zeigt ihr Ergebnis.<br><br>**Erkläre** ihren Fehler. Beschreibe, wie man richtig zu $A$ und zu $B$ kommt.",
+      ["Nina hat die Koordinaten **vertauscht**.", "Die erste Zahl sagt, wie weit es nach **rechts** geht, die zweite, wie weit nach **oben**.", "$A$: 2 nach rechts und 4 nach oben", "$B$: 3 nach rechts und 0 nach oben, also auf der x-Achse"],
+      ma5fiKo({x:7, y:4, pn:[[4, 2, "A"], [0, 3, "B"]]})],
+    ["II", "Bestimme", "K5, K3", 3, "Vierte Ecke", "$A(1|1)$, $B(5|1)$ und $C(7|4)$ sind Ecken eines Parallelogramms $ABCD$.<br><br>**Bestimme** die Ecke $D$ und erkläre deinen Weg.",
+      ["Von $B$ nach $A$ geht es 4 nach links.", "Die Seite gegenüber ist parallel und gleich lang. Also geht es auch von $C$ aus 4 nach links.", "$D(3|4)$"]],
+    ["II–III", "Bestimme", "K3, K5", 4, "Schiefes Quadrat", "$!{AB}$ ist eine Seite eines Quadrats $ABCD$. Die anderen Ecken liegen oberhalb von $!{AB}$.<br><br>**Bestimme** $C$ und $D$. Beschreibe, wie du sie findest.",
+      ["Von $A$ nach $B$: 3 nach rechts und 1 nach oben", "Die nächste Seite ist orthogonal dazu und gleich lang: 1 nach **links** und 3 nach **oben**.", "Von $B$ aus: $C(5|5)$", "Von $A$ aus: $D(2|4)$"],
+      ma5fiKo({x:8, y:5, s:38, ak:[[3, 1, 6, 2]], pn:[[3, 1, "A", -0.3, 0.38], [6, 2, "B", 0.35, 0.3]]})],
+    ["III", "Begründe", "K3, K1", 5, "Summe 6", "Bei bestimmten Punkten ergeben die beiden Koordinaten zusammen 6, zum Beispiel bei $(2|4)$.<br><br>Zeichne **alle** solchen Punkte mit natürlichen Zahlen (auch mit 0). Beschreibe, wie sie liegen, und **begründe** es.",
+      ["Es sind 7 Punkte: $(0|6)$, $(1|5)$, $(2|4)$, $(3|3)$, $(4|2)$, $(5|1)$, $(6|0)$", "Sie liegen auf **einer Geraden**, die schräg nach unten geht.", "Begründung: Wird die erste Zahl um 1 größer, muss die zweite um 1 kleiner werden, damit die Summe 6 bleibt.", "Von Punkt zu Punkt geht es also immer 1 nach rechts und 1 nach unten."]]
+  ]),
+  jK("Spiegelachsen", [
+    ["I", "Gib an", "K5", 1, "Achsen in Buchstaben", "B &nbsp; F &nbsp; H &nbsp; M &nbsp; Z<br><br>**Gib** für jeden Druckbuchstaben **an**, ob er Symmetrieachsen hat und wie sie liegen.",
+      ["B: eine waagerechte Achse", "M: eine senkrechte Achse", "H: zwei Achsen, eine senkrechte und eine waagerechte", "F und Z: keine Achse"]],
+    ["I–II", "Bestimme", "K5, K6", 2, "Dreieck spiegeln", "Das Dreieck wird an der farbigen Achse gespiegelt. **Bestimme** die Koordinaten der Bildpunkte $A′$, $B′$ und $C′$.",
+      ["Jeder Bildpunkt ist genauso weit von der Achse entfernt wie der Punkt selbst, nur auf der anderen Seite.", "$A$ ist 3 Kästchen entfernt: $A′(7|1)$", "$B$ ist 1 Kästchen entfernt: $B′(5|2)$", "$C$ ist 2 Kästchen entfernt: $C′(6|4)$"],
+      ma5fiKo({x:8, y:5, s:38, fl:[[[1, 1], [3, 2], [2, 4]]], li:ma5fiZug([[1, 1], [3, 2], [2, 4]]), ak:[[4, 0, 4, 5.4]], pn:[[1, 1, "A", -0.35, 0.25], [3, 2, "B", 0.4, 0.1], [2, 4, "C", 0, 0.45]]})],
+    ["II", "Beurteile", "K1", 3, "Achsen im Rechteck", "Mia sagt: „Die Diagonale teilt das Rechteck in zwei gleich große Teile. Also ist sie eine Symmetrieachse.“<br><br>**Beurteile** das. **Nenne** auch die Symmetrieachsen, die dieses Rechteck wirklich hat.",
+      ["Die beiden Teile sind gleich groß, aber das **reicht nicht**.", "Faltet man an der Diagonale, liegen die Teile nicht aufeinander. Die Ecken stehen über. Mia hat **nicht recht**.", "Das Rechteck hat **zwei** Achsen. Sie gehen durch die Mitten gegenüberliegender Seiten."],
+      aeDia({b:7, h:3.4, s:40, fl:[[[0.5, 0.2], [6.5, 0.2], [6.5, 3.2], [0.5, 3.2]]], li:ma5fiZug([[0.5, 0.2], [6.5, 0.2], [6.5, 3.2], [0.5, 3.2]]), st:[[0.5, 0.2, 6.5, 3.2]]})],
+    ["II–III", "Untersuche", "K5, K3", 4, "Schräge Achse", "Spiegele $A$, $B$ und $C$ an der farbigen Geraden. **Untersuche**, wie die Koordinaten von Punkt und Bildpunkt zusammenhängen.",
+      ["$A(1|4)$ wird zu $A′(4|1)$.", "$B(3|5)$ wird zu $B′(5|3)$.", "$C(6|2)$ wird zu $C′(2|6)$.", "Die beiden Koordinaten **tauschen die Plätze**. Grund: Die Spiegelung macht aus der x-Achse die y-Achse und umgekehrt."],
+      ma5fiKo({x:7, y:6, s:36, ak:[[0, 0, 6.4, 6.4]], pn:[[1, 4, "A"], [3, 5, "B"], [6, 2, "C"]]})],
+    ["III", "Untersuche", "K3, K1", 5, "Zweimal spiegeln", "$P(1|2)$ wird an der Achse $a$ gespiegelt. Der Bildpunkt wird danach an der Achse $b$ gespiegelt. Mache dasselbe mit $Q(2|4)$.<br><br>**Untersuche**, wie weit die Punkte insgesamt wandern. Vergleiche mit dem Abstand der Achsen und begründe.",
+      ["$P$: von $(1|2)$ über $(5|2)$ nach $(9|2)$", "$Q$: von $(2|4)$ über $(4|4)$ nach $(10|4)$", "Beide wandern **8 nach rechts**. Das ist **doppelt so viel** wie der Abstand der Achsen (4).", "Bei $P$: 2 bis $a$, 2 dahinter, 2 bis $b$, 2 dahinter. Zwischen den Achsen liegen davon $2 + 2 = 4$, außerhalb noch einmal genauso viel."],
+      ma5fiKo({x:11, y:4, s:36, ak:[[3, 0, 3, 4.4], [7, 0, 7, 4.4]], pn:[[1, 2, "P"], [2, 4, "Q", -0.3, 0.36]], t:[[3, 4.75, "a"], [7, 4.75, "b"]]})]
+  ]),
+  jK("Um einen Punkt", [
+    ["I", "Beschreibe", "K2", 1, "Punktsymmetrie beschreiben", "**Beschreibe**, woran du erkennst, dass eine Figur punktsymmetrisch ist. Nenne auch den Drehwinkel in Grad.",
+      ["Man dreht die Figur um einen festen Punkt, das **Symmetriezentrum**.", "Nach einer **halben Drehung** (180°) sieht sie genauso aus wie vorher."]],
+    ["I–II", "Entscheide", "K5, K1", 2, "Welche Symmetrie?", "Achsensymmetrisch, punktsymmetrisch oder beides? **Entscheide** für:<br>a) ein Dreieck mit drei gleich langen Seiten<br>b) ein Rechteck<br>c) ein schiefes Parallelogramm, dessen Nachbarseiten verschieden lang sind",
+      ["a) nur **achsensymmetrisch**. Nach einer halben Drehung steht das Dreieck auf dem Kopf.", "b) **beides**", "c) nur **punktsymmetrisch**. Beim Falten passen die Hälften nie aufeinander."]],
+    ["II", "Bestimme", "K5, K6", 3, "Punktspiegelung", "Das Dreieck wird am Punkt $Z$ gespiegelt. **Bestimme** die Koordinaten der Bildpunkte $A′$, $B′$ und $C′$.",
+      ["Gehe von jedem Punkt zu $Z$ und dann denselben Weg **noch einmal**.", "$A$: 3 nach rechts, 1 nach oben, also $A′(7|4)$", "$B$: 1 nach rechts, 2 nach oben, also $B′(5|5)$", "$C$: 2 nach rechts, 1 nach unten, also $C′(6|2)$"],
+      ma5fiKo({x:8, y:5, s:38, fl:[[[1, 2], [3, 1], [2, 4]]], li:ma5fiZug([[1, 2], [3, 1], [2, 4]]), pn:[[1, 2, "A", -0.32, 0.3], [3, 1, "B", 0.38, 0.1], [2, 4, "C", 0, 0.45], [4, 3, "Z"]]})],
+    ["II–III", "Prüfe", "K3, K1", 4, "Das Zentrum finden", "Bei einer Punktspiegelung wird $P(2|1)$ zu $P′(6|7)$.<br><br>a) **Bestimme** das Zentrum $Z$.<br>b) **Prüfe**, ob bei derselben Spiegelung $R(3|6)$ zu $R′(5|1)$ wird.",
+      ["a) $Z$ liegt in der **Mitte** von $!{PP′}$.", "Von $P$ nach $P′$: 4 nach rechts und 6 nach oben. Die Hälfte davon ist 2 und 3, also $Z(4|4)$.", "b) Von $R$ nach $Z$: 1 nach rechts und 2 nach unten. Noch einmal derselbe Weg führt zu $(5|2)$.", "$R′(5|1)$ ist also **falsch**."]],
+    ["III", "Begründe", "K3, K1", 5, "Das Münzspiel", "Mia und Tim legen abwechselnd gleich große Münzen auf einen rechteckigen Tisch. Nichts darf überlappen oder überstehen. Wer keinen Platz mehr findet, verliert. Mia beginnt und legt genau in die Mitte.<br><br>**Begründe** mit der Punktsymmetrie, wie Mia jetzt immer gewinnt.",
+      ["Der Tisch ist **punktsymmetrisch** zu seiner Mitte.", "Mia legt nach jedem Zug von Tim ihre Münze **punktgespiegelt** zu seiner, also genau gegenüber.", "Nach jedem Zug von Mia ist das ganze Muster punktsymmetrisch. Findet Tim einen freien Platz, ist der Platz gegenüber deshalb auch frei.", "Mia kann also immer noch einmal legen. **Tim** findet zuerst keinen Platz mehr."]]
+  ])
+]});
+/* ENDE PAKET ma5_figuren */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -26454,6 +26559,54 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"5", titel:"Natürliche Zahlen und Rech
   ])
 });
 /* ENDE PAKET ma5_zahlen */
+
+/* PAKET QUIZ ma5_figuren */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"5", titel:"Figuren, Koordinatensystem, Symmetrie",
+  unter:"Klasse 5, Training: Strecke, Strahl und Gerade, parallel und orthogonal, Abstand, Koordinatensystem, Vierecke, Achsensymmetrie und Punktsymmetrie. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Strecke, Strahl, Gerade", "Parallel, orthogonal, Abstand", "Koordinatensystem", "Vierecke und Vielecke", "Achsensymmetrie", "Punktsymmetrie"],
+  fragen:jQ([
+    [0, "Von welcher Linie kann man die Länge messen?", ["nur von der Strecke", "nur vom Strahl", "nur von der Geraden", "von Strahl und Gerade"], "Nur die Strecke hat zwei Endpunkte. Strahl und Gerade hören nicht auf."],
+    [0, "Wie viele Geraden kann man durch zwei verschiedene Punkte $A$ und $B$ zeichnen?", ["genau eine", "genau zwei", "keine", "unendlich viele"], "Zwei Punkte legen eine Gerade fest. Durch **einen** Punkt gehen dagegen unendlich viele."],
+    [0, "$A$, $B$ und $C$ liegen in dieser Reihenfolge auf einer Geraden. $!{AB}$ ist 3 cm lang, $!{AC}$ ist 8 cm lang. Wie lang ist $!{BC}$?", ["5 cm", "11 cm", "8 cm", "4 cm"], "$B$ liegt zwischen $A$ und $C$: $8 - 3 = 5$"],
+    [0, "Vier Punkte sind die Ecken eines Vierecks. Jeder Punkt wird mit jedem anderen verbunden. Wie viele Strecken sind das?", ["6", "4", "8", "12"], "Es sind 4 Seiten und 2 Diagonalen."],
+    [0, "Was ist die kürzeste Verbindung von $A$ nach $B$?", ["die Strecke $!{AB}$", "der Strahl von $A$ durch $B$", "die Gerade durch $A$ und $B$", "ein Bogen von $A$ nach $B$"], "Die Strecke ist gerade und hört bei $A$ und $B$ auf."],
+    [1, "Was bedeutet $g ⊥ h$?", ["$g$ und $h$ bilden einen rechten Winkel.", "$g$ und $h$ schneiden sich nie.", "$g$ und $h$ sind gleich lang.", "$g$ und $h$ liegen aufeinander."], "Man sagt: $g$ ist orthogonal (senkrecht) zu $h$. Für parallel schreibt man $g ∥ h$."],
+    [1, "Welche beiden Strecken sind parallel?", ["$a$ und $b$", "$a$ und $c$", "$b$ und $c$", "$c$ und $d$"], "$a$ und $b$ gehen beide 2 nach rechts und 1 nach oben. Parallele Strecken müssen nicht gleich lang sein.",
+      ma5fiGitter({b:11, h:5, s:36, li:[[0, 1, 4, 3], [6, 1, 8, 2], [1, 4, 5, 5], [9, 1, 10, 4]], t:[[2.2, 1.45, "a"], [7.2, 1.05, "b"], [3.2, 4.05, "c"], [10, 2.5, "d"]]})],
+    [1, "Welche Strecke zeigt den Abstand von $P$ zur Geraden $g$?", ["$a$", "$b$", "$c$", "$d$"], "Die Strecke $c$ trifft $g$ im rechten Winkel. Sie ist die kürzeste, auch wenn sie im Bild schräg liegt.",
+      aeDia({b:14.5, h:4.8, s:34, li:[[1.5, 0.2, 12.5, 4.6], [4.7, 4.4, 2.3, 0.52], [4.7, 4.4, 4.7, 1.48], [4.7, 4.4, 5.707, 1.883], [4.7, 4.4, 9.1, 3.24]], pk:[[4.7, 4.4]], t:[[4.25, 4.6, "P"], [12.4, 3.95, "g"], [3.1, 2.6, "a"], [4.4, 2.5, "b"], [5.65, 3, "c"], [7.2, 4.15, "d"]]}), {fest:1, r:2}],
+    [1, "Zwei parallele Geraden haben an einer Stelle den Abstand 4 cm. Welchen Abstand haben sie 10 cm weiter rechts?", ["4 cm", "14 cm", "6 cm", "40 cm"], "Parallele Geraden haben überall denselben Abstand."],
+    [1, "Zwei Strecken im Heft schneiden sich nicht. Was folgt daraus?", ["Sie müssen trotzdem nicht parallel sein.", "Sie sind auf jeden Fall parallel.", "Sie sind auf jeden Fall orthogonal.", "Sie sind auf jeden Fall gleich lang."], "Verlängert man die Strecken, können sie sich doch noch treffen."],
+    [1, "Was ist zueinander orthogonal?", ["zwei Nachbarkanten einer Postkarte", "die zwei Schienen eines Gleises", "zwei Sprossen einer Leiter", "zwei Schreiblinien im Heft"], "Nachbarkanten einer Postkarte bilden einen rechten Winkel. Die anderen Beispiele sind parallel."],
+    [2, "Du gehst vom Ursprung 4 nach rechts und 7 nach oben. Wo bist du?", ["$(4|7)$", "$(7|4)$", "$(7|7)$", "$(11|0)$"], "Zuerst steht der Weg nach rechts, dann der Weg nach oben."],
+    [2, "Welcher Punkt liegt auf der y-Achse?", ["$(0|5)$", "$(5|0)$", "$(5|5)$", "$(1|5)$"], "Auf der y-Achse geht man 0 nach rechts, die erste Koordinate ist also 0."],
+    [2, "Welcher Punkt hat die Koordinaten $(2|3)$?", ["$A$", "$B$", "$C$", "$D$"], "2 nach rechts und 3 nach oben. Wer die Zahlen vertauscht, landet bei $C$.",
+      ma5fiKo({x:12, y:4, s:36, pn:[[2, 2, "A"], [2, 3, "B"], [3, 2, "C"], [3, 3, "D"]]}), {fest:1, r:1}],
+    [2, "Wie viele Einheiten liegen $A(3|2)$ und $B(3|9)$ auseinander?", ["7", "11", "6", "9"], "Beide Punkte liegen übereinander: $9 - 2 = 7$"],
+    [2, "$A(2|1)$, $B(7|1)$ und $C(7|4)$ sind Ecken eines Rechtecks. Welcher Punkt ist die vierte Ecke?", ["$(2|4)$", "$(4|2)$", "$(1|4)$", "$(2|7)$"], "Sie liegt genau über $A$ und genauso hoch wie $C$."],
+    [2, "Mehrere Punkte haben dieselbe y-Koordinate. Wo liegen sie?", ["auf einer Parallelen zur x-Achse", "auf einer Parallelen zur y-Achse", "auf einer Geraden durch den Ursprung", "auf einem Kreis um den Ursprung"], "Alle Punkte liegen gleich hoch, zum Beispiel $(1|3)$, $(4|3)$ und $(6|3)$. Bei der y-Koordinate 0 ist es die x-Achse selbst."],
+    [3, "Was gilt in **jedem** Parallelogramm?", ["Gegenüberliegende Seiten sind parallel.", "Alle Winkel sind rechte Winkel.", "Alle vier Seiten sind gleich lang.", "Nachbarseiten sind verschieden lang."], "Daher kommt der Name. Rechte Winkel oder vier gleiche Seiten gibt es nur bei besonderen Parallelogrammen."],
+    [3, "Welcher Satz ist richtig?", ["Jede Raute ist ein Parallelogramm.", "Jedes Parallelogramm ist ein Rechteck.", "Jedes Viereck ist ein Trapez.", "Jedes Parallelogramm ist eine Raute."], "Auch bei der Raute sind gegenüberliegende Seiten parallel."],
+    [3, "Wie viele Rechtecke sind im Bild versteckt?", ["6", "3", "4", "5"], "3 kleine, 2 aus je zwei Teilen und das große: $3 + 2 + 1 = 6$",
+      aeDia({b:8, h:2.4, s:42, fl:[[[0.4, 0.2], [7.6, 0.2], [7.6, 2.2], [0.4, 2.2]]], li:ma5fiZug([[0.4, 0.2], [7.6, 0.2], [7.6, 2.2], [0.4, 2.2]]).concat([[1.9, 0.2, 1.9, 2.2], [4.9, 0.2, 4.9, 2.2]])})],
+    [3, "Welche Figur ist **kein** Vieleck?", ["Kreis", "Trapez", "Dreieck", "Raute"], "Vielecke haben nur gerade Seiten und Ecken. Der Kreis hat beides nicht."],
+    [3, "Was ist eine Diagonale in einem Viereck?", ["Strecke zwischen gegenüberliegenden Ecken", "Strecke zwischen zwei benachbarten Ecken", "Strecke zwischen zwei Seitenmitten", "die längste Seite des Vierecks"], "Zwischen benachbarten Ecken liegt eine Seite. Ein Viereck hat zwei Diagonalen."],
+    [4, "Wie viele Symmetrieachsen hat ein Quadrat?", ["4", "2", "1", "8"], "Zwei gehen durch die Seitenmitten und zwei durch die Ecken."],
+    [4, "$P$ ist 3 cm von der Spiegelachse entfernt. Wie weit ist $P$ von seinem Bildpunkt $P′$ entfernt?", ["6 cm", "3 cm", "9 cm", "0 cm"], "$P′$ ist auf der anderen Seite auch 3 cm entfernt: $3 + 3 = 6$"],
+    [4, "Welche Figur ist achsensymmetrisch?", ["A", "B", "C", "D"], "Figur C kann man in der Mitte senkrecht falten, dann passen beide Hälften aufeinander.",
+      ma5fiGitter({b:17, h:4, s:27, fl:[[[0, 1], [3, 1], [4, 3], [1, 3]], [[5, 0], [8, 0], [8, 1], [6, 1], [6, 4], [5, 4]], [[9, 0], [12, 0], [12, 2], [10.5, 4], [9, 2]], [[13, 0], [17, 0], [17, 3]]],
+        li:ma5fiZug([[0, 1], [3, 1], [4, 3], [1, 3]]).concat(ma5fiZug([[5, 0], [8, 0], [8, 1], [6, 1], [6, 4], [5, 4]]), ma5fiZug([[9, 0], [12, 0], [12, 2], [10.5, 4], [9, 2]]), ma5fiZug([[13, 0], [17, 0], [17, 3]])), t:[[2, 2, "A"], [5.5, 1.5, "B"], [10.5, 1.5, "C"], [16, 1, "D"]]}), {fest:1, r:2}],
+    [4, "Du faltest ein Blatt einmal und stichst neben der Faltkante durch beide Lagen. Wie viele Löcher hat das aufgeklappte Blatt?", ["2", "1", "4", "3"], "Jede Lage bekommt ein Loch. Die Faltkante ist die Symmetrieachse."],
+    [4, "Du hältst ein Wort in Druckbuchstaben vor den Spiegel. Welches Wort kannst du dort normal lesen?", ["OTTO", "ANNA", "EMMA", "UDO"], "O und T haben eine senkrechte Achse, und OTTO ist auch rückwärts gelesen gleich."],
+    [4, "Wie viele Symmetrieachsen hat ein Dreieck mit drei gleich langen Seiten?", ["3", "1", "0", "6"], "Von jeder Ecke geht eine Achse zur Mitte der Seite gegenüber."],
+    [5, "Welcher Druckbuchstabe ist punktsymmetrisch?", ["S", "A", "E", "T"], "Nach einer halben Drehung sieht das S genauso aus. A, E und T stehen dann verkehrt herum."],
+    [5, "$B(2|3)$ wird am Zentrum $Z(5|3)$ gespiegelt. Wo liegt $B′$?", ["$(8|3)$", "$(7|3)$", "$(3|3)$", "$(5|6)$"], "Von $B$ zu $Z$ geht es 3 nach rechts, danach noch einmal 3 nach rechts."],
+    [5, "$P$ und $P′$ gehören zu einer Punktspiegelung und sind 10 cm voneinander entfernt. Wie weit ist $P$ vom Zentrum entfernt?", ["5 cm", "10 cm", "20 cm", "15 cm"], "Das Zentrum liegt genau in der Mitte: $10 : 2 = 5$"],
+    [5, "Ein Viereck wird an einem Punkt gespiegelt. Was bleibt gleich?", ["Seitenlängen und Winkel", "nur die Winkel", "nur die Seitenlängen", "nur der Umfang"], "Die Figur wird nur gedreht. Form und Größe ändern sich nicht."],
+    [5, "Die Zahl steht in Druckschrift auf einer Karte. Welche Karte sieht nach einer halben Drehung gleich aus?", ["69", "66", "33", "81"], "Aus der 6 wird eine 9 und umgekehrt, außerdem tauschen sie die Plätze. Aus 66 wird 99, aus 81 wird 18."]
+  ])
+});
+/* ENDE PAKET ma5_figuren */
 
 /* == ENDE QUIZ-PAKETE == */
 
