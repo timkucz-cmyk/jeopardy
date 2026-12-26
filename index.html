@@ -10505,7 +10505,7 @@ function maekSkizze(w, h, o){
 /* Graph mit Achsenkreuz, Achsenzahlen ausserhalb des Gitters, damit sie nicht auf dem Graphen liegen.
    re = [u, Hoehe] zeichnet ein Rechteck von -u bis u, Ecke P */
 function maekDia(o){
-  var W = 480, H = 320, L = 46, R = 24, T = 26, B = 40, g = "", t = "", d = "", v, i, x, y, an = 0, s;
+  var W = 480, H = o.h || 320, L = 46, R = 24, T = 26, B = 40, g = "", t = "", d = "", v, i, x, y, an = 0, s;
   function X(x){ return +(L + (x - o.xmin)*(W - L - R)/(o.xmax - o.xmin)).toFixed(1); }
   function Y(y){ return +(T + (o.ymax - y)*(H - T - B)/(o.ymax - o.ymin)).toFixed(1); }
   for(v = o.xmin; v <= o.xmax; v++){
@@ -10569,9 +10569,9 @@ KATALOGE.push({ id:"mae_kurve",
       ["$f′(x) = 3x^{2} - 18x + 24$ und $f″(x) = 6x - 18$", "Notwendig: $f″(x) = 0$, also $x = 3$", "Hinreichend: $f‴(3) = 6 ≠ 0$ ✓", "$f(3) = 27 - 81 + 72 - 10 = 8$, also $W(3|8)$", "$f′(3) = 27 - 54 + 24 = -3 ≠ 0$: **kein** Sattelpunkt"]],
     ["II", "Korrigiere", "K1, K6", 3, "Fehlschluss bei der Wendestelle", "Aylin untersucht $f(x) = x^{4} + 2x$:<br>„$f″(x) = 12x^{2}$ und $f″(0) = 0$. Also ist 0 eine Wendestelle.“<br><br>**Erklären** Sie den Fehler und **korrigieren** Sie.",
       ["$f″(0) = 0$ ist nur das **notwendige** Kriterium. Es reicht allein nicht aus.", "$f″(x) = 12x^{2}$ ist links und rechts von 0 positiv, es gibt keinen Vorzeichenwechsel.", "Die Krümmung wechselt nicht: Der Graph ist überall linksgekrümmt und hat **keinen** Wendepunkt."]],
-    ["II–III", "Entscheide", "K5, K1", 4, "Von der zweiten Ableitung zur Funktion", "Gezeigt ist der Graph der **zweiten Ableitung** $f″$ mit den Nullstellen $-1$ und 2.<br><br>**Entscheiden** Sie: richtig, falsch oder nicht entscheidbar?<br>a) $f$ hat zwei Wendestellen.<br>b) Der Graph von $f$ ist bei $x = 1$ rechtsgekrümmt.<br>c) $f$ fällt bei $x = 1$.",
+    ["II–III", "Entscheide", "K5, K1", 4, "Von der zweiten Ableitung zur Funktion", "Gezeigt ist der Graph der **zweiten Ableitung** $f″$ (Nullstellen $-1$ und 2).<br>**Entscheiden** Sie: richtig, falsch oder nicht entscheidbar?<br>a) $f$ hat zwei Wendestellen.<br>b) Der Graph von $f$ ist bei $x = 1$ rechtsgekrümmt.<br>c) $f$ fällt bei $x = 1$.",
       ["a) **Falsch:** Bei $-1$ wechselt $f″$ das Vorzeichen nicht. Nur 2 ist Wendestelle.", "b) **Richtig:** $f″(1) < 0$", "c) **Nicht entscheidbar:** $f″$ gibt an, wie sich die Steigung ändert, nicht wie groß sie ist. Eine Gerade zu $f$ addiert ändert $f″$ nicht."],
-      maekDia({xmin:-3, xmax:4, ymin:-3, ymax:3, yname:"f″(x)", fn:function(x){ return 0.25*(x + 1)*(x + 1)*(x - 2); }})],
+      maekDia({xmin:-3, xmax:4, ymin:-2, ymax:2, h:250, yname:"f″(x)", fn:function(x){ return 0.25*(x + 1)*(x + 1)*(x - 2); }})],
     ["III", "Begründe", "K1, K6", 5, "Wendestelle bei Grad 3", "Es sei $f(x) = a·x^{3} + b·x^{2} + c·x + d$ mit $a ≠ 0$.<br><br>**Begründen** Sie:<br>a) $f$ hat genau eine Wendestelle.<br>b) Hat $f$ zwei Extremstellen, liegt die Wendestelle genau in der Mitte zwischen ihnen.",
       ["a) $f″(x) = 6a·x + 2b$ ist linear mit $6a ≠ 0$. Es gibt genau eine Nullstelle $x = -~{b|3a}$, und dort wechselt $f″$ das Vorzeichen.", "b) Der Graph von $f′$ ist eine Parabel. Ihre Nullstellen sind die beiden Extremstellen.", "Sie liegen symmetrisch zum Scheitelpunkt.", "Die Scheitelstelle ist die Extremstelle von $f′$, also die Nullstelle von $f″$: die **Wendestelle** von $f$."]]
   ]),
