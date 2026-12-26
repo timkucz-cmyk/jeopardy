@@ -52874,6 +52874,53 @@ klPaket({ k:"phq1wellen", fach:"Physik", stufe:"Q1", titel:"Wellen, Interferenz,
 });
 /* ENDE PAKET phq1_wellen_klein */
 
+/* PAKET SPIELE phq1_magnetfeld_klein */
+klPaket({ k:"phq1magnetfeld", fach:"Physik", stufe:"Q1", titel:"Magnetfeld und Induktion",
+  fehler:{ unter:"Lorentzkraft, Kreisbahn, Fluss, Induktionsgesetz, Lenz’sche Regel, Generator, Selbstinduktion", a:[
+    ["Ein Elektron fliegt nach unten in ein Magnetfeld, das in die Zeichenebene hinein zeigt. Bestimmen Sie die Richtung der Lorentzkraft.", "", ["Für Elektronen gilt: rechte Hand, Daumen in Flugrichtung", "Daumen nach unten, Zeigefinger ins Blatt", "Der Mittelfinger zeigt die Kraft an: nach rechts."], 1, "Negative Ladung nicht beachtet", "Für Elektronen gilt: linke Hand, Daumen in Flugrichtung",
+      "Mit der rechten Hand findet man die Kraft auf positive Ladungen. Beim Elektron zeigt der Mittelfinger der linken Hand nach links.",
+      phq1MgSvg(480, 230, phq1MgFeld(110, 85, 370, 205, 52, true) + phq1MgPf(240, 48, 240, 130) + phq1MgTeil(240, 30, 17, "e⁻") + phq1MgTxt(256, 70, "v", 1))],
+    ["Im Fadenstrahlrohr ist der Bahnradius 4,0 cm. Die Beschleunigungsspannung wird verdoppelt, $B$ bleibt gleich. Bestimmen Sie den neuen Radius.", "", ["Es gilt $e·U = ~{1|2}·m·v^{2}$.", "Die kinetische Energie verdoppelt sich.", "Die Geschwindigkeit verdoppelt sich auch.", "$r = ~{m·v|e·B}$ verdoppelt sich: $r = 8,0 [cm]$"], 3, "Energie und Geschwindigkeit für proportional gehalten", "Die Geschwindigkeit wird $√{2}$-mal so groß.",
+      "Die kinetische Energie ist proportional zu $v^{2}$. Der Radius wächst wie $v$, also $r = 4,0 [cm]·√{2} ≈ 5,7 [cm]$."],
+    ["Ein Proton kreist im Vakuum in einem homogenen Magnetfeld. Beschreiben Sie, wie sich seine Bahn mit der Zeit entwickelt.", "", ["Auf das Proton wirkt ständig die Lorentzkraft.", "Sie verrichtet Arbeit, das Proton wird schneller.", "Nach $r = ~{m·v|q·B}$ wächst dabei der Radius.", "Die Bahn ist eine Spirale nach außen."], 2, "Lorentzkraft Arbeit verrichten lassen", "Sie verrichtet keine Arbeit, das Proton bleibt gleich schnell.",
+      "Die Lorentzkraft steht immer senkrecht zur Geschwindigkeit. Sie ändert nur die Richtung, der Radius bleibt gleich: ein Kreis."],
+    ["Die Feldlinien ($B = 0,40 [T]$) stehen senkrecht zu einer Spule (100 Windungen, 20 cm²). Man dreht sie in 0,10 s um 180°. Bestimmen Sie die mittlere Induktionsspannung (Betrag).", "", ["Fluss vorher: $Φ_{1} = 0,40·20·10^{-4} [Vs] = 0,80 [mVs]$", "Nach 180° ist der Fluss unverändert: $Φ_{2} = +0,80 [mVs]$", "Änderung: $ΔΦ = Φ_{2} - Φ_{1} = 0$", "Mittlere Spannung: 0 V"], 2, "Vorzeichen des Flusses nicht beachtet", "Nach 180° ist der Fluss umgekehrt: $Φ_{2} = -0,80 [mVs]$",
+      "Die Feldlinien gehen nun von der anderen Seite durch die Spule. $|ΔΦ| = 1,60 [mVs]$, also $|U_{ind}| = 100·~{1,60 [mVs]|0,10 [s]} = 1,6 [V]$."],
+    ["Das Diagramm zeigt den Fluss durch jede Windung einer Spule mit 200 Windungen. Bestimmen Sie den Betrag der Induktionsspannung bei $t = 3 [s]$.", "", ["Änderungsrate: $~{5 [mVs]|3 [s]}$", "Das sind etwa 1,67 mV.", "$|U_{ind}| ≈ 200·1,67 [mV]$", "$|U_{ind}| ≈ 0,33 [V]$"], 1, "Fluss durch Zeit statt Flussänderung durch Zeitspanne", "Änderungsrate: $~{6 [mVs]|2 [s]}$",
+      "Es zählt die Steigung zwischen 2 s und 4 s: von 2 mVs auf 8 mVs. Das sind 3 mV je Windung, also $|U_{ind}| = 200·3 [mV] = 0,60 [V]$.",
+      kDia({xmax:6, ymax:9, gx:1, gy:1, xname:"t in s", yname:"Φ in mVs", linien:[{p:[[0, 2], [2, 2], [4, 8], [6, 8]]}]})],
+    ["Der Nordpol eines Magneten wird von einem geschlossenen Kupferring weggezogen. Wird der Magnet vom Ring angezogen oder abgestoßen?", "", ["Beim Wegziehen sinkt der Fluss durch den Ring.", "Im Ring wird ein Strom induziert.", "Sein Feld schwächt den Fluss des Magneten.", "Zum Magneten zeigt der Nordpol des Rings.", "Der Ring stößt den Magneten ab."], 3, "Lenz’sche Regel auf den Fluss statt auf seine Änderung bezogen", "Sein Feld stützt den sinkenden Fluss.",
+      "Der Induktionsstrom wirkt der Änderung entgegen, hier also der Abnahme. Zum Magneten zeigt ein Südpol: Der Ring zieht ihn an."],
+    ["Ein Generator hat 80 Windungen mit je 100 cm², $B = 0,20 [T]$ und 3\u202f000 Umdrehungen pro Minute. Berechnen Sie die Scheitelspannung.", "", ["$A = 100 [cm²] = 0,010 [m²]$", "Er dreht sich 50-mal pro Sekunde.", "Kreisfrequenz: $ω = 50 [1/s]$", "$Û = N·B·A·ω = 80·0,20·0,010·50 [V] = 8,0 [V]$"], 3, "Drehfrequenz und Kreisfrequenz verwechselt", "Kreisfrequenz: $ω = 2π·50 [1/s] ≈ 314 [1/s]$",
+      "Eine Umdrehung entspricht dem Winkel $2π$. Die Scheitelspannung ist $Û = 80·0,20·0,010·314 [V] ≈ 50 [V]$."],
+    ["Eine Spule ($L = 0,50 [H]$, $R = 10 [Ω]$) liegt lange an 20 V Gleichspannung, danach lange an 40 V. Bestimmen Sie jeweils die Energie des Magnetfelds. (eA)", "", ["Bei 20 V: $I = ~{20 [V]|10 [Ω]} = 2,0 [A]$", "$E = ~{1|2}·0,50·2,0^{2} [J] = 1,0 [J]$", "Bei 40 V: $I = 4,0 [A]$, doppelt so viel", "Die Energie ist auch doppelt so groß: 2,0 J"], 4, "Quadratischen Zusammenhang für proportional gehalten", "Die Energie ist viermal so groß: 4,0 J",
+      "Es gilt $E = ~{1|2}·L·I^{2}$. Doppelte Stromstärke heißt vierfache Energie: $~{1|2}·0,50·4,0^{2} [J] = 4,0 [J]$."]
+  ] },
+  kreuz:{ unter:"Fachwörter zu Magnetfeld, Lorentzkraft, Induktion und Generator", a:[
+    "Tesla # $1 [N/(A·m)]$ hat auch diesen Namen.",
+    "Flussdichte # $B$ heißt magnetische …, denn $B$ ist der Fluss geteilt durch die Fläche.",
+    "Lorentzkraft # Sie zwingt Elektronen im Magnetfeld auf einen Kreis, ohne sie schneller zu machen.",
+    "Feldlinie # Beim Magneten hat sie weder Anfang noch Ende.",
+    "homogen # In einer langen Spule ist das Magnetfeld überall gleich stark und gleich gerichtet, also …",
+    "Eisen # Oberhalb von 770 °C ist dieses Element nicht mehr ferromagnetisch.",
+    "Daumen # Bei der linken Faust zeigt er in die Flussrichtung der Elektronen.",
+    "Hallsonde # In ihrem Metallstreifen sammeln sich Elektronen an einem Rand: So misst sie $B$.",
+    "Zyklotron # Hier werden Protonen im Spalt zwischen zwei Metallkammern immer wieder beschleunigt.",
+    "Wienfilter # Elektrische und magnetische Kraft heben sich hier nur bei einem bestimmten Tempo auf.",
+    "Schraubenbahn # Auf ihr bewegt sich ein Elektron, das schräg ins Magnetfeld fliegt.",
+    "Isotop # Neon-22 ist ein schwereres … des Elements Neon als Neon-20.",
+    "Induktion # Der Fluss durch eine Spule ändert sich, es entsteht eine Spannung. Das ist …",
+    "Lenz # Seine Regel steckt im Minuszeichen von $U = -N·~{ΔΦ|Δt}$.",
+    "Wirbelstrom # Er bremst eine Aluplatte, die durch ein Magnetfeld pendelt.",
+    "Schleifring # Er dreht sich mit der Spule und leitet die Wechselspannung nach außen.",
+    "Kommutator # Er tauscht nach jeder halben Drehung die Anschlüsse, die Polung bleibt so gleich.",
+    "Scheitelwert # Bei der Netzspannung (effektiv 230 V) beträgt er etwa 325 V.",
+    "Selbstinduktion # Ihretwegen steigt der Strom in einer Spule nach dem Einschalten nur allmählich. (eA)",
+    "Henry # $1 [Vs/A]$ hat auch diesen Namen. (eA)"
+  ] }
+});
+/* ENDE PAKET phq1_magnetfeld_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
