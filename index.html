@@ -11190,6 +11190,93 @@ KATALOGE.push({ id:"ma10_expo",
 ]});
 /* ENDE PAKET ma10_expo */
 
+/* PAKET JEOPARDY ma10_aehnlich */
+/* aeDia mit Kaestchengitter (b x h Kaestchen) dahinter */
+function ma10sGitter(o){
+  var S = o.s || 40, d = "", i;
+  for(i = 0; i <= o.b; i++) d += "M" + (22 + i*S) + " 22v" + (o.h*S);
+  for(i = 0; i <= o.h; i++) d += "M22 " + (22 + i*S) + "h" + (o.b*S);
+  return aeDia(o).replace(/<svg[^>]*>/, function(m){ return m + '<path d="' + d + '" style="stroke:var(--line-2); stroke-width:1; fill:none"/>'; });
+}
+/* aeDia setzt einzelne Buchstaben kursiv, die Einheit m soll aufrecht stehen */
+function ma10sMeter(o){ return aeDia(o).replace(/ <tspan style="font-style:italic">m<\/tspan>/g, " m"); }
+KATALOGE.push({ id:"ma10_aehnlich",
+  titel:"Mathematik — Ähnlichkeit und Strahlensätze", fach:"Mathematik", stufe:"10", inhalt:"Ähnlichkeit und Strahlensätze",
+  unter:"Klasse 10, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner sinnvoll", bezug:"Checkliste 10",
+  kategorien:[
+  jK("Zentrisch strecken", [
+    ["I", "Nenne", "K2, K6", 1, "Was bleibt gleich?", "Ein Dreieck wird mit $k = 3$ zentrisch gestreckt.<br><br>**Nenne** für jede Größe, ob sie gleich bleibt oder wie sie sich ändert:<br>Winkel, Seitenlängen, Umfang, Verhältnis zweier Seiten",
+      ["**Gleich:** alle Winkel und das Verhältnis zweier Seiten", "**3-mal so groß:** alle Seitenlängen und damit auch der Umfang"]],
+    ["I–II", "Bestimme", "K5", 2, "Zentrum und Faktor finden", "Das Dreieck $ABC$ wurde auf das Dreieck $A′B′C′$ gestreckt.<br><br>**Beschreibe**, wie man das Streckzentrum $S$ findet. **Bestimme** seine Lage von $A$ aus und den Streckfaktor $k$.",
+      ["Geraden $AA′$, $BB′$ und $CC′$ zeichnen. Sie schneiden sich in $S$.", "$S$ liegt 2 Kästchen links von $A$ und 1 Kästchen darunter.", "$!{AB}$ ist 1 Kästchen lang, $!{A′B′}$ ist 2 Kästchen lang: $k = 2$"],
+      ma10sGitter({b:8, h:8, s:36, fl:[[[3, 2], [4, 2], [3, 4]], [[5, 3], [7, 3], [5, 7]]], li:[[3, 2, 4, 2], [4, 2, 3, 4], [3, 4, 3, 2]], ak:[[5, 3, 7, 3], [7, 3, 5, 7], [5, 7, 5, 3]], t:[[2.65, 1.7, "A"], [4.35, 1.7, "B"], [2.65, 4.3, "C"], [4.65, 2.65, "A′"], [7.4, 2.65, "B′"], [4.6, 7.3, "C′"]]})],
+    ["II", "Berechne", "K6, K5", 3, "Negativer Streckfaktor", "Das Dreieck $A(2|1)$, $B(6|1)$, $C(2|5)$ wird von $S(4|3)$ aus mit $k = -0,5$ gestreckt.<br><br>**Bestimme** die Bildpunkte (Skizze erlaubt). **Beschreibe**, wie das Bild liegt.",
+      ["Von $S$ zum Punkt gehen, den Weg halbieren und die Richtung umdrehen.", "$A$: 2 links, 2 runter. Bild: 1 rechts, 1 hoch, also $A′(5|4)$", "Ebenso $B′(3|4)$ und $C′(5|2)$", "Das Bild ist halb so groß, liegt auf der anderen Seite von $S$ und steht auf dem Kopf (um 180° gedreht)."]],
+    ["II–III", "Begründe", "K1, K3", 4, "Zwei Streckungen nacheinander", "Eine Figur wird erst mit $k_{1} = 2$ und dann vom selben Zentrum $S$ aus mit $k_{2} = -0,5$ gestreckt.<br><br>**Begründe**, durch welche einzelne Abbildung man direkt zum Ergebnis kommt.",
+      ["Jeder Abstand zu $S$ wird erst verdoppelt, dann halbiert. Er ist wieder so groß wie am Anfang.", "Das Minus bringt jeden Punkt auf die andere Seite von $S$.", "Insgesamt: $k = 2·(-0,5) = -1$", "Das ist eine **Drehung um 180°** um $S$ (Punktspiegelung). Die Figuren sind kongruent."]],
+    ["III", "Ermittle", "K3, K1", 5, "Zwei passende Streckungen", "Die Strecken sind parallel und haben den Abstand 8 cm.<br><br>**Ermittle** beide zentrischen Streckungen, die die kurze Strecke auf die lange abbilden. Gib $k$ und den Abstand von $S$ zur kurzen Strecke an.",
+      ["Längenverhältnis $6 : 2 = 3$, also $k = 3$ oder $k = -3$", "Der Abstand von $S$ zur langen Strecke ist 3-mal so groß wie der zur kurzen ($x$).", "**$k = 3$:** $S$ liegt außerhalb, über der kurzen Strecke: $x + 8 = 3x$, also 4 cm", "**$k = -3$:** $S$ liegt zwischen den Strecken: $x + 3x = 8$, also 2 cm"],
+      aeDia({b:9, h:8, s:27, li:[[3, 8, 5, 8], [1, 0, 7, 0]], st:[[8, 0, 8, 8], [5.3, 8, 8.2, 8], [7.3, 0, 8.2, 0]], t:[[4, 7.3, "2 cm"], [4, 0.7, "6 cm"], [8, 4, "8 cm"]]})]
+  ]),
+  jK("Ähnlich oder nicht?", [
+    ["I", "Erkläre", "K2", 1, "Ähnlich und kongruent", "**Erkläre**, wann zwei Vielecke ähnlich sind. Worin unterscheiden sich ähnliche und kongruente Figuren?",
+      ["Entsprechende **Winkel** sind gleich groß und entsprechende **Seiten** stehen im gleichen Verhältnis $k$.", "Kongruente Figuren sind zusätzlich gleich groß, also ähnlich mit $k = 1$."]],
+    ["I–II", "Prüfe", "K6, K1", 2, "Rechtecke vergleichen", "**Prüfe**, welche Rechtecke zueinander ähnlich sind:<br>A: 6 cm × 9 cm<br>B: 9 cm × 12 cm<br>C: 12 cm × 8 cm<br>D: 7 cm × 10 cm",
+      ["Immer die lange durch die kurze Seite teilen:", "A: $9 : 6 = 1,5$; B: $12 : 9 ≈ 1,33$", "C: $12 : 8 = 1,5$; D: $10 : 7 ≈ 1,43$", "**A und C** sind ähnlich. Gleiche Unterschiede wie bei A, B und D (immer 3 cm) reichen nicht."]],
+    ["II", "Korrigiere", "K1, K6", 3, "Seiten richtig ordnen", "Dreieck 1 hat die Seiten 4 cm, 6 cm, 8 cm, Dreieck 2 die Seiten 12 cm, 6 cm, 9 cm. Timur rechnet $12 : 4 = 3$ und $6 : 6 = 1$ und folgert: „Nicht ähnlich.“<br><br>**Erkläre** den Fehler und **korrigiere**.",
+      ["Timur vergleicht Seiten, die nicht zueinander gehören. Erst der Größe nach ordnen.", "$6 : 4 = 1,5$; $9 : 6 = 1,5$; $12 : 8 = 1,5$", "Alle Verhältnisse sind gleich. Die Dreiecke sind **ähnlich** mit $k = 1,5$."]],
+    ["II–III", "Begründe", "K1, K6", 5, "Höhe im rechtwinkligen Dreieck", "Das Dreieck $ABC$ ist bei $C$ rechtwinklig.<br><br>**Begründe**, dass die Höhe $h$ zwei ähnliche Teildreiecke erzeugt. **Berechne** damit $h$.",
+      ["Beide Teildreiecke haben bei $D$ einen rechten Winkel.", "Bei $A$ liegt $α$. Im linken Dreieck ist der Winkel bei $C$ dann $90° - α$, im rechten bleibt bei $C$ also $α$.", "Zwei gleiche Winkel: Die Dreiecke sind ähnlich.", "Verhältnis der Katheten: $~{h|4} = ~{9|h}$", "$h^{2} = 36$, also $h = 6 [cm]$"],
+      aeDia({b:13, h:6.4, s:32, li:[[0, 0.4, 13, 0.4], [13, 0.4, 4, 6.4], [4, 6.4, 0, 0.4]], ak:[[4, 0.4, 4, 6.4]], rw:[[4, 0.4, 1, 0, 0, 1], [4, 6.4, -0.555, -0.832, 0.832, -0.555]], t:[[-0.35, 0.2, "A"], [13.35, 0.2, "B"], [4, 6.9, "C"], [4, -0.2, "D"], [4.5, 3, "h"], [2, 0, "4 cm"], [8.5, 0, "9 cm"]]})],
+    ["III", "Beurteile", "K1, K3", 5, "Gleichschenklige Dreiecke", "**Beurteile** beide Aussagen:<br>a) „Zwei gleichschenklige Dreiecke mit einem Winkel von 100° sind immer ähnlich.“<br>b) „Zwei gleichschenklige Dreiecke mit einem Winkel von 40° sind immer ähnlich.“",
+      ["a) **Wahr:** Zwei Winkel mit 100° sind zu viel. Also liegt der 100°-Winkel an der Spitze, die anderen sind je 40°.", "b) **Falsch:** Der 40°-Winkel kann an der Spitze liegen: 40°, 70°, 70°.", "Er kann auch ein Basiswinkel sein: 40°, 40°, 100°.", "Diese beiden Dreiecke haben verschiedene Winkel, sind also nicht ähnlich."]]
+  ]),
+  jK("Strahlensätze", [
+    ["I", "Gib an", "K6, K5", 1, "Beide Sätze", "Die Geraden $AB$ und $A′B′$ sind parallel.<br><br>**Gib** beide Strahlensätze als Gleichungen mit den Strecken der Figur **an**.",
+      ["**1. Strahlensatz** (nur Strahlen): $!{SA′} : !{SA} = !{SB′} : !{SB}$", "**2. Strahlensatz** (mit Parallelen): $!{A′B′} : !{AB} = !{SA′} : !{SA}$", "Auch die Kehrwerte auf beiden Seiten sind richtig."],
+      aeDia({b:9, h:4.6, s:45, li:[[0, 0.3, 9, 0.3], [0, 0.3, 7.6, 4.6]], ak:[[4, 0.3, 3.2, 2.11], [7.6, 0.3, 6.08, 3.74]], pk:[[0, 0.3], [4, 0.3], [7.6, 0.3], [3.2, 2.11], [6.08, 3.74]], t:[[0, 0.75, "S"], [4, -0.15, "A"], [7.6, -0.15, "A′"], [3, 2.55, "B"], [5.85, 4.2, "B′"]]})],
+    ["I–II", "Berechne", "K6, K5", 2, "Teilstrecke oder ganze Strecke?", "Die betonten Strecken sind parallel.<br><br>**Berechne** die Länge $x$.",
+      ["Beim 2. Strahlensatz zählen die Strecken **ab dem Scheitel**: $4 [cm]$ und $4 [cm] + 6 [cm] = 10 [cm]$", "$~{x|3} = ~{10|4}$ (Längen in cm)", "$x = 2,5·3 = 7,5$, also **7,5 cm**"],
+      aeDia({b:9, h:5.1, s:42, li:[[0, 0.4, 9, 0.4], [0, 0.4, 5.36, 5.1]], ak:[[2.4, 0.4, 2, 2.155], [6, 0.4, 5, 4.788]], pk:[[0, 0.4], [2.4, 0.4], [6, 0.4], [2, 2.155], [5, 4.788]], t:[[1.2, 0, "4 cm"], [4.2, 0, "6 cm"], [2.95, 1.3, "3 cm"], [5.9, 2.5, "x"]]})],
+    ["II", "Berechne", "K6, K5", 3, "Figur mit Kreuzung", "Die Geraden $AB$ und $A′B′$ sind parallel. Es ist $!{SA} = 4 [cm]$, $!{SA′} = 6 [cm]$, $!{SB} = 5 [cm]$ und $!{A′B′} = 9 [cm]$.<br><br>**Berechne** $!{SB′}$ und $!{AB}$.",
+      ["Streckfaktor (Betrag): $6 : 4 = 1,5$. Die Strahlensätze gelten auch, wenn $S$ zwischen den Parallelen liegt.", "$!{SB′} = 1,5·5 [cm] = 7,5 [cm]$", "$!{AB} = 9 [cm] : 1,5 = 6 [cm]$ (hier rückwärts, also teilen)"],
+      aeDia({b:5.8, h:5.6, s:46, li:[[0.2, 3.796, 5.4, 0.26], [0.4, 0.033, 5.2, 5.474]], ak:[[0.746, 3.425, 0.746, 0.425], [4.881, 0.6125, 4.881, 5.1125]], pk:[[2.4, 2.3], [0.746, 3.425], [0.746, 0.425], [4.881, 0.6125], [4.881, 5.1125]], t:[[2.4, 2.8, "S"], [0.746, 3.95, "A"], [1.1, 0.25, "B"], [4.6, 0.2, "A′"], [4.45, 5.2, "B′"]]})],
+    ["II–III", "Prüfe", "K1, K6", 4, "Parallel oder nicht?", "Auf zwei Strahlen aus $S$ liegen $A$, $A′$ und $B$, $B′$ mit $!{SA} = 4 [cm]$, $!{SA′} = 7 [cm]$, $!{SB} = 6 [cm]$, $!{SB′} = 10 [cm]$.<br><br>**Prüfe**, ob $AB$ und $A′B′$ parallel sind. Wie lang müsste $!{SB′}$ sein?",
+      ["Wären sie parallel, müssten nach dem 1. Strahlensatz die Verhältnisse gleich sein.", "$7 : 4 = 1,75$, aber $10 : 6 ≈ 1,67$", "Sie sind **nicht parallel**.", "Nötig wäre $!{SB′} = 1,75·6 [cm] = 10,5 [cm]$"]],
+    ["III", "Entwickle", "K3, K1", 5, "Strecke in 7 gleiche Teile", "Eine 10 cm lange Strecke $AB$ soll genau in 7 gleich lange Teile geteilt werden. Mit dem Lineal lässt sich das nicht genau abmessen.<br><br>**Entwickle** eine Konstruktion und **begründe** sie.",
+      ["Von $A$ aus einen zweiten Strahl schräg zu $AB$ zeichnen.", "Darauf 7 gleich lange Stücke abtragen, zum Beispiel je 1 cm: $P_{1}$ bis $P_{7}$", "$P_{7}$ mit $B$ verbinden. Durch die anderen Punkte Parallelen dazu zeichnen, sie schneiden $AB$.", "**1. Strahlensatz:** Die Stücke auf $AB$ stehen im gleichen Verhältnis wie die auf dem Strahl, sind also gleich lang ($~{10|7} [cm]$)."]]
+  ]),
+  jK("Höhen und Breiten", [
+    ["I", "Berechne", "K4, K6", 1, "Baumhöhe mit Schatten", "Ein 1,2 m hoher Stab wirft einen 1,8 m langen Schatten. Zur gleichen Zeit ist der Schatten eines Baums 12 m lang.<br><br>**Berechne** die Höhe des Baums.",
+      ["Die Sonnenstrahlen sind parallel, die Dreiecke also ähnlich.", "$~{h|12} = ~{1,2|1,8}$ (Längen in m)", "$h = 12·~{2|3} = 8$, also **8 m**"]],
+    ["I–II", "Bestimme", "K4, K5", 3, "Peilen mit dem Geodreieck", "Samira peilt über ein Geodreieck (45°) genau zur Baumspitze. Ihr Auge ist 1,60 m über dem Boden, der Baum ist 18 m entfernt.<br><br>**Bestimme** seine Höhe und **begründe** dein Vorgehen.",
+      ["Das kleine und das große Dreieck sind ähnlich: Beide haben einen Winkel von 45° und einen rechten Winkel.", "Beim Geodreieck sind die Katheten gleich lang, also auch im großen Dreieck: 18 m über Augenhöhe", "Höhe: $18 [m] + 1,60 [m] = 19,6 [m]$"],
+      ma10sMeter({b:10, h:9, s:32, fl:[[[0.6, 1.2], [2.4, 1.2], [2.4, 3]]], li:[[0, 0.3, 10, 0.3], [0.6, 0.3, 0.6, 1.2]], ak:[[8.2, 0.3, 8.2, 8.8]], st:[[0.6, 1.2, 8.2, 1.2], [0.6, 1.2, 8.2, 8.8]], rw:[[2.4, 1.2, -1, 0, 0, 1], [8.2, 1.2, -1, 0, 0, 1]], pk:[[0.6, 1.2]], t:[[4.4, -0.15, "18 m"], [0.75, 0.72, "1,60 m", "start"], [2.05, 1.62, "45°", "end"], [8.45, 5, "Baum", "start"]]})],
+    ["II", "Berechne", "K4, K6", 4, "Breite eines Flusses", "Vom Ufer aus wird der Baum $S$ am anderen Ufer angepeilt. $AB$ und $A′B′$ sind parallel, $SA$ steht senkrecht auf dem Ufer.<br><br>**Berechne** die Breite $x$ des Flusses.",
+      ["2. Strahlensatz, Strecken ab $S$ (in m): $~{x|x + 10} = ~{20|25}$", "$25x = 20·(x + 10)$", "$5x = 200$, also $x = 40$", "Der Fluss ist **40 m** breit. Probe: $40 : 50 = 20 : 25$ ✓"],
+      ma10sMeter({b:5, h:5.4, s:52, fl:[[[0, 1.4], [5, 1.4], [5, 5.4], [0, 5.4]]], li:[[1, 0.4, 1, 5.4], [1, 5.4, 3.5, 0.4]], ak:[[1, 1.4, 3, 1.4], [1, 0.4, 3.5, 0.4]], pk:[[1, 5.4], [1, 1.4], [3, 1.4], [1, 0.4], [3.5, 0.4]], t:[[0.7, 5.3, "S"], [0.7, 1.55, "A"], [3.25, 1.6, "B"], [0.7, 0.4, "A′"], [3.85, 0.4, "B′"], [2, 1.65, "20 m"], [2.25, 0.05, "25 m"], [0.6, 3.4, "x"], [0.5, 0.95, "10 m"], [4, 4.2, "Fluss"]]})],
+    ["II–III", "Erkläre", "K4, K1", 4, "Daumensprung", "Du peilst mit gestrecktem Arm über den Daumen, erst mit einem Auge, dann mit dem anderen. Der Daumen „springt“ an einer Hauswand um 15 m. Augenabstand und Hauswand sind parallel.<br><br>**Erkläre** mit der Skizze und **berechne** die Entfernung $d$ vom Daumen zum Haus.",
+      ["Die Sehstrahlen kreuzen sich am Daumen. Augenabstand und Hauswand sind parallel.", "2. Strahlensatz: $~{d|0,64} = ~{15|0,064}$ (Längen in m)", "$d = 10·15 = 150$, also etwa **150 m**", "Merkregel: Die Armlänge ist rund 10-mal so groß wie der Augenabstand, also Sprung mal 10."],
+      ma10sMeter({b:10.4, h:4.6, s:40, li:[[0.6, 1.8, 0.6, 2.8], [0.6, 0.05, 0.6, 0.35], [3, 0.05, 3, 0.35], [8.6, 0.05, 8.6, 0.35]], ak:[[8.6, 1.133, 8.6, 3.467]], st:[[0.6, 1.8, 8.6, 3.467], [0.6, 2.8, 8.6, 1.133], [0.6, 0.2, 3, 0.2], [3, 0.2, 8.6, 0.2]], pk:[[0.6, 1.8], [0.6, 2.8], [3, 2.3]], t:[[0.6, 3.3, "6,4 cm"], [3, 2.85, "Daumen"], [1.8, 0.55, "64 cm"], [5.8, 0.55, "d"], [9.4, 2.3, "15 m"], [8.6, 4, "Haus"]]})],
+    ["III", "Beurteile", "K4, K1", 5, "Passt der Mond vor die Sonne?", "Durchmesser: Mond 3480 km, Sonne 1,39 Mio. km. Entfernung zur Erde: Mond 356 000 bis 407 000 km, Sonne etwa 150 Mio. km.<br><br>**Beurteile** mit einem Strahlensatz, ob der Mond die Sonne ganz verdecken kann.",
+      ["Der Mond passt genau vor die Sonne, wenn Durchmesser : Abstand bei beiden gleich ist (2. Strahlensatz).", "Sonne: $1,39 : 150 ≈ 0,0093$", "Mond nah: $3480 : 356000 ≈ 0,0098$. Größer, er verdeckt sie **ganz**.", "Mond fern: $3480 : 407000 ≈ 0,0086$. Kleiner, außen bleibt ein heller **Ring**.", "Beides kommt vor: totale und ringförmige Sonnenfinsternis."]]
+  ]),
+  jK("Flächen und Maßstab", [
+    ["I", "Berechne", "K6", 1, "Fläche und Volumen strecken", "**Berechne**:<br>a) Ein Dreieck mit 5 cm² wird mit $k = 4$ gestreckt. Wie groß ist die Fläche des Bilds?<br>b) Ein Würfel mit 5 cm³ wird mit $k = 2$ vergrößert. Wie groß ist sein Volumen?",
+      ["a) Fläche mal $k^{2}$: $5·16 = 80$, also **80 cm²**", "b) Volumen mal $k^{3}$: $5·8 = 40$, also **40 cm³**"]],
+    ["I–II", "Berechne", "K4, K6", 3, "See auf der Karte", "Auf einer Wanderkarte im Maßstab 1 : 25 000 hat ein See die Fläche 6 cm².<br><br>**Berechne** die wirkliche Fläche in m² und in ha.",
+      ["1 cm auf der Karte sind 25 000 cm = 250 m.", "1 cm² sind $250 [m]·250 [m] = 62500 [m²]$", "$6·62500 [m²] = 375000 [m²] = 37,5 [ha]$", "Typischer Fehler: 6 nur mit 25 000 statt mit dem Quadrat multiplizieren."]],
+    ["II", "Beurteile", "K4, K1", 3, "Pizzapreise", "Eine runde Pizza mit 24 cm Durchmesser kostet 6 €, eine mit 36 cm kostet 12 €. Omid sagt: „1,5-mal so groß, also wären nur 9 € fair.“<br><br>**Beurteile** die Aussage.",
+      ["Der Durchmesser ist 1,5-mal so groß, die **Fläche** aber $1,5^{2} = 2,25$-mal.", "Bei gleicher Dicke und gleichem Preis pro Fläche: $6 [€]·2,25 = 13,50 [€]$", "Für 12 € ist die große Pizza sogar **günstiger**. Omid liegt falsch."]],
+    ["II–III", "Leite her", "K3, K6", 5, "Papierformat DIN A", "Halbiert man ein DIN-A4-Blatt an der langen Seite, entsteht A5. Beide Formate sind ähnlich.<br><br>**Leite** das Verhältnis von langer Seite $a$ zu kurzer Seite $b$ **her**. Mit welchem Faktor $k$ verkleinert man von A4 auf A5?",
+      ["A5 hat die lange Seite $b$ und die kurze Seite $~{a|2}$.", "Ähnlich: $~{a|b} = ~{b|a/2} = ~{2b|a}$", "$a^{2} = 2b^{2}$, also $~{a|b} = √{2} ≈ 1,41$", "Faktor von A4 auf A5: $k = ~{b|a} = ~{1|√{2}} ≈ 0,71$. Am Kopierer sind das 71 %."]],
+    ["III", "Beurteile", "K4, K1", 5, "Gibt es Riesen?", "Ein Riese im Film ist 10-mal so groß wie ein Mensch (80 kg) und genauso gebaut. Wie viel ein Knochen trägt, hängt von seiner Querschnittsfläche ab.<br><br>**Beurteile**, ob seine Beine ihn tragen könnten.",
+      ["Volumen und Masse wachsen mit $k^{3} = 1000$: $80 [kg]·1000 = 80 [t]$", "Der Querschnitt der Knochen wächst nur mit $k^{2} = 100$.", "Jeder cm² Knochen trägt also **10-mal** so viel wie beim Menschen. Das wäre so, als trügst du ständig 9 gleich schwere Menschen.", "Die Beine würden das kaum aushalten. Deshalb haben Elefanten viel dickere Beine als Rehe, sie sind nicht ähnlich gebaut."]]
+  ])
+]});
+/* ENDE PAKET ma10_aehnlich */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
