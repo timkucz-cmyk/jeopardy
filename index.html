@@ -10241,6 +10241,123 @@ KATALOGE.push({ id:"ph10_elektr",
 ]});
 /* ENDE PAKET ph10_elektr */
 
+/* PAKET JEOPARDY phe_kinematik */
+/* Diagramm mit Achsenzahlen ausserhalb des Gitters, auch fuer negative Werte.
+   li = [{p:[[x,y]], f:Farbe, st:gestrichelt}] oder fn = Funktion auf ganzer Breite, pk = Messpunkte, tx = [[x, y, Text, Farbe]] */
+function phkiDia(o){
+  var W = 480, H = 300, L = 60, R = 26, T = 34, B = 54, s, g = "", t = "", v;
+  function X(x){ return +(L + (x - o.x[0])*(W - L - R)/(o.x[1] - o.x[0])).toFixed(1); }
+  function Y(y){ return +(T + (o.y[1] - y)*(H - T - B)/(o.y[1] - o.y[0])).toFixed(1); }
+  function de(n){ return String(+n.toFixed(2)).replace(".", ",").replace("-", "−"); }
+  for(v = o.x[0]; v <= o.x[1] + 1e-9; v += o.gx){
+    g += "M" + X(v) + " " + T + "V" + (H - B);
+    t += '<text x="' + X(v) + '" y="' + (H - B + 22) + '" text-anchor="middle">' + de(v) + '</text>';
+  }
+  for(v = o.y[0]; v <= o.y[1] + 1e-9; v += o.gy){
+    g += "M" + L + " " + Y(v) + "H" + (W - R);
+    t += '<text x="' + (L - 9) + '" y="' + (Y(v) + 6) + '" text-anchor="end">' + de(v) + '</text>';
+  }
+  var y0 = Y(Math.max(0, o.y[0]));
+  s = '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' +
+    '<path d="' + g + '" style="stroke:var(--line-2); stroke-width:1; fill:none"/><g style="fill:var(--fg-3)">' + t + '</g>' +
+    '<path d="M' + L + ' ' + y0 + 'H' + (W - 8) + 'm-8 -5l8 5l-8 5M' + L + ' ' + (H - B) + 'V10m-5 8l5 -8l5 8" style="stroke:var(--fg-3); stroke-width:1.8; fill:none"/>' +
+    '<g style="fill:var(--fg-1); font-weight:600"><text x="' + (W - R) + '" y="' + (H - 7) + '" text-anchor="end">' + o.xn + '</text><text x="' + (L + 12) + '" y="21">' + o.yn + '</text></g>';
+  (o.li || []).forEach(function(l){
+    s += '<polyline points="' + l.p.map(function(p){ return X(p[0]) + "," + Y(p[1]); }).join(" ") + '" style="fill:none; stroke:var(' + (l.f || "--fg-1") + '); stroke-width:3.5; stroke-linejoin:round' + (l.st ? "; stroke-dasharray:9 7" : "") + '"/>';
+  });
+  (o.pk || []).forEach(function(p){ s += '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="6" style="fill:var(--fg-1)"/>'; });
+  (o.tx || []).forEach(function(p){
+    s += '<text x="' + X(p[0]) + '" y="' + (Y(p[1]) + 6) + '" text-anchor="middle" style="fill:var(' + (p[3] || "--fg-1") + '); font-weight:700; paint-order:stroke; stroke:var(--surface-page); stroke-width:4px">' + p[2] + '</text>';
+  });
+  return s + '</svg></div>';
+}
+function phkiKurve(f, a, b){ var p = [], i; for(i = 0; i <= 60; i++) p.push([a + (b - a)*i/60, f(a + (b - a)*i/60)]); return p; }
+/* vier kleine t-s-Graphen A bis D */
+function phkiVier(b){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 480 350" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' + b.map(function(f, i){
+    var d = "", x;
+    for(x = 0; x <= 150; x += 3) d += (d ? "L" : "M") + (50 + x) + " " + (140 - f(x)).toFixed(1);
+    return '<g transform="translate(' + (i % 2)*240 + ' ' + (i > 1 ? 178 : 0) + ')"><path d="M50 140H222m-8 -5l8 5l-8 5M50 140V14m-5 8l5 -8l5 8" style="stroke:var(--fg-3); stroke-width:1.8; fill:none"/>' +
+      '<path d="' + d + '" style="stroke:var(--mathe); stroke-width:3.5; fill:none"/><g style="fill:var(--fg-1); font-weight:600"><text x="212" y="162" style="font-style:italic">t</text><text x="62" y="26" style="font-style:italic">s</text>' +
+      '<text x="6" y="28" style="font-weight:700; font-size:22px">' + "ABCD".charAt(i) + '</text></g></g>';
+  }).join("") + '</svg></div>';
+}
+KATALOGE.push({ id:"phe_kinematik",
+  titel:"Physik — Kinematik", fach:"Physik", stufe:"E-Phase", inhalt:"Kinematik",
+  unter:"E-Phase, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner nötig", bezug:"Checkliste E",
+  kategorien:[
+  jK("Gleichförmige Bewegung", [
+    ["I", "Nenne", "Fachwissen", 1, "Merkmale erkennen", "**Nennen** Sie, woran man eine geradlinig gleichförmige Bewegung erkennt:<br>a) in einer Messtabelle,<br>b) im $t$-$s$-Diagramm,<br>c) im $t$-$v$-Diagramm.",
+      ["a) In gleichen Zeiten werden gleiche Wege zurückgelegt.", "b) Der Graph ist eine **Gerade**, nicht unbedingt durch den Ursprung.", "c) Der Graph ist eine **waagerechte** Gerade."]],
+    ["I–II", "Stelle auf", "Kommunikation", 2, "Vom Diagramm zum Gesetz", "Ein Boot fährt mit konstanter Geschwindigkeit auf einen Steg bei $s = 0$ zu.<br><br>**Stellen** Sie das Zeit-Ort-Gesetz **auf** und **geben** Sie **an**, wann das Boot den Steg erreicht.",
+      ["Startort: $s_{0} = 60 [m]$", "Steigung: $v = ~{20 [m] - 60 [m]|20 [s]} = -2,0 [m/s]$", "$s(t) = -2,0 [m/s]·t + 60 [m]$", "$s(t) = 0$ nach **30 s**. Das Minus heißt: Bewegung entgegen der positiven Richtung."],
+      phkiDia({x:[0, 40], y:[0, 80], gx:10, gy:20, xn:"t in s", yn:"s in m", li:[{p:[[0, 60], [25, 10]]}]})],
+    ["II", "Bestimme", "Fachwissen", 3, "Bezugssysteme", "Ein Zug fährt mit 20 m/s nach Norden (positive Richtung). Elif geht im Zug mit 1,5 m/s Richtung Süden.<br><br>**Bestimmen** Sie die Geschwindigkeit<br>a) von Elif gegenüber dem Zug,<br>b) von Elif gegenüber dem Bahnsteig,<br>c) des Bahnsteigs gegenüber Elif.",
+      ["a) $-1,5 [m/s]$", "b) $20 [m/s] - 1,5 [m/s] = 18,5 [m/s]$, also nach Norden", "c) $-18,5 [m/s]$: Von Elif aus gesehen bewegt sich der Bahnsteig nach Süden.", "Jede Angabe ist richtig, aber nur mit dem **Bezugssystem** vollständig."]],
+    ["II–III", "Berechne", "Erkenntnisgewinnung", 4, "Überholen", "Ein Auto (90 km/h) überholt einen Lkw (72 km/h). Dabei muss es gegenüber dem Lkw 100 m gutmachen.<br><br>**Berechnen** Sie Dauer und Weg des Überholens. Wie weit muss die Gegenspur frei sein, wenn dort auch 90 km/h gefahren wird?",
+      ["$90 [km/h] = 25 [m/s]$ und $72 [km/h] = 20 [m/s]$", "Im Bezugssystem des Lkw ist das Auto 5 m/s schnell: $t = ~{100 [m]|5 [m/s]} = 20 [s]$", "Weg des Autos auf der Straße: $25 [m/s]·20 [s] = 500 [m]$", "Der Gegenverkehr legt auch 500 m zurück. Frei sein müssen mindestens **1000 m**."]],
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Mittlere Geschwindigkeit", "Yusuf will eine Radtour von 20 km mit im Mittel 20 km/h schaffen. Auf den ersten 10 km geht es bergauf, er fährt nur 10 km/h.<br><br>**Beurteilen** Sie, ob er sein Ziel noch erreichen kann, wenn er bergab sehr schnell fährt.",
+      ["Für das Ziel hat er insgesamt $~{20 [km]|20 [km/h]} = 1 [h]$.", "Schon die erste Hälfte dauert $~{10 [km]|10 [km/h]} = 1 [h]$.", "Für die zweite Hälfte bleibt **keine Zeit**. Das Ziel ist unerreichbar, egal wie schnell er fährt.", "Allgemein: Nach der halben Strecke mit $v_{1}$ bleibt das Mittel immer **unter** $2·v_{1}$. Der naheliegende Wert 30 km/h für bergab mittelt über Wege statt über Zeiten."]]
+  ]),
+  jK("Anfahren und Bremsen", [
+    ["I", "Gib an", "Fachwissen", 1, "Vorzeichen von v und a", "**Geben** Sie **an**, ob der Körper gerade schneller oder langsamer wird:<br>a) $v > 0$ und $a > 0$<br>b) $v > 0$ und $a < 0$<br>c) $v < 0$ und $a < 0$",
+      ["a) schneller", "b) langsamer", "c) **schneller**, in negativer Richtung", "Gleiche Vorzeichen: Der Betrag von $v$ wächst. Verschiedene Vorzeichen: Er nimmt ab."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Beschleunigung und Weg", "Eine Straßenbahn wird in 4,0 s gleichmäßig von 36 km/h auf 54 km/h schneller.<br><br>**Berechnen** Sie ihre Beschleunigung und den Weg in dieser Zeit.",
+      ["$36 [km/h] = 10 [m/s]$ und $54 [km/h] = 15 [m/s]$", "$a = ~{Δv|Δt} = ~{5,0 [m/s]|4,0 [s]} ≈ 1,3 [m/s²]$ (genau 1,25)", "Mittlere Geschwindigkeit: $12,5 [m/s]$", "$s = 12,5 [m/s]·4,0 [s] = 50 [m]$"]],
+    ["II", "Korrigiere", "Kommunikation", 3, "Fehler beim Bremsweg", "Ein Auto fährt 20 m/s und bremst 4,0 s lang mit $a = -3,0 [m/s²]$. Mila rechnet:<br>„Am Ende hat es 8,0 m/s. Der Weg ist $8,0 [m/s]·4,0 [s] = 32 [m]$.“<br><br>**Erklären** Sie den Fehler und **korrigieren** Sie.",
+      ["Die Endgeschwindigkeit 8,0 m/s stimmt.", "**Fehler:** $s = v·t$ gilt nur bei konstanter Geschwindigkeit. Vorher war das Auto schneller, der Weg muss also größer sein.", "$s = v_{0}·t + ~{1|2}·a·t^{2}$", "$s = 20·4,0 [m] - ~{1|2}·3,0·4,0^{2} [m] = 56 [m]$", "Probe mit dem Mittelwert: $14 [m/s]·4,0 [s] = 56 [m]$ ✓"]],
+    ["II–III", "Vergleiche", "Bewertung", 5, "Tempo 30 und Tempo 50", "Ein Auto mit 30 km/h bremst wegen eines Hindernisses und kommt direkt davor zum Stehen (Reaktionszeit 1,0 s, Bremsen mit $8,0 [m/s²]$).<br><br>**Vergleichen** Sie: Wie schnell ist ein Auto mit 50 km/h an dieser Stelle, wenn alles andere gleich ist?",
+      ["30 km/h ≈ 8,33 m/s: Reaktionsweg 8,3 m", "Bremsweg: $s = ~{v^{2}|2a} = ~{8,33^{2}|2·8,0} [m] ≈ 4,3 [m]$", "Das Hindernis steht nach etwa **12,7 m**.", "50 km/h ≈ 13,9 m/s: Allein der Reaktionsweg ist **13,9 m** lang.", "Das Auto hat noch gar nicht gebremst, es trifft mit vollen **50 km/h** auf."]],
+    ["III", "Begründe", "Erkenntnisgewinnung", 5, "Linearisierte Messreihe", "Für einen Wagen auf einer Schiene ist $s$ gegen $t^{2}$ aufgetragen. Alle Messpunkte liegen auf der Geraden.<br><br>**Bestimmen** Sie die Beschleunigung. **Begründen** Sie, dass der Wagen aus der Ruhe gestartet ist, aber nicht bei $s = 0$.",
+      ["Steigung: $~{3,5 [m] - 0,5 [m]|10 [s²]} = 0,30 [m/s²]$", "Aus $s = ~{1|2}a·t^{2} + s_{0}$ folgt: Steigung $= ~{1|2}a$, also $a = 0,60 [m/s²]$", "Achsenabschnitt: $s_{0} = 0,5 [m]$ ist der Startort.", "Mit Anfangsgeschwindigkeit käme $v_{0}·t$ hinzu. Das ist nicht proportional zu $t^{2}$, die Punkte lägen auf einer **Kurve**. Also ist $v_{0} = 0$."],
+      phkiDia({x:[0, 10], y:[0, 4], gx:2, gy:1, xn:"t² in s²", yn:"s in m", li:[{p:[[0, 0.5], [10, 3.5]]}]})]
+  ]),
+  jK("Bewegung im Diagramm", [
+    ["I", "Gib an", "Fachwissen", 1, "Steigung und Fläche", "**Geben** Sie **an**, welche Größe man erhält:<br>a) Steigung im $t$-$s$-Diagramm<br>b) Steigung im $t$-$v$-Diagramm<br>c) Fläche unter dem Graphen im $t$-$v$-Diagramm<br>d) Fläche unter dem Graphen im $t$-$a$-Diagramm",
+      ["a) Geschwindigkeit $v$", "b) Beschleunigung $a$", "c) zurückgelegter Weg $Δs$ (bei $v > 0$)", "d) Änderung der Geschwindigkeit $Δv$"]],
+    ["I–II", "Ordne zu", "Kommunikation", 2, "Graphen und Bewegungen", "**Ordnen** Sie jedem $t$-$s$-Graphen eine Bewegung **zu**:<br>1 fährt an, 2 bremst bis zum Stillstand,<br>3 steht, 4 fährt gleichförmig zurück.",
+      ["**A → 2:** Die Steigung nimmt bis null ab.", "**B → 4:** Die Steigung ist konstant und negativ.", "**C → 1:** Die Steigung wächst von null an.", "**D → 3:** Der Ort ändert sich nicht."],
+      phkiVier([function(x){ return 100 - 100*(1 - x/150)*(1 - x/150); }, function(x){ return 95 - 0.55*x; }, function(x){ return 100*x*x/22500; }, function(){ return 55; }])],
+    ["II", "Deute", "Erkenntnisgewinnung", 3, "Negative Geschwindigkeit", "Ein Wagen rollt nach einem Stoß reibungsfrei eine Rampe hinauf (positive Richtung: hangaufwärts).<br><br>**Deuten** Sie den Graphen: Beschleunigung, Umkehrpunkt und größte Entfernung vom Start.",
+      ["Konstante Steigung: $a = ~{-6 [m/s]|6 [s]} = -1 [m/s²]$, auch im Umkehrpunkt", "**Umkehr** bei $v = 0$, also nach 3 s", "Größte Entfernung: Dreiecksfläche $~{1|2}·3 [s]·3 [m/s] = 4,5 [m]$", "Danach rollt er zurück. Die Fläche unter der Achse ist gleich groß: Nach 6 s ist er wieder am Start."],
+      phkiDia({x:[0, 7], y:[-4, 4], gx:1, gy:1, xn:"t in s", yn:"v in m/s", li:[{p:[[0, 3], [6, -3]]}]})],
+    ["II–III", "Ermittle", "Erkenntnisgewinnung", 5, "Vom t-a-Diagramm zum Weg", "Ein Fahrzeug startet bei $t = 0$ aus der Ruhe. Gezeigt ist seine Beschleunigung.<br><br>**Skizzieren** Sie das $t$-$v$-Diagramm und **ermitteln** Sie den Weg in 7 s.",
+      ["Die Flächen im $t$-$a$-Diagramm geben $Δv$ an: $+6 [m/s]$, dann 0, dann $-6 [m/s]$", "**$t$-$v$-Graph:** von 0 auf 6 m/s bei 3 s, waagerecht bis 5 s, geradlinig auf 0 bei 7 s", "Weg als Fläche: $9 [m] + 12 [m] + 6 [m] = 27 [m]$"],
+      phkiDia({x:[0, 8], y:[-4, 3], gx:1, gy:1, xn:"t in s", yn:"a in m/s²", li:[{p:[[0, 2], [3, 2], [3, 0], [5, 0], [5, -3], [7, -3], [7, 0]]}]})],
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Schnittpunkt im t-v-Diagramm", "Zur Zeit $t = 0$ fährt Auto A am stehenden Auto B vorbei, B fährt sofort los und beschleunigt auch nach 10 s gleichmäßig weiter. Mats sagt: „Nach 6 s holt B das Auto A ein.“<br><br>**Beurteilen** Sie die Aussage. **Ermitteln** Sie, wann B das Auto A wirklich einholt.",
+      ["**Falsch.** Der Schnittpunkt zeigt gleiche **Geschwindigkeit**, nicht gleichen Ort.", "Bis dahin war A immer schneller. Nach 6 s ist der Vorsprung sogar am größten: $72 [m] - 36 [m] = 36 [m]$", "Eingeholt heißt gleiche Wege, also gleiche Flächen: $12·t = ~{1|2}·2·t^{2}$ (in m)", "$t = 12 [s]$. Danach sind beide 144 m weit gefahren."],
+      phkiDia({x:[0, 10], y:[0, 20], gx:2, gy:4, xn:"t in s", yn:"v in m/s", li:[{p:[[0, 12], [10, 12]]}, {p:[[0, 0], [10, 20]], f:"--mathe"}], tx:[[1, 13.6, "A"], [2, 6.8, "B", "--mathe"]]})]
+  ]),
+  jK("Freier Fall", [
+    ["I", "Nenne", "Fachwissen", 1, "Modell freier Fall", "**Nennen** Sie die Annahmen des Modells „freier Fall“ und **geben** Sie die Beschleunigung in Erdnähe **an**. Welche Rolle spielt die Masse?",
+      ["Der Körper startet aus der Ruhe. Es wirkt **nur die Gewichtskraft**, kein Luftwiderstand.", "Beschleunigung: $g ≈ 9,81 [m/s²]$ nach unten", "Die Masse spielt keine Rolle: Alle Körper fallen gleich schnell."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Tiefe eines Brunnens", "Ein Stein fällt in einen Brunnen und trifft nach 1,8 s auf das Wasser. Luftwiderstand und Laufzeit des Schalls werden vernachlässigt, $g = 9,81 [m/s²]$.<br><br>**Berechnen** Sie Tiefe und Aufprallgeschwindigkeit.",
+      ["$s = ~{1|2}·g·t^{2} = ~{1|2}·9,81·1,8^{2} [m] ≈ 16 [m]$", "$v = g·t = 9,81·1,8 [m/s] ≈ 18 [m/s]$", "Das sind etwa 64 km/h."]],
+    ["II", "Erkläre", "Erkenntnisgewinnung", 3, "Fall mit Luftwiderstand", "Das Diagramm zeigt den Fall eines Papierkegels (durchgezogen) und den idealen freien Fall (gestrichelt).<br><br>**Erklären** Sie den Verlauf für den Papierkegel mit den wirkenden Kräften.",
+      ["**Start:** Die Geschwindigkeit ist klein, der Luftwiderstand fast null. Der Kegel fällt fast frei.", "**Dann:** Der Luftwiderstand wächst mit $v$. Die resultierende Kraft und damit $a$ werden kleiner, der Graph wird flacher.", "**Ende:** Luftwiderstand und Gewichtskraft sind gleich groß. Der Kegel fällt mit **konstant** 2 m/s."],
+      phkiDia({x:[0, 1], y:[0, 4], gx:0.2, gy:1, xn:"t in s", yn:"v in m/s", li:[{p:[[0, 0], [0.4, 3.924]], st:1, f:"--fg-2"}, {p:phkiKurve(function(t){ return 2*Math.tanh(4.905*t); }, 0, 1), f:"--mathe"}]})],
+    ["II–III", "Bestimme", "Erkenntnisgewinnung", 4, "Halbe Strecke", "Ein Stein fällt frei aus der Höhe $h$.<br><br>**Bestimmen** Sie, nach welchem Anteil der gesamten Fallzeit er die halbe Strecke zurückgelegt hat. Welchen Anteil der Endgeschwindigkeit hat er dort?",
+      ["Ganze Strecke: $h = ~{1|2}g·T^{2}$, halbe Strecke: $~{h|2} = ~{1|2}g·t^{2}$", "Dividieren: $~{t^{2}|T^{2}} = ~{1|2}$, also $t = ~{1|√{2}}·T ≈ 0,71·T$", "Wegen $v = g·t$ hat er dort auch **71 %** der Endgeschwindigkeit.", "Für die zweite Hälfte braucht er nur noch 29 % der Zeit, weil er schneller ist."]],
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Zwei fallende Steine", "Zwei Steine fallen frei von derselben Brücke, der zweite 1,0 s später. Lin sagt: „Ihr Abstand bleibt gleich, denn beide haben dieselbe Beschleunigung.“<br><br>**Beurteilen** Sie das. **Beschreiben** Sie Stein 1 im Bezugssystem von Stein 2.",
+      ["**Falsch**, solange beide fallen. Gleich bleibt nur der **Unterschied der Geschwindigkeiten**.", "$Δv = g·t - g·(t - 1 [s]) = g·1 [s] ≈ 9,8 [m/s]$", "Stein 1 ist also immer um 9,8 m/s schneller. Der Abstand wächst in jeder Sekunde um 9,8 m.", "Im Bezugssystem von Stein 2 bewegt sich Stein 1 **gleichförmig** mit 9,8 m/s nach unten."]]
+  ]),
+  jK("Waagerechter Wurf", [
+    ["I", "Beschreibe", "Fachwissen", 1, "Teilbewegungen", "Beim waagerechten Wurf ohne Luftwiderstand überlagern sich zwei Bewegungen.<br><br>**Beschreiben** Sie beide und **geben** Sie die Gesetze für $x(t)$ und $y(t)$ **an** (Start in der Höhe $h$).",
+      ["**Waagerecht:** gleichförmig, $x(t) = v_{0}·t$", "**Senkrecht:** freier Fall, $y(t) = h - ~{1|2}·g·t^{2}$", "Beide laufen gleichzeitig und unabhängig voneinander ab."]],
+    ["I–II", "Berechne", "Fachwissen", 3, "Kugel rollt vom Tisch", "Eine Kugel rollt mit 1,5 m/s über die Kante eines 0,80 m hohen Tischs.<br>$g = 9,81 [m/s²]$, Luftwiderstand vernachlässigt<br><br>**Berechnen** Sie die Fallzeit und die Entfernung des Auftreffpunkts von der Tischkante (waagerecht).",
+      ["$h = ~{1|2}·g·t^{2}$, also $t = √{~{2h|g}} = √{~{1,60|9,81}} [s] ≈ 0,40 [s]$", "$x = v_{0}·t = 1,5·0,404 [m] ≈ 0,61 [m]$"]],
+    ["II", "Bestimme", "Erkenntnisgewinnung", 4, "Bahnkurve auswerten", "Eine Kugel wird waagerecht abgeworfen. Die Punkte zeigen ihren Ort alle 0,10 s, der erste gehört zu $t = 0$.<br><br>**Bestimmen** Sie die Abwurfgeschwindigkeit und einen Wert für die Fallbeschleunigung.",
+      ["Waagerecht legt sie in 0,40 s einen Weg von 0,80 m zurück: $v_{0} = ~{0,80 [m]|0,40 [s]} = 2,0 [m/s]$", "Senkrecht fällt sie in 0,40 s von 1,0 m auf etwa 0,2 m, also um 0,8 m.", "$g = ~{2·Δy|t^{2}} = ~{1,6 [m]|0,16 [s²]} ≈ 10 [m/s²]$", "Das passt im Rahmen der Ablesegenauigkeit zu 9,81 m/s²."],
+      phkiDia({x:[0, 1], y:[0, 1], gx:0.2, gy:0.2, xn:"x in m", yn:"y in m", pk:[0, 1, 2, 3, 4].map(function(i){ return [0.2*i, 1 - 4.905*0.01*i*i]; })})],
+    ["II–III", "Ermittle", "Fachwissen", 4, "Abwurf aus dem Flugzeug", "Ein Flugzeug fliegt waagerecht mit 40 m/s in 80 m Höhe und wirft ein Paket ab.<br>$g = 9,81 [m/s²]$, Luftwiderstand vernachlässigt<br><br>**Ermitteln** Sie, wie weit vor dem Ziel es abwerfen muss und wo das Flugzeug beim Aufprall ist.",
+      ["Fallzeit: $t = √{~{2·80|9,81}} [s] ≈ 4,04 [s]$", "Weg: $x = 40·4,04 [m] ≈ 0,16 [km]$, also etwa **160 m vor dem Ziel**", "Das Paket behält waagerecht 40 m/s. Das Flugzeug ist beim Aufprall **genau über** dem Paket.", "Vom Flugzeug aus gesehen fällt das Paket senkrecht nach unten."]],
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Wurf auf dem Mond", "Auf dem Mond ist $g$ etwa sechsmal so klein wie auf der Erde. Sara sagt: „Ein waagerechter Wurf aus gleicher Höhe, mit gleichem $v_{0}$ und ohne Luftwiderstand geht dort sechsmal so weit.“<br><br>**Beurteilen** Sie das. **Vergleichen** Sie auch die Auftreffwinkel.",
+      ["Wurfweite: $x = v_{0}·t = v_{0}·√{~{2h|g}}$", "Die Weite ist proportional zu $~{1|√{g}}$. Der Faktor ist $√{6} ≈ 2,4$, **nicht 6**.", "Senkrecht beim Auftreffen: $v_{y} = √{2·g·h}$, auf dem Mond um den Faktor 2,4 kleiner", "$v_{x} = v_{0}$ ist gleich. Der Körper trifft auf dem Mond **flacher** auf."]]
+  ])
+]});
+/* ENDE PAKET phe_kinematik */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
