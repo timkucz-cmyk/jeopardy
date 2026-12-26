@@ -11451,6 +11451,92 @@ KATALOGE.push({ id:"ma8_gleichungen",
 ]});
 /* ENDE PAKET ma8_gleichungen */
 
+/* PAKET JEOPARDY ph7_strom */
+/* nutzt die Schaltzeichen ph10El… aus dem Paket ph10_elektr. Schalter in waagerechter Leitung, zu = geschlossen */
+function ph7StS(x, y, zu, name){
+  return '<rect x="' + (x - 18) + '" y="' + (y - 4) + '" width="36" height="8" style="fill:var(--surface-page)"/>' +
+    ph10ElW(zu ? "M" + (x - 18) + " " + y + "h36" : "M" + (x - 18) + " " + y + "l33 -19") + ph10ElK([[x - 18, y], [x + 18, y]]) + (name ? ph10ElT(x, y + 28, name) : "");
+}
+/* Ring aus Batterie oben und Bauteilen unten */
+function ph7StRing(unten){ return ph10ElSvg(480, 215, ph10ElW("M60 55H420V160H60Z") + ph10ElQ(240, 55) + unten); }
+/* Zwei Zweige untereinander, Batterie oben: c = Inhalt der Zweige bei y = 130 und y = 200 */
+function ph7StZwei(h, c){ return ph10ElSvg(480, h, ph10ElW("M60 45H420V200H60ZM60 130H420") + ph10ElQ(240, 45) + ph10ElK([[60, 130], [420, 130]]) + c); }
+KATALOGE.push({ id:"ph7_strom",
+  titel:"Physik — Stromkreis", fach:"Physik", stufe:"7", inhalt:"Stromkreis",
+  unter:"Klasse 7, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen. Nie an der Steckdose experimentieren!", bezug:"Fachcurriculum 7",
+  kategorien:[
+  jK("Stromkreis und Schaltplan", [
+    ["I", "Zeichne", "Kommunikation", 2, "Schaltplan zeichnen", "**Zeichne** einen Schaltplan mit Batterie, Lampe und offenem Schalter. **Gib an**, ob die Lampe leuchtet.",
+      ["Alle drei Bauteile liegen hintereinander in **einem** Kreis.", "Batterie: langer Strich (+) und kurzer Strich (−); Lampe: Kreis mit Kreuz; Schalter: schräger Strich mit Lücke", "Die Lampe leuchtet **nicht**, der Stromkreis ist unterbrochen."]],
+    ["I–II", "Beschreibe", "Fachwissen", 2, "In der Glühlampe", "Eine Glühlampe hat zwei Anschlüsse: das Gewinde und den Fußkontakt ganz unten.<br><br>**Beschreibe** den Weg des Stroms durch die Lampe. **Erkläre**, warum beide Anschlüsse nötig sind.",
+      ["Weg: Fußkontakt, Haltedraht, **Glühdraht**, zweiter Haltedraht, Gewinde (oder umgekehrt)", "Nur mit beiden Anschlüssen entsteht ein geschlossener Kreis von einem Pol der Batterie zum anderen.", "Der Strom fließt durch den Glühdraht, der wird sehr heiß und leuchtet."]],
+    ["II", "Plane", "Erkenntnisgewinnung", 3, "Fehlersuche", "Batterie, Schalter und Glühlampe sind richtig verbunden, der Schalter ist geschlossen. Die Lampe bleibt dunkel.<br><br>**Nenne** drei mögliche Ursachen und **plane** zu jeder einen Test.",
+      ["Lampe kaputt oder locker: festdrehen, dann eine andere einsetzen, die sicher funktioniert", "Batterie leer: gegen eine neue tauschen", "Kabel oder Schalter defekt: einzeln austauschen", "Immer nur **ein** Teil auf einmal ändern, sonst weiß man nicht, woran es lag."]],
+    ["II–III", "Erkläre", "Fachwissen", 4, "Batterie umgedreht", "In einem Spielzeugauto sind eine Glühlampe und ein Elektromotor an dieselbe Batterie angeschlossen. Nun wird die Batterie umgedreht.<br><br>**Erkläre**, was sich an der Lampe und am Motor ändert.",
+      ["Plus- und Minuspol sind vertauscht, der Strom fließt **andersherum** durch beide Bauteile.", "**Lampe:** leuchtet wie vorher. Der Glühdraht wird bei beiden Richtungen gleich heiß.", "**Motor:** dreht sich in die andere Richtung, das Auto fährt rückwärts."]],
+    ["III", "Entwickle", "Erkenntnisgewinnung", 5, "Licht im Kühlschrank", "Im Kühlschrank geht das Licht an, wenn man die Tür öffnet. Die geschlossene Tür drückt auf einen Taster.<br><br>**Erkläre**, was der Taster beim Drücken tun muss. **Entwickle** zwei Ideen, wie man prüft, ob das Licht bei geschlossener Tür wirklich aus ist.",
+      ["Ein gewöhnlicher Taster schließt den Stromkreis beim Drücken. Dieser muss ihn beim Drücken **unterbrechen**.", "Tür offen: Taster losgelassen, Stromkreis geschlossen, Licht an", "Idee 1: den Taster bei offener Tür mit dem Finger drücken", "Idee 2: ein Handy hineinlegen und filmen, während die Tür kurz zu ist", "Nicht erlaubt: das Gerät aufschrauben. Es hängt an der Steckdose."]]
+  ]),
+  jK("Leiter und Nichtleiter", [
+    ["I", "Ordne zu", "Fachwissen", 1, "Stoffe sortieren", "**Ordne** nach Leitern und Nichtleitern:<br>Alufolie, Wolle, Bleistiftmine, Porzellan, Messingschlüssel, trockenes Holz",
+      ["**Leiter:** Alufolie, Bleistiftmine (Graphit), Messingschlüssel", "**Nichtleiter:** Wolle, Porzellan, trockenes Holz"]],
+    ["I–II", "Erkläre", "Fachwissen", 2, "Aufbau eines Kabels", "Ein Kabel besteht innen aus Kupfer und außen aus Kunststoff.<br><br>**Erkläre** die Aufgabe beider Stoffe. Warum muss man die Enden abisolieren, bevor man sie anschließt?",
+      ["**Kupfer** ist ein guter Leiter, darin fließt der Strom.", "**Kunststoff** ist ein Nichtleiter. Er schützt vor Stromschlag und Kurzschluss.", "An den Enden muss sich **Metall mit Metall** berühren, sonst bleibt der Stromkreis unterbrochen."]],
+    ["II", "Beschreibe", "Erkenntnisgewinnung", 3, "Leiter testen", "Mit dieser Schaltung sollst du herausfinden, welche Gegenstände leiten.<br><br>**Beschreibe**, wie du vorgehst. Welchen Test machst du zuerst **ohne** Gegenstand, und warum?",
+      ["**Zuerst** die beiden Kabelenden direkt verbinden: Die Lampe muss leuchten. So weißt du, dass Batterie, Lampe und Kabel funktionieren.", "Dann nacheinander jeden Gegenstand in die Lücke einbauen.", "Lampe an: Leiter. Lampe aus: Nichtleiter oder sehr schlechter Leiter", "Ergebnisse in einer Tabelle festhalten"],
+      ph7StRing(ph10ElL(130, 160) + '<rect x="275" y="150" width="80" height="20" style="fill:var(--surface-page)"/>' + ph10ElK([[275, 160], [355, 160]]) + ph10ElT(315, 167, "?"))],
+    ["II–III", "Beurteile", "Erkenntnisgewinnung", 4, "Rätsel um den Draht", "Samira testet einen Kupferdraht aus einer alten Spule: Die Lampe bleibt aus. Sie notiert: „Dieses Kupfer leitet nicht.“ Dann kratzt sie die Enden mit Schleifpapier ab, und die Lampe leuchtet.<br><br>**Erkläre** beide Beobachtungen und **beurteile** Samiras Notiz.",
+      ["Der Draht ist mit einer dünnen **Lackschicht** überzogen. Lack ist ein Nichtleiter.", "Vorher berührten die Kabel nur den Lack, der Stromkreis war unterbrochen.", "Nach dem Abkratzen berühren sie das Kupfer: Der Stromkreis ist geschlossen.", "Die Notiz ist **falsch**. Getestet wurde der Lack, nicht das Kupfer. Vor dem Schluss muss man den Aufbau prüfen."]],
+    ["III", "Beurteile", "Bewertung", 5, "Leitungswasser", "Can hält zwei Kabelenden einer Testschaltung mit Batterie in Leitungswasser. Die Lampe bleibt dunkel. Can: „Leitungswasser leitet nicht. Dann ist ein Föhn an der Badewanne ungefährlich.“<br><br>**Beurteile** beide Sätze.",
+      ["**Satz 1 ist falsch:** Leitungswasser enthält gelöste Salze und leitet schwach. Der kleine Strom reicht nur nicht, damit die Lampe leuchtet.", "Ein empfindliches Messgerät würde den Strom anzeigen.", "**Satz 2 ist lebensgefährlich falsch:** Die Steckdose hat 230 V, viel mehr als die Batterie.", "Schon ein Strom, der für die Lampe zu klein ist, kann im Körper tödlich sein.", "Geräte am Stromnetz gehören nie in die Nähe der Wanne."]]
+  ]),
+  jK("Lampen und Schalter", [
+    ["I", "Gib an", "Fachwissen", 1, "Lampe herausdrehen", "In Schaltung A und in Schaltung B leuchten beide Lampen. Nun wird jeweils L1 herausgedreht.<br><br>**Gib an**, wie die Schaltungen heißen und was L2 macht.",
+      ["A: **Reihenschaltung**. L2 geht aus, der einzige Kreis ist unterbrochen.", "B: **Parallelschaltung**. L2 leuchtet weiter, sie hat einen eigenen Kreis."],
+      ph10ElSvg(620, 215, ph10ElT(25, 32, "A") + ph10ElW("M50 45H280V175H50Z") + ph10ElQ(165, 45) + ph10ElL(110, 175) + ph10ElL(220, 175) + ph10ElT(110, 150, "L1") + ph10ElT(220, 150, "L2") +
+        ph10ElT(335, 32, "B") + ph10ElW("M360 45H590V185H360ZM360 115H590") + ph10ElQ(475, 45) + ph10ElK([[360, 115], [590, 115]]) + ph10ElL(475, 115) + ph10ElL(475, 185) + ph10ElT(515, 104, "L1") + ph10ElT(515, 174, "L2"))],
+    ["I–II", "Zeichne", "Kommunikation", 2, "UND oder ODER?", "a) Eine Mikrowelle läuft nur, wenn die Tür zu ist und jemand auf Start drückt.<br>b) Das Licht im Auto geht an, wenn die linke oder die rechte Tür offen ist.<br><br>**Ordne** UND- und ODER-Schaltung **zu** und **zeichne** beide mit Batterie, zwei Schaltern und Lampe.",
+      ["a) **UND-Schaltung:** Die beiden Schalter liegen **in Reihe**, beide müssen geschlossen sein.", "b) **ODER-Schaltung:** Die beiden Schalter liegen **parallel**, einer genügt. Es leuchtet auch, wenn beide Türen offen sind."]],
+    ["II", "Ermittle", "Kommunikation", 3, "Zwei Schalter, zwei Lampen", "**Ermittle** für alle vier Stellungen der Schalter S1 und S2, welche Lampen leuchten. Lege eine Tabelle an.",
+      ["S1 offen, S2 offen: keine Lampe", "S1 offen, S2 geschlossen: keine Lampe", "S1 geschlossen, S2 offen: nur **L1**", "S1 geschlossen, S2 geschlossen: **L1 und L2**", "S1 liegt im gemeinsamen Weg, S2 nur im Weg von L2."],
+      ph7StZwei(240, ph7StS(125, 45, 0, "S1") + ph10ElL(240, 130) + ph10ElT(275, 117, "L1") + ph7StS(150, 200, 0, "S2") + ph10ElL(300, 200) + ph10ElT(335, 187, "L2"))],
+    ["II–III", "Vergleiche", "Erkenntnisgewinnung", 4, "Drei gleiche Lampen", "Alle drei Lampen sind gleich.<br><br>**Vergleiche** ihre Helligkeit und begründe. **Erkläre** dann, was mit L1 und L3 geschieht, wenn L2 herausgedreht wird.",
+      ["**L1** ist am hellsten: Sie ist allein mit beiden Polen der Batterie verbunden.", "**L2 und L3** leuchten schwächer und gleich hell: Sie liegen hintereinander und müssen sich die Batteriespannung teilen.", "Ohne L2 ist der untere Weg unterbrochen: **L3 geht aus**.", "L1 hat einen eigenen Kreis und leuchtet weiter wie vorher."],
+      ph7StZwei(240, ph10ElL(240, 130) + ph10ElT(275, 117, "L1") + ph10ElL(170, 200) + ph10ElT(205, 187, "L2") + ph10ElL(310, 200) + ph10ElT(345, 187, "L3"))],
+    ["III", "Erkläre", "Erkenntnisgewinnung", 5, "Licht im Flur", "Die Flurlampe soll sich an beiden Enden des Flurs immer an- und ausschalten lassen. Die Umschalter im Bild verbinden mit Draht 1 oder mit Draht 2.<br><br>**Begründe**, warum zwei einfache Schalter in Reihe oder parallel nicht genügen. **Erkläre** die Schaltung im Bild.",
+      ["**In Reihe:** Ist ein Schalter offen, kann man am anderen Ende das Licht nicht einschalten.", "**Parallel:** Ist ein Schalter geschlossen, kann man es am anderen Ende nicht ausschalten.", "**Umschalter:** Die Lampe leuchtet, wenn beide auf demselben Draht stehen. Im Bild stehen sie auf verschiedenen: Licht aus", "Jedes Umschalten an einem der beiden Enden ändert das: aus gleich wird verschieden und umgekehrt."],
+      ph10ElSvg(480, 235, ph10ElW("M110 165H60V45H420V165H370M150 140H330M150 190H330M110 165L148 142M370 165L332 188") + ph10ElQ(180, 45) + ph10ElL(310, 45) + ph10ElK([[110, 165], [150, 140], [150, 190], [330, 140], [330, 190], [370, 165]]) + ph10ElT(240, 130, "Draht 1") + ph10ElT(240, 217, "Draht 2"))]
+  ]),
+  jK("Kurzschluss und Gefahr", [
+    ["I", "Nenne", "Bewertung", 1, "Sicher experimentieren", "**Nenne** drei Regeln, die beim Experimentieren mit Strom gelten.",
+      ["**Nie an der Steckdose** experimentieren, 230 V sind lebensgefährlich.", "Nur Batterien oder das Netzgerät der Schule benutzen", "Kurzschluss vermeiden: die Pole nie direkt verbinden", "Beim Umbauen ausschalten, keine beschädigten Kabel benutzen"]],
+    ["I–II", "Erkläre", "Fachwissen", 2, "Schalter mit Tücke", "Die Lampe leuchtet, solange der Schalter offen ist.<br><br>**Erkläre**, was beim Schließen mit der Lampe geschieht und warum man das nicht tun soll.",
+      ["Der geschlossene Schalter verbindet die Pole der Batterie direkt: **Kurzschluss**", "Der Strom fließt fast nur durch diesen Weg, die Lampe **geht aus**.", "Es fließt sehr viel Strom: Kabel und Batterie werden heiß, Verbrennungs- und Brandgefahr."],
+      ph7StZwei(240, ph7StS(240, 130, 0) + ph10ElL(240, 200))],
+    ["II", "Begründe", "Fachwissen", 3, "Platz der Sicherung", "Zwei Geräte (hier Lampen) sind parallel angeschlossen. Eine Sicherung soll die ganze Schaltung schützen.<br><br>**Begründe**, ob sie an Stelle 1, 2 oder 3 gehört. Was tut sie, wenn zu viel Strom fließt?",
+      ["An **Stelle 1:** Nur dort fließt der Strom für **beide** Geräte zusammen.", "An Stelle 2 oder 3 würde sie nur eines der Geräte abschalten.", "Bei zu großem Strom **unterbricht** sie den Stromkreis, bevor die Leitungen zu heiß werden."],
+      ph7StZwei(240, ph10ElL(290, 130) + ph10ElL(290, 200) + [[130, 45, "1"], [150, 130, "2"], [150, 200, "3"]].map(function(p){ return ph10ElM(p[0], p[1], p[2]); }).join(""))],
+    ["II–III", "Deute", "Erkenntnisgewinnung", 4, "Glühender Faden", "Die Lehrkraft baut einen dünnen Faden aus Stahlwolle in einen Stromkreis ein. Eine Lampe leuchtet. Dann verbindet sie die Anschlüsse der Lampe mit einem Kabel: Der Faden glüht auf und brennt durch.<br><br>**Deute** den Versuch als Modell für eine Sicherung. **Nenne** einen Unterschied zum Sicherungsautomaten im Haus.",
+      ["Das Kabel überbrückt die Lampe: Kurzschluss, es fließt sehr viel Strom.", "Der **dünne** Faden wird viel heißer als die dicken Kabel und schmilzt zuerst.", "Danach ist der Stromkreis unterbrochen, die Kabel sind geschützt: So arbeitet eine **Schmelzsicherung**.", "Unterschied: Der Automat brennt nicht durch, man kann ihn wieder einschalten, nachdem der Fehler behoben ist."]],
+    ["III", "Erkläre", "Bewertung", 5, "Vogel auf der Leitung", "Ein Vogel sitzt mit beiden Füßen auf **einem** Draht einer Hochspannungsleitung, ihm passiert nichts. Trotzdem ist es lebensgefährlich, in der Nähe einen Drachen steigen zu lassen.<br><br>**Erkläre** beides mit dem Stromkreis.",
+      ["Der Vogel berührt nur **einen** Draht. Durch ihn führt kein geschlossener Weg zu einem zweiten Draht oder zum Boden.", "Der Strom fließt weiter durch den gut leitenden Draht, durch den Vogel fließt fast nichts.", "Berührt die Drachenschnur die Leitung, kann ein Weg über Schnur und Mensch **zum Boden** entstehen, besonders bei feuchter Schnur.", "Bei Hochspannung kann der Strom sogar durch die Luft überspringen: immer weit weg bleiben."]]
+  ]),
+  jK("Was macht der Strom?", [
+    ["I", "Ordne zu", "Fachwissen", 1, "Drei Wirkungen", "**Ordne** jedem Gerät die Wirkung des Stroms **zu**, die man dort nutzen will:<br>a) Wasserkocher &nbsp; b) Ampel mit LEDs &nbsp; c) elektrischer Türöffner, der einen Riegel aus Eisen anzieht",
+      ["a) **Wärmewirkung**", "b) **Lichtwirkung**", "c) **magnetische Wirkung**"]],
+    ["I–II", "Beschreibe", "Fachwissen", 2, "Teilchen im Draht", "**Beschreibe**, was im Kupferdraht eines Stromkreises geschieht, wenn man den Schalter schließt. Nenne die Teilchen, ihre Ladung und ihre Richtung.",
+      ["Im Metall gibt es bewegliche **Elektronen**, sie sind **negativ** geladen.", "Beim Schließen setzen sie sich im ganzen Kreis fast gleichzeitig in Bewegung.", "In den Leitungen wandern sie vom **Minuspol zum Pluspol** der Batterie."]],
+    ["II", "Plane", "Erkenntnisgewinnung", 3, "Wird Strom verbraucht?", "Pia vermutet: „Hinter der Lampe fließt weniger Strom als davor, denn die Lampe verbraucht ihn.“<br><br>**Plane** einen Versuch, der das prüft. **Gib** das Ergebnis **an** und verbessere Pias Satz.",
+      ["Ein Amperemeter **vor** und eines **hinter** der Lampe einbauen, beide in Reihe (oder nacheinander an beiden Stellen messen)", "Ergebnis: Beide zeigen den **gleichen Wert**.", "Besser: „Durch die Lampe fließt überall gleich viel Strom. Sie wandelt **Energie** in Licht und Wärme um.“"]],
+    ["II–III", "Vergleiche", "Kommunikation", 4, "Modell Wasserkreislauf", "Eine Pumpe treibt Wasser durch Rohre über ein Wasserrad zurück zur Pumpe. Ein Ventil kann den Weg sperren.<br><br>**Ordne** jedem Teil ein Teil des Stromkreises **zu**, auch dem Wasser. **Nenne** eine Stelle, an der das Modell nicht passt.",
+      ["Pumpe: Batterie; Rohre: Kabel; Wasserrad: Lampe oder Motor; Wasser: Elektronen", "Ventil: Schalter. Achtung: Ventil **zu** entspricht Schalter **offen**.", "Passt nicht: Aus einem durchgeschnittenen Rohr läuft Wasser heraus. Aus einem durchgeschnittenen Kabel laufen **keine Elektronen**, der Strom hört einfach auf."]],
+    ["III", "Beurteile", "Bewertung", 5, "Leere Batterie", "Jonas sagt: „Meine Taschenlampe geht nicht mehr. In der Batterie sind keine Elektronen mehr, die Lampe hat sie aufgebraucht.“<br><br>**Beurteile** die Aussage. **Erkläre**, was „leer“ bedeutet und wo die Energie geblieben ist.",
+      ["Die Aussage ist **falsch**. Elektronen gehen nicht verloren: Aus der Lampe kommen so viele heraus, wie hineinfließen, sie laufen im Kreis.", "„Leer“ heißt: Die Batterie kann die Elektronen nicht mehr antreiben, ihre gespeicherte **Energie** ist abgegeben.", "Die Energie ist nicht weg. Die Lampe hat sie als **Licht und Wärme** an die Umgebung abgegeben."]]
+  ])
+]});
+/* ENDE PAKET ph7_strom */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -23965,6 +24051,68 @@ Q_SAETZE.push({ fach:"Physik", stufe:"10", titel:"Elektrizität",
   ])
 });
 /* ENDE PAKET ph10_elektr */
+
+/* PAKET QUIZ ph7_strom */
+/* vier Bilder A bis D in zwei Reihen; f(i) = Inhalt in einem Feld von 240 mal 150 */
+function ph7StVier(c, h){
+  return ph10ElSvg(480, 2*h, c.map(function(x, i){ return '<g transform="translate(' + (i % 2)*240 + ' ' + (i > 1 ? h : 0) + ')">' + ph10ElT(20, 34, "ABCD".charAt(i)) + x + '</g>'; }).join(""));
+}
+var ph7StR = ph10ElW("M50 40H210V125H50Z");
+function ph7StLuecke(x, y){ return '<rect x="' + (x - 14) + '" y="' + (y - 4) + '" width="28" height="8" style="fill:var(--surface-page)"/>'; }
+Q_SAETZE.push({ fach:"Physik", stufe:"7", titel:"Stromkreis",
+  unter:"Klasse 7, Training: Stromkreis und Schaltplan, Leiter, Reihen- und Parallelschaltung, UND und ODER, Sicherheit, Wirkungen, Stromstärke und Spannung. Nie an der Steckdose experimentieren!",
+  sekunden:40, bereiche:["Stromkreis und Schaltplan", "Leiter und Nichtleiter", "Reihe und parallel", "UND und ODER", "Kurzschluss und Sicherheit", "Wirkungen und Elektronen", "Stromstärke und Spannung"],
+  fragen:jQ([
+    [0, "Was braucht eine Lampe auf jeden Fall, damit sie an einer Batterie leuchtet?", ["einen geschlossenen Weg von Pol zu Pol", "einen Schalter zwischen Batterie und Lampe", "zwei Kabel vom Pluspol zur Lampe", "ein möglichst kurzes Kabel zum Pluspol"], "Ein Schalter ist praktisch, aber nicht nötig. Beide Pole müssen mit der Lampe verbunden sein."],
+    [0, "In welcher Schaltung leuchtet die Lampe?", ["Schaltung A", "Schaltung B", "Schaltung C", "Schaltung D"], "Bei A ist der Schalter offen, bei C ist die Leitung unterbrochen, bei D fehlt die Batterie.",
+      ph7StVier([ph7StR + ph10ElQ(130, 40) + ph7StS(90, 125, 0) + ph10ElL(165, 125), ph7StR + ph10ElQ(130, 40) + ph7StS(90, 125, 1) + ph10ElL(165, 125), ph7StR + ph10ElQ(130, 40) + ph7StLuecke(85, 125) + ph10ElL(165, 125), ph7StR + ph7StS(90, 125, 1) + ph10ElL(165, 125)], 160), {fest:1, r:1}],
+    [0, "Welches Schaltzeichen steht für eine Batterie?", ["Zeichen A", "Zeichen B", "Zeichen C", "Zeichen D"], "A: Motor, B: Lampe, C: offener Schalter. Bei der Batterie steht der lange Strich für den Pluspol.",
+      ph7StVier([ph10ElW("M60 45H200") + ph10ElM(130, 45, "M"), ph10ElW("M60 45H200") + ph10ElL(130, 45), ph10ElW("M60 45H200") + ph7StS(130, 45, 0), ph10ElW("M60 45H200") + '<rect x="124" y="41" width="12" height="8" style="fill:var(--surface-page)"/><path d="M124 36v18" style="stroke:var(--fg-1); stroke-width:5; fill:none"/>' + ph10ElW("M136 26v38")], 90), {fest:1, r:3}],
+    [0, "Wo muss man eine Glühlampe anschließen, damit sie leuchtet?", ["am Gewinde und am Fußkontakt", "zweimal am Gewinde", "zweimal am Fußkontakt", "am Glas und am Gewinde"], "Nur so führt der Weg durch den Glühdraht."],
+    [0, "Was macht ein Schalter, wenn man das Licht ausschaltet?", ["Er unterbricht den Stromkreis.", "Er schließt den Stromkreis.", "Er schaltet die Batterie leer.", "Er leitet den Strom um die Lampe herum."], "Schalter offen: Der Kreis hat eine Lücke, es fließt kein Strom."],
+
+    [1, "Womit kannst du eine Lücke im Stromkreis schließen, sodass die Lampe leuchtet?", ["mit einer Münze", "mit einem Radiergummi", "mit einem Glasstab", "mit einem Wollfaden"], "Münzen bestehen aus Metall. Alle Metalle leiten."],
+    [1, "In welcher Reihe stehen nur Leiter?", ["Kupfer, Graphit, Salzwasser", "Eisen, Aluminium, Glas", "Silber, Gummi, Gold", "Kupfer, Porzellan, Eisen"], "Graphit und Salzwasser leiten, obwohl sie keine Metalle sind."],
+    [1, "Warum hängen Hochspannungsleitungen an Stücken aus Keramik oder Glas?", ["damit kein Strom in den Mast fließt", "damit der Strom in den Mast fließt", "damit die Leitung nicht rostet", "damit die Leitung besser leitet"], "Keramik und Glas sind Nichtleiter, man nennt die Stücke Isolatoren."],
+    [1, "Ein Löffel schließt die Lücke in einer Testschaltung, die Lampe leuchtet. Was weißt du sicher?", ["Der Löffel leitet.", "Der Löffel ist aus Silber.", "Der Löffel ist magnetisch.", "Der Löffel ist aus Kunststoff."], "Welcher Leiter es ist, zeigt der Test nicht."],
+    [1, "Warum leitet der menschliche Körper den Strom?", ["Er enthält viel salzhaltiges Wasser.", "Er enthält viel Eisen in den Knochen.", "Er ist wärmer als seine Umgebung.", "Er ist von selbst leicht magnetisch."], "Deshalb ist die Steckdose lebensgefährlich."],
+
+    [2, "L1 wird herausgedreht. Was macht L2?", ["Sie leuchtet weiter.", "Sie geht aus.", "Sie flackert ständig.", "Sie brennt sofort durch."], "Parallelschaltung: Jede Lampe hat ihren eigenen Stromkreis.",
+      ph7StZwei(235, ph10ElL(240, 130) + ph10ElT(275, 117, "L1") + ph10ElL(240, 200) + ph10ElT(275, 187, "L2"))],
+    [2, "Wo kann man einen Schalter einbauen, der beide Lampen gemeinsam ausschaltet?", ["an jeder Stelle im Kreis", "nur zwischen Pluspol und Lampe", "nur zwischen den beiden Lampen", "nur zwischen Minuspol und Lampe"], "In der Reihenschaltung gibt es nur einen Weg. Jede Lücke unterbricht ihn.",
+      ph7StRing(ph10ElL(165, 160) + ph10ElL(315, 160))],
+    [2, "Zu einer Lampe kommt eine gleiche in Reihe dazu, die Batterie bleibt dieselbe. Wie leuchten die Lampen?", ["beide schwächer als vorher die eine", "beide so hell wie vorher die eine", "beide heller als vorher die eine", "nur die erste, die zweite gar nicht"], "In Reihe teilen sie sich die Spannung der Batterie."],
+    [2, "Warum sind die Lampen in einer Wohnung parallel geschaltet?", ["Jede lässt sich einzeln schalten.", "Alle gehen nur gemeinsam an.", "Man braucht dann keine Schalter.", "Man braucht dann keine Sicherung."], "Bei einer Reihenschaltung wären alle aus, sobald eine aus ist."],
+    [2, "Der Schalter ist offen. Welche Lampen leuchten?", ["nur L1", "nur L2", "L1 und L2", "keine von beiden"], "Der Schalter unterbricht nur den Weg von L2.",
+      ph7StZwei(235, ph10ElL(300, 130) + ph10ElT(335, 117, "L1") + ph7StS(150, 200, 0) + ph10ElL(300, 200) + ph10ElT(335, 187, "L2"))],
+
+    [3, "Wann leuchtet die Lampe?", ["wenn mindestens ein Schalter zu ist", "nur wenn beide Schalter zu sind", "nur wenn genau ein Schalter zu ist", "nur wenn beide Schalter offen sind"], "Die Schalter liegen parallel: ODER-Schaltung",
+      ph10ElSvg(480, 215, ph10ElW("M60 45H420V160H60ZM100 160V110H250V160") + ph10ElQ(240, 45) + ph7StS(175, 110, 0) + ph7StS(175, 160, 0) + ph10ElK([[100, 160], [250, 160]]) + ph10ElL(340, 160))],
+    [3, "Eine Klimaanlage läuft nur, wenn die Zimmerkarte steckt **und** das Fenster zu ist. Wie liegen die beiden Schalter?", ["in Reihe", "parallel zueinander", "beide parallel zur Batterie", "beide parallel zur Klimaanlage"], "UND-Schaltung: Der Strom muss durch beide Schalter fließen."],
+    [3, "Im Bus leuchtet „Wagen hält“, egal welchen Knopf man drückt. Wie liegen die Knöpfe?", ["parallel zueinander", "in Reihe hintereinander", "parallel zur Batterie", "parallel zur Lampe"], "ODER-Schaltung: Ein gedrückter Knopf genügt. Parallel zur Batterie oder zur Lampe gäbe es einen Kurzschluss."],
+    [3, "Drei Schalter liegen in Reihe mit einer Lampe. Jeder ist offen oder zu, das ergibt 8 Möglichkeiten. Bei wie vielen leuchtet die Lampe?", ["1", "3", "4", "7"], "Nur wenn alle drei zu sind. Bei parallelen Schaltern wären es 7."],
+
+    [4, "In welcher Schaltung ist ein Kurzschluss?", ["Schaltung A", "Schaltung B", "Schaltung C", "Schaltung D"], "Bei C verbindet ein Draht die Pole direkt, ohne Gerät dazwischen.",
+      ph7StVier([ph7StR + ph10ElQ(130, 40) + ph10ElL(95, 125) + ph10ElL(165, 125), ph7StR + ph10ElQ(130, 40) + ph7StS(90, 125, 0) + ph10ElL(165, 125), ph7StR + ph10ElQ(130, 40) + ph10ElW("M50 85H210") + ph10ElK([[50, 85], [210, 85]]) + ph10ElL(130, 125), ph7StR + ph10ElQ(130, 40) + ph10ElW("M50 85H210") + ph10ElK([[50, 85], [210, 85]]) + ph10ElL(130, 85) + ph10ElL(130, 125)], 160), {fest:1, r:2}],
+    [4, "Was tut eine Sicherung, wenn zu viel Strom fließt?", ["Sie unterbricht den Stromkreis.", "Sie speichert den Strom für später.", "Sie leitet den Strom in die Lampen.", "Sie erhöht die Spannung im Netz."], "So werden die Leitungen nicht zu heiß."],
+    [4, "Ein Toast klemmt im Toaster. Was tust du zuerst?", ["den Stecker ziehen", "mit einer Gabel nachhelfen", "etwas Wasser hineingießen", "mit den Fingern hineingreifen"], "Die Gabel leitet und könnte Teile berühren, an denen 230 V liegen."],
+    [4, "Jemand hat einen Stromschlag und hängt noch am Gerät. Was tust du zuerst?", ["Strom abschalten", "die Person wegziehen", "der Person Wasser geben", "den Puls der Person fühlen"], "Wer die Person berührt, bekommt selbst einen Schlag. Danach 112 rufen."],
+    [4, "Warum wird ein Draht bei einem Kurzschluss heiß?", ["Es fließt sehr viel Strom hindurch.", "Es fließt kein Strom mehr hindurch.", "Der Draht ist ein Nichtleiter.", "Der Draht reibt an der Batterie."], "Ohne Gerät dazwischen kann der Strom sehr groß werden. Es besteht Brandgefahr."],
+
+    [5, "Welche Teilchen bewegen sich durch den Kupferdraht, wenn Strom fließt?", ["Elektronen", "Kupferatome", "Lichtteilchen", "Wasserteilchen"], "Die Kupferatome bleiben an ihrem Platz."],
+    [5, "Neben einem Kompass wird der Strom in einem Kabel eingeschaltet. Die Nadel dreht sich. Welche Wirkung zeigt das?", ["die magnetische Wirkung", "die Wärmewirkung", "die Lichtwirkung", "keine Wirkung des Stroms"], "Ein Draht, durch den Strom fließt, wirkt wie ein Magnet."],
+    [5, "Welches Gerät nutzt vor allem die Wärmewirkung des Stroms?", ["Bügeleisen", "Ventilator", "Handylampe", "Türklingel"], "Im Bügeleisen erhitzt der Strom einen Heizdraht."],
+    [5, "Warum leuchtet eine Lampe sofort, wenn man den Schalter schließt?", ["Elektronen sind schon überall im Kreis.", "Elektronen wandern so schnell wie Licht.", "Der Schalter erzeugt neue Elektronen.", "In der Lampe ist Licht gespeichert."], "Sie setzen sich im ganzen Kreis fast gleichzeitig in Bewegung, ähnlich wie eine Fahrradkette."],
+
+    [6, "Auf einer Batterie steht 4,5 V. Welche Größe ist das?", ["die Spannung", "die Stromstärke", "die Masse", "die Temperatur"], "V steht für Volt. Die Stromstärke misst man in Ampere (A)."],
+    [6, "Das erste Amperemeter zeigt 0,2 A. Was zeigt das zweite?", ["0,2 A", "0,1 A", "0,4 A", "0 A"], "Strom wird in der Lampe nicht verbraucht. Es kommt so viel heraus, wie hineinfließt.",
+      ph7StRing(ph10ElM(130, 160, "A") + ph10ElL(240, 160) + ph10ElM(350, 160, "A") + ph10ElT(130, 202, "0,2 A") + ph10ElT(350, 202, "?"))],
+    [6, "Wie viel Ampere sind 40 mA?", ["0,04 A", "0,4 A", "4 A", "40 000 A"], "1000 mA = 1 A"],
+    [6, "Ein Radio braucht 6 V. Wie viele Batterien mit 1,5 V legt man hintereinander ein, immer Plus an Minus?", ["4", "2", "6", "9"], "$4·1,5 = 6$"],
+    [6, "Eine Lampe für 3,5 V wird an eine Batterie mit 9 V angeschlossen. Was ist zu erwarten?", ["Sie leuchtet sehr hell und geht kaputt.", "Sie leuchtet nur ganz schwach.", "Sie bleibt dunkel, geht aber nicht kaputt.", "Sie leuchtet genauso wie an 3,5 V."], "Die Spannung ist viel zu groß, der Glühdraht brennt durch."]
+  ])
+});
+/* ENDE PAKET ph7_strom */
 
 /* == ENDE QUIZ-PAKETE == */
 
