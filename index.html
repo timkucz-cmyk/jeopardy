@@ -17932,7 +17932,7 @@ var FM10_POTENZEN = {
       s:"Für das Potenzieren gibt es kein Distributivgesetz über die Addition: "+M("3² + 4² ≠ (3 + 4)²")+", denn "+M("9 + 16 = 25")+", aber "+M("7² = 49")+". Richtig ist "+M("25")+"."
     },
     {
-      auftrag:"Schreibe die Zahl in wissenschaftlicher Schreibweise und mache die Probe.",
+      auftrag:"Schreibe die Zahl in wissenschaftlicher Schreibweise.",
       start:M("0,0047"),
       zeilen:[
         "Der Vorfaktor liegt zwischen "+M("1")+" und "+M("10")+": "+M("4,7")+".",
@@ -25128,7 +25128,7 @@ var Q10_AEHNLICH = {
     /* ---- 1 Aehnlichkeit ---- */
     {b:1, q:"Zwei Dreiecke stimmen in allen drei Winkeln überein. Was folgt daraus?",
       a:["Sie sind ähnlich zueinander.", "Sie sind kongruent.", "Sie haben denselben Flächeninhalt.", "Nichts."], r:0,
-      s:"Ähnlichkeitssatz (1). Kongruent sind sie nur, wenn sie zusätzlich gleich groß sind."},
+      s:"Stimmen die Winkel überein, sind Dreiecke ähnlich. Kongruent sind sie nur, wenn sie zusätzlich gleich groß sind."},
     {b:1, q:"Was unterscheidet kongruente von ähnlichen Figuren?",
       a:["Kongruente Figuren sind auch gleich groß.", "Ähnliche Figuren haben gleich lange Seiten.", "Kongruente Figuren haben andere Winkel.", "Es gibt keinen Unterschied."], r:0,
       s:"Ähnlich: gleiche Form. Kongruent: gleiche Form und gleiche Größe, also deckungsgleich."},
@@ -35108,8 +35108,8 @@ var MM10_AEHNLICH = {
     /* Fachbegriffe */
     {art:"begriff", a:{t:"Begriff", h:"Streck&shy;zentrum"}, b:{t:"Bedeutung", h:"der feste Punkt, von dem aus alle Abstände gestreckt werden"},
       w:"Bei der zentrischen Streckung bleibt nur das Streckzentrum " + M("S") + " an seinem Platz."},
-    {art:"begriff", a:{t:"Begriff", h:"Streck&shy;faktor"}, b:{t:"Bedeutung", h:"gibt an, wie viel Mal so lang die Bildstrecken sind"},
-      w:mmS("SP′") + " = " + M("k") + " · " + mmS("SP") + ". Für 0 < " + M("k") + " < 1 wird verkleinert."},
+    {art:"begriff", a:{t:"Begriff", h:"Streck&shy;faktor"}, b:{t:"Bedeutung", h:"gibt an, das Wievielfache der Strecken die Bildstrecken sind"},
+      w:mmS("SP′") + " = " + M("k") + " · " + mmS("SP") + ". Für 0 < " + M("k") + " < 1 wird verkleinert, bei negativem " + M("k") + " liegt " + mmS("P′") + " auf der anderen Seite von " + mmS("S") + "."},
     {art:"begriff", a:{t:"Begriff", h:"ähnlich"}, b:{t:"Bedeutung", h:"gleiche Winkel und gleiche Verhältnisse entsprechender Seiten"},
       w:"Ähnliche Figuren haben dieselbe Form, aber nicht unbedingt dieselbe Größe."},
     {art:"begriff", a:{t:"Begriff", h:"kongruent"}, b:{t:"Bedeutung", h:"deckungs&shy;gleich: gleiche Form und gleiche Größe"},
@@ -35166,7 +35166,7 @@ var MM10_AEHNLICH = {
     {art:"fehler", a:{t:"Falsche Rechnung", h:"Dreieck mit 4 cm², " + M("k = 3") + ":<br>" + M("A′") + " = 12 cm²"},
       b:{t:"Fehler", h:"Den Flächen&shy;inhalt mit " + M("k") + " statt mit " + M("k") + "² malgenommen"}, w:"Richtig: 4 cm² · 9 = 36 cm²."},
     {art:"fehler", a:{t:"Falsche Aussage", h:"2 cm × 3 cm und 3 cm × 4 cm sind ähnlich, beide Seiten sind 1 cm länger."},
-      b:{t:"Fehler", h:"Um dieselbe Länge verlängert statt mit demselben Faktor gestreckt"}, w:"3 : 2 = 1,5, aber 4 : 3 ≈ 1,33. Die Rechtecke sind nicht ähnlich."}
+      b:{t:"Fehler", h:"Beide Seiten um dieselbe Länge verlängert statt mit demselben Faktor gestreckt"}, w:"3 : 2 = 1,5, aber 4 : 3 ≈ 1,33. Die Rechtecke sind nicht ähnlich."}
   ]
 };
 
@@ -40168,8 +40168,8 @@ var SRT_SATZ = [
   ["beliebiges Dreieck", "α, β", "γ", [3, 0, 1, 2], 1]
 ].map(function(x){
   var tipp = ["Der Sinussatz braucht eine Seite mit ihrem Gegenwinkel.", "Der Kosinussatz braucht zwei Seiten und den Winkel dazwischen oder alle drei Seiten.",
-    "Pythagoras braucht ein rechtwinkliges Dreieck mit zwei bekannten Seiten und liefert nur Seiten.", "Die Winkelsumme hilft nur, wenn zwei Winkel bekannt sind.",
-    "Sinus, Kosinus und Tangens gelten nur im rechtwinkligen Dreieck.", "Für Strahlensätze braucht man Parallelen."];
+    "Pythagoras braucht ein rechtwinkliges Dreieck mit zwei bekannten Seiten und liefert nur Seiten.", "Die Winkelsumme liefert nur Winkel und braucht zwei bekannte Winkel.",
+    "Diese Seitenverhältnisse gelten nur im rechtwinkligen Dreieck.", "Für Strahlensätze braucht man Parallelen."];
   return { t:x[4], auftrag:"Welcher Satz hilft direkt?", q:x[0] + srGes("gegeben: " + srM(x[1])) + srGes("gesucht: " + srM(x[2])),
     a:x[3].map(function(i){ return SR10_SATZ[i]; }), w:[""].concat(x[3].slice(1).map(function(i){ return tipp[i]; })),
     s:SR10_SATZ[x[3][0]] + ": " + tipp[x[3][0]] };
@@ -43903,9 +43903,9 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Zehnerpotenz # z. B. $10^{3} = 1000$",
     "Million # $10^{6}$",
     "Milliarde # $10^{9}$",
-    "Nano # $10^{−9}$",
-    "Mikro # $10^{−6}$",
-    "Kilo # $10^{3}$",
+    "Nano # Vorsilbe für $10^{−9}$",
+    "Mikro # Vorsilbe für $10^{−6}$",
+    "Kilo # Vorsilbe für $10^{3}$",
     "gleiche Basis # Beim Multiplizieren Exponenten addieren",
     "Potenzfunktion # $f(x) = x^{n}$",
     "Potenzieren einer Potenz # Exponenten multiplizieren",
@@ -43982,12 +43982,12 @@ var SN_SAETZE = [SN_QUADRAT9,
     "entsprechende Seiten # haben in ähnlichen Figuren dasselbe Verhältnis",
     "gleiche Winkel # daran erkennt man ähnliche Dreiecke",
     "Ähnlichkeits­satz # Zwei Dreiecke mit zwei gleichen Winkeln sind ähnlich",
-    "Schattenlänge # Damit bestimmt man die Höhe eines Baums",
+    "Schattenlänge # Misst man bei Sonne am Boden, um die Höhe eines Baums zu berechnen",
     "Försterdreieck # Gerät zum Bestimmen von Baumhöhen",
     "Daumensprung # Entfernung mit ausgestrecktem Arm schätzen",
     "Vergrößerung # Streckfaktor größer als 1",
     "Verkleinerung # Streckfaktor zwischen 0 und 1",
-    "Landkarte # verkleinertes Bild der Wirklichkeit",
+    "Landkarte # Verkleinertes Bild einer Gegend, von oben gesehen",
     "DIN-Format # A4 und A3 sind ähnliche Rechtecke"
   ], [
     "$k = 3$ # Streckfaktor # Aus einer 2 cm langen Strecke wird eine 6 cm lange. Wie groß ist der Streckfaktor?",
@@ -44002,7 +44002,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "alle Quadrate # Figuren # Welche Vierecke sind untereinander immer ähnlich?",
     "$x = 6$ # Streckenlänge # Löse ${x/4} = {3/2}$.",
     "9 cm # Seitenlänge # Ein Dreieck mit der Seite 3 cm wird mit $k = 3$ gestreckt. Wie lang ist die Seite dann?",
-    "$k = 1$ # Streckfaktor # Bei welchem Streckfaktor bleibt eine Figur genauso groß?",
+    "$k = 1$ # Streckfaktor # Bei welchem positiven Streckfaktor bleibt eine Figur genauso groß?",
     "18 cm² # Flächeninhalt # Eine Figur mit 2 cm² wird mit $k = 3$ gestreckt. Wie groß ist die Fläche dann?",
     "Sie sind parallel # Lage # Wie liegen Strecke und Bildstrecke bei einer zentrischen Streckung zueinander?"
   ]),
@@ -44023,7 +44023,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Periode # Nach dieser Länge wiederholt sich der Graph",
     "Amplitude # größter Ausschlag",
     "Steigungs­winkel # Winkel zwischen Gerade und $x$-Achse",
-    "Umkehrtaste # Damit bekommt man aus dem Sinus den Winkel",
+    "Umkehrtaste # Taste am Taschenrechner, die aus dem Sinus den Winkel macht",
     "Riesenrad # Die Höhe einer Gondel folgt einer Sinuskurve",
     "Verkehrsschild mit Steigung # 12 % bedeutet: Der Tangens ist 0,12",
     "Höhenwinkel # Unter diesem Winkel sieht man eine Turmspitze"
