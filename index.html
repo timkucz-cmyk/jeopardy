@@ -11684,6 +11684,120 @@ KATALOGE.push({ id:"ph7_optik",
 ]});
 /* ENDE PAKET ph7_optik */
 
+/* PAKET JEOPARDY ph7_waerme */
+/* Zeichenhilfen Waerme, Angaben in Bildpunkten */
+function ph7WaSvg(w, h, c){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h +
+    '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' + c + '</svg></div>';
+}
+function ph7WaT(x, y, t, anker){ return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anker || "middle") + '" style="fill:var(--fg-1); font-weight:600">' + t + '</text>'; }
+function ph7WaW(d, farbe, dicke){ return '<path d="' + d + '" style="stroke:var(' + (farbe || "--fg-1") + '); stroke-width:' + (dicke || 2.5) + '; fill:none; stroke-linecap:round; stroke-linejoin:round"/>'; }
+/* liegendes Thermometer von a bis e, Zahlen alle 10 Grad, Teilstrich alle d Grad, Anzeige w */
+function ph7WaTherm(a, e, d, w){
+  function X(t){ return +(75 + (t - a)*370/(e - a)).toFixed(1); }
+  var s = '<rect x="30" y="34" width="435" height="22" rx="11" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2.5"/>', t, m = "", z = "";
+  s += '<path d="M42 45H' + X(w) + '" style="stroke:var(--mathe); stroke-width:8; fill:none"/><circle cx="38" cy="45" r="19" style="fill:var(--mathe); stroke:var(--fg-1); stroke-width:2.5"/>';
+  for(t = a; t <= e + 1e-9; t += d){
+    var gross = Math.abs(t/10 - Math.round(t/10)) < 1e-6;
+    m += "M" + X(t) + " 60v" + (gross ? 16 : 9);
+    if(gross) z += ph7WaT(X(t), 98, t < 0 ? "−" + (-t) : t);
+  }
+  return ph7WaSvg(480, 110, s + ph7WaW(m, "--fg-1", 2) + z + ph7WaT(455, 22, "°C"));
+}
+/* Teilchen als Kreise */
+function ph7WaK(p, r){ return p.map(function(q){ return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + r + '" style="fill:var(--mathe-line); stroke:var(--fg-1); stroke-width:1.6"/>'; }).join(""); }
+function ph7WaR(x, y, b, h){ return '<rect x="' + x + '" y="' + y + '" width="' + b + '" height="' + h + '" style="fill:none; stroke:var(--fg-3); stroke-width:2"/>'; }
+/* Gitter n mal m, Mitte (x|y), Abstand a, Radius r */
+function ph7WaGit(x, y, n, m, a, r){
+  var p = [], i, j;
+  for(i = 0; i < n; i++) for(j = 0; j < m; j++) p.push([+(x + (i - (n - 1)/2)*a).toFixed(1), +(y + (j - (m - 1)/2)*a).toFixed(1)]);
+  return ph7WaK(p, r);
+}
+/* Kakao: Raum 20 Grad, Abstand zur Raumtemperatur halbiert sich alle 10 min */
+function ph7WaKalt(t0, halb, bis){
+  var p = [], t;
+  for(t = 0; t <= bis; t++) p.push([t, 20 + (t0 - 20)*Math.pow(0.5, t/halb)]);
+  return p;
+}
+KATALOGE.push({ id:"ph7_waerme",
+  titel:"Physik — Wärme und Teilchen", fach:"Physik", stufe:"7", inhalt:"Wärme und Teilchen",
+  unter:"Klasse 7, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen. Versuche mit heißem Wasser, Dampf oder Brenner nur mit Lehrkraft!", bezug:"Fachcurriculum 7",
+  kategorien:[
+  jK("Temperatur und Skalen", [
+    ["I", "Rechne um", "Fachwissen", 1, "Celsius und Kelvin", "0 °C sind 273 K.<br><br>**Rechne** 25 °C in Kelvin und 250 K in Grad Celsius **um**.",
+      ["$25 + 273 = 298$, also **298 K**", "$250 - 273 = -23$, also **−23 °C**"]],
+    ["I–II", "Ordne", "Fachwissen", 2, "Temperaturen vergleichen", "0 °C sind 273 K.<br><br>**Ordne** die Temperaturen von kalt nach warm: 300 K, 30 °C, −10 °C, 260 K",
+      ["Alles in Grad Celsius: $300 - 273 = 27$ und $260 - 273 = -13$", "Also 27 °C, 30 °C, −10 °C und −13 °C", "Reihenfolge: **260 K, −10 °C, 300 K, 30 °C**"]],
+    ["II", "Erkläre", "Fachwissen", 3, "Fehler beim Unterschied", "Nachts sind es −8 °C, mittags 5 °C. Dario rechnet: „Der Unterschied ist 13 °C. Das sind $13 + 273 = 286$, also 286 K.“<br><br>**Erkläre** seinen Fehler und **gib** den Unterschied in Kelvin **an**.",
+      ["Der Unterschied stimmt: Von −8 °C bis 5 °C sind es 13 Grad.", "**Fehler:** 273 addiert man nur bei einer Temperatur, nicht bei einem Unterschied.", "Die Schritte beider Skalen sind gleich groß: Der Unterschied beträgt **13 K**.", "Kontrolle: $278 [K] - 265 [K] = 13 [K]$"]],
+    ["II–III", "Widerlege", "Erkenntnisgewinnung", 4, "Doppelt so warm?", "Lea sagt: „Gestern waren es 10 °C, heute 20 °C. Es ist doppelt so warm.“<br><br>**Widerlege** das mit der Kelvin-Skala. **Bestimme**, wie viel Grad Celsius das Doppelte der Kelvin-Temperatur von gestern sind. 0 °C sind 273 K.",
+      ["In Kelvin: 10 °C sind 283 K, 20 °C sind 293 K. Das ist nur **wenig mehr**, nicht das Doppelte.", "0 °C ist nicht der tiefste Wert, sondern nur festgelegt (schmelzendes Eis). Erst die Kelvin-Skala beginnt beim absoluten Nullpunkt.", "Doppelt: $2·283 [K] = 566 [K]$", "$566 - 273 = 293$, also **293 °C**. So heiß wird kein normaler Backofen."]],
+    ["III", "Beurteile", "Bewertung", 5, "Schlagzeile prüfen", "Schlagzeile: „Rekord im Labor: Gas auf −280 °C gekühlt!“<br><br>**Beurteile** die Meldung. **Erkläre** mit der Bewegung der Teilchen, warum es eine tiefste Temperatur gibt und warum die Kelvin-Skala keine negativen Werte hat.",
+      ["Die Meldung ist **falsch**. Kälter als etwa −273 °C (absoluter Nullpunkt) geht es nicht.", "Je kälter ein Stoff ist, desto **langsamer** bewegen sich seine Teilchen im Mittel.", "Am absoluten Nullpunkt ist ihre Bewegung so klein wie möglich. Weniger geht nicht.", "Die Kelvin-Skala beginnt genau dort mit 0 K. Darunter gibt es keine Temperatur, also auch keine negativen Werte."]]
+  ]),
+  jK("Thermometer und Diagramme", [
+    ["I", "Lies ab", "Kommunikation", 1, "Thermometer ablesen", "**Lies** die Temperatur **ab**. **Gib an**, wie viel Grad zwischen zwei Strichen liegen.",
+      ["Zwischen 0 °C und 10 °C liegen 5 Abschnitte: Ein Abschnitt sind **2 °C**.", "Die Anzeige steht 3 Striche unter 0 °C: **−6 °C**"],
+      ph7WaTherm(-20, 30, 2, -6)],
+    ["I–II", "Erkläre", "Fachwissen", 2, "So arbeitet ein Thermometer", "Ein Flüssigkeitsthermometer kommt in warmes Wasser.<br><br>**Erkläre**, warum die Flüssigkeit steigt und warum das Rohr sehr dünn ist.",
+      ["Die Flüssigkeit wird wärmer und **dehnt sich aus**. Sie braucht mehr Platz und steigt im Rohr.", "Sie dehnt sich nur wenig aus. Im **dünnen** Rohr wird daraus trotzdem ein gut sichtbarer Anstieg."]],
+    ["II", "Beschreibe", "Kommunikation", 3, "Kakao kühlt ab", "Heißer Kakao steht in der Küche.<br><br>**Beschreibe** den Temperaturverlauf. **Lies** die Temperatur nach 10 min **ab** und **gib an**, wie warm es in der Küche ungefähr ist.",
+      ["Am Anfang sinkt die Temperatur **schnell**, dann immer **langsamer**.", "Nach 10 min: **50 °C**", "Die Kurve nähert sich 20 °C. So warm ist es in der **Küche**.", "Kälter als die Küche wird der Kakao von allein nicht."],
+      kDia({xmax:60, ymax:100, gx:10, gy:20, xname:"Zeit in min", yname:"Temperatur in °C", linien:[{p:ph7WaKalt(80, 10, 55)}]})],
+    ["II–III", "Bestimme", "Erkenntnisgewinnung", 4, "Thermometer eichen", "Ein Thermometer hat keine Skala. In Eiswasser steht die Flüssigkeit 3 cm hoch, in siedendem Wasser 23 cm.<br><br>**Beschreibe**, wie du eine Celsius-Skala bekommst. **Bestimme** die Temperatur bei 11 cm.",
+      ["Bei 3 cm markierst du **0 °C**, bei 23 cm **100 °C**.", "Den Abstand dazwischen teilst du in 100 gleiche Teile.", "20 cm gehören zu 100 °C, also 1 cm zu 5 °C.", "11 cm liegen 8 cm über der Marke 0 °C: $8·5 = 40$, also **40 °C**", "Siedendes Wasser ist gefährlich heiß: nur mit Lehrkraft!"]],
+    ["III", "Untersuche", "Erkenntnisgewinnung", 5, "Messprotokoll prüfen", "Wasser wird gleichmäßig erhitzt. Messwerte in °C, jede Minute einer:<br>20, 35, 50, 56, 80, 95, 100, 100, 100.<br><br>**Untersuche**, welcher Wert falsch ist. Jill meint: „Am Ende war das Thermometer kaputt.“ **Beurteile** das. **Sage voraus**, was bei doppelt so viel Wasser anders wäre.",
+      ["Die Temperatur steigt um 15 °C je Minute. Nach 50 °C muss **65 °C** kommen: 56 ist ein **Zahlendreher**.", "Jill hat **nicht recht**: Bei 100 °C siedet das Wasser. Die Temperatur bleibt dann gleich.", "Die zugeführte Energie wird zum Verdampfen gebraucht.", "Doppelt so viel Wasser: Die Temperatur steigt **langsamer**, das Wasser siedet aber auch bei 100 °C."]]
+  ]),
+  jK("Fest, flüssig, gasförmig", [
+    ["I", "Nenne", "Fachwissen", 1, "Übergänge", "**Nenne** die Fachwörter für diese Übergänge:<br>a) fest zu flüssig<br>b) flüssig zu fest<br>c) flüssig zu gasförmig<br>d) gasförmig zu flüssig",
+      ["a) **Schmelzen**", "b) **Erstarren** (bei Wasser: Gefrieren)", "c) **Verdampfen** (Sieden oder Verdunsten)", "d) **Kondensieren**"]],
+    ["I–II", "Gib an", "Fachwissen", 2, "Zustand bestimmen", "Quecksilber schmilzt bei −39 °C und siedet bei 357 °C.<br><br>**Gib** seinen Aggregatzustand bei −50 °C, bei 20 °C und bei 400 °C **an**. **Begründe** jeweils kurz.",
+      ["−50 °C: **fest**, kälter als die Schmelztemperatur", "20 °C: **flüssig**, zwischen Schmelz- und Siedetemperatur", "400 °C: **gasförmig**, heißer als die Siedetemperatur", "Flüssiges Quecksilber gibt giftigen Dampf ab, nie damit spielen!"]],
+    ["II", "Beschreibe", "Kommunikation", 3, "Stearinsäure kühlt ab", "Geschmolzene Stearinsäure (ein Stoff in Kerzen) kühlt ab.<br><br>**Beschreibe**, was in den drei Abschnitten der Kurve geschieht. **Gib** die Erstarrungstemperatur und die Schmelztemperatur **an**.",
+      ["**0 bis 4 min:** Der Stoff ist flüssig und wird kälter.", "**4 bis 12 min:** Er **erstarrt**. Die Temperatur bleibt gleich, flüssiger und fester Stoff liegen nebeneinander vor.", "**ab 12 min:** Er ist ganz fest und kühlt weiter ab.", "Erstarrungstemperatur: etwa **70 °C**. Die Schmelztemperatur ist genauso groß."],
+      kDia({xmax:20, ymax:100, gx:2, gy:10, xname:"Zeit in min", yname:"Temperatur in °C", linien:[{p:[[0, 90], [4, 70], [12, 70], [18, 50]]}]})],
+    ["II–III", "Widerlege", "Erkenntnisgewinnung", 4, "Nasse Flasche", "Eine Glasflasche mit Wasser kommt aus dem Kühlschrank. Bald ist sie außen nass. Nele meint: „Das Wasser ist durch das Glas gesickert.“<br><br>**Erkläre**, woher das Wasser kommt. **Plane** einen Versuch, der Nele widerlegt.",
+      ["In der Luft ist unsichtbarer **Wasserdampf**.", "An der kalten Flasche kühlt er ab und **kondensiert** zu Tropfen.", "**Versuch**, zum Beispiel: eine leere, verschlossene Flasche kühlen. Sie wird außen auch nass.", "Oder: das Wasser in der Flasche färben. Die Tropfen außen bleiben farblos.", "Oder: vorher und nachher wiegen. Käme das Wasser von innen, bliebe die Flasche gleich schwer. Sie wird aber schwerer."]],
+    ["III", "Beurteile", "Bewertung", 5, "Kochen auf dem Berg", "Wasser siedet auf der Zugspitze schon bei etwa 90 °C, am Meer bei 100 °C, im Schnellkochtopf erst bei etwa 117 °C.<br><br>**Begründe**, wo Kartoffeln am schnellsten gar werden und wo am langsamsten. Alma auf der Zugspitze: „Dann drehe ich den Herd voll auf.“ **Beurteile** das.",
+      ["Je heißer das Wasser ist, desto schneller werden Kartoffeln gar.", "Am schnellsten: **Schnellkochtopf** (117 °C). Am langsamsten: offener Topf auf der **Zugspitze** (90 °C). Dazwischen: offener Topf am Meer (100 °C)", "Siedendes Wasser wird **nicht heißer**, auch wenn der Herd voll aufgedreht ist. Es verdampft nur schneller.", "Almas Idee spart beim Garen also **keine Zeit**, kostet aber mehr Energie. Besser: Deckel drauf und kleine Stufe, oder ein Schnellkochtopf."]]
+  ]),
+  jK("Modell der Teilchen", [
+    ["I", "Ordne", "Fachwissen", 1, "Drei Bilder", "Die Bilder zeigen denselben Stoff im Teilchenmodell.<br><br>**Ordne** ihnen fest, flüssig und gasförmig zu.",
+      ["**A: flüssig.** Die Teilchen liegen dicht, aber ungeordnet.", "**B: gasförmig.** Die Teilchen sind weit voneinander entfernt.", "**C: fest.** Die Teilchen sitzen dicht und geordnet auf Plätzen."],
+      ph7WaSvg(480, 185, [0, 1, 2].map(function(i){ return ph7WaR(15 + 157*i, 10, 136, 136) + ph7WaT(83 + 157*i, 174, "ABC".charAt(i)); }).join("") +
+        ph7WaK([[28, 133], [51, 135], [74, 132], [97, 135], [120, 133], [139, 121], [39, 113], [63, 113], [86, 112], [109, 114], [28, 94], [52, 93], [76, 92], [99, 94], [122, 98], [40, 74], [66, 73]], 10.5) +
+        ph7WaK([[196, 32], [268, 52], [226, 88], [288, 116], [198, 128]], 10.5) +
+        ph7WaK([0, 1, 2, 3, 4, 5].reduce(function(a, x){ return a.concat([0, 1, 2].map(function(y){ return [342 + 22*x, 134 - 22*y]; })); }, []), 10.5))],
+    ["I–II", "Erkläre", "Fachwissen", 2, "Duft im Zimmer", "In einer Zimmerecke wird eine Parfümflasche geöffnet. Fenster und Türen sind zu. Nach einiger Zeit riecht man das Parfüm überall.<br><br>**Erkläre** das mit dem Teilchenmodell.",
+      ["Teilchen des Parfüms gehen in die Luft über, es verdunstet.", "Alle Teilchen **bewegen sich ständig**, auch die der Luft.", "Sie stoßen zusammen und **mischen sich** von allein, bis der Duft überall ist (Diffusion)."]],
+    ["II", "Korrigiere", "Kommunikation", 3, "Weiche Teilchen?", "Tom schreibt: „Beim Erwärmen werden die Eisteilchen größer und weich. Bei 0 °C schmelzen sie und sind dann flüssig.“<br><br>**Korrigiere** seinen Text.",
+      ["Die Teilchen selbst werden **weder größer noch weich** und schmelzen nicht. Sie bleiben, wie sie sind.", "Beim Erwärmen **schwingen** sie im Eis immer stärker um ihre Plätze.", "Bei 0 °C verlassen sie ihre festen Plätze und können sich gegeneinander **verschieben**.", "Flüssig ist nur der **ganze Stoff**, nicht ein einzelnes Teilchen."]],
+    ["II–III", "Erkläre", "Erkenntnisgewinnung", 4, "Kugel und Ring", "Eine Eisenkugel passt kalt gerade durch einen Eisenring. Die Lehrkraft erhitzt nur die Kugel: Sie bleibt stecken.<br><br>**Erkläre** das mit Teilchen. **Sage voraus**, was geschieht, wenn auch der Ring genauso heiß gemacht wird.",
+      ["Die Teilchen der heißen Kugel schwingen stärker und brauchen **mehr Platz**. Ihre Abstände werden größer.", "Die Teilchen selbst bleiben gleich groß und es werden nicht mehr. Die **Kugel** dehnt sich aus.", "Auch der Ring dehnt sich aus, dabei wird sein **Loch größer**.", "Die Kugel **passt wieder** hindurch. Achtung: Heißes Eisen sieht aus wie kaltes, nicht anfassen!"]],
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Verschwundenes Wasser?", "50 ml Wasser und 50 ml Alkohol ergeben zusammen nur etwa 97 ml. Rana meint: „3 ml Teilchen sind verschwunden.“<br><br>**Beurteile** das. **Erkläre** den Versuch, indem du ihn mit Erbsen und Senfkörnern vergleichst. **Nenne** eine Messung, die Rana überzeugt.",
+      ["Rana hat **nicht recht**: Alle Teilchen sind noch da.", "**Vergleich:** Schüttet man Erbsen und Senfkörner zusammen, rutschen die kleinen Körner in die Lücken zwischen den großen.", "Wasser und Alkohol haben **verschieden große Teilchen**. Gemischt liegen sie dichter beieinander als vorher.", "**Messung:** vorher und nachher wiegen. Die Masse bleibt gleich.", "Zwischen den Teilchen ist nichts, auch keine Luft.", "Sicherheit: Alkohol ist brennbar. Keine offene Flamme, nicht trinken."]]
+  ]),
+  jK("Wärme unterwegs", [
+    ["I", "Ordne", "Fachwissen", 1, "Drei Arten", "**Ordne** zu: Wärmeleitung, Wärmeströmung oder Wärmestrahlung?<br>a) Warme Luft steigt über der Heizung auf.<br>b) Die Sonne wärmt dein Gesicht.<br>c) Ein Löffel im heißen Tee wird am Griff warm.",
+      ["a) **Wärmeströmung** (Konvektion): Warme Luft bewegt sich und nimmt die Wärme mit.", "b) **Wärmestrahlung:** Sie braucht keinen Stoff.", "c) **Wärmeleitung:** Die Wärme wandert durch den Löffel, der Stoff bleibt an seinem Platz."]],
+    ["I–II", "Begründe", "Fachwissen", 2, "Topf und Griff", "Ein Kochtopf hat einen Boden aus Metall und Griffe aus Kunststoff.<br><br>**Begründe** beide Materialien mit der Wärmeleitung.",
+      ["**Metall** leitet Wärme gut: Sie kommt schnell vom Herd zum Essen.", "**Kunststoff** leitet Wärme schlecht: Die Griffe bleiben kühler, du verbrennst dich nicht so leicht."]],
+    ["II", "Korrigiere", "Kommunikation", 3, "Kommt Kälte herein?", "Im Winter ist es drinnen 20 °C warm. Opa ruft: „Fenster zu, die Kälte kommt herein!“<br><br>**Korrigiere** den Satz physikalisch. **Erkläre**, warum das Zimmer auch bei geschlossenem Fenster langsam auskühlt, wenn die Heizung aus ist.",
+      ["„Kälte“ ist kein Stoff, der strömt. **Kalte Luft** strömt herein, **warme Luft** strömt hinaus.", "Mit der warmen Luft verlässt Wärme das Zimmer.", "Wärme geht von selbst immer vom **Warmen zum Kalten**.", "Bei geschlossenem Fenster geht sie durch Scheiben und Wände nach draußen, vor allem durch Wärmeleitung."]],
+    ["II–III", "Beurteile", "Erkenntnisgewinnung", 4, "Eis im Schal", "Zwei gleiche Eiswürfel liegen im warmen Zimmer. Einer ist dick in einen Wollschal gewickelt. Alina: „Der im Schal schmilzt schneller, denn ein Schal wärmt.“<br><br>**Beurteile** das und **erkläre**, warum dich ein Schal trotzdem warm hält.",
+      ["Alina hat **nicht recht:** Der Würfel im Schal schmilzt **langsamer**.", "Der Schal erzeugt keine Wärme. In der Wolle ist viel **Luft**, sie leitet Wärme schlecht.", "Beim Eis bremst er die Wärme, die aus dem Zimmer **zum Eis** geht.", "Bei dir bremst er die Wärme, die von deinem Körper **nach außen** geht. Diese Wärme erzeugt dein Körper selbst."]],
+    ["III", "Beurteile", "Bewertung", 5, "Thermoskanne", "Das Bild zeigt eine Thermoskanne im Schnitt.<br><br>**Erkläre** bei 1, 2 und 3, welche Arten von Wärmetransport das Bauteil verringert. **Beurteile:** „Für kalten Eistee taugt die Kanne nicht, sie hält nur warm.“",
+      ["**1 Deckel:** Er verhindert Wärmeströmung. Warme Luft und Wasserdampf können nicht entweichen. Als Kunststoff leitet er Wärme auch schlecht.", "**2 luftleerer Raum:** Ohne Stoff gibt es dort weder Wärmeleitung noch Wärmeströmung.", "**3 verspiegelte Wände:** Sie werfen Wärmestrahlung zurück.", "Die Aussage ist **falsch**. Die Kanne bremst die Wärme in beide Richtungen: Bei Eistee kommt weniger Wärme von außen hinein, er bleibt lange kalt."],
+      ph7WaSvg(480, 250, '<path d="M120 60V205Q120 235 150 235H210Q240 235 240 205V60H222V200Q222 217 205 217H155Q138 217 138 200V60Z" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:4"/>' +
+        '<path d="M140 90H220V200Q220 215 205 215H155Q140 215 140 200Z" style="fill:var(--mathe-soft)"/>' + '<path d="M116 24H244V56H219V72H141V56H116Z" style="fill:var(--line-2); stroke:var(--fg-1); stroke-width:2.5; stroke-linejoin:round"/>' +
+        ph7WaT(180, 158, "Tee") + ph7WaW("M250 40H285M231 110H285M242 175H285", "--fg-2", 1.8) + '<circle cx="231" cy="110" r="3.5" style="fill:var(--fg-1)"/><circle cx="240" cy="175" r="3.5" style="fill:var(--fg-1)"/>' +
+        ph7WaT(292, 47, "1 Deckel", "start") + ph7WaT(292, 117, "2 luftleerer Raum", "start") + ph7WaT(292, 175, "3 Wände, innen", "start") + ph7WaT(308, 198, "verspiegelt", "start"))]
+  ])
+]});
+/* ENDE PAKET ph7_waerme */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -24341,6 +24455,56 @@ Q_SAETZE.push({ fach:"Physik", stufe:"7", titel:"Licht und Schatten",
   ])
 });
 /* ENDE PAKET ph7_optik */
+
+/* PAKET QUIZ ph7_waerme */
+Q_SAETZE.push({ fach:"Physik", stufe:"7", titel:"Wärme und Teilchen",
+  unter:"Klasse 7, Training: Temperatur in Celsius und Kelvin, Thermometer, Temperaturverläufe, Aggregatzustände, Sieden und Verdunsten, Teilchenmodell, Wärmetransport.",
+  sekunden:40, bereiche:["Celsius und Kelvin", "Thermometer", "Temperaturverläufe", "Aggregatzustände", "Sieden und Verdunsten", "Teilchenmodell", "Wärmetransport"],
+  fragen:jQ([
+    [0, "0 °C sind 273 K. Wie viel Kelvin sind 17 °C?", ["290 K", "256 K", "273 K", "17 K"], "Von Celsius zu Kelvin addiert man 273: $17 + 273 = 290$"],
+    [0, "Was ist die tiefste mögliche Temperatur?", ["etwa −273 °C", "etwa −100 °C", "genau 0 °C", "Es gibt keine tiefste."], "Das ist der absolute Nullpunkt, also 0 K."],
+    [0, "Nachts sind es −4 °C, mittags 9 °C. Wie groß ist der Temperaturunterschied?", ["13 K", "5 K", "286 K", "260 K"], "Von −4 °C bis 0 °C sind es 4 Grad, dann noch 9. Ein Unterschied von 13 °C ist auch einer von 13 K."],
+    [0, "0 °C sind 273 K. Welche Temperatur ist am höchsten?", ["10 °C", "280 K", "273 K", "5 °C"], "10 °C sind 283 K. 280 K sind nur 7 °C."],
+
+    [1, "Warum steigt die Flüssigkeit im Thermometer, wenn es wärmer wird?", ["Sie dehnt sich beim Erwärmen aus.", "Sie wird leichter und schwimmt nach oben.", "Das Glasrohr wird beim Erwärmen enger.", "Neue Teilchen kommen in das Rohr."], "Die Teilchen brauchen mehr Platz. Ihre Zahl und ihre Größe ändern sich nicht."],
+    [1, "Welche Temperatur zeigt das Thermometer?", ["34 °C", "32 °C", "36 °C", "30,2 °C"], "Zwischen 30 °C und 40 °C liegen 5 Abschnitte, jeder steht für 2 °C. Die Anzeige steht beim zweiten Strich nach 30.", ph7WaTherm(0, 50, 2, 34)],
+    [1, "Mit welchen zwei Festpunkten wird die Celsius-Skala festgelegt?", ["schmelzendes Eis, siedendes Wasser", "gefrorenes Salzwasser, Körpertemperatur", "absoluter Nullpunkt, siedendes Wasser", "kältester Tag, heißester Tag des Jahres"], "Sie heißen 0 °C und 100 °C. Dazwischen liegen 100 gleiche Teile."],
+    [1, "Wie misst du die Temperatur von warmem Wasser richtig?", ["eintauchen, warten, im Wasser ablesen", "eintauchen, sofort im Wasser ablesen", "eintauchen, herausnehmen, dann ablesen", "über das Wasser halten und ablesen"], "Das Thermometer muss erst so warm werden wie das Wasser. An der Luft kühlt es gleich wieder ab."],
+
+    [2, "Was bedeutet ein waagerechter Abschnitt im Diagramm aus Zeit und Temperatur?", ["Die Temperatur bleibt gleich.", "Die Temperatur steigt gleichmäßig.", "Die Zeit bleibt stehen.", "Die Temperatur ist null."], "Zu jeder Zeit in diesem Abschnitt gehört dieselbe Temperatur."],
+    [2, "Welcher Becher hält den Tee besser warm?", ["Becher B", "Becher A", "beide gleich gut", "Das zeigt das Diagramm nicht."], "Beide Becher stehen im selben Raum. In B sinkt die Temperatur langsamer. Nach 20 min ist der Tee dort noch viel wärmer.",
+      kDia({xmax:60, ymax:100, gx:10, gy:20, xname:"Zeit in min", yname:"Temperatur in °C", linien:[{p:ph7WaKalt(80, 10, 50), name:"A", at:[51.5, 18]}, {p:ph7WaKalt(80, 40, 50), name:"B", at:[51.5, 43]}]})],
+    [2, "Tee mit 90 °C steht viele Stunden in einem Zimmer mit 22 °C. Wie warm ist er dann?", ["22 °C", "0 °C", "etwa 45 °C", "etwa 15 °C"], "Er kühlt ab, bis er so warm ist wie das Zimmer. Kälter wird er von allein nicht."],
+    [2, "Wasser hat 20 °C und wird jede Minute um 12 °C wärmer. Wie warm ist es nach 4 min?", ["68 °C", "48 °C", "32 °C", "80 °C"], "$20 + 4·12 = 68$"],
+
+    [3, "Wie heißt der Übergang von gasförmig zu flüssig?", ["Kondensieren", "Verdunsten", "Erstarren", "Sublimieren"], "Beispiel: Wasserdampf wird am kalten Spiegel im Bad zu Tropfen."],
+    [3, "In einem Glas schwimmt Eis in Wasser, gut umgerührt. Es wird langsam erwärmt. Welche Temperatur misst du, solange noch Eis da ist?", ["0 °C", "−10 °C", "10 °C", "Sie steigt immer weiter."], "Die zugeführte Energie wird zum Schmelzen gebraucht. Erst danach steigt die Temperatur."],
+    [3, "Sauerstoff schmilzt bei −219 °C und siedet bei −183 °C. Wie ist er bei −200 °C?", ["flüssig", "fest", "gasförmig", "Das gibt es nicht."], "−200 °C liegt zwischen Schmelz- und Siedetemperatur."],
+    [3, "Zinn schmilzt bei 232 °C. Bei welcher Temperatur erstarrt flüssiges Zinn?", ["bei 232 °C", "bei 0 °C", "bei 20 °C", "bei −232 °C"], "Schmelz- und Erstarrungstemperatur eines Stoffs sind gleich."],
+    [3, "Warum kann eine volle Glasflasche mit Wasser im Gefrierfach platzen?", ["Wasser dehnt sich beim Gefrieren aus.", "Glas dehnt sich in der Kälte stark aus.", "Die Wasserteilchen werden größer.", "Das Eis drückt Kälte durch das Glas."], "Eis braucht mehr Platz als das Wasser, aus dem es entsteht. Die meisten anderen Stoffe ziehen sich beim Erstarren zusammen."],
+
+    [4, "Nudelwasser kocht im offenen Topf. Der Herd wird höher gestellt. Was passiert?", ["Es verdampft schneller Wasser.", "Das Wasser wird heißer als vorher.", "Die Siedetemperatur sinkt.", "Es ändert sich gar nichts."], "Beim Sieden bleibt die Temperatur bei etwa 100 °C. Mehr Energie lässt mehr Wasser verdampfen."],
+    [4, "Was ist in den großen Blasen, wenn Wasser kräftig kocht?", ["Wasserdampf", "Luft", "nichts", "heiße Wassertröpfchen"], "Im Inneren wird flüssiges Wasser gasförmig. Der Dampf steigt als Blase auf."],
+    [4, "Eine Pfütze trocknet bei 15 °C. Was ist passiert?", ["Das Wasser ist verdunstet.", "Das Wasser hat gesiedet.", "Die Wasserteilchen haben sich aufgelöst.", "Das Wasser wurde zu Sauerstoff."], "Die schnellsten Teilchen verlassen die Oberfläche, auch weit unter 100 °C. Sie sind danach in der Luft."],
+    [4, "Über heißem Wasser siehst du weißen Nebel. Woraus besteht er?", ["aus winzigen Wassertröpfchen", "aus unsichtbarem Wasserdampf", "aus heißer weißer Luft", "aus kaltem Rauch"], "Wasserdampf ist unsichtbar. An der kühleren Luft kondensiert er zu Tröpfchen. Vorsicht, man kann sich daran verbrühen."],
+
+    [5, "Wie bewegen sich die Teilchen in einem festen Körper?", ["Sie schwingen um feste Plätze.", "Sie bewegen sich gar nicht.", "Sie gleiten aneinander vorbei.", "Sie fliegen frei durcheinander."], "Auch in einem festen Körper stehen die Teilchen nicht still."],
+    [5, "Links siehst du einen kalten festen Körper. Welches Bild zeigt ihn nach dem Erwärmen (übertrieben gezeichnet)?", ["Bild A", "Bild B", "Bild C", "Bild D"], "Die Teilchen schwingen stärker, ihre Abstände wachsen. Größe und Anzahl der Teilchen bleiben gleich.",
+      ph7WaSvg(480, 135, ph7WaGit(48, 52, 3, 3, 22, 10) + ph7WaW("M96 8V125", "--fg-3", 1.6) + ph7WaGit(144, 52, 3, 3, 28, 13) + ph7WaGit(240, 52, 4, 4, 22, 10) + ph7WaGit(336, 52, 3, 3, 28, 10) + ph7WaGit(432, 52, 3, 3, 22, 7) +
+        ph7WaT(48, 126, "kalt") + ph7WaT(144, 126, "A") + ph7WaT(240, 126, "B") + ph7WaT(336, 126, "C") + ph7WaT(432, 126, "D")), {fest:1, r:2}],
+    [5, "Was ist im Teilchenmodell zwischen den Teilchen der Luft?", ["nichts", "noch mehr Luft", "Staub", "Wärme"], "Luft besteht selbst aus den Teilchen. Dazwischen ist leerer Raum."],
+    [5, "In welchem Glas verteilt sich ein Tropfen Tinte ohne Umrühren am schnellsten?", ["im heißen Wasser", "im lauwarmen Wasser", "im eiskalten Wasser", "in allen gleich schnell"], "Je wärmer das Wasser ist, desto schneller bewegen sich die Teilchen."],
+    [5, "Was stimmt für ein einzelnes Wasserteilchen?", ["Es ist weder fest noch flüssig.", "Es ist flüssig und nass.", "Es schmilzt bei genau 0 °C.", "Es wird beim Erwärmen größer."], "Fest, flüssig oder gasförmig ist nur ein Stoff aus sehr vielen Teilchen."],
+    [5, "Warum lässt sich Luft in einer verschlossenen Spritze zusammendrücken?", ["Zwischen den Teilchen ist viel Platz.", "Die Teilchen selbst werden kleiner.", "Einige Teilchen verschwinden dabei.", "Die Teilchen sind weich wie Gummi."], "Beim Drücken werden nur die Abstände kleiner. Bei Wasser klappt das kaum, die Teilchen liegen schon dicht."],
+
+    [6, "Wie kommt Wärme von der Sonne zur Erde?", ["durch Wärmestrahlung", "durch Wärmeleitung", "durch Wärmeströmung", "durch warme Luft"], "Der Weltraum ist fast leer. Nur Wärmestrahlung braucht keinen Stoff."],
+    [6, "Du hältst einen Eiswürfel in der Hand. Was passiert?", ["Wärme geht von der Hand zum Eis.", "Kälte geht vom Eis in die Hand.", "Wärme geht vom Eis in die Hand.", "Kälte und Wärme tauschen die Plätze."], "Wärme geht von selbst immer vom Warmen zum Kalten. „Kälte“ ist kein Stoff, der wandert."],
+    [6, "Eine Bank aus Metall und eine aus Holz stehen lange im Schatten bei 8 °C. Warum fühlt sich das Metall kälter an?", ["Metall leitet die Wärme schneller weg.", "Metall hat eine tiefere Temperatur.", "Metall gibt mehr Kälte ab.", "Holz erzeugt selbst etwas Wärme."], "Beide Bänke haben 8 °C. Deine Haut spürt, wie schnell sie Wärme verliert."],
+    [6, "Warum hält eine Daunenjacke warm?", ["Die Luft darin leitet Wärme schlecht.", "Die Daunen erzeugen selbst Wärme.", "Die Daunen leiten Wärme besonders gut.", "Der Stoff lässt keine Kälte hinein."], "Die Wärme erzeugt dein Körper. Die Jacke bremst nur, dass sie nach außen geht."],
+    [6, "Vier Löffel stehen in heißem Tee. Bei welchem wird der Griff zuerst heiß?", ["Löffel aus Silber", "Löffel aus Holz", "Löffel aus Kunststoff", "Löffel aus Porzellan"], "Metalle leiten Wärme gut, Silber sogar besonders gut."]
+  ])
+});
+/* ENDE PAKET ph7_waerme */
 
 /* == ENDE QUIZ-PAKETE == */
 
