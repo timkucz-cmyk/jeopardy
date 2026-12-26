@@ -12660,6 +12660,143 @@ KATALOGE.push({ id:"ph9_radio",
 ]});
 /* ENDE PAKET ph9_radio */
 
+/* PAKET JEOPARDY ma9_kreis */
+/* Zeichenhilfen: Weg (art: 0 sichtbar, 1 verdeckt, 2 betont, 3 Masslinie, 4 gefaerbte Flaeche mit Rand), Text */
+function ma9kSvg(w, h, inhalt){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:20px">' + inhalt + '</svg></div>';
+}
+function ma9kW(d, art){
+  return '<path d="' + d + '" style="stroke-linecap:round; stroke-linejoin:round; ' + ['fill:none; stroke:var(--fg-1); stroke-width:2.5', 'fill:none; stroke:var(--fg-2); stroke-width:2; stroke-dasharray:7 6', 'fill:none; stroke:var(--mathe); stroke-width:4',
+    'fill:none; stroke:var(--fg-2); stroke-width:1.5', 'fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5; fill-rule:evenodd'][art || 0] + '"/>';
+}
+function ma9kT(x, y, t, anker){
+  return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anker || "middle") + '" style="fill:var(--fg-1); paint-order:stroke; stroke:var(--surface-page); stroke-width:5px; stroke-linejoin:round">' + t.replace(/\*.\*/g, function(b){ return '<tspan style="font-style:italic">' + b.charAt(1) + '</tspan>'; }) + '</text>';
+}
+/* Masslinien mit Querstrichen: waagerecht (Text darunter), senkrecht (Text rechts) */
+function ma9kMw(x1, x2, y, t){
+  return ma9kW("M" + x1 + " " + y + "H" + x2 + "M" + x1 + " " + (y - 6) + "v12M" + x2 + " " + (y - 6) + "v12", 3) + ma9kT((x1 + x2)/2, y + 24, t);
+}
+function ma9kMs(x, y1, y2, t){
+  return ma9kW("M" + x + " " + y1 + "V" + y2 + "M" + (x - 6) + " " + y1 + "h12M" + (x - 6) + " " + y2 + "h12", 3) + ma9kT(x + 11, (y1 + y2)/2 + 7, t, "start");
+}
+function ma9kPkt(x, y){ return '<circle cx="' + x + '" cy="' + y + '" r="4" style="fill:var(--fg-1)"/>'; }
+/* Kreisausschnitt mit Winkel w in Grad, unterer Radius waagerecht */
+function ma9kAus(w, tr){
+  var r = 150, x = 215, y = 164, b = w*Math.PI/180, m = b/2;
+  return ma9kSvg(430, 198, ma9kW("M" + x + " " + y + "H" + (x + r) + "A" + r + " " + r + " 0 0 0 " + (x + r*Math.cos(b)).toFixed(1) + " " + (y - r*Math.sin(b)).toFixed(1) + "Z", 4) +
+    ma9kW("M" + (x + 34) + " " + y + "A34 34 0 0 0 " + (x + 34*Math.cos(b)).toFixed(1) + " " + (y - 34*Math.sin(b)).toFixed(1), 3) + ma9kPkt(x, y) +
+    '<g style="--surface-page:var(--mathe-soft)">' + ma9kT((x + 62*Math.cos(m)).toFixed(1), (y - 58*Math.sin(m) + 6).toFixed(1), w + "°") + '</g>' + ma9kT(x + r/2, y + 26, tr));
+}
+/* Heckscheibe: Wischer mit Arm 50 cm, Wischblatt 30 cm aussen, 120 Grad; 3,2 Einheiten je cm */
+function ma9kWischer(){
+  var R = 160, i = 64, x = 200, y = 178, c = Math.cos(Math.PI/6), s = 0.5;
+  function p(r, v){ return (x + v*r*c).toFixed(1) + " " + (y - r*s).toFixed(1); }
+  return ma9kSvg(400, 196, ma9kW("M" + p(i, -1) + "L" + p(R, -1) + "A" + R + " " + R + " 0 0 1 " + p(R, 1) + "L" + p(i, 1) + "A" + i + " " + i + " 0 0 0 " + p(i, -1) + "Z", 4) +
+    ma9kW("M" + x + " " + y + "L" + p(i, -1), 1) + ma9kW("M" + x + " " + y + "L" + p(i, 1)) + ma9kW("M" + p(i, 1) + "L" + p(R, 1), 2) +
+    ma9kW("M" + (x - 26*c) + " " + (y - 13) + "A26 26 0 0 1 " + (x + 26*c) + " " + (y - 13), 3) + ma9kPkt(x, y) + ma9kT(x, y - 34, "120°") + ma9kT(x + 117, y - 36, "30 cm", "start"));
+}
+/* Quadrat mit aufgesetztem Halbkreis, Quadratseite 6 cm */
+function ma9kFenster(){
+  return ma9kSvg(400, 262, ma9kW("M125 90V230H265V90A70 70 0 0 0 125 90Z", 4) + ma9kW("M125 90H265", 1) + ma9kMs(290, 90, 230, "6 cm") + ma9kT(195, 254, "6 cm"));
+}
+/* Quadrat, links ein Halbkreis ausgeschnitten, rechts angesetzt */
+function ma9kVersetzt(){
+  return ma9kSvg(400, 212, ma9kW("M80 15H240A80 80 0 0 1 240 175H80A80 80 0 0 0 80 15Z", 4) + ma9kW("M80 15V175M240 15V175", 1) + ma9kT(160, 201, "8 cm"));
+}
+/* Grosser Halbkreis oben, zwei kleine unten */
+function ma9kWege(){
+  return ma9kSvg(400, 262, ma9kW("M50 160A150 150 0 0 1 350 160", 2) + ma9kW("M50 160A95 95 0 0 0 240 160A55 55 0 0 0 350 160") + ma9kW("M50 160H350", 1) + ma9kPkt(50, 160) + ma9kPkt(350, 160) + ma9kPkt(240, 160) +
+    ma9kT(32, 167, "*A*") + ma9kT(369, 167, "*B*") + ma9kT(200, 40, "oberer Weg") + ma9kT(145, 226, "unterer Weg"));
+}
+/* Liegendes Dreiecksprisma im Schraegbild: Katheten 4 cm und 3 cm, Prismahoehe 7 cm */
+function ma9kKeil(){
+  var k = 40, x = 70, y = 236, d = 99, b = x + 4*k, o = y - 3*k;
+  return ma9kSvg(420, 270, '<path d="M' + x + ' ' + y + 'H' + b + 'L' + x + ' ' + o + 'Z" style="fill:var(--mathe-soft)"/>' + ma9kW("M" + x + " " + y + "l" + d + " " + -d + "M" + (x + d) + " " + (y - d) + "h" + 4*k + "M" + (x + d) + " " + (y - d) + "v" + -3*k, 1) +
+    ma9kW("M" + x + " " + y + "H" + b + "L" + x + " " + o + "ZM" + b + " " + y + "l" + d + " " + -d + "L" + (x + d) + " " + (o - d) + "L" + x + " " + o) + ma9kW("M" + x + " " + (y - 14) + "h14v14", 3) +
+    ma9kT(x + 2*k, y + 26, "4 cm") + ma9kT(x - 10, y - 1.5*k + 7, "3 cm", "end") + ma9kT(b + d/2 + 14, y - d/2 + 20, "7 cm", "start"));
+}
+/* Netz eines Zylinders mit r = 2 cm, h = 3 cm, massstaeblich */
+function ma9kNetz(){
+  var k = 24, b = 4*Math.PI*k, x = 45, y = 4*k + 8;
+  return ma9kSvg(440, 290, ma9kW("M" + x + " " + y + "h" + b.toFixed(1) + "v" + 3*k + "h" + (-b).toFixed(1) + "Z", 4) + [y - 2*k, y + 5*k].map(function(m){
+    return ma9kW("M" + (x + 60) + " " + m + "a48 48 0 1 0 96 0a48 48 0 1 0 -96 0Z", 4); }).join("") + ma9kW("M" + (x + 108) + " " + (y - 2*k) + "h48", 3) + ma9kPkt(x + 108, y - 2*k) + ma9kT(x + 166, y - 2*k + 7, "2 cm", "start") +
+    ma9kT(x + b + 10, y + 1.5*k + 7, "3 cm", "start") + ma9kW("M" + x + " " + (y + 3*k) + "h" + b.toFixed(1), 2) + ma9kT(x + 235, y + 3*k + 28, "*x*"));
+}
+KATALOGE.push({ id:"ma9_kreis",
+  titel:"Mathematik — Kreis, Prismen, Zylinder", fach:"Mathematik", stufe:"9", inhalt:"Kreis, Prismen, Zylinder",
+  unter:"Klasse 9, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen, π stehen lassen, wenn nichts anderes dabeisteht", bezug:"Checkliste 9",
+  kategorien:[
+  jK("Umfang und Flächeninhalt", [
+    ["I", "Berechne", "K6", 1, "Kreis mit gegebenem Durchmesser", "Ein Kreis hat den Durchmesser 14 cm. **Berechne** Umfang und Flächeninhalt als Vielfache von π.",
+      ["Radius: $r = 14 : 2 = 7$, also 7 cm", "$u = 2·π·7 = 14π$, also $14π [cm]$", "$A = π·7^{2} = 49π$, also $49π [cm²]$"]],
+    ["I–II", "Entscheide", "K1, K4", 2, "Umfang oder Flächeninhalt?", "**Entscheide**, ob $2·π·r$ oder $π·r^{2}$ passt:<br>a) Zaun um einen runden Teich<br>b) Farbe für ein rundes Schild<br>c) Weg eines Rades bei einer Umdrehung<br><br>Wie helfen dir die Einheiten, die Formeln zu unterscheiden?",
+      ["a) und c) **Umfang**, eine Länge: $2·π·r$", "b) **Flächeninhalt**: $π·r^{2}$", "Bei $r^{2}$ wird cm mit cm multipliziert, das ergibt cm². Bei $2·π·r$ bleibt es bei cm."]],
+    ["II", "Korrigiere", "K1, K6", 3, "Vom Flächeninhalt zum Umfang", "Ein Kreis hat den Flächeninhalt $64π [cm²]$. Berk rechnet:<br>$r = 64 : 2 = 32$, also $u = 64π [cm]$<br><br>**Erkläre** den Fehler und **korrigiere**.",
+      ["Aus $π·r^{2} = 64π$ folgt $r^{2} = 64$.", "Berk hat halbiert. Richtig ist die Wurzel: $r = √{64} = 8$, also 8 cm", "$u = 2·π·8 = 16π$, also $16π [cm]$"]],
+    ["II–III", "Prüfe", "K4, K1", 4, "Welche Pizza lohnt sich?", "Pizza klein: Durchmesser 24 cm, 7 €<br>Pizza groß: Durchmesser 36 cm, 14 €<br><br>Nora sagt: „Die große ist nur 1,5-mal so breit und kostet doppelt so viel. Die kleine lohnt sich mehr.“ (Du darfst π stehen lassen.) **Prüfe** die Aussage.",
+      ["Es kommt auf den Flächeninhalt an, nicht auf die Breite.", "Klein: $π·12^{2} = 144π$, groß: $π·18^{2} = 324π$ (in cm²)", "$324 : 144 = 2,25$. Das passt zu $1,5^{2} = 2,25$.", "Für den doppelten Preis gibt es 2,25-mal so viel Pizza. Nora hat **nicht recht**."]],
+    ["III", "Untersuche", "K3, K1", 5, "Das Seil um die Erde", "Ein Seil liegt straff um einen Ball, ein zweites um den Äquator einer glatten Erdkugel. Beide werden um 1 m verlängert und überall gleich weit abgehoben.<br><br>**Untersuche**, bei welcher Kugel der Abstand zum Seil größer ist.",
+      ["Vorher: $u = 2·π·r$. Danach ist der Radius $r + x$ mit dem Abstand $x$.", "$2·π·(r + x) = 2·π·r + 1$ (in m)", "$2·π·x = 1$, also $x = ~{1|2π} ≈ 0,16$. Der Radius $r$ fällt weg.", "Der Abstand ist **bei beiden gleich**, etwa 16 cm."]]
+  ]),
+  jK("Bogen und Ausschnitt", [
+    ["I", "Gib an", "K6", 1, "Anteil am Vollkreis", "**Gib** den Anteil des Kreisausschnitts am ganzen Kreis als gekürzten Bruch **an**. Der Mittelpunktswinkel ist<br>a) $45°$<br>b) $240°$",
+      ["a) $~{45|360} = ~{1|8}$", "b) $~{240|360} = ~{2|3}$"]],
+    ["I–II", "Berechne", "K6, K5", 2, "Bogenlänge und Flächeninhalt", "**Berechne** die Bogenlänge und den Flächeninhalt des Kreisausschnitts als Vielfache von π.",
+      ["Anteil: $~{150|360} = ~{5|12}$", "Bogen: $~{5|12}·2·π·6 = ~{5|12}·12π = 5π$, also $5π [cm]$", "Fläche: $~{5|12}·π·6^{2} = ~{5|12}·36π = 15π$, also $15π [cm²]$"],
+      ma9kAus(150, "6 cm")],
+    ["II", "Bestimme", "K6, K3", 3, "Winkel gesucht", "Ein Kreisausschnitt hat den Radius 9 cm. Sein Bogen ist $4π [cm]$ lang.<br><br>**Bestimme** den Mittelpunktswinkel und den Flächeninhalt.",
+      ["Ganzer Umfang: $2·π·9 = 18π$", "Anteil: $~{4π|18π} = ~{2|9}$", "Winkel: $~{2|9}·360° = 80°$", "Fläche: $~{2|9}·π·9^{2} = 18π$, also $18π [cm²]$"]],
+    ["II–III", "Bestimme", "K4, K3", 4, "Scheibenwischer", "Ein Heckwischer reicht 50 cm weit vom Drehpunkt. Nur die äußeren 30 cm wischen.<br><br>**Bestimme** die gewischte Fläche als Vielfaches von π.",
+      ["Großer Ausschnitt minus kleiner Ausschnitt, Anteil $~{120|360} = ~{1|3}$", "Kleiner Radius: $50 - 30 = 20$, also 20 cm", "$~{1|3}·(π·50^{2} - π·20^{2}) = ~{1|3}·2100π = 700π$", "Der Wischer reinigt $700π [cm²]$, rund 2200 cm²."],
+      ma9kWischer()],
+    ["III", "Zeige", "K1, K6", 5, "Fläche aus Bogen und Radius", "**Zeige**, dass für jeden Kreisausschnitt mit Radius $r$ und Bogenlänge $b$ gilt:<br>$A = ~{1|2}·b·r$<br><br>An welche andere Flächenformel erinnert sie dich?",
+      ["Nenne den Anteil am Vollkreis $k$. Dann ist $b = k·2·π·r$ und $A = k·π·r^{2}$.", "$~{1|2}·b·r = ~{1|2}·k·2·π·r·r = k·π·r^{2} = A$", "Sie erinnert an das Dreieck: $A = ~{1|2}·g·h$. Der Bogen steht für die Grundseite, der Radius für die Höhe."]]
+  ]),
+  jK("Ringe und Figuren", [
+    ["I", "Berechne", "K6", 1, "Kreisring", "Ein Kreisring hat außen den Radius 5 cm und innen den Radius 3 cm. **Berechne** seinen Flächeninhalt als Vielfaches von π.",
+      ["Großer Kreis minus kleiner Kreis", "$π·5^{2} - π·3^{2} = 25π - 9π = 16π$, also $16π [cm²]$"]],
+    ["I–II", "Berechne", "K5, K6", 2, "Umfang eines Fensters", "Ein Fenster besteht aus einem Quadrat und einem Halbkreis. **Berechne** den Umfang der ganzen Figur. Lass π stehen.",
+      ["Drei Quadratseiten: $3·6 = 18$", "Halbkreisbogen mit $r = 3 [cm]$: $~{1|2}·2·π·3 = 3π$", "$u = 18 + 3π$, also $(18 + 3π) [cm]$", "Die gestrichelte Seite liegt innen und zählt nicht zum Rand."],
+      ma9kFenster()],
+    ["II", "Bestimme", "K3, K1", 3, "Ausschneiden und ansetzen", "Aus einem Quadrat wurde links ein Halbkreis ausgeschnitten und rechts angesetzt.<br><br>**Bestimme** Flächeninhalt und Umfang der gefärbten Figur. Lass π stehen.",
+      ["Fläche: Was links fehlt, kommt rechts dazu. Es bleibt bei $8·8 = 64$, also **64 cm²**.", "Rand: zwei Strecken von 8 cm und zwei Halbkreisbögen mit $r = 4 [cm]$", "$u = 2·8 + 2·4π = 16 + 8π$, also $(16 + 8π) [cm]$", "Gleicher Flächeninhalt heißt nicht gleicher Umfang."],
+      ma9kVersetzt()],
+    ["II–III", "Vergleiche", "K3, K1", 4, "Weniger Abfall?", "Aus zwei Quadraten mit 20 cm Seitenlänge werden Kreise gestanzt. Sie berühren einander und den Rand.<br>A: ein großer Kreis<br>B: vier gleich große Kreise<br><br>**Vergleiche** den Abfall. Du darfst π stehen lassen.",
+      ["A: $r = 10 [cm]$, Kreisfläche $π·10^{2} = 100π$", "B: $r = 5 [cm]$, Kreisflächen $4·π·5^{2} = 100π$", "Beide Male bleiben $(400 - 100π) [cm²]$ übrig, der Abfall ist **gleich**.", "Grund: Halber Radius gibt ein Viertel der Fläche, dafür sind es vier Kreise."]],
+    ["III", "Untersuche", "K3, K1", 5, "Zwei Wege", "Von $A$ nach $B$ führen zwei Wege aus Halbkreisen. Die Mittelpunkte liegen auf der Strecke $!{AB}$.<br><br>**Untersuche**, welcher Weg kürzer ist. Gilt dein Ergebnis auch bei anderer Aufteilung der Strecke?",
+      ["Ein Halbkreisbogen mit Durchmesser $d$ ist $~{1|2}·π·d$ lang.", "Unterer Weg mit den Durchmessern $x$ und $y$: $~{1|2}·π·x + ~{1|2}·π·y = ~{1|2}·π·(x + y)$", "Es ist $x + y = d$. **Beide Wege sind gleich lang.**", "Die Werte von $x$ und $y$ spielen keine Rolle. Es gilt also für jede Aufteilung, auch mit mehr Halbkreisen."],
+      ma9kWege()]
+  ]),
+  jK("Prismen", [
+    ["I", "Entscheide", "K1, K2", 1, "Prisma oder nicht?", "**Entscheide** und begründe kurz, ob der Körper ein Prisma ist:<br>a) Würfel<br>b) Pyramide<br>c) Zylinder",
+      ["Ein Prisma hat zwei parallele, deckungsgleiche Vielecke als Grund- und Deckfläche.", "a) **ja**, zwei gegenüberliegende Quadrate", "b) **nein**, sie läuft in einer Spitze zusammen", "c) **nein**, der Kreis ist kein Vieleck"]],
+    ["I–II", "Berechne", "K5, K6", 2, "Liegendes Prisma", "Das Schrägbild zeigt ein Prisma mit einem rechtwinkligen Dreieck als Grundfläche (gefärbt). **Berechne** sein Volumen.",
+      ["Grundfläche: $G = ~{1|2}·4·3 = 6$, also 6 cm²", "Höhe des Prismas: Abstand der beiden Dreiecke, $h = 7 [cm]$", "$V = G·h = 6·7 = 42$, also **42 cm³**", "Das Prisma liegt auf einer Seitenfläche. Die 3 cm sind nicht seine Höhe."],
+      ma9kKeil()],
+    ["II", "Bestimme", "K4, K3", 3, "Schwimmbecken", "Ein Becken ist 25 m lang und 10 m breit. Es wird der Länge nach gleichmäßig tiefer, von 1 m auf 3 m.<br><br>**Bestimme** das Volumen. Welche Fläche nimmst du als Grundfläche des Prismas?",
+      ["Grundfläche ist die **Seitenwand** an der Längsseite, ein Trapez. Der schräge Boden taugt dafür nicht.", "$G = ~{1 + 3|2}·25 = 50$, also 50 m²", "Höhe des Prismas ist die Breite 10 m.", "$V = 50·10 = 500$, also **500 m³**"]],
+    ["II–III", "Bestimme", "K1, K3", 4, "Höhe aus der Oberfläche", "Ein Prisma hat ein Quadrat mit 5 cm Seitenlänge als Grundfläche. Seine Oberfläche ist 210 cm² groß. Mia rechnet $h = 210 : 20 = 10,5$.<br><br>**Erkläre** den Fehler und **bestimme** Höhe und Volumen.",
+      ["$u·h$ ist nur der **Mantel**. Mia hat Grund- und Deckfläche nicht abgezogen.", "$M = 210 - 2·5^{2} = 160$, also 160 cm²", "$h = 160 : 20 = 8$, also **8 cm**", "$V = 5^{2}·8 = 200$, also **200 cm³**"]],
+    ["III", "Untersuche", "K3, K1", 5, "Prisma in Scheiben", "Ein Prisma mit Grundfläche $G$, Mantel $M$ und Höhe $h$ wird parallel zur Grundfläche in $n$ gleich dicke Scheiben geschnitten.<br><br>**Untersuche**, wie sich dabei das gesamte Volumen und die gesamte Oberfläche ändern.",
+      ["Volumen: bleibt gleich, $n·G·~{h|n} = G·h$", "Mantel: bleibt zusammen gleich, denn $n·u·~{h|n} = u·h$", "Jede Scheibe hat zwei Flächen $G$, zusammen $2n·G$ statt $2·G$.", "Neue Oberfläche: $2n·G + M$. Sie wächst um $2·(n - 1)·G$, bei jedem Schnitt um $2·G$."]]
+  ]),
+  jK("Zylinder", [
+    ["I", "Berechne", "K6", 1, "Volumen", "Ein Zylinder hat den Radius 4 cm und die Höhe 5 cm. **Berechne** sein Volumen als Vielfaches von π.",
+      ["$G = π·4^{2} = 16π$", "$V = G·h = 16π·5 = 80π$, also $80π [cm³]$"]],
+    ["I–II", "Berechne", "K5, K6", 2, "Netz eines Zylinders", "Das Bild zeigt das Netz eines Zylinders. **Berechne** die Länge $x$ und den Oberflächeninhalt. Lass π stehen.",
+      ["$x$ ist so lang wie der Umfang des Grundkreises: $x = 2·π·2 = 4π$, also $4π [cm]$", "Mantel: $4π·3 = 12π$", "Zwei Kreise: $2·π·2^{2} = 8π$", "$O = 12π + 8π = 20π$, also $20π [cm²]$"],
+      ma9kNetz()],
+    ["II", "Korrigiere", "K1, K6", 3, "Zwei Fehler", "Ein Zylinder hat den Durchmesser 10 cm und die Höhe 6 cm. Tom rechnet:<br>$V = π·10^{2}·6 = 600π$<br>$O = 2·π·5·6 = 60π$<br><br>**Erkläre** beide Fehler und **korrigiere**.",
+      ["Volumen: Tom hat den Durchmesser statt des Radius eingesetzt.", "$V = π·5^{2}·6 = 150π$, also $150π [cm³]$", "Oberfläche: $60π$ ist nur der Mantel. Grund- und Deckfläche fehlen.", "$O = 60π + 2·π·5^{2} = 110π$, also $110π [cm²]$"]],
+    ["II–III", "Vergleiche", "K3, K5", 4, "Ein Blatt, zwei Rollen", "Ein Blatt Papier (30 cm mal 20 cm) wird ohne Überlappung zu einer Röhre gerollt. Einmal wird die lange Seite zum Kreisumfang, einmal die kurze.<br><br>**Vergleiche** Mantelfläche und Volumen der beiden Röhren. Du darfst π stehen lassen.",
+      ["Mantel: beide Male das ganze Blatt, 600 cm²", "Umfang 30 cm, Höhe 20 cm: $r = ~{15|π}$, $V = π·~{225|π^{2}}·20 = ~{4500|π}$", "Umfang 20 cm, Höhe 30 cm: $r = ~{10|π}$, $V = π·~{100|π^{2}}·30 = ~{3000|π}$", "Die kurze, weite Röhre fasst **1,5-mal** so viel. Der Radius geht quadratisch ein, die Höhe nur einfach."]],
+    ["III", "Beurteile", "K1, K4", 5, "Doppelt so viel Inhalt", "Eine Dose soll genau doppelt so viel fassen.<br>Ada: „Höhe verdoppeln.“<br>Ben: „Radius verdoppeln.“<br><br>**Beurteile** beide Vorschläge. **Bestimme**, mit welchem Faktor man nur den Radius ändern muss.",
+      ["Ada: $π·r^{2}·2h = 2·V$. Das **stimmt**.", "Ben: $π·(2r)^{2}·h = 4·π·r^{2}·h = 4·V$. Das ist **zu viel**.", "Faktor $k$ für den Radius: $π·(k·r)^{2}·h = k^{2}·V$", "Es muss $k^{2} = 2$ sein, also $k = √{2} ≈ 1,4$."]]
+  ])
+]});
+/* ENDE PAKET ma9_kreis */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -25780,6 +25917,71 @@ Q_SAETZE.push({ fach:"Physik", stufe:"9", titel:"Radioaktivität",
   ])
 });
 /* ENDE PAKET ph9_radio */
+
+/* PAKET QUIZ ma9_kreis */
+/* Quadrat mit Seitenlaenge 4 cm und einbeschriebenem Kreis, Ecken gefaerbt */
+function ma9kEcken(){
+  return ma9kSvg(440, 208, ma9kW("M140 12H300V172H140ZM140 92A80 80 0 0 0 300 92A80 80 0 0 0 140 92Z", 4) + ma9kT(220, 198, "4 cm"));
+}
+/* Rechteck 10 m mal 4 m mit zwei Halbkreisen */
+function ma9kBahn(){
+  return ma9kSvg(440, 172, ma9kW("M95 15H345A50 50 0 0 1 345 115H95A50 50 0 0 1 95 15Z", 4) + ma9kW("M95 15V115M345 15V115", 1) + ma9kMw(95, 345, 136, "10 m") + '<g style="--surface-page:var(--mathe-soft)">' + ma9kT(107, 72, "4 m", "start") + '</g>');
+}
+/* L-foermige Grundflaeche */
+function ma9kL(){
+  var k = 30, x = 169, y = 178;
+  return ma9kSvg(538, 210, ma9kW("M" + x + " " + y + "h" + 6*k + "v" + -2*k + "h" + -4*k + "v" + -3*k + "h" + -2*k + "Z", 4) + ma9kT(x + 3*k, y + 26, "6 cm") + ma9kT(x + 6*k + 10, y - k + 7, "2 cm", "start") + ma9kT(x - 10, y - 2.5*k + 7, "5 cm", "end") + ma9kT(x + k, y - 5*k - 9, "2 cm"));
+}
+/* vier Zylinder in Schraegansicht, massstaeblich: [Radius, Hoehe] in cm */
+function ma9kVier(){
+  var k = 14, y = 128, s = "";
+  [[1, 8], [2, 4], [3, 2], [4, 1]].forEach(function(z, i){
+    var r = z[0]*k, e = r*0.28, h = z[1]*k, m = 70 + 130*i;
+    s += ma9kW("M" + (m - r) + " " + (y - h) + "V" + y + "A" + r + " " + e + " 0 0 0 " + (m + r) + " " + y + "V" + (y - h) + "A" + r + " " + e + " 0 0 0 " + (m - r) + " " + (y - h) + "Z", 4) + ma9kW("M" + (m - r) + " " + (y - h) + "A" + r + " " + e + " 0 0 0 " + (m + r) + " " + (y - h), 0) +
+      '<g style="font-weight:700">' + ma9kT(m, y + 40, "ABCD".charAt(i)) + '</g><g style="font-size:18px">' + ma9kT(m, y + 63, "*r* = " + z[0] + ", *h* = " + z[1]) + '</g>';
+  });
+  return ma9kSvg(530, 200, s);
+}
+Q_SAETZE.push({ fach:"Mathematik", stufe:"9", titel:"Kreis, Prismen, Zylinder",
+  unter:"Klasse 9, Training: Umfang und Flächeninhalt des Kreises, Bogen und Ausschnitt, Ringe und Figuren, Prismen und Zylinder. Ohne Taschenrechner, π bleibt meist stehen.",
+  sekunden:50, bereiche:["Umfang", "Flächeninhalt", "Bogen und Ausschnitt", "Ringe und Figuren", "Prismen", "Zylinder"],
+  fragen:jQ([
+    [0, "Ein Kreis hat den Durchmesser 9 cm. Wie groß ist sein Umfang?", ["$9π [cm]$", "$18π [cm]$", "$4,5π [cm]$", "$81π [cm]$"], "$u = π·d = 9π$. $18π$ entsteht, wenn man 9 cm als Radius nimmt."],
+    [0, "Welches Verhältnis ist bei jedem Kreis genau π?", ["Umfang zu Durchmesser", "Umfang zu Radius", "Durchmesser zu Umfang", "Flächeninhalt zu Umfang"], "Aus $u = π·d$ folgt $π = ~{u|d}$. Umfang zu Radius ergibt $2π$."],
+    [0, "Ein Rad hat den Durchmesser 60 cm. Wie weit rollt es bei 10 Umdrehungen ungefähr?", ["19 m", "6 m", "38 m", "190 m"], "Eine Umdrehung: $π·60 ≈ 190$, also etwa 1,9 m. 38 m entsteht mit 60 cm als Radius."],
+    [0, "Ein Kreis hat den Umfang $22π [cm]$. Wie groß ist sein Radius?", ["11 cm", "22 cm", "44 cm", "$√{22} [cm]$"], "$2·π·r = 22π$, also $r = 11$. 22 cm ist der Durchmesser."],
+    [0, "Der Radius eines Kreises wird um 1 cm größer. Um wie viel wächst der Umfang?", ["um $2π [cm]$", "um $π [cm]$", "um 1 cm", "Das hängt vom Radius ab."], "$2·π·(r + 1) = 2·π·r + 2π$. Das gilt für jeden Radius."],
+    [1, "Welchen Flächeninhalt hat ein Kreis mit dem Radius 6 cm?", ["$36π [cm²]$", "$12π [cm²]$", "$144π [cm²]$", "$6π [cm²]$"], "$A = π·6^{2} = 36π$. Bei $12π$ wurde verdoppelt statt quadriert."],
+    [1, "Ein runder Platz hat den Durchmesser 10 m. Wie groß ist seine Fläche?", ["$25π [m²]$", "$100π [m²]$", "$10π [m²]$", "$50π [m²]$"], "$r = 5 [m]$, also $A = π·5^{2} = 25π$"],
+    [1, "Der Radius eines Kreises wird verdreifacht. Wie ändert sich der Flächeninhalt?", ["Er wird 9-mal so groß.", "Er wird 3-mal so groß.", "Er wird 6-mal so groß.", "Er wird 27-mal so groß."], "$π·(3r)^{2} = 9·π·r^{2}$. Der Umfang wird nur 3-mal so groß."],
+    [1, "Ein Kreis hat den Flächeninhalt $81π [cm²]$. Wie groß ist sein Radius?", ["9 cm", "18 cm", "40,5 cm", "81 cm"], "$r^{2} = 81$, also $r = √{81} = 9$. Bei 40,5 wurde halbiert."],
+    [1, "Ein Kreis hat den Umfang $16π [cm]$. Wie groß ist sein Flächeninhalt?", ["$64π [cm²]$", "$256π [cm²]$", "$16π [cm²]$", "$32π [cm²]$"], "$r = 8 [cm]$, also $A = π·8^{2} = 64π$"],
+    [2, "Welcher Anteil des Kreises gehört zum Mittelpunktswinkel $72°$?", ["$~{1|5}$", "$~{1|4}$", "$~{1|6}$", "$~{18|25}$"], "$~{72|360} = ~{1|5}$. Der Vollwinkel hat $360°$, nicht $100°$."],
+    [2, "Wie groß ist der Flächeninhalt des Ausschnitts?", ["$24π [cm²]$", "$6π [cm²]$", "$48π [cm²]$", "$64π [cm²]$"], "Anteil $~{135|360} = ~{3|8}$, also $~{3|8}·64π = 24π$. $6π [cm]$ ist die Bogenlänge.", ma9kAus(135, "8 cm")],
+    [2, "Wie lang ist der Kreisbogen zum Winkel $40°$ bei $r = 9 [cm]$?", ["$2π [cm]$", "$9π [cm]$", "$18π [cm]$", "$4π [cm]$"], "Anteil $~{40|360} = ~{1|9}$, Umfang $18π$, also $18π : 9 = 2π$"],
+    [2, "Zwei Ausschnitte haben denselben Winkel, B hat den doppelten Radius von A. Was gilt für die Fläche von B?", ["4-mal so groß wie A", "2-mal so groß wie A", "genauso groß wie A", "8-mal so groß wie A"], "Der Anteil ist gleich, die Kreisfläche ist $2^{2} = 4$-mal so groß."],
+    [2, "Eine Halbkreisscheibe hat den Radius 5 cm. Wie lang ist ihr ganzer Rand?", ["$(5π + 10) [cm]$", "$5π [cm]$", "$(5π + 5) [cm]$", "$(10π + 10) [cm]$"], "Halber Umfang $5π$ und dazu der Durchmesser 10 cm"],
+    [3, "Ein Kreisring hat außen $r = 6 [cm]$ und innen $r = 4 [cm]$. Wie groß ist seine Fläche?", ["$20π [cm²]$", "$4π [cm²]$", "$2π [cm²]$", "$52π [cm²]$"], "$36π - 16π = 20π$. Die Radien darf man nicht vor dem Quadrieren abziehen."],
+    [3, "Wie groß ist die gefärbte Fläche (in cm²)?", ["$16 - 4π$", "$16 - 2π$", "$16 - 8π$", "$4π$"], "Quadrat $4^{2} = 16$, Kreis mit $r = 2 [cm]$: $4π$", ma9kEcken()],
+    [3, "Wie groß ist die Fläche der Eisbahn (in m²)?", ["$40 + 4π$", "$40 + 8π$", "$40 + 16π$", "$40 + 2π$"], "Rechteck $10·4 = 40$. Die Halbkreise ergeben zusammen einen Kreis mit $r = 2 [m]$.", ma9kBahn()],
+    [3, "Ein Kreisring hat die Radien 7 cm und 2 cm. Wie lang sind beide Randlinien zusammen?", ["$18π [cm]$", "$10π [cm]$", "$14π [cm]$", "$45π [cm]$"], "$2·π·7 + 2·π·2 = 14π + 4π = 18π$. $45π [cm²]$ ist der Flächeninhalt."],
+    [3, "Auf einer Seite eines Quadrats (Seitenlänge $a$) sitzt außen ein Halbkreis. Welcher Term gibt die ganze Fläche an?", ["$a^{2} + ~{1|8}π·a^{2}$", "$a^{2} + ~{1|2}π·a^{2}$", "$a^{2} + ~{1|4}π·a^{2}$", "$a^{2} + ~{1|2}π·a$"], "Radius $~{a|2}$, Halbkreis: $~{1|2}·π·(~{a|2})^{2} = ~{1|8}π·a^{2}$"],
+    [4, "Was gilt bei jedem Prisma für Grund- und Deckfläche?", ["parallel und deckungsgleich", "parallel, aber verschieden groß", "deckungsgleich und rechteckig", "senkrecht zueinander"], "Es sind Vielecke, aber nicht unbedingt Rechtecke. Auch Dreiecke oder Sechsecke sind möglich."],
+    [4, "Ein Prisma hat insgesamt 8 Flächen. Welche Form hat die Grundfläche?", ["Sechseck", "Achteck", "Siebeneck", "Viereck"], "Grund- und Deckfläche abziehen: $8 - 2 = 6$ Seitenflächen, eine je Seite des Vielecks"],
+    [4, "Das ist die Grundfläche eines 10 cm hohen Prismas. Welches Volumen hat es?", ["180 cm³", "220 cm³", "300 cm³", "120 cm³"], "$G = 6·2 + 2·3 = 18$, also $V = 18·10 = 180$. Bei 220 zählt die Ecke unten links doppelt.", ma9kL()],
+    [4, "Die Grundfläche eines geraden Prismas hat den Umfang 14 cm. Das Prisma ist 5 cm hoch. Wie groß ist der Mantel?", ["70 cm²", "35 cm²", "140 cm²", "19 cm²"], "$M = u·h = 14·5 = 70$"],
+    [4, "Ein Prisma hat die Grundfläche 12 cm² und den Mantel 50 cm². Wie groß ist die Oberfläche?", ["74 cm²", "62 cm²", "124 cm²", "600 cm²"], "$O = 2·12 + 50 = 74$. Bei 62 fehlt die Deckfläche."],
+    [4, "Ein Zelt ist 3 m lang. Der Eingang ist ein Dreieck, 2 m breit und 1,5 m hoch. Welches Volumen hat es?", ["4,5 m³", "9 m³", "6,5 m³", "3 m³"], "$G = ~{1|2}·2·1,5 = 1,5$ und $V = 1,5·3 = 4,5$. Bei 9 fehlt der Faktor $~{1|2}$."],
+    [5, "Welches Volumen hat ein Zylinder mit $r = 3 [cm]$ und $h = 4 [cm]$?", ["$36π [cm³]$", "$24π [cm³]$", "$48π [cm³]$", "$144π [cm³]$"], "$V = π·3^{2}·4 = 36π$. $24π [cm²]$ ist der Mantel."],
+    [5, "Der Mantel eines Zylinders wird zu einem Rechteck abgerollt. Wie lang sind die Seiten?", ["Umfang des Grundkreises und Höhe", "Durchmesser des Grundkreises und Höhe", "Radius des Grundkreises und Höhe", "Umfang und Durchmesser des Grundkreises"], "Das Rechteck reicht genau einmal um den Kreis herum, daher $M = 2·π·r·h$."],
+    [5, "Welchen Oberflächeninhalt hat ein Zylinder mit $r = 2 [cm]$ und $h = 5 [cm]$?", ["$28π [cm²]$", "$20π [cm²]$", "$24π [cm²]$", "$48π [cm²]$"], "Mantel $20π$ und zwei Kreise mit je $4π$"],
+    [5, "Welcher Zylinder hat das größte Volumen? (Maße in cm)", ["A", "B", "C", "D"], "$r^{2}·h$ vergleichen: A 8, B 16, C 18, D 16. Alle Volumen noch mal π.", ma9kVier(), {fest:1, r:2}],
+    [5, "Ein Zylinder hat das Volumen $50π [cm³]$ und die Höhe 2 cm. Wie groß ist sein Radius?", ["5 cm", "25 cm", "10 cm", "12,5 cm"], "$r^{2}·2 = 50$, also $r^{2} = 25$ und $r = 5$"],
+    [5, "Bei einem Zylinder wird nur die Höhe verdoppelt. Was verdoppelt sich dadurch?", ["Volumen und Mantelfläche", "Volumen und Oberfläche", "Mantelfläche und Oberfläche", "Volumen und Grundfläche"], "Grund- und Deckfläche bleiben gleich. Darum wird die Oberfläche nicht doppelt so groß."],
+    [5, "In einem Glas mit $r = 2 [cm]$ steht Wasser 9 cm hoch. Es wird in ein Glas mit $r = 3 [cm]$ umgefüllt. Wie hoch steht es dort?", ["4 cm", "6 cm", "9 cm", "13,5 cm"], "$π·4·9 = 36π$ und $36π : 9π = 4$. Bei 6 cm wurde nur mit dem Radius gerechnet."]
+  ])
+});
+/* ENDE PAKET ma9_kreis */
 
 /* == ENDE QUIZ-PAKETE == */
 
