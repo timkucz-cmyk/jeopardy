@@ -8597,6 +8597,113 @@ KATALOGE.push({ id:"phe_efeld",
 ]});
 /* ENDE PAKET phe_efeld */
 
+/* PAKET JEOPARDY maq1_stochastik */
+/* Histogramm: w = Wahrscheinlichkeiten ab k = 0, ymax und gy fuer die Skala */
+function maq1sHist(w, ymax, gy){
+  var W = 480, H = 290, L = 56, R = 26, T = 32, B = 44, n = w.length, br = (W - L - R)/(n + 0.4), y0 = H - B, i, y;
+  function Y(v){ return +(y0 - v*(y0 - T)/ymax).toFixed(1); }
+  function X(k){ return +(L + (k + 0.7)*br).toFixed(1); }
+  var s = '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + W + ' ' + H +
+    '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:18px">';
+  for(i = 1; i*gy <= ymax + 1e-9; i++){
+    y = Y(i*gy);
+    s += '<path d="M' + L + ' ' + y + 'H' + (W - R) + '" style="stroke:var(--line-2); stroke-width:1; fill:none"/>' +
+      '<text x="' + (L - 8) + '" y="' + (y + 6) + '" text-anchor="end" style="fill:var(--fg-2)">' + String(+(i*gy).toFixed(2)).replace(".", ",") + '</text>';
+  }
+  for(i = 0; i < n; i++){
+    s += '<rect x="' + +(X(i) - br/2).toFixed(1) + '" y="' + Y(w[i]) + '" width="' + +br.toFixed(1) + '" height="' + +(y0 - Y(w[i])).toFixed(1) +
+      '" style="fill:var(--mathe-soft); stroke:var(--mathe); stroke-width:1.8"/>' +
+      '<text x="' + X(i) + '" y="' + (y0 + 22) + '" text-anchor="middle" style="fill:var(--fg-2)">' + i + '</text>';
+  }
+  return s + '<path d="M' + L + ' ' + y0 + 'H' + (W - 8) + 'M' + (W - 16) + ' ' + (y0 - 5) + 'L' + (W - 8) + ' ' + y0 + 'L' + (W - 16) + ' ' + (y0 + 5) +
+    'M' + L + ' ' + y0 + 'V8M' + (L - 5) + ' 16L' + L + ' 8L' + (L + 5) + ' 16" style="stroke:var(--fg-3); stroke-width:1.6; fill:none"/>' +
+    '<g style="fill:var(--fg-1); font-weight:600"><text x="' + (W - 10) + '" y="' + (y0 - 10) + '" text-anchor="end" style="font-style:italic">k</text>' +
+    '<text x="' + (L + 12) + '" y="20"><tspan style="font-style:italic">P</tspan>(<tspan style="font-style:italic">X</tspan> = <tspan style="font-style:italic">k</tspan>)</text></g></svg></div>';
+}
+/* Werte der Binomialverteilung fuer k = 0 bis n */
+function maq1sBin(n, p){
+  var w = [], c = 1, k;
+  for(k = 0; k <= n; k++){ w.push(c*Math.pow(p, k)*Math.pow(1 - p, n - k)); c = c*(n - k)/(k + 1); }
+  return w;
+}
+/* Tabelle mit zwei Zeilen: a und b samt Kopf in der ersten Spalte (Breite 2,4), Spaltenbreite sb */
+function maq1sTab(a, b, sb){
+  var d = {b:2.4 + sb*(a.length - 1), h:1.9, s:40, li:[[0, 0.95, 2.4 + sb*(a.length - 1), 0.95], [2.4, 0, 2.4, 1.9]], t:[]};
+  [a, b].forEach(function(z, i){ z.forEach(function(v, j){ d.t.push([j ? 2.4 + sb*(j - 0.5) : 1.2, i ? 0.47 : 1.43, v]); }); });
+  return aeDia(d);
+}
+KATALOGE.push({ id:"maq1_stochastik",
+  titel:"Mathematik — Binomialverteilung", fach:"Mathematik", stufe:"Q1", inhalt:"Binomialverteilung",
+  unter:"Q1, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner sinnvoll", bezug:"Checkliste Q1",
+  kategorien:[
+  jK("Treffer oder Niete", [
+    ["I", "Nenne", "K2", 1, "Checkliste 10", "**Nennen** Sie die Bedingungen, unter denen ein mehrstufiges Zufallsexperiment eine Bernoulli-Kette ist.",
+      ["Auf jeder Stufe gibt es genau zwei Ergebnisse: Treffer und Niete.", "Die Trefferwahrscheinlichkeit $p$ ist auf jeder Stufe gleich.", "Die Stufen sind unabhängig voneinander."]],
+    ["I–II", "Entscheide", "K4, K1", 2, "Checkliste 10", "**Entscheiden** Sie begründet, ob $X$ binomialverteilt ist.<br>a) Ein fairer Würfel wird 20-mal geworfen. $X$: Anzahl der Sechsen<br>b) Von 10 Losen gewinnen 3. Es werden 4 Lose ohne Zurücklegen gezogen. $X$: Anzahl der Gewinne",
+      ["a) **Ja.** Sechs oder keine Sechs, immer $p = ~{1|6}$, die Würfe sind unabhängig.", "b) **Nein.** Nach jedem Zug ändert sich die Trefferwahrscheinlichkeit, z. B. von $~{3|10}$ auf $~{2|9}$ nach einem Gewinn."]],
+    ["II", "Berechne", "K4, K6", 3, "Checkliste 12", "Ein Samenkorn keimt mit der Wahrscheinlichkeit 85 %. Es werden 20 Körner gesät. Das Keimen wird als unabhängig angenommen.<br><br>**Berechnen** Sie die Wahrscheinlichkeit, dass genau 17 Körner keimen.",
+      ["$X$: Anzahl der keimenden Körner, $n = 20$, $p = 0,85$", "$P(X = 17) = #{20|17}·0,85^{17}·0,15^{3}$", "$P(X = 17) ≈ 0,243$, also etwa 24,3 %"]],
+    ["II–III", "Beurteile", "K4, K1", 3, "Checkliste 10", "Eva trifft beim Basketball langfristig 70 % ihrer Freiwürfe. Für 50 Freiwürfe hintereinander wird die Anzahl der Treffer mit $n = 50$ und $p = 0,7$ als binomialverteilt modelliert.<br><br>**Beurteilen** Sie die Modellannahmen.",
+      ["Passt: Es gibt nur Treffer oder kein Treffer, $n$ steht fest.", "Fraglich ist das konstante $p$: Eva kann müde werden oder sich einwerfen.", "Fraglich ist die Unabhängigkeit: Ein Fehlwurf kann verunsichern.", "Fazit: Das Modell ist eine brauchbare Näherung, aber nicht exakt."]],
+    ["III", "Beurteile", "K4, K1", 5, "Checkliste 10", "In einer Lieferung sind genau 5 % der Teile defekt. Zehn Teile werden ohne Zurücklegen entnommen, $X$ zählt die defekten.<br><br>**Beurteilen** Sie für 40 und für 10 000 gelieferte Teile, ob sich eine Binomialverteilung als Modell eignet.",
+      ["Ohne Zurücklegen sind die Züge nie ganz unabhängig. Entscheidend ist, wie stark sich $p$ ändert.", "**40 Teile:** 2 sind defekt. Nach einem defekten Teil sinkt $p$ von 5 % auf $~{1|39} ≈ 2,6 %$. Ungeeignet, auch weil nur $X ≤ 2$ möglich ist.", "**10 000 Teile:** 500 sind defekt. Nach einem defekten Teil ist $p = ~{499|9999} ≈ 4,99 %$. Als Näherung gut geeignet.", "Faustregel: Die Stichprobe muss klein gegenüber der Gesamtzahl sein."]]
+  ]),
+  jK("Pfade zählen", [
+    ["I", "Berechne", "K6, K2", 1, "Checkliste 11", "**Berechnen** Sie $#{6|2}$ und **geben** Sie die Bedeutung für eine Bernoulli-Kette der Länge 6 **an**.",
+      ["$#{6|2} = ~{6·5|2·1} = 15$", "Es gibt 15 Pfade mit genau 2 Treffern."]],
+    ["I–II", "Begründe", "K1", 2, "Checkliste 11", "**Begründen** Sie ohne Rechnung, dass $#{12|9} = #{12|3}$ gilt.",
+      ["Wer 9 von 12 Objekten auswählt, legt zugleich die 3 fest, die übrig bleiben.", "Zu jeder Auswahl von 9 gehört genau eine Auswahl von 3. Die Anzahlen sind gleich."]],
+    ["II", "Korrigiere", "K1, K6", 3, "Checkliste 12", "Ein fairer Würfel wird 5-mal geworfen. Für „genau zwei Sechsen“ rechnet Emre $(~{1|6})^{2}·(~{5|6})^{3} ≈ 0,016$.<br><br>**Erklären** Sie, was Emre berechnet hat, und **korrigieren** Sie.",
+      ["Emres Wert gilt für einen einzigen Pfad, z. B. erst zwei Sechsen, dann drei andere Zahlen.", "Die zwei Sechsen können auf $#{5|2} = 10$ Arten auf die fünf Würfe verteilt sein.", "$10·(~{1|6})^{2}·(~{5|6})^{3} ≈ 0,161$, also etwa 16,1 %"]],
+    ["II–III", "Entwickle", "K4, K2", 4, "Checkliste 12", "Gegeben ist der Term $#{8|3}·0,25^{3}·0,75^{5}$.<br><br>**Entwickeln** Sie eine passende Sachsituation und **erläutern** Sie daran die drei Faktoren.",
+      ["Beispiel: Ein Test hat 8 Fragen mit je 4 Antworten, genau eine ist richtig. Es wird bei jeder Frage blind geraten.", "Der Term gibt die Wahrscheinlichkeit für genau 3 richtige Antworten an.", "$0,25^{3}$: drei richtige, $0,75^{5}$: fünf falsche Antworten", "$#{8|3} = 56$: Möglichkeiten, welche drei Fragen richtig sind"]],
+    ["III", "Begründe", "K1, K3", 4, "Checkliste 11", "Aus fünf Personen, darunter Ada, wird ein Dreierteam gewählt.<br><br>**Begründen** Sie damit $#{5|3} = #{4|2} + #{4|3}$ und **verallgemeinern** Sie auf $#{n|k}$.",
+      ["Links stehen alle möglichen Dreierteams.", "Teams **mit** Ada: Es fehlen 2 aus den übrigen 4, also $#{4|2} = 6$.", "Teams **ohne** Ada: alle 3 aus den übrigen 4, also $#{4|3} = 4$.", "Jedes Team gehört zu genau einem Fall: $6 + 4 = 10$", "Allgemein: $#{n|k} = #{n - 1|k - 1} + #{n - 1|k}$ für $1 ≤ k < n$"]]
+  ]),
+  jK("Mindestens und höchstens", [
+    ["I", "Gib an", "K2, K5", 1, "Checkliste 12", "$X$ zählt die Treffer. **Geben** Sie jeweils eine Ungleichung mit $≤$ oder $≥$ **an**.<br>a) höchstens 4<br>b) mehr als 6<br>c) mindestens 3<br>d) weniger als 9",
+      ["a) $X ≤ 4$", "b) $X ≥ 7$, denn die 6 gehört nicht dazu.", "c) $X ≥ 3$", "d) $X ≤ 8$, denn die 9 gehört nicht dazu."]],
+    ["I–II", "Bestimme", "K5, K6", 2, "Checkliste 12", "Die Tabelle zeigt gerundete Werte einer Binomialverteilung mit $n = 5$.<br><br>**Bestimmen** Sie $P(X = 2)$, $P(X ≥ 3)$ und $P(1 ≤ X ≤ 3)$.",
+      ["$P(X = 2) = P(X ≤ 2) - P(X ≤ 1)$<br>$= 0,683 - 0,337 = 0,346$", "$P(X ≥ 3) = 1 - P(X ≤ 2) = 0,317$", "$P(1 ≤ X ≤ 3) = P(X ≤ 3) - P(X ≤ 0)$<br>$= 0,913 - 0,078 = 0,835$"],
+      maq1sTab(["k", "0", "1", "2", "3", "4", "5"], ["P(X ≤ k)", "0,078", "0,337", "0,683", "0,913", "0,990", "1"], 1.4)],
+    ["II", "Korrigiere", "K1, K6", 3, "Checkliste 12", "$X$ ist binomialverteilt mit $n = 15$ und $p = 0,4$. Amir rechnet $P(4 ≤ X ≤ 9) = P(X ≤ 9) - P(X ≤ 4)$.<br><br>**Erklären** Sie den Fehler, **korrigieren** Sie und **berechnen** Sie den richtigen Wert.",
+      ["Mit $P(X ≤ 4)$ wird auch $X = 4$ abgezogen. Die 4 gehört aber dazu.", "Richtig: $P(X ≤ 9) - P(X ≤ 3)$", "Gerundet: $0,9662 - 0,0905 = 0,8757$, also etwa 87,6 %"]],
+    ["II–III", "Bestimme", "K3, K6", 4, "Checkliste 12", "Ein Glücksrad zeigt bei jeder Drehung unabhängig mit der Wahrscheinlichkeit 0,2 „Gewinn“.<br><br>**Bestimmen** Sie, wie oft man mindestens drehen muss, um mit mindestens 90 % Wahrscheinlichkeit mindestens einmal zu gewinnen.",
+      ["Gegenereignis „kein Gewinn“: $P(X ≥ 1) = 1 - 0,8^{n}$", "$1 - 0,8^{n} ≥ 0,9$, also $0,8^{n} ≤ 0,1$", "$n ≥ ~{ln(0,1)|ln(0,8)} ≈ 10,3$. Das Zeichen dreht sich, weil $ln(0,8) < 0$ ist.", "Man muss mindestens **11-mal** drehen. Probe: $0,8^{10} ≈ 0,107$ und $0,8^{11} ≈ 0,086$"]],
+    ["III", "Beurteile", "K4, K1", 5, "Checkliste 10, 12", "Ein Ausflugsbus hat 18 Plätze, der Anbieter nimmt 20 Buchungen an. Jede gebuchte Person erscheint mit der Wahrscheinlichkeit 85 %.<br><br>**Berechnen** Sie mit einem Binomialmodell, wie wahrscheinlich die Plätze nicht reichen. **Beurteilen** Sie das Modell.",
+      ["$X$: Anzahl der Erscheinenden, $n = 20$, $p = 0,85$. Gesucht ist $P(X ≥ 19)$.", "$P(X = 19) + P(X = 20) = 20·0,85^{19}·0,15 + 0,85^{20}$", "$≈ 0,137 + 0,039 = 0,176$, also etwa 17,6 %", "Kritik: Familien und Gruppen erscheinen meist gemeinsam oder gar nicht. Die Unabhängigkeit ist verletzt.", "Auch $p$ ist kaum für alle gleich, z. B. bei Regen oder langer Anreise."]]
+  ]),
+  jK("Spiele und Erwartung", [
+    ["I", "Bestimme", "K6, K5", 2, "Checkliste 5, 8", "Die Tabelle zeigt die Verteilung der Zufallsgröße $X$.<br><br>**Bestimmen** Sie $a$ und den Erwartungswert $E(X)$.",
+      ["Die Wahrscheinlichkeiten ergeben zusammen 1: $a = 1 - 0,5 - 0,2 = 0,3$", "$E(X) = 0·0,5 + 2·0,3 + 5·0,2 = 1,6$"],
+      maq1sTab(["k", "0", "2", "5"], ["P(X = k)", "0,5", "a", "0,2"], 1.8)],
+    ["I–II", "Bestimme", "K5, K6", 3, "Checkliste 4, 5", "Eine faire Münze wird dreimal geworfen. $X$ zählt, wie oft Kopf fällt.<br><br>**Geben** Sie alle Ergebnisse **an**, die zu $X = 2$ gehören, und **bestimmen** Sie die Verteilung von $X$.",
+      ["$X = 2$: KKZ, KZK, ZKK", "Jedes der 8 Ergebnisse hat die Wahrscheinlichkeit $~{1|8}$.", "$P(X = 0) = P(X = 3) = ~{1|8}$", "$P(X = 1) = P(X = 2) = ~{3|8}$"]],
+    ["II", "Prüfe", "K4, K6", 3, "Checkliste 8", "Der Einsatz bei einem Glücksrad beträgt 2 €. Mit der Wahrscheinlichkeit $~{1|10}$ werden 10 € ausgezahlt, mit $~{3|10}$ werden 2 € ausgezahlt, sonst nichts.<br><br>**Prüfen** Sie, ob das Spiel fair ist, und **deuten** Sie das Ergebnis.",
+      ["Erwartete Auszahlung: $10·~{1|10} + 2·~{3|10} = 1 + 0,6 = 1,6$, also 1,60 €", "Das ist weniger als der Einsatz. Das Spiel ist **nicht fair**.", "Auf lange Sicht verliert man im Mittel 0,40 € je Spiel. Fair wäre ein Einsatz von 1,60 €."]],
+    ["II", "Vergleiche", "K6, K2", 4, "Checkliste 9", "Zwei Spiele haben je zwei gleich wahrscheinliche Auszahlungen:<br>Spiel A: 4 € oder 6 €<br>Spiel B: 0 € oder 10 €<br><br>**Berechnen** Sie jeweils Erwartungswert und Standardabweichung und **vergleichen** Sie die Spiele.",
+      ["Erwartungswert bei beiden: 5 €", "A: $σ = √{0,5·(4 - 5)^{2} + 0,5·(6 - 5)^{2}} = 1$, also 1 €", "B: $σ = √{0,5·(0 - 5)^{2} + 0,5·(10 - 5)^{2}} = 5$, also 5 €", "Auf lange Sicht zahlen beide gleich viel aus. Bei B schwankt die Auszahlung viel stärker, das Risiko ist größer."]],
+    ["III", "Beurteile", "K1, K4", 5, "Checkliste 8, 12", "Drei faire Würfel werden geworfen, der Einsatz ist 1 €. Für jede Sechs werden 2 € ausgezahlt. Tarek sagt: „Die Chance auf eine Sechs ist $3·~{1|6} = ~{1|2}$, dann gibt es das Doppelte. Also ist das Spiel fair.“<br><br>**Beurteilen** Sie Begründung und Ergebnis.",
+      ["Die **Begründung** ist falsch: $P(X ≥ 1) = 1 - (~{5|6})^{3} ≈ 0,42$ und nicht 0,5.", "$3·~{1|6} = 0,5$ ist der Erwartungswert für die Anzahl $X$ der Sechsen.", "Erwartete Auszahlung: $2·0,5 = 1$, also 1 €. Das entspricht dem Einsatz.", "Das **Ergebnis** stimmt: Das Spiel ist fair. Man gewinnt seltener als gedacht, dafür zahlen zwei oder drei Sechsen mehr."]]
+  ]),
+  jK("Mitte und Streuung", [
+    ["I", "Berechne", "K6", 1, "Checkliste 13", "$X$ ist binomialverteilt mit $n = 100$ und $p = 0,2$.<br><br>**Berechnen** Sie den Erwartungswert $μ$ und die Standardabweichung $σ$.",
+      ["$μ = n·p = 100·0,2 = 20$", "$σ = √{n·p·(1 - p)} = √{100·0,2·0,8} = √{16} = 4$"]],
+    ["I–II", "Bestimme", "K5", 2, "Checkliste 6, 13", "Das Histogramm gehört zu einer Binomialverteilung mit $n = 8$. Der Erwartungswert ist ganzzahlig.<br><br>**Bestimmen** Sie $p$.",
+      ["Ist $μ$ ganzzahlig, liegt dort die höchste Säule: $μ = 2$", "$8·p = 2$, also $p = 0,25$"],
+      maq1sHist(maq1sBin(8, 0.25), 0.35, 0.1)],
+    ["II", "Begründe", "K5, K1", 3, "Checkliste 6, 12", "Das Histogramm gehört zu $n = 10$ und $p = 0,3$.<br><br>**Beschreiben** Sie das Histogramm für $n = 10$ und $p = 0,7$ und **begründen** Sie Ihre Aussage.",
+      ["Es ist das Spiegelbild, gespiegelt an $k = 5$. Die höchste Säule liegt bei 7.", "Grund: Treffer und Niete tauschen die Rollen. 7 Treffer mit $p = 0,7$ sind so wahrscheinlich wie 3 Treffer mit $p = 0,3$.", "Allgemein hat $k$ bei $p = 0,7$ dieselbe Wahrscheinlichkeit wie $10 - k$ bei $p = 0,3$."],
+      maq1sHist(maq1sBin(10, 0.3), 0.3, 0.1)],
+    ["II–III", "Bestimme", "K6, K3", 4, "Checkliste 13", "Eine Binomialverteilung hat den Erwartungswert $μ = 36$ und die Standardabweichung $σ = 3$.<br><br>**Bestimmen** Sie $n$ und $p$.",
+      ["$σ^{2} = n·p·(1 - p) = μ·(1 - p)$", "$9 = 36·(1 - p)$, also $1 - p = 0,25$ und $p = 0,75$", "$n = 36 : 0,75 = 48$", "Probe: $√{48·0,75·0,25} = √{9} = 3$ ✓"]],
+    ["III", "Beurteile", "K1, K4", 5, "Checkliste 13", "Ein Würfel zeigt bei 180 Würfen 42-mal die Sechs. Für großes $n$ liegen etwa 95 % der Trefferzahlen höchstens $2σ$ von $μ$ entfernt.<br><br>**Beurteilen** Sie die Aussage: „Der Würfel ist gezinkt.“",
+      ["Annahme fairer Würfel: $μ = 180·~{1|6} = 30$", "$σ = √{180·~{1|6}·~{5|6}} = √{25} = 5$", "Der Bereich von $μ - 2σ$ bis $μ + 2σ$ ist $[20;40]$. Der Wert 42 liegt außerhalb.", "Das ist für einen fairen Würfel ungewöhnlich und begründet einen **Verdacht**.", "Ein **Beweis** ist es nicht: Auch faire Würfel liefern in etwa 5 % solcher Versuchsreihen Werte außerhalb. Sinnvoll ist eine neue, längere Reihe."]]
+  ])
+]});
+/* ENDE PAKET maq1_stochastik */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -20439,6 +20546,52 @@ Q_SAETZE.push({ fach:"Physik", stufe:"E", titel:"Elektrisches Feld",
   ])
 });
 /* ENDE PAKET phe_efeld */
+
+/* PAKET QUIZ maq1_stochastik */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"Q1", titel:"Binomialverteilung",
+  unter:"Q1, Training: Lage- und Streumaße, Zufallsgröße, Binomialkoeffizient, Bernoulli-Kette, mindestens und höchstens, Kenngrößen. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Lage- und Streumaße", "Zufallsgröße und Erwartungswert", "Binomialkoeffizient", "Bernoulli-Kette und Formel", "Mindestens und höchstens", "Kenngrößen μ und σ"],
+  fragen:jQ([
+    [0, "Fünf Monatsmieten in Euro: 400, 420, 430, 450, 1300. Welche Kenngröße beschreibt eine typische Miete am besten?", ["Median", "arithmetisches Mittel", "Spannweite", "Standardabweichung"], "Median 430 €. Das Mittel von 600 € wird vom Ausreißer 1300 € nach oben gezogen, die anderen beiden messen die Streuung."],
+    [0, "Wie groß ist das arithmetische Mittel der Daten 3; 5; 5; 11?", ["6", "5", "8", "24"], "$24 : 4 = 6$. 5 ist der Median, 8 die Spannweite."],
+    [0, "Alle Werte einer Datenreihe werden um 10 erhöht. Was passiert mit der Standardabweichung?", ["Sie bleibt gleich.", "Sie wächst um 10.", "Sie wächst um $√{10}$.", "Sie wird 10-mal so groß."], "Das Mittel wächst mit, die Abstände zum Mittel bleiben gleich."],
+    [0, "Körpergrößen haben die Varianz 25 cm². Wie groß ist die Standardabweichung?", ["5 cm", "25 cm", "12,5 cm", "625 cm"], "Die Standardabweichung ist die Wurzel aus der Varianz: $√{25} = 5$"],
+    [0, "Welche Datenreihe hat die größte Standardabweichung?", ["1; 1; 9; 9", "1; 5; 5; 9", "3; 5; 5; 7", "9; 9; 9; 9"], "Mittel 5, jeder Wert ist 4 entfernt. Bei 1; 5; 5; 9 ist die Spannweite gleich, zwei Werte liegen aber genau in der Mitte."],
+    [1, "Was leistet eine Zufallsgröße?", ["Sie ordnet jedem Ergebnis eine Zahl zu.", "Sie gibt die Anzahl aller Ergebnisse an.", "Sie wählt zufällig ein Ergebnis aus.", "Sie misst, wie stark Ergebnisse streuen."], "Beispiel: Beim dreifachen Münzwurf gehört zu KZK die Zahl 2, wenn $X$ Kopf zählt."],
+    [1, "Eine Münze wird zweimal geworfen, $X$ zählt Kopf. Welche Ergebnisse gehören zu $X = 1$?", ["KZ und ZK", "nur KZ", "KK und ZZ", "KK, KZ und ZK"], "Genau einmal Kopf, egal in welchem Wurf. KK gehört zu $X = 2$."],
+    [1, "Wie groß ist der Erwartungswert von $X$?", ["1,1", "1,7", "0,3", "5"], "$0·0,5 + 1·0,3 + 4·0,2 = 1,1$. 1,7 ist das Mittel der Werte ohne die Wahrscheinlichkeiten.",
+      maq1sTab(["k", "0", "1", "4"], ["P(X = k)", "0,5", "0,3", "0,2"], 1.8)],
+    [1, "Ein Spiel zahlt mit der Wahrscheinlichkeit $~{1|4}$ Geld aus, sonst nichts. Der Einsatz ist 3 €. Welche Auszahlung macht es fair?", ["12 €", "9 €", "7 €", "0,75 €"], "$~{1|4}·a = 3$, also $a = 12$"],
+    [1, "Der Erwartungswert der Auszahlung eines Spiels ist 0,80 €. Was bedeutet das?", ["Auf lange Sicht erhält man im Mittel 0,80 € je Spiel.", "In den meisten Spielen erhält man 0,80 €.", "In jedem Spiel erhält man mindestens 0,80 €.", "In 80 % der Spiele erhält man eine Auszahlung."], "Der Erwartungswert ist ein Mittelwert über sehr viele Spiele. Als einzelne Auszahlung muss er nicht vorkommen."],
+    [1, "Gezeigt ist die Verteilung von $X$. Wie groß ist $P(X ≥ 2)$?", ["0,5", "0,3", "0,2", "0,8"], "$P(X = 2) + P(X = 3) = 0,3 + 0,2 = 0,5$. 0,8 ist $P(X ≤ 2)$.",
+      maq1sHist([0.1, 0.4, 0.3, 0.2], 0.4, 0.1)],
+    [2, "Aus 10 Personen werden 3 bestimmt. Was zählt $#{10|3}$?", ["Auswahlen von 3 Personen ohne Reihenfolge", "Auswahlen von 3 Personen mit Reihenfolge", "Reihenfolgen, in denen alle 10 stehen können", "Aufteilungen der 10 auf 3 gleiche Gruppen"], "Der Binomialkoeffizient zählt Auswahlen ohne Reihenfolge und ohne Wiederholung."],
+    [2, "Welchen Wert hat $#{8|2}$?", ["28", "56", "16", "4"], "$~{8·7|2·1} = 28$. Bei 56 zählt jede Auswahl doppelt."],
+    [2, "Was ist genauso groß wie $#{15|4}$?", ["$#{15|11}$", "$#{11|4}$", "$#{16|5}$", "$#{4|15}$"], "4 auswählen heißt 11 nicht auswählen."],
+    [2, "Eine Bernoulli-Kette hat die Länge 6. Wie viele Pfade haben genau 5 Treffer?", ["6", "5", "30", "1"], "Die eine Niete kann auf jeder der 6 Stufen liegen: $#{6|5} = 6$"],
+    [2, "Vier Personen stellen sich in einer Reihe auf. Wie viele Reihenfolgen gibt es?", ["24", "16", "10", "4"], "$4! = 4·3·2·1 = 24$"],
+    [3, "Welche Situation ist eine Bernoulli-Kette?", ["12-mal würfeln und die Sechsen zählen", "12-mal würfeln und die Augen addieren", "12 von 30 Losen zugleich ziehen, Gewinne zählen", "würfeln, bis zum ersten Mal die Sechs fällt"], "Feste Länge, Sechs oder keine Sechs, immer $p = ~{1|6}$. Beim Ziehen der Lose ändert sich $p$."],
+    [3, "$X$ ist binomialverteilt mit $n = 10$ und $p = 0,3$. Welcher Term gibt $P(X = 4)$ an?", ["$#{10|4}·0,3^{4}·0,7^{6}$", "$#{10|4}·0,3^{6}·0,7^{4}$", "$#{10|4}·0,3^{4}$", "$0,3^{4}·0,7^{6}$"], "4 Treffer, 6 Nieten und die Anzahl der Pfade. Der letzte Faktor darf nicht fehlen."],
+    [3, "Eine faire Münze wird geworfen. Wozu gehört der Term $#{6|2}·0,5^{6}$?", ["in 6 Würfen genau 2-mal Kopf", "in 6 Würfen mindestens 2-mal Kopf", "in 8 Würfen genau 2-mal Kopf", "erst 2-mal Kopf, dann 4-mal Zahl"], "$0,5^{2}·0,5^{4} = 0,5^{6}$. Der Binomialkoeffizient zählt alle Reihenfolgen mit."],
+    [3, "Eine faire Münze wird 4-mal geworfen. Wie wahrscheinlich ist genau 2-mal Kopf?", ["$~{3|8}$", "$~{1|2}$", "$~{1|4}$", "$~{1|16}$"], "$#{4|2}·(~{1|2})^{4} = ~{6|16} = ~{3|8}$"],
+    [3, "$X$ ist binomialverteilt mit $n = 3$ und $p = 0,1$. Wie groß ist $P(X = 0)$?", ["0,729", "0,271", "0,7", "0,001"], "Dreimal Niete: $0,9^{3} = 0,729$. 0,001 wäre dreimal Treffer."],
+    [3, "Bei welcher Zählung ist die Unabhängigkeit am ehesten verletzt?", ["erkältete Kinder in einer Kita-Gruppe", "Sechsen bei 20 Würfen eines Würfels", "Kopf bei 20 Würfen einer Münze", "Gewinne bei 20 Drehungen eines Glücksrads"], "Die Kinder stecken sich gegenseitig an. Würfel, Münze und Glücksrad haben kein Gedächtnis."],
+    [3, "Wofür steht der Faktor $0,8^{7}$ in $P(X = 5) = #{12|5}·0,2^{5}·0,8^{7}$?", ["für die 7 Nieten auf einem Pfad", "für die 7 Treffer auf einem Pfad", "für mindestens 7 Nieten", "für die Anzahl der Pfade"], "5 Treffer mit $p = 0,2$, dazu $12 - 5 = 7$ Nieten mit $1 - p = 0,8$."],
+    [4, "$X$ zählt die Treffer. Was bedeutet „weniger als 5 Treffer“?", ["$X ≤ 4$", "$X ≤ 5$", "$X ≥ 5$", "$X ≥ 4$"], "Die 5 selbst gehört nicht dazu, also 0 bis 4 Treffer."],
+    [4, "$X$ ist binomialverteilt mit $n = 10$. Womit berechnet man $P(X ≥ 3)$?", ["$1 - P(X ≤ 2)$", "$1 - P(X ≤ 3)$", "$1 - P(X = 2)$", "$1 - P(X ≥ 2)$"], "Das Gegenereignis von „mindestens 3“ ist „höchstens 2“."],
+    [4, "Es gilt $P(X ≤ 3) = 0,6$ und $P(X ≤ 2) = 0,45$. Wie groß ist $P(X = 3)$?", ["0,15", "0,4", "0,55", "0,27"], "$0,6 - 0,45 = 0,15$. In $P(X ≤ 3)$ steckt zusätzlich nur $X = 3$."],
+    [4, "$X$ ist binomialverteilt mit $n = 10$. Womit berechnet man $P(2 ≤ X ≤ 5)$?", ["$P(X ≤ 5) - P(X ≤ 1)$", "$P(X ≤ 5) - P(X ≤ 2)$", "$P(X ≤ 5) - P(X = 2)$", "$P(X ≤ 4) - P(X ≤ 1)$"], "Abgezogen werden nur 0 und 1. Die 2 gehört dazu."],
+    [4, "Eine faire Münze wird 3-mal geworfen. Wie wahrscheinlich ist mindestens einmal Kopf?", ["$~{7|8}$", "$~{3|8}$", "$~{1|8}$", "$~{1|2}$"], "Gegenereignis dreimal Zahl: $1 - (~{1|2})^{3} = ~{7|8}$"],
+    [4, "Was ist das Gegenereignis zu „höchstens 2 Treffer“?", ["mindestens 3 Treffer", "mindestens 2 Treffer", "weniger als 2 Treffer", "genau 2 Treffer"], "Höchstens 2 heißt 0, 1 oder 2. Übrig bleiben 3 und mehr."],
+    [4, "Ein Gerät ist mit der Wahrscheinlichkeit 5 % defekt, unabhängig von anderen. Wie wahrscheinlich ist unter $n$ Geräten mindestens ein defektes?", ["$1 - 0,95^{n}$", "$1 - 0,05^{n}$", "$0,95^{n}$", "$n·0,05$"], "Gegenereignis: Alle $n$ Geräte sind in Ordnung. $n·0,05$ wäre die erwartete Anzahl."],
+    [5, "$X$ ist binomialverteilt mit $n = 50$ und $p = 0,3$. Wie groß ist der Erwartungswert?", ["15", "35", "10,5", "1,5"], "$μ = 50·0,3 = 15$. 35 Nieten werden erwartet, 10,5 ist die Varianz."],
+    [5, "$X$ ist binomialverteilt mit $n = 100$ und $p = 0,5$. Wie groß ist die Standardabweichung?", ["5", "25", "50", "0,5"], "$√{100·0,5·0,5} = √{25} = 5$. 25 ist die Varianz, 50 der Erwartungswert."],
+    [5, "Das Histogramm gehört zu einer Binomialverteilung mit $n = 10$. Welcher Wert von $p$ passt?", ["$p = 0,6$", "$p = 0,4$", "$p = 0,5$", "$p = 0,8$"], "Die höchste Säule liegt beim Erwartungswert 6: $10·p = 6$",
+      maq1sHist(maq1sBin(10, 0.6), 0.3, 0.1)],
+    [5, "Bei einer Binomialverteilung wird $n$ vervierfacht, $p$ bleibt gleich. Was passiert mit $μ$ und $σ$?", ["$μ$ vervierfacht, $σ$ verdoppelt sich", "$μ$ und $σ$ vervierfachen sich", "$μ$ verdoppelt, $σ$ vervierfacht sich", "$μ$ vervierfacht sich, $σ$ bleibt gleich"], "$μ = n·p$ wächst mit $n$, $σ = √{n·p·(1 - p)}$ nur mit der Wurzel: $√{4} = 2$"]
+  ])
+});
+/* ENDE PAKET maq1_stochastik */
 
 /* == ENDE QUIZ-PAKETE == */
 
