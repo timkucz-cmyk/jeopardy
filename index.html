@@ -7159,6 +7159,85 @@ var PHYSIK_Q2_QUANTEN = [
 ];
 
 /* =======================================================================
+   KOMPAKTE SAETZE (Jeopardy und Live-Quiz ab 26.12.2026)
+   Texte tragen Formeln in $...$, das spart gegenueber M()/f()-Ketten die
+   Haelfte der Laenge. In der Formel: Buchstaben kursiv, ^{..} hoch, _{..} tief,
+   ~{z|n} Bruch, √{..} Wurzel, >{n} Vektorpfeil, #{1|2|3} Spaltenvektor,
+   !{AB} Strecke mit Ueberstrich, [km/h] aufrecht; sin, cos, tan, log, ln, lim
+   von selbst aufrecht. Eine Formel bricht nicht um, deshalb kurz halten.
+   ======================================================================= */
+function jM(s){
+  s = s.replace(/-/g, "−");
+  var wort = /^(sin|cos|tan|log|ln|lim)(?![A-Za-z])/;
+  /* ab der oeffnenden Klammer bei i bis zur passenden schliessenden */
+  function bis(t, i){
+    var tiefe = 0, j = i;
+    do { if(t[j] === "{") tiefe++; if(t[j] === "}") tiefe--; j++; } while(tiefe && j < t.length);
+    return j;
+  }
+  /* an | teilen, aber nicht innerhalb innerer Klammern */
+  function felder(t){
+    var a = [""], tiefe = 0, i;
+    for(i = 0; i < t.length; i++){
+      if(t[i] === "{") tiefe++;
+      if(t[i] === "}") tiefe--;
+      if(t[i] === "|" && !tiefe) a.push(""); else a[a.length - 1] += t[i];
+    }
+    return a;
+  }
+  function teil(t){
+    var o = "", i = 0, j, k, innen, w;
+    while(i < t.length){
+      if(t[i] === "["){ j = t.indexOf("]", i); o += t.substring(i + 1, j); i = j + 1; continue; }
+      if(t[i + 1] === "{" && "^_~√>#!".indexOf(t[i]) >= 0){
+        k = t[i]; j = bis(t, i + 1); innen = t.substring(i + 2, j - 1); i = j;
+        if(k === "^") o += "<sup>" + teil(innen) + "</sup>";
+        if(k === "_") o += "<sub>" + teil(innen) + "</sub>";
+        if(k === "√") o += '√<span class="mm-wz">' + teil(innen) + "</span>";
+        if(k === ">") o += agP(innen);
+        if(k === "!") o += '<span class="ol">' + teil(innen) + "</span>";
+        if(k === "~"){ w = felder(innen); o += f(teil(w[0]), teil(w[1])); }
+        if(k === "#"){ w = felder(innen); o += '<span class="agv"><span>' + w.map(teil).join("</span><span>") + "</span></span>"; }
+        continue;
+      }
+      w = wort.exec(t.substr(i));
+      if(w && !/[A-Za-z]/.test(t[i - 1] || "")){ o += w[1] + (/[A-Za-z0-9α-ω]/.test(t[i + w[1].length] || "") ? " " : ""); i += w[1].length; continue; }
+      if(t[i] === "<") o += "&lt;";
+      else if(t[i] === ">") o += "&gt;";
+      else if(/[A-Za-zα-ορ-ω]/.test(t[i])) o += "<i" + (/[′″]/.test(t[i + 1] || "") ? ' class="mm-strich"' : "") + ">" + t[i] + "</i>";
+      else o += t[i];
+      i++;
+    }
+    return o;
+  }
+  return '<span class="m agm">' + teil(s) + "</span>";
+}
+
+/* Text mit $Formel$ und **Operator** in HTML */
+function jT(s){
+  return s.replace(/\$([^$]+)\$/g, function(m, x){ return jM(x); }).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+}
+
+/* Jeopardy-Kategorie: Name und fuenf Fragen
+   [AFB, Operator, Kompetenz, Minuten, Bezug, Frage, [Loesungsschritte], Bild] */
+function jK(name, fragen){
+  return { name:name, questions:fragen.map(function(z, i){
+    return { points:(i + 1)*100, afb:z[0], operator:z[1], kompetenz:z[2], zeit:"ca. " + z[3] + " min", check:z[4],
+             q:jT(z[5]) + (z[7] || ""), s:"<li>" + z[6].map(jT).join("</li><li>") + "</li>" };
+  }) };
+}
+
+/* Live-Quiz-Fragen: [Bereich, Frage, [richtige Antwort, falsche ...], Erklaerung, Bild].
+   Die richtige steht vorn, gemischt wird beim Spielen; {fest:1, r:n} am Ende ordnet fest an. */
+function jQ(fragen){
+  return fragen.map(function(z){
+    var x = z[5] || {}, o = { b:z[0], q:jT(z[1]) + (z[4] || ""), a:z[2].map(jT), r:x.r || 0, s:jT(z[3]) };
+    if(x.fest) o.fest = true;
+    return o;
+  });
+}
+
+/* =======================================================================
    FRAGENKATALOGE
    ======================================================================= */
 
@@ -7236,6 +7315,83 @@ var KATALOGE = [
     bezug:"Skript",
     kategorien:PHYSIK_Q2_QUANTEN }
 ];
+
+/* Weitere Kataloge haengen sich hier hinten an (nie davor: state.katalog ist ein Index). */
+/* == JEOPARDY-PAKETE == */
+
+/* PAKET JEOPARDY ma8_linear */
+KATALOGE.push({ id:"ma8_linear",
+  titel:"Mathematik — Lineare Funktionen", fach:"Mathematik", stufe:"8", inhalt:"Lineare Funktionen",
+  unter:"Klasse 8, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Checkliste 8",
+  kategorien:[
+  jK("Funktion oder nicht?", [
+    ["I", "Nenne", "K2", 1, "Funktionsbegriff", "**Nenne** die Bedingung, die eine Funktion erfüllen muss.",
+      ["Zu jedem $x$-Wert gehört **genau ein** $y$-Wert."]],
+    ["I", "Bestimme", "K5", 2, "Stelle und Funktionswert ablesen", "**Bestimme** am Graphen den Funktionswert an der Stelle 4 und die Stelle mit dem Funktionswert 0.",
+      ["$f(4) = 1$: bei $x = 4$ nach oben gehen, am Graphen ablesen.", "Funktionswert 0: Der Graph schneidet die $x$-Achse bei $x = 2$.", "Merke: Stelle = $x$-Wert, Funktionswert = $y$-Wert."],
+      eDia({xmin:-3, xmax:6, ymin:-3, ymax:2.5, gx:1, gy:1, fn:[function(x){ return 0.5*x - 1; }]})],
+    ["II", "Entscheide", "K5, K1", 2, "Funktionsbegriff", "Eine Tabelle enthält die Paare $(1|4)$, $(2|4)$, $(3|7)$ und $(2|5)$.<br><br>**Entscheide**, ob sie zu einer Funktion gehören kann. Begründe.",
+      ["**Nein.** Zu $x = 2$ gehören zwei Werte, 4 und 5.", "Dass die 4 zweimal als $y$-Wert vorkommt, ist erlaubt."]],
+    ["II", "Begründe", "K1, K4", 3, "Funktionsbegriff im Alltag", "Einem Paket wird sein Porto zugeordnet. Umgekehrt werden jedem Porto alle Pakete zugeordnet, die so viel kosten.<br><br>**Begründe**, welche der beiden Richtungen eine Funktion ist.",
+      ["**Paket → Porto** ist eine Funktion: Jedes Paket hat genau einen Preis.", "**Porto → Paket** ist keine: Zum selben Porto gehören viele verschiedene Pakete."]],
+    ["III", "Beurteile", "K1, K5", 4, "Graph und Funktion", "Lina sagt: „Jede Gerade im Koordinatensystem ist der Graph einer linearen Funktion.“<br><br>**Beurteile** die Aussage.",
+      ["Fast richtig, aber es gibt eine Ausnahme.", "Eine **senkrechte Gerade**, zum Beispiel durch $(3|0)$ und $(3|5)$, ordnet $x = 3$ unendlich viele Werte zu. Sie ist kein Graph einer Funktion.", "Alle anderen Geraden gehören zu $f(x) = m·x + b$, waagerechte mit $m = 0$."]]
+  ]),
+  jK("Steigung und Achsenabschnitt", [
+    ["I", "Gib an", "K6", 1, "m und b ablesen", "**Gib** Steigung und $y$-Achsenabschnitt von $f(x) = 5 - 2x$ **an**.",
+      ["Umsortieren: $f(x) = -2x + 5$", "$m = -2$ und $b = 5$"]],
+    ["I", "Bestimme", "K5", 2, "Steigungsdreieck", "**Bestimme** die Steigung der Geraden mit einem Steigungsdreieck.",
+      ["Zwei gut ablesbare Punkte: $(0|1)$ und $(3|3)$", "3 nach rechts, 2 nach oben: $m = ~{2|3}$"],
+      eDia({xmin:-3, xmax:6, ymin:-1, ymax:4.5, gx:1, gy:1, fn:[function(x){ return 2*x/3 + 1; }], pkt:[[0, 1], [3, 3]]})],
+    ["II", "Beschreibe", "K5, K2", 2, "Graph zeichnen", "**Beschreibe** Schritt für Schritt, wie du den Graphen von $f(x) = -~{3|4}x + 2$ ohne Wertetabelle zeichnest.",
+      ["Punkt $(0|2)$ auf der $y$-Achse einzeichnen.", "Von dort 4 nach rechts und 3 nach unten: Punkt $(4|-1)$.", "Gerade durch beide Punkte zeichnen."]],
+    ["II", "Ordne zu", "K5, K1", 3, "Graph und Gleichung", "Zu den Geraden 1, 2 und 3 gehören die Gleichungen<br>$f(x) = x + 1$, $g(x) = -x + 1$ und $h(x) = 2x - 1$.<br><br>**Ordne** zu und begründe.",
+      ["Gerade 1: $g$, denn sie fällt ($m = -1$).", "Gerade 2: $f$, denn sie steigt und schneidet die $y$-Achse bei 1.", "Gerade 3: $h$, denn sie schneidet die $y$-Achse bei $-1$ und ist am steilsten."],
+      eDia({xmin:-3, xmax:6, ymin:-2, ymax:3.4, gx:1, gy:1, fn:[function(x){ return 1 - x; }, function(x){ return x + 1; }, function(x){ return 2*x - 1; }]}).replace("</svg>", '<g style="fill:var(--mathe); font-weight:700; paint-order:stroke; stroke:var(--surface-page); stroke-width:5px"><text x="91" y="58">1</text><text x="112" y="222">2</text><text x="172" y="262">3</text></g></svg>')],
+    ["III", "Erkläre", "K1, K6", 4, "Parameter variieren", "In $f(x) = m·x + b$ wird $m$ verdoppelt und $b$ bleibt gleich.<br><br>Ben meint: „Dann verdoppelt sich jeder Funktionswert.“ **Erkläre**, wann Ben recht hat und wann nicht.",
+      ["Neu: $2m·x + b$. Doppelt so groß wäre $2m·x + 2b$.", "Beides ist nur gleich, wenn $b = 0$ ist, also bei **proportionalen** Funktionen.", "Gegenbeispiel: $f(x) = x + 3$ hat $f(1) = 4$, neu ist $2·1 + 3 = 5$ und nicht 8."]]
+  ]),
+  jK("Gleichung gesucht", [
+    ["I", "Prüfe", "K6", 1, "Punktprobe", "**Prüfe** rechnerisch, ob $P(4|9)$ auf dem Graphen von $f(x) = 3x - 2$ liegt.",
+      ["$f(4) = 3·4 - 2 = 10$", "$10 ≠ 9$, also liegt $P$ **nicht** auf dem Graphen."]],
+    ["I–II", "Stelle auf", "K5, K6", 2, "Gleichung aus m und Punkt", "Eine Gerade hat die Steigung 3 und geht durch $P(2|1)$.<br><br>**Stelle** die Funktionsgleichung **auf**.",
+      ["Ansatz: $f(x) = 3x + b$", "Punkt einsetzen: $1 = 3·2 + b$, also $b = -5$", "$f(x) = 3x - 5$"]],
+    ["II", "Bestimme", "K6", 3, "Gleichung aus zwei Punkten", "**Bestimme** die Gleichung der Geraden durch $A(-1|5)$ und $B(3|-3)$.",
+      ["$m = ~{-3 - 5|3 - (-1)} = ~{-8|4} = -2$", "$A$ einsetzen: $5 = -2·(-1) + b$, also $b = 3$", "$f(x) = -2x + 3$", "Probe mit $B$: $-2·3 + 3 = -3$ ✓"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler beim Berechnen von m", "Für die Gerade durch $A(1|2)$ und $B(4|8)$ rechnet Emre: $m = ~{4 - 1|8 - 2} = 0,5$.<br><br>**Erkläre** den Fehler und **korrigiere**.",
+      ["Emre hat Zähler und Nenner vertauscht. Die Änderung in $y$ gehört nach oben.", "$m = ~{8 - 2|4 - 1} = ~{6|3} = 2$", "Kontrolle: 3 nach rechts, 6 nach oben, die Gerade ist steiler als 1."]],
+    ["III", "Untersuche", "K3, K6", 5, "Drei Punkte auf einer Geraden", "**Untersuche**, für welche Zahl $k$ die Punkte $A(0|4)$, $B(2|1)$ und $C(6|k)$ auf einer Geraden liegen.",
+      ["Steigung durch $A$ und $B$: $m = ~{1 - 4|2 - 0} = -1,5$", "Gerade: $f(x) = -1,5x + 4$", "$k = f(6) = -9 + 4 = -5$"]]
+  ]),
+  jK("Nullstelle und Schnittpunkt", [
+    ["I", "Berechne", "K6", 1, "Nullstelle berechnen", "**Berechne** die Nullstelle von $f(x) = 2x - 8$.",
+      ["Ansatz: $2x - 8 = 0$", "$x = 4$"]],
+    ["I–II", "Gib an", "K6, K5", 2, "Schnittpunkte mit den Achsen", "**Gib** die Schnittpunkte des Graphen von $f(x) = -3x + 6$ mit beiden Koordinatenachsen **an**.",
+      ["$y$-Achse ($x = 0$): $(0|6)$", "$x$-Achse ($f(x) = 0$): $-3x + 6 = 0$, also $x = 2$ und $(2|0)$"]],
+    ["II", "Berechne", "K6", 3, "Schnittpunkt berechnen", "**Berechne** den Schnittpunkt der Graphen von $f(x) = 2x + 1$ und $g(x) = -x + 7$.",
+      ["Gleichsetzen: $2x + 1 = -x + 7$", "$3x = 6$, also $x = 2$", "Einsetzen: $f(2) = 5$, also $S(2|5)$", "Häufiger Fehler: den $y$-Wert vergessen."]],
+    ["II", "Begründe", "K1", 3, "Lage zweier Geraden", "**Begründe** ohne Rechnung, ob sich die Graphen schneiden:<br>a) $f(x) = 2x + 1$ und $g(x) = 2x - 3$<br>b) $f(x) = 2x + 1$ und $h(x) = -5x + 1$",
+      ["a) **Kein Schnittpunkt:** gleiche Steigung, verschiedene Achsenabschnitte, also parallel.", "b) **Ein Schnittpunkt:** verschiedene Steigungen. Er liegt bei $(0|1)$, weil beide $b = 1$ haben."]],
+    ["III", "Bestimme", "K3, K6", 5, "Dreiecksfläche", "Der Graph von $f(x) = -2x + 6$ schließt mit den Koordinatenachsen ein Dreieck ein.<br><br>**Bestimme** seinen Flächeninhalt. Eine Einheit ist 1 cm.",
+      ["$y$-Achsenabschnitt: 6, Nullstelle: $-2x + 6 = 0$, also $x = 3$", "Rechtwinkliges Dreieck mit den Seiten 3 cm und 6 cm am rechten Winkel", "$A = ~{1|2}·3·6 = 9$, also **9 cm²**"]]
+  ]),
+  jK("Lineare Funktionen im Alltag", [
+    ["I", "Stelle auf", "K4", 1, "Term zu einer Situation", "Ein Taxi kostet 4 € Grundpreis und 2,50 € je Kilometer.<br><br>**Stelle** eine Gleichung für den Preis $f(x)$ in Euro bei $x$ Kilometern **auf**.",
+      ["Fester Teil: $b = 4$, je Kilometer: $m = 2,5$", "$f(x) = 2,5x + 4$"]],
+    ["I–II", "Deute", "K4, K2", 2, "Parameter deuten", "Eine Kerze brennt ab. Ihre Höhe in cm nach $x$ Stunden ist $f(x) = 18 - 1,5x$.<br><br>**Deute** die Zahlen 18 und 1,5.",
+      ["18: Die Kerze ist am Anfang 18 cm hoch.", "1,5: Sie wird jede Stunde 1,5 cm kürzer."]],
+    ["II", "Berechne", "K4, K6", 3, "Nullstelle deuten", "Für die Kerze mit $f(x) = 18 - 1,5x$ ($x$ in Stunden, Höhe in cm):<br><br>**Berechne**, wann die Kerze abgebrannt ist und wann sie noch 6 cm hoch ist.",
+      ["Abgebrannt: $18 - 1,5x = 0$, also $x = 12$, nach **12 Stunden**", "6 cm: $18 - 1,5x = 6$, also $1,5x = 12$ und $x = 8$, nach **8 Stunden**"]],
+    ["II–III", "Vergleiche", "K4, K3", 4, "Tarife vergleichen", "Fahrradverleih A: 6 € Grundgebühr und 2 € je Stunde.<br>Fahrradverleih B: 3,50 € je Stunde ohne Grundgebühr.<br><br>**Vergleiche**, welcher Verleih wann günstiger ist.",
+      ["$A(x) = 2x + 6$ und $B(x) = 3,5x$", "Gleich teuer: $2x + 6 = 3,5x$, also $x = 4$ (beide 14 €)", "Unter 4 Stunden ist **B** günstiger, über 4 Stunden **A**."]],
+    ["III", "Beurteile", "K4, K1", 5, "Grenzen des Modells", "Ein Kind ist mit 4 Jahren 104 cm und mit 6 Jahren 118 cm groß.<br><br>**Bestimme** daraus eine lineare Funktion und **beurteile**, ob sie die Größe mit 30 Jahren vorhersagt.",
+      ["Zuwachs: 14 cm in 2 Jahren, also $m = 7$", "$104 = 7·4 + b$, also $b = 76$ und $f(x) = 7x + 76$", "$f(30) = 286$, also 2,86 m. Das ist **unsinnig**.", "Das Modell passt nur für das Kindesalter. Danach wächst man langsamer und schließlich nicht mehr."]]
+  ])
+]});
+/* ENDE PAKET ma8_linear */
+
+/* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
 function cats(){ return katalog().kategorien; }
@@ -7379,7 +7535,7 @@ function renderClassGrid(){
    Jeder Katalog traegt dafuer die Felder fach, stufe und inhalt.
    Gespeichert wird weiterhin nur der Index state.katalog. */
 
-function stufenRang(s){ return s === "E-Phase" ? 99 : parseInt(s, 10); }
+function stufenRang(s){ return {"E-Phase":97, "Q1":98, "Q2":99}[s] || parseInt(s, 10); }
 
 /* Sammelt die Werte eines Feldes aus allen Katalogen, die dem Filter genuegen. */
 function werteFuer(feld, filter){
@@ -18758,6 +18914,51 @@ var QE_VEKTOREN = {
 };
 
 var Q_SAETZE = [Q7_RATIONAL, Q7_BASAL, Q2_QUANTEN, QE_KINEMATIK, Q8_TERME, Q6_BRUECHE, Q8_FLAECHE, Q10_EXPONENTIAL, Q1_EBENEN, Q10_ENERGIEFORMEN, Q7_FUNKTIONEN, QE_KURVE, QQ1_SCHWINGUNGEN, QE_STOESSE, Q7_PROZENT, Q10_AEHNLICH, Q10_ENERGIEFORMELN, Q2_ATOM, QE_VEKTOREN];
+/* Weitere Saetze haengen sich hier hinten an (qstate merkt sich den Index). */
+/* == QUIZ-PAKETE == */
+
+/* PAKET QUIZ ma8_linear */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"8", titel:"Lineare Funktionen",
+  unter:"Klasse 8, Training: Funktionsbegriff, Steigung und y-Achsenabschnitt, Graphen, Gleichung aufstellen, Nullstelle und Schnittpunkt, Sachaufgaben. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Funktion oder nicht?", "Steigung und y-Achsenabschnitt", "Graph und Gleichung", "Gleichung aufstellen", "Nullstelle und Schnittpunkt", "Sachaufgaben"],
+  fragen:jQ([
+    [0, "Wann ist ein Zusammenhang eine Funktion?", ["Zu jedem $x$-Wert gehört genau ein $y$-Wert.", "Zu jedem $y$-Wert gehört genau ein $x$-Wert.", "Zu jedem $x$-Wert gehört ein anderer $y$-Wert.", "Alle Punkte liegen auf einer Geraden."], "Mehrere $x$-Werte dürfen denselben $y$-Wert haben, umgekehrt nicht."],
+    [0, "Welche Punkte können **nicht** alle zum Graphen einer Funktion gehören?", ["$(1|2)$, $(3|4)$, $(1|5)$", "$(1|2)$, $(3|2)$, $(5|2)$", "$(0|0)$, $(1|1)$, $(2|4)$", "$(-1|3)$, $(0|3)$, $(1|7)$"], "Zu $x = 1$ gehören hier zwei Werte, 2 und 5."],
+    [0, "$f(x) = 2x + 3$. Wie groß ist $f(-4)$?", ["$-5$", "$5$", "$11$", "$-11$"], "$2·(-4) + 3 = -8 + 3 = -5$"],
+    [0, "Was bedeutet $f(3) = 7$?", ["An der Stelle 3 hat $f$ den Wert 7.", "An der Stelle 7 hat $f$ den Wert 3.", "Die Steigung von $f$ ist $~{7|3}$.", "$f$ hat 3 Nullstellen."], "In der Klammer steht der $x$-Wert, hinter dem Gleichheitszeichen der $y$-Wert."],
+    [0, "$f(x) = 4x - 1$. Für welches $x$ gilt $f(x) = 11$?", ["$3$", "$43$", "$2,5$", "$12$"], "$4x - 1 = 11$, also $4x = 12$ und $x = 3$. 43 ist $f(11)$."],
+    [1, "Welche Steigung hat der Graph von $f(x) = 4 - 3x$?", ["$-3$", "$4$", "$3$", "$1$"], "Die Steigung ist die Zahl vor dem $x$ mit ihrem Vorzeichen: $f(x) = -3x + 4$."],
+    [1, "Wo schneidet der Graph von $f(x) = 2x - 5$ die $y$-Achse?", ["bei $-5$", "bei $5$", "bei $2$", "bei $2,5$"], "$f(0) = -5$. Bei $2,5$ liegt die Nullstelle."],
+    [1, "Der Graph einer linearen Funktion hat die Steigung $m = 0$. Wie verläuft er?", ["parallel zur $x$-Achse", "parallel zur $y$-Achse", "durch den Ursprung", "steigend"], "$f(x) = 0·x + b = b$, der Funktionswert ist überall gleich."],
+    [1, "$m = -~{2|3}$: Wie kommst du von einem Punkt der Geraden zu einem weiteren?", ["3 nach rechts, 2 nach unten", "2 nach rechts, 3 nach unten", "3 nach rechts, 2 nach oben", "2 nach links, 3 nach oben"], "Der Nenner gibt den Weg nach rechts an, der Zähler den Weg nach oben oder unten."],
+    [1, "Welcher Graph verläuft am steilsten?", ["$f(x) = -4x + 1$", "$f(x) = 3x + 9$", "$f(x) = 0,5x + 20$", "$f(x) = -x - 8$"], "Für die Steilheit zählt der Betrag der Steigung: 4 ist am größten. Der $y$-Achsenabschnitt spielt keine Rolle."],
+    [1, "Der Graph von $f(x) = 2x + 3$ wird um 4 nach unten verschoben. Welche Gleichung entsteht?", ["$g(x) = 2x - 1$", "$g(x) = -2x + 3$", "$g(x) = 2x + 7$", "$g(x) = -4x + 3$"], "Nur der $y$-Achsenabschnitt ändert sich: $3 - 4 = -1$."],
+    [2, "Welche Gleichung gehört zum Graphen?", ["$f(x) = 2x - 1$", "$f(x) = -x + 2$", "$f(x) = 0,5x - 1$", "$f(x) = 2x + 1$"], "Schnitt mit der $y$-Achse bei $-1$, 1 nach rechts und 2 nach oben.", eDia({xmin:-3, xmax:6, ymin:-2, ymax:3.4, gx:1, gy:1, fn:[function(x){ return 2*x - 1; }]})],
+    [2, "Welche Gleichung gehört zum Graphen?", ["$f(x) = -~{1|2}x + 2$", "$f(x) = -2x + 2$", "$f(x) = ~{1|2}x + 2$", "$f(x) = -~{1|2}x + 4$"], "Schnitt mit der $y$-Achse bei 2, 2 nach rechts und 1 nach unten. Die 4 ist die Nullstelle.", eDia({xmin:-3, xmax:6, ymin:-2, ymax:3.6, gx:1, gy:1, fn:[function(x){ return 2 - 0.5*x; }]})],
+    [2, "Lies die Steigung ab.", ["$~{3|2}$", "$~{2|3}$", "$3$", "$-~{3|2}$"], "Von $(0|-1)$ nach $(2|2)$: 2 nach rechts, 3 nach oben.", eDia({xmin:-3, xmax:6, ymin:-2, ymax:3.6, gx:1, gy:1, fn:[function(x){ return 1.5*x - 1; }], pkt:[[0, -1], [2, 2]]})],
+    [2, "Welcher Punkt liegt auf dem Graphen von $f(x) = -2x + 5$?", ["$(3|-1)$", "$(3|1)$", "$(-1|3)$", "$(5|0)$"], "$f(3) = -6 + 5 = -1$"],
+    [2, "Für eine Gerade gilt $m < 0$ und $b > 0$. Welcher Verlauf passt?", ["fällt und schneidet die $y$-Achse oberhalb von 0", "fällt und schneidet die $y$-Achse unterhalb von 0", "steigt und schneidet die $y$-Achse oberhalb von 0", "steigt und schneidet die $y$-Achse unterhalb von 0"], "$m < 0$ bedeutet fallend, $b > 0$ einen Schnitt oberhalb des Ursprungs."],
+    [2, "Zu welcher Funktion gehört die Tabelle?<br>$x$: 0 | 2 | 4<br>$y$: 3 | 7 | 11", ["$f(x) = 2x + 3$", "$f(x) = 4x + 3$", "$f(x) = 3x + 2$", "$f(x) = 2x + 7$"], "Wert bei 0 ist 3. In 2 Schritten steigt $y$ um 4, also um 2 je Schritt."],
+    [3, "Eine Gerade geht durch $(0|4)$ und $(2|10)$. Wie lautet die Gleichung?", ["$f(x) = 3x + 4$", "$f(x) = 6x + 4$", "$f(x) = 5x + 4$", "$f(x) = 4x + 3$"], "$m = ~{10 - 4|2 - 0} = 3$ und $b = 4$"],
+    [3, "Welche Steigung hat die Gerade durch $A(1|6)$ und $B(4|0)$?", ["$-2$", "$2$", "$-~{1|2}$", "$-6$"], "$m = ~{0 - 6|4 - 1} = -2$"],
+    [3, "Eine Gerade mit $m = 2$ geht durch $P(3|1)$. Wie groß ist $b$?", ["$-5$", "$1$", "$7$", "$5$"], "$1 = 2·3 + b$, also $b = -5$"],
+    [3, "Welche Gerade ist parallel zum Graphen von $f(x) = 3x + 2$ und geht durch $(0|-4)$?", ["$g(x) = 3x - 4$", "$g(x) = -4x + 2$", "$g(x) = -3x - 4$", "$g(x) = 3x + 6$"], "Parallel heißt gleiche Steigung, also $m = 3$. Durch $(0|-4)$ ist $b = -4$."],
+    [3, "Eine Gerade geht durch den Ursprung und $P(4|-2)$. Wie lautet die Gleichung?", ["$f(x) = -~{1|2}x$", "$f(x) = -2x$", "$f(x) = 4x - 2$", "$f(x) = ~{1|2}x$"], "$b = 0$ und $m = ~{-2|4} = -~{1|2}$"],
+    [4, "Welche Nullstelle hat $f(x) = 3x + 12$?", ["$-4$", "$4$", "$12$", "$-9$"], "$3x + 12 = 0$, also $3x = -12$ und $x = -4$"],
+    [4, "Wie findest du die Nullstelle einer Funktion rechnerisch?", ["$f(x) = 0$ setzen und nach $x$ auflösen", "$x = 0$ einsetzen und ausrechnen", "$m = 0$ setzen und $b$ ablesen", "$b$ durch $m$ teilen"], "Die Nullstelle ist ein $x$-Wert. Setzt du $x = 0$ ein, bekommst du den $y$-Achsenabschnitt."],
+    [4, "An welcher Stelle schneiden sich die Graphen von $f(x) = 4x - 3$ und $g(x) = 2x + 5$?", ["$x = 4$", "$x = 1$", "$x = 13$", "$x = ~{4|3}$"], "$4x - 3 = 2x + 5$, also $2x = 8$ und $x = 4$. Der $y$-Wert ist 13."],
+    [4, "Wie viele Schnittpunkte haben die Graphen von $f(x) = 5x + 1$ und $g(x) = 5x - 1$?", ["keinen", "genau einen", "genau zwei", "unendlich viele"], "Gleiche Steigung, verschiedene $y$-Achsenabschnitte: Die Geraden sind parallel."],
+    [4, "Welche lineare Funktion hat **keine** Nullstelle?", ["$f(x) = 4$", "$f(x) = 4x$", "$f(x) = -4x - 4$", "$f(x) = x - 4$"], "Der Graph von $f(x) = 4$ verläuft parallel zur $x$-Achse und erreicht sie nie."],
+    [5, "Ein Handytarif kostet 5 € Grundgebühr im Monat und 3 € je Gigabyte. Welche Gleichung passt ($x$ in Gigabyte)?", ["$f(x) = 3x + 5$", "$f(x) = 5x + 3$", "$f(x) = 8x$", "$f(x) = 3x - 5$"], "Die Grundgebühr ist fest ($b = 5$), der Preis je Gigabyte ist die Steigung."],
+    [5, "In einer Regentonne sind $f(x) = 80 - 4x$ Liter Wasser ($x$ in Minuten). Was bedeutet die 4?", ["Je Minute fließen 4 Liter ab.", "Je Minute kommen 4 Liter dazu.", "Nach 4 Minuten ist die Tonne leer.", "Am Anfang sind 4 Liter in der Tonne."], "Die Steigung $-4$ gibt die Änderung je Minute an. Leer ist die Tonne nach 20 Minuten."],
+    [5, "Welche Situation gehört zu einer linearen Funktion?", ["Ein Pool wird gleichmäßig gefüllt.", "Ein Ball fällt von einem Turm.", "Bakterien verdoppeln sich jede Stunde.", "Tee kühlt in der Küche ab."], "Linear heißt: In gleichen Zeiten kommt immer gleich viel dazu."],
+    [5, "Drucker A: 60 € und 0,10 € je Seite. Drucker B: 90 € und 0,05 € je Seite. Ab wie vielen Seiten lohnt sich B?", ["ab mehr als 600", "ab mehr als 300", "ab mehr als 200", "nie"], "30 € Unterschied, je Seite spart man 0,05 €: $30 : 0,05 = 600$"],
+    [5, "Eine Kerze ist nach 2 Stunden 14 cm und nach 5 Stunden 8 cm hoch. Wie hoch war sie am Anfang?", ["18 cm", "16 cm", "20 cm", "22 cm"], "6 cm in 3 Stunden sind 2 cm je Stunde. $14 + 2·2 = 18$"]
+  ])
+});
+/* ENDE PAKET ma8_linear */
+
+/* == ENDE QUIZ-PAKETE == */
 
 /* -----------------------------------------------------------------------
    LIVE-QUIZ: QR-Code

@@ -128,3 +128,14 @@ alle Fragen lesen, der Trainer-Pool hat Fehler.
 **Jeopardy-Katalog.** Kategorien-Array anlegen, dann Eintrag in `KATALOGE` mit
 `id`, `titel`, `fach`, `stufe`, `inhalt`, `unter`, `hinweis`, `bezug`,
 optional `farben`. Die Kaskade Fach → Stufe → Inhalt entsteht daraus von selbst.
+
+**Pakete im Kompaktformat (seit 26.12.2026).** Neue Jeopardy-Kataloge und Live-Quiz-Sätze
+stehen zwischen den Marken `== JEOPARDY-PAKETE ==` und `== QUIZ-PAKETE ==` und hängen sich mit
+`KATALOGE.push({…})` bzw. `Q_SAETZE.push({…})` an. Neue Sätze deshalb **hinter das letzte Paket**,
+nicht mehr in die Listen-Literale davor, sonst verschieben sich die gespeicherten Indizes.
+`jK(name, fragen)` baut eine Kategorie aus `[AFB, Operator, Kompetenz, Minuten, Bezug, Frage,
+[Lösungsschritte], Bild]` (100 bis 500 Punkte der Reihe nach), `jQ(fragen)` Quizfragen aus
+`[Bereich, Frage, [richtige Antwort, falsche …], Erklärung, Bild, {fest:1, r:n}]`. Formeln
+stehen in `$…$`: `^{}` hoch, `_{}` tief, `~{z|n}` Bruch, `√{}` Wurzel, `>{n}` Vektorpfeil,
+`#{1|2|3}` Spaltenvektor, `!{AB}` Strecke, `[km/h]` aufrecht. `**Wort**` wird fett.
+Der Offline-Code des Live-Quiz fasst 128 Sätze (7 Bit).
