@@ -9317,6 +9317,109 @@ KATALOGE.push({ id:"phq2_roentgen",
 ]});
 /* ENDE PAKET phq2_roentgen */
 
+/* PAKET JEOPARDY mae_ableitung */
+/* eDia mit farbigen Geraden: li = [[x1, y1, x2, y2]], und Beschriftung: tx = [[x, y, Text]] */
+function maeaDia(o){
+  function X(x){ return +(30 + (x - o.xmin)*426/(o.xmax - o.xmin)).toFixed(1); }
+  function Y(y){ return +(22 + (o.ymax - y)*248/(o.ymax - o.ymin)).toFixed(1); }
+  var v = "", n = "";
+  (o.li || []).forEach(function(l){
+    v += '<path d="M' + X(l[0]) + ' ' + Y(l[1]) + 'L' + X(l[2]) + ' ' + Y(l[3]) + '" style="stroke:var(--mathe); stroke-width:3; fill:none"/>';
+  });
+  (o.tx || []).forEach(function(t){
+    n += '<text x="' + X(t[0]) + '" y="' + (Y(t[1]) + 6) + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:700; font-style:italic; paint-order:stroke; stroke:var(--surface-page); stroke-width:4px">' + t[2] + '</text>';
+  });
+  return eDia(o).replace("</svg>", function(m){ return v + n + m; });
+}
+/* vier kleine Schaubilder A bis D, x und y von -4 bis 4 */
+function maeaVier(fn){
+  var s = '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 480 440" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:17px">';
+  fn.forEach(function(f, k){
+    var mx = 125 + (k % 2)*235, my = 110 + (k > 1 ? 1 : 0)*220, e = 23, g = "", p = [], i, x, y;
+    for(i = -4; i <= 4; i++) g += '<path d="M' + (mx + i*e) + ' ' + (my - 4*e) + 'v' + 8*e + 'M' + (mx - 4*e) + ' ' + (my + i*e) + 'h' + 8*e + '"/>';
+    s += '<g style="stroke:var(--line-2); stroke-width:1; fill:none">' + g + '</g>' +
+      '<path d="M' + (mx - 4*e) + ' ' + my + 'h' + 8.5*e + 'm-7 -4l7 4l-7 4M' + mx + ' ' + (my + 4*e) + 'v' + (-8.5*e) + 'm-4 7l4 -7l4 7" style="stroke:var(--fg-3); stroke-width:1.6; fill:none"/>';
+    for(i = 0; i <= 160; i++){ x = -4 + i/20; y = f(x); if(Math.abs(y) <= 4) p.push((mx + x*e).toFixed(1) + "," + (my - y*e).toFixed(1)); }
+    s += '<polyline points="' + p.join(" ") + '" style="fill:none; stroke:var(--fg-1); stroke-width:3.5"/>' +
+      '<g style="fill:var(--fg-2)"><text x="' + (mx + e) + '" y="' + (my + 19) + '" text-anchor="middle" style="paint-order:stroke; stroke:var(--surface-page); stroke-width:4px">1</text>' +
+      '<text x="' + (mx - 6) + '" y="' + (my - e + 6) + '" text-anchor="end" style="paint-order:stroke; stroke:var(--surface-page); stroke-width:4px">1</text></g>' +
+      '<text x="' + (mx - 4*e - 22) + '" y="' + (my - 4*e + 16) + '" style="fill:var(--mathe); font-weight:700; font-size:22px">' + "ABCD".charAt(k) + '</text>';
+  });
+  return s + '</svg></div>';
+}
+KATALOGE.push({ id:"mae_ableitung",
+  titel:"Mathematik — Ableitung", fach:"Mathematik", stufe:"E-Phase", inhalt:"Ableitung",
+  unter:"E-Phase, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Checkliste E-Phase",
+  kategorien:[
+  jK("Mittlere Änderung", [
+    ["I", "Berechne", "K6", 1, "Mittlere Änderungsrate berechnen", "**Berechnen** Sie die mittlere Änderungsrate von $f(x) = x^{2} + 1$ auf $[1;4]$.",
+      ["$f(4) = 17$ und $f(1) = 2$", "$~{17 - 2|4 - 1} = ~{15|3} = 5$"]],
+    ["I–II", "Bestimme", "K5, K4", 2, "Mittlere Geschwindigkeit ablesen", "Das Diagramm zeigt den Weg bei einer Radtour mit Pause.<br><br>**Bestimmen** Sie die mittlere Geschwindigkeit zwischen der 10. und der 40. Minute in km/h.",
+      ["Weg: $10 - 4 = 6$, also 6 km in 30 min", "Das sind **12 km/h**. Die Pause zählt mit.", "Im Diagramm: Steigung der Sekante durch $(10|4)$ und $(40|10)$"],
+      kDia({xmax:45, ymax:12, gx:5, gy:2, lx:10, xname:"t in min", yname:"s in km", linien:[{p:[[0, 0], [10, 4], [20, 4], [40, 10]]}]})],
+    ["II", "Korrigiere", "K1, K4", 3, "Fehler im Sachzusammenhang", "Ein Pegel zeigt um 8 Uhr 510 cm und um 14 Uhr 210 cm. Nour rechnet $~{14 - 8|510 - 210} = 0,02$ und sagt: „Das Wasser steigt um 0,02 cm pro Stunde.“<br><br>**Erklären** Sie beide Fehler im Bruch und **korrigieren** Sie.",
+      ["Zähler und Nenner sind vertauscht: Die Höhenänderung gehört in den Zähler, die Zeit in den Nenner.", "Reihenfolge: immer später minus früher, oben und unten gleich.", "$~{210 - 510|14 - 8} = ~{-300|6} = -50$", "Das Wasser **fällt** im Mittel um 50 cm pro Stunde."]],
+    ["II–III", "Bestimme", "K3, K6", 4, "Intervallgrenze gesucht", "**Bestimmen** Sie $b > 1$ so, dass die mittlere Änderungsrate von $f(x) = x^{2}$ auf $[1;b]$ gleich 6 ist.",
+      ["Ansatz: $~{b^{2} - 1|b - 1} = 6$", "3. binomische Formel: $~{(b - 1)·(b + 1)|b - 1} = b + 1$", "$b + 1 = 6$, also $b = 5$", "Probe: $~{25 - 1|5 - 1} = 6$ ✓"]],
+    ["III", "Beurteile", "K1, K3", 5, "Änderungsraten zusammensetzen", "Die mittlere Änderungsrate von $f$ ist auf $[0;2]$ gleich 3 und auf $[2;6]$ gleich 6. Jonas sagt: „Auf $[0;6]$ ist sie dann 4,5.“<br><br>**Beurteilen** Sie die Aussage und **nennen** Sie eine Bedingung, unter der Jonas' Verfahren stimmt.",
+      ["**Falsch.** Zuwachs auf $[0;2]$: $3·2 = 6$, auf $[2;6]$: $6·4 = 24$", "Auf $[0;6]$: $~{6 + 24|6} = 5$", "Das längere Intervall zählt stärker.", "Der Mittelwert der beiden Raten stimmt, wenn beide Intervalle **gleich lang** sind."]]
+  ]),
+  jK("Sekante und Tangente", [
+    ["I", "Gib an", "K2, K5", 1, "Bedeutung am Graphen", "**Geben** Sie **an**, was am Graphen von $f$ die beiden Größen bedeuten:<br>a) $~{f(a + h) - f(a)|h}$ mit $h ≠ 0$<br>b) $f′(a)$",
+      ["a) Steigung der **Sekante** durch die Punkte an den Stellen $a$ und $a + h$", "b) Steigung der **Tangente** (des Graphen) an der Stelle $a$"]],
+    ["I–II", "Bestimme", "K5", 2, "Ableitung am Graphen ablesen", "Eingezeichnet sind der Graph von $f$ und die Tangenten an den Stellen 0 und 4.<br><br>**Bestimmen** Sie $f(4)$, $f′(4)$ und $f′(0)$.",
+      ["$f(4) = 2$ ist der Funktionswert.", "$f′(4) = 1$: Tangente 1 nach rechts, 1 nach oben", "$f′(0) = -1$: Tangente 1 nach rechts, 1 nach unten"],
+      maeaDia({vorn:1, xmin:-2, xmax:6, ymin:-1.5, ymax:4.5, gx:1, gy:1, fn:[function(x){ return 0.25*x*x - x + 2; }], li:[[-2, 4, 3.5, -1.5], [0.5, -1.5, 6, 4]], pkt:[[0, 2], [4, 2]]})],
+    ["II", "Berechne", "K6", 3, "Grenzwert der Differenzenquotienten", "**Berechnen** Sie $f′(3)$ für $f(x) = 2x^{2}$ als Grenzwert des Differenzenquotienten, also ohne Ableitungsregeln.",
+      ["$~{2·(3 + h)^{2} - 18|h} = ~{18 + 12h + 2h^{2} - 18|h}$", "$h$ ausklammern und kürzen: $12 + 2h$", "Für $h → 0$ ergibt sich $f′(3) = 12$."]],
+    ["II–III", "Bestimme", "K4, K6", 4, "Mittlere und momentane Rate", "Eine Kugel rollt eine Rampe hinab. Für den Weg gilt $s(t) = 0,5t^{2}$ ($t$ in s, $s$ in m).<br><br>**Bestimmen** Sie die mittlere Geschwindigkeit auf $[2;6]$ und den Zeitpunkt, zu dem die Kugel genau diese Geschwindigkeit hat.",
+      ["Mittlere Geschwindigkeit: $~{s(6) - s(2)|6 - 2} = ~{18 - 2|4} = 4$, also **4 m/s**", "Momentane Geschwindigkeit: $s′(t) = t$", "$s′(t) = 4$ gilt für $t = 4$, also **nach 4 s**.", "Am Graphen: Die Tangente bei 4 ist parallel zur Sekante."]],
+    ["III", "Begründe", "K1, K5", 5, "Stelle ohne Ableitung", "Es sei $f(x) = x$ für $x ≥ 0$ und $f(x) = -x$ für $x < 0$.<br><br>**Begründen** Sie mit dem Differenzenquotienten, dass $f$ an der Stelle 0 keine Ableitung hat. **Deuten** Sie das am Graphen.",
+      ["Differenzenquotient an der Stelle 0: $~{f(h) - f(0)|h} = ~{f(h)|h}$", "Für $h > 0$: $~{h|h} = 1$. Für $h < 0$: $~{-h|h} = -1$", "Von rechts und links ergeben sich verschiedene Werte. Es gibt keinen gemeinsamen Grenzwert.", "Der Graph hat bei 0 einen **Knick**, dort gibt es keine eindeutige Tangente."]]
+  ]),
+  jK("Ableiten nach Regeln", [
+    ["I", "Leite ab", "K6", 1, "Potenz-, Faktor- und Summenregel", "**Leiten** Sie $f(x) = 2x^{4} - 5x^{2} + 3x - 8$ **ab**.",
+      ["Jeden Summanden einzeln ableiten, Vorfaktoren bleiben stehen.", "$f′(x) = 8x^{3} - 10x + 3$", "Die Konstante $-8$ fällt weg."]],
+    ["I–II", "Bestimme", "K6", 2, "Erst umformen, dann ableiten", "**Bestimmen** Sie die Ableitungen:<br>a) $f(x) = (x - 3)·(x + 5)$<br>b) $g(x) = (2x)^{3}$",
+      ["a) Ausmultiplizieren: $f(x) = x^{2} + 2x - 15$, also $f′(x) = 2x + 2$", "b) Klammer auflösen: $g(x) = 8x^{3}$, also $g′(x) = 24x^{2}$", "Häufiger Fehler bei b): $6x^{2}$, weil die 2 nicht mit potenziert wird."]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler beim Ableiten", "Sofia leitet $f(x) = ~{1|2}x^{4} - 3x + 5$ ab:<br>$f′(x) = 2x^{3} - 3x + 5$<br><br>**Erklären** Sie beide Fehler und **korrigieren** Sie. **Bestimmen** Sie dann $f″(x)$.",
+      ["$-3x$ hat die Ableitung $-3$, denn die Gerade hat überall die Steigung $-3$.", "Die Konstante 5 hat die Ableitung 0, sie verschiebt den Graphen nur.", "$f′(x) = 2x^{3} - 3$", "$f″(x) = 6x^{2}$"]],
+    ["II–III", "Bestimme", "K3, K6", 4, "Stellen gleicher Steigung", "**Bestimmen** Sie alle Stellen, an denen die Graphen von $f(x) = x^{3} - 2x$ und $g(x) = 3x^{2} + 7x$ dieselbe Steigung haben.",
+      ["Ableitungen gleichsetzen: $3x^{2} - 2 = 6x + 7$", "$3x^{2} - 6x - 9 = 0$, also $x^{2} - 2x - 3 = 0$", "$x_{1} = 3$ und $x_{2} = -1$", "Probe: $f′(3) = g′(3) = 25$ und $f′(-1) = g′(-1) = 1$ ✓"]],
+    ["III", "Begründe", "K1, K6", 5, "Ableitungsregeln begründen", "Die Funktion $f$ hat überall eine Ableitung.<br><br>**Begründen** Sie mit dem Differenzenquotienten:<br>a) $g(x) = f(x) + c$ hat die Ableitung $g′(x) = f′(x)$.<br>b) $k(x) = c·f(x)$ hat die Ableitung $k′(x) = c·f′(x)$.",
+      ["a) $g(x + h) - g(x) = f(x + h) + c - f(x) - c$", "$c$ hebt sich weg. Der Differenzenquotient ist derselbe wie bei $f$, also auch der Grenzwert.", "b) $~{c·f(x + h) - c·f(x)|h} = c·~{f(x + h) - f(x)|h}$", "Der Bruch geht für $h → 0$ gegen $f′(x)$, der Faktor $c$ bleibt."]]
+  ]),
+  jK("Graph der Ableitung", [
+    ["I", "Gib an", "K5", 1, "Vorzeichen der Ableitung", "Gezeigt ist der Graph von $f$.<br><br>**Geben** Sie **an**, für welche $x$ gilt: $f′(x) = 0$, $f′(x) > 0$, $f′(x) < 0$.",
+      ["$f′(x) = 0$ bei $x = 2$ (waagerechte Tangente)", "$f′(x) > 0$ für $x < 2$ (Graph steigt)", "$f′(x) < 0$ für $x > 2$ (Graph fällt)"],
+      eDia({vorn:1, xmin:-2, xmax:6, ymin:-2, ymax:4, gx:1, gy:1, fn:[function(x){ return 3 - 0.5*(x - 2)*(x - 2); }]})],
+    ["I–II", "Beschreibe", "K5, K1", 2, "Verschieben und Spiegeln", "**Beschreiben** Sie, wie sich der Graph von $f′$ ändert, wenn man den Graphen von $f$<br>a) um 3 nach oben verschiebt,<br>b) um 2 nach rechts verschiebt,<br>c) an der $x$-Achse spiegelt.",
+      ["a) Gar nicht: Alle Steigungen bleiben gleich.", "b) Er wird auch um 2 nach rechts verschoben.", "c) Er wird auch an der $x$-Achse gespiegelt: Aus Steigung $m$ wird $-m$."]],
+    ["II", "Skizziere", "K5", 4, "Graphisch ableiten", "Gezeigt ist der Graph einer ganzrationalen Funktion $f$ vom Grad 3.<br><br>**Skizzieren** Sie den Graphen von $f′$ und **erläutern** Sie Ihr Vorgehen.",
+      ["Waagerechte Tangenten bei 0 und 2: Dort hat $f′$ **Nullstellen**.", "$f$ steigt für $x < 0$ und für $x > 2$: $f′$ liegt oberhalb der $x$-Achse.", "$f$ fällt für $0 < x < 2$: $f′$ liegt unterhalb, am tiefsten bei $x = 1$ (steilste Stelle).", "Skizze: nach oben geöffnete Parabel durch $(0|0)$ und $(2|0)$, Scheitelpunkt etwa $(1|-1,5)$"],
+      eDia({vorn:1, xmin:-2, xmax:4, ymin:-2, ymax:3, gx:1, gy:1, fn:[function(x){ return 0.5*x*x*x - 1.5*x*x + 1; }]})],
+    ["II–III", "Entscheide", "K1, K5", 4, "Von der Ableitung zur Funktion", "Gezeigt ist der Graph der **Ableitung** $f′$.<br><br>**Entscheiden** Sie: richtig, falsch oder nicht entscheidbar? Begründen Sie.<br>a) Der Graph von $f$ hat bei $x = 0$ eine waagerechte Tangente.<br>b) $f$ steigt für $-2 < x < 2$.<br>c) $f(0) = 2$",
+      ["a) **Falsch:** $f′(0) = 2$, der Graph von $f$ hat dort die Steigung 2.", "b) **Richtig:** Dort ist $f′(x) > 0$.", "c) **Nicht entscheidbar:** $f′$ gibt nur Steigungen an. Verschiebt man den Graphen von $f$ nach oben, bleibt $f′$ gleich."],
+      maeaDia({vorn:1, xmin:-4, xmax:4, ymin:-2.5, ymax:3, gx:1, gy:1, fn:[function(x){ return 2 - 0.5*x*x; }], tx:[[1.75, 1.35, "f′"]]})],
+    ["III", "Begründe", "K1, K5", 5, "Symmetrie beim Ableiten", "Der Graph einer ganzrationalen Funktion $f$ ist achsensymmetrisch zur $y$-Achse.<br><br>**Begründen** Sie am Graphen **und** am Funktionsterm, dass der Graph von $f′$ punktsymmetrisch zum Ursprung ist.",
+      ["Graph: Die Tangenten an den Stellen $a$ und $-a$ sind Spiegelbilder an der $y$-Achse.", "Ihre Steigungen haben entgegengesetzte Vorzeichen: $f′(-a) = -f′(a)$. Das ist Punktsymmetrie zum Ursprung.", "Term: $f$ hat nur gerade Exponenten (und eventuell eine Konstante).", "Beim Ableiten sinkt jeder Exponent um 1, die Konstante fällt weg. $f′$ hat nur ungerade Exponenten."]]
+  ]),
+  jK("Tangente gesucht", [
+    ["I", "Gib an", "K6", 2, "Tangente aus Punkt und Steigung", "Es ist $f(1) = 4$ und $f′(1) = -2$.<br><br>**Geben** Sie eine Gleichung der Tangente an der Stelle 1 **an**.",
+      ["Steigung $m = f′(1) = -2$, Punkt $(1|4)$", "$4 = -2·1 + b$, also $b = 6$", "$y = -2x + 6$"]],
+    ["I–II", "Bestimme", "K6", 3, "Tangentengleichung bestimmen", "**Bestimmen** Sie die Gleichung der Tangente an den Graphen von $f(x) = x^{2} - 3x$ an der Stelle 4.",
+      ["Punkt: $f(4) = 16 - 12 = 4$", "Steigung: $f′(x) = 2x - 3$, also $f′(4) = 5$", "$4 = 5·4 + b$, also $b = -16$", "$y = 5x - 16$"]],
+    ["II", "Prüfe", "K6, K1", 3, "Gerade als Tangente prüfen", "**Prüfen** Sie, ob die Gerade $y = 4x - 3$ eine Tangente an den Graphen von $f(x) = x^{2} + 1$ ist.",
+      ["Stelle mit Steigung 4: $f′(x) = 2x = 4$, also $x = 2$", "Punkt am Graphen: $f(2) = 5$", "Punkt der Geraden: $4·2 - 3 = 5$ ✓", "Punkt und Steigung stimmen überein: **Ja**, Tangente an der Stelle 2."]],
+    ["II–III", "Ermittle", "K3, K6", 5, "Tangenten parallel zu einer Geraden", "**Ermitteln** Sie die Gleichungen aller Tangenten an den Graphen von $f(x) = ~{1|3}x^{3} - 4x$, die parallel zur Geraden $y = 5x$ sind.",
+      ["Parallel heißt gleiche Steigung: $f′(x) = x^{2} - 4 = 5$", "$x^{2} = 9$, also $x_{1} = 3$ und $x_{2} = -3$", "$f(3) = 9 - 12 = -3$, Tangente $y = 5x - 18$", "$f(-3) = -9 + 12 = 3$, Tangente $y = 5x + 18$"]],
+    ["III", "Zeige", "K1, K3", 5, "Tangenten an die Normalparabel", "**Zeigen** Sie für $f(x) = x^{2}$: Die Tangente an der Stelle $a ≠ 0$ schneidet die $x$-Achse an der Stelle $~{a|2}$.<br><br>**Erläutern** Sie, wie man damit eine Tangente ohne Rechnung zeichnet.",
+      ["Punkt $(a|a^{2})$, Steigung $f′(a) = 2a$", "$a^{2} = 2a·a + b$, also $b = -a^{2}$ und $y = 2ax - a^{2}$", "Nullstelle: $2ax = a^{2}$. Wegen $a ≠ 0$ ist $x = ~{a|2}$.", "Zeichnen: Gerade durch $(a|a^{2})$ und $(~{a|2}|0)$, also durch die Mitte zwischen 0 und $a$ auf der $x$-Achse"]]
+  ])
+]});
+/* ENDE PAKET mae_ableitung */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -21436,6 +21539,52 @@ Q_SAETZE.push({ fach:"Physik", stufe:"Q2", titel:"Röntgenstrahlung",
   ])
 });
 /* ENDE PAKET phq2_roentgen */
+
+/* PAKET QUIZ mae_ableitung */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"E", titel:"Ableitung",
+  unter:"E-Phase, Training: mittlere und lokale Änderungsrate, Ableitungsregeln, Graph der Ableitung, Tangente, Sachzusammenhang. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Mittlere Änderungsrate", "Lokale Änderungsrate", "Ableitungsregeln", "Graph der Ableitung", "Tangente", "Sachzusammenhang"],
+  fragen:jQ([
+    [0, "Womit berechnet man die mittlere Änderungsrate von $f$ auf $[a;b]$?", ["$~{f(b) - f(a)|b - a}$", "$~{b - a|f(b) - f(a)}$", "$~{f(a) + f(b)|2}$", "$f(b) - f(a)$"], "Änderung der Funktionswerte geteilt durch Änderung der $x$-Werte"],
+    [0, "Wie groß ist die mittlere Änderungsrate von $f(x) = x^{2} + 2x$ auf $[0;3]$?", ["$5$", "$15$", "$8$", "$~{1|5}$"], "$~{15 - 0|3 - 0} = 5$. 15 ist nur der Zuwachs, 8 ist $f′(3)$."],
+    [0, "Es ist $f(2) = 9$ und $f(6) = 1$. Wie groß ist die mittlere Änderungsrate auf $[2;6]$?", ["$-2$", "$2$", "$-~{1|2}$", "$-8$"], "$~{1 - 9|6 - 2} = ~{-8|4} = -2$"],
+    [0, "Die mittlere Änderungsrate von $f$ auf $[0;4]$ ist 0. Was folgt daraus?", ["$f(0) = f(4)$", "$f(4) = 0$", "$f′(4) = 0$", "$f$ ist auf $[0;4]$ konstant."], "Der Zähler $f(4) - f(0)$ ist 0. Dazwischen kann $f$ steigen und fallen."],
+    [0, "Welche Funktion hat in jedem Intervall dieselbe mittlere Änderungsrate?", ["$f(x) = 3x - 5$", "$f(x) = x^{2} + 3$", "$f(x) = 3x^{3}$", "$f(x) = -x^{2}$"], "Eine Gerade hat überall dieselbe Steigung, hier 3."],
+    [1, "Was gibt $f′(2)$ an?", ["die Steigung des Graphen an der Stelle 2", "den Funktionswert an der Stelle 2", "die mittlere Änderungsrate auf $[0;2]$", "die Stelle, an der die Steigung 2 ist"], "$f′(2)$ ist die lokale Änderungsrate, also die Steigung der Tangente bei $x = 2$."],
+    [1, "$Q$ rückt auf dem Graphen immer näher an $P$ heran. Wogegen strebt die Sekante durch $P$ und $Q$?", ["gegen die Tangente in $P$", "gegen die Senkrechte zur Tangente in $P$", "gegen die Parallele zur $x$-Achse durch $P$", "gegen die Gerade durch $P$ und den Ursprung"], "Die Sekantensteigungen nähern sich der Ableitung, das ist die Tangentensteigung."],
+    [1, "Der Differenzenquotient $~{f(5 + h) - f(5)|h}$ ist gleich $10 + h$. Wie groß ist $f′(5)$?", ["$10$", "$5$", "$15$", "$0$"], "Für $h → 0$ geht $10 + h$ gegen 10."],
+    [1, "Vereinfachen Sie $~{(4 + h)^{2} - 16|h}$ für $h ≠ 0$.", ["$8 + h$", "$h$", "$8$", "$4 + h$"], "$(4 + h)^{2} = 16 + 8h + h^{2}$. Wer $8h$ vergisst, erhält $h$. Die 8 ist erst der Grenzwert."],
+    [1, "Eingezeichnet ist die Tangente an der Stelle 1. Wie groß ist $f′(1)$?", ["$-2$", "$1$", "$2$", "$-~{1|2}$"], "Tangente: 1 nach rechts, 2 nach unten. 1 ist der Funktionswert $f(1)$.",
+      maeaDia({vorn:1, xmin:-1, xmax:5, ymin:-1.5, ymax:4, gx:1, gy:1, fn:[function(x){ return (x - 2)*(x - 2); }], li:[[-0.5, 4, 2.25, -1.5]], pkt:[[1, 1]]})],
+    [1, "Warum darf man im Differenzenquotienten $~{f(a + h) - f(a)|h}$ nicht sofort $h = 0$ einsetzen?", ["Der Nenner wäre 0.", "Der Zähler wäre negativ.", "Der Bruch hätte den Wert 1.", "$h$ muss positiv sein."], "Durch 0 kann man nicht teilen. Erst umformen und kürzen, dann den Grenzwert bilden."],
+    [2, "Welche Ableitung hat $f(x) = 5x^{3} - 4x + 9$?", ["$15x^{2} - 4$", "$15x^{2} - 4x$", "$15x^{2} + 5$", "$5x^{2} - 4$"], "$4x$ wird zu 4, die Konstante 9 fällt weg."],
+    [2, "Welche Ableitung hat $f(x) = ~{1|4}x^{4} - x^{2}$?", ["$x^{3} - 2x$", "$x^{3} - x$", "$4x^{3} - 2x$", "$~{1|4}x^{3} - 2x$"], "$~{1|4}·4x^{3} = x^{3}$ und $x^{2}$ wird zu $2x$."],
+    [2, "Welche Ableitung hat $f(x) = (x + 4)^{2}$?", ["$2x + 8$", "$2x + 4$", "$2x$", "$2x + 16$"], "Erst ausmultiplizieren: $x^{2} + 8x + 16$"],
+    [2, "Welche Ableitung hat $f(x) = 3^{2}$?", ["$0$", "$6$", "$9$", "$3$"], "$3^{2} = 9$ ist eine Konstante, der Graph ist eine waagerechte Gerade."],
+    [2, "$f(x) = 2x^{3} - x$. Wie groß ist $f′(-1)$?", ["$5$", "$-7$", "$-1$", "$7$"], "$f′(x) = 6x^{2} - 1$, also $6·(-1)^{2} - 1 = 5$. $-1$ ist $f(-1)$."],
+    [2, "Wie lautet die zweite Ableitung von $f(x) = x^{3} - 6x^{2}$?", ["$6x - 12$", "$3x^{2} - 12x$", "$6x - 6$", "$6x$"], "$f′(x) = 3x^{2} - 12x$, noch einmal ableiten: $f″(x) = 6x - 12$"],
+    [2, "Welche Funktion hat die Ableitung $f′(x) = 4x - 3$?", ["$f(x) = 2x^{2} - 3x + 8$", "$f(x) = 4x^{2} - 3x$", "$f(x) = 2x^{2} - 3$", "$f(x) = 4$"], "Ableiten zur Probe: $2·2x - 3 = 4x - 3$, die 8 fällt weg."],
+    [3, "Der Graph von $f$ hat bei $x = 3$ eine waagerechte Tangente. Was gilt für den Graphen von $f′$?", ["Er trifft bei $x = 3$ die $x$-Achse.", "Er verläuft bei $x = 3$ waagerecht.", "Er trifft bei $y = 3$ die $y$-Achse.", "Er hat bei $x = 3$ seinen höchsten Punkt."], "Waagerechte Tangente heißt $f′(3) = 0$, also Nullstelle von $f′$."],
+    [3, "Für $1 < x < 4$ gilt $f′(x) < 0$. Was folgt dort für den Graphen von $f$?", ["Er fällt.", "Er steigt.", "Er liegt unterhalb der $x$-Achse.", "Er hat dort eine Nullstelle."], "$f′$ gibt die Steigung an, nicht die Höhe. Ein fallender Graph kann oberhalb der $x$-Achse liegen."],
+    [3, "Der Graph von $f$ ist eine nach oben geöffnete Parabel mit dem Scheitelpunkt bei $x = 1$. Welches Bild zeigt den Graphen von $f′$?", ["Bild A", "Bild B", "Bild C", "Bild D"], "Links vom Scheitelpunkt ist die Steigung negativ, bei 1 null, rechts positiv: steigende Gerade durch $(1|0)$.",
+      maeaVier([function(x){ return 1 - x; }, function(x){ return x*x - 2*x - 1; }, function(x){ return x - 1; }, function(x){ return x + 1; }]), {fest:1, r:2}],
+    [3, "Gezeigt ist der Graph von $f$. Wo gilt $f′(x) < 0$?", ["für $-2 < x < 2$", "für $x < -2$", "für $x > 2$", "für $0 < x < 3$"], "$f′(x) < 0$ heißt: Der Graph fällt. Für $0 < x < 3$ ist $f(x) < 0$, das ist etwas anderes.",
+      eDia({vorn:1, xmin:-5, xmax:5, ymin:-4, ymax:4, gx:1, gy:1, fn:[function(x){ return (x*x*x - 12*x)/8; }]})],
+    [3, "Der Graph von $f$ wird um 5 nach oben verschoben. Was passiert mit dem Graphen von $f′$?", ["Er bleibt gleich.", "Er wird um 5 nach oben verschoben.", "Er wird um 5 nach rechts verschoben.", "Er wird um den Faktor 5 gestreckt."], "Beim Verschieben nach oben ändern sich die Steigungen nicht."],
+    [3, "$f$ ist eine ganzrationale Funktion vom Grad 4. Welchen Grad hat $f′$?", ["$3$", "$4$", "$2$", "$5$"], "Beim Ableiten sinkt der höchste Exponent um 1."],
+    [4, "Was haben der Graph von $f$ und seine Tangente an der Stelle $a$ dort gemeinsam?", ["den Punkt und die Steigung", "den Punkt, aber nicht die Steigung", "die Steigung, aber nicht den Punkt", "den $y$-Achsenabschnitt"], "Die Tangente geht durch $(a|f(a))$ und hat die Steigung $f′(a)$."],
+    [4, "Es ist $f(2) = 1$ und $f′(2) = 3$. Welche Gleichung hat die Tangente an der Stelle 2?", ["$y = 3x - 5$", "$y = 3x + 1$", "$y = x + 3$", "$y = 3x + 2$"], "$1 = 3·2 + b$, also $b = -5$"],
+    [4, "Welche Steigung hat die Tangente an den Graphen von $f(x) = x^{2}$ an der Stelle 3?", ["$6$", "$9$", "$3$", "$2$"], "$f′(x) = 2x$, also $f′(3) = 6$. 9 ist der Funktionswert."],
+    [4, "Welche Gerade ist die Tangente an den Graphen von $f(x) = x^{2}$ an der Stelle $-1$?", ["$y = -2x - 1$", "$y = -2x + 1$", "$y = 2x + 3$", "$y = -x$"], "Steigung $f′(-1) = -2$, Punkt $(-1|1)$: $1 = -2·(-1) + b$, also $b = -1$"],
+    [4, "An welcher Stelle hat der Graph von $f(x) = x^{2} - 8x$ eine waagerechte Tangente?", ["$x = 4$", "$x = 8$", "$x = 0$", "$x = -4$"], "$f′(x) = 2x - 8 = 0$. 0 und 8 sind die Nullstellen von $f$."],
+    [4, "Welche Gleichung hat die Tangente an den Graphen von $f(x) = 2x + 1$ an der Stelle 5?", ["$y = 2x + 1$", "$y = 2$", "$y = 11$", "$y = 2x + 11$"], "Der Graph ist selbst eine Gerade und damit überall seine eigene Tangente."],
+    [5, "$h(t)$ ist die Höhe eines Baums in Metern nach $t$ Jahren. Was bedeutet $h′(10) = 0,4$?", ["Nach 10 Jahren wächst er mit 0,4 m pro Jahr.", "Nach 10 Jahren ist er 0,4 m hoch.", "In 10 Jahren ist er um 0,4 m gewachsen.", "Er wächst in jedem Jahr um 0,4 m."], "$h′(10)$ ist die Wachstumsgeschwindigkeit genau zum Zeitpunkt 10."],
+    [5, "$T(t)$ ist die Temperatur in °C nach $t$ Minuten. Welche Einheit hat $T′(t)$?", ["°C pro Minute", "Minuten pro °C", "°C", "°C mal Minute"], "Änderung der Temperatur geteilt durch die Zeit"],
+    [5, "$s(t)$ ist der Weg in m nach $t$ Sekunden. Die mittlere Änderungsrate auf $[2;5]$ ist 4. Was bedeutet das?", ["Von 2 s bis 5 s ist $v$ im Mittel 4 m/s.", "Nach genau 5 s ist $v$ gleich 4 m/s.", "Von 2 s bis 5 s werden 4 m zurückgelegt.", "Von 2 s bis 5 s nimmt $v$ um 4 m/s zu."], "Weg durch Zeit im Intervall ist die mittlere Geschwindigkeit. Zurückgelegt werden 12 m."],
+    [5, "In einem Becken sind nach $t$ Minuten $V(t) = 20t - t^{2}$ Liter ($0 ≤ t ≤ 10$). Wie schnell fließt nach 4 Minuten Wasser zu?", ["mit 12 Litern pro Minute", "mit 16 Litern pro Minute", "mit 20 Litern pro Minute", "mit 64 Litern pro Minute"], "$V′(t) = 20 - 2t$, also $V′(4) = 12$. 16 ist der Mittelwert der ersten 4 Minuten."]
+  ])
+});
+/* ENDE PAKET mae_ableitung */
 
 /* == ENDE QUIZ-PAKETE == */
 
