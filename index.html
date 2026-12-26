@@ -36,6 +36,7 @@
   }
   .app{max-width:1400px; margin:0 auto;}
 
+  .formelz{text-transform:none;}
   .ea{text-transform:none; letter-spacing:0; white-space:nowrap;}
   .label{
     text-transform:uppercase; letter-spacing:.12em; color:var(--fg-3);
@@ -7293,7 +7294,7 @@ var PHYSIK_Q2_QUANTEN = [
   {
     points:200, afb:"II", operator:"Erkläre", kompetenz:"Fachwissen, Kommunikation",
     zeit:"ca. 3 min", check:"Born: P ~ |ψ|²",
-    q:"Nach Born gilt "+M("P")+" ~ "+M("|ψ|²")+" mit "+M("ψ")+" = "+mi("ψ","1")+" + "+mi("ψ","2")+".<br><br><b>Erkläre</b>, warum es Stellen gibt, an denen <b>nie</b> ein Photon ankommt, obwohl durch jeden Spalt allein dort Photonen hinkämen.",
+    q:"Nach Born gilt "+M("P")+" ~ "+M("|ψ|²")+" mit "+M("ψ")+" = "+mi("ψ","1")+" + "+mi("ψ","2")+".<br><br><b>Erkläre</b>, warum es Stellen gibt, an denen <b>nie</b> ein Photon ankommt, obwohl durch jeden Spalt allein dort Photonen hinkämen.&nbsp;<span class=\"ea\">(eA)</span>",
     s:"<li>"+M("ψ")+" selbst ist nicht messbar, "+M("|ψ|²")+" ist die Nachweiswahrscheinlichkeit (messbar als relative Häufigkeit).</li>"+
       "<li>Erst <b>addieren</b>, dann <b>quadrieren</b>: "+M("|ψ|²")+" = "+M("|ψ")+"<sub>1</sub>"+M("|²")+" + "+M("|ψ")+"<sub>2</sub>"+M("|²")+" + Interferenzterm.</li>"+
       "<li>Der Interferenzterm kann negativ sein. Löschen sich "+mi("ψ","1")+" und "+mi("ψ","2")+" aus, ist "+M("P")+" = 0.</li>"+
@@ -7485,7 +7486,7 @@ var KATALOGE = [
   { id:"physik_q2_quanten",
     titel:"Physik — Quantenphysik des Lichts",
     fach:"Physik", stufe:"Q2", inhalt:"Quantenphysik des Lichts",
-    unter:"Q2 gN, Wiederholung vom Photoeffekt bis zur Weginformation",
+    unter:"Q2, Wiederholung vom Photoeffekt bis zur Weginformation",
     hinweis:"25 Aufgaben, 2 bis 5 Minuten, Taschenrechner nötig",
     bezug:"Skript",
     kategorien:PHYSIK_Q2_QUANTEN }
@@ -15172,6 +15173,16 @@ function renderScoreboard(){
   el("progressInfo").textContent = Object.keys(state.used).length + " von " + (cats().length*5) + " Feldern gespielt";
 }
 
+/* Kategorienamen stehen gross. Formelzeichen (m, b, e, ln, x, z, t-s, t-v) und die
+   Marke (eA) behalten ihre Schreibweise. */
+function katName(e, name){
+  var h = document.createElement("span");   /* ein Kind, sonst trennt der Flex-Kopf die Teile */
+  e.textContent = ""; e.appendChild(h);
+  name.split(/((?:^|[\s(])(?:t-[sv]|ln|eA|[mbexz])(?=$|[\s)-]))/).forEach(function(t, i){
+    if(!(i % 2)){ h.appendChild(document.createTextNode(t)); return; }
+    var k = document.createElement("span"); k.className = "formelz"; k.textContent = t; h.appendChild(k);
+  });
+}
 function renderBoard(){
   var board = el("board");
   var farben = katalog().farben || [0,1,2,3,4];
@@ -15182,7 +15193,7 @@ function renderBoard(){
   cats().forEach(function(cat, ci){
     var h = document.createElement("div");
     h.className = "cat-head k" + farben[ci];
-    h.textContent = cat.name;
+    katName(h, cat.name);
     board.appendChild(h);
   });
   for(let qi=0; qi<5; qi++){
@@ -15299,7 +15310,7 @@ function openQuestion(ci, qi){
   state.current = {ci:ci, qi:qi};
   state.selections = state.groups.map(function(){ return "none"; });
 
-  el("qCat").textContent = cat.name;
+  katName(el("qCat"), cat.name);
   el("qCat").className = "cat k" + (katalog().farben || [0,1,2,3,4])[ci];
   el("qPoints").textContent = q.points;
   el("qChooser").textContent = "gewählt von " + (state.groupNames[state.turn] || ("Gruppe " + (state.turn+1)));
@@ -21370,9 +21381,9 @@ var Q2_QUANTEN = {
   fach:"Physik",
   stufe:"Q2",
   titel:"Quantenphysik des Lichts",
-  unter:"Q2 gN, Wiederholung: Photoeffekt, Photonenenergie, Millikan, einzelne Photonen, Wahrscheinlichkeit und Weginformation",
+  unter:"Q2, Wiederholung: Photoeffekt, Photonenenergie, Millikan, einzelne Photonen, Weginformation. Bereich mit (eA) nur für das erhöhte Niveau.",
   sekunden:30,
-  bereiche:["Photoeffekt", "Photonenenergie", "Millikan", "Einzelne Photonen", "Weginformation"],
+  bereiche:["Photoeffekt", "Photonenenergie", "Millikan", "Einzelne Photonen", "Weginformation", "Wellenfunktion und Partnerphoton (eA)"],
   fragen:[
     /* ---- 0 Photoeffekt ---- */
     {
@@ -21538,7 +21549,7 @@ var Q2_QUANTEN = {
       s:"Durchflugzeit ca. 1,3 · "+zp("−8")+" s, Abstand zwischen zwei Photonen ca. 1,2 · "+zp("−5")+" s. Ein Photon kann mit keinem anderen interferieren, nur mit sich selbst."
     },
     {
-      b:3,
+      b:5,
       q:"Wozu dient bei Aspden das Partnerphoton?",
       a:["Es kündigt das Photon an.", "Es interferiert mit dem Photon.", "Es verstärkt das Signal.", "Es wählt den Spalt aus."], r:0,
       s:"Photonen entstehen im Kristall paarweise. Meldet der Detektor den Partner, öffnet die Kamera für nur 5 ns. So gibt es kein Rauschen, und man weiß, dass genau ein Photon unterwegs war."
@@ -21570,7 +21581,7 @@ var Q2_QUANTEN = {
 
     /* ---- 4 Wahrscheinlichkeit und Weginformation ---- */
     {
-      b:4,
+      b:5,
       q:"Was gibt "+M("|ψ|²")+" an einer Stelle des Schirms an?",
       a:["die Nachweiswahrscheinlichkeit", "den genauen Ort des Photons", "die Energie des Photons", "die Geschwindigkeit des Photons"], r:0,
       s:"Born 1926: "+M("P")+" ~ "+M("|ψ|²")+". "+M("ψ")+" selbst ist nicht messbar, "+M("|ψ|²")+" zeigt sich als relative Häufigkeit."
@@ -21582,7 +21593,7 @@ var Q2_QUANTEN = {
       s:"An einem Minimum ist die Nachweiswahrscheinlichkeit null. Es löschen sich keine Photonen gegenseitig aus, es ist ja immer nur eins unterwegs."
     },
     {
-      b:4,
+      b:5,
       q:"Wie entsteht bei zwei Spalten die Nachweiswahrscheinlichkeit?",
       a:["erst addieren, dann quadrieren", "erst quadrieren, dann addieren", "nur den näheren Spalt quadrieren", "die Spalte multiplizieren"], r:0, zeit:45,
       s:M("ψ")+" = "+mi("ψ","1")+" + "+mi("ψ","2")+", dann "+M("|ψ|²")+" bilden. So entsteht der Interferenzterm, der Nullstellen möglich macht. Erst quadrieren, dann addieren wäre klassisch: kein Muster."
@@ -24286,9 +24297,9 @@ var QQ1_SCHWINGUNGEN = {
   fach:"Physik",
   stufe:"Q1",
   titel:"Schwingungen",
-  unter:"Q1 gN, Training: Grundbegriffe, Periodendauer und Frequenz, Diagramme und Schwingungsgleichung, Federpendel, Fadenpendel, Kraft und Energie, Dämpfung. Bereiche in der Reihenfolge des Unterrichts. Ohne Taschenrechner.",
+  unter:"Q1, Training: Grundbegriffe, Periodendauer und Frequenz, Diagramme und Schwingungsgleichung, Federpendel, Fadenpendel, Kraft und Energie, Dämpfung. Bereiche in der Reihenfolge des Unterrichts, (eA) nur für das erhöhte Niveau. Ohne Taschenrechner.",
   sekunden:45,
-  bereiche:["Grundbegriffe", "Periodendauer und Frequenz", "Diagramme und Gleichung", "Federpendel", "Fadenpendel", "Kraft und Energie", "Dämpfung"],
+  bereiche:["Grundbegriffe", "Periodendauer und Frequenz", "Diagramme und Gleichung", "Federpendel", "Fadenpendel", "Kraft und Energie", "Dämpfung (eA)"],
   alleBereiche:true,
   fragen:[
     /* ---- 0 Grundbegriffe ---- */
@@ -25485,9 +25496,9 @@ var Q2_ATOM = {
   fach:"Physik",
   stufe:"Q2",
   titel:"Quantenmechanisches Atommodell",
-  unter:"Q2 gN, Training: Orbital und Aufenthaltswahrscheinlichkeit, qm Atommodell, Orbitale des Wasserstoffatoms, Emission und Absorption, Linienspektrum und Energieniveauschema, Linienspektren berechnen. Bereiche in der Reihenfolge des Unterrichts. Ohne Taschenrechner.",
+  unter:"Q2, Training: Orbital und Aufenthaltswahrscheinlichkeit, qm Atommodell, Orbitale des Wasserstoffatoms, Emission und Absorption, Linienspektrum und Energieniveauschema, Linienspektren berechnen. Bereiche in der Reihenfolge des Unterrichts, (eA) nur für das erhöhte Niveau. Ohne Taschenrechner.",
   sekunden:45,
-  bereiche:["Orbital und Aufenthaltswahrscheinlichkeit", "Quantenmechanisches Atommodell", "Orbitale des Wasserstoffatoms", "Emission und Absorption", "Linienspektrum und Energieniveauschema", "Linienspektren berechnen"],
+  bereiche:["Orbital und Aufenthaltswahrscheinlichkeit", "Quantenmechanisches Atommodell", "Orbitale des Wasserstoffatoms", "Emission und Absorption", "Linienspektrum und Energieniveauschema", "Linienspektren berechnen", "Wellenfunktion (eA)"],
   fragen:[
     /* ---- 0 Orbital und Aufenthaltswahrscheinlichkeit ---- */
     {
@@ -25515,7 +25526,7 @@ var Q2_ATOM = {
       s:"Wie beim Doppelspalt ist der einzelne Nachweis zufällig, die Verteilung vieler Nachweise ist festgelegt."
     },
     {
-      b:0,
+      b:6,
       q:"Welche Größe ist ein Maß für die Wahrscheinlichkeit, das Elektron an einem Ort nachzuweisen?",
       a:['<span class="m">|<i>ψ</i>|²</span>', '<span class="m"><i>ψ</i></span>', phM("E_n"), phM("n")], r:0,
       s:'<span class="m"><i>ψ</i></span> beschreibt den Zustand und ist selbst nicht messbar. <span class="m">|<i>ψ</i>|²</span> ist ein Maß für die Nachweiswahrscheinlichkeit.'
@@ -26408,8 +26419,8 @@ Q_SAETZE.push({ fach:"Physik", stufe:"10", titel:"Induktion und Transformator",
 
 /* PAKET QUIZ phq1_magnetfeld */
 Q_SAETZE.push({ fach:"Physik", stufe:"Q1", titel:"Magnetfeld und Induktion",
-  unter:"Q1, Training: Flussdichte, Lorentzkraft, Kreisbahn, Induktionsgesetz, Lenz’sche Regel, Generator. Selbstinduktion nur für eN, sonst abwählen. Ohne Taschenrechner.",
-  sekunden:50, bereiche:["Magnetfeld und Flussdichte", "Lorentzkraft", "Kreisbahn und Anwendungen", "Fluss und Induktionsgesetz", "Lenz’sche Regel, Wirbelströme", "Generator", "Selbstinduktion (nur eN)"],
+  unter:"Q1, Training: Flussdichte, Lorentzkraft, Kreisbahn, Induktionsgesetz, Lenz’sche Regel, Generator. Bereich mit (eA) nur für das erhöhte Niveau. Ohne Taschenrechner.",
+  sekunden:50, bereiche:["Magnetfeld und Flussdichte", "Lorentzkraft", "Kreisbahn und Anwendungen", "Fluss und Induktionsgesetz", "Lenz’sche Regel", "Generator", "Hall-Effekt, Wirbelströme, Selbstinduktion (eA)"],
   fragen:jQ([
     [0, "Wodurch unterscheiden sich magnetische Feldlinien von denen ruhender elektrischer Ladungen?", ["Sie sind immer geschlossen.", "Sie können sich schneiden.", "Sie sind überall gleich dicht.", "Sie beginnen am Südpol."], "Es gibt keine einzelnen magnetischen Pole. Die Feldlinien laufen im Magneten vom Süd- zum Nordpol weiter."],
     [0, "Ein Leiter liegt senkrecht zum Magnetfeld. Die Stromstärke wird verdoppelt, die Leiterlänge im Feld verdreifacht. Die Kraft wird …", ["6-mal so groß.", "5-mal so groß.", "9-mal so groß.", "1,5-mal so groß."], "$F = B·I·l$, also Faktor $2·3 = 6$"],
@@ -26429,7 +26440,7 @@ Q_SAETZE.push({ fach:"Physik", stufe:"Q1", titel:"Magnetfeld und Induktion",
       phq1MgSvg(480, 270, phq1MgFeld(140, 25, 400, 245, 55, true) + phq1MgLin("M40 135H110A70 70 0 0 0 180 65M110 135A190 190 0 0 0 268 50M110 135H425M110 135A120 120 0 0 1 228 235", "--mathe", 3.5) + phq1MgPf(50, 135, 90, 135) + phq1MgTxt(180, 54, "A") + phq1MgTxt(281, 46, "B") + phq1MgTxt(442, 142, "C") + phq1MgTxt(229, 257, "D")), {fest:1, r:3}],
     [2, "Elektronen werden aus der Ruhe beschleunigt und laufen im Magnetfeld auf einem Kreis. Die Beschleunigungsspannung wird vervierfacht. Der Radius wird …", ["doppelt so groß.", "viermal so groß.", "halb so groß.", "16-mal so groß."], "$v$ ist proportional zu $√{U}$ und $r$ proportional zu $v$: Faktor $√{4} = 2$"],
     [2, "Ein Heliumkern (4-fache Masse, 2-fache Ladung eines Protons) fliegt so schnell wie ein Proton in dasselbe Magnetfeld. Sein Bahnradius ist …", ["doppelt so groß.", "viermal so groß.", "halb so groß.", "achtmal so groß."], "$r = ~{m·v|q·B}$: Faktor $4 : 2 = 2$"],
-    [2, "Bei einer Hallsonde werden Stromrichtung und Magnetfeld beide umgekehrt. Was gilt für die Hallspannung?&nbsp;<span class=\"ea\">(eA)</span>", ["Sie bleibt gleich.", "Sie wechselt das Vorzeichen.", "Sie verdoppelt sich.", "Sie wird null."], "Jede einzelne Umkehrung wechselt das Vorzeichen, beide zusammen heben sich auf."],
+    [6, "Bei einer Hallsonde werden Stromrichtung und Magnetfeld beide umgekehrt. Was gilt für die Hallspannung?", ["Sie bleibt gleich.", "Sie wechselt das Vorzeichen.", "Sie verdoppelt sich.", "Sie wird null."], "Jede einzelne Umkehrung wechselt das Vorzeichen, beide zusammen heben sich auf."],
     [2, "Warum ist der Elektronenstrahl im Fadenstrahlrohr sichtbar?", ["Elektronen regen Gasatome an.", "Elektronen leuchten bei hohem Tempo.", "Das Magnetfeld bringt sie zum Leuchten.", "Der Glaskolben reflektiert sie."], "Im Rohr ist Gas mit geringem Druck. Angestoßene Atome geben Licht ab."],
     [3, "Durch eine Schleife senkrecht zum Feld geht der Fluss 2 mVs. Sie wird um 180° gedreht. Wie groß ist die Flussänderung (Betrag)?", ["4 mVs", "2 mVs", "0 mVs", "1 mVs"], "Von $+2 [mVs]$ auf $-2 [mVs]$: Das Feld geht nun von der anderen Seite durch die Schleife."],
     [3, "Der Fluss durch eine Spule mit 50 Windungen ändert sich in 0,5 s gleichmäßig um 0,02 Vs. Wie groß ist die Induktionsspannung (Betrag)?", ["2 V", "0,5 V", "0,04 V", "4 V"], "$|U_{ind}| = 50·~{0,02 [Vs]|0,5 [s]} = 50·0,04 [V] = 2 [V]$"],
@@ -26439,7 +26450,7 @@ Q_SAETZE.push({ fach:"Physik", stufe:"Q1", titel:"Magnetfeld und Induktion",
     [3, "Die Flussdichte in einer ruhenden Spule steigt gleichmäßig mit der Zeit an. Die Induktionsspannung …", ["ist konstant, aber nicht null.", "steigt ebenfalls gleichmäßig an.", "ist durchgehend null.", "sinkt gleichmäßig bis auf null."], "Gleichmäßiger Anstieg bedeutet konstante Änderungsrate."],
     [4, "Ein Nordpol nähert sich einem Metallring. Sie blicken vom Magneten aus auf den Ring. Wie fließt der Induktionsstrom (technische Stromrichtung)?", ["gegen den Uhrzeigersinn", "im Uhrzeigersinn", "gar nicht", "ständig wechselnd"], "Der Ring stößt ab, sein Nordpol zeigt zu Ihnen. Rechte Faust, Daumen zu Ihnen: gegen den Uhrzeigersinn."],
     [4, "Ein Aluring liegt auf einer stehenden Spule mit Eisenkern. Was macht der Ring, wenn ein starker Gleichstrom eingeschaltet wird?", ["Er springt nach oben weg.", "Er wird dauerhaft festgehalten.", "Er bleibt unbeeinflusst liegen.", "Er schwebt dauerhaft über der Spule."], "Beim Einschalten steigt der Fluss. Der Induktionsstrom im Ring stößt ihn ab. Danach ändert sich nichts mehr, er fällt zurück."],
-    [4, "Gleich große Scheiben drehen sich gleich langsam zwischen Magnetpolen. Welche wird am stärksten gebremst?&nbsp;<span class=\"ea\">(eA)</span>", ["Kupfer", "Edelstahl", "Glas", "Plexiglas"], "Kupfer leitet viel besser als Edelstahl, die Wirbelströme sind am größten. Glas und Plexiglas leiten nicht."],
+    [6, "Gleich große Scheiben drehen sich gleich langsam zwischen Magnetpolen. Welche wird am stärksten gebremst?", ["Kupfer", "Edelstahl", "Glas", "Plexiglas"], "Kupfer leitet viel besser als Edelstahl, die Wirbelströme sind am größten. Glas und Plexiglas leiten nicht."],
     [4, "Eine geschlossene Leiterschleife fällt unten aus einem Magnetfeld heraus, die Feldlinien sind senkrecht zu ihr. Wohin wirkt die magnetische Kraft?", ["nach oben", "nach unten", "zur Seite", "Es wirkt keine Kraft."], "Der Fluss nimmt ab. Nach Lenz wird die Bewegung gehemmt, die Schleife fällt langsamer."],
     [5, "Eine Leiterschleife rotiert im homogenen Feld. Der Fluss durch sie ist gerade maximal. Wie groß ist in diesem Moment die Induktionsspannung?", ["null", "maximal", "halb so groß wie maximal", "je nach Drehsinn verschieden"], "Im Maximum ist die Änderungsrate des Flusses null."],
     [5, "Die Flussdichte im Generator wird halbiert, die Drehfrequenz verdoppelt. Was gilt für die Wechselspannung?", ["Scheitelwert gleich, Frequenz doppelt", "Scheitelwert gleich, Frequenz gleich", "Scheitelwert doppelt, Frequenz doppelt", "Scheitelwert halb, Frequenz doppelt"], "$Û = N·B·A·ω$: Die Faktoren $~{1|2}$ und 2 heben sich auf."],
@@ -26456,7 +26467,7 @@ Q_SAETZE.push({ fach:"Physik", stufe:"Q1", titel:"Magnetfeld und Induktion",
 /* PAKET QUIZ phq1_wellen */
 Q_SAETZE.push({ fach:"Physik", stufe:"Q1", titel:"Wellen, Interferenz, Licht",
   unter:"Q1, Training: Kenngrößen, Huygens, Interferenz, stehende Wellen, Dopplereffekt, Doppelspalt, Gitter, Spektren. Einzelspalt und Michelson nur für eN, sonst abwählen. Ohne Taschenrechner.",
-  sekunden:50, bereiche:["Kenngrößen und Wellenarten", "Beugung und Brechung", "Überlagerung zweier Wellen", "Stehende Wellen, Dopplereffekt", "Doppelspalt und Gitter", "EM-Wellen und Spektren", "Einzelspalt, Michelson (nur eN)"],
+  sekunden:50, bereiche:["Kenngrößen und Wellenarten", "Beugung und Brechung", "Überlagerung zweier Wellen", "Stehende Wellen, Dopplereffekt", "Doppelspalt und Gitter", "EM-Wellen und Spektren", "Einzelspalt, Michelson (eA)"],
   fragen:jQ([
     [0, "Das Bild zeigt eine Welle zu einem festen Zeitpunkt. Wie groß ist die Wellenlänge?", ["4 m", "2 m", "6 m", "1 m"], "Von Berg zu Berg: 1 m bis 5 m, also 4 m. Von Nulldurchgang zu Nulldurchgang ist es nur $~{λ|2}$.",
       phq1WeDia({xmin:0, xmax:6, ymin:-3, ymax:3, gx:1, gy:1, lx:1, ly:1, xname:"x in m", yname:"y in cm", fn:[[phq1WeSin(2, 4, 0)]]})],
@@ -26503,7 +26514,7 @@ Q_SAETZE.push({ fach:"Physik", stufe:"Q1", titel:"Wellen, Interferenz, Licht",
 /* PAKET QUIZ phq2_roentgen */
 Q_SAETZE.push({ fach:"Physik", stufe:"Q2", titel:"Röntgenstrahlung",
   unter:"Q2, Training: Röntgenröhre, Bremsspektrum, charakteristische Linien, Bragg-Reflexion, Anwendung und Strahlenschutz. Compton-Effekt nur für eN, sonst abwählen. Ohne Taschenrechner.",
-  sekunden:50, bereiche:["Röntgenröhre", "Bremsspektrum", "Charakteristische Linien", "Bragg-Reflexion", "Anwendung und Schutz", "Compton-Effekt (nur eN)"],
+  sekunden:50, bereiche:["Röntgenröhre", "Bremsspektrum", "Charakteristische Linien", "Bragg-Reflexion", "Anwendung und Schutz", "Compton-Effekt (eA)"],
   fragen:jQ([
     [0, "Wodurch entsteht in einer Röntgenröhre Röntgenstrahlung?", ["Elektronen werden in der Anode abgebremst.", "Die heiße Kathode sendet sie direkt aus.", "Elektronen stoßen mit Gasteilchen in der Röhre.", "Atomkerne der Anode zerfallen radioaktiv."], "Beim Auftreffen verlieren die schnellen Elektronen Energie, ein kleiner Teil wird zu Röntgenphotonen."],
     [0, "Nur die Heizspannung einer Röntgenröhre wird erhöht. Was ändert sich an der Strahlung?", ["nur die Intensität", "nur die größte Photonenenergie", "Intensität und größte Photonenenergie", "nur die Lage der Linien"], "Mehr Elektronen treffen auf die Anode, aber jedes hat dieselbe Energie wie vorher."],
