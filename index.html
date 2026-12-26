@@ -11111,6 +11111,85 @@ KATALOGE.push({ id:"phq1_schwingung",
 ]});
 /* ENDE PAKET phq1_schwingung */
 
+/* PAKET JEOPARDY ma10_expo */
+/* eDia mit Beschriftungen; t = [[x, y, Text]] in Diagrammkoordinaten */
+function ma10eDia(o, t){
+  return eDia(o).replace("</svg>", (t || []).map(function(p){
+    return '<text x="' + (30 + (p[0] - o.xmin)*426/(o.xmax - o.xmin)).toFixed(1) + '" y="' + (28 + (o.ymax - p[1])*248/(o.ymax - o.ymin)).toFixed(1) +
+      '" text-anchor="middle" style="fill:var(--mathe); font-weight:700; font-size:20px; paint-order:stroke; stroke:var(--surface-page); stroke-width:4px">' + p[2] + '</text>';
+  }).join("") + "</svg>");
+}
+KATALOGE.push({ id:"ma10_expo",
+  titel:"Mathematik — Exponentialfunktionen", fach:"Mathematik", stufe:"10", inhalt:"Exponentialfunktionen",
+  unter:"Klasse 10, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner sinnvoll", bezug:"Checkliste 10",
+  kategorien:[
+  jK("Wachstum erkennen", [
+    ["I", "Gib an", "K6", 1, "Prozent und Faktor", "a) Zunahme um 7 %: **Gib** den Wachstumsfaktor **an**.<br>b) Abnahme um 12 %: **Gib** den Wachstumsfaktor **an**.<br>c) Wachstumsfaktor 0,35: Um wie viel Prozent ändert sich der Bestand?",
+      ["a) $1 + 0,07 = 1,07$", "b) $1 - 0,12 = 0,88$", "c) Es bleiben 35 % übrig, also Abnahme um **65 %**"]],
+    ["I–II", "Prüfe", "K1, K5", 2, "Tabellen untersuchen", "Die Werte gehören zu $x = 0; 1; 2; 3$.<br>A: 4; 6; 9; 13,5<br>B: 80; 65; 50; 35<br>C: 1; 4; 9; 16<br><br>**Prüfe**, ob lineares, exponentielles oder keines von beiden vorliegt.",
+      ["**A:** exponentiell, immer mal 1,5", "**B:** linear, immer minus 15", "**C:** keines von beiden. Die Differenzen 3; 5; 7 sind verschieden, die Quotienten 4; 2,25; … auch (Quadratzahlen)."]],
+    ["II", "Vergleiche", "K4, K6", 3, "Zwei Videos im Wettlauf", "Video A hat am Start 400 Aufrufe, täglich kommen 400 dazu. Video B hat 100 Aufrufe, die Zahl verdoppelt sich täglich.<br><br>**Stelle** beide Gleichungen **auf**. Nach wie vielen Tagen hat B erstmals mehr Aufrufe?",
+      ["$A(t) = 400 + 400·t$ (linear)", "$B(t) = 100·2^{t}$ (exponentiell)", "Nach 4 Tagen: $A = 2000$, $B = 1600$", "Nach 5 Tagen: $A = 2400$, $B = 3200$. Nach **5 Tagen** liegt B vorn und bleibt es auch."]],
+    ["II–III", "Korrigiere", "K1, K6", 4, "Zuwachs auf Stunden umrechnen", "Eine Bakterienkultur wächst in 3 Stunden um 72,8 %. Nele rechnet: „Das sind $72,8 : 3 ≈ 24,3$, also etwa 24,3 % pro Stunde.“<br><br>**Erkläre** den Fehler und **korrigiere**.",
+      ["Beim exponentiellen Wachstum bezieht sich jeder Zuwachs auf den **neuen** Bestand. Man darf nicht durch 3 teilen.", "Für den Stundenfaktor $b$ gilt $b^{3} = 1,728$.", "$b = ^{3}√{1,728} = 1,2$", "Der Bestand wächst um **20 %** pro Stunde. Probe: $1,2^{3} = 1,728$ ✓"]],
+    ["III", "Beurteile", "K4, K1", 5, "Grenzen des Modells", "Ein Bakterium wiegt etwa $10^{-12} [g]$ und teilt sich alle 20 min.<br><br>**Berechne** nach diesem Modell die Masse aller Bakterien nach 2 Tagen. **Beurteile** das Ergebnis (Masse der Erde: $6·10^{27} [g]$).",
+      ["2 Tage: $48·3 = 144$ Verdopplungen", "Anzahl: $2^{144} ≈ 2,2·10^{43}$", "Masse: $2,2·10^{43}·10^{-12} [g] ≈ 2,2·10^{31} [g]$", "Das ist mehr als das 3000-Fache der Erdmasse, also **unmöglich**.", "Das Modell passt nur am Anfang. Später fehlen Nahrung und Platz, das Wachstum wird langsamer."]]
+  ]),
+  jK("Graph und Parameter", [
+    ["I", "Nenne", "K6, K2", 1, "Eigenschaften ablesen", "**Nenne** für $f(x) = 2,5·0,6^{x}$:<br>a) den Schnittpunkt mit der $y$-Achse<br>b) ob der Graph steigt oder fällt<br>c) die Asymptote",
+      ["a) $(0|2,5)$, denn $0,6^{0} = 1$", "b) Er fällt, denn $0 < 0,6 < 1$.", "c) die $x$-Achse, also $y = 0$"]],
+    ["I–II", "Ordne zu", "K5", 2, "Graphen und Gleichungen", "**Ordne** jedem Graphen eine Gleichung **zu**. Eine bleibt übrig.<br>$f(x) = 1,5^{x}$; $g(x) = 3·1,5^{x}$<br>$h(x) = 3·0,5^{x}$; $k(x) = 1,5^{x} - 3$",
+      ["**A:** $h$, Start bei $(0|3)$ und fallend", "**B:** $f$, durch $(0|1)$ und steigend", "**C:** $k$, durch $(0|-2)$, Asymptote $y = -3$", "Übrig bleibt $g$: durch $(0|3)$, aber steigend"],
+      ma10eDia({xmin:-3, xmax:5, ymin:-4, ymax:7, gx:1, gy:1, fn:[function(x){ return 3*Math.pow(0.5, x); }, function(x){ return Math.pow(1.5, x); }, function(x){ return Math.pow(1.5, x) - 3; }], pkt:[[0, 3], [0, 1], [0, -2]], vorn:1}, [[-1.6, 6.2, "A"], [3.4, 5.1, "B"], [3.9, 0.9, "C"]])],
+    ["II", "Bestimme", "K5, K6", 4, "Gleichung aus dem Graphen", "Der Graph gehört zu einer Funktion $f(x) = a·b^{x} + c$. Die gestrichelte Linie ist die Asymptote.<br><br>**Bestimme** $a$, $b$ und $c$.",
+      ["Asymptote $y = 3$, also $c = 3$", "$f(0) = -1$: $a + 3 = -1$, also $a = -4$", "$f(1) = 1$: $-4·b + 3 = 1$, also $b = 0,5$", "$f(x) = -4·0,5^{x} + 3$. Probe: $f(2) = -1 + 3 = 2$ ✓"],
+      eDia({xmin:-1, xmax:6, ymin:-5, ymax:4, gx:1, gy:1, fn:[function(x){ return -4*Math.pow(0.5, x) + 3; }], pkt:[[0, -1], [1, 1], [2, 2]], asy:[3], vorn:1})],
+    ["II–III", "Zeige", "K1, K6", 4, "Strecken oder verschieben?", "Der Graph von $g(x) = 8·2^{x}$ entsteht aus dem Graphen von $f(x) = 2^{x}$ durch Strecken mit dem Faktor 8.<br><br>**Zeige**, dass man stattdessen auch verschieben kann. Gib Richtung und Weite an.",
+      ["$8 = 2^{3}$, also $g(x) = 2^{3}·2^{x} = 2^{x + 3}$", "$g(x) = f(x + 3)$: Verschiebung um **3 nach links**", "Probe: $g(-3) = 8·~{1|8} = 1 = f(0)$ ✓"]],
+    ["III", "Untersuche", "K1, K3", 5, "Wann gibt es eine Nullstelle?", "**Untersuche**, für welche Werte von $c$ die Funktion $f(x) = 2·3^{x} + c$ eine Nullstelle hat. Begründe auch mit dem Graphen.<br>Was ändert sich bei $g(x) = -2·3^{x} + c$?",
+      ["$2·3^{x} + c = 0$ führt auf $3^{x} = -~{c|2}$", "$3^{x}$ ist immer positiv, also muss $c < 0$ sein. Dann gibt es genau eine Nullstelle.", "**Graph:** Er verläuft über der Asymptote $y = c$ und steigt. Er schneidet die $x$-Achse nur, wenn die Asymptote darunter liegt.", "Bei $g$ verläuft er unter der Asymptote. Hier braucht man $c > 0$."]]
+  ]),
+  jK("Logarithmus nutzen", [
+    ["I", "Berechne", "K6", 1, "Logarithmen im Kopf", "**Berechne** ohne Taschenrechner:<br>a) $log_{4}(64)$<br>b) $log_{2}(~{1|8})$<br>c) $log_{7}(1)$",
+      ["a) $3$, denn $4^{3} = 64$", "b) $-3$, denn $2^{-3} = ~{1|8}$", "c) $0$, denn $7^{0} = 1$"]],
+    ["I–II", "Löse", "K6", 2, "Exponentialgleichung", "**Löse** mit dem Taschenrechner: $200·1,06^{x} = 350$",
+      ["Durch 200 teilen: $1,06^{x} = 1,75$", "Logarithmus: $x = log_{1,06}(1,75)$", "$x ≈ 9,60$"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler beim Lösen", "Zoe löst zwei Gleichungen:<br>a) $2·3^{x} = 54$, also $6^{x} = 54$<br>b) $5^{x} = 100$, also $x = 100 : 5 = 20$<br><br>**Erkläre** die Fehler und **korrigiere**.",
+      ["a) Der Exponent gehört nur zur 3, man darf nicht $2·3$ rechnen.", "Richtig: $3^{x} = 27$, also $x = 3$", "b) $5^{x}$ ist eine Potenz, kein Produkt $5·x$. Teilen hilft nicht.", "Richtig: $x = log_{5}(100) ≈ 2,86$. Das passt, denn $5^{2} = 25$ und $5^{3} = 125$."]],
+    ["II–III", "Löse", "K3, K6", 4, "Gleiche Basis finden", "**Löse** ohne Taschenrechner. Schreibe dazu beide Seiten mit derselben Basis.<br>a) $9^{x} = 27$<br>b) $4^{x + 1} = 8^{x - 1}$",
+      ["a) $3^{2x} = 3^{3}$, also $2x = 3$ und $x = 1,5$", "b) $2^{2·(x + 1)} = 2^{3·(x - 1)}$", "Exponenten vergleichen: $2x + 2 = 3x - 3$, also $x = 5$", "Probe: $4^{6} = 4096$ und $8^{4} = 4096$ ✓"]],
+    ["III", "Ermittle", "K3, K1", 5, "Wie viele Ziffern?", "Der Taschenrechner zeigt $2^{100}$ nicht mit allen Ziffern an. Es gilt $log_{10}(2) ≈ 0,30103$.<br><br>**Ermittle** damit, wie viele Ziffern die Zahl $2^{100}$ hat. Begründe.",
+      ["$2 ≈ 10^{0,30103}$", "$2^{100} ≈ (10^{0,30103})^{100} = 10^{30,103}$", "Die Zahl liegt also zwischen $10^{30}$ und $10^{31}$.", "$10^{30}$ ist die kleinste Zahl mit 31 Ziffern, $10^{31}$ hat schon 32. Also hat $2^{100}$ **31 Ziffern**."]]
+  ]),
+  jK("Halbieren und verdoppeln", [
+    ["I", "Erkläre", "K2, K6", 1, "Halbwertszeit", "**Erkläre** den Begriff Halbwertszeit. Wie viel Prozent sind nach 4 Halbwertszeiten noch übrig?",
+      ["In dieser Zeit sinkt der Bestand auf die **Hälfte**, egal wann man anfängt zu messen.", "$(~{1|2})^{4} = ~{1|16} = 6,25 [%]$"]],
+    ["I–II", "Bestimme", "K5, K6", 3, "Verdopplungszeit am Graphen", "Der Graph zeigt exponentielles Wachstum ($t$ in Stunden).<br><br>**Lies** die Verdopplungszeit **ab** und **stelle** eine Funktionsgleichung **auf**.",
+      ["Bei $t = 0$ sind es 5, bei $t = 3$ sind es 10, bei $t = 6$ sind es 20.", "Verdopplungszeit: **3 Stunden**", "$f(t) = 5·2^{t/3}$", "Oder mit Stundenfaktor: $2^{1/3} ≈ 1,26$, also $f(t) ≈ 5·1,26^{t}$"],
+      eDia({xmin:0, xmax:8, ymin:0, ymax:30, gx:1, gy:5, fn:[function(x){ return 5*Math.pow(2, x/3); }], xname:"t", yname:"Bestand", vorn:1})],
+    ["II", "Berechne", "K4, K6", 3, "Radioaktives Iod", "Iod-131 wird in der Medizin eingesetzt. Seine Halbwertszeit beträgt 8,0 Tage.<br><br>**Berechne**, nach wie vielen Tagen nur noch 10 % der Anfangsmenge vorhanden sind.",
+      ["Anteil nach $t$ Tagen: $0,5^{t/8}$", "$0,5^{t/8} = 0,1$, also $~{t|8} = log_{0,5}(0,1) ≈ 3,32$", "$t ≈ 8·3,32 ≈ 26,6$, also nach etwa **27 Tagen**", "Kontrolle: 3 Halbwertszeiten (24 Tage) lassen 12,5 % übrig ✓"]],
+    ["II–III", "Ermittle", "K3, K4", 5, "Zwei Wirkstoffe", "Von Wirkstoff A sind 200 mg im Blut (Halbwertszeit 3 h), von B 50 mg (Halbwertszeit 6 h).<br><br>**Ermittle**, wann von beiden gleich viel vorhanden ist. Wie viel ist es dann?",
+      ["A nach 3; 6; 9; 12 h: 100; 50; 25; 12,5 mg", "B nach 6; 12 h: 25; 12,5 mg", "Nach **12 Stunden** sind es von beiden **12,5 mg**.", "Als Gleichung: $200·0,5^{t/3} = 50·0,5^{t/6}$, also $0,5^{t/6} = ~{1|4}$. Es gibt nur diese Lösung."]],
+    ["III", "Beurteile", "K4, K1", 5, "Regelmäßig Tabletten", "Isa nimmt alle 8 h eine Tablette mit 100 mg Wirkstoff. Die Halbwertszeit ist 8 h. Isa fürchtet: „Es wird immer mehr, irgendwann sind es über 250 mg.“<br><br>**Beurteile** die Aussage.",
+      ["Direkt nach jeder Einnahme: 100; 150; 175; 187,5; … mg", "Rechnung: alten Wert halbieren, 100 dazu", "Der Abstand zu 200 mg halbiert sich jedes Mal: 100; 50; 25; 12,5; …", "Die Menge wächst zwar, bleibt aber **unter 200 mg**. Die Befürchtung ist falsch.", "Bei 200 mg würde genauso viel abgebaut wie dazukommt."]]
+  ]),
+  jK("Wachstum im Alltag", [
+    ["I", "Stelle auf", "K4, K6", 2, "Geld anlegen", "5000 € werden mit 2,5 % pro Jahr verzinst, die Zinsen bleiben auf dem Konto.<br><br>**Stelle** eine Funktionsgleichung **auf** und **berechne** das Guthaben nach 10 Jahren.",
+      ["$K(t) = 5000·1,025^{t}$, $t$ in Jahren", "$K(10) = 5000·1,025^{10} ≈ 6400,42$", "Nach 10 Jahren sind es etwa **6400 €**."]],
+    ["I–II", "Deute", "K4, K2", 3, "Wert eines Autos", "Der Wert eines Autos in Euro wird durch $W(t) = 24000·0,82^{t}$ beschrieben, $t$ in Jahren ab heute.<br><br>**Deute** die Zahlen 24000 und 0,82. **Berechne** und **deute** $W(-1)$.",
+      ["**24000:** Das Auto ist heute 24 000 € wert.", "**0,82:** Es behält jedes Jahr 82 % seines Werts, verliert also 18 %.", "$W(-1) = 24000 : 0,82 ≈ 29268$", "Vor einem Jahr war es etwa 29 300 € wert, falls das Modell auch dort gilt."]],
+    ["II", "Berechne", "K4, K6", 4, "Tee kühlt ab", "Die Temperatur von Tee in °C ist $T(t) = 65·0,9^{t} + 20$, $t$ in Minuten.<br><br>**Gib** Anfangstemperatur und Raumtemperatur **an**. **Berechne**, wann der Tee 50 °C warm ist.",
+      ["Start: $T(0) = 65 + 20 = 85$, also 85 °C", "Raum: Asymptote $y = 20$, also 20 °C", "$65·0,9^{t} = 30$, also $0,9^{t} = ~{30|65}$", "$t = log_{0,9}(~{30|65}) ≈ 7,3$, also nach gut **7 Minuten**"]],
+    ["II–III", "Bestimme", "K4, K3", 5, "Bestand aus zwei Zählungen", "In einem Schutzgebiet zählt man 2020 genau 1200 Vögel und 2024 genau 1900. Der Bestand wächst exponentiell.<br><br>**Bestimme** das jährliche Wachstum in Prozent und eine Prognose für 2030. Was setzt sie voraus?",
+      ["4 Jahre: $1200·b^{4} = 1900$", "$b = ^{4}√{1900/1200} ≈ 1,122$, also etwa **12 %** pro Jahr", "2030 ist $t = 10$: $1200·1,122^{10} ≈ 3800$ Vögel", "Voraussetzung: Futter, Platz und Klima bleiben so günstig. Zwei Zählungen sind dafür wenig."]],
+    ["III", "Beurteile", "K4, K1", 5, "Luftdruck in der Höhe", "Am Meer beträgt der Luftdruck 1013 hPa. Er sinkt um etwa 12 % je km Höhe. Emre meint: „Dann gibt es nach gut 8 km keine Luft mehr.“<br><br>**Beurteile** die Aussage. **Berechne** dazu den Druck am Mount Everest (8,8 km).",
+      ["Emre rechnet **linear**: $100 : 12 ≈ 8,3$", "12 % beziehen sich aber immer auf den Druck einen Kilometer tiefer: $p(h) = 1013·0,88^{h}$", "$p(8,8) = 1013·0,88^{8,8} ≈ 329$, also etwa **330 hPa**", "Das ist noch rund ein Drittel. Im Modell wird der Druck nie null, die Aussage ist **falsch**."]]
+  ])
+]});
+/* ENDE PAKET ma10_expo */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
