@@ -10864,6 +10864,131 @@ KATALOGE.push({ id:"ma8_terme",
 ]});
 /* ENDE PAKET ma8_terme */
 
+/* PAKET JEOPARDY phe_kreis */
+/* nutzt phdyDia, phdySvg, phdyTxt, phdyPf, phdyWeg aus phe_dynamik */
+function phkrKreis(x, y, r, fl){
+  return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" style="fill:' + (fl ? "var(--mathe-soft)" : "none") + '; stroke:var(--fg-1); stroke-width:2.5"/>';
+}
+function phkrPkt(x, y){ return '<circle cx="' + x + '" cy="' + y + '" r="5.5" style="fill:var(--mathe)"/>'; }
+/* Messpunkte als Kreuze fuer phdyDia */
+function phkrKreuze(p, dx, dy){
+  var l = [];
+  p.forEach(function(q){
+    l.push({p:[[q[0] - dx, q[1] - dy], [q[0] + dx, q[1] + dy]], f:"--mathe"}, {p:[[q[0] - dx, q[1] + dy], [q[0] + dx, q[1] - dy]], f:"--mathe"});
+  });
+  return l;
+}
+/* Riementrieb, Radien 100 und 40 */
+function phkrRiemen(){
+  var s = 60/240, c = Math.sqrt(1 - s*s), w = "";
+  [-1, 1].forEach(function(v){
+    w += "M" + (130 + 100*s).toFixed(1) + " " + (115 + v*100*c).toFixed(1) + "L" + (370 + 40*s).toFixed(1) + " " + (115 + v*40*c).toFixed(1);
+  });
+  return phdySvg(480, 230, phkrKreis(130, 115, 100, 1) + phkrKreis(370, 115, 40, 1) + phdyWeg(w) + phdyWeg("M122 115h16M130 107v16M362 115h16M370 107v16") +
+    phkrPkt(59.3, 44.3) + phkrPkt(80, 115) + phkrPkt(410, 115) + phdyTxt(44, 36, "A") + phdyTxt(80, 103, "C") + phdyTxt(428, 121, "B"));
+}
+/* Hammerwurf von oben, gegen den Uhrzeigersinn */
+function phkrHammer(){
+  return phdySvg(480, 230, phkrKreis(180, 115, 80) + phdyWeg("M173 115h14M180 108v14") +
+    phkrPkt(180, 35) + phkrPkt(100, 115) + phkrPkt(180, 195) + phkrPkt(260, 115) +
+    phdyTxt(180, 22, "A") + phdyTxt(82, 121, "B") + phdyTxt(180, 222, "C") + phdyTxt(278, 121, "D") +
+    '<path d="M222.4 72.6A60 60 0 0 0 180 55" style="fill:none; stroke:var(--fg-2); stroke-width:2.5"/>' + phdyPf(188, 55.5, 176, 55, "--fg-2") +
+    phdyPf(385, 190, 385, 45) + phdyTxt(385, 215, "Wurfrichtung"));
+}
+/* Fahrbahn mit Mulde A, Kuppe B und ebenem Stueck C */
+function phkrBahn(){
+  return phdySvg(480, 170, phdyWeg("M15 70C50 70 65 135 110 135C155 135 180 45 230 45C280 45 300 110 345 110H465") +
+    phkrPkt(110, 135) + phkrPkt(230, 45) + phkrPkt(405, 110) + phdyTxt(110, 162, "A") + phdyTxt(230, 30, "B") + phdyTxt(405, 137, "C"));
+}
+/* geneigte Fahrbahn: 1 Gewichtskraft, 2 Normalkraft, 3 Resultierende */
+function phkrSteil(){
+  var a = 42.5*Math.PI/180, x = 270, y = 135, g = 95, t = g*Math.tan(a), fx = x + 24*Math.sin(a), fy = y + 24*Math.cos(a);
+  return phdySvg(480, 285, phdyWeg("M" + (fx - 180*Math.cos(a)).toFixed(1) + " " + (fy + 180*Math.sin(a)).toFixed(1) + "L" + (fx + 170*Math.cos(a)).toFixed(1) + " " + (fy - 170*Math.sin(a)).toFixed(1)) +
+    phdyWeg("M" + (fx - 180*Math.cos(a)).toFixed(1) + " " + (fy + 180*Math.sin(a)).toFixed(1) + "h130", 1) + phdyTxt(194, 264, '<tspan style="font-style:italic">α</tspan>') +
+    phdyWeg("M" + (x - t).toFixed(1) + " " + y + "V" + (y - g) + "H" + x + "V" + y, 1) +
+    phdyPf(x, y, x, y + g, "--fg-1") + phdyPf(x, y, +(x - t).toFixed(1), y - g, "--fg-1") + phdyPf(x, y, +(x - t).toFixed(1), y) +
+    '<circle cx="' + x + '" cy="' + y + '" r="8" style="fill:var(--fg-1)"/>' +
+    phdyTxt(x + 16, y + g - 4, "1") + phdyTxt((x - t - 16).toFixed(1), y - g + 12, "2") + phdyTxt((x - t - 14).toFixed(1), y + 7, "3", "--mathe") + phdyTxt(75, 90, "Mitte der") + phdyTxt(75, 113, "Kurve") + phdyPf(110, 135, 40, 135, "--fg-3"));
+}
+function phkrLoop(){
+  return phdySvg(480, 220, phdyWeg("M50 20C110 25 120 195 215 195H460") + phkrKreis(330, 135, 60) + phkrPkt(50, 20) + phkrPkt(330, 135) +
+    phdyWeg("M50 26V195H200", 1) + phdyTxt(34, 118, '<tspan style="font-style:italic">h</tspan>') + phdyWeg("M330 135H390") + phdyTxt(360, 126, '<tspan style="font-style:italic">r</tspan>') + phdyTxt(82, 18, "Start"));
+}
+KATALOGE.push({ id:"phe_kreis",
+  titel:"Physik — Kreisbewegung", fach:"Physik", stufe:"E-Phase", inhalt:"Kreisbewegung",
+  unter:"E-Phase, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner nötig", bezug:"Checkliste E",
+  kategorien:[
+  jK("Drehung beschreiben", [
+    ["I", "Gib an", "Fachwissen", 1, "Grundgrößen", "Ein Körper kreist gleichförmig mit Umlaufdauer $T$ und Radius $r$.<br><br>**Geben** Sie Formel und Einheit **an** für:<br>a) Frequenz<br>b) Winkelgeschwindigkeit<br>c) Bahngeschwindigkeit",
+      ["a) $f = ~{1|T}$ in $[Hz] = [1/s]$", "b) $ω = ~{2π|T}$ in $[1/s]$ (oder rad/s)", "c) $v = ~{2π·r|T} = ω·r$ in $[m/s]$"]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Wäschetrommel", "Eine Wäschetrommel (Durchmesser 50 cm) schleudert mit 1400 Umdrehungen pro Minute.<br><br>**Berechnen** Sie Umlaufdauer und Bahngeschwindigkeit am Trommelrand.",
+      ["$f = ~{1400|60 [s]} ≈ 23,3 [Hz]$", "$T = ~{1|f} ≈ 0,043 [s]$", "Radius 0,25 m: $v = 2π·r·f = 2π·0,25·23,3 [m/s]$", "$v ≈ 37 [m/s]$, das sind etwa 130 km/h"]],
+    ["II", "Vergleiche", "Erkenntnisgewinnung", 3, "Riementrieb", "Ein Riemen verbindet zwei Räder mit den Radien 10 cm und 4 cm. Er rutscht nicht. C liegt 5 cm von der Achse entfernt.<br><br>**Vergleichen** Sie Bahn- und Winkelgeschwindigkeit der Punkte A, B und C.",
+      ["**A und B:** gleiche Bahngeschwindigkeit, denn beide laufen so schnell wie der Riemen.", "$ω = ~{v|r}$: Das kleine Rad hat die $~{10|4} = 2,5$-fache Winkelgeschwindigkeit.", "**A und C:** gleiche Winkelgeschwindigkeit, denn sie sitzen auf demselben Rad.", "C hat den halben Radius, also die halbe Bahngeschwindigkeit von A."],
+      phkrRiemen()],
+    ["II–III", "Deute", "Erkenntnisgewinnung", 4, "Winkel-Zeit-Diagramm", "Das Diagramm zeigt den Drehwinkel $φ$ eines Ventilators im Bogenmaß.<br><br>**Deuten** Sie den Verlauf. **Bestimmen** Sie die Umlaufdauer in beiden Abschnitten und die Zahl der Umdrehungen in 6 s.",
+      ["Die Steigung ist die Winkelgeschwindigkeit. In jedem Abschnitt ist sie konstant.", "**0 bis 2 s:** $ω = ~{12|2 [s]} = 6 [s]^{-1}$, $T = ~{2π|ω} ≈ 1,0 [s]$", "**2 bis 6 s:** $ω = ~{12|4 [s]} = 3 [s]^{-1}$, $T ≈ 2,1 [s]$. Er dreht sich halb so schnell.", "Umdrehungen: $~{24|2π} ≈ 3,8$"],
+      phdyDia({x:[0, 6], y:[0, 28], gx:1, gy:4, xn:"t in s", yn:"φ in rad", li:[{p:[[0, 0], [2, 12], [6, 24]]}]})],
+    ["III", "Beurteile", "Bewertung", 5, "Tacho und Reifen", "Der Tacho misst die Drehzahl der Räder. Er zeigt bei neuen Reifen (Radius 32,0 cm) den richtigen Wert.<br><br>**Beurteilen** Sie: „Mit abgefahrenen Reifen (31,4 cm) bin ich schneller, als der Tacho anzeigt.“ Rechnen Sie für die Anzeige 130 km/h.",
+      ["Der Tacho rechnet mit $v = ω·r$ und dem festen Radius 32,0 cm.", "Bei gleicher Anzeige ist $ω$ gleich, der Radius aber kleiner. Das Auto ist also **langsamer**.", "$v = 130 [km/h]·~{31,4|32,0} ≈ 128 [km/h]$", "Die Aussage ist **falsch**. Sie würde für Reifen mit größerem Radius stimmen."]]
+  ]),
+  jK("Kraft zum Mittelpunkt", [
+    ["I", "Gib an", "Fachwissen", 1, "Richtungen und Formeln", "Ein Körper bewegt sich gleichförmig auf einer Kreisbahn.<br><br>**Geben** Sie die Richtungen von Geschwindigkeit, Beschleunigung und resultierender Kraft **an**. Nennen Sie zwei Formeln für die Zentripetalkraft.",
+      ["**Geschwindigkeit:** tangential zur Bahn", "**Beschleunigung und resultierende Kraft:** zum Mittelpunkt", "$F_{Z} = ~{m·v^{2}|r} = m·ω^{2}·r$"]],
+    ["I–II", "Erkläre", "Kommunikation", 2, "Beschleunigt bei festem Tempo", "Ein Auto fährt mit konstant 30 km/h durch einen Kreisverkehr.<br><br>**Erklären** Sie, warum es trotzdem beschleunigt wird und warum seine kinetische Energie gleich bleibt.",
+      ["Geschwindigkeit ist eine gerichtete Größe. Ihre **Richtung** ändert sich ständig, also ist die Bewegung beschleunigt.", "Die resultierende Kraft steht senkrecht zur Bewegungsrichtung und verrichtet keine Arbeit.", "Der Betrag von $v$ bleibt gleich, also auch $~{1|2}·m·v^{2}$."]],
+    ["II", "Bestimme", "Fachwissen", 4, "Hammerwurf", "Ein Hammer (7,3 kg) kreist auf einer Bahn mit $r = 1,8 [m]$ und 27 m/s, im Bild von oben gesehen.<br><br>**Berechnen** Sie die Zentripetalkraft. **Bestimmen** Sie, wo der Werfer loslassen muss.",
+      ["$F_{Z} = ~{m·v^{2}|r} = ~{7,3·27^{2}|1,8} [N] ≈ 3,0 [kN]$", "Das entspricht der Gewichtskraft von etwa 300 kg.", "Nach dem Loslassen fehlt die Kraft zum Mittelpunkt. Der Hammer fliegt **tangential** weiter (von oben gesehen geradeaus).", "In **D** zeigt die Geschwindigkeit in Wurfrichtung."],
+      phkrHammer()],
+    ["II–III", "Untersuche", "Erkenntnisgewinnung", 4, "Einfluss des Radius", "Eine Kugel kreist waagerecht an einem Faden. **Untersuchen** Sie, wie sich die Zentripetalkraft ändert, wenn man den Radius verdoppelt<br>a) bei gleicher Umlaufdauer,<br>b) bei gleicher Bahngeschwindigkeit.<br>Erklären Sie den scheinbaren Widerspruch.",
+      ["a) $ω$ ist fest: $F_{Z} = m·ω^{2}·r$ **verdoppelt** sich.", "b) $v$ ist fest: $F_{Z} = ~{m·v^{2}|r}$ **halbiert** sich.", "Kein Widerspruch: Bei a) verdoppelt sich mit $r$ auch $v$, bei b) halbiert sich $ω$.", "Man muss immer sagen, welche Größe konstant bleibt."]],
+    ["III", "Beurteile", "Kommunikation", 5, "Kräftegleichgewicht im Kreis?", "„Der Faden zieht die kreisende Kugel nach innen. Damit sie nicht zur Mitte fliegt, muss eine gleich große Kraft nach außen auf sie wirken.“<br><br>**Beurteilen** Sie die Aussage im ruhenden Bezugssystem.",
+      ["Richtig: Der Faden zieht die Kugel nach innen.", "**Falsch:** Wäre die resultierende Kraft null, würde die Kugel geradeaus fliegen (Trägheitssatz).", "Die Fadenkraft **ist** die Zentripetalkraft. Sie ändert die Richtung der Geschwindigkeit.", "Die Kugel kommt der Mitte nicht näher, weil sie sich zugleich tangential weiterbewegt.", "Nach außen zieht nur die Kugel am Faden. Diese Kraft wirkt nicht auf die Kugel."]]
+  ]),
+  jK("Kurven im Verkehr", [
+    ["I", "Beschreibe", "Fachwissen", 1, "Eis in der Kurve", "In einer ebenen Kurve gerät ein Auto auf eine spiegelglatte Eisfläche.<br><br>**Beschreiben** Sie seine weitere Bewegung und **nennen** Sie die Kraft, die fehlt.",
+      ["Es rutscht fast **geradeaus** weiter, tangential zur Kurve.", "Es fehlt die **Haftreibungskraft** der Straße auf die Reifen. Sie war die Zentripetalkraft."]],
+    ["I–II", "Berechne", "Fachwissen", 3, "Nötige Haftreibung", "Ein Auto (1200 kg) fährt mit 54 km/h durch eine ebene Kurve mit $r = 60 [m]$, $g = 9,81 [m/s²]$.<br><br>**Berechnen** Sie die Zentripetalkraft und die Haftreibungszahl, die mindestens nötig ist.",
+      ["$54 [km/h] = 15 [m/s]$", "$F_{Z} = ~{1200·15^{2}|60} [N] = 4,5 [kN]$", "Normalkraft: $F_{N} = m·g ≈ 11,8 [kN]$", "$μ_{H} ≥ ~{4,5 [kN]|11,8 [kN]} ≈ 0,38$"]],
+    ["II", "Leite her", "Fachwissen", 4, "Tempo bei Nässe", "**Leiten** Sie für eine ebene Kurve die Formel $v_{max} = √{μ_{H}·g·r}$ **her**.<br><br>Wie ändert sich $v_{max}$, wenn $μ_{H}$ bei Nässe von 0,8 auf 0,4 sinkt?",
+      ["Die Haftreibung liefert die Zentripetalkraft: $~{m·v^{2}|r} ≤ μ_{H}·m·g$", "Die Masse kürzt sich: $v^{2} ≤ μ_{H}·g·r$, also $v_{max} = √{μ_{H}·g·r}$", "Halbes $μ_{H}$: Faktor $√{0,5} ≈ 0,71$", "Man darf nur noch etwa 71 % so schnell fahren, nicht die Hälfte."]],
+    ["II–III", "Bestimme", "Erkenntnisgewinnung", 5, "Kurve im Velodrom", "Eine Kurve im Velodrom ($r = 25 [m]$) ist so geneigt, dass man bei 54 km/h keine seitliche Reibung braucht, $g = 9,81 [m/s²]$.<br><br>**Benennen** Sie die Kräfte 1 und 2 und ihre Resultierende 3. **Bestimmen** Sie den Neigungswinkel $α$.",
+      ["**1:** Gewichtskraft, **2:** Normalkraft, **3:** Resultierende der beiden. Sie ist die Zentripetalkraft.", "Im Kräftedreieck: $tan(α) = ~{F_{Z}|F_{G}} = ~{v^{2}|g·r}$", "$tan(α) = ~{15^{2}|9,81·25} ≈ 0,92$", "$α ≈ 43°$, unabhängig von der Masse"],
+      phkrSteil()],
+    ["III", "Beurteile", "Bewertung", 5, "Bremsen in der Kurve", "Die Reifen eines Autos können zusammen höchstens 8,0 kN Haftreibung übertragen. In einer Kurve braucht es 6,0 kN als Zentripetalkraft. Der Fahrer bremst nun mit 6,0 kN.<br><br>**Beurteilen** Sie, ob das Auto in der Spur bleibt. Welche Bremskraft wäre möglich?",
+      ["Bremskraft (längs) und Zentripetalkraft (quer) stehen **senkrecht** aufeinander.", "Nötig: $√{6,0^{2} + 6,0^{2}} [kN] ≈ 8,5 [kN]$. Das ist mehr als 8,0 kN, das Auto **rutscht**.", "Möglich: $√{8,0^{2} - 6,0^{2}} [kN] ≈ 5,3 [kN]$", "Besser vor der Kurve bremsen. Bei kleinerem $v$ sinkt auch die nötige Zentripetalkraft."]]
+  ]),
+  jK("Looping und Kuppe", [
+    ["I", "Vergleiche", "Fachwissen", 1, "Mulde, Kuppe, Ebene", "Ein Auto fährt mit konstantem Tempo über die Punkte A, B und C.<br><br>**Vergleichen** Sie jeweils Normalkraft und Gewichtskraft (kleiner, gleich, größer).",
+      ["**A (Mulde):** $F_{N} > F_{G}$, die Resultierende zeigt nach oben zum Kreismittelpunkt.", "**B (Kuppe):** $F_{N} < F_{G}$, die Resultierende zeigt nach unten.", "**C (eben):** $F_{N} = F_{G}$"],
+      phkrBahn()],
+    ["I–II", "Berechne", "Fachwissen", 3, "Leicht auf der Kuppe", "Ein Auto fährt mit 15 m/s über eine Kuppe mit $r = 50 [m]$, $g = 9,81 [m/s²]$.<br><br>**Berechnen** Sie die Kraft, mit der der Sitz am höchsten Punkt eine Person (80 kg) nach oben drückt.",
+      ["Gewichtskraft: $80·9,81 [N] ≈ 785 [N]$", "Nötige Zentripetalkraft: $~{80·15^{2}|50} [N] = 360 [N]$ nach unten", "$F_{G} - F_{N} = F_{Z}$, also $F_{N} = 785 [N] - 360 [N] = 425 [N]$", "Die Person fühlt sich nur etwa halb so schwer."]],
+    ["II", "Bestimme", "Fachwissen", 4, "Eimer über Kopf", "Yara schwingt einen Eimer mit Wasser in einem senkrechten Kreis ($r = 0,90 [m]$, $g = 9,81 [m/s²]$).<br><br>**Bestimmen** Sie die Mindestgeschwindigkeit im höchsten Punkt, bei der kein Wasser herausläuft. Hängt sie von der Wassermenge ab?",
+      ["Im Grenzfall drückt der Eimerboden nicht mehr auf das Wasser. Allein die Gewichtskraft ist Zentripetalkraft.", "$m·g = ~{m·v^{2}|r}$, also $v = √{g·r}$", "$v = √{9,81·0,90} [m/s] ≈ 3,0 [m/s]$", "Die Masse kürzt sich: Die Wassermenge spielt **keine Rolle**."]],
+    ["II–III", "Zeige", "Erkenntnisgewinnung", 5, "Starthöhe beim Looping", "Ein Wagen startet aus der Ruhe in der Höhe $h$ und gleitet reibungsfrei in einen Looping mit Radius $r$.<br><br>**Zeigen** Sie, dass für die kleinste mögliche Starthöhe $h = 2,5·r$ gilt.",
+      ["Höchster Punkt, Grenzfall: $m·g = ~{m·v^{2}|r}$, also $v^{2} = g·r$", "Er liegt in der Höhe $2r$. Energieerhaltung: $m·g·h = m·g·2r + ~{1|2}·m·v^{2}$", "Einsetzen: $g·h = 2·g·r + ~{1|2}·g·r$", "$h = 2,5·r$"],
+      phkrLoop()],
+    ["III", "Begründe", "Bewertung", 5, "Warum keine Kreisform?", "Ein Wagen fährt durch einen kreisförmigen Looping. Oben ist die Normalkraft gerade null, Reibung wird vernachlässigt.<br><br>**Ermitteln** Sie die Normalkraft auf eine Person im tiefsten Punkt als Vielfaches ihrer Gewichtskraft. **Begründen** Sie, warum echte Loopings unten flacher gekrümmt sind.",
+      ["Oben: $v^{2} = g·r$. Bis unten kommen $2r$ Höhe dazu: $v_{u}^{2} = g·r + 4·g·r = 5·g·r$", "Zentripetalkraft unten: $~{m·v_{u}^{2}|r} = 5·m·g$ nach oben", "$F_{N} = F_{Z} + F_{G} = 6·m·g$, also das **6-Fache**. Das ist gefährlich hoch.", "Ein größerer Radius unten verringert $~{m·v^{2}|r}$. Oben bleibt der Radius klein, damit eine kleine Geschwindigkeit reicht."]]
+  ]),
+  jK("Labor, Eis und Jahrmarkt", [
+    ["I", "Erkläre", "Fachwissen", 2, "Pirouette", "Eine Eiskunstläuferin dreht sich und zieht die Arme an.<br><br>**Beschreiben** Sie, was passiert, und **erklären** Sie es mit einer Erhaltungsgröße.",
+      ["Sie dreht sich **schneller**.", "Der Drehimpuls $L = J·ω$ bleibt erhalten, solange fast kein äußeres Drehmoment wirkt.", "Die Masse ist näher an der Drehachse: Das Trägheitsmoment $J$ sinkt, also steigt $ω$."]],
+    ["I–II", "Bestimme", "Erkenntnisgewinnung", 2, "Umlaufdauer messen", "Eine Kugel kreist mit $r = 0,40 [m]$. Für je 10 Umläufe stoppt man 8,2 s, 8,4 s und 8,3 s.<br><br>**Bestimmen** Sie Umlaufdauer und Bahngeschwindigkeit. **Begründen** Sie, warum man 10 Umläufe misst.",
+      ["Mittelwert 8,3 s, also $T = 0,83 [s]$", "$v = ~{2π·0,40 [m]|0,83 [s]} ≈ 3,0 [m/s]$", "Der Fehler durch die Reaktionszeit verteilt sich auf 10 Umläufe. Für einen Umlauf ist er nur ein Zehntel so groß."]],
+    ["II", "Werte aus", "Erkenntnisgewinnung", 4, "Messreihe zur Zentripetalkraft", "Ein Körper kreist mit $r = 0,20 [m]$. Gemessen wurde die Zentripetalkraft bei verschiedenen Winkelgeschwindigkeiten.<br><br>**Begründen** Sie, warum $ω^{2}$ auf der Achse steht. **Bestimmen** Sie die Masse des Körpers.",
+      ["$F_{Z} = m·r·ω^{2}$ ist proportional zu $ω^{2}$. So entsteht eine Ursprungsgerade, die man leicht prüfen kann.", "Die Punkte liegen nahe einer Ursprungsgeraden. Das bestätigt $F_{Z} ∼ ω^{2}$.", "Steigung: $m·r = ~{1,0 [N]|100 [s]^{-2}} = 0,010 [kg·m]$", "$m = ~{0,010 [kg·m]|0,20 [m]} = 0,050 [kg] = 50 [g]$"],
+      phdyDia({x:[0, 120], y:[0, 1.2], gx:20, gy:0.2, xn:"ω² in 1/s²", yn:"Zentripetalkraft in N", li:phkrKreuze([[20, 0.21], [40, 0.39], [60, 0.61], [80, 0.79], [100, 1.0]], 2, 0.03)})],
+    ["II–III", "Untersuche", "Erkenntnisgewinnung", 5, "Faden verkürzen", "Eine kleine Kugel kreist reibungsfrei an einem Faden durch ein Loch im Tisch. Man zieht den Faden, bis der Radius halb so groß ist. Für das Trägheitsmoment gilt $J = m·r^{2}$.<br><br>**Untersuchen** Sie, wie sich $ω$, $v$ und die kinetische Energie ändern.",
+      ["Der Faden zieht zur Drehachse, also bleibt $L = m·r^{2}·ω$ erhalten.", "$r$ halb so groß: $r^{2}$ sinkt auf $~{1|4}$, $ω$ wird **4-mal** so groß.", "$v = ω·r$ wird **2-mal** so groß, die kinetische Energie **4-mal** so groß.", "Die zusätzliche Energie kommt aus der Arbeit beim Ziehen am Faden."]],
+    ["III", "Beurteile", "Bewertung", 5, "Rotor auf dem Jahrmarkt", "Im „Rotor“ ($r = 2,5 [m]$) stehen Personen an der Wand. Dreht er sich, wird der Boden abgesenkt, und sie haften ($μ_{H} = 0,50$, $g = 9,81 [m/s²]$).<br><br>**Ermitteln** Sie die nötige Drehzahl pro Minute. **Beurteilen** Sie: „Schwere rutschen eher.“",
+      ["Die Wand drückt nach innen: $F_{N} = m·ω^{2}·r$. Die Haftreibung muss die Gewichtskraft ausgleichen.", "$μ_{H}·m·ω^{2}·r ≥ m·g$, also $ω^{2} ≥ ~{g|μ_{H}·r} ≈ 7,8 [s]^{-2}$", "$ω ≈ 2,8 [s]^{-1}$, $f = ~{ω|2π} ≈ 0,45 [Hz]$, also etwa **27 pro Minute**", "Die Aussage ist **falsch**, denn die Masse kürzt sich. Wichtig ist $μ_{H}$, etwa glatte Kleidung. Deshalb dreht er sich schneller als nötig."]]
+  ])
+]});
+/* ENDE PAKET phe_kreis */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
