@@ -13003,6 +13003,135 @@ KATALOGE.push({ id:"ma9_pythagoras",
 ]});
 /* ENDE PAKET ma9_pythagoras */
 
+/* PAKET JEOPARDY ma5_zahlen */
+/* Zahlenstrahl mit n Schritten der Breite e, z = [[Strichnummer, Zahl]], m = [[Strichnummer, Name]] */
+function ma5zStrahl(n, e, z, m){
+  var b = n*e + 1.2, li = [[0.4, 0.8, b, 0.8], [b - 0.2, 0.92, b, 0.8], [b - 0.2, 0.68, b, 0.8]], ak = [], t = [], i;
+  for(i = 0; i <= n; i++) li.push([0.4 + i*e, 0.68, 0.4 + i*e, 0.92]);
+  z.forEach(function(q){ li.push([0.4 + q[0]*e, 0.55, 0.4 + q[0]*e, 1.05]); t.push([0.4 + q[0]*e, 0.15, q[1]]); });
+  m.forEach(function(q){ ak.push([0.4 + q[0]*e, 0.8, 0.4 + q[0]*e, 1.4]); t.push([0.4 + q[0]*e, 1.75, q[1]]); });
+  return aeDia({b:b, h:1.9, li:li, ak:ak, t:t});
+}
+/* schriftliche Rechnung: Zeilen aus Zeichen, Strich ueber der letzten Zeile, ? = leeres Kaestchen */
+function ma5zSchrift(zeilen){
+  var li = [], t = [], x0 = 2.4, d = 0.75, n = zeilen.length, br = zeilen[0].length;
+  zeilen.forEach(function(z, i){
+    var y = (n - 1 - i)*0.85 + 0.35;
+    z.split("").forEach(function(c, k){
+      var x = x0 + k*d;
+      if(c === "?") li.push([x - 0.26, y - 0.3, x + 0.26, y - 0.3], [x + 0.26, y - 0.3, x + 0.26, y + 0.3], [x + 0.26, y + 0.3, x - 0.26, y + 0.3], [x - 0.26, y + 0.3, x - 0.26, y - 0.3]);
+      else if(c !== " ") t.push([x, y, c]);
+    });
+  });
+  li.push([x0 - 0.4, 0.78, x0 + (br - 1)*d + 0.4, 0.78]);
+  return aeDia({b:2*x0 + (br - 1)*d, h:n*0.85, s:44, li:li, t:t});
+}
+/* Strichliste: Zeilen [Name, Anzahl], Fuenferbuendel mit Querstrich */
+function ma5zStriche(zeilen){
+  var li = [], t = [], n = zeilen.length, lang = 0;
+  zeilen.forEach(function(z, i){
+    var y = (n - 1 - i)*0.95 + 0.45, x = 2.4, k;
+    if(z[0]) t.push([1.8, y, z[0], "end"]);
+    for(k = 1; k <= z[1]; k++){
+      if(k % 5) { li.push([x, y - 0.3, x, y + 0.3]); x += 0.22; }
+      else { li.push([x - 1.02, y - 0.22, x - 0.08, y + 0.22]); x += 0.4; }
+    }
+    lang = Math.max(lang, x);
+  });
+  return aeDia({b:Math.max(lang, 8), h:n*0.95, li:li, t:t});
+}
+/* Saeulendiagramm: Achse von o.von bis o.bis, Linien alle o.g, Zahlen alle o.z, e = Hoehe je Linie, werte = [[Name, Wert]] */
+function ma5zSaeulen(o){
+  var fl = [], li = [], ak = [], t = [[1.2, (o.bis - o.von)/o.g*o.e + 1.1, o.titel]], x0 = 1.2, y0 = 0.5, v, b = x0 + o.werte.length*2 + 0.3, y;
+  for(v = o.von; v <= o.bis; v += o.g){
+    y = y0 + (v - o.von)/o.g*o.e;
+    li.push([x0 - 0.12, y, x0, y]);
+    if((v - o.von) % o.z === 0) t.push([x0 - 0.25, y, String(v), "end"]);
+  }
+  o.werte.forEach(function(w, i){
+    var x = x0 + 0.6 + i*2, h = y0 + (w[1] - o.von)/o.g*o.e;
+    fl.push([[x, y0], [x + 1, y0], [x + 1, h], [x, h]]);
+    ak.push([x, y0, x, h], [x, h, x + 1, h], [x + 1, h, x + 1, y0]);
+    t.push([x + 0.5, 0.05, w[0]]);
+  });
+  li.push([x0, y0, b, y0], [x0, y0, x0, y + 0.15]);
+  var st = [];
+  for(v = o.von + o.g; v <= o.bis; v += o.g){ y = y0 + (v - o.von)/o.g*o.e; st.push([x0, y, b, y]); }
+  return aeDia({b:Math.max(b, 8), h:y + 0.75, fl:fl, st:st, li:li, ak:ak, t:t}).replace(/stroke:var\(--fg-2\); stroke-width:2; stroke-dasharray:7 5/g, "stroke:var(--line-2); stroke-width:1.5");
+}
+KATALOGE.push({ id:"ma5_zahlen",
+  titel:"Mathematik — Natürliche Zahlen und Rechnen", fach:"Mathematik", stufe:"5", inhalt:"Natürliche Zahlen und Rechnen",
+  unter:"Klasse 5, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Fachcurriculum 5",
+  kategorien:[
+  jK("Große Zahlen und Runden", [
+    ["I", "Schreibe", "K2, K6", 1, "Zahlwort und Stellenwert", "a) **Schreibe** mit Ziffern: drei Millionen vierzigtausendfünf<br>b) **Gib an**, wie viel die Ziffer 6 in der Zahl 265 300 wert ist.",
+      ["a) 3 040 005", "Leere Stellen brauchen eine Null.", "b) Die 6 steht bei den Zehntausendern. Sie ist **60 000** wert."]],
+    ["I–II", "Lies ab", "K5", 2, "Zahlenstrahl", "**Lies** die Zahlen $A$, $B$ und $C$ **ab**. $C$ liegt genau in der Mitte zwischen zwei Strichen.",
+      ["Von 0 bis 10 000 sind es 5 Schritte. Ein Schritt ist 2 000 wert.", "$A$ = 6 000 und $B$ = 14 000", "$C$ liegt zwischen 22 000 und 24 000, also $C$ = 23 000"],
+      ma5zStrahl(13, 0.85, [[0, "0"], [5, "10 000"], [10, "20 000"]], [[3, "A"], [7, "B"], [11.5, "C"]])],
+    ["II", "Korrigiere", "K1, K6", 3, "Runden in Schritten", "Mia rundet 3 446 auf Tausender. Sie schreibt:<br>3 446 → 3 450 → 3 500 → 4 000<br><br>**Erkläre** ihren Fehler und **korrigiere**.",
+      ["Mia rundet dreimal hintereinander. So wird die Zahl immer größer.", "Man rundet nur **einmal** und schaut nur auf die Stelle rechts daneben: Das ist die Hunderterziffer 4, also abrunden.", "Richtig: 3 446 ≈ **3 000**", "Kontrolle: 3 446 liegt näher an 3 000 als an 4 000."]],
+    ["II–III", "Bestimme", "K3, K4", 4, "Gerundete Besucherzahlen", "Ein Festival meldet, auf Tausender gerundet:<br>Samstag 23 000 Gäste, Sonntag 24 000 Gäste<br><br>**Bestimme** die kleinste und die größte mögliche Zahl für den Samstag. Um wie viele Gäste unterscheiden sich die Tage mindestens, um wie viele höchstens?",
+      ["Samstag: kleinste Zahl **22 500**, größte Zahl **23 499**", "Sonntag: kleinste Zahl 23 500, größte Zahl 24 499", "Mindestens: 23 500 − 23 499 = **1**", "Höchstens: 24 499 − 22 500 = **1 999**"]],
+    ["III", "Begründe", "K1, K3", 5, "Nah an 60 000", "Auf fünf Karten stehen die Ziffern 0, 2, 5, 7 und 8. Lege mit allen Karten eine fünfstellige Zahl.<br><br>**Finde** die Zahl, die am nächsten an 60 000 liegt. **Begründe**, dass keine andere näher liegt.",
+      ["Vorn kann keine 6 stehen. Am besten passen 5 oder 7.", "Mit 5 vorn liegt die Zahl unter 60 000. Man braucht die **größte**: 58 720. Es fehlen 1 280.", "Mit 7 vorn liegt die Zahl über 60 000. Man braucht die **kleinste**: 70 258. Das sind 10 258 zu viel.", "Mit 2 oder 8 vorn ist der Abstand noch größer. Also ist es **58 720**."]]
+  ]),
+  jK("Plus und Minus", [
+    ["I", "Berechne", "K6, K2", 1, "Summe und Differenz", "**Berechne** im Kopf:<br>a) die Summe von 380 und 270<br>b) die Differenz von 1 000 und 436",
+      ["a) 380 + 270 = **650**", "b) 1 000 − 436 = **564**"]],
+    ["I–II", "Berechne", "K6", 2, "Viele Nullen", "4 003 − 1 657<br><br>**Überschlage** zuerst. **Berechne** dann schriftlich und mache die Probe.",
+      ["Überschlag: 4 000 − 1 700 = 2 300", "Genau: 4 003 − 1 657 = **2 346**", "Probe mit Plus: 2 346 + 1 657 = 4 003"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler beim Subtrahieren", "Tom rechnet schriftlich:<br>5 204 − 1 738 = 4 534<br><br>**Zeige** mit einem Überschlag, dass das nicht stimmen kann. **Erkläre** Toms Fehler und **korrigiere**.",
+      ["Überschlag: 5 200 − 1 700 = 3 500. Toms Ergebnis ist viel zu groß.", "Tom rechnet an jeder Stelle die größere Ziffer minus die kleinere, zum Beispiel 8 − 4 statt 14 − 8.", "Er vergisst den **Übertrag**.", "Richtig: 5 204 − 1 738 = **3 466**"]],
+    ["II–III", "Bestimme", "K3, K1", 4, "Fehlende Ziffern", "**Bestimme** die drei fehlenden Ziffern. **Erkläre**, wie du vorgehst.",
+      ["Von rechts anfangen. Einer: 8 + **7** = 15, Übertrag 1", "Zehner: **4** + 7 + 1 = 12, Übertrag 1", "Hunderter: 3 + **5** + 1 = 9", "Probe: 348 + 577 = 925"],
+      ma5zSchrift([" 3?8", "+?7?", " 925"])],
+    ["III", "Begründe", "K1, K2", 5, "Ein Rechentrick", "Aylin rechnet 704 − 298 so:<br>„Ich mache beide Zahlen um 2 größer. 706 − 300 = 406.“<br><br>**Begründe**, warum der Trick immer klappt. **Untersuche**, ob er auch bei 704 + 298 klappt.",
+      ["704 − 298 ist der **Abstand** der beiden Zahlen auf dem Zahlenstrahl.", "Beide Zahlen rücken um 2 nach rechts. Der Abstand bleibt gleich.", "Bei Plus klappt das **nicht**: 706 + 300 ist um 4 zu groß, denn man hat zweimal 2 dazugetan.", "Bei Plus muss eine Zahl kleiner werden: 702 + 300 = 1 002"]]
+  ]),
+  jK("Mal und Geteilt", [
+    ["I", "Berechne", "K6", 1, "Rechnen mit Nullen", "**Berechne** im Kopf:<br>a) 60 · 70<br>b) 720 : 9<br>c) 23 · 100",
+      ["a) 6 · 7 = 42, dazu zwei Nullen: **4 200**", "b) 72 : 9 = 8, also **80**", "c) **2 300**"]],
+    ["I–II", "Berechne", "K6", 2, "Schriftlich multiplizieren", "**Überschlage** zuerst 34 · 26. **Berechne** dann schriftlich.",
+      ["Überschlag: 30 · 30 = 900", "34 · 20 = 680 und 34 · 6 = 204", "680 + 204 = **884**"]],
+    ["II", "Erkläre", "K4, K1", 3, "Was passiert mit dem Rest?", "a) 130 Kinder fahren Boot. In jedes Boot passen 8 Kinder. Wie viele Boote braucht man?<br>b) Ein Band ist 130 cm lang. Wie viele 8 cm lange Stücke kann man abschneiden?<br><br>**Berechne** und **erkläre**, warum die Antworten verschieden sind.",
+      ["130 : 8 = 16 Rest 2", "a) **17 Boote:** Die 2 übrigen Kinder brauchen auch ein Boot.", "b) **16 Stücke:** Die 2 cm Rest reichen nicht für ein ganzes Stück."]],
+    ["II–III", "Korrigiere", "K1, K6", 4, "Die verlorene Null", "Jonas rechnet:<br>a) 4 221 : 7 = 63<br>b) 206 · 40 = 824<br><br>**Zeige** ohne genaue Rechnung, dass beide Ergebnisse falsch sind. **Erkläre** die Fehler und **korrigiere**.",
+      ["a) Überschlag: 4 200 : 7 = 600. Das Ergebnis 63 ist viel zu klein.", "Die 7 passt nicht in die 2. Dann gehört eine **Null** ins Ergebnis: **603**", "b) Überschlag: 200 · 40 = 8 000. Auch 824 ist zu klein.", "Jonas rechnet nur mal 4 statt mal 40: 206 · 40 = **8 240**"]],
+    ["III", "Begründe", "K1", 5, "Geteilt durch null", "Zu jeder Geteiltaufgabe gibt es eine Malaufgabe als Probe.<br><br>**Begründe** damit:<br>a) 0 : 12 hat ein Ergebnis.<br>b) 12 : 0 hat kein Ergebnis.<br>c) Auch 0 : 0 ist nicht erlaubt.",
+      ["a) 0 : 12 = **0**, denn 0 · 12 = 0", "b) Gesucht ist eine Zahl, die mal 0 genau 12 ergibt. Eine Zahl mal 0 ist aber **immer 0**.", "c) Hier passt jede Zahl: 1 · 0 = 0, aber auch 5 · 0 = 0.", "Eine Rechnung muss **genau ein** Ergebnis haben. Deshalb teilt man nie durch 0."]]
+  ]),
+  jK("Klammern und Rechenwege", [
+    ["I", "Berechne", "K6", 1, "Was kommt zuerst?", "**Berechne**:<br>a) 40 − 6 · 5<br>b) (40 − 6) · 5",
+      ["a) Punkt vor Strich: 40 − 30 = **10**", "b) Klammer zuerst: 34 · 5 = **170**"]],
+    ["I–II", "Berechne", "K6, K2", 2, "Geschickt rechnen", "**Berechne** geschickt und **erkläre** deinen Trick:<br>a) 4 · 39 · 25<br>b) 8 · 47 + 8 · 53",
+      ["a) Zahlen vertauschen: 4 · 25 = 100, dann 100 · 39 = **3 900**", "b) Die 8 kommt in beiden Teilen vor: 8 · (47 + 53) = 8 · 100 = **800**", "Verwendet werden Vertauschungsgesetz und Verteilungsgesetz."]],
+    ["II", "Stelle auf", "K4, K1", 3, "Eintritt im Tierpark", "Zwei Erwachsene zahlen je 9 €, drei Kinder zahlen je 5 €. Sie bezahlen mit einem 50-€-Schein.<br><br>**Stelle** eine einzige Rechnung für das Rückgeld **auf** und **berechne**. **Erkläre**, warum du eine Klammer brauchst.",
+      ["50 − (2 · 9 + 3 · 5)", "= 50 − (18 + 15) = 50 − 33 = **17**, also 17 €", "Ohne Klammer würde man nur die 18 € abziehen und die 15 € dazurechnen: 50 − 18 + 15 = 47"]],
+    ["II–III", "Bestimme", "K3, K1", 4, "Klammern setzen", "36 : 4 + 2 · 3<br><br>**Setze** ein Klammerpaar so, dass das Ergebnis<br>a) 33 ist,<br>b) 18 ist.<br>**Erkläre**, warum eine Klammer um 36 : 4 nichts ändert.",
+      ["a) (36 : 4 + 2) · 3 = (9 + 2) · 3 = 11 · 3 = **33**", "b) 36 : (4 + 2) · 3 = 36 : 6 · 3 = 6 · 3 = **18**", "36 : 4 rechnet man wegen Punkt vor Strich sowieso vor dem Plus. Mit und ohne Klammer kommt 15 heraus."]],
+    ["III", "Beurteile", "K1", 5, "Einzeln teilen", "Lotte behauptet:<br>1) (80 + 16) : 8 = 80 : 8 + 16 : 8<br>2) 96 : (8 + 4) = 96 : 8 + 96 : 4<br><br>**Beurteile** beide Zeilen. **Erkläre** an einem Beispiel mit Bonbons und Kindern.",
+      ["1) **Stimmt:** 96 : 8 = 12 und 10 + 2 = 12", "Zum Beispiel teilen 8 Kinder erst 80 und dann 16 Bonbons auf. Jedes Kind bekommt gleich viel wie auf einmal.", "2) **Stimmt nicht:** 96 : 12 = 8, aber 12 + 24 = 36", "Bei 12 Kindern bekommt jedes weniger als bei 8 oder bei 4 Kindern. Lotte verteilt die 96 Bonbons zweimal."]]
+  ]),
+  jK("Daten und Diagramme", [
+    ["I", "Lies ab", "K5", 1, "Strichliste", "Die Kinder einer Klasse sagen, wie sie zur Schule kommen.<br><br>**Lies** die drei Anzahlen **ab**. Wie viele Kinder sind es zusammen?",
+      ["Ein Bündel sind 5 Striche.", "Rad: 5 + 5 + 3 = 13, Bus: 5 + 4 = 9, zu Fuß: 5 + 1 = 6", "Zusammen: 13 + 9 + 6 = **28** Kinder"],
+      ma5zStriche([["Rad", 13], ["Bus", 9], ["zu Fuß", 6]])],
+    ["I–II", "Lies ab", "K5, K6", 2, "Säulendiagramm", "Jedes Kind hat **ein** Lieblingsessen genannt.<br><br>**Lies** die vier Werte **ab**. Wie viele Kinder wurden gefragt?",
+      ["Von Linie zu Linie sind es 2 Kinder.", "Pizza 14, Nudeln 10, Reis 4, Suppe 8", "Zusammen: 14 + 10 + 4 + 8 = **36** Kinder"],
+      ma5zSaeulen({von:0, bis:16, g:2, z:4, e:0.38, titel:"Kinder", werte:[["Pizza", 14], ["Nudeln", 10], ["Reis", 4], ["Suppe", 8]]})],
+    ["II", "Entscheide", "K5, K1", 3, "Passende Einteilung", "Du zeichnest ein Säulendiagramm für 150, 400 und 250 Bücher. Auf dem Blatt sind 10 cm Platz nach oben.<br><br>**Entscheide**: Soll 1 cm für 10, für 50 oder für 500 Bücher stehen? **Begründe** und gib die Höhen der Säulen an.",
+      ["1 cm für 10 Bücher: 400 Bücher wären 40 cm hoch. Das passt nicht.", "1 cm für 500 Bücher: Alle Säulen wären kleiner als 1 cm. Man kann kaum etwas ablesen.", "Gut ist **1 cm für 50 Bücher**.", "Höhen: 150 : 50 = 3, 400 : 50 = 8, 250 : 50 = 5, also 3 cm, 8 cm und 5 cm"]],
+    ["II–III", "Beurteile", "K1, K5", 4, "Doppelt so viel?", "Zwei Teams sammeln Altpapier. In der Schülerzeitung steht: „Team Gelb hat doppelt so viel gesammelt wie Team Blau!“<br><br>**Beurteile** das mit dem Diagramm. Was sollte man am Diagramm ändern?",
+      ["Ablesen: Team Blau 110 kg, Team Gelb 120 kg", "Gelb hat nur 10 kg mehr. Doppelt so viel wären 220 kg. Der Satz ist **falsch**.", "Die Säule sieht doppelt so hoch aus, weil die Achse erst bei **100** anfängt.", "Besser: Die Achse beginnt bei 0. Dann sind beide Säulen fast gleich hoch."],
+      ma5zSaeulen({von:100, bis:130, g:10, z:10, e:0.85, titel:"kg", werte:[["Blau", 110], ["Gelb", 120]]})],
+    ["III", "Beurteile", "K1, K3", 5, "Zu viele Striche?", "28 Kinder werden nach ihren Hobbys gefragt. Jedes Kind nennt ein oder zwei Hobbys. In der Strichliste stehen am Ende 40 Striche. Emil: „Da hat sich jemand verzählt!“<br><br>**Beurteile** das. **Bestimme**, wie viele Kinder zwei Hobbys genannt haben.",
+      ["Emil hat **nicht recht**. Wer zwei Hobbys nennt, bekommt zwei Striche. Es dürfen also mehr Striche als Kinder sein.", "Jedes Kind macht mindestens 1 Strich: Das sind 28 Striche.", "40 − 28 = 12 Striche bleiben übrig. Das sind die zweiten Hobbys.", "**12 Kinder** haben zwei Hobbys genannt. Probe: 12 · 2 + 16 · 1 = 40"]]
+  ])
+]});
+/* ENDE PAKET ma5_zahlen */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -26282,6 +26411,49 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"9", titel:"Satz des Pythagoras",
   ])
 });
 /* ENDE PAKET ma9_pythagoras */
+
+/* PAKET QUIZ ma5_zahlen */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"5", titel:"Natürliche Zahlen und Rechnen",
+  unter:"Klasse 5, Training: große Zahlen, Runden und Überschlag, Plus und Minus, Mal und Geteilt, Klammern und Rechenregeln, Daten und Diagramme. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Große Zahlen", "Runden und Überschlag", "Plus und Minus", "Mal und Geteilt", "Klammern und Rechenregeln", "Daten und Diagramme"],
+  fragen:jQ([
+    [0, "Wie schreibt man siebenhunderttausendvierzig mit Ziffern?", ["700 040", "700 400", "70 040", "740 000"], "700 Tausender und 4 Zehner. Die leeren Stellen bekommen eine Null."],
+    [0, "Welche Ziffer steht in 583 264 an der Zehntausenderstelle?", ["8", "3", "5", "2"], "Von rechts: Einer 4, Zehner 6, Hunderter 2, Tausender 3, Zehntausender 8."],
+    [0, "Welche Zahl kommt direkt vor 40 000?", ["39 999", "39 000", "40 001", "3 999"], "39 999 + 1 = 40 000. Diese Zahl heißt Vorgänger."],
+    [0, "Welche Zahl ist am größten?", ["10 110", "10 101", "10 011", "9 999"], "9 999 hat nur vier Stellen. Bei den anderen entscheiden erst die Hunderter, dann die Zehner."],
+    [0, "Welche Zahl gehört zu $M$?", ["700", "502", "520", "600"], "Von 0 bis 500 sind es 5 Schritte. Ein Schritt ist 100 wert.", ma5zStrahl(9, 1.1, [[0, "0"], [5, "500"]], [[7, "M"]])],
+    [0, "Welche Zahl besteht aus 3 Tausendern, 12 Hundertern und 4 Einern?", ["4 204", "3 124", "31 204", "4 240"], "12 Hunderter sind 1 200. 3 000 + 1 200 + 4 = 4 204"],
+    [1, "Runde 7 482 auf Hunderter.", ["7 500", "7 400", "7 480", "7 000"], "Die Zehnerziffer ist 8, also aufrunden."],
+    [1, "Runde 2 961 auf Hunderter.", ["3 000", "2 900", "2 960", "2 000"], "Die Zehnerziffer ist 6, also aufrunden. Nach 29 Hundertern kommen 30 Hunderter."],
+    [1, "Runde 8 449 auf Tausender.", ["8 000", "9 000", "8 400", "8 500"], "Nur die Hunderterziffer 4 zählt. Wer erst auf 8 450 und dann auf 8 500 rundet, landet falsch bei 9 000."],
+    [1, "Welche Zahl wird beim Runden auf Hunderter zu 600?", ["648", "654", "549", "660"], "Zu 600 werden alle Zahlen von 550 bis 649."],
+    [1, "Nur ein Ergebnis passt zu 49 · 21. Welches?", ["1 029", "109", "10 209", "529"], "Überschlag: 50 · 20 = 1 000"],
+    [1, "Welche Angabe sollte man **nicht** runden?", ["die Postleitzahl für einen Brief", "die Zuschauerzahl im Stadion", "die Entfernung nach Rom", "die Einwohnerzahl von Hamburg"], "Eine gerundete Postleitzahl gehört zu einem anderen Ort. Der Brief käme nicht an."],
+    [2, "Wie viel ist 1 000 − 278?", ["722", "822", "732", "778"], "Probe: 722 + 278 = 1 000"],
+    [2, "Wie viel ist 503 − 267?", ["236", "364", "246", "336"], "Probe: 236 + 267 = 503. Bei 364 fehlt der Übertrag."],
+    [2, "Wie viel ist 46 + 87 + 54?", ["187", "177", "197", "167"], "Geschickt: 46 + 54 = 100 und 100 + 87 = 187"],
+    [2, "Du hast 82 − 35 = 47 gerechnet. Welche Rechnung ist eine Probe?", ["47 + 35", "82 + 35", "47 − 35", "82 + 47"], "Plus macht Minus rückgängig. Es muss wieder 82 herauskommen."],
+    [2, "Von welcher Zahl muss man 150 abziehen, damit 320 herauskommt?", ["470", "170", "570", "480"], "Rückwärts rechnen: 320 + 150 = 470"],
+    [2, "Welche Aufgabe hat dasselbe Ergebnis wie 603 − 198?", ["605 − 200", "601 − 200", "605 − 196", "600 − 200"], "Beide Zahlen sind um 2 größer. Der Abstand bleibt gleich: 405"],
+    [3, "Wie viel ist 80 · 50?", ["4 000", "400", "40 000", "130"], "8 · 5 = 40, dazu zwei Nullen: 4 000"],
+    [3, "Welche Aufgabe hat **kein** Ergebnis?", ["7 : 0", "0 : 7", "7 · 0", "7 − 7"], "Durch 0 kann man nicht teilen: Keine Zahl mal 0 ergibt 7. Die anderen drei Ergebnisse sind 0."],
+    [3, "Wie viel ist 47 : 6?", ["7 Rest 5", "8 Rest 1", "7 Rest 6", "6 Rest 11"], "7 · 6 = 42 und 42 + 5 = 47. Der Rest muss kleiner als 6 sein."],
+    [3, "Wie viel ist 618 : 6?", ["103", "13", "130", "113"], "600 : 6 = 100 und 18 : 6 = 3. Die Null in der Mitte darf nicht fehlen."],
+    [3, "33 Kinder wollen sitzen. An jeden Tisch passen 6 Kinder. Wie viele Tische braucht man mindestens?", ["6", "5", "3", "7"], "33 : 6 = 5 Rest 3. Für die 3 übrigen Kinder braucht man noch einen Tisch."],
+    [3, "Welche Rechnung ergibt 12 · 15?", ["10 · 15 + 2 · 15", "10 · 10 + 2 · 5", "10 · 15 + 2", "12 · 10 + 5"], "12 Fünfzehner sind 10 Fünfzehner und 2 Fünfzehner: 150 + 30 = 180"],
+    [4, "Wie viel ist 30 − 4 · 5?", ["10", "130", "21", "20"], "Punkt vor Strich: 30 − 20 = 10. Bei 130 wurde zuerst 30 − 4 gerechnet."],
+    [4, "Wie viel ist 60 : (10 + 5)?", ["4", "11", "18", "6"], "Klammer zuerst: 60 : 15 = 4. Bei 11 wurde die Klammer übersehen."],
+    [4, "Welche Rechnung hat dasselbe Ergebnis wie 100 − (20 + 30)?", ["100 − 20 − 30", "100 − 20 + 30", "100 + 20 − 30", "100 + 20 + 30"], "20 und 30 werden beide abgezogen: 100 − 50 = 50"],
+    [4, "Wie rechnet man 7 · 99 geschickt?", ["7 · 100 − 7", "7 · 100 − 1", "7 · 100 + 7", "7 · 90 + 9"], "99 Siebener sind ein Siebener weniger als 100 Siebener: 700 − 7 = 693"],
+    [4, "Vier Kinder kaufen je ein Eis für 2 € und einen Saft für 3 €. Welche Rechnung passt?", ["4 · (2 + 3)", "4 · 2 + 3", "4 + 2 · 3", "4 · 2 · 3"], "Ein Kind zahlt 2 € + 3 €. Das Ganze gibt es viermal: 20 €"],
+    [4, "Bei welchen Rechenarten darf man die beiden Zahlen immer vertauschen, ohne dass sich das Ergebnis ändert?", ["bei Plus und Mal", "bei Plus und Minus", "bei Mal und Geteilt", "bei allen vier"], "3 + 8 = 8 + 3 und 3 · 8 = 8 · 3. Aber 8 − 3 und 3 − 8 sind nicht dasselbe."],
+    [5, "Welche Zahl zeigt die Strichliste?", ["19", "16", "34", "7"], "3 Bündel und 4 einzelne Striche: 3 · 5 + 4 = 19", ma5zStriche([["", 19]])],
+    [5, "Wie viele Flaschen hat Rot **mehr** als Blau?", ["20", "2", "50", "25"], "Rot 35, Blau 15: 35 − 15 = 20. Von Linie zu Linie sind es 10 Flaschen.", ma5zSaeulen({von:0, bis:40, g:10, z:20, e:0.5, titel:"Flaschen", werte:[["Rot", 35], ["Blau", 15], ["Gelb", 25]]})],
+    [5, "In einem Bilddiagramm steht ein Symbol für 20 Kinder. Wie viele Kinder sind dreieinhalb Symbole?", ["70", "65", "60", "80"], "3 · 20 = 60, dazu ein halbes Symbol für 10 Kinder"],
+    [5, "Eine Säule ist doppelt so hoch wie die andere. Wann ist auch die Anzahl doppelt so groß?", ["wenn die Achse bei 0 beginnt", "wenn die Achse bei 10 beginnt", "wenn beide Säulen gleich breit sind", "wenn beide Säulen gleich gefärbt sind"], "Fehlt unten ein Stück der Achse, sehen Unterschiede größer aus, als sie sind."]
+  ])
+});
+/* ENDE PAKET ma5_zahlen */
 
 /* == ENDE QUIZ-PAKETE == */
 
