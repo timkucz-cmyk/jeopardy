@@ -10123,6 +10123,124 @@ KATALOGE.push({ id:"ph10_bewegung",
 ]});
 /* ENDE PAKET ph10_bewegung */
 
+/* PAKET JEOPARDY ph10_elektr */
+/* Schaltplaene: Rahmen, Leitung, Bauteile nach DIN EN 60617 */
+function ph10ElSvg(w, h, c){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h +
+    '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' + c + '</svg></div>';
+}
+function ph10ElW(d){ return '<path d="' + d + '" style="stroke:var(--fg-1); stroke-width:2.5; fill:none; stroke-linejoin:round"/>'; }
+/* Text; Formelzeichen als "I_1" werden kursiv mit Index gesetzt */
+function ph10ElT(x, y, t, anker){
+  t = t.replace(/\b([IUR])_([0-9])/g, '<tspan style="font-style:italic">$1</tspan><tspan dy="5" style="font-size:14px">$2</tspan><tspan dy="-5">\u200b</tspan>').replace(/^([IR])(?=$| )/, '<tspan style="font-style:italic">$1</tspan>');
+  return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anker || "middle") + '" style="fill:var(--fg-1); font-weight:600">' + t + '</text>';
+}
+var ph10ElF = 'fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2.5';
+function ph10ElR(x, y, senk){ var a = senk ? 11 : 28, b = senk ? 28 : 11; return '<rect x="' + (x - a) + '" y="' + (y - b) + '" width="' + 2*a + '" height="' + 2*b + '" style="' + ph10ElF + '"/>'; }
+function ph10ElL(x, y){ return '<circle cx="' + x + '" cy="' + y + '" r="17" style="' + ph10ElF + '"/>' + ph10ElW("M" + (x - 12) + " " + (y - 12) + "l24 24M" + (x + 12) + " " + (y - 12) + "l-24 24"); }
+function ph10ElM(x, y, t){ return '<circle cx="' + x + '" cy="' + y + '" r="17" style="' + ph10ElF + '"/><text x="' + x + '" y="' + (y + 7) + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:700">' + t + '</text>'; }
+/* Batterie in waagerechter Leitung, langer Strich = Pluspol, rechts */
+function ph10ElQ(x, y, t){
+  return '<rect x="' + (x - 6) + '" y="' + (y - 4) + '" width="12" height="8" style="fill:var(--surface-page)"/>' +
+    '<path d="M' + (x - 6) + ' ' + (y - 9) + 'v18" style="stroke:var(--fg-1); stroke-width:5; fill:none"/>' + ph10ElW("M" + (x + 6) + " " + (y - 19) + "v38") +
+    ph10ElT(x - 22, y - 9, "−") + ph10ElT(x + 22, y - 9, "+") + (t ? ph10ElT(x, y - 27, t) : "");
+}
+function ph10ElK(p){ return p.map(function(q){ return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="4.5" style="fill:var(--fg-1)"/>'; }).join(""); }
+/* Strompfeil auf der Leitung, Richtung in Grad (0 rechts, 90 unten) */
+function ph10ElP(x, y, w){ return '<path d="M9 0L-7 -7V7Z" transform="translate(' + x + ' ' + y + ') rotate(' + w + ')" style="fill:var(--mathe)"/>'; }
+/* LED in waagerechter Leitung, Durchlass nach links */
+function ph10ElD(x, y){
+  return '<path d="M' + (x + 12) + ' ' + (y - 13) + 'V' + (y + 13) + 'L' + (x - 10) + ' ' + y + 'Z" style="' + ph10ElF + '"/>' + ph10ElW("M" + (x - 11) + " " + (y - 14) + "v28") +
+    [0, 12].map(function(d){ return '<path d="M' + (x - 2 + d) + ' ' + (y - 18) + 'l-10 -14m0 7v-7l6 3" style="stroke:var(--fg-1); stroke-width:2; fill:none"/>'; }).join("");
+}
+/* Bauteil unten in Reihe, zwei Bauteile rechts parallel; Fk = Zeichenfunktion */
+function ph10ElGem(Fk, n1, n2, n3, quelle){
+  return ph10ElSvg(480, 270, ph10ElW("M60 55H420V225H60ZM290 55V225") + ph10ElQ(170, 55, quelle) + ph10ElK([[290, 55], [290, 225]]) +
+    Fk(170, 225, 0) + Fk(290, 140, 1) + Fk(420, 140, 1) + ph10ElT(170, 262, n1) + ph10ElT(268, 146, n2, "end") + ph10ElT(398, 146, n3, "end"));
+}
+/* Kennlinie einer Gluehlampe durch (2 V | 200 mA) und (10 V | 400 mA) */
+function ph10ElLampe(){
+  var p = [], u;
+  for(u = 0; u <= 12; u += 0.25) p.push([u, 1000*u/(6.25 + 1.875*u)]);
+  return p;
+}
+KATALOGE.push({ id:"ph10_elektr",
+  titel:"Physik — Elektrizität", fach:"Physik", stufe:"10", inhalt:"Elektrizität",
+  unter:"Klasse 10, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Checkliste 10",
+  kategorien:[
+  jK("Ladung und Strom", [
+    ["I", "Bestimme", "Fachwissen", 1, "Ladungsarten", "Drei Kugeln A, B und C sind geladen. A ist positiv. A und B ziehen sich an, B und C stoßen sich ab.<br><br>**Bestimme** das Vorzeichen der Ladung von B und C.",
+      ["B ist **negativ:** Ungleichnamige Ladungen ziehen sich an.", "C ist auch **negativ:** Gleichnamige Ladungen stoßen sich ab."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Stromstärke und Ladung", "Ein Handy wird 30 min lang mit konstant 2 A geladen.<br><br>**Berechne** die Ladung, die dabei fließt, in Coulomb und in Amperestunden.",
+      ["$I = ~{Q|t}$, also $Q = I·t$", "$Q = 2 [A]·1800 [s] = 3600 [C]$", "In Amperestunden: $2 [A]·0,5 [h] = 1 [Ah]$"]],
+    ["II", "Erkläre", "Fachwissen", 3, "Elektroskop", "Du berührst ein Elektroskop mit einem negativ geladenen Stab und nimmst den Stab weg. Der Zeiger bleibt ausgeschlagen. Dann berührst du es mit dem Finger.<br><br>**Erkläre** beide Beobachtungen mit Elektronen.",
+      ["Vom Stab gehen **Elektronen** auf das Elektroskop über und verteilen sich auf Halterung und Zeiger.", "Beide sind gleichnamig geladen und stoßen sich ab: Der Zeiger bleibt ausgeschlagen.", "Beim Berühren fließen die überschüssigen Elektronen über deinen Körper ab. Der Zeiger geht zurück."]],
+    ["II–III", "Erkläre", "Fachwissen", 4, "Elektronen im Draht", "In einem Lampenkabel wandern die Elektronen im Mittel nur etwa 0,1 mm pro Sekunde (Gleichstrom).<br><br>**Berechne**, wie lange ein Elektron für 2 m braucht, und **erkläre**, warum die Lampe trotzdem sofort leuchtet.",
+      ["$2 [m] = 2000 [mm]$ und $t = 2000 : 0,1 [s] = 20 000 [s]$", "Das sind mehr als 5 Stunden.", "Die beweglichen Elektronen sind schon **überall** im Draht und in der Lampe.", "Beim Einschalten setzen sie sich fast gleichzeitig in Bewegung, ähnlich wie eine Fahrradkette. Kein Elektron muss erst vom Schalter zur Lampe."]],
+    ["III", "Begründe", "Erkenntnisgewinnung", 5, "Glühelektrischer Effekt", "In einer luftleeren Glasröhre stehen sich ein Glühdraht und eine Metallplatte gegenüber, dazwischen liegt eine Spannung. Ein Strom fließt nur, wenn der Draht glüht **und** die Platte am Pluspol liegt.<br><br>**Begründe** beide Bedingungen.",
+      ["Im Vakuum gibt es zunächst keine beweglichen Ladungen, der Stromkreis ist unterbrochen.", "**Glühen:** Im heißen Draht bewegen sich die Elektronen so heftig, dass einige das Metall verlassen (glühelektrischer Effekt).", "**Pluspol:** Elektronen sind negativ. Die positive Platte zieht sie an, sie fliegen hinüber: Es fließt ein Strom.", "Liegt die Platte am Minuspol, stößt sie die Elektronen ab. Die kalte Platte gibt selbst keine ab."]]
+  ]),
+  jK("Spannung und Messgeräte", [
+    ["I", "Zeichne", "Kommunikation", 2, "Messgeräte einbauen", "**Zeichne** einen Schaltplan mit Batterie, Lampe, Amperemeter und Voltmeter. Gemessen werden sollen die Stromstärke durch die Lampe und die Spannung an der Lampe.",
+      ["Batterie, Amperemeter und Lampe liegen **in Reihe** in einem Kreis.", "Das Voltmeter liegt **parallel** zur Lampe: ein Anschluss davor, einer dahinter.", "Schaltzeichen: Kreis mit A, Kreis mit V, Lampe als Kreis mit Kreuz"]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Spannung und Energie", "Eine Powerbank liefert 5 V. Beim Laden eines Handys fließt die Ladung 7200 C.<br><br>**Berechne** die übertragene Energie und **gib an**, was 5 V bedeutet.",
+      ["$U = ~{E|Q}$, also $E = U·Q$", "$E = 5 [V]·7200 [C] = 36 000 [J] = 36 [kJ]$", "5 V bedeutet: Je Coulomb Ladung werden 5 J Energie übertragen."]],
+    ["II", "Erkläre", "Erkenntnisgewinnung", 3, "Fehler in der Schaltung", "Ole will Stromstärke und Spannung an einer Lampe messen. Die Lampe bleibt dunkel.<br><br>**Nenne** seine zwei Fehler und **erkläre**, warum die Lampe nicht leuchtet.",
+      ["**Fehler 1:** Das Voltmeter liegt in Reihe, es gehört parallel zur Lampe.", "**Fehler 2:** Das Amperemeter liegt parallel zur Lampe, es gehört in Reihe.", "Das Voltmeter hat einen sehr großen Innenwiderstand: Im ganzen Kreis fließt fast kein Strom.", "Das Amperemeter hat einen sehr kleinen: Der wenige Strom fließt an der Lampe vorbei."],
+      ph10ElSvg(480, 300, ph10ElW("M70 55H410V195H70ZM160 195V265H320V195") + ph10ElQ(240, 55) + ph10ElM(70, 125, "V") + ph10ElL(240, 195) + ph10ElM(240, 265, "A") + ph10ElK([[160, 195], [320, 195]]))],
+    ["II–III", "Begründe", "Erkenntnisgewinnung", 4, "Messbereich wählen", "Ein Multimeter hat für Gleichstrom die Messbereiche 20 mA, 200 mA und 10 A. Im Bereich 10 A zeigt es „0,13“.<br><br>**Begründe**, welcher Bereich besser passt, warum man trotzdem mit 10 A beginnt und warum ein Amperemeter einen kleinen Innenwiderstand braucht.",
+      ["0,13 A = 130 mA. Es passt der Bereich **200 mA:** Er zeigt mehr Stellen an. 20 mA wären zu klein.", "Bei unbekannter Stromstärke beginnt man mit dem größten Bereich, sonst kann die Sicherung im Gerät durchbrennen.", "Das Amperemeter liegt in Reihe. Ein großer Innenwiderstand würde den Strom verkleinern, den man messen will."]],
+    ["III", "Beurteile", "Bewertung", 5, "Gefahr an der Steckdose", "Ron will eine Steckdose austauschen, ohne den Strom abzuschalten: „Die Sicherung mit 16 A schützt mich ja.“<br><br>**Beurteile** das mit einer Rechnung (230 V, Widerstand des Körpers etwa 1000 Ω, Lebensgefahr ab etwa 30 mA).",
+      ["$I = ~{U|R} = ~{230 [V]|1000 [Ω]} = 0,23 [A] = 230 [mA]$", "Das ist fast das Achtfache von 30 mA: **Lebensgefahr**.", "Die Sicherung schaltet erst über 16 A ab. Bei 0,23 A bleibt sie an, sie schützt nur die Leitung vor Überhitzung.", "Ein FI-Schutzschalter verringert die Gefahr, ersetzt das Abschalten aber nicht. Arbeiten an Steckdosen macht **nur eine Elektrofachkraft**, auch bei abgeschaltetem Strom."]]
+  ]),
+  jK("Widerstand und Kennlinie", [
+    ["I", "Berechne", "Fachwissen", 1, "Widerstand berechnen", "Ein Bügeleisen wird an 230 V betrieben, es fließen 10 A.<br><br>**Berechne** den Widerstand des Heizdrahts.",
+      ["$R = ~{U|I}$", "$R = ~{230 [V]|10 [A]} = 23 [Ω]$"]],
+    ["I–II", "Bestimme", "Kommunikation", 2, "Kennlinie auswerten", "Das Diagramm zeigt die Kennlinie eines Bauteils.<br><br>**Begründe**, dass das Ohm’sche Gesetz gilt, und **bestimme** den Widerstand und die Stromstärke bei 24 V.",
+      ["Die Kennlinie ist eine **Gerade durch den Ursprung**, also ist $I$ proportional zu $U$.", "Ablesen: 8 V und 0,2 A, also $R = 8 : 0,2 [Ω] = 40 [Ω]$", "Bei 24 V (dreifache Spannung): $I = 3·0,2 [A] = 0,6 [A]$"],
+      kDia({xmax:12, ymax:0.3, gx:1, gy:0.05, lx:2, xname:"U in V", yname:"I in A", linien:[{p:[[0, 0], [10, 0.25]]}]})],
+    ["II", "Erkläre", "Fachwissen", 3, "Kennlinie einer Glühlampe", "**Berechne** den Widerstand der Glühlampe bei 2 V und bei 10 V. **Erkläre** den Unterschied mit dem Elektronenmodell.",
+      ["Bei 2 V: $R = 2 [V] : 0,2 [A] = 10 [Ω]$", "Bei 10 V: $R = 10 [V] : 0,4 [A] = 25 [Ω]$", "Bei größerer Stromstärke wird der Draht heißer. Die Atomrümpfe schwingen stärker.", "Die Elektronen stoßen häufiger mit ihnen zusammen: Der Widerstand steigt."],
+      kDia({xmax:14, ymax:500, gx:2, gy:100, xname:"U in V", yname:"I in mA", linien:[{p:ph10ElLampe()}]})],
+    ["II–III", "Begründe", "Erkenntnisgewinnung", 4, "Draht verändern", "Ein 1 m langer Draht aus Konstantan hat 6 Ω.<br><br>**Bestimme** den Widerstand und **begründe** mit dem Weg der Elektronen:<br>a) 2 m Länge<br>b) doppelte Querschnittsfläche<br>c) halbe Länge und doppelte Querschnittsfläche",
+      ["a) **12 Ω:** Auf dem doppelten Weg stoßen die Elektronen doppelt so oft mit Atomrümpfen.", "b) **3 Ω:** Es ist doppelt so viel Platz, bei gleicher Spannung fließen doppelt so viele Elektronen pro Sekunde. Das wirkt wie zwei Drähte parallel.", "c) **1,5 Ω:** halbiert durch die Länge, noch einmal halbiert durch den Querschnitt"]],
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Einschalten einer Lampe", "Eine Glühlampe hat kalt 0,6 Ω. Im Betrieb bei 12 V fließen 2 A.<br><br>**Begründe** mit einer Rechnung, warum sie oft beim Einschalten durchbrennt. **Beurteile**: „Bei 6 V fließt genau 1 A.“",
+      ["Im Betrieb: $R = 12 [V] : 2 [A] = 6 [Ω]$, das Zehnfache vom kalten Draht", "Im ersten Moment: $I = 12 [V] : 0,6 [Ω] = 20 [A]$. Dieser große Strom kann dünne Stellen im Draht durchschmelzen.", "Die Aussage ist **falsch**, sie setzt einen konstanten Widerstand voraus.", "Bei 6 V ist der Draht weniger heiß, sein Widerstand kleiner als 6 Ω. Es fließt **mehr als 1 A**."]]
+  ]),
+  jK("Reihe und parallel", [
+    ["I", "Gib an", "Fachwissen", 1, "Gesetze", "Zwei Widerstände liegen an einer Batterie.<br><br>**Gib** für die Reihenschaltung und für die Parallelschaltung **an**, welche Größe an beiden gleich ist und welche sich aufteilt.",
+      ["**Reihe:** gleiche Stromstärke, die Spannung teilt sich auf", "**Parallel:** gleiche Spannung, die Stromstärke teilt sich auf"]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Reihenschaltung", "$R_{1} = 20 [Ω]$ und $R_{2} = 40 [Ω]$ liegen in Reihe an 9 V.<br><br>**Berechne** die Stromstärke und beide Teilspannungen.",
+      ["Gesamtwiderstand: $20 [Ω] + 40 [Ω] = 60 [Ω]$", "$I = 9 [V] : 60 [Ω] = 0,15 [A]$", "$U_{1} = 20·0,15 [V] = 3 [V]$ und $U_{2} = 40·0,15 [V] = 6 [V]$", "Probe: $3 [V] + 6 [V] = 9 [V]$"]],
+    ["II", "Berechne", "Fachwissen", 3, "Parallelschaltung", "$R_{1} = 20 [Ω]$ und $R_{2} = 30 [Ω]$ liegen parallel an 12 V.<br><br>**Berechne** die Stromstärke in der Zuleitung und den Gesamtwiderstand. **Erkläre**, warum er kleiner ist als 20 Ω.",
+      ["$I_{1} = 12 : 20 [A] = 0,6 [A]$ und $I_{2} = 12 : 30 [A] = 0,4 [A]$", "Zuleitung: $I = 0,6 [A] + 0,4 [A] = 1 [A]$", "$R = 12 [V] : 1 [A] = 12 [Ω]$", "Der zweite Widerstand ist ein zusätzlicher Weg. Bei gleicher Spannung fließt mehr Strom als durch $R_{1}$ allein."]],
+    ["II–III", "Begründe", "Erkenntnisgewinnung", 4, "Drei Lampen", "Die drei Lampen sind gleich, ihr Widerstand gilt als konstant.<br><br>**Ordne** sie nach ihrer Helligkeit. **Begründe** dann, wie sich L1 und L2 ändern, wenn L3 herausgedreht wird.",
+      ["**L1 ist am hellsten**, L2 und L3 leuchten gleich, aber schwächer: Der Strom durch L1 teilt sich auf L2 und L3 auf.", "Ohne L3 fehlt ein Weg, der Gesamtwiderstand wird größer. Es fließt weniger Strom: **L1 wird dunkler**.", "L1 und L2 liegen jetzt in Reihe, an jeder liegt die halbe Spannung. Vorher war es an L2 nur ein Drittel: **L2 wird heller**.", "Beide leuchten nun gleich hell."],
+      ph10ElGem(ph10ElL, "L1", "L2", "L3")],
+    ["III", "Beurteile", "Bewertung", 5, "Steckdosenleiste", "An einer Steckdosenleiste (höchstens 16 A) laufen Wasserkocher (9 A), Heizlüfter (8 A) und Waffeleisen (6 A).<br>Cem: „Dann stecke ich das Waffeleisen eben in eine zweite Leiste an derselben Wand.“<br><br>**Beurteile** die Lage und Cems Idee.",
+      ["Die Geräte sind **parallel** geschaltet, in der Zuleitung addieren sich die Ströme: $9 + 8 + 6 = 23$, also 23 A.", "Das ist zu viel: Die Leitung wird heiß, es besteht **Brandgefahr**. Die Sicherung soll das verhindern.", "Schon Wasserkocher und Heizlüfter überlasten die Leiste (17 A).", "Cems Idee hilft **nicht**, wenn beide Steckdosen an derselben Sicherung hängen. Besser: Geräte nacheinander nutzen oder einen anderen Stromkreis nehmen."]]
+  ]),
+  jK("Knoten und Maschen", [
+    ["I", "Bestimme", "Fachwissen", 1, "Knotenregel", "Die Pfeile zeigen die technische Stromrichtung.<br><br>**Bestimme** Betrag und Richtung von $I_{4}$.",
+      ["Hinein: $2 [A] + 0,5 [A] = 2,5 [A]$. Heraus bisher: 1,6 A", "Zufließend = abfließend, also $I_{4} = 2,5 [A] - 1,6 [A] = 0,9 [A]$, **vom Knoten weg**"],
+      ph10ElSvg(480, 230, ph10ElW("M50 115H430M240 25V205") + ph10ElK([[240, 115]]) + ph10ElP(150, 115, 0) + ph10ElP(330, 115, 0) + ph10ElP(240, 65, 90) + ph10ElT(130, 99, "I_1 = 2 A") + ph10ElT(350, 99, "I_3 = 1,6 A") + ph10ElT(255, 45, "I_2 = 0,5 A", "start") + ph10ElT(255, 190, "I_4 = ?", "start"))],
+    ["I–II", "Bestimme", "Fachwissen", 2, "Maschenregel", "In einer Masche liegen eine Quelle mit 24 V und drei Widerstände in Reihe. An den ersten beiden misst du 7,5 V und 12 V.<br><br>**Formuliere** die Maschenregel und **bestimme** die dritte Spannung.",
+      ["**Maschenregel:** Die Spannung der Quelle ist so groß wie die Summe der Teilspannungen in der Masche.", "$U_{3} = 24 [V] - 7,5 [V] - 12 [V] = 4,5 [V]$"]],
+    ["II", "Berechne", "Fachwissen", 3, "Vorwiderstand", "Eine LED soll mit 3 V und 20 mA leuchten. Sie wird mit einem Vorwiderstand an 9 V betrieben.<br><br>**Berechne** den Vorwiderstand und **erkläre**, wozu er nötig ist.",
+      ["Maschenregel: Am Vorwiderstand liegen $9 [V] - 3 [V] = 6 [V]$.", "In Reihe fließt überall gleich viel Strom: 20 mA = 0,02 A", "$R = 6 [V] : 0,02 [A] = 300 [Ω]$", "Ohne Vorwiderstand läge die ganze Spannung an der LED. Der Strom würde sehr groß, sie ginge kaputt."],
+      ph10ElSvg(480, 230, ph10ElW("M70 60H410V175H70Z") + ph10ElQ(240, 60, "9 V") + ph10ElR(320, 175) + ph10ElD(160, 175) + ph10ElT(320, 212, "R = ?") + ph10ElT(160, 212, "3 V, 20 mA"))],
+    ["II–III", "Berechne", "Fachwissen", 4, "Gemischte Schaltung", "Durch $R_{1}$ fließen 0,5 A, an ihm liegen 4 V. Durch $R_{2}$ fließen 0,2 A.<br><br>**Berechne** $U_{2}$, $I_{3}$ und alle drei Widerstände. **Gib an**, welche Regel du jeweils nutzt.",
+      ["**Maschenregel:** $U_{2} = 10 [V] - 4 [V] = 6 [V]$. An $R_{3}$ liegen auch 6 V (parallel).", "**Knotenregel:** $I_{3} = 0,5 [A] - 0,2 [A] = 0,3 [A]$", "$R_{1} = 4 [V] : 0,5 [A] = 8 [Ω]$", "$R_{2} = 6 [V] : 0,2 [A] = 30 [Ω]$ und $R_{3} = 6 [V] : 0,3 [A] = 20 [Ω]$"],
+      ph10ElGem(ph10ElR, "R_1", "R_2", "R_3", "10 V")],
+    ["III", "Untersuche", "Erkenntnisgewinnung", 5, "Messprotokoll prüfen", "Pfeile: technische Stromrichtung. Gemessen wurden $I = 0,9 [A]$, $I_{1} = 0,3 [A]$, $I_{2} = 0,3 [A]$, $I_{3} = 0,5 [A]$. Genau ein Wert ist falsch. Bekannt ist $R_{3} = 20 [Ω]$.<br><br>**Untersuche**, welcher Wert falsch ist, und **berechne** $R_{1} + R_{2}$.",
+      ["**Knotenregel** verletzt: $0,3 + 0,5 = 0,8$, nicht 0,9", "$I_{1}$ und $I_{2}$ gehören zum selben Zweig und stimmen überein. Falsch ist also $I$ oder $I_{3}$.", "An $R_{3}$ liegen 12 V: $I_{3} = 12 : 20 [A] = 0,6 [A]$. **$I_{3}$ ist falsch**, denn $0,3 + 0,6 = 0,9$ passt.", "$R_{1} + R_{2} = 12 [V] : 0,3 [A] = 40 [Ω]$"],
+      ph10ElSvg(480, 300, ph10ElW("M60 55H410V265H60ZM270 55V265") + ph10ElQ(140, 55, "12 V") + ph10ElK([[270, 55], [270, 265]]) + ph10ElR(270, 125, 1) + ph10ElR(270, 200, 1) + ph10ElR(410, 160, 1) + ph10ElT(249, 131, "R_1", "end") + ph10ElT(249, 206, "R_2", "end") + ph10ElT(389, 166, "R_3", "end") +
+        ph10ElP(222, 55, 0) + ph10ElP(270, 80, 90) + ph10ElP(270, 246, 90) + ph10ElP(410, 95, 90) + ph10ElT(222, 40, "I") + ph10ElT(288, 87, "I_1", "start") + ph10ElT(288, 250, "I_2", "start") + ph10ElT(428, 101, "I_3", "start"))]
+  ])
+]});
+/* ENDE PAKET ph10_elektr */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -22577,6 +22695,66 @@ Q_SAETZE.push({ fach:"Physik", stufe:"10", titel:"Bewegungen",
   ])
 });
 /* ENDE PAKET ph10_bewegung */
+
+/* PAKET QUIZ ph10_elektr */
+/* vier Schaltungen A bis D: Lampe links unten; r = Geraet in Reihe, p = Geraet parallel zur Lampe */
+function ph10ElVier(){
+  function eine(i, r1, r2, p1, p2){
+    return '<g transform="translate(' + (i % 2)*240 + ' ' + (i > 1 ? 185 : 0) + ')">' + ph10ElT(20, 30, "ABCD".charAt(i)) +
+      ph10ElW("M50 35H210V105H50Z" + (p1 ? "M80 105V152H180V105" : "")) + ph10ElQ(130, 35) + ph10ElL(130, 105) +
+      (r1 ? ph10ElM(50, 70, r1) : "") + (r2 ? ph10ElM(210, 70, r2) : "") + (p1 ? ph10ElM(p2 ? 105 : 130, 152, p1) + ph10ElK([[80, 105], [180, 105]]) : "") + (p2 ? ph10ElM(155, 152, p2) : "") + '</g>';
+  }
+  return ph10ElSvg(480, 365, eine(0, "V", "", "A", "") + eine(1, "A", "V", "", "") + eine(2, "A", "", "V", "") + eine(3, "", "", "A", "V"));
+}
+Q_SAETZE.push({ fach:"Physik", stufe:"10", titel:"Elektrizität",
+  unter:"Klasse 10, Training: Ladung, Stromstärke, Spannung, Messgeräte, Widerstand, Reihen- und Parallelschaltung, Knoten- und Maschenregel. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Ladung", "Stromstärke", "Spannung und Messgeräte", "Widerstand", "Reihenschaltung", "Parallelschaltung", "Knoten und Maschen"],
+  fragen:jQ([
+    [0, "Ein neutraler Körper ist nach dem Reiben positiv geladen. Was ist passiert?", ["Er hat Elektronen abgegeben.", "Er hat Elektronen aufgenommen.", "Er hat Protonen aufgenommen.", "Er hat Protonen abgegeben."], "Beim Reiben gehen nur Elektronen über. Die Protonen bleiben in den Atomkernen."],
+    [0, "Zwei gleiche Metallkugeln tragen $+8 [nC]$ und $-2 [nC]$. Sie berühren sich und werden getrennt. Welche Ladung trägt jede?", ["$+3 [nC]$", "$+6 [nC]$", "$+5 [nC]$", "$-5 [nC]$"], "Zusammen $8 [nC] - 2 [nC] = 6 [nC]$. Sie verteilen sich gleich auf beide Kugeln."],
+    [0, "$e$ ist die Elementarladung. Welche Ladung kann ein Körper **nicht** haben?", ["$2,5·e$", "$1000·e$", "$-3·e$", "$0$"], "Übertragen werden ganze Elektronen. Die Ladung ist immer ein ganzzahliges Vielfaches von $e$."],
+    [0, "Ein geladener Stab berührt ein Elektroskop, der Zeiger schlägt aus. Was weißt du sicher?", ["Das Elektroskop ist jetzt geladen.", "Der Stab ist positiv geladen.", "Der Stab ist negativ geladen.", "Es fließt dauerhaft ein Strom."], "Das Vorzeichen zeigt ein Elektroskop nicht an, der Ausschlag ist in beiden Fällen gleich."],
+
+    [1, "In 4 s fließen 2 C durch einen Draht. Wie groß ist die Stromstärke?", ["0,5 A", "2 A", "6 A", "8 A"], "$I = Q : t = 2 : 4$"],
+    [1, "Das erste Amperemeter zeigt 0,3 A. Was zeigt das zweite?", ["0,3 A", "0,15 A", "0 A", "0,6 A"], "In einem unverzweigten Kreis ist die Stromstärke überall gleich. In der Lampe wird Energie umgewandelt, keine Ladung verbraucht.",
+      ph10ElSvg(480, 215, ph10ElW("M60 55H420V165H60Z") + ph10ElQ(240, 55) + ph10ElM(130, 165, "A") + ph10ElL(240, 165) + ph10ElM(350, 165, "A") + ph10ElT(130, 205, "?") + ph10ElT(350, 205, "0,3 A"))],
+    [1, "Wie bewegen sich die Elektronen im Draht außerhalb der Batterie (Gleichstrom)?", ["vom Minuspol zum Pluspol", "vom Pluspol zum Minuspol", "von beiden Polen zur Lampe", "gar nicht, nur die Energie fließt"], "Die technische Stromrichtung ist umgekehrt festgelegt: außerhalb der Quelle von Plus nach Minus."],
+    [1, "Ein Akku kann die Ladung 4000 mAh abgeben. Ein Gerät braucht 500 mA. Wie lange läuft es?", ["8 h", "2 h", "0,8 h", "80 h"], "$t = Q : I = 4000 : 500$"],
+    [1, "Warum wird ein Draht warm, wenn Strom fließt?", ["Elektronen stoßen gegen Atomrümpfe.", "Elektronen werden im Draht verbraucht.", "Atomrümpfe wandern durch den Draht.", "Elektronen reiben außen an der Isolierung."], "Bei den Stößen geben die Elektronen Energie ab. Die Atomrümpfe schwingen stärker."],
+    [1, "Was ist der glühelektrische Effekt?", ["Elektronen treten aus heißem Metall aus.", "Heißes Metall sendet sichtbares Licht aus.", "Strom erhitzt einen dünnen Metalldraht.", "Heißes Metall leitet schlechter als kaltes."], "Die anderen Aussagen stimmen auch, beschreiben aber andere Vorgänge."],
+
+    [2, "In welcher Schaltung sind beide Messgeräte richtig eingebaut?", ["Schaltung A", "Schaltung B", "Schaltung C", "Schaltung D"], "Amperemeter in Reihe, Voltmeter parallel zur Lampe", ph10ElVier(), {fest:1, r:2}],
+    [2, "Was bedeutet die Angabe 12 V an einer Autobatterie?", ["12 J Energie je Coulomb Ladung", "12 C Ladung je Sekunde", "12 J Energie je Sekunde", "12 A Stromstärke je Ohm"], "$U = E : Q$. Ladung je Sekunde ist die Stromstärke, Energie je Sekunde die Leistung."],
+    [2, "Eine Batterie mit 4,5 V hängt an einer Lampe, der Schalter ist offen. Was zeigt ein Voltmeter an der Batterie?", ["4,5 V", "0 V", "2,25 V", "9 V"], "Die Batterie hat eine Spannung, auch wenn kein Strom fließt."],
+    [2, "Wie groß soll der Innenwiderstand eines Voltmeters sein?", ["sehr groß, damit kaum Strom hindurchfließt", "sehr klein, damit viel Strom hindurchfließt", "so groß wie der Widerstand der Lampe", "null, damit es die Spannung nicht ändert"], "Das Voltmeter liegt parallel und soll die Schaltung möglichst nicht verändern."],
+
+    [3, "An einem Widerstand liegen 6 V, es fließen 30 mA. Wie groß ist er?", ["200 Ω", "0,2 Ω", "180 Ω", "5 Ω"], "30 mA = 0,03 A und $6 : 0,03 = 200$"],
+    [3, "Welche Kennlinie gehört zu einem Widerstand von 50 Ω?", ["Kennlinie A", "Kennlinie B", "Kennlinie C", "Kennlinie D"], "Bei 10 V müssen $10 : 50 [A] = 0,2 [A]$ fließen.",
+      kDia({xmax:12, ymax:0.6, gx:2, gy:0.1, xname:"U in V", yname:"I in A", linien:[{p:[[0, 0], [10, 0.5]], name:"A", at:[10.2, 0.5]}, {p:[[0, 0], [10, 0.4]], name:"B", at:[10.2, 0.39]}, {p:[[0, 0], [10, 0.2]], name:"C", at:[10.2, 0.19]}, {p:[[0, 0], [10, 0.1]], name:"D", at:[10.2, 0.11]}]}), {fest:1, r:2}],
+    [3, "Spannung **und** Widerstand werden verdoppelt. Wie ändert sich die Stromstärke?", ["Sie bleibt gleich.", "Sie verdoppelt sich.", "Sie halbiert sich.", "Sie vervierfacht sich."], "$I = U : R$. Beide Änderungen heben sich auf."],
+    [3, "Warum steigt der Widerstand eines Metalldrahts, wenn er heiß wird?", ["Die Atomrümpfe schwingen stärker.", "Es gibt weniger freie Elektronen.", "Die Elektronen werden schwerer.", "Der Draht wird deutlich länger."], "Die Elektronen stoßen häufiger mit den Atomrümpfen zusammen."],
+    [3, "Messwerte: 2 V und 0,1 A; 4 V und 0,2 A; 6 V und 0,25 A. Gilt das Ohm’sche Gesetz?", ["Nein, $U : I$ ist nicht konstant.", "Nein, $I$ müsste konstant sein.", "Ja, $I$ steigt, wenn $U$ steigt.", "Ja, $U : I$ ist konstant."], "$U : I$ ergibt 20 Ω, 20 Ω und 24 Ω."],
+
+    [4, "10 Ω, 20 Ω und 30 Ω liegen in Reihe an 12 V. Wie groß ist die Stromstärke?", ["0,2 A", "0,4 A", "1,2 A", "5 A"], "$12 [V] : 60 [Ω] = 0,2 [A]$"],
+    [4, "5 Ω und 15 Ω liegen in Reihe an 8 V. Welche Spannung liegt an den 15 Ω?", ["6 V", "2 V", "4 V", "8 V"], "Die Spannungen verhalten sich wie die Widerstände, 1 : 3. Also 2 V und 6 V."],
+    [4, "Eine Lampe leuchtet an einer Batterie. Nun kommt eine gleiche Lampe in Reihe dazu. Was beobachtest du?", ["Beide leuchten dunkler als vorher die eine.", "Beide leuchten so hell wie vorher die eine.", "Nur die erste Lampe leuchtet hell.", "Beide leuchten heller als vorher die eine."], "Der Gesamtwiderstand steigt, es fließt weniger Strom. Durch beide Lampen fließt gleich viel."],
+    [4, "Zwei gleiche Lampen leuchten in Reihe. Dann wird der Draht unten um L2 herum angeschlossen. Was passiert?", ["L1 wird heller, L2 geht aus.", "L1 wird dunkler, L2 geht aus.", "L1 geht aus, L2 wird heller.", "L1 und L2 gehen beide aus."], "Der Strom fließt fast ganz durch den Draht statt durch L2. L1 liegt dann allein an der Batterie.",
+      ph10ElSvg(480, 265, ph10ElW("M60 55H420V150H60ZM250 150V220H390V150") + ph10ElQ(240, 55) + ph10ElL(150, 150) + ph10ElL(320, 150) + ph10ElK([[250, 150], [390, 150]]) + ph10ElT(150, 190, "L1") + ph10ElT(320, 192, "L2"))],
+
+    [5, "Ein Draht hat 12 Ω. Er wird halbiert, beide Hälften werden parallel geschaltet. Wie groß ist der Gesamtwiderstand?", ["3 Ω", "6 Ω", "12 Ω", "24 Ω"], "Jede Hälfte hat 6 Ω. Zwei davon parallel ergeben 3 Ω."],
+    [5, "10 Ω und 20 Ω liegen parallel an 6 V. Wie groß ist die Stromstärke in der Zuleitung?", ["0,9 A", "0,2 A", "0,6 A", "0,3 A"], "0,6 A und 0,3 A. 0,2 A wäre es bei einer Reihenschaltung."],
+    [5, "Zu einer Lampe wird eine gleiche parallel an dieselbe Steckdose geschaltet. Was macht die erste?", ["Sie leuchtet gleich hell weiter.", "Sie leuchtet nur noch halb so hell.", "Sie leuchtet doppelt so hell.", "Sie geht aus."], "An ihr liegen weiter 230 V. Nur der Strom in der Zuleitung wird größer."],
+    [5, "100 Ω und 1 Ω werden parallel geschaltet. Wie groß ist der Gesamtwiderstand?", ["etwas kleiner als 1 Ω", "etwas größer als 1 Ω", "genau 101 Ω", "etwa 50 Ω"], "Der Gesamtwiderstand ist immer kleiner als der kleinste einzelne. Durch die 100 Ω fließt nur wenig zusätzlicher Strom."],
+    [5, "Eine Sicherung soll die Leitung zu mehreren Steckdosen vor Überlastung schützen. Wo sitzt sie?", ["in Reihe in der gemeinsamen Zuleitung", "parallel zu allen Geräten", "in nur einem der Zweige", "zwischen den beiden Zuleitungen"], "Nur dort fließt der gesamte Strom hindurch."],
+
+    [6, "Die Pfeile zeigen die technische Stromrichtung. Wie groß ist $I_{3}$?", ["0,3 A", "0,6 A", "0,7 A", "1,5 A"], "$0,9 [A] - 0,2 [A] - 0,4 [A] = 0,3 [A]$",
+      ph10ElSvg(480, 230, ph10ElW("M50 115H430M240 25V205") + ph10ElK([[240, 115]]) + ph10ElP(150, 115, 0) + ph10ElP(330, 115, 0) + ph10ElP(240, 60, 270) + ph10ElP(240, 170, 90) + ph10ElT(130, 99, "0,9 A") + ph10ElT(350, 99, "I_3") + ph10ElT(256, 60, "0,2 A", "start") + ph10ElT(256, 182, "0,4 A", "start"))],
+    [6, "Aus der Erhaltung welcher Größe folgt die Knotenregel?", ["Ladung", "Spannung", "Widerstand", "Leistung"], "In jeder Sekunde fließt so viel Ladung ab, wie ankommt."],
+    [6, "An $R_{1}$ liegen 6 V. Welche Spannung liegt an $R_{3}$?", ["9 V", "4,5 V", "6 V", "15 V"], "Masche aus Quelle, $R_{1}$ und $R_{3}$: $15 [V] - 6 [V] = 9 [V]$. An $R_{2}$ liegen auch 9 V.", ph10ElGem(ph10ElR, "R_1", "R_2", "R_3", "15 V")],
+    [6, "Drei Zellen mit je 1,5 V liegen in Reihe, eine davon ist falsch herum eingelegt. Welche Spannung ergibt sich?", ["1,5 V", "4,5 V", "3 V", "0 V"], "$1,5 [V] + 1,5 [V] - 1,5 [V] = 1,5 [V]$. Die falsch gepolte Zelle zählt negativ. Nicht ausprobieren: Sie wird geladen und kann auslaufen."]
+  ])
+});
+/* ENDE PAKET ph10_elektr */
 
 /* == ENDE QUIZ-PAKETE == */
 
