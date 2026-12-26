@@ -52508,6 +52508,181 @@ klPaket({ k:"phegravitation", fach:"Physik", stufe:"E", titel:"Gravitation",
 });
 /* ENDE PAKET phe_gravitation_klein */
 
+/* PAKET SPIELE phe_efeld_klein */
+/* Bilder für Memory-Karten, 300 x 200, Schrift 21; nutzt die Helfer aus phe_efeld */
+function pheElKarte(inhalt){ return pheElSvg(300, 200, inhalt).replace("19px", "21px"); }
+/* geladene Kugel mit 10 Feldlinien, Pfeile nach außen oder innen */
+function pheElRad(aussen){
+  var s = pheElKugel(150, 100, 24), i, w, a = aussen ? 27 : 92, b = aussen ? 92 : 28;
+  function P(r, f){ return +(f + r).toFixed(1); }
+  for(i = 0; i < 10; i++){ w = Math.PI*i/5; s += pheElPf(P(a*Math.cos(w), 150), P(a*Math.sin(w), 100), P(b*Math.cos(w), 150), P(b*Math.sin(w), 100)); }
+  return pheElKarte(s);
+}
+/* U-t-Diagramm, t in s, U in V */
+function pheElUt(f){
+  var g = "", t = "", d = "", i, x;
+  for(i = 0; i <= 4; i++){
+    g += "M" + (50 + 54*i) + ",34V146M50," + (146 - 28*i) + "H266"; t += '<text x="' + (50 + 54*i) + '" y="168" text-anchor="middle">' + i + '</text>';
+    if(i) t += '<text x="42" y="' + (153 - 28*i) + '" text-anchor="end">' + 3*i + '</text>';
+  }
+  for(x = 0; x <= 4.01; x += 0.1) d += (d ? "L" : "M") + (50 + 54*x).toFixed(1) + "," + (146 - 28*f(x)/3).toFixed(1);
+  return pheElKarte('<path d="' + g + '" style="stroke:var(--line-2); stroke-width:1; fill:none"/>' + pheElPf(50, 146, 288, 146, "--fg-3") + pheElPf(50, 146, 50, 10, "--fg-3") +
+    '<g style="fill:var(--fg-2)">' + t + '</g><g style="fill:var(--fg-1); font-weight:600"><text x="290" y="192" text-anchor="end">t in s</text><text x="62" y="22">U in V</text></g>' +
+    '<path d="' + d + '" style="stroke:var(--mathe); stroke-width:3.5; fill:none"/>');
+}
+klPaket({ k:"pheefeld", fach:"Physik", stufe:"E", titel:"Elektrisches Feld",
+  fehler:{ unter:"Coulomb’sches Gesetz, Influenz und Polarisation, Feldstärke, Kondensator und Energie", a:[
+    ["Zwei kleine Kugeln tragen 20 nC und 30 nC, Abstand der Mittelpunkte 3,0 cm. Bestimmen Sie die Kraft zwischen ihnen ($~{1|4π·ε_{0}} = 9,0·10^{9} [N·m²/C²]$).", "", ["$r = 3,0 [cm] = 0,030 [m]$", "$Q_{1}·Q_{2} = 6,0·10^{-16} [C²]$", "$F = 9,0·10^{9}·~{6,0·10^{-16}|0,030} [N]$", "$F = 1,8·10^{-4} [N] = 0,18 [mN]$"], 3, "Abstand nicht quadriert", "$F = 9,0·10^{9}·~{6,0·10^{-16}|0,030^{2}} [N]$",
+      "Im Coulomb’schen Gesetz steht $r^{2}$ unter dem Bruchstrich. Damit ist $F = 6,0·10^{-3} [N] = 6,0 [mN]$."],
+    ["Zwischen zwei senkrechten Platten zeigt das elektrische Feld nach rechts. In der Mitte wird ein ruhendes Elektron losgelassen. Beschreiben Sie, was geschieht.", "", ["Die Kraft auf das Elektron zeigt nach rechts.", "Es wird gleichmäßig nach rechts beschleunigt.", "Rechts steht die negative Platte, dort trifft es auf."], 1, "Vorzeichen der Ladung nicht beachtet", "Die Kraft auf das Elektron zeigt nach links.",
+      "Die Feldrichtung gilt für positive Ladungen. Das Elektron ist negativ, es wird nach links zur positiven Platte beschleunigt."],
+    ["Ein Plattenkondensator wird auf 100 V geladen und dann von der Quelle getrennt. Danach zieht man die Platten auf den doppelten Abstand. Untersuchen Sie das Feld zwischen den Platten.", "", ["Die Ladung bleibt gleich, sie kann nicht abfließen.", "Die Kapazität halbiert sich.", "Die Spannung bleibt bei 100 V.", "Mit $E = ~{U|d}$: Die Feldstärke halbiert sich."], 3, "Spannung ohne Quelle für konstant gehalten", "Die Spannung verdoppelt sich auf 200 V.",
+      "Es gilt $U = ~{Q|C}$ mit gleicher Ladung und halber Kapazität. In $E = ~{U|d}$ verdoppeln sich $U$ und $d$, die Feldstärke bleibt gleich."],
+    ["Ein Kondensator mit 100 µF wird auf 200 V geladen und entlädt sich dann in 2,0 ms ganz. Bestimmen Sie die mittlere Leistung.", "", ["$Q = C·U = 0,020 [C]$", "$W = Q·U = 0,020·200 [J] = 4,0 [J]$", "$P = ~{4,0 [J]|0,0020 [s]} = 2000 [W]$"], 2, "Faktor ½ bei der Energie vergessen", "$W = ~{1|2}·Q·U = ~{1|2}·0,020·200 [J] = 2,0 [J]$",
+      "Beim Laden wächst die Spannung erst von 0 V auf 200 V, im Mittel sind es 100 V. Die Leistung ist 1\u202f000 W."],
+    ["Ein Elektron und ein Proton werden aus der Ruhe beschleunigt. Beide durchlaufen eine Spannung von 500 V. Vergleichen Sie ihre kinetischen Energien.", "", ["Beide tragen dem Betrag nach die Ladung $e$.", "Das Proton ist schwerer und bekommt deshalb weniger Energie.", "Für gleiche Energie bräuchte das Proton mehr als 500 V."], 2, "Energie von der Masse abhängig gemacht", "Beide bekommen gleich viel Energie: 500 eV",
+      "$E_{kin} = e·U$ enthält keine Masse. Wegen seiner großen Masse ist das Proton nur viel langsamer."],
+    ["Ein Kondensator entlädt sich über einen Widerstand. Das Diagramm zeigt den Anfang. Bestimmen Sie die Spannung nach 4 s.", "", ["Zu Beginn sind es 8 V.", "Nach 2 s sind es noch 4 V.", "In den nächsten 2 s sinkt $U$ wieder um 4 V.", "Nach 4 s ist er ganz entladen."], 3, "Gleiche Abnahme statt gleichem Faktor angenommen", "In den nächsten 2 s sinkt $U$ wieder auf die Hälfte.",
+      "Die Entladung ist exponentiell: In gleichen Zeiten sinkt $U$ um den gleichen Faktor. Nach 4 s sind es noch 2 V.",
+      kDia({xmax:6, ymax:10, gx:1, gy:2, xname:"t in s", yname:"U in V", linien:[{p:(function(){ var p = [], t; for(t = 0; t <= 2.01; t += 0.1) p.push([t, 8*Math.pow(2, -t/2)]); return p; })()}]})],
+    ["Ein positiv geladener Stab steht links neben einem ungeladenen Papierstreifen, ohne ihn zu berühren. Beschreiben Sie, was im Papier geschieht.", "", ["Elektronen wandern durch das Papier nach links.", "Die linke Hälfte ist negativ geladen, die rechte positiv.", "Schneidet man es jetzt durch, sind beide Teile geladen."], 1, "Polarisation und Influenz verwechselt", "In jedem Molekül verschieben sich Elektronen ein wenig nach links.",
+      "Papier ist ein Isolator, seine Elektronen können nicht wandern. Beide Teile sind nach dem Schnitt ungeladen. Bei einem Metallstreifen wären sie geladen."],
+    ["Die Ladungen +4,0 nC (links) und +1,0 nC (rechts) haben 0,60 m Abstand, M liegt in der Mitte. Bestimmen Sie die Kraft auf +2,0 nC in M ($~{1|4π·ε_{0}} = 9,0·10^{9} [N·m²/C²]$).", "", ["Beide Ladungen sind 0,30 m von M entfernt.", "Feld der linken: 400 N/C, nach rechts", "Feld der rechten: 100 N/C, nach links", "In M zusammen: 500 N/C, nach rechts", "$F = q·E = 1,0·10^{-6} [N]$, nach rechts"], 4, "Beträge entgegengesetzter Felder addiert", "In M zusammen: 300 N/C, nach rechts",
+      "Die Felder zeigen gegeneinander und schwächen sich. Die Kraft ist $2,0·10^{-9}·300 [N] = 6,0·10^{-7} [N]$, nach rechts."]
+  ] },
+  memory:{ unter:"Fachwörter, Feldbilder und Diagramme, Gründe, Rechnungen und typische Fehler", a:[
+    ["begriff", "Begriff # Influenz", "Bedeutung # Ladungen verschieben sich durch einen ganzen Leiter.", "Ursache ist ein geladener Körper in der Nähe. Der Leiter bleibt insgesamt neutral."],
+    ["begriff", "Begriff # Polarisation", "Bedeutung # Ladungen verschieben sich nur in den Molekülen.", "Das geschieht in Isolatoren wie Papier oder Kunststoff."],
+    ["begriff", "Begriff # Kapazität", "Bedeutung # gespeicherte Ladung pro Volt Spannung", "$C = ~{Q|U}$, Einheit Farad"],
+    ["begriff", "Begriff # Di&shy;elektrikum", "Bedeutung # Isolator zwischen den Platten eines Kondensators", "Es vergrößert die Kapazität um den Faktor $ε_{r}$."],
+    ["begriff", "Begriff # Äqui&shy;potenzial&shy;linie", "Bedeutung # Auf ihr verschiebt man eine Ladung ohne Arbeit.", "Sie verläuft überall senkrecht zu den Feldlinien."],
+    ["darst", "Feldlinienbild # Pfeile von der Kugel weg", "Ladung # positiv geladene Kugel", "Feldlinien beginnen bei positiven Ladungen.", pheElRad(1)],
+    ["darst", "Feldlinienbild # Pfeile zur Kugel hin", "Ladung # negativ geladene Kugel", "Feldlinien enden bei negativen Ladungen.", pheElRad(0)],
+    ["darst", "Feldlinienbild # parallele Pfeile von der oberen zur unteren Platte", "Ladung # oben positive, unten negative Platte", "Zwischen den Platten ist das Feld homogen. Es zeigt von Plus nach Minus.",
+      pheElKarte('<path d="M40,30H260M40,170H260" style="stroke:var(--fg-1); stroke-width:6"/>' + [65, 107, 150, 193, 235].map(function(x){ return pheElPf(x, 37, x, 161); }).join(""))],
+    ["darst", "Diagramm # $U$ steigt erst steil, dann flach bis 12 V", "Vorgang # Ein Kondensator wird über einen Widerstand geladen.", "Die Spannung nähert sich der Spannung der Quelle, hier 12 V.", pheElUt(function(t){ return 12*(1 - Math.exp(-t)); })],
+    ["darst", "Diagramm # $U$ fällt von 12 V erst steil, dann flach", "Vorgang # Ein Kondensator wird über einen Widerstand entladen.", "In gleichen Zeiten sinkt die Spannung immer um den gleichen Faktor.", pheElUt(function(t){ return 12*Math.exp(-t); })],
+    ["erkl", "Frage # Warum haftet ein geriebener Luftballon an der Wand?", "Antwort # Er polarisiert die Wand. Die Gegenladung ist näher an ihm.", "Nahe Ladungen wirken stärker als ferne, deshalb überwiegt die Anziehung."],
+    ["erkl", "Frage # Warum stehen Feldlinien senkrecht auf Metall?", "Antwort # Sonst würden sich Ladungen entlang der Oberfläche bewegen.", "Gemeint sind Ladungen in Ruhe. Eine schräge Kraft würde sie verschieben."],
+    ["erkl", "Frage # Warum schützt ein geschlossenes Blechauto bei Gewitter?", "Antwort # Das Metall ist ein Faraday’scher Käfig.", "Der Strom fließt außen über die Karosserie ab. Die Reifen spielen dafür keine Rolle."],
+    ["erkl", "Frage # Warum fliegt ein Elektron im Querfeld auf einer Parabel?", "Antwort # Seitlich wirkt eine konstante Kraft, nach vorn keine.", "Das ist wie beim waagerechten Wurf."],
+    ["erkl", "Frage # Warum gibt es für jeden Kondensator eine Höchst&shy;spannung?", "Antwort # Bei zu starkem Feld schlägt die Isolier&shy;schicht durch.", "Deshalb steht zum Beispiel „25 V“ auf dem Bauteil."],
+    ["verf", "Aufgabe # 60 V an Platten im Abstand 2 cm: Feldstärke", "Ergebnis # $3000 [V/m]$", "$E = ~{U|d} = ~{60|0,02} [V/m]$"],
+    ["verf", "Aufgabe # 5 nC in einem Feld mit $4000 [N/C]$: Kraft", "Ergebnis # 20 µN", "$F = q·E = 5·10^{-9}·4000 [N] = 2·10^{-5} [N]$"],
+    ["verf", "Aufgabe # 60 µC bei 12 V gespeichert: Kapazität", "Ergebnis # 5 µF", "$C = ~{Q|U} = ~{60|12} [µF]$"],
+    ["verf", "Aufgabe # Kraft zweier Punkt&shy;ladungen 8 mN, dann halber Abstand", "Ergebnis # 32 mN", "Die Kraft wird viermal so groß."],
+    ["fehler", "Falsche Aussage # Eine Kugel wird positiv, weil sie Protonen aufnimmt.", "Fehler # nicht beachtet, dass nur Elektronen wandern", "Sie hat Elektronen abgegeben."],
+    ["fehler", "Falsche Aussage # Im dreifachen Abstand ist die Coulombkraft ein Drittel so groß.", "Fehler # Abstand nicht quadriert", "Es ist ein Neuntel."],
+    ["fehler", "Falsche Aussage # Im Kondensator ist das Feld nahe der positiven Platte am stärksten.", "Fehler # homogenes Feld nicht erkannt", "Zwischen den Platten ist die Feldstärke überall gleich."],
+    ["fehler", "Falsche Aussage # Elektronen werden zur negativen Platte gezogen.", "Fehler # Vorzeichen der Ladung nicht beachtet", "Gleichnamige Ladungen stoßen sich ab. Elektronen werden zur positiven Platte gezogen."],
+    ["fehler", "Falsche Aussage # Doppelte Spannung, doppelte Energie im Kondensator", "Fehler # Spannung nicht quadriert", "$W = ~{1|2}·C·U^{2}$: Die Energie wird viermal so groß."]
+  ] },
+  domino:{ unter:"Ein Plattenkondensator wird geladen, untersucht, gefüllt und entladen", kopf:"Ein Plattenkondensator mit Luft wird geladen und untersucht. Seine Platten haben 1,5 cm Abstand, die Kapazität ist 20 pF.", start:"Die Platten sind ungeladen.", a:[
+    ["Man legt 600 V an die Platten (20 pF). Welche Ladung speichert der Kondensator?", "20 pF an<br>600 V:<br>Ladung?", "12 nC", "$Q = C·U = 20·600 [pC] = 12\u202f000 [pC] = 12 [nC]$", "Kapazität ist Ladung pro Spannung.",
+      "30 nC # Multiplizieren Sie $C$ und $U$, statt zu teilen.", "0,033 nC # Das ist 20 : 600. Sie müssen multiplizieren."],
+    ["Eine Platte trägt jetzt −12 nC. Wie viele überschüssige Elektronen sind das ($e = 1,6·10^{-19} [C]$)?", "Elektronen<br>in −12 nC?", "$7,5·10^{10}$", "$N = ~{12·10^{-9}|1,6·10^{-19}} = 7,5·10^{10}$", "Wie oft passt $e$ in die Ladung?",
+      "$1,9·10^{-27}$ # Teilen Sie durch $e$, statt zu multiplizieren.", "$1,3·10^{-11}$ # Teilen Sie die Ladung durch $e$, nicht umgekehrt."],
+    ["Zwischen den Platten (1,5 cm) liegen 600 V. Wie groß ist die Feldstärke?", "600 V auf<br>1,5 cm:<br>$E$?", "40 kV/m", "$E = ~{U|d} = ~{600|0,015} [V/m] = 40\u202f000 [V/m]$", "Setzen Sie den Abstand in Metern ein.",
+      "400 V/m # Rechnen Sie 1,5 cm in Meter um.", "9 V/m # Teilen Sie, statt zu multiplizieren."],
+    ["Ein Kügelchen mit +4 nC hängt in diesem Feld. Welche Kraft wirkt auf das Kügelchen?", "+4 nC im<br>Feld: Kraft?", "160 µN", "$F = q·E = 4·10^{-9}·40\u202f000 [N] = 1,6·10^{-4} [N]$", "Feldstärke ist Kraft pro Ladung.",
+      "10 µN # Das ist 40 : 4. Sie müssen multiplizieren.", "0,1 µN # Das ist 4 : 40. Sie müssen multiplizieren."],
+    ["Welches Potenzial hat das Kügelchen, wenn es 0,6 cm von der negativen Platte (0 V) entfernt ist?", "0,6 cm von<br>der Platte<br>mit 0 V?", "240 V", "$φ = 40\u202f000·0,006 [V] = 240 [V]$", "Im homogenen Feld wächst das Potenzial gleichmäßig.",
+      "360 V # Das passt zu 0,6 cm Abstand von der positiven Platte.", "1\u202f000 V # Das ist 600 : 0,6. Höchstens sind es hier 600 V."],
+    ["Wie viel Arbeit ist nötig, um +4 nC von der negativen Platte bis zu diesem Punkt zu bringen?", "+4 nC bis<br>dorthin:<br>Arbeit?", "0,96 µJ", "$W = q·Δφ = 4·240 [nJ] = 960 [nJ] = 0,96 [µJ]$", "Potenzial ist Energie pro Ladung.",
+      "60 µJ # Das ist 240 : 4. Sie müssen multiplizieren.", "2,4 µJ # So viel wäre es bis zur positiven Platte."],
+    ["Nun ist nur ein freies Elektron zwischen den Platten. Wohin zeigt die Kraft auf das Elektron?", "freies<br>Elektron:<br>wohin?", "zum Plus", "Das Elektron ist negativ, die positive Platte zieht es an.", "Welche Ladung hat ein Elektron?",
+      "zum Minus # In Feldrichtung zeigt nur die Kraft auf positive Ladungen.", "nirgends # Auf jede Ladung im Feld wirkt eine Kraft."],
+    ["Ein Elektron startet an der negativen Platte aus der Ruhe und durchläuft 600 V. Wie groß ist am Ende $E_{kin}$?", "Elektron,<br>600 V:<br>$E_{kin}$?", "600 eV", "$E_{kin} = e·U$: Eine Elementarladung gewinnt je Volt 1 eV.", "Was bedeutet die Einheit eV?",
+      "300 eV # Der Faktor ½ gehört zur Energie im Kondensator.", "1\u202f200 eV # Das Elektron trägt nur eine Elementarladung."],
+    ["Man trennt die Quelle ab und füllt den Zwischenraum mit einem Kunststoff ($ε_{r} = 4$). Wie groß ist die Kapazität jetzt?", "20 pF mit<br>$ε_{r} = 4$:<br>$C$?", "80 pF", "$C = 4·20 [pF] = 80 [pF]$", "Das Dielektrikum vergrößert die Kapazität.",
+      "5 pF # Die Kapazität wird größer, nicht kleiner.", "24 pF # $ε_{r}$ ist ein Faktor, kein Summand."],
+    ["Die Ladung ist dabei gleich geblieben. Welche Spannung liegt jetzt an den Platten (vorher 600 V)?", "nach dem<br>Füllen:<br>$U$?", "150 V", "$U = ~{Q|C}$: vierfache Kapazität, also 600 : 4 = 150", "Dieselbe Ladung bei größerer Kapazität",
+      "2\u202f400 V # Größere Kapazität heißt bei gleicher Ladung kleinere Spannung.", "596 V # $ε_{r}$ ist ein Faktor."],
+    ["Wie viel Energie ist jetzt gespeichert (80 pF, 150 V)?", "Energie<br>nach dem<br>Füllen?", "0,9 µJ", "$W = ~{1|2}·80·10^{-12}·150^{2} [J] = 9·10^{-7} [J]$", "In der Formel steht die Spannung im Quadrat.",
+      "1,8 µJ # Der Faktor ½ fehlt.", "0,006 µJ # Die Spannung muss quadriert werden."],
+    ["Zum Schluss wird entladen: Die 12 nC fließen in 4 ms ab. Wie groß ist die mittlere Stromstärke?", "12 nC in<br>4 ms: $I$?", "3 µA", "$I = ~{ΔQ|Δt} = ~{12·10^{-9}|4·10^{-3}} [A] = 3·10^{-6} [A]$", "Stromstärke ist Ladung pro Zeit.",
+      "48 µA # Teilen Sie, statt zu multiplizieren.", "0,33 µA # Teilen Sie die Ladung durch die Zeit, nicht umgekehrt."]
+  ] },
+  speed:{ unter:"Ladung, Feld, Kondensator, Spannung und Energie", a:[
+    ["Ladung und Coulombkraft",
+      [1, "Einheit der Ladung:", "1 C = ?", ["1 A·s", "1 A/s", "1 V/A", "1 J·s"], "Ladung ist Stromstärke mal Zeit.", ["Mal Zeit, nicht durch Zeit", "Das ist 1 Ohm.", ""]],
+      [1, "2 A fließen 5 s lang.", "Ladung?", ["10 C", "2,5 C", "0,4 C", "7 C"], "2 · 5 = 10", ["Multiplizieren, nicht teilen.", "Multiplizieren, nicht teilen.", "Multiplizieren, nicht addieren."]],
+      [1, "Mehr Elektronen als Protonen:", "Der Körper ist …", ["negativ geladen", "positiv geladen", "neutral", "magnetisch"], "Elektronen tragen negative Ladung.", ["Dann fehlen Elektronen.", "Dann wären es gleich viele.", ""]],
+      [1, "Kraft zwischen $+Q$ und $-Q$:", "", ["anziehend", "abstoßend", "null", "immer nach rechts"], "Ungleichnamige Ladungen ziehen sich an.", ["Das gilt für gleichnamige Ladungen.", "Nur die Summe der Ladungen ist null.", ""]],
+      [1, "Beim Reiben gehen über:", "", ["Elektronen", "Protonen", "Neutronen", "Atomkerne"], "Nur Elektronen lassen sich so leicht ablösen.", ["Sie sitzen fest im Atomkern.", "Sie sitzen im Atomkern und sind ungeladen.", ""]],
+      [1, "Eine der beiden Ladungen wird 7-mal so groß.", "Coulombkraft?", ["7-fach", "49-fach", "gleich groß", "14-fach"], "$F$ ist proportional zu jeder Ladung.", ["Nur der Abstand geht quadriert ein.", "$F$ hängt von beiden Ladungen ab.", ""]],
+      [1, "Influenz tritt auf in …", "", ["Kupfer", "Papier", "Glas", "Gummi"], "Nur in Leitern sind Ladungen frei beweglich.", ["Papier ist ein Isolator, es wird polarisiert.", "Glas ist ein Isolator, es wird polarisiert.", "Gummi ist ein Isolator, es wird polarisiert."]],
+      [2, "Abstand zweier Punktladungen 5-mal so groß", "Coulombkraft?", ["1/25", "1/5", "25-fach", "1/10"], "$F$ ist proportional zu $~{1|r^{2}}$.", ["Der Abstand geht quadriert ein.", "Größerer Abstand heißt kleinere Kraft.", "5² ist 25, nicht 10."]],
+      [2, "20 mN, dann halber Abstand", "Coulombkraft?", ["80 mN", "40 mN", "10 mN", "5 mN"], "20 · 4 = 80", ["Der Abstand geht quadriert ein.", "Kleinerer Abstand heißt größere Kraft.", "Mal 4, nicht durch 4"]],
+      [2, "Gleiche Metallkugeln, +6 nC und −2 nC, berühren sich.", "Jede hat dann?", ["+2 nC", "+4 nC", "+8 nC", "0 nC"], "(6 − 2) : 2 = 2", ["Das ist die Ladung beider zusammen.", "Vorzeichen beachten und auf zwei verteilen", "Es bleibt positive Ladung übrig."]],
+      [2, "Negativer Stab nahe einer neutralen Metallkugel", "Ihre nahe Seite ist …", ["positiv", "negativ", "neutral", "ohne Elektronen"], "Der Stab stößt Elektronen zur fernen Seite.", ["Der Stab stößt Elektronen ab.", "Neutral ist nur die ganze Kugel.", "Nur wenige Elektronen verschieben sich."]],
+      [3, "Eine Ladung 4-fach, Abstand doppelt", "Coulombkraft?", ["gleich groß", "doppelt so groß", "4-fach", "ein Viertel"], "4 : 2² = 1", ["Der Abstand geht quadriert ein.", "Der größere Abstand fehlt.", "Die größere Ladung fehlt."]]],
+    ["Feld und Feldstärke",
+      [1, "Einheit der elektrischen Feldstärke:", "", ["N/C", "C/N", "N·C", "J/C"], "$E$ ist Kraft pro Ladung.", ["Kraft durch Ladung, nicht umgekehrt", "Kraft durch Ladung, nicht mal Ladung", "Das ist die Einheit der Spannung, das Volt."]],
+      [1, "Alle Feldlinien zeigen zur Kugel hin.", "Die Kugel ist …", ["negativ geladen", "positiv geladen", "ungeladen", "nur polarisiert"], "Feldlinien enden bei negativen Ladungen.", ["Dort beginnen Feldlinien.", "", ""]],
+      [1, "Das Feld zeigt nach oben.", "Kraft auf ein Proton?", ["nach oben", "nach unten", "zur Seite", "keine"], "Bei positiver Ladung zeigt die Kraft in Feldrichtung.", ["Das gilt für ein Elektron.", "", "Auf jede Ladung im Feld wirkt eine Kraft."]],
+      [1, "Zwischen zwei geladenen Platten ist das Feld …", "", ["homogen", "radial", "null", "in der Mitte stärker"], "Parallele Linien, überall gleich dicht", ["Das gilt um eine Punktladung.", "Beide Felder zeigen in dieselbe Richtung.", "Die Linien sind überall gleich dicht."]],
+      [1, "3 µC, Kraft 12 µN", "Feldstärke?", ["4 N/C", "36 N/C", "0,25 N/C", "9 N/C"], "12 : 3 = 4", ["Teilen, nicht multiplizieren.", "Kraft durch Ladung, nicht umgekehrt.", "Teilen, nicht subtrahieren."]],
+      [1, "Gewitter: Am besten geschützt sind Sie …", "", ["im Blechauto", "unter einem Baum", "im Stoffzelt", "auf dem Fahrrad"], "Das geschlossene Blech wirkt als Faraday’scher Käfig.", ["Der Blitz kann vom Baum überspringen.", "Stoff schirmt das Feld nicht ab.", "Gummireifen schützen nicht."]],
+      [2, "2 nC im Feld mit 300 N/C", "Kraft?", ["600 nN", "150 nN", "302 nN", "0,0067 nN"], "2 · 300 = 600", ["Multiplizieren, nicht teilen.", "Multiplizieren, nicht addieren.", "Multiplizieren, nicht teilen."]],
+      [2, "Punktladung, Abstand wird verdoppelt.", "Feldstärke?", ["ein Viertel", "die Hälfte", "gleich groß", "ein Achtel"], "$E$ ist proportional zu $~{1|r^{2}}$.", ["Der Abstand geht quadriert ein.", "Das gilt nur im homogenen Feld.", "Hoch 2, nicht hoch 3"]],
+      [2, "300 N/C nach rechts und 100 N/C nach links", "Zusammen?", ["200 N/C rechts", "400 N/C rechts", "200 N/C links", "300 N/C rechts"], "300 − 100 = 200", ["Die Felder zeigen gegeneinander.", "Das stärkere Feld gibt die Richtung vor.", "Das zweite Feld fehlt."]],
+      [2, "Zwei gleiche positive Punktladungen", "Feldstärke in der Mitte?", ["null", "doppelt so groß", "halb so groß", "am größten"], "Gleich starke Felder in Gegenrichtung", ["Die Felder zeigen gegeneinander.", "", "Dicht an den Ladungen ist das Feld stärker."]],
+      [2, "Man nimmt eine doppelt so große Probeladung.", "Feldstärke am Ort?", ["gleich groß", "doppelt so groß", "halb so groß", "4-fach"], "Die Kraft verdoppelt sich, $~{F|q}$ bleibt gleich.", ["Das gilt für die Kraft.", "Auch die Kraft verdoppelt sich.", ""]],
+      [3, "30 N/C nach rechts und 40 N/C nach oben", "Betrag zusammen?", ["50 N/C", "70 N/C", "10 N/C", "35 N/C"], "30² + 40² = 50²", ["Nicht addieren: Satz des Pythagoras", "Nicht subtrahieren: Satz des Pythagoras", "Kein Mittelwert: Satz des Pythagoras"]]],
+    ["Kondensator und Kapazität",
+      [1, "Einheit der Kapazität:", "1 F = ?", ["1 C/V", "1 V/C", "1 C·V", "1 J/C"], "Kapazität ist Ladung pro Spannung.", ["Ladung durch Spannung, nicht umgekehrt", "Das ist 1 Joule.", "Das ist 1 Volt."]],
+      [1, "Kondensator mit 5 µF an 20 V", "Ladung?", ["100 µC", "4 µC", "0,25 µC", "25 µC"], "5 · 20 = 100", ["Multiplizieren, nicht teilen.", "Multiplizieren, nicht teilen.", "Multiplizieren, nicht addieren."]],
+      [1, "90 µC bei 30 V gespeichert", "Kapazität?", ["3 µF", "2\u202f700 µF", "0,33 µF", "60 µF"], "90 : 30 = 3", ["Teilen, nicht multiplizieren.", "Ladung durch Spannung, nicht umgekehrt.", "Teilen, nicht subtrahieren."]],
+      [1, "Laden über einen Widerstand", "Stromstärke am größten?", ["am Anfang", "am Ende", "in der Mitte", "immer gleich"], "Der leere Kondensator wirkt der Quelle nicht entgegen.", ["Am Ende fließt kein Strom mehr.", "", "Die Kondensatorspannung wächst, $I$ sinkt."]],
+      [1, "Voll geladen, noch an der Quelle", "Stromstärke?", ["null", "am größten", "halb so groß", "konstant über null"], "Kondensator und Quelle haben gleiche Spannung.", ["Das gilt beim Einschalten.", "", ""]],
+      [2, "100 V an Platten mit 1 cm Abstand", "Feldstärke in V/m?", ["10\u202f000", "100", "1", "1\u202f000"], "100 : 0,01 = 10\u202f000", ["1 cm in Meter umrechnen.", "Teilen, nicht multiplizieren.", "1 cm sind 0,01 m, nicht 0,1 m."]],
+      [2, "Plattenabstand wird verdoppelt.", "Kapazität?", ["halb so groß", "doppelt so groß", "ein Viertel", "gleich groß"], "$C$ ist proportional zu $~{1|d}$.", ["Größerer Abstand, kleinere Kapazität", "$d$ geht nicht quadriert ein.", "Gleich bleibt die Ladung, wenn die Quelle fehlt."]],
+      [2, "Plattenfläche wird verdreifacht.", "Kapazität?", ["3-fach", "9-fach", "ein Drittel", "gleich groß"], "$C$ ist proportional zu $A$.", ["$A$ geht nicht quadriert ein.", "Größere Fläche, größere Kapazität", "Größere Fläche, größere Kapazität"]],
+      [2, "An der Quelle: Plattenabstand verdoppelt", "Spannung?", ["gleich groß", "doppelt so groß", "halb so groß", "4-fach"], "Die Quelle legt die Spannung fest.", ["Das gilt ohne Quelle.", "Das gilt für Feldstärke und Ladung.", ""]],
+      [2, "Statt Luft füllt ein Stoff mit $ε_{r} = 5$ den Raum.", "Kapazität?", ["5-fach", "ein Fünftel", "gleich groß", "25-fach"], "$C = ε_{0}·ε_{r}·~{A|d}$", ["Ein Dielektrikum vergrößert $C$.", "$ε_{r}$ ist ein Faktor in der Formel.", "$ε_{r}$ geht nicht quadriert ein."]],
+      [3, "Entladen über Widerstand: 20 V, nach 1 s 10 V", "Nach 2 s?", ["5 V", "0 V", "10 V", "2,5 V"], "Jede Sekunde die Hälfte: 20, 10, 5", ["Gleicher Faktor, nicht gleiche Differenz.", "So groß ist sie nach 1 s.", "Das gilt nach 3 s."]],
+      [3, "Entladen: doppelter Widerstand, halbe Kapazität", "Dauer bis zur halben Spannung?", ["gleich lang", "doppelt so lang", "halb so lang", "4-mal so lang"], "$R·C$ bleibt gleich.", ["Die kleinere Kapazität fehlt.", "Der größere Widerstand fehlt.", "Kleinere Kapazität heißt kürzere Dauer."]]],
+    ["Spannung und Energie",
+      [1, "Einheit der Spannung:", "1 V = ?", ["1 J/C", "1 C/J", "1 N/C", "1 J/s"], "Spannung ist Energie pro Ladung.", ["Energie durch Ladung, nicht umgekehrt", "Das ist die Einheit der Feldstärke.", "Das ist 1 Watt."]],
+      [1, "3 C durchlaufen 4 V.", "Energie?", ["12 J", "0,75 J", "1,33 J", "7 J"], "3 · 4 = 12", ["Multiplizieren, nicht teilen.", "Multiplizieren, nicht teilen.", "Multiplizieren, nicht addieren."]],
+      [1, "Ein Elektron wird mit 80 V beschleunigt.", "Energiegewinn?", ["80 eV", "40 eV", "160 eV", "80 J"], "Je Volt gewinnt es 1 eV.", ["Der Faktor ½ gehört zum Kondensator.", "Es trägt nur eine Elementarladung.", "1 eV ist viel kleiner als 1 J."]],
+      [1, "1 eV entspricht …", "", ["$1,6·10^{-19} [J]$", "$1,6·10^{19} [J]$", "$1,6·10^{-19} [C]$", "$1 [J]$"], "Elementarladung mal 1 Volt", ["Es ist eine winzige Energie.", "Coulomb ist die Einheit der Ladung.", "1 J gehört zu 1 C und 1 V."]],
+      [1, "Ladung auf einer Äquipotenziallinie verschieben", "Arbeit?", ["null", "positiv", "negativ", "am größten"], "Das Potenzial ändert sich nicht.", ["", "", "Das gilt entlang der Feldlinien."]],
+      [2, "Teilchen mit Ladung $2e$ durchläuft 50 V.", "Energiegewinn?", ["100 eV", "50 eV", "25 eV", "200 eV"], "2 · 50 = 100", ["Die Ladung ist $2e$, nicht $e$.", "Mal 2, nicht durch 2", "Die Ladung geht nicht quadriert ein."]],
+      [2, "Kondensator: Spannung wird verdoppelt.", "Gespeicherte Energie?", ["4-fach", "2-fach", "8-fach", "gleich groß"], "$W = ~{1|2}·C·U^{2}$", ["Die Spannung geht quadriert ein.", "Hoch 2, nicht hoch 3", "Die Energie hängt von $U$ ab."]],
+      [2, "Elektronen: Spannung zum Beschleunigen 4-fach", "Endtempo?", ["2-fach", "4-fach", "16-fach", "gleich groß"], "$~{1|2}·m·v^{2} = e·U$, also Faktor $√{4}$", ["4-fach wird die Energie.", "Wurzel ziehen, nicht quadrieren.", "Mehr Spannung heißt mehr Energie."]],
+      [2, "Platten: 0 V und 90 V", "Potenzial genau in der Mitte?", ["45 V", "90 V", "0 V", "180 V"], "Es wächst gleichmäßig von 0 V auf 90 V.", ["So groß ist es erst an der positiven Platte.", "0 V hat nur die eine Platte.", ""]],
+      [2, "Blitzgerät: 10 J in 0,01 s", "Mittlere Leistung?", ["1\u202f000 W", "0,1 W", "100 W", "10 W"], "10 : 0,01 = 1\u202f000", ["Teilen, nicht multiplizieren.", "", ""]],
+      [2, "Elektron und Proton, gleiche Spannung, aus der Ruhe", "Schneller ist am Ende …", ["das Elektron", "das Proton", "keines von beiden", "das schwerere"], "Gleiche Energie, aber viel weniger Masse", ["Es hat viel mehr Masse.", "Nur die Energie ist gleich.", "Mehr Masse heißt hier weniger Tempo."]],
+      [3, "Superkondensator: 2 F, 3 V", "Energie?", ["9 J", "18 J", "3 J", "6 J"], "½ · 2 · 3² = 9", ["Der Faktor ½ fehlt.", "Die Spannung muss quadriert werden.", "6 C ist die gespeicherte Ladung."]],
+      [3, "Homogenes Feld mit 2\u202f000 V/m", "Spannung auf 1 cm in Feldrichtung?", ["20 V", "2\u202f000 V", "200 V", "200\u202f000 V"], "2\u202f000 · 0,01 = 20", ["1 cm in Meter umrechnen.", "1 cm sind 0,01 m, nicht 0,1 m.", "Multiplizieren, nicht teilen."]]]
+  ] },
+  kreuz:{ unter:"Fachwörter zu Ladung, Feld, Kondensator und Energie", a:[
+    "Elektron # Es wechselt beim Reiben leicht den Körper und ist negativ geladen.",
+    "Proton # Positiver Baustein im Atomkern",
+    "Coulomb # Eine Amperesekunde heißt auch ein …",
+    "Farad # Auf einem Bauteil steht 470 µF. Wofür steht das F?",
+    "Elementarladung # $1,60·10^{-19} [C]$ sind eine …",
+    "Influenz # Ein geriebener Stab nähert sich einem Metallteller. Was geschieht im Metall?",
+    "Polarisation # Ein geriebener Stab zieht Papier an. Was geschieht mit den Papiermolekülen?",
+    "Isolator # Glas, Gummi oder trockenes Holz: In so einem Stoff fließt kein Strom.",
+    "Leiter # Salzwasser und Kupfer sind beide ein guter …",
+    "Elektroskop # Sein Zeiger schlägt aus, wenn man einen geriebenen Stab an seinen Teller hält.",
+    "Feldlinien # Sie beginnen bei Plus, enden bei Minus und schneiden sich nie.",
+    "Feldstärke # Sie wird in N/C oder V/m angegeben.",
+    "Probeladung # Klein und positiv: Mit ihr untersucht man, wohin die Kraft an einem Ort zeigt.",
+    "Käfig # Ein geschlossenes Blechauto schützt bei Gewitter als Faraday’scher …",
+    "Kondensator # Zwei Metallplatten mit Luft dazwischen: die einfachste Form dieses Bauteils",
+    "Kapazität # $~{Q|U}$ ist die Definition dieser Größe.",
+    "Dielektrikum # So heißt das Material zwischen den Platten. Es darf nicht leiten.",
+    "Spannung # An einer Steckdose beträgt sie 230 V.",
+    "Parabel # Bahn eines geladenen Teilchens, das quer in ein homogenes Feld fliegt",
+    "Elektronenvolt # Name der Einheit eV"
+  ] }
+});
+/* ENDE PAKET phe_efeld_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
