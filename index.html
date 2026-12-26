@@ -13861,6 +13861,123 @@ KATALOGE.push({ id:"ma6_konstruktion",
 ]});
 /* ENDE PAKET ma6_konstruktion */
 
+/* PAKET JEOPARDY ma6_daten */
+/* Saeulendiagramm: Achse von o.von bis o.bis, Linien alle o.g, Zahlen alle o.z, e = Hoehe je Linie, werte = [[Name, Wert]] */
+function ma6dSaeulen(o){
+  var fl = [], li = [], ak = [], st = [], t = [[1.2, (o.bis - o.von)/o.g*o.e + 1.1, o.titel]], x0 = 1.2, y0 = 0.5, v, y, b = x0 + o.werte.length*2.2 + 0.3;
+  for(v = o.von; v <= o.bis; v += o.g){
+    y = y0 + (v - o.von)/o.g*o.e;
+    li.push([x0 - 0.12, y, x0, y]);
+    if(v > o.von) st.push([x0, y, b, y]);
+    if((v - o.von) % o.z === 0) t.push([x0 - 0.25, y, String(v), "end"]);
+  }
+  o.werte.forEach(function(w, i){
+    var x = x0 + 0.6 + i*2.2, h = y0 + (w[1] - o.von)/o.g*o.e;
+    fl.push([[x, y0], [x + 1.1, y0], [x + 1.1, h], [x, h]]);
+    ak.push([x, y0, x, h], [x, h, x + 1.1, h], [x + 1.1, h, x + 1.1, y0]);
+    t.push([x + 0.55, 0.05, w[0]]);
+  });
+  li.push([x0, y0, b, y0], [x0, y0, x0, y + 0.15]);
+  return aeDia({b:Math.max(b, 9), h:y + 0.75, s:38, fl:fl, st:st, li:li, ak:ak, t:t}).replace(/stroke:var\(--fg-2\); stroke-width:2; stroke-dasharray:7 5/g, "stroke:var(--line-2); stroke-width:1.5").replace(/<tspan style="font-style:italic">([GC])<\/tspan>/g, "$1");
+}
+/* Kreise nebeneinander: k = [{n:Titel, a:1 (Namen aussen), f:[[Name, Winkel, gefaerbt], …]}, …], Beginn oben, im Uhrzeigersinn */
+function ma6dKreise(k, r){
+  var fl = [], li = [], t = [], b = Math.max(9, k.length*(2*r + 1.6)), y = r + (k[0].n ? 0.6 : 0);
+  k.forEach(function(q, i){
+    var x = b/k.length*(i + 0.5), w = 0, j;
+    function P(g, d){ return [x + d*Math.sin(g*Math.PI/180), y + d*Math.cos(g*Math.PI/180)]; }
+    for(j = 0; j < 360; j += 5) li.push(P(j, r).concat(P(j + 5, r)));
+    q.f.forEach(function(s){
+      var p = [[x, y]], g;
+      li.push([x, y].concat(P(w, r)));
+      for(g = 0; g < s[1]; g += 5) p.push(P(w + g, r));
+      p.push(P(w + s[1], r));
+      if(s[2]) fl.push(p);
+      if(s[0]) t.push(q.a ? P(w + s[1]/2, r + 0.25).concat([s[0], w + s[1]/2 < 180 ? "start" : "end"]) : P(w + s[1]/2, r*0.6).concat([s[0]]));
+      w += s[1];
+    });
+    if(q.n) t.push([x, 0.05, q.n]);
+  });
+  return aeDia({b:b, h:y + r, s:38, fl:fl, li:li, t:t});
+}
+/* n gleiche Felder, die Nummern in g sind Gewinnfelder */
+function ma6dRad(n, g){
+  var f = [], i;
+  for(i = 0; i < n; i++) f.push([g.indexOf(i) < 0 ? "" : "★", 360/n, g.indexOf(i) >= 0]);
+  return f;
+}
+KATALOGE.push({ id:"ma6_daten",
+  titel:"Mathematik — Daten und Zufall", fach:"Mathematik", stufe:"6", inhalt:"Daten und Zufall",
+  unter:"Klasse 6, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Fachcurriculum 6",
+  kategorien:[
+  jK("Häufigkeiten", [
+    ["I", "Gib an", "K2, K6", 1, "Absolut und relativ", "In einer Klasse sind 25 Kinder. 12 davon kommen mit dem Rad.<br><br>**Gib** die absolute und die relative Häufigkeit für „Rad“ **an**.",
+      ["Absolute Häufigkeit: **12**, das ist die gezählte Anzahl.", "Relative Häufigkeit: $~{12|25} = ~{48|100}$, also **48 %**"]],
+    ["I–II", "Berechne", "K6, K5", 2, "Umfrage zum Obst", "Lieblingsobst: Apfel 14, Banane 10, Trauben 16, anderes Obst 10 Stimmen<br><br>**Berechne** alle relativen Häufigkeiten in Prozent. Wie kannst du dein Ergebnis kontrollieren?",
+      ["Zusammen sind es $14 + 10 + 16 + 10 = 50$ Stimmen. Eine Stimme sind also 2 %.", "Apfel **28 %**, Banane **20 %**, Trauben **32 %**, anderes Obst **20 %**", "Kontrolle: Alle zusammen müssen **100 %** ergeben. $28 + 20 + 32 + 20 = 100$"]],
+    ["II", "Beurteile", "K1, K6", 3, "Haustiere", "In der 6a haben 9 von 20 Kindern ein Haustier, in der 6b sind es 11 von 25. Emil sagt: „In der 6b ist der Anteil größer, denn 11 ist mehr als 9.“<br><br>**Beurteile** das.",
+      ["Die Klassen sind verschieden groß. Deshalb muss man die **relativen** Häufigkeiten vergleichen.", "6a: $~{9|20} = ~{45|100}$, also 45 %", "6b: $~{11|25} = ~{44|100}$, also 44 %", "Emil hat **nicht recht**. Der Anteil ist in der **6a** etwas größer."]],
+    ["II–III", "Beurteile", "K1, K4", 4, "Wie viele wurden gefragt?", "Zwei Umfragen zum Schulessen:<br>Lea fragt 4 Kinder, 75 % sind zufrieden.<br>Yusuf fragt 200 Kinder, 60 % sind zufrieden.<br><br>**Berechne**, wie viele Kinder jeweils zufrieden sind. **Beurteile**, welcher Umfrage du mehr traust.",
+      ["Lea: 75 % von 4 sind **3** Kinder.", "Yusuf: 10 % von 200 sind 20, also sind 60 % **120** Kinder.", "Yusufs Umfrage ist **glaubwürdiger**, denn er hat viel mehr Kinder gefragt.", "Bei Lea macht ein einziges Kind schon 25 % aus."]],
+    ["III", "Widerlege", "K1, K3", 5, "Zwei Klassen zusammen", "In der 6c (20 Kinder) spielen 40 % ein Instrument, in der 6d (30 Kinder) sind es 60 %. Tim sagt: „In beiden Klassen zusammen sind es 50 %.“<br><br>**Widerlege** das mit einer Rechnung. Wann hätte Tim recht?",
+      ["6c: 40 % von 20 sind 8 Kinder. 6d: 60 % von 30 sind 18 Kinder.", "Zusammen: $8 + 18 = 26$ von 50 Kindern, also **52 %**", "In der 6d sind mehr Kinder. Deshalb zählt ihr Anteil stärker.", "Tim hätte recht, wenn beide Klassen **gleich groß** wären."]]
+  ]),
+  jK("Diagramme", [
+    ["I", "Nenne", "K5", 1, "Das passende Diagramm", "**Nenne** ein Diagramm, das gut passt:<br>a) Die Temperatur wird einen Tag lang gemessen.<br>b) Man soll sehen, welchen Anteil jede Partei an allen Stimmen hat.<br>c) Man soll vergleichen, wie viele Bücher vier Klassen gelesen haben.",
+      ["a) **Liniendiagramm**, es zeigt einen Verlauf.", "b) **Kreisdiagramm**, es zeigt Anteile an einem Ganzen.", "c) **Säulendiagramm** oder Balkendiagramm, man vergleicht die Höhen oder Längen."]],
+    ["I–II", "Bestimme", "K5, K6", 2, "Kreisdiagramm lesen", "40 Kinder haben ihre Lieblingssportart gewählt. Die Felder „Tanzen“ und „Turnen“ sind gleich groß.<br><br>**Bestimme**, wie viele Kinder zu jedem Feld gehören.",
+      ["Fußball ist der halbe Kreis: $40 : 2 = 20$ Kinder", "Schwimmen ist ein Viertel: $40 : 4 = 10$ Kinder", "Für Tanzen und Turnen bleiben 10 Kinder, also je **5**.", "Probe: $20 + 10 + 5 + 5 = 40$"],
+      ma6dKreise([{a:1, f:[["Fußball", 180, 1], ["Tanzen", 45], ["Turnen", 45], ["Schwimmen", 90]]}], 2.3)],
+    ["II", "Berechne", "K6, K5", 3, "Winkel im Kreisdiagramm", "20 Kinder wurden nach ihrem Lieblingsfach gefragt:<br>Sport 10, Kunst 5, Mathe 3, Musik 2<br><br>**Berechne** die Winkel für ein Kreisdiagramm und mache die Probe.",
+      ["20 Kinder sind der ganze Kreis. Ein Kind bekommt $360° : 20 = 18°$.", "Sport $10 · 18° = 180°$, Kunst $5 · 18° = 90°$", "Mathe $3 · 18° = 54°$, Musik $2 · 18° = 36°$", "Probe: $180° + 90° + 54° + 36° = 360°$"]],
+    ["II–III", "Beurteile", "K1, K5", 4, "Dreimal so viele Gäste?", "Ein Sportverein zeigt die Zahl der Gäste beim Sommerfest und schreibt: „Seit 2023 haben sich unsere Gästezahlen verdreifacht!“<br><br>**Beurteile** das mit dem Diagramm. **Erkläre**, wodurch es täuscht.",
+      ["Ablesen: 2023 waren es 480, 2024 waren es 500 und 2025 waren es 520 Gäste.", "Das sind nur **40 Gäste mehr**. Dreimal so viele wären 1440. Der Satz ist **falsch**.", "Die Achse beginnt nicht bei 0, sondern bei **460**. Deshalb ist die letzte Säule dreimal so hoch wie die erste.", "Mit einer Achse ab 0 wären alle Säulen fast gleich hoch."],
+      ma6dSaeulen({von:460, bis:540, g:20, z:20, e:0.72, titel:"Gäste", werte:[["2023", 480], ["2024", 500], ["2025", 520]]})],
+    ["III", "Untersuche", "K1, K3", 5, "Zwei Kreise vergleichen", "Die gefärbten Felder zeigen, welcher Anteil mit dem Bus kommt. Aylin sagt: „In Schule 2 fahren mehr Kinder mit dem Bus.“<br><br>**Untersuche** das. Finde Schülerzahlen, mit denen Aylin recht hat, und Schülerzahlen, mit denen sie nicht recht hat.",
+      ["Ablesen: Schule 1 ein **Viertel**, Schule 2 die **Hälfte**", "Kreisdiagramme zeigen nur **Anteile**. Wie viele Kinder es sind, sieht man nicht.", "Aylin hat recht, wenn zum Beispiel beide Schulen 400 Kinder haben: 100 und 200 Buskinder.", "Sie hat nicht recht bei 800 und 200 Kindern: Dann sind es 200 und nur 100 Buskinder."],
+      ma6dKreise([{n:"Schule 1", f:[["Bus", 90, 1], ["", 270]]}, {n:"Schule 2", f:[["Bus", 180, 1], ["", 180]]}], 1.6)]
+  ]),
+  jK("Mittelwert", [
+    ["I", "Berechne", "K6", 1, "Mittelwert berechnen", "Vier Kinder haben 7, 4, 9 und 12 Sticker.<br><br>**Berechne** den Mittelwert (arithmetisches Mittel).",
+      ["Alle Werte addieren: $7 + 4 + 9 + 12 = 32$", "Durch die Anzahl der Werte teilen: $32 : 4 = 8$", "Im Mittel sind es **8 Sticker**."]],
+    ["I–II", "Korrigiere", "K1, K6", 2, "Tore pro Spiel", "Ein Team schießt in fünf Spielen 3, 0, 2, 4 und 1 Tore. Ole rechnet für den Mittelwert $10 : 4 = 2,5$.<br><br>**Erkläre** seinen Fehler und **korrigiere**.",
+      ["Ole hat das Spiel mit **0 Toren** nicht mitgezählt.", "Die 0 ändert die Summe nicht, aber das Spiel gehört dazu. Es sind **5** Werte.", "Richtig: $10 : 5 = 2$, also im Mittel **2 Tore** pro Spiel"]],
+    ["II", "Erkläre", "K1, K2", 3, "Halbe Kinder?", "In einer Zeitung steht: „In unserer Straße gibt es im Durchschnitt 1,5 Kinder pro Familie.“ Nora sagt: „Das ist falsch, halbe Kinder gibt es nicht!“<br><br>**Erkläre**, warum die Zahl trotzdem stimmen kann. Gib ein Beispiel mit vier Familien an.",
+      ["Der Mittelwert muss **nicht** als Wert vorkommen. Er sagt, wie viele es bei gleicher Verteilung wären.", "Vier Familien brauchen zusammen $4 · 1,5 = 6$ Kinder.", "Zum Beispiel: 1, 1, 2 und 2 Kinder, denn $6 : 4 = 1,5$"]],
+    ["II–III", "Bestimme", "K3, K6", 4, "Schafft Jonas das?", "In vier Vokabeltests hat Jonas im Mittel 11 Punkte. Nach dem fünften Test möchte er im Mittel 12 Punkte haben. In jedem Test gibt es höchstens 15 Punkte.<br><br>**Bestimme**, ob er das schaffen kann.",
+      ["Bisher hat er zusammen $4 · 11 = 44$ Punkte.", "Für den Mittelwert 12 braucht er nach fünf Tests $5 · 12 = 60$ Punkte.", "Es fehlen $60 - 44 = 16$ Punkte.", "Es gibt aber höchstens 15 Punkte. Er schafft es **nicht**, auch nicht mit einem fehlerfreien Test."]],
+    ["III", "Begründe", "K1, K3", 5, "Was macht der Mittelwert?", "Fünf Zahlen haben den Mittelwert 10. Was passiert mit dem Mittelwert, wenn man<br>a) jede Zahl um 3 vergrößert,<br>b) nur eine Zahl um 5 vergrößert,<br>c) als sechste Zahl die 10 dazunimmt?<br><br>**Begründe** ohne ein Zahlenbeispiel.",
+      ["Die Summe der fünf Zahlen ist $5 · 10 = 50$.", "a) Die Summe wächst um $5 · 3 = 15$. Verteilt auf 5 Zahlen sind das 3 mehr: **13**", "b) Die 5 verteilt sich auf 5 Zahlen, das ist je 1 mehr: **11**", "c) Die neue Zahl liegt genau beim Mittelwert. Er bleibt **10**, denn $60 : 6 = 10$."]]
+  ]),
+  jK("Median und Spannweite", [
+    ["I", "Bestimme", "K6", 1, "Zwei Kennwerte", "3 &nbsp; 8 &nbsp; 5 &nbsp; 12 &nbsp; 9<br><br>**Bestimme** den Median und die Spannweite.",
+      ["Zuerst ordnen: 3, 5, 8, 9, 12", "Der **Median** steht in der Mitte: **8**", "**Spannweite**: größter minus kleinster Wert, $12 - 3 = 9$"]],
+    ["I–II", "Bestimme", "K6, K4", 2, "Weitsprung", "Sechs Kinder springen 3,1 m, 2,8 m, 3,6 m, 3,3 m, 2,5 m und 3,4 m weit.<br><br>**Bestimme** den Median. **Erkläre**, was hier anders ist als bei fünf Kindern.",
+      ["Geordnet (in m): 2,5 | 2,8 | 3,1 | 3,3 | 3,4 | 3,6", "Bei sechs Werten stehen **zwei** Werte in der Mitte: 3,1 und 3,3", "Man nimmt die Zahl genau dazwischen: Der Median ist **3,2 m**."]],
+    ["II", "Vergleiche", "K1, K6", 3, "Wie lang ist der Schulweg?", "Fünf Kinder brauchen für den Schulweg 8, 5, 60, 12 und 10 Minuten.<br><br>Berechne Mittelwert und Median. **Vergleiche**: Welcher Wert passt besser zu dieser Gruppe? Begründe.",
+      ["Mittelwert: $95 : 5 = 19$, also 19 min", "Geordnet: 5, 8, 10, 12, 60. Der Median ist 10 min.", "Vier der fünf Kinder brauchen viel weniger als 19 min. Der **Median** passt besser.", "Der **Ausreißer** 60 min zieht den Mittelwert nach oben. Den Median verändert er nicht."]],
+    ["II–III", "Finde", "K3, K6", 4, "Zahlen gesucht", "**Finde** fünf Zahlen mit dem Median 6, der Spannweite 8 und dem Mittelwert 7. Beschreibe, wie du vorgehst.",
+      ["Die Zahl in der Mitte ist 6. Zwei Zahlen sind höchstens 6, zwei sind mindestens 6.", "Wähle die kleinste und die größte mit dem Unterschied 8, zum Beispiel 3 und 11.", "Die Summe muss $5 · 7 = 35$ sein. Für die beiden übrigen bleiben $35 - 3 - 6 - 11 = 15$, zum Beispiel 5 und 10.", "Eine Lösung: **3, 5, 6, 10, 11**. Es gibt noch andere."]],
+    ["III", "Untersuche", "K1, K3", 5, "Mehr als die Hälfte", "Fünf Kinder zählen ihre Punkte. Ist das möglich?<br>1) Mehr als die Hälfte liegt **über dem Mittelwert**.<br>2) Mehr als die Hälfte liegt **über dem Median**.<br><br>**Untersuche** beide Aussagen. Gib ein Beispiel an oder begründe.",
+      ["1) **Möglich**. Beispiel: 1, 8, 8, 8, 10 hat den Mittelwert $35 : 5 = 7$.", "Vier von fünf Kindern liegen darüber. Das eine Kind mit 1 Punkt zieht den Mittelwert herunter.", "2) **Nicht möglich**. Der Median ist der dritte Wert der geordneten Liste.", "Größer können also nur der vierte und der fünfte Wert sein. Das sind höchstens 2 von 5."]]
+  ]),
+  jK("Zufall und Chancen", [
+    ["I", "Entscheide", "K2, K4", 1, "Zufall oder nicht?", "**Entscheide**, was ein Zufallsexperiment ist. Begründe kurz.<br>a) eine Münze werfen<br>b) den Wochentag nach Montag bestimmen<br>c) blind ein Los ziehen",
+      ["a) und c) sind **Zufallsexperimente**. Man kennt die möglichen Ergebnisse, kann aber nicht vorhersagen, welches kommt.", "b) ist **keines**. Nach Montag kommt immer Dienstag."]],
+    ["I–II", "Bestimme", "K6, K2", 2, "Griff in den Beutel", "In einem Beutel sind 3 rote, 5 blaue und 2 gelbe Kugeln. Du ziehst blind eine Kugel.<br><br>**Bestimme** für jede Farbe die Wahrscheinlichkeit als Bruch und in Prozent.",
+      ["Es sind $3 + 5 + 2 = 10$ Kugeln. Alle sind gleich wahrscheinlich.", "Rot: $~{3|10}$, also **30 %**", "Blau: $~{5|10}$, also **50 %**", "Gelb: $~{2|10}$, also **20 %**"]],
+    ["II", "Beurteile", "K1", 3, "Die Sechs will nicht", "Can hat mit einem normalen Würfel achtmal gewürfelt und keine 6 bekommen. Er sagt: „Die 6 kommt seltener als andere Zahlen.“ Mia sagt: „Jetzt muss sie bald kommen.“<br><br>**Beurteile** beide Aussagen.",
+      ["Can hat **nicht recht**. Alle sechs Seiten sind gleich wahrscheinlich, die 6 genauso wie die 1: $~{1|6}$", "Es fühlt sich nur so an, weil man auf die 6 wartet.", "Mia hat **nicht recht**. Der Würfel merkt sich nichts. Auch beim nächsten Wurf ist die Wahrscheinlichkeit $~{1|6}$."]],
+    ["II–III", "Entscheide", "K6, K1", 4, "Welches Glücksrad?", "Du darfst einmal drehen und gewinnst bei einem Stern. Leo sagt: „Ich nehme Rad 1, das hat mehr Sterne.“<br><br>**Entscheide**, welches Rad besser ist. Begründe mit einer Rechnung.",
+      ["Rad 1: 3 von 8 Feldern, also $~{3|8} = ~{15|40}$", "Rad 2: 2 von 5 Feldern, also $~{2|5} = ~{16|40}$", "**Rad 2** ist etwas besser.", "Leo zählt nur die Sterne. Es kommt aber auf den **Anteil** an allen Feldern an."],
+      ma6dKreise([{n:"Rad 1", f:ma6dRad(8, [0, 3, 5])}, {n:"Rad 2", f:ma6dRad(5, [1, 3])}], 1.7)],
+    ["III", "Beurteile", "K1, K4", 5, "Der Joghurtbecher", "Ein geworfener Becher landet auf der Seite, auf dem Boden oder auf der Öffnung. Ela sagt: „Drei Möglichkeiten, also liegt er in einem Drittel der Fälle auf der Seite.“ Tom wirft 500-mal: 340-mal Seite.<br><br>**Beurteile** Elas Aussage. Womit sollte man bei 50 Würfen rechnen?",
+      ["Ela hat **nicht recht**. Ein Becher ist nicht regelmäßig wie ein Würfel. Die drei Lagen müssen nicht gleich wahrscheinlich sein.", "Tom: $~{340|500} = ~{68|100}$, also 68 %. Ein Drittel wären nur etwa 33 %.", "Bei so vielen Würfen ist die relative Häufigkeit ein **guter Schätzwert** für die Wahrscheinlichkeit.", "Bei 50 Würfen kann man mit **etwa 34-mal** Seite rechnen. Genau weiß man es nicht."]]
+  ])
+]});
+/* ENDE PAKET ma6_daten */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -27510,6 +27627,61 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"6", titel:"Winkel, Kreis, Konstruktion
   ])
 });
 /* ENDE PAKET ma6_konstruktion */
+
+/* PAKET QUIZ ma6_daten */
+/* Liniendiagramm: p = Werte, x = Beschriftung, g = Wert je Linie, n = Anzahl Linien */
+function ma6dLinie(o){
+  var li = [], st = [], ak = [], pk = [], t = [[1.2, o.n*o.e + 1.1, o.titel]], x0 = 1.2, y0 = 0.5, i, b = x0 + (o.x.length - 1)*1.8 + 0.4;
+  function P(k){ return [x0 + k*1.8, y0 + o.p[k]/o.g*o.e]; }
+  for(i = 0; i <= o.n; i++){ li.push([x0 - 0.12, y0 + i*o.e, x0, y0 + i*o.e]); t.push([x0 - 0.25, y0 + i*o.e, String(i*o.g), "end"]); if(i) st.push([x0, y0 + i*o.e, b, y0 + i*o.e]); }
+  o.x.forEach(function(n, k){ li.push([x0 + k*1.8, y0 - 0.1, x0 + k*1.8, y0]); t.push([x0 + k*1.8, 0, n]); pk.push(P(k)); if(k) ak.push(P(k - 1).concat(P(k))); });
+  li.push([x0, y0, b, y0], [x0, y0, x0, y0 + o.n*o.e + 0.15]);
+  t.push([b + 0.3, 0.45, "Uhr", "start"]);
+  return aeDia({b:b + 1.2, h:y0 + o.n*o.e + 0.75, s:38, st:st, li:li, ak:ak, pk:pk, t:t}).replace(/stroke:var\(--fg-2\); stroke-width:2; stroke-dasharray:7 5/g, "stroke:var(--line-2); stroke-width:1.5").replace(/<tspan style="font-style:italic">([GC])<\/tspan>/g, "$1");
+}
+Q_SAETZE.push({ fach:"Mathematik", stufe:"6", titel:"Daten und Zufall",
+  unter:"Klasse 6, Training: absolute und relative Häufigkeit, Diagramme, Mittelwert, Median und Spannweite, einstufige Zufallsexperimente. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Absolute, relative Häufigkeit", "Diagramme", "Mittelwert", "Median und Spannweite", "Zufall und Chancen"],
+  fragen:jQ([
+    [0, "12 von 40 Kindern kommen mit dem Rad. Wie groß ist die relative Häufigkeit?", ["30 %", "12 %", "28 %", "40 %"], "$~{12|40} = ~{3|10} = ~{30|100}$. 12 ist die absolute Häufigkeit."],
+    [0, "Welche Angabe ist eine **absolute** Häufigkeit?", ["18 Stimmen", "18 %", "$~{18|50}$ der Stimmen", "jede fünfte Stimme"], "Absolut heißt gezählt. Die anderen Angaben sind Anteile, also relative Häufigkeiten."],
+    [0, "Bei einer Umfrage gibt es genau drei Antworten, jedes Kind wählt eine. Welche Anteile sind möglich?", ["50 %, 30 %, 20 %", "50 %, 30 %, 30 %", "40 %, 40 %, 10 %", "60 %, 50 %, 10 %"], "Alle Anteile zusammen müssen 100 % ergeben."],
+    [0, "20 % von 35 Kindern spielen Schach. Wie viele Kinder sind das?", ["7", "20", "5", "28"], "20 % sind ein Fünftel: $35 : 5 = 7$"],
+    [0, "Wer trifft beim Basketball mit dem größten **Anteil**?", ["Ali: 6 von 10 Würfen", "Bea: 7 von 14 Würfen", "Cleo: 8 von 20 Würfen", "Dana: 9 von 20 Würfen"], "Ali trifft bei 60 %, Bea bei 50 %, Cleo bei 40 % und Dana bei 45 %. Dana hat nur die meisten Treffer."],
+    [0, "8 Kinder haben „Ja“ gesagt. Das sind 25 % aller Befragten. Wie viele Kinder wurden befragt?", ["32", "2", "200", "33"], "25 % sind ein Viertel. Alle sind viermal so viele: $4 · 8 = 32$"],
+    [1, "Jedes Kind wählt ein Getränk. Welcher Anteil wählt Tee?", ["20 %", "4 %", "40 %", "25 %"], "Zusammen sind es $10 + 6 + 4 = 20$ Kinder. 4 von 20 sind ein Fünftel.",
+      ma6dSaeulen({von:0, bis:10, g:2, z:4, e:0.32, titel:"Kinder", werte:[["Wasser", 10], ["Saft", 6], ["Tee", 4]]})],
+    [1, "Welches Feld steht für genau 25 %?", ["A", "B", "C", "D"], "25 % sind ein Viertel des Kreises. Der Winkel in der Mitte ist ein rechter Winkel.",
+      ma6dKreise([{f:[["A", 140], ["B", 90], ["C", 75], ["D", 55]]}], 1.8), {fest:1, r:1}],
+    [1, "Wie groß ist im Kreisdiagramm der Winkel für 20 %?", ["72°", "20°", "36°", "80°"], "20 % sind ein Fünftel: $360° : 5 = 72°$"],
+    [1, "Ein Feld im Kreisdiagramm hat einen Winkel von 120°. Es wurden 30 Kinder befragt. Wie viele gehören zu diesem Feld?", ["10", "12", "15", "4"], "120° sind ein Drittel von 360°, und $30 : 3 = 10$."],
+    [1, "Wann steigt die Temperatur am stärksten?", ["8 bis 10 Uhr", "10 bis 12 Uhr", "12 bis 14 Uhr", "14 bis 16 Uhr"], "Dort ist die Linie am steilsten: von 8 °C auf 14 °C. Am wärmsten war es erst um 14 Uhr.",
+      ma6dLinie({titel:"°C", x:["8", "10", "12", "14", "16"], p:[6, 8, 14, 16, 14], g:4, n:5, e:0.42}), {fest:1, r:1}],
+    [1, "Jedes Kind nennt **zwei** Lieblingsfilme. Warum passt ein Kreisdiagramm für die Anteile der Kinder nicht?", ["Zusammen sind es mehr als 100 %.", "Es zeigt nur absolute Zahlen.", "Es braucht genau vier Felder.", "Alle Felder wären gleich groß."], "Jedes Kind zählt zweimal, zusammen sind es 200 %. Ein Kreis zeigt aber nur ein Ganzes."],
+    [1, "Die Achse eines Säulendiagramms beginnt bei 90. Rot zeigt 100, Blau zeigt 110. Was stimmt?", ["Blau sieht nur doppelt so groß aus.", "Blau ist doppelt so groß wie Rot.", "Beide Säulen sind gleich hoch.", "Blau ist um 20 größer als Rot."], "Über der 90 ist die blaue Säule doppelt so hoch. Der Unterschied ist aber nur 10."],
+    [2, "Wie groß ist der Mittelwert von 6, 8 und 13?", ["9", "8", "27", "13,5"], "$27 : 3 = 9$. Die 8 in der Mitte ist der Median."],
+    [2, "Der Mittelwert von 6 Zahlen ist 5. Wie groß ist ihre Summe?", ["30", "11", "5", "Das kann man nicht wissen."], "Summe geteilt durch 6 ist 5, also ist die Summe $6 · 5 = 30$."],
+    [2, "Drei Kinder haben im Durchschnitt 8 €. Was stimmt sicher?", ["Zusammen haben sie 24 €.", "Jedes Kind hat 8 €.", "Mindestens ein Kind hat genau 8 €.", "Zwei Kinder haben weniger als 8 €."], "Zum Beispiel haben sie 2 €, 9 € und 13 €. Der Mittelwert muss nicht vorkommen."],
+    [2, "Zu den Zahlen 4, 4, 4 und 4 kommt die 9 dazu. Wie groß ist der neue Mittelwert?", ["5", "4", "6,5", "9"], "$16 + 9 = 25$ und $25 : 5 = 5$. 6,5 ist nur die Mitte zwischen 4 und 9."],
+    [2, "Drei Sprünge sind 2,3 m, 2,5 m und 3,0 m weit. Wie groß ist der Mittelwert?", ["2,6 m", "2,5 m", "2,7 m", "7,8 m"], "$7,8 : 3 = 2,6$. 2,5 m ist der Median."],
+    [2, "Alle Werte einer Liste liegen zwischen 10 und 20. Welcher Mittelwert ist **unmöglich**?", ["21", "10,5", "15", "19"], "Der Mittelwert kann nicht größer sein als der größte Wert."],
+    [3, "Wie groß ist der Median von 9, 6, 2, 4 und 7?", ["6", "2", "7", "5,6"], "Zuerst ordnen: 2, 4, 6, 7, 9. In der Mitte steht die 6."],
+    [3, "Wie groß ist der Median von 2, 5, 9 und 14?", ["7", "5", "9", "7,5"], "In der Mitte stehen 5 und 9. Genau dazwischen liegt die 7. Der Mittelwert ist 7,5."],
+    [3, "An vier Tagen sind es 4 °C, 11 °C, 7 °C und 15 °C. Wie groß ist die Spannweite?", ["11 °C", "15 °C", "19 °C", "9 °C"], "Größter minus kleinster Wert: $15 - 4 = 11$"],
+    [3, "In der Liste 2, 4, 5, 8, 10 wird aus der 10 eine 100. Was bleibt gleich?", ["der Median", "der Mittelwert", "die Spannweite", "der größte Wert"], "In der Mitte steht weiter die 5. Alle anderen Werte werden größer."],
+    [3, "25 Kinder geben ihre Schuhgröße an. Der Median ist 38. Was stimmt sicher?", ["Mindestens 13 Kinder haben 38 oder kleiner.", "Die meisten Kinder haben genau Größe 38.", "Genau 12 Kinder haben eine Größe unter 38.", "Alle Größen zusammen ergeben $25 · 38$."], "Der 13. Wert der geordneten Liste ist 38. Die 12 davor sind höchstens 38, es können auch mehrere 38 sein."],
+    [3, "Der kleinste Wert ist 12, die Spannweite ist 9. Wie groß ist der größte Wert?", ["21", "3", "9", "10,5"], "$12 + 9 = 21$"],
+    [4, "Auf zehn Karten stehen die Zahlen 1 bis 10. Du ziehst blind eine Karte. Wie groß ist die Wahrscheinlichkeit für eine Zahl **größer als 7**?", ["$~{3|10}$", "$~{4|10}$", "$~{7|10}$", "$~{1|10}$"], "Das sind 8, 9 und 10. Die 7 gehört nicht dazu."],
+    [4, "Eine faire Münze zeigt fünfmal nacheinander Kopf. Wie groß ist die Wahrscheinlichkeit für Zahl beim nächsten Wurf?", ["genau $~{1|2}$", "größer als $~{1|2}$", "kleiner als $~{1|2}$", "genau 1"], "Die Münze hat kein Gedächtnis. Beide Seiten bleiben gleich wahrscheinlich."],
+    [4, "Du würfelst mit einem normalen Würfel. Was passiert **sicher**?", ["In einem Wurf kommt eine Zahl unter 7.", "In einem Wurf kommt eine Zahl unter 6.", "In sechs Würfen kommt eine 6.", "In zwei Würfen kommt nie zweimal die 1."], "1 bis 6 sind alle kleiner als 7. Eine 6 kann auch in sechs Würfen ausbleiben."],
+    [4, "Wie groß ist beim Glücksrad die Wahrscheinlichkeit für B?", ["$~{1|4}$", "$~{1|3}$", "$~{1|2}$", "$~{2|3}$"], "B ist ein Viertel des Rads. Die drei Felder sind nicht gleich groß, deshalb ist $~{1|3}$ falsch.",
+      ma6dKreise([{f:[["A", 180], ["B", 90, 1], ["C", 90]]}], 1.42)],
+    [4, "Du gewinnst, wenn du blind eine rote Kugel ziehst. Welchen Beutel nimmst du?", ["2 rote, 3 blaue", "3 rote, 7 blaue", "4 rote, 8 blaue", "5 rote, 15 blaue"], "Die Anteile für Rot sind 40 %, 30 %, ein Drittel und 25 %. Es zählt der Anteil, nicht die Anzahl."],
+    [4, "Du würfelst 600-mal. Was kannst du für die Zahl 4 erwarten?", ["etwa 100-mal", "genau 100-mal", "etwa 150-mal", "etwa 60-mal"], "Jede Zahl hat die Wahrscheinlichkeit $~{1|6}$, und $600 : 6 = 100$. Kleine Abweichungen sind normal."],
+    [4, "Eine Reißzwecke landet bei 1000 Würfen 620-mal mit der Spitze nach oben. Wie groß ist die Wahrscheinlichkeit dafür ungefähr?", ["62 %", "50 %", "38 %", "6,2 %"], "Bei vielen Würfen ist die relative Häufigkeit ein guter Schätzwert: $~{620|1000} = ~{62|100}$"]
+  ])
+});
+/* ENDE PAKET ma6_daten */
 
 /* == ENDE QUIZ-PAKETE == */
 
