@@ -56,6 +56,17 @@ als nötiger Schritt einer Aufgabe, etwa bei der Halbwertszeit. Allgemeine
 Wörter (Abstand, Stichprobe, Varianz) bleiben ohne Marke. Begriffe der
 Buchstabenrunde, die schon in der Mittelstufe vorkommen, ebenfalls.
 
+**Handregel (Tim, 26.12.2026).** Durchgehend die linke Hand mit Bewegungsrichtung der
+Elektronen: Feld um Leiter und Spule (linke Faust), Kraft auf den Leiter, Lorentzkraft,
+Induktion. Positive Ladung: ebenfalls linke Hand, Daumen entgegen der Bewegung. In Bildern
+stehen Punkt, Kreuz und Pfeile für die Elektronen („e⁻“). „Technische Stromrichtung“ nur
+als eigener Begriff, nicht für Handregeln.
+
+**Winkel mit drei Punkten (Tim, 26.12.2026).** Gelesen wird gegen den Uhrzeigersinn: Winkel
+ABC hat den Scheitel B und geht von BA gegen den Uhrzeigersinn nach BC. CBA ist also der
+Rest zu 360°. In einem Vieleck, das gegen den Uhrzeigersinn beschriftet ist, heißt der
+Innenwinkel bei C damit DCB, nicht BCD.
+
 **Bingo-Aufgabensatz.** Objekt mit `stufe`, `titel`, `unter`, `pool`, `aufgaben`
 und **hinten** an `B_SAETZE` anhängen. `pool` braucht **genau 16** Ergebnisse,
 `aufgaben` **genau zwei** je Poolzahl (`{e:Poolschlüssel, q:Term als HTML, s:Rechenweg}`).
