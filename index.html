@@ -49137,6 +49137,51 @@ klPaket({ k:"maekurve", fach:"Mathematik", stufe:"E", titel:"Kurvendiskussion",
 });
 /* ENDE PAKET mae_kurve_klein */
 
+/* PAKET SPIELE mae_vektoren_klein */
+klPaket({ k:"maevektoren", fach:"Mathematik", stufe:"E", titel:"Vektoren und Geraden",
+  fehler:{ unter:"Punkte, Betrag, Mittelpunkt, Punktprobe, Lage zweier Geraden und Bewegungen", a:[
+    ["Bestimmen Sie den Abstand der Punkte $A$ und $B$.", "$A(1|5|-2)$ und $B(5|1|5)$", ["$>{AB} = #{4|-4|7}$", "$|>{AB}| = √{4^{2} + (-4)^{2} + 7^{2}}$", "$√{16 + 16 + 49} = 4 + 4 + 7 = 15$", "Der Abstand ist 15."], 3, "Wurzel aus jedem Summanden einzeln gezogen", "$√{16 + 16 + 49} = √{81} = 9$",
+      "Erst die Summe bilden, dann die Wurzel ziehen. Der Abstand ist 9."],
+    ["Bestimmen Sie $D$ so, dass $ABCD$ ein Parallelogramm ist.", "$A(2|1|3)$, $B(5|1|4)$, $C(6|4|7)$", ["Im Parallelogramm $ABCD$ gilt $>{AB} = >{CD}$.", "$>{AB} = #{3|0|1}$", "Von $C$ aus: $D(6 + 3|4 + 0|7 + 1)$", "Also ist $D(9|4|8)$."], 1, "Umlaufsinn nicht beachtet", "Im Parallelogramm $ABCD$ gilt $>{AB} = >{DC}$.",
+      "$D$ liegt neben $A$, der Weg von $D$ nach $C$ ist $>{AB}$. Also $D(6 - 3|4 - 0|7 - 1) = D(3|4|6)$."],
+    ["Untersuchen Sie die Lage der Geraden $g$ und $h$.", "$g: >{x} = #{1|0|2} + t·#{2|-4|6}$ und $h: >{x} = #{0|2|-1} + s·#{-1|2|-3}$", ["$#{2|-4|6} = -2·#{-1|2|-3}$, Richtungen parallel", "Also haben $g$ und $h$ keinen gemeinsamen Punkt.", "Die Geraden sind echt parallel."], 2, "Punktprobe ausgelassen", "Punktprobe: $(0|2|-1)$ liegt für $t = -0,5$ auf $g$.",
+      "Bei parallelen Richtungen gibt es zwei Fälle: echt parallel oder identisch. Hier sind die Geraden identisch."],
+    ["Bestimmen Sie den Mittelpunkt $M$ der Strecke $!{AB}$.", "$A(2|-1|5)$ und $B(6|3|1)$", ["$>{AB} = #{4|4|-4}$", "$~{1|2}·>{AB} = #{2|2|-2}$", "Also ist $M(2|2|-2)$.", "$M$ liegt unter der $x_{1}x_{2}$-Ebene."], 3, "Halben Vektor für den Punkt gehalten", "Von $A$ aus: $M(2 + 2|-1 + 2|5 - 2) = M(4|1|3)$",
+      "$~{1|2}·>{AB}$ ist nur der Weg von $A$ nach $M$. Man muss ihn in $A$ beginnen."],
+    ["Untersuchen Sie die Lage der Geraden $g$ und $h$.", "$g: >{x} = #{1|0|2} + t·#{1|2|1}$ und $h: >{x} = #{5|5|2} + s·#{-1|1|3}$", ["Die Richtungsvektoren sind nicht parallel.", "Gemeinsamer Punkt: $1 + t = 5 - t$ und $2t = 5 + t$", "1. Gleichung: $t = 2$, 2. Gleichung: $t = 5$", "Kein gemeinsamer Punkt, also windschief."], 2, "Für beide Geraden denselben Parameter benutzt", "Gemeinsamer Punkt: $1 + t = 5 - s$ und $2t = 5 + s$",
+      "Lösung: $t = 3$, $s = 1$. Die 3. Zeile passt: $2 + 3 = 2 + 3·1$. Die Geraden schneiden sich in $(4|6|5)$."],
+    ["Prüfen Sie, ob $P(5|0|7)$ auf $g$ liegt.", "$g: >{x} = #{1|2|3} + t·#{2|-1|1}$", ["1. Zeile: $1 + 2t = 5$, also $t = 2$", "2. Zeile: $2 - 2 = 0$ ✓", "Zwei Zeilen passen, das genügt im Raum.", "$P$ liegt auf $g$."], 3, "Dritte Zeile nicht geprüft", "3. Zeile: $3 + 2 = 5$, aber $5 ≠ 7$",
+      "Alle drei Zeilen müssen für dasselbe $t$ stimmen. $P$ liegt nicht auf $g$, wohl aber $(5|0|5)$."],
+    ["Eine Drohne fliegt gleichmäßig und geradlinig in 5 s von $A$ nach $B$. Wo ist sie nach 2 s? (Angaben in m)", "$A(10|20|15)$ und $B(40|30|25)$", ["$>{AB} = #{30|10|10}$", "Ort nach $t$ Sekunden: $>{x} = #{10|20|15} + t·#{30|10|10}$", "$t = 2$ einsetzen: $10 + 60$, $20 + 20$, $15 + 20$", "Nach 2 s ist sie in $(70|40|35)$."], 2, "Weg von 5 s für den Weg in 1 s gehalten", "Ort nach $t$ Sekunden: $>{x} = #{10|20|15} + t·#{6|2|2}$",
+      "In 1 s schafft sie ein Fünftel von $>{AB}$. Nach 2 s ist sie in $(22|24|19)$, also noch vor $B$."],
+    ["Untersuchen Sie, ob das Dreieck $ABC$ rechtwinklig ist und wo der rechte Winkel liegt.", "$A(2|1|1)$, $B(4|3|2)$, $C(5|1|4)$", ["$|>{AB}|^{2} = 9$, $|>{BC}|^{2} = 9$, $|>{AC}|^{2} = 18$", "$9 + 9 = 18$, das Dreieck ist rechtwinklig.", "Die längste Seite ist $!{AC}$.", "Der rechte Winkel liegt an dieser Seite, bei $A$."], 4, "Rechter Winkel an der falschen Ecke", "Der rechte Winkel liegt dieser Seite gegenüber, bei $B$.",
+      "Die längste Seite ist die Hypotenuse. Sie liegt dem rechten Winkel gegenüber."]
+  ] },
+  kreuz:{ unter:"Wichtige Wörter rund um Punkte, Vektoren und Geraden im Raum", a:[
+    "Ortsvektor # $#{3|1|4}$ ist der … des Punktes $P(3|1|4)$.",
+    "Gegenvektor # $#{-2|5|-1}$ ist zu $#{2|-5|1}$ der …",
+    "Stützvektor # In $>{x} = #{1|2|3} + t·#{0|1|4}$ ist $#{1|2|3}$ der …",
+    "Richtungsvektor # In $>{x} = #{5|0|2} + r·#{3|1|1}$ ist $#{3|1|1}$ der …",
+    "Parameter # In $>{x} = #{4|0|1} + s·#{2|7|1}$ ist $s$ der …",
+    "Betrag # $√{4 + 1 + 4} = 3$ ist der … des Vektors $#{2|1|2}$.",
+    "Ursprung # So heißt der Punkt $O(0|0|0)$.",
+    "Koordinaten # 4, 0 und 7 geben an, wo der Punkt $A(4|0|7)$ liegt. Es sind seine drei …",
+    "Punktprobe # Man setzt $P$ in die Gleichung von $g$ ein und testet, ob $P$ auf $g$ liegt.",
+    "windschief # Eine Straße führt nach Osten, hoch darüber fliegt ein Flugzeug nach Norden: Lage?",
+    "identisch # Haben zwei Geraden unendlich viele gemeinsame Punkte, so sind sie …",
+    "parallel # Zwei Bahnschienen verlaufen auf gerader Strecke zueinander …",
+    "Schnittpunkt # $g$ und $h$ haben nur $(3|1|5)$ gemeinsam. Das ist ihr …",
+    "Schrägbild # Zeichnung auf Papier, die einen Körper dreidimensional wirken lässt",
+    "Parallelogramm # Gilt $>{AB} = >{DC}$, so ist das Viereck $ABCD$ ein …",
+    "Mittelpunkt # $M(3|0|2)$ teilt die Strecke von $(1|0|1)$ bis $(5|0|3)$ in zwei Hälften: der …",
+    "Pythagoras # Mit der Umkehrung seines Satzes weist man im Dreieck einen rechten Winkel nach.",
+    "Vielfaches # $#{4|2|6}$ ist ein … von $#{2|1|3}$.",
+    "Abstand # Die Länge von $>{AB}$ ist der … der Punkte $A$ und $B$.",
+    "Raum # $P(1|2)$ liegt in der Ebene, $Q(1|2|3)$ liegt im …"
+  ] }
+});
+/* ENDE PAKET mae_vektoren_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
