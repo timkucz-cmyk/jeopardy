@@ -137,5 +137,5 @@ nicht mehr in die Listen-Literale davor, sonst verschieben sich die gespeicherte
 [Lösungsschritte], Bild]` (100 bis 500 Punkte der Reihe nach), `jQ(fragen)` Quizfragen aus
 `[Bereich, Frage, [richtige Antwort, falsche …], Erklärung, Bild, {fest:1, r:n}]`. Formeln
 stehen in `$…$`: `^{}` hoch, `_{}` tief, `~{z|n}` Bruch, `√{}` Wurzel, `>{n}` Vektorpfeil,
-`#{1|2|3}` Spaltenvektor, `!{AB}` Strecke, `[km/h]` aufrecht. `**Wort**` wird fett.
+`#{1|2|3}` Spaltenvektor, `!{AB}` Strecke, `[km/h]` aufrecht, `[0;4]` (mit Strichpunkt) Intervall. `**Wort**` wird fett.
 Der Offline-Code des Live-Quiz fasst 128 Sätze (7 Bit).
