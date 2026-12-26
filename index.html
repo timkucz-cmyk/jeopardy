@@ -48712,6 +48712,53 @@ klPaket({ k:"ma10expo", fach:"Mathematik", stufe:"10", titel:"Exponentialfunktio
 });
 /* ENDE PAKET ma10_expo_klein */
 
+/* PAKET SPIELE ma10_aehnlich_klein */
+klPaket({ k:"ma10aehnlich", fach:"Mathematik", stufe:"10", titel:"Ähnlichkeit und Strahlensätze",
+  fehler:{ unter:"Strecken, ähnliche Dreiecke, Strahlensätze, Flächen, Karte und Höhen", a:[
+    ["Die betonten Strecken sind parallel. Berechne die Länge $x$.", "", ["$x$ und 2 cm gehören zu den Parallelen: 2. Strahlensatz", "$~{x|2} = ~{10|5}$ (Längen in cm)", "$x = 2·2 = 4$", "$x$ ist 4 cm lang."], 2, "Teilstrecke statt ganzer Strecke genommen", "$~{x|2} = ~{15|5}$ (Längen in cm)",
+      "Beim 2. Strahlensatz zählt die ganze Strecke ab dem Scheitel: 5 cm + 10 cm = 15 cm. Also ist $x = 2·3 = 6$, das sind 6 cm.",
+      aeDia({b:9, h:3.9, s:44, li:[[0.3, 0.4, 9, 0.4], [0.3, 0.4, 8.5, 3.91]], ak:[[3.05, 0.4, 2.8, 1.47], [8.55, 0.4, 7.8, 3.61]], pk:[[0.3, 0.4]], t:[[1.6, 0, "5 cm"], [5.8, 0, "10 cm"], [3.55, 1, "2 cm"], [8.5, 2.2, "x"]]})],
+    ["Ein Foto ist 10 cm breit und 15 cm lang. Es wird mit $k = 3$ vergrößert. Wie groß ist die neue Fläche?", "", ["Fläche des Fotos: $10·15 = 150$, also 150 cm²", "Alle Seiten werden 3-mal so lang.", "Damit wird auch die Fläche 3-mal so groß.", "Neue Fläche: $150·3 = 450$, also 450 cm²"], 3, "Fläche mit $k$ statt mit $k^{2}$ gestreckt", "Damit wird die Fläche $3^{2} = 9$-mal so groß.",
+      "Länge und Breite wachsen beide auf das 3-Fache. Probe: $30·45 = 1350$ und $150·9 = 1350$, also 1350 cm²"],
+    ["Ein Weg ist auf einer Karte im Maßstab 1 : 50\u202f000 genau 7 cm lang. Wie lang ist er wirklich?", "", ["1 cm auf der Karte sind in Wirklichkeit 50\u202f000 cm.", "50\u202f000 cm sind 5000 m.", "$7·5000 = 35\u202f000$, also 35\u202f000 m", "Der Weg ist 35 km lang."], 2, "Zentimeter falsch in Meter umgerechnet", "50\u202f000 cm sind 500 m.",
+      "1 m hat 100 cm, also durch 100 teilen. Richtig sind $7·500 = 3500$ m, also 3,5 km."],
+    ["Dreieck 1 hat die Winkel 50° und 60°, Dreieck 2 die Winkel 60° und 70°. Sind die Dreiecke ähnlich?", "", ["Dreieck 1: $180° - 50° - 60° = 70°$", "Dreieck 2: $180° - 60° - 70° = 50°$", "Beide haben die Winkel 50°, 60° und 70°.", "Die Seitenlängen fehlen, also kann man es nicht entscheiden."], 4, "Ähnlichkeitssatz über die Winkel nicht genutzt", "Alle Winkel stimmen überein, also sind sie ähnlich.",
+      "Schon zwei gleiche Winkel genügen. Dann stehen auch die entsprechenden Seiten im gleichen Verhältnis."],
+    ["Strecke den Punkt $P$ von $S$ aus mit $k = -2$.", "$S(3|1)$ und $P(5|4)$", ["Von $S$ zu $P$: 2 nach rechts und 3 nach oben", "Mal $-2$: 4 nach links und 6 nach unten", "Ich gehe von $P$ aus: $5 - 4 = 1$ und $4 - 6 = -2$", "Bildpunkt: $P′(1|-2)$"], 3, "Vom Punkt statt vom Streckzentrum aus gegangen", "Ich gehe von $S$ aus: $3 - 4 = -1$ und $1 - 6 = -5$",
+      "Alle Abstände werden vom Streckzentrum aus gemessen. Richtig ist $P′(-1|-5)$."],
+    ["Ein Pfosten ist 1,5 m hoch und wirft 2 m Schatten. Zur gleichen Zeit ist der Schatten eines Hauses 12 m lang. Wie hoch ist das Haus?", "", ["Pfosten: Höhe 1,5 m, Schatten 2 m", "Der Schatten ist immer 0,5 m länger als die Höhe.", "$12 - 0,5 = 11,5$", "Das Haus ist 11,5 m hoch."], 2, "Gleicher Unterschied statt gleiches Verhältnis", "Das Verhältnis ist immer gleich: $h : 12 = 1,5 : 2$",
+      "In ähnlichen Dreiecken sind die Verhältnisse gleich, nicht die Unterschiede. $h = 12·0,75 = 9$, also 9 m."],
+    ["Ein Dreieck wird zentrisch gestreckt. Die Seite 6 cm wird im Bild 9 cm lang, die Seite $x$ wird 12 cm lang. Berechne $x$.", "", ["Streckfaktor vom Dreieck zum Bild: $k = 6 : 9 = ~{2|3}$", "$x·k = 12$, also $x = 12 : k$", "$x = 12 : ~{2|3} = 18$", "$x$ ist 18 cm lang."], 1, "Streckfaktor umgekehrt gebildet", "Streckfaktor vom Dreieck zum Bild: $k = 9 : 6 = 1,5$",
+      "Bildstrecke durch Originalstrecke. Das Bild ist größer, also muss $x$ kürzer als 12 cm sein: $x = 12 : 1,5 = 8$, also 8 cm."],
+    ["Der Baum $S$ steht am anderen Ufer. Die betonten Strecken sind parallel. Berechne die Breite $x$ des Flusses.", "", ["Strecken ab $S$ (in m): $x$ und $x + 12$", "$~{x|x + 12} = ~{15|20}$", "$20x = 15x + 12$", "$5x = 12$, also $x = 2,4$", "Der Fluss ist 2,4 m breit."], 3, "Klammer beim Multiplizieren vergessen", "$20x = 15·(x + 12) = 15x + 180$",
+      "Die 15 multipliziert auch die 12. $5x = 180$, also $x = 36$ und der Fluss ist 36 m breit. Probe: $36 : 48 = 0,75 = 15 : 20$ ✓",
+      ma10sMeter({b:9.4, h:4, s:42, fl:[[[0.4, 0.2], [6.4, 0.2], [6.4, 4], [0.4, 4]]], li:[[0.4, 0.5, 8.4, 0.5], [0.4, 0.5, 8.4, 3.83]], ak:[[6.4, 0.5, 6.4, 3], [8.4, 0.5, 8.4, 3.83]], pk:[[0.4, 0.5]], t:[[0, 0.5, "S"], [3.4, 0.05, "x"], [7.4, 0.05, "12 m"], [5.75, 1.6, "15 m"], [9.05, 2, "20 m"], [2.2, 3.2, "Fluss"]]})]
+  ] },
+  kreuz:{ unter:"Wichtige Wörter rund um Ähnlichkeit und Strahlensätze", a:[
+    "Streckzentrum # Bei $k = 3$ wird jeder Abstand zu diesem festen Punkt dreimal so groß.",
+    "Streckfaktor # Aus 4 cm werden 10 cm, aus 6 cm werden 15 cm: 2,5 ist der …",
+    "Maßstab # 1 : 500 auf einem Bauplan ist der …",
+    "Strahlensatz # $!{A′B′} : !{AB} = !{SA′} : !{SA}$ liefert in der Figur mit Scheitel $S$ der zweite …",
+    "parallel # $!{SA′} : !{SA} = !{SB′} : !{SB}$: Dann liegen $AB$ und $A′B′$ zueinander …",
+    "kongruent # Mathematisches Fachwort für deckungsgleich",
+    "ähnlich # Dreiecke mit den Seiten 3, 4, 6 und 6, 8, 12 sind zueinander …",
+    "Verhältnis # 6 cm zu 4 cm, gekürzt 3 zu 2: So ein Vergleich durch Teilen heißt …",
+    "Winkel # Er hat einen Scheitel und zwei Schenkel und bleibt beim Strecken gleich groß.",
+    "Schatten # Ihn misst man bei Sonne am Boden, um die Höhe eines Turms zu berechnen.",
+    "Bildpunkt # $P′$ ist zu $P$ der …",
+    "Quadrat # Ein Bild in cm² wächst nicht mit $k$, sondern mit $k·k$. Das ist das … von $k$.",
+    "Volumen # Bei $k = 2$ wird es achtmal so groß. Man gibt es in cm³ an.",
+    "Umfang # Bei $k = 5$ wird er fünfmal so groß: Summe aller Seitenlängen",
+    "Flächeninhalt # Bei $k = 3$ wird er neunmal so groß.",
+    "Geodreieck # Zeichengerät mit Gradskala: Damit kann man eine Baumspitze unter 45° anpeilen.",
+    "Kopierer # Gerät, das mit der Einstellung 141 % aus einem A4-Blatt ein A3-Blatt macht",
+    "Daumen # Dicker Finger: Peilt man mit gestrecktem Arm über ihn, scheint er zu springen.",
+    "negativ # Das Bild liegt auf der anderen Seite von $S$ und steht auf dem Kopf: Dann ist $k$ …",
+    "halbieren # Mit $k = 0,5$ strecken heißt: alle Längen …"
+  ] }
+});
+/* ENDE PAKET ma10_aehnlich_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
