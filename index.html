@@ -14126,6 +14126,136 @@ KATALOGE.push({ id:"maq2_geometrie",
 ]});
 /* ENDE PAKET maq2_geometrie */
 
+/* PAKET JEOPARDY maq2_stochastik */
+/* Glockenkurven, Achse beginnt bei xmin: k = [[μ,σ,gestrichelt]], fl = [[Kurve,von,bis]], li = senkrechte Linien [x,y], pk = Punkte [x,Kurve], tx = [x,y,Text], h = Bildhöhe */
+function maq2sGl(o){
+  var W = 480, H = o.h || 280, L = 56, R = 28, T = 34, B = 44, y0 = H - B, i, s, v;
+  function X(x){ return +(L + (x - o.xmin)*(W - L - R)/(o.xmax - o.xmin)).toFixed(1); }
+  function Y(y){ return +(y0 - y*(y0 - T)/o.ymax).toFixed(1); }
+  function de(n){ return String(+n.toFixed(2)).replace(".", ",").replace("-", "−"); }
+  function f(k, x){ var z = (x - k[0])/k[1]; return Math.exp(-z*z/2)/(k[1]*Math.sqrt(2*Math.PI)); }
+  function zug(k, a, b){ var p = [], j, x; for(j = 0; j <= 200; j++){ x = a + (b - a)*j/200; p.push(X(x) + "," + Y(f(k, x))); } return p.join(" "); }
+  s = '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:18px">';
+  for(i = 1; i*o.gy <= o.ymax + 1e-9; i++){
+    v = Y(i*o.gy);
+    s += '<path d="M' + L + ' ' + v + 'H' + (W - R) + '" style="stroke:var(--line-2); stroke-width:1; fill:none"/>' +
+      '<text x="' + (L - 8) + '" y="' + (v + 6) + '" text-anchor="end" style="fill:var(--fg-2)">' + de(i*o.gy) + '</text>';
+  }
+  (o.fl || []).forEach(function(a){
+    s += '<polygon points="' + X(a[1]) + ',' + y0 + ' ' + zug(o.k[a[0]], a[1], a[2]) + ' ' + X(a[2]) + ',' + y0 + '" style="fill:var(--mathe); fill-opacity:.28; stroke:none"/>';
+  });
+  (o.li || []).forEach(function(a){
+    s += '<path d="M' + X(a[0]) + ' ' + y0 + 'V' + Y(a[1]) + '" style="stroke:var(--fg-2); stroke-width:2; stroke-dasharray:6 5; fill:none"/>';
+  });
+  for(i = 0; o.xmin + i*o.gx <= o.xmax + 1e-9; i++){
+    v = X(o.xmin + i*o.gx);
+    s += '<path d="M' + v + ' ' + (y0 - 4) + 'V' + (y0 + 5) + '" style="stroke:var(--fg-3); stroke-width:1.6"/>' +
+      '<text x="' + v + '" y="' + (y0 + 24) + '" text-anchor="middle" style="fill:var(--fg-2)">' + de(o.xmin + i*o.gx) + '</text>';
+  }
+  s += '<path d="M' + L + ' ' + y0 + 'H' + (W - 8) + 'M' + (W - 16) + ' ' + (y0 - 5) + 'L' + (W - 8) + ' ' + y0 + 'L' + (W - 16) + ' ' + (y0 + 5) +
+    'M' + L + ' ' + y0 + 'V8M' + (L - 5) + ' 16L' + L + ' 8L' + (L + 5) + ' 16" style="stroke:var(--fg-3); stroke-width:1.6; fill:none"/>';
+  o.k.forEach(function(k){
+    s += '<polyline points="' + zug(k, o.xmin, o.xmax) + '" style="fill:none; stroke:var(--fg-1); stroke-width:3' + (k[2] ? '; stroke-dasharray:9 5' : '') + '"/>';
+  });
+  (o.pk || []).forEach(function(a){ s += '<circle cx="' + X(a[0]) + '" cy="' + Y(f(o.k[a[1]], a[0])) + '" r="5.5" style="fill:var(--mathe)"/>'; });
+  s += '<g style="fill:var(--fg-1); font-weight:600">';
+  (o.tx || []).forEach(function(a){ s += '<text x="' + X(a[0]) + '" y="' + Y(a[1]) + '" text-anchor="middle">' + a[2] + '</text>'; });
+  return s + '<text x="' + (W - 10) + '" y="' + (y0 - 10) + '" text-anchor="end" style="font-style:italic">x</text>' +
+    '<text x="' + (L + 12) + '" y="20"><tspan style="font-style:italic">φ</tspan>(<tspan style="font-style:italic">x</tspan>)</text></g></svg></div>';
+}
+/* Konfidenzintervalle um h fuer Umfang n, waagerecht untereinander: z = [[h,n,Name]], p = wahrer Anteil (gestrichelt) */
+function maq2sKi(z, xmin, xmax, ab, p){
+  var W = 480, L = 36, R = 24, T = p ? 28 : 12, y0 = T + z.length*ab + 4, H = y0 + 34, i, s;
+  function X(x){ return +(L + (x - xmin)*(W - L - R)/(xmax - xmin)).toFixed(1); }
+  s = '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:18px">';
+  for(i = 0; xmin + i*0.1 <= xmax + 1e-9; i++){
+    s += '<path d="M' + X(xmin + i*0.1) + ' ' + T + 'V' + (y0 + 5) + '" style="stroke:var(--line-2); stroke-width:1"/>' +
+      '<text x="' + X(xmin + i*0.1) + '" y="' + (y0 + 24) + '" text-anchor="middle" style="fill:var(--fg-2)">' + String(+(xmin + i*0.1).toFixed(1)).replace(".", ",") + '</text>';
+  }
+  s += '<path d="M' + L + ' ' + y0 + 'H' + (W - 8) + '" style="stroke:var(--fg-3); stroke-width:1.6"/>';
+  if(p) s += '<path d="M' + X(p) + ' ' + T + 'V' + y0 + '" style="stroke:var(--mathe); stroke-width:2.5; stroke-dasharray:7 5"/>' +
+    '<text x="' + X(p) + '" y="20" text-anchor="middle" style="fill:var(--mathe); font-weight:600; font-style:italic">p</text>';
+  z.forEach(function(a, j){
+    var y = T + (j + 0.5)*ab, d = 2*Math.sqrt(a[0]*(1 - a[0])/a[1]);
+    s += '<path d="M' + X(a[0] - d) + ' ' + y + 'H' + X(a[0] + d) + '" style="stroke:var(--fg-1); stroke-width:3"/>' +
+      '<circle cx="' + X(a[0]) + '" cy="' + y + '" r="3.6" style="fill:var(--fg-1)"/>';
+    if(a[2]) s += '<text x="8" y="' + (y + 6) + '" style="fill:var(--fg-1); font-weight:600">' + a[2] + '</text>';
+  });
+  return s + '</svg></div>';
+}
+KATALOGE.push({ id:"maq2_stochastik",
+  titel:"Mathematik — Normalverteilung, Schätzen, Testen", fach:"Mathematik", stufe:"Q2", inhalt:"Normalverteilung, Schätzen, Testen",
+  unter:"Q2, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner sinnvoll", bezug:"Fachanforderungen Q2",
+  kategorien:[
+  jK("Sigma-Regeln", [
+    ["I", "Berechne", "K6, K2", 2, "Sigma-Regeln", "$X$ ist binomialverteilt mit $n = 225$ und $p = 0,2$.<br><br>**Berechnen** Sie das Intervall $[μ - 3σ;μ + 3σ]$ und **deuten** Sie es.",
+      ["$μ = 225·0,2 = 45$ und $σ = √{225·0,2·0,8} = √{36} = 6$", "$[45 - 18;45 + 18] = [27;63]$", "Fast alle Werte von $X$ (etwa 99,7 %) liegen in diesem Intervall."]],
+    ["I–II", "Bestimme", "K6, K5", 2, "Sigma-Regeln", "$X$ ist binomialverteilt mit $μ = 800$ und $σ = 20$.<br><br>**Bestimmen** Sie mit den Sigma-Regeln Näherungswerte.<br>a) $P(760 ≤ X ≤ 840)$<br>b) $P(X > 820)$",
+      ["a) $760 = μ - 2σ$ und $840 = μ + 2σ$: etwa 95 %", "b) $820 = μ + σ$. Etwa 68 % liegen höchstens $σ$ von $μ$ entfernt, etwa 32 % weiter weg.", "Wegen der Symmetrie liegt davon die Hälfte rechts: etwa 16 %"]],
+    ["II", "Prüfe", "K1, K6", 3, "Sigma-Regeln, Voraussetzung", "$X$ ist binomialverteilt mit $n = 10$ und $p = 0,1$. Lea sagt: „Nach der Sigma-Regel weicht $X$ mit etwa 68 % höchstens um $σ$ von $μ$ ab.“<br><br>**Prüfen** Sie das durch eine Rechnung und **erklären** Sie das Ergebnis.",
+      ["$μ = 1$ und $σ = √{0,9} ≈ 0,95$, also $[μ - σ;μ + σ] ≈ [0,05;1,95]$", "Darin liegt nur der Wert 1: $P(X = 1) = 10·0,1·0,9^{9} ≈ 0,387$", "Etwa 39 % statt 68 %: Leas Aussage ist **falsch**.", "Die Regel setzt $σ > 3$ voraus. Hier hat die Verteilung nur wenige, breite Säulen und ist schief."]],
+    ["II–III", "Bestimme", "K4, K3", 4, "Sigma-Regeln anwenden", "Eine Mensa erwartet 1600 Gäste. Jeder Gast wählt unabhängig mit der Wahrscheinlichkeit 0,2 das vegane Gericht.<br><br>**Bestimmen** Sie mit einer Sigma-Regel, wie viele vegane Portionen mit etwa 97,5 % Wahrscheinlichkeit ausreichen.",
+      ["$μ = 1600·0,2 = 320$ und $σ = √{1600·0,2·0,8} = √{256} = 16$", "Außerhalb von $[μ - 2σ;μ + 2σ]$ liegen etwa 5 %, davon etwa 2,5 % oberhalb.", "Nur zu viele Bestellungen sind ein Problem: $P(X ≤ μ + 2σ) ≈ 97,5 %$", "$320 + 2·16 = 352$, also **352 Portionen**"]],
+    ["III", "Beurteile", "K1, K4", 5, "Streuung und Umfang", "In Kreis A werden im Monat 100 Kinder geboren, in Kreis B 400. Modell: Jungen und Mädchen sind gleich wahrscheinlich, alle Geburten unabhängig. Ina sagt: „Monate mit mehr als 55 % Jungen sind in beiden Kreisen etwa gleich häufig.“<br><br>**Beurteilen** Sie die Aussage mit den Sigma-Regeln.",
+      ["A: $μ = 50$, $σ = 5$. Mehr als 55 Jungen heißt mehr als $μ + σ$: etwa 16 %", "B: $μ = 200$, $σ = 10$. Mehr als 220 Jungen heißt mehr als $μ + 2σ$: etwa 2,5 %", "Die Aussage ist **falsch**: In Kreis A sind solche Monate deutlich häufiger.", "Grund: $σ$ wächst nur mit $√{n}$. Anteile schwanken in großen Stichproben weniger."]]
+  ]),
+  jK("Glocke und z-Wert (eA)", [
+    ["I", "Gib an", "K5", 1, "Normalverteilung, Parameter", "Gezeigt ist die Dichtefunktion $φ$ einer Normalverteilung. Die Wendepunkte sind markiert.<br><br>**Geben** Sie $μ$ und $σ$ **an**.",
+      ["Die Hochstelle ist $μ = 14$.", "Die Wendestellen 12 und 16 liegen bei $μ - σ$ und $μ + σ$, also $σ = 2$."],
+      maq2sGl({xmin:6, xmax:22, gx:2, ymax:0.2, gy:0.05, k:[[14, 2]], pk:[[12, 0], [16, 0]]})],
+    ["I–II", "Ordne zu", "K5, K2", 2, "Einfluss der Parameter", "Gezeigt sind drei Dichtefunktionen A, B und C.<br><br>**Ordnen** Sie jeder ein Paar **zu** und **begründen** Sie. Ein Paar bleibt übrig.<br>$(μ|σ)$: $(4|1)$, $(4|2)$, $(9|1)$, $(9|2)$",
+      ["$μ$ ist die Hochstelle, $σ$ bestimmt die Breite. Kleines $σ$: schmal und hoch.", "A: $μ = 4$, breit, also $(4|2)$", "B: $μ = 9$, schmal, also $(9|1)$", "C: $μ = 9$, breit, also $(9|2)$. Übrig bleibt $(4|1)$."],
+      maq2sGl({xmin:-2, xmax:16, gx:2, ymax:0.4, gy:0.1, k:[[4, 2], [9, 1], [9, 2, 1]], tx:[[3.1, 0.215, "A"], [10.4, 0.32, "B"], [12.6, 0.095, "C"]]})],
+    ["II", "Widerlege", "K1, K2", 3, "Dichte und Wahrscheinlichkeit", "Eine Normalverteilung hat $σ = 0,2$. Das Maximum ihrer Dichtefunktion ist etwa 2,0. Samir sagt: „Das ist unmöglich. Die Wahrscheinlichkeit für $μ$ wäre dann 200 %.“<br><br>**Widerlegen** Sie die Aussage.",
+      ["Samir liest die Dichte als Wahrscheinlichkeit. Wahrscheinlichkeiten sind hier **Flächen** unter der Kurve.", "Ein einzelner Wert hat keine Fläche: $P(X = μ) = 0$", "Die Dichte darf größer als 1 sein. Nur die Gesamtfläche muss 1 sein.", "Beispiel: Ein 0,1 breiter Streifen um $μ$ hat etwa die Fläche $2,0·0,1 = 0,2$."]],
+    ["II–III", "Bestimme", "K4, K3", 4, "Standardisieren", "Eine Maschine füllt Flaschen. Die Füllmenge ist normalverteilt mit $σ = 4$ (in ml). Höchstens 2,3 % der Flaschen sollen weniger als 500 ml enthalten. Es gilt $Φ(2) ≈ 0,977$.<br><br>**Bestimmen** Sie das kleinste passende $μ$. Wie groß darf $σ$ bei $μ = 504$ höchstens sein?",
+      ["$Φ(-2) = 1 - Φ(2) ≈ 0,023$. Zu 500 ml gehört also $z = -2$.", "$~{500 - μ|4} = -2$, also $μ = 508$ (in ml)", "$~{500 - 504|σ} = -2$, also $σ = 2$ (in ml)", "Eine genauere Maschine spart also im Mittel 4 ml je Flasche."]],
+    ["III", "Beurteile", "K4, K1", 5, "Modellkritik", "Wartezeiten an einer Kasse haben den Mittelwert 3 min und die Standardabweichung 2 min. Die Hälfte der Wartezeiten ist kürzer als 2 min. Es gilt $Φ(1,5) ≈ 0,933$.<br><br>**Beurteilen** Sie, ob sich eine Normalverteilung mit $μ = 3$ und $σ = 2$ als Modell eignet.",
+      ["Das Modell erlaubt negative Zeiten: $P(X < 0) = Φ(~{0 - 3|2}) = Φ(-1,5) ≈ 0,067$", "Fast 7 % unmögliche Werte sind zu viel.", "Eine Normalverteilung ist symmetrisch: Die Hälfte der Werte müsste unter 3 min liegen, nicht unter 2 min.", "Die Daten sind schief: viele kurze, wenige sehr lange Zeiten. Das Modell ist **ungeeignet**."]]
+  ]),
+  jK("Prognose, Schätzung (eA)", [
+    ["I", "Berechne", "K6, K2", 2, "Prognoseintervall", "In einer Bevölkerung sind 10 % linkshändig. 400 Personen werden zufällig ausgewählt.<br><br>**Berechnen** Sie mit der $2σ$-Regel das 95 %-Prognoseintervall für die Anzahl der Linkshändigen und **deuten** Sie es.",
+      ["$μ = 400·0,1 = 40$ und $σ = √{400·0,1·0,9} = √{36} = 6$", "$[40 - 12;40 + 12] = [28;52]$", "In etwa 95 % solcher Stichproben sind es 28 bis 52 Linkshändige."]],
+    ["I–II", "Berechne", "K6, K4", 2, "Konfidenzintervall", "Von 400 zufällig befragten Personen einer Stadt fahren 80 mit dem Rad zur Arbeit.<br><br>**Berechnen** Sie das 95 %-Konfidenzintervall für den Anteil $p$ in der Stadt. Nutzen Sie die Näherung $h ± 2·√{~{h·(1 - h)|n}}$.",
+      ["$h = ~{80|400} = 0,2$", "$√{~{0,2·0,8|400}} = √{0,0004} = 0,02$", "$[0,2 - 0,04;0,2 + 0,04] = [0,16;0,24]$"]],
+    ["II", "Korrigiere", "K1, K5", 3, "Konfidenzintervall deuten", "Das Bild zeigt 95 %-Konfidenzintervalle aus 20 Stichproben und den wahren Anteil $p$. Noah hat nur das unterste und sagt: „$p$ liegt mit 95 % Wahrscheinlichkeit in meinem Intervall.“<br><br>**Korrigieren** Sie Noahs Aussage mithilfe des Bildes.",
+      ["$p$ ist eine feste Zahl und hängt nicht vom Zufall ab. Zufällig sind die Intervalle.", "Ein fertiges Intervall enthält $p$ oder es enthält $p$ nicht.", "Die 95 % gelten für das **Verfahren**: Auf lange Sicht enthalten etwa 95 % der so bestimmten Intervalle $p$.", "Im Bild sind es 19 von 20."],
+      maq2sKi([[0.38, 100], [0.43, 100], [0.4, 100], [0.35, 100], [0.45, 100], [0.41, 100], [0.52, 100], [0.37, 100], [0.42, 100], [0.33, 100], [0.39, 100], [0.44, 100], [0.4, 100], [0.47, 100], [0.36, 100], [0.41, 100], [0.38, 100], [0.43, 100], [0.34, 100], [0.46, 100]], 0.2, 0.7, 10, 0.4)],
+    ["II–III", "Widerlege", "K1, K3", 4, "Breite und Umfang", "Ein 95 %-Konfidenzintervall $h ± 2·√{~{h·(1 - h)|n}}$ ist für $n = 625$ und $h = 0,5$ genau 0,08 breit. Kira möchte bei gleichem $h$ die halbe Breite und plant $n = 1250$.<br><br>**Widerlegen** Sie Kiras Plan und **bestimmen** Sie das nötige $n$.",
+      ["Breite: $4·√{~{0,25|n}} = ~{2|√{n}}$", "$n = 1250$ liefert $~{2|√{1250}} ≈ 0,057$ statt 0,04.", "$~{2|√{n}} = 0,04$, also $√{n} = 50$ und $n = 2500$", "Halbe Breite braucht den **vierfachen** Umfang, weil $n$ unter der Wurzel steht."]],
+    ["III", "Beurteile", "K1, K4", 5, "Qualität einer Schätzung", "Stichwahl zwischen zwei Personen. Beide Umfragen ergeben $h = 0,52$ für Frau Demir:<br>A: 400 zufällig gewählte Wahlberechtigte<br>B: 10 000 freiwillige Klicks auf einer Nachrichtenseite<br><br>**Beurteilen** Sie, ob eine davon ihren Sieg erwarten lässt. Nutzen Sie $h ± 2·√{~{h·(1 - h)|n}}$ (95 %).",
+      ["A: $√{~{0,52·0,48|400}} ≈ 0,025$, Intervall etwa $[0,47;0,57]$", "Auch Anteile unter 0,5 passen dazu. Die Wahl ist **offen**.", "B: Rechnerisch etwa $[0,51;0,53]$, das spräche für einen Sieg.", "B ist aber keine Zufallsstichprobe: Es antwortet nur, wer die Seite nutzt und klicken will. Die Formel gilt hier nicht.", "Ein großes $n$ gleicht eine verzerrte Auswahl nicht aus. **Keine** Umfrage reicht."]]
+  ]),
+  jK("Hypothesen testen (eA)", [
+    ["I", "Gib an", "K2, K4", 1, "Hypothesen aufstellen", "Ein Glücksrad soll mit der Wahrscheinlichkeit 0,3 „Gewinn“ zeigen. Eine Spielerin vermutet, dass es zu selten gewinnt.<br><br>**Geben** Sie passende Hypothesen $H_{0}$ und $H_{1}$ **an** und **entscheiden** Sie, auf welcher Seite der Verwerfungsbereich liegt.",
+      ["$H_{1}: p < 0,3$ (die Vermutung)", "$H_{0}: p ≥ 0,3$, getestet wird mit $p = 0,3$", "Kleine Trefferzahlen sprechen gegen $H_{0}$: **linksseitiger** Test"]],
+    ["I–II", "Bestimme", "K6, K4", 3, "Zweiseitiger Test", "$H_{0}: p = 0,2$ wird mit $n = 400$ zweiseitig auf dem Signifikanzniveau von etwa 5 % getestet.<br><br>**Bestimmen** Sie mit der $2σ$-Regel den Verwerfungsbereich und **entscheiden** Sie bei 95 Treffern.",
+      ["$μ = 80$ und $σ = √{400·0,2·0,8} = √{64} = 8$", "Verträglich mit $H_{0}$ sind 64 bis 96 Treffer.", "Verwerfungsbereich: höchstens 63 oder mindestens 97 Treffer", "95 liegt nicht darin. $H_{0}$ wird **nicht verworfen**."]],
+    ["II", "Widerlege", "K1, K4", 4, "Testergebnis deuten", "Eine Münze zeigt in 100 Würfen 57-mal Kopf. $H_{0}: p = 0,5$ wird auf dem 5 %-Niveau nicht verworfen. Mehmet sagt: „Damit ist bewiesen, dass die Münze fair ist.“<br><br>**Widerlegen** Sie die Aussage, indem Sie $p = 0,55$ mit der $2σ$-Regel prüfen.",
+      ["Für $p = 0,55$: $μ = 55$ und $σ = √{100·0,55·0,45} ≈ 4,97$", "$[μ - 2σ;μ + 2σ] ≈ [45,1;64,9]$. Auch hier liegt 57 im Intervall.", "Das Ergebnis passt also zu einer fairen **und** zu einer leicht unfairen Münze.", "Nicht verworfen heißt nur: Die Daten sprechen nicht deutlich gegen $H_{0}$."]],
+    ["II–III", "Bestimme", "K6, K1", 5, "Einseitiger Test", "Ein Händler prüft $H_{0}: p ≤ 0,1$ für den Anteil defekter Lampen, $n = 50$, Signifikanzniveau 5 %. Die Tabelle gilt für $p = 0,1$.<br><br>**Bestimmen** Sie den Verwerfungsbereich und **begründen** Sie, warum die Rechnung mit $p = 0,1$ genügt.",
+      ["Große Anzahlen sprechen gegen $H_{0}$ (rechtsseitig).", "$P(X ≥ 9) = 1 - 0,942 = 0,058 > 0,05$", "$P(X ≥ 10) = 1 - 0,975 = 0,025 ≤ 0,05$", "Verworfen wird **ab 10** defekten Lampen, also bei $10 ≤ X ≤ 50$.", "Für jedes kleinere $p$ sind 10 oder mehr defekte Lampen noch unwahrscheinlicher. $p = 0,1$ ist der ungünstigste Fall."],
+      maq1sTab(["k", "7", "8", "9", "10"], ["P(X ≤ k)", "0,878", "0,942", "0,975", "0,991"], 1.7)],
+    ["III", "Beurteile", "K1, K4", 5, "Mehrfaches Testen", "Eine Firma testet 20 Pflanzenmittel unabhängig voneinander, jedes auf dem Signifikanzniveau 5 %. $H_{0}$ lautet jeweils: „Das Mittel wirkt nicht.“ Nur bei einem Mittel wird $H_{0}$ verworfen. Die Firma wirbt: „Wirkung statistisch nachgewiesen“.<br><br>**Beurteilen** Sie die Werbung.",
+      ["Annahme: Kein Mittel wirkt. Jeder Test schlägt trotzdem mit bis zu 5 % Wahrscheinlichkeit an.", "Mindestens einmal zu Unrecht verworfen: $1 - 0,95^{20} ≈ 0,64$ (bei vollen 5 %)", "Erwartet werden $20·0,05 = 1$ falscher Treffer. Das Ergebnis passt also auch zu 20 wirkungslosen Mitteln.", "Die Werbung ist **nicht haltbar**, zumal sie die 19 anderen Tests verschweigt.", "Nötig ist ein neuer Test nur für dieses Mittel mit neuen Daten."]]
+  ]),
+  jK("Fehler beim Testen (eA)", [
+    ["I", "Beschreibe", "K2", 1, "Fehler 1. und 2. Art", "**Beschreiben** Sie allgemein, was bei einem Hypothesentest ein Fehler 1. Art und was ein Fehler 2. Art ist.",
+      ["Fehler 1. Art: $H_{0}$ wird verworfen, obwohl $H_{0}$ wahr ist.", "Fehler 2. Art: $H_{0}$ wird nicht verworfen, obwohl $H_{0}$ falsch ist."]],
+    ["I–II", "Erläutere", "K4, K2", 2, "Fehler im Sachkontext", "Ein Labor prüft Trinkwasser. $H_{0}$: „Das Wasser ist unbelastet.“<br><br>**Erläutern** Sie beide Fehlerarten im Sachzusammenhang und **nennen** Sie jeweils eine Folge.",
+      ["1. Art: Unbelastetes Wasser wird als belastet eingestuft. Folge: unnötige Sperrung, Kosten", "2. Art: Belastetes Wasser wird nicht erkannt. Folge: Gefahr für die Gesundheit"]],
+    ["II", "Bestimme", "K6, K4", 3, "Fehler berechnen", "$H_{0}: p ≤ 0,5$ wird mit $n = 25$ getestet und ab 18 Treffern verworfen. Es gilt:<br>für $p = 0,5$: $P(X ≤ 17) = 0,978$<br>für $p = 0,7$: $P(X ≤ 17) = 0,488$<br><br>**Bestimmen** Sie die größte Wahrscheinlichkeit für einen Fehler 1. Art und die für einen Fehler 2. Art, falls $p = 0,7$ ist.",
+      ["1. Art: $H_{0}$ stimmt, trotzdem $X ≥ 18$. Am größten bei $p = 0,5$: $1 - 0,978 = 0,022$", "2. Art: $p = 0,7$, trotzdem $X ≤ 17$: $0,488$", "Beide gehören zu verschiedenen Werten von $p$ und ergeben zusammen nicht 1.", "Eine Abweichung auf $p = 0,7$ wird also fast in der Hälfte der Fälle übersehen."]],
+    ["II–III", "Erkläre", "K5, K1", 4, "Fehler als Flächen", "Durchgezogen: Verteilung unter $H_{0}$, gestrichelt: tatsächliche Verteilung. $H_{0}$ wird verworfen, wenn $X$ größer als 58 ist.<br><br>**Ordnen** Sie die Flächen A und B den Fehlerarten **zu**. **Erklären** Sie, was eine Grenze von 60 ändert.",
+      ["B gehört zu $H_{0}$ und liegt im Verwerfungsbereich: **Fehler 1. Art**", "A gehört zur tatsächlichen Verteilung und liegt links der Grenze: **Fehler 2. Art**", "Grenze 60: B wird kleiner, A wird größer. Bei festem $n$ geht weniger Risiko auf der einen Seite zulasten der anderen.", "Beide zugleich verkleinert nur ein größerer Umfang $n$."],
+      maq2sGl({xmin:30, xmax:80, gx:10, ymax:0.08, gy:0.02, k:[[50, 5], [62, 5, 1]], fl:[[1, 44, 58], [0, 58, 68]], li:[[58, 0.08]], tx:[[55.6, 0.011, "A"], [59.6, 0.0018, "B"]]})],
+    ["III", "Beurteile", "K1, K4", 5, "Wahl der Nullhypothese", "Sensoren für Airbags dürfen höchstens zu 1 % ausfallen. Zur Wahl stehen $H_{0}: p ≤ 0,01$ und $H_{0}: p ≥ 0,01$, jeweils mit dem Signifikanzniveau 5 %.<br><br>**Beurteilen** Sie, welche Nullhypothese ein Autohersteller vor dem Einbau wählen sollte.",
+      ["Das Signifikanzniveau begrenzt nur den Fehler **1. Art**. Der schlimmere Fehler sollte deshalb der 1. Art sein.", "$H_{0}: p ≤ 0,01$: Begrenzt ist das Risiko, gute Sensoren abzulehnen. Schlechte können leicht durchrutschen.", "$H_{0}: p ≥ 0,01$: Begrenzt ist das Risiko, schlechte Sensoren für gut zu halten.", "Schlechte Sensoren gefährden Leben, also $H_{0}: p ≥ 0,01$. Dann müssen die Daten die Qualität belegen. Nachteil: Man braucht eine sehr große Stichprobe."]]
+  ])
+]});
+/* ENDE PAKET maq2_stochastik */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -27922,6 +28052,52 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"Q2", titel:"Abstände, Flächen, Volum
   ])
 });
 /* ENDE PAKET maq2_geometrie */
+
+/* PAKET QUIZ maq2_stochastik */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"Q2", titel:"Normalverteilung, Schätzen, Testen",
+  unter:"Q2, Training: Sigma-Regeln, Glockenkurve und z-Wert, Prognose und Schätzung, Hypothesentest, Fehler 1. und 2. Art, Näherung mit 0,5. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Sigma-Regeln", "Glockenkurve und z-Wert (eA)", "Prognose und Schätzung (eA)", "Hypothesentest (eA)", "Fehler 1. und 2. Art (eA)", "Näherung mit 0,5 (eA)"],
+  fragen:jQ([
+    [0, "$X$ ist binomialverteilt mit $μ = 180$ und $σ = 12$. In welchem Intervall liegen etwa 68 % der Werte?", ["$[168;192]$", "$[156;204]$", "$[174;186]$", "$[144;216]$"], "Etwa 68 % gehören zu $μ ± σ$, also $180 ± 12$. $[156;204]$ enthält etwa 95 %."],
+    [0, "Die Sigma-Regeln sind bei Binomialverteilungen verlässlich, wenn $σ > 3$ ist. Für welche Verteilung gilt das?", ["$n = 100$, $p = 0,5$", "$n = 100$, $p = 0,1$", "$n = 16$, $p = 0,5$", "$n = 1000$, $p = 0,001$"], "$√{100·0,5·0,5} = 5$. Bei $p = 0,1$ ist $σ$ genau 3. Ein großes $n$ allein reicht nicht: Im letzten Fall ist $σ ≈ 1$."],
+    [0, "$X$ ist binomialverteilt mit $σ > 3$. Wie wahrscheinlich ist etwa eine Abweichung von $μ$ um mehr als $2σ$?", ["5 %", "2,5 %", "32 %", "95 %"], "Etwa 95 % liegen innerhalb. Die übrigen 5 % verteilen sich auf beide Seiten, je etwa 2,5 %."],
+    [0, "Erwartet werden $μ = 240$ Treffer bei $σ = 12$. Gezählt werden 250. Wie ist das einzuordnen?", ["üblich, weniger als $σ$ entfernt", "auffällig, mehr als $σ$ entfernt", "selten, mehr als $2σ$ entfernt", "sehr selten, mehr als $3σ$ entfernt"], "Die Abweichung ist 10, also kleiner als $σ = 12$."],
+    [0, "Eine Binomialverteilung hat den Erwartungswert 90 und die **Varianz** 36. In welchem Intervall liegen etwa 95 % der Werte?", ["$[78;102]$", "$[18;162]$", "$[84;96]$", "$[72;108]$"], "$σ = √{36} = 6$, also $90 ± 12$. Bei $[18;162]$ wurde die Varianz als $σ$ benutzt."],
+    [0, "Eine Münze wird 400-mal statt 100-mal geworfen. Wie ändert sich der $2σ$-Bereich für den **Anteil** von Kopf?", ["Er wird halb so breit.", "Er wird ein Viertel so breit.", "Er wird doppelt so breit.", "Er bleibt gleich breit."], "Anzahl: $2σ$ wächst von 10 auf 20. Anteil: Er sinkt von $~{10|100}$ auf $~{20|400}$, also von 0,1 auf 0,05."],
+    [1, "Eine normalverteilte Größe $X$ hat die Dichte $φ$ mit $φ(5) = 0,08$. Was bedeutet das?", ["Die Kurve hat bei 5 die Höhe 0,08.", "Der Wert 5 tritt mit 8 % auf.", "Werte bis 5 treten mit 8 % auf.", "Werte ab 5 treten mit 8 % auf."], "Dichtewerte sind Höhen, keine Wahrscheinlichkeiten. Erst Flächen unter der Kurve sind Wahrscheinlichkeiten."],
+    [1, "Eine Körpergröße $X$ (in cm) wird als normalverteilt mit $μ = 170$ modelliert. Wie groß ist $P(X = 170)$ im Modell?", ["0", "0,5", "1", "so groß wie $φ(170)$"], "Ein einzelner Wert hat keine Fläche. 0,5 ist $P(X ≤ 170)$. Auf ganze cm gerundet gehört zu 170 das Intervall von 169,5 bis 170,5."],
+    [1, "Bei einer Normalverteilung wird $σ$ verdoppelt, $μ$ bleibt gleich. Was passiert mit dem Maximum der Dichte?", ["Es halbiert sich.", "Es verdoppelt sich.", "Es bleibt gleich.", "Es sinkt auf ein Viertel."], "Die Fläche bleibt 1. Wird die Kurve doppelt so breit, ist sie nur noch halb so hoch."],
+    [1, "$X$ ist normalverteilt mit $μ = 20$ und $σ = 4$. Wie groß ist die gefärbte Fläche rechts von 24 etwa?", ["16 %", "32 %", "34 %", "2,5 %"], "24 ist $μ + σ$. Außerhalb von $μ ± σ$ liegen etwa 32 %, rechts davon die Hälfte.",
+      maq2sGl({h:190, xmin:4, xmax:36, gx:4, ymax:0.1, gy:0.05, k:[[20, 4]], fl:[[0, 24, 36]]})],
+    [1, "$X$ ist normalverteilt mit $μ = 60$ und der **Varianz** 25. Welcher $z$-Wert gehört zu $x = 70$?", ["$z = 2$", "$z = 0,4$", "$z = 10$", "$z = -2$"], "$σ = √{25} = 5$, also $z = ~{70 - 60|5} = 2$. Bei 0,4 wurde durch die Varianz geteilt."],
+    [1, "$Z$ ist standardnormalverteilt, $Φ(1,28) ≈ 0,90$. Wie groß ist $P(-1,28 ≤ Z ≤ 1,28)$ etwa?", ["0,80", "0,90", "0,95", "0,40"], "Rechts von 1,28 liegen 0,10, links von $-1,28$ ebenso: $1 - 0,10 - 0,10 = 0,80$"],
+    [1, "Für welche Größe ist eine Normalverteilung am ehesten ein passendes Modell?", ["Masse gleichartiger Brötchen", "Augenzahl beim Würfeln", "Monatseinkommen in Deutschland", "Sechsen bei drei Würfen"], "Viele kleine Einflüsse, symmetrisch um einen Mittelwert. Einkommen sind schief verteilt, Augenzahlen gleichverteilt, bei drei Würfen gibt es nur vier Werte."],
+    [2, "Welche Frage beantwortet ein Konfidenzintervall?", ["Welche Anteile $p$ passen zur Stichprobe?", "Welche Trefferzahlen sind zu erwarten?", "Welcher Anteil der Stichprobe ist Treffer?", "Ab wann wird $H_{0}$ verworfen?"], "Bekannt ist die Stichprobe, gesucht der unbekannte Anteil $p$. Erwartete Trefferzahlen bei bekanntem $p$ liefert das Prognoseintervall."],
+    [2, "Ein Konfidenzintervall ist bei 300 Befragten 0,12 breit. Wie breit ist es etwa bei 1200 Befragten und gleichem $h$?", ["0,06", "0,03", "0,12", "0,24"], "Die Breite ist proportional zu $~{1|√{n}}$. Vierfacher Umfang, halbe Breite."],
+    [2, "100 Teams ziehen je eine Stichprobe und bestimmen ein 95 %-Konfidenzintervall für dasselbe $p$. Was ist zu erwarten?", ["Etwa 95 Intervalle enthalten $p$.", "Alle 100 Intervalle enthalten $p$.", "Etwa 95 Intervalle sind gleich.", "Etwa 95 Teams erhalten $h = p$."], "Die 95 % beschreiben, wie oft das Verfahren auf lange Sicht ein Intervall liefert, das $p$ enthält."],
+    [2, "Vier Konfidenzintervalle mit gleichem Sicherheitsniveau und gleichem $h$. Welches gehört zur größten Stichprobe?", ["A", "B", "C", "D"], "Je größer die Stichprobe, desto schmaler das Intervall. C ist am schmalsten.",
+      maq2sKi([[0.4, 200, "A"], [0.4, 70, "B"], [0.4, 900, "C"], [0.4, 400, "D"]], 0.2, 0.6, 34), {fest:1, r:2}],
+    [2, "Eine Münze ist fair ($p = 0,5$) und wird 64-mal geworfen. Welches 95 %-Prognoseintervall für Kopf liefert die $2σ$-Regel?", ["$[24;40]$", "$[28;36]$", "$[30;34]$", "$[0;64]$"], "$μ = 32$ und $σ = √{64·0,25} = 4$, also $32 ± 8$. Mit der Varianz 16 statt $σ$ käme $[0;64]$ heraus."],
+    [2, "Von 100 Personen stimmen 42 zu. Die Tabelle zeigt 95 %-Prognoseintervalle. Welche dieser Werte von $p$ passen zur Stichprobe?", ["0,4 und 0,5", "nur 0,4", "0,3 und 0,4", "0,4, 0,5 und 0,6"], "42 liegt in $[31;49]$ und in $[40;60]$. Alle $p$, zu denen das Ergebnis passt, bilden das Konfidenzintervall.",
+      maq1sTab(["p", "0,3", "0,4", "0,5", "0,6"], ["Intervall", "[21; 39]", "[31; 49]", "[40; 60]", "[51; 69]"], 2)],
+    [2, "Wodurch wird ein Konfidenzintervall für einen Anteil schmaler und bleibt aussagekräftig?", ["mehr Personen zufällig auswählen", "Sicherheitsniveau auf 99 % erhöhen", "mehr Freiwillige online abstimmen lassen", "gleich viele andere Personen befragen"], "99 % macht das Intervall breiter. Freiwillige sind keine Zufallsstichprobe, dann kann das Ergebnis verzerrt sein."],
+    [3, "Eine App soll mindestens 90 % der Vogelstimmen erkennen. Sie vermuten, dass sie schlechter ist. Wie lautet $H_{1}$?", ["$p < 0,9$", "$p > 0,9$", "$p ≥ 0,9$", "$p ≠ 0,9$"], "Die eigene Vermutung wird zu $H_{1}$. Die Behauptung $p ≥ 0,9$ ist $H_{0}$."],
+    [3, "$X$ zählt Treffer. Wo liegt der Verwerfungsbereich bei einem linksseitigen Test?", ["bei kleinen Trefferzahlen", "bei großen Trefferzahlen", "an beiden Rändern", "rund um den Erwartungswert"], "Linksseitig heißt $H_{1}: p < p_{0}$. Dafür sprechen besonders wenige Treffer."],
+    [3, "Das Testergebnis liegt **nicht** im Verwerfungsbereich. Welche Folgerung ist richtig?", ["Die Daten sprechen nicht deutlich gegen $H_{0}$.", "Die Daten beweisen, dass $H_{0}$ wahr ist.", "Die Daten beweisen, dass $H_{1}$ falsch ist.", "$H_{0}$ ist mit 95 % Wahrscheinlichkeit wahr."], "$H_{0}$ wird beibehalten, ist aber nicht bewiesen. Auch andere Werte von $p$ können zu den Daten passen."],
+    [3, "$H_{0}: p ≤ 0,5$, Signifikanzniveau 5 %. Für $p = 0,5$ gilt $P(X ≥ 25) = 0,08$, $P(X ≥ 26) = 0,04$, $P(X ≥ 27) = 0,02$. Ab wie vielen Treffern wird verworfen?", ["ab 26", "ab 25", "ab 27", "ab 24"], "26 ist die kleinste Zahl, bei der die Wahrscheinlichkeit höchstens 0,05 ist. Ab 27 wäre der Bereich unnötig klein."],
+    [3, "Wann testet man zweiseitig?", ["bei Verdacht ohne bestimmte Richtung", "bei Verdacht auf einen größeren Anteil", "bei Verdacht auf einen kleineren Anteil", "bei zwei unabhängigen Stichproben"], "Dann sprechen besonders kleine und besonders große Trefferzahlen gegen $H_{0}: p = p_{0}$."],
+    [3, "Ein Ergebnis ist „signifikant auf dem 5 %-Niveau“. Was heißt das?", ["Falls $H_{0}$ gilt, ist so ein Ergebnis selten.", "$H_{0}$ ist mit 5 % Wahrscheinlichkeit wahr.", "Die Abweichung ist groß und wichtig.", "Der Fehler 2. Art beträgt 5 %."], "Signifikant heißt: Das Ergebnis liegt im Verwerfungsbereich. Auch winzige Abweichungen können bei großem $n$ signifikant sein."],
+    [4, "$H_{0}$: „Die Person ist unschuldig.“ Was wäre der Fehler 1. Art?", ["Eine unschuldige Person wird verurteilt.", "Eine schuldige Person wird freigesprochen.", "Eine schuldige Person wird verurteilt.", "Eine unschuldige Person wird freigesprochen."], "$H_{0}$ ist wahr und wird verworfen. Der Freispruch einer schuldigen Person ist der Fehler 2. Art."],
+    [4, "Das Signifikanzniveau wird von 5 % auf 1 % gesenkt, $n$ bleibt gleich. Was ist die Folge?", ["Fehler 2. Art werden wahrscheinlicher.", "Fehler 1. Art werden wahrscheinlicher.", "Beide Fehler werden unwahrscheinlicher.", "Beide Fehler werden wahrscheinlicher."], "Der Verwerfungsbereich wird kleiner. Man verwirft seltener zu Unrecht, übersieht aber mehr echte Abweichungen."],
+    [4, "$H_{0}$ wurde **nicht** verworfen. Welcher Fehler kann passiert sein?", ["nur ein Fehler 2. Art", "nur ein Fehler 1. Art", "beide Fehler zugleich", "keiner der beiden Fehler"], "War $H_{0}$ in Wahrheit falsch, ist es ein Fehler 2. Art. Ein Fehler 1. Art setzt voraus, dass verworfen wurde."],
+    [4, "$H_{0}: p = 0,5$ wird bei $n = 50$ ab 32 Treffern verworfen. $P(X ≤ 31)$ ist 0,97 für $p = 0,5$ und 0,14 für $p = 0,7$. Wie wahrscheinlich ist ein Fehler 2. Art, wenn $p = 0,7$ ist?", ["0,14", "0,03", "0,86", "0,97"], "Fehler 2. Art: Trotz $p = 0,7$ fallen höchstens 31 Treffer. 0,03 ist die Wahrscheinlichkeit für den Fehler 1. Art."],
+    [4, "Ein Fehler 1. Art hat die Wahrscheinlichkeit 5 %. Was folgt für den Fehler 2. Art?", ["Er hängt vom wahren Wert von $p$ ab.", "Er hat die Wahrscheinlichkeit 95 %.", "Er hat auch die Wahrscheinlichkeit 5 %.", "Er hat höchstens die Wahrscheinlichkeit 5 %."], "Je näher das wahre $p$ am Wert aus $H_{0}$ liegt, desto leichter übersieht man die Abweichung. Die beiden Fehler ergänzen sich nicht zu 100 %."],
+    [5, "$X$ ist binomialverteilt mit $σ > 3$. Welcher Term nähert $P(X ≤ 20)$ am besten an?", ["$Φ(~{20,5 - μ|σ})$", "$Φ(~{19,5 - μ|σ})$", "$Φ(~{20,5 - μ|σ^{2}})$", "$1 - Φ(~{20,5 - μ|σ})$"], "Die Säule zu 20 reicht von 19,5 bis 20,5 und gehört ganz dazu. Geteilt wird durch $σ$, nicht durch die Varianz."],
+    [5, "$X$ ist binomialverteilt mit $n = 100$ und $p = 0,5$. Welche Normalverteilung nähert $X$ an?", ["$μ = 50$, $σ = 5$", "$μ = 50$, $σ = 25$", "$μ = 0$, $σ = 1$", "$μ = 100$, $σ = 5$"], "Man übernimmt $μ = n·p = 50$ und $σ = √{100·0,5·0,5} = 5$. 25 ist die Varianz."],
+    [5, "Eine Binomialverteilung wird durch eine Glockenkurve angenähert. Welche Fläche unter der Kurve gehört zu $P(X = 8)$?", ["die Fläche von 7,5 bis 8,5", "die Fläche von 8 bis 9", "die Fläche von 7 bis 9", "die Fläche von 0 bis 8"], "Die Säule zu 8 ist 1 breit und reicht von 7,5 bis 8,5."]
+  ])
+});
+/* ENDE PAKET maq2_stochastik */
 
 /* == ENDE QUIZ-PAKETE == */
 
