@@ -12797,6 +12797,103 @@ KATALOGE.push({ id:"ma9_kreis",
 ]});
 /* ENDE PAKET ma9_kreis */
 
+/* PAKET JEOPARDY ma9_quadrat */
+/* Koordinatensystem mit quadratischem Gitter, m: x von, bis, y von, bis; tx: Texte [x, y, Text].
+   Achsenzahlen weichen den Graphen aus oder entfallen */
+function ma9qDia(m, fn, pkt, tx){
+  var s = "", i, k, kx = 426/(m[1] - m[0]), ky = 248/(m[3] - m[2]);
+  function X(x){ return 30 + (x - m[0])*kx; }
+  function Y(y){ return 22 + (m[3] - y)*ky; }
+  function frei(x, y, b){
+    return !fn.some(function(f){
+      for(var t = x - b; t <= x + b; t += 0.5){ var w = Y(f(m[0] + (t - 30)/kx)); if(w > y - 17 && w < y + 4) return true; }
+      return false;
+    });
+  }
+  function zahl(n, orte){
+    for(k = 0; k < orte.length; k++) if(frei(orte[k][0], orte[k][1], n < 0 ? 12 : 8)){
+      s += '<text x="' + orte[k][0].toFixed(1) + '" y="' + orte[k][1].toFixed(1) + '" text-anchor="middle" style="fill:var(--fg-2)">' + String(n).replace("-", "−") + '</text>';
+      return;
+    }
+  }
+  for(i = m[0]; i <= m[1]; i++) if(i) zahl(i, [[X(i), Y(0) + 20], [X(i), Y(0) - 8], [X(i) - 13, Y(0) + 20], [X(i) + 13, Y(0) + 20]]);
+  for(i = m[2]; i <= m[3]; i++) if(i) zahl(i, [[X(0) - 15, Y(i) + 6], [X(0) + 15, Y(i) + 6], [X(0) + 17, Y(i) + 17], [X(0) - 17, Y(i) + 17], [X(0) + 17, Y(i) - 5]]);
+  (tx || []).forEach(function(t){
+    s += '<text x="' + X(t[0]).toFixed(1) + '" y="' + (Y(t[1]) + 7).toFixed(1) + '" text-anchor="middle" style="fill:var(--mathe); font-weight:700; font-size:21px">' + t[2] + '</text>';
+  });
+  return eDia({xmin:m[0], xmax:m[1], ymin:m[2], ymax:m[3], gx:1, gy:1, lx:99, ly:99, fn:fn, pkt:pkt || []}).replace("</svg>", s + "</svg>");
+}
+KATALOGE.push({ id:"ma9_quadrat",
+  titel:"Mathematik — Quadratische Funktionen und Gleichungen", fach:"Mathematik", stufe:"9", inhalt:"Quadratische Funktionen und Gleichungen",
+  unter:"Klasse 9, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Checkliste 9",
+  kategorien:[
+  jK("Parabel und Scheitelpunkt", [
+    ["I", "Gib an", "K6, K2", 1, "Normalparabel", "**Gib** für $f(x) = x^{2}$ **an**:<br>a) den Funktionswert $f(-5)$<br>b) alle Stellen mit $f(x) = 64$<br>c) die Symmetrieachse des Graphen",
+      ["a) $f(-5) = (-5)^{2} = 25$", "b) $x = 8$ und $x = -8$", "c) die $y$-Achse"]],
+    ["I–II", "Erkläre", "K1, K5", 2, "Links oder rechts?", "Jonas sagt: „Bei $f(x) = (x + 3)^{2} - 2$ steht ein Plus. Also ist die Normalparabel um 3 nach rechts verschoben.“<br><br>**Erkläre** den Fehler und gib den Scheitelpunkt an.",
+      ["Im Scheitelpunkt ist die Klammer null: $x + 3 = 0$, also $x = -3$", "Die Parabel ist um 3 nach **links** und um 2 nach unten verschoben.", "$S(-3|-2)$. Kontrolle: $f(-3) = -2$, aber $f(3) = 34$"]],
+    ["II", "Bestimme", "K5, K6", 3, "Gleichung aus dem Graphen", "**Bestimme** die Funktionsgleichung der Parabel in Scheitelpunktform. Die markierten Punkte liegen auf Gitterpunkten.",
+      ["Scheitelpunkt $S(1|-2)$, Ansatz: $f(x) = a·(x - 1)^{2} - 2$", "Punkt $P(3|4)$ einsetzen: $4 = a·2^{2} - 2$", "$4a = 6$, also $a = 1,5$", "$f(x) = 1,5·(x - 1)^{2} - 2$"],
+      ma9qDia([-5, 7, -3, 4], [function(x){ return 1.5*(x - 1)*(x - 1) - 2; }], [[1, -2], [3, 4]])],
+    ["II–III", "Bestimme", "K3, K5", 4, "Spiegeln und verschieben", "Gegeben ist $f(x) = 2·(x - 1)^{2} + 3$. **Bestimme** die Gleichung, wenn man den Graphen von $f$<br>a) an der $x$-Achse spiegelt<br>b) an der $y$-Achse spiegelt<br>c) um 4 nach links verschiebt",
+      ["Am besten den Scheitelpunkt $S(1|3)$ und die Öffnung verfolgen.", "a) $S(1|-3)$, nach unten offen: $y = -2·(x - 1)^{2} - 3$", "b) $S(-1|3)$, Öffnung bleibt: $y = 2·(x + 1)^{2} + 3$", "c) $S(-3|3)$, Öffnung bleibt: $y = 2·(x + 3)^{2} + 3$"]],
+    ["III", "Untersuche", "K1, K3", 5, "Wie viele Nullstellen?", "Gegeben ist $f(x) = a·(x - d)^{2} + e$ mit $a ≠ 0$.<br><br>**Untersuche**, wie die Anzahl der Nullstellen von $a$, $d$ und $e$ abhängt.",
+      ["Der Scheitelpunkt ist $S(d|e)$. Das Vorzeichen von $a$ gibt die Öffnung an.", "$e = 0$: Der Scheitelpunkt liegt auf der $x$-Achse, **eine** Nullstelle.", "$a$ und $e$ mit verschiedenen Vorzeichen: Die Parabel öffnet sich zur $x$-Achse hin, **zwei** Nullstellen.", "$a$ und $e$ mit gleichem Vorzeichen: Sie öffnet sich von ihr weg, **keine** Nullstelle.", "$d$ verschiebt nur nach links oder rechts und ändert die Anzahl nicht."]]
+  ]),
+  jK("Formen wechseln", [
+    ["I", "Forme um", "K6", 1, "Von der Scheitelpunktform aus", "**Forme** $f(x) = (x - 4)^{2} + 3$ in die Normalform **um**.",
+      ["Zweite binomische Formel: $(x - 4)^{2} = x^{2} - 8x + 16$", "$f(x) = x^{2} - 8x + 19$"]],
+    ["I–II", "Korrigiere", "K1, K6", 2, "Klammer auflösen", "Selin schreibt: $(x + 3)^{2} + 1 = x^{2} + 9 + 1 = x^{2} + 10$<br><br>**Zeige** mit $x = 1$, dass das nicht stimmt, und **korrigiere**.",
+      ["Für $x = 1$: links $4^{2} + 1 = 17$, rechts $1 + 10 = 11$", "Es fehlt das gemischte Glied: $(x + 3)·(x + 3) = x^{2} + 3x + 3x + 9$", "Richtig: $x^{2} + 6x + 10$"]],
+    ["II", "Bestimme", "K6", 3, "Quadratische Ergänzung", "**Bestimme** den Scheitelpunkt des Graphen von $f(x) = x^{2} + 10x + 18$ mit quadratischer Ergänzung.",
+      ["Die Hälfte von 10 ist 5, $5^{2} = 25$ ergänzen und wieder abziehen.", "$f(x) = x^{2} + 10x + 25 - 25 + 18$", "$f(x) = (x + 5)^{2} - 7$", "Scheitelpunkt: $S(-5|-7)$"]],
+    ["II–III", "Zeige", "K1, K2", 4, "Drei Formen, eine Funktion", "$f(x) = x^{2} - 2x - 8$<br>$g(x) = (x - 1)^{2} - 9$<br>$h(x) = (x - 4)·(x + 2)$<br><br>**Zeige**, dass alle drei dieselbe Funktion beschreiben. Was kann man an welcher Form direkt ablesen?",
+      ["$g(x) = x^{2} - 2x + 1 - 9 = x^{2} - 2x - 8$", "$h(x) = x^{2} + 2x - 4x - 8 = x^{2} - 2x - 8$", "Normalform $f$: Schnittpunkt mit der $y$-Achse $(0|-8)$", "Scheitelpunktform $g$: $S(1|-9)$", "Faktorisierte Form $h$: Nullstellen $4$ und $-2$"]],
+    ["III", "Zeige", "K1, K6", 5, "Woher kommt die p,q-Formel?", "**Zeige** mit quadratischer Ergänzung, wie man aus $x^{2} + px + q = 0$ die $p,q$-Formel erhält. Wann gibt es keine reelle Lösung?",
+      ["Ergänzen: $x^{2} + px + (~{p|2})^{2} = (~{p|2})^{2} - q$", "Als Quadrat schreiben: $(x + ~{p|2})^{2} = (~{p|2})^{2} - q$", "Wurzel mit beiden Vorzeichen: $x + ~{p|2} = ±√{(~{p|2})^{2} - q}$", "$x_{1|2} = -~{p|2} ± √{(~{p|2})^{2} - q}$", "Keine reelle Lösung, wenn $(~{p|2})^{2} - q$ negativ ist. Ein Quadrat ist nie negativ."]]
+  ]),
+  jK("Nullstellen", [
+    ["I", "Gib an", "K6", 1, "Faktorisierte Form", "**Gib** die Nullstellen **an**:<br>a) $f(x) = (x - 6)·(x + 1)$<br>b) $g(x) = 4x·(x + 9)$",
+      ["Ein Produkt ist null, wenn mindestens ein Faktor null ist.", "a) $x_{1} = 6$, $x_{2} = -1$", "b) $x_{1} = 0$, $x_{2} = -9$"]],
+    ["I–II", "Bestimme", "K5, K6", 2, "Gleichung aus den Nullstellen", "Das Bild zeigt eine verschobene Normalparabel. **Bestimme** ihre Gleichung in faktorisierter Form und in Normalform.",
+      ["Nullstellen ablesen: $-3$ und $1$", "Normalparabel, also $a = 1$: $f(x) = (x + 3)·(x - 1)$", "Ausmultiplizieren: $f(x) = x^{2} + 2x - 3$", "Kontrolle: Der Graph schneidet die $y$-Achse bei $-3$ ✓"],
+      ma9qDia([-7, 5, -5, 2], [function(x){ return (x + 3)*(x - 1); }], [[-3, 0], [1, 0]])],
+    ["II", "Bestimme", "K1, K6", 3, "Scheitelpunkt aus den Nullstellen", "Gegeben ist $f(x) = (x + 1)·(x - 5)$.<br><br>**Bestimme** den Scheitelpunkt, ohne die Klammern aufzulösen. Begründe dein Vorgehen.",
+      ["Nullstellen: $-1$ und $5$", "Die Parabel ist symmetrisch. Der Scheitelpunkt liegt in der **Mitte** der Nullstellen: $~{-1 + 5|2} = 2$", "$f(2) = 3·(-3) = -9$", "$S(2|-9)$"]],
+    ["II–III", "Bestimme", "K3, K6", 4, "Nullstellen und ein Punkt", "Eine Parabel schneidet die $x$-Achse bei 2 und bei 8. Sie geht durch $P(0|8)$.<br><br>**Bestimme** die Funktionsgleichung in faktorisierter Form und den Scheitelpunkt.",
+      ["Ansatz: $f(x) = a·(x - 2)·(x - 8)$", "$P$ einsetzen: $8 = a·(-2)·(-8) = 16a$, also $a = 0,5$", "$f(x) = 0,5·(x - 2)·(x - 8)$", "Mitte der Nullstellen: $x = 5$. $f(5) = 0,5·3·(-3) = -4,5$, also $S(5|-4,5)$"]],
+    ["III", "Beurteile", "K1, K3", 5, "Reichen diese Angaben?", "Ida sagt: „Kenne ich alle Nullstellen einer quadratischen Funktion und den $y$-Wert des Scheitelpunkts, dann kenne ich die Funktion genau.“<br><br>**Beurteile** die Aussage. Unterscheide zwei, eine und keine Nullstelle.",
+      ["**Zwei** Nullstellen: Sie stimmt. Der Scheitelpunkt liegt in der Mitte, damit ist auch $a$ festgelegt.", "Beispiel: Nullstellen 1 und 5, $y$-Wert $-8$. Aus $a·(3 - 1)·(3 - 5) = -8$ folgt $a = 2$.", "**Eine** Nullstelle: Der $y$-Wert ist dann immer 0, $a$ bleibt offen, zum Beispiel $(x - 1)^{2}$ und $3·(x - 1)^{2}$.", "**Keine** Nullstelle: Auch die Lage von $S$ bleibt offen, zum Beispiel $x^{2} + 2$ und $(x - 4)^{2} + 2$.", "Allgemein ist die Aussage also **falsch**."]]
+  ]),
+  jK("Gleichungen lösen", [
+    ["I", "Löse", "K6", 1, "Ohne Lösungsformel", "**Löse** ohne $p,q$-Formel:<br>a) $x^{2} - 8x = 0$<br>b) $2x^{2} - 50 = 0$",
+      ["a) $x·(x - 8) = 0$, also $x_{1} = 0$ und $x_{2} = 8$", "b) $x^{2} = 25$, also $x_{1} = 5$ und $x_{2} = -5$"]],
+    ["I–II", "Löse", "K6", 2, "Mit der Lösungsformel", "**Löse** die Gleichung $x^{2} - 2x - 15 = 0$ und mache die Probe.",
+      ["$p = -2$, $q = -15$", "$x_{1|2} = 1 ± √{1 + 15} = 1 ± 4$", "$x_{1} = 5$, $x_{2} = -3$", "Probe: $25 - 10 - 15 = 0$ und $9 + 6 - 15 = 0$ ✓"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Zwei Fehler", "Mika löst zwei Gleichungen:<br>a) $x^{2} = 7x$, durch $x$ teilen: $x = 7$<br>b) $x^{2} + 8x + 7 = 0$: $x_{1|2} = 4 ± √{16 - 7}$<br><br>**Erkläre** die Fehler und **korrigiere**.",
+      ["a) Durch $x$ darf man nur teilen, wenn $x ≠ 0$ ist. So geht die Lösung 0 verloren.", "$x^{2} - 7x = x·(x - 7) = 0$, also $x_{1} = 0$ und $x_{2} = 7$", "b) Vor der Wurzel steht $-~{p|2}$, hier $-4$.", "$x_{1|2} = -4 ± 3$, also $x_{1} = -1$ und $x_{2} = -7$"]],
+    ["II–III", "Löse", "K3, K6", 4, "Verfahren wählen", "**Löse** mit einem möglichst kurzen Verfahren und begründe deine Wahl:<br>a) $(x - 4)^{2} = 9$<br>b) $5x^{2} + 10x = 0$<br>c) $x^{2} + 4x + 9 = 0$",
+      ["a) Wurzel ziehen, denn links steht schon ein Quadrat: $x - 4 = ±3$, also $7$ und $1$", "b) Ausklammern, denn es fehlt die Zahl ohne $x$: $5x·(x + 2) = 0$, also $0$ und $-2$", "c) $p,q$-Formel, denn alle drei Glieder kommen vor: $-2 ± √{4 - 9}$", "Unter der Wurzel steht $-5$. Es gibt **keine reelle Lösung**."]],
+    ["III", "Untersuche", "K3, K1", 5, "Welche Werte darf p haben?", "Gegeben ist die Gleichung $x^{2} + px + 9 = 0$.<br><br>**Untersuche**, für welche Zahlen $p$ sie genau eine, zwei oder keine reelle Lösung hat. Gib die Lösung an, wenn es nur eine gibt.",
+      ["Es kommt auf $(~{p|2})^{2} - 9$ an.", "**Eine** Lösung: $(~{p|2})^{2} = 9$, also $p = 6$ mit $x = -3$ oder $p = -6$ mit $x = 3$", "**Zwei** Lösungen: $(~{p|2})^{2} > 9$, also $p > 6$ oder $p < -6$", "**Keine** Lösung: $p$ liegt zwischen $-6$ und $6$."]]
+  ]),
+  jK("Schnittpunkte und Anwenden", [
+    ["I", "Lies ab", "K5", 1, "Parabel und Gerade", "**Lies** die Schnittpunkte von Parabel und Gerade **ab**.",
+      ["$(0|-1)$ und $(3|2)$"],
+      ma9qDia([-5, 7, -3, 4], [function(x){ return (x - 1)*(x - 1) - 2; }, function(x){ return x - 1; }], [[0, -1], [3, 2]])],
+    ["I–II", "Berechne", "K6", 2, "Schnittpunkte berechnen", "**Berechne** die Schnittpunkte der Graphen von $f(x) = x^{2} - 3x + 4$ und $g(x) = x + 1$.",
+      ["Gleichsetzen: $x^{2} - 3x + 4 = x + 1$, also $x^{2} - 4x + 3 = 0$", "$x_{1|2} = 2 ± √{4 - 3}$, also $x_{1} = 1$ und $x_{2} = 3$", "In $g$ einsetzen: $g(1) = 2$ und $g(3) = 4$", "Schnittpunkte: $(1|2)$ und $(3|4)$"]],
+    ["II", "Bestimme", "K4, K6", 3, "Kugelstoßen", "Die Flugbahn einer Kugel ist $h(x) = -0,1·(x - 4)^{2} + 3,6$. Dabei ist $x$ die Entfernung vom Abstoß und $h(x)$ die Höhe, beide in m.<br><br>**Bestimme** Abstoßhöhe, größte Höhe und Stoßweite.",
+      ["Abstoß bei $x = 0$: $h(0) = -0,1·16 + 3,6 = 2$, also **2 m**", "Größte Höhe im Scheitelpunkt $S(4|3,6)$: **3,6 m**", "Aufprall bei $h(x) = 0$: $(x - 4)^{2} = 36$, also $x - 4 = ±6$", "$x = 10$ passt, $x = -2$ liegt hinter dem Abstoß. Weite: **10 m**"]],
+    ["II–III", "Bestimme", "K4, K3", 4, "Gehege an der Hauswand", "Mit 20 m Zaun entsteht ein rechteckiges Gehege. Eine Seite ist eine lange Hauswand und braucht keinen Zaun.<br><br>**Bestimme** die Maße mit dem größten Flächeninhalt.",
+      ["$x$: Länge der beiden Seiten, die von der Wand weggehen (in m). Für die dritte bleibt $20 - 2x$.", "$A(x) = x·(20 - 2x)$ mit den Nullstellen 0 und 10", "Die Parabel ist nach unten offen. Der größte Wert liegt in der Mitte, bei $x = 5$.", "Maße: **5 m und 10 m**, Fläche $5·10 = 50$, also 50 m²"]],
+    ["III", "Beurteile", "K4, K1", 5, "Passt der Anhänger durch?", "Ein Torbogen hat die Form einer Parabel. Er ist am Boden 6 m breit und in der Mitte 4,5 m hoch. Ein beladener Anhänger ist 3 m breit und 3,3 m hoch.<br><br>**Beurteile** mit einer Rechnung, ob er durchfahren sollte.",
+      ["Ursprung am Boden in der Mitte, Scheitelpunkt $S(0|4,5)$: $f(x) = a·x^{2} + 4,5$", "Rand bei $x = 3$: $9a + 4,5 = 0$, also $a = -0,5$", "Kante des Anhängers bei $x = 1,5$: $f(1,5) = -0,5·2,25 + 4,5 = 3,375$", "Der Bogen ist dort rund 3,38 m hoch. Es bleiben etwa 7 cm Luft, aber nur genau in der Mitte.", "Rechnerisch passt er, in der Praxis ist es **zu knapp**."]]
+  ])
+]});
+/* ENDE PAKET ma9_quadrat */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -25982,6 +26079,50 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"9", titel:"Kreis, Prismen, Zylinder",
   ])
 });
 /* ENDE PAKET ma9_kreis */
+
+/* PAKET QUIZ ma9_quadrat */
+/* wie ma9qDia, mit Rand links und rechts, damit das Bild niedriger wird */
+function ma9qKlein(m, fn, pkt, tx){ return ma9qDia(m, fn, pkt, tx).replace('viewBox="0 0 480 300"', 'viewBox="-68 0 616 292"'); }
+Q_SAETZE.push({ fach:"Mathematik", stufe:"9", titel:"Quadratische Funktionen und Gleichungen",
+  unter:"Klasse 9, Training: Parabeln und ihre Gleichungen, Scheitelpunkt, Nullstellen, quadratische Gleichungen, p,q-Formel, Schnittpunkte und Sachaufgaben. Ohne Taschenrechner.",
+  sekunden:50, bereiche:["Normalparabel und Streckfaktor", "Scheitelpunktform", "Normalform", "Nullstellen", "Einfache Gleichungen", "p,q-Formel", "Schnittpunkte und Anwenden"],
+  fragen:jQ([
+    [0, "$f(x) = x^{2}$. Wie groß ist $f(-6)$?", ["$36$", "$-36$", "$-12$", "$12$"], "$(-6)·(-6) = 36$. Minus mal minus ergibt plus."],
+    [0, "Welcher Punkt liegt auf dem Graphen von $f(x) = 2x^{2}$?", ["$(-3|18)$", "$(3|36)$", "$(-3|-18)$", "$(3|12)$"], "Erst quadrieren, dann verdoppeln: $2·(-3)^{2} = 2·9 = 18$"],
+    [0, "Wie sieht der Graph von $f(x) = -3x^{2}$ im Vergleich zur Normalparabel aus?", ["schmaler, nach unten offen", "breiter, nach unten offen", "schmaler, nach oben offen", "breiter, nach oben offen"], "Das Minus dreht die Öffnung um. Der Betrag 3 ist größer als 1, also schmaler."],
+    [0, "Welche Gleichung gehört zum Graphen?", ["$f(x) = ~{1|2}x^{2}$", "$f(x) = 2x^{2}$", "$f(x) = ~{1|4}x^{2}$", "$f(x) = x^{2} + 2$"], "Der Punkt $(2|2)$ liegt auf dem Graphen: $a·2^{2} = 2$, also $a = ~{1|2}$", ma9qKlein([-6, 6, -1, 6], [function(x){ return 0.5*x*x; }], [[2, 2]])],
+    [0, "Zu welcher Funktion gehört die Tabelle?<br>$x$: 0 | 1 | 2 | 3<br>$y$: 0 | 3 | 12 | 27", ["$f(x) = 3x^{2}$", "$f(x) = 3x$", "$f(x) = x^{2} + 2$", "$f(x) = 9x^{2}$"], "Quadratzahlen 0, 1, 4, 9 mal 3. Doppeltes $x$ gibt hier vierfaches $y$."],
+    [1, "Welchen Scheitelpunkt hat der Graph von $f(x) = (x + 5)^{2} - 2$?", ["$S(-5|-2)$", "$S(5|-2)$", "$S(-5|2)$", "$S(-2|-5)$"], "Die Klammer ist null für $x = -5$."],
+    [1, "Welcher Graph gehört zu $f(x) = (x - 4)^{2} - 2$?", ["A", "B", "C", "D"], "Scheitelpunkt $S(4|-2)$: 4 nach rechts und 2 nach unten", ma9qKlein([-7, 7, -3, 5], [function(x){ return (x + 4)*(x + 4) + 1; }, function(x){ return (x + 4)*(x + 4) - 2; }, function(x){ return (x - 4)*(x - 4) + 1; }, function(x){ return (x - 4)*(x - 4) - 2; }], [], [[-4, 1.8, "A"], [-4, -1.2, "B"], [4, 1.8, "C"], [4, -1.2, "D"]]), {fest:1, r:3}],
+    [1, "Welche Gleichung gehört zum Graphen?", ["$f(x) = -(x - 2)^{2} + 3$", "$f(x) = -(x + 2)^{2} + 3$", "$f(x) = (x - 2)^{2} + 3$", "$f(x) = -(x - 3)^{2} + 2$"], "Scheitelpunkt $S(2|3)$, nach unten offen", ma9qKlein([-4, 8, -3, 4], [function(x){ return 3 - (x - 2)*(x - 2); }])],
+    [1, "Welche Symmetrieachse hat der Graph von $f(x) = 3·(x - 4)^{2} + 7$?", ["$x = 4$", "$x = -4$", "$x = 7$", "$x = 3$"], "Sie geht senkrecht durch den Scheitelpunkt $S(4|7)$."],
+    [1, "Was ist der kleinste Funktionswert von $f(x) = (x - 1)^{2} + 6$?", ["$6$", "$1$", "$7$", "$-1$"], "Das Quadrat ist mindestens 0. Der kleinste Wert ist also 6, an der Stelle 1."],
+    [2, "Welcher Term ist gleich $(x + 7)^{2}$?", ["$x^{2} + 14x + 49$", "$x^{2} + 49$", "$x^{2} + 7x + 49$", "$x^{2} + 14x + 14$"], "Erste binomische Formel. Das gemischte Glied $2·7·x$ darf nicht fehlen."],
+    [2, "Wo schneidet der Graph von $f(x) = x^{2} - 4x + 7$ die $y$-Achse?", ["in $(0|7)$", "in $(7|0)$", "in $(0|-4)$", "in $(2|3)$"], "$f(0) = 7$. $(2|3)$ ist der Scheitelpunkt."],
+    [2, "Welche Zahl ergänzt $x^{2} - 12x$ zu einem Quadrat $(x - …)^{2}$?", ["$36$", "$144$", "$-36$", "$24$"], "Die Hälfte von 12 ist 6, und $6^{2} = 36$: $(x - 6)^{2} = x^{2} - 12x + 36$"],
+    [2, "Welche Scheitelpunktform gehört zu $f(x) = x^{2} + 8x + 10$?", ["$f(x) = (x + 4)^{2} - 6$", "$f(x) = (x + 4)^{2} + 10$", "$f(x) = (x + 4)^{2} + 26$", "$f(x) = (x + 8)^{2} - 54$"], "$x^{2} + 8x + 16 - 16 + 10$. Die ergänzte 16 muss man wieder abziehen."],
+    [3, "Welche Nullstellen hat $f(x) = (x - 3)·(x + 7)$?", ["$3$ und $-7$", "$-3$ und $7$", "$3$ und $7$", "nur $-21$"], "$x - 3 = 0$ oder $x + 7 = 0$. $-21$ ist $f(0)$."],
+    [3, "Welcher Funktionsterm gehört zum Graphen?", ["$~{1|2}(x + 2)·(x - 4)$", "$~{1|2}(x - 2)·(x + 4)$", "$2(x + 2)·(x - 4)$", "$-~{1|2}(x + 2)·(x - 4)$"], "Nullstellen $-2$ und $4$, nach oben offen. Bei $x = 0$ ist $~{1|2}·2·(-4) = -4$.", ma9qKlein([-5, 7, -5, 2], [function(x){ return 0.5*(x + 2)*(x - 4); }])],
+    [3, "Eine Parabel hat die Nullstellen 1 und 9. Welche $x$-Koordinate hat ihr Scheitelpunkt?", ["$5$", "$4$", "$8$", "$10$"], "Er liegt in der Mitte: $~{1 + 9|2} = 5$"],
+    [3, "Wie viele Nullstellen hat $f(x) = (x - 5)^{2} + 2$?", ["keine", "eine", "zwei", "unendlich viele"], "Der Scheitelpunkt $S(5|2)$ liegt über der $x$-Achse, und die Parabel ist nach oben offen."],
+    [3, "Welche faktorisierte Form hat $f(x) = x^{2} + 7x + 10$?", ["$(x + 2)·(x + 5)$", "$(x - 2)·(x - 5)$", "$(x + 1)·(x + 10)$", "$(x + 3)·(x + 4)$"], "Gesucht sind zwei Zahlen mit Summe 7 und Produkt 10."],
+    [4, "Welche Lösungen hat $x^{2} = 11x$?", ["$0$ und $11$", "nur $11$", "$11$ und $-11$", "$√{11}$ und $-√{11}$"], "$x·(x - 11) = 0$. Wer durch $x$ teilt, verliert die Lösung 0."],
+    [4, "Welche Lösungen hat $(x - 3)^{2} = 16$?", ["$7$ und $-1$", "nur $7$", "$4$ und $-4$", "$19$ und $-13$"], "$x - 3 = 4$ oder $x - 3 = -4$"],
+    [4, "Welche Gleichung hat **keine** reelle Lösung?", ["$(x - 1)^{2} = -4$", "$(x + 3)^{2} = 0$", "$x^{2} - 4 = 0$", "$x^{2} = -4x$"], "Ein Quadrat ist nie negativ. $x^{2} = -4x$ hat die Lösungen $0$ und $-4$."],
+    [4, "Welche Gleichung löst man am schnellsten durch **Wurzelziehen**?", ["$(x - 6)^{2} = 5$", "$x^{2} - 6x = 0$", "$x^{2} + 6x = 5$", "$x·(x - 6) = 5$"], "Links muss ein Quadrat stehen und rechts eine Zahl: $x - 6 = ±√{5}$"],
+    [5, "Welche Werte haben $p$ und $q$ bei der Gleichung $x^{2} + 3x = 10$?", ["$p = 3$, $q = -10$", "$p = 3$, $q = 10$", "$p = -3$, $q = 10$", "$p = 10$, $q = 3$"], "Rechts muss 0 stehen: $x^{2} + 3x - 10 = 0$"],
+    [5, "Welcher Ansatz passt zu $x^{2} + 6x - 16 = 0$?", ["$x_{1|2} = -3 ± √{9 + 16}$", "$x_{1|2} = 3 ± √{9 + 16}$", "$x_{1|2} = -3 ± √{9 - 16}$", "$x_{1|2} = -6 ± √{36 + 16}$"], "$-~{p|2} = -3$. Wegen $q = -16$ steht unter der Wurzel $9 - (-16)$."],
+    [5, "Welche Lösungen hat $x^{2} - 10x + 21 = 0$?", ["$3$ und $7$", "$-3$ und $-7$", "$-3$ und $7$", "$1$ und $21$"], "$5 ± √{25 - 21} = 5 ± 2$"],
+    [5, "Wie viele reelle Lösungen hat $x^{2} - 4x + 5 = 0$?", ["keine", "genau eine", "genau zwei", "unendlich viele"], "Unter der Wurzel steht $4 - 5 = -1$."],
+    [5, "Was ist der erste Schritt, um $2x^{2} + 12x - 14 = 0$ mit der $p,q$-Formel zu lösen?", ["alles durch 2 teilen", "14 auf beiden Seiten addieren", "$2x$ ausklammern", "$p = 12$ und $q = -14$ einsetzen"], "Die Formel gilt nur, wenn vor $x^{2}$ der Faktor 1 steht: $x^{2} + 6x - 7 = 0$"],
+    [6, "An welchen Stellen schneiden sich die Graphen von $f(x) = x^{2}$ und $g(x) = 2x + 3$?", ["$-1$ und $3$", "$1$ und $-3$", "$0$ und $2$", "$1$ und $9$"], "$x^{2} - 2x - 3 = 0$, also $x = 1 ± 2$. $1$ und $9$ sind die $y$-Werte."],
+    [6, "Wie viele gemeinsame Punkte haben die Graphen von $f(x) = x^{2} + 2$ und $g(x) = 1$?", ["keinen", "genau einen", "genau zwei", "genau drei"], "Der tiefste Punkt der Parabel ist $(0|2)$. Die Gerade liegt darunter."],
+    [6, "Ein Ball fliegt auf der Bahn $h(x) = -0,2·(x - 5)^{2} + 6$ (Maße in m). Was ist seine größte Höhe?", ["6 m", "5 m", "1 m", "11 m"], "Scheitelpunkt $S(5|6)$. 1 m ist die Höhe am Anfang, bei $x = 0$."],
+    [6, "Ein Rechteck ist 4 cm länger als breit und 45 cm² groß. Welche Gleichung passt für die Breite $x$ in cm?", ["$x·(x + 4) = 45$", "$x·4x = 45$", "$x + (x + 4) = 45$", "$2x + 2·(x + 4) = 45$"], "Breite mal Länge. $4x$ wäre viermal so lang. Die Lösung ist $x = 5$."],
+    [6, "Alle Rechtecke mit 20 cm Umfang werden verglichen. Welches hat den größten Flächeninhalt?", ["5 cm mal 5 cm", "6 cm mal 4 cm", "9 cm mal 1 cm", "Alle sind gleich groß."], "$A(x) = x·(10 - x)$ hat die Nullstellen 0 und 10, der größte Wert 25 liegt bei $x = 5$."]
+  ])
+});
+/* ENDE PAKET ma9_quadrat */
 
 /* == ENDE QUIZ-PAKETE == */
 
