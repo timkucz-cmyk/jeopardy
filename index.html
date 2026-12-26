@@ -832,6 +832,81 @@
   .ft-rest{margin-top:-8px; font-size:14px; color:var(--fg-4); text-align:right;}
   .ft-nav{display:flex; gap:12px;}
   .ft-nav .btn{flex:1; justify-content:center; font-size:20px; padding:14px;}
+
+  /* ---------- Fehlerjagd: iPad quer ----------
+     Alles auf eine Bildschirmseite: Rechenweg links (Bild daneben statt
+     darueber), Uhr und Punkte rechts, Knoepfe unten. Beamer (ab 1400 px)
+     und Hochformat bleiben, wie sie sind. Regel: doku/tablet_runden.md. */
+  @media (min-width:1000px) and (max-width:1400px) and (max-height:900px) and (orientation:landscape){
+    body.fquer{padding:10px 20px 8px;}
+    body.fquer .topbar{display:none;}
+    body.fquer .turnbar{border-top:0; padding:0 0 8px; margin-bottom:12px; flex-wrap:nowrap;}
+    body.fquer .turnbar .who{font-size:19px; line-height:1.2;}
+    body.fquer .turnbar .who .label{margin-bottom:0;}
+    body.fquer .turnbar .btn, body.fquer .fjagd .btn{min-height:44px;}
+    body.fquer .fjagd{grid-template-columns:minmax(0,1fr) 270px; grid-template-rows:auto auto 1fr; gap:12px 14px;}
+    body.fquer .fjagd > div:first-child{display:contents;}
+    body.fquer .fjagd .floesung{grid-column:1; grid-row:1 / span 3; padding:16px 20px;}
+    body.fquer .fjagd .timerbox{grid-column:2; grid-row:1; margin:0; padding:8px 10px 8px 14px; gap:0 8px; flex-wrap:nowrap;}
+    body.fquer .fjagd .timer{font-size:34px; min-width:0; flex:1;}
+    body.fquer .fjagd .timer-label{display:none;}
+    body.fquer .fjagd .timerbox .row{gap:2px; flex-wrap:nowrap;}
+    body.fquer .fjagd .timerbox .btn{padding:8px 10px;}
+    body.fquer .fjagd > div:first-child > .row{grid-column:1 / span 2; grid-row:4; margin:0 !important;}
+    body.fquer .fjagd > div:last-child{grid-column:2; grid-row:2;}
+    body.fquer .bpanel{padding:12px 14px;}
+    body.fquer .bpanel .note{margin:2px 0 0 !important; font-size:14px; line-height:1.35;}
+    body.fquer #fGruppenListe{margin-top:4px !important;}
+    body.fquer .fgruppe{padding:4px 4px; gap:4px 8px;}
+    body.fquer .fg-knopf{min-height:44px; padding:4px 6px;}
+    body.fquer .fg-knopf:disabled{display:none;}
+    body.fquer .fstart{font-size:23px; line-height:1.3; margin-top:6px; padding-bottom:10px;}
+    body.fquer ol.fzeilen{margin-top:6px;}
+    body.fquer ol.fzeilen li{padding:5px 8px; gap:12px; grid-template-columns:26px minmax(0,1fr) auto;}
+    body.fquer .fz-term{font-size:30px;}
+    body.fquer .fkorrektur{margin-top:10px; padding:10px 16px;}
+    body.fquer .fk-zeile{font-size:23px; margin-top:4px;}
+    body.fquer .fk-wort{line-height:1.4; margin-top:4px;}
+    /* Bild rechts neben den Zeilen */
+    body.fquer .fmitbild{display:grid; grid-template-columns:minmax(0,1fr) 42%; column-gap:18px; align-content:start;}
+    body.fquer .fmitbild > *{grid-column:1 / span 2;}
+    body.fquer ol.fzeilen.mitwahl li{grid-template-columns:26px minmax(0,1fr) auto auto;}
+    body.fquer .fmitbild > .fkorrektur{grid-row:4;}
+    body.fquer .fbildbox{margin:10px 0 4px;}
+    body.fquer .fbild{max-height:24vh; max-width:480px;}
+    body.fquer .fmitbild > .fzeilen{grid-column:1; grid-row:3;}
+    body.fquer .fmitbild > .fbildbox{grid-column:2; grid-row:3; margin:12px 0 0; align-self:start;}
+    body.fquer .fmitbild .fbild{max-height:46vh;}
+    /* Aufgeloest mit Antworten oder mehr als vier Gruppen: breitere Wertung, Knoepfe neben dem Namen */
+    body.fquer .fjagd.fantw{grid-template-columns:minmax(0,1fr) 370px;}
+    body.fquer .fantw .fgruppe{grid-template-columns:minmax(0,1fr) auto 30px; padding:5px 4px; gap:2px 8px;}
+    body.fquer .fantw .fg-name{grid-column:1; grid-row:1; overflow-wrap:anywhere;}
+    body.fquer .fantw .fg-knoepfe{grid-column:2; grid-row:1;}
+    body.fquer .fantw .fg-punkte{grid-column:3; grid-row:1;}
+    body.fquer .fantw .fg-antwort{grid-column:1 / span 3; grid-row:2; font-size:15px; line-height:1.3;}
+    /* Tablet der Gruppe: Aufgabe links, Begruendung und Knoepfe rechts */
+    body.handy .hbody > .ftab.faufg{
+      max-width:none; display:grid; grid-template-columns:minmax(0,1fr) 290px;
+      grid-template-rows:auto auto auto 1fr; gap:10px 16px; align-items:start;
+    }
+    .ftab.faufg > *{grid-column:2;}
+    .ftab.faufg > .floesung{grid-column:1; grid-row:1 / span 4; padding:14px 16px;}
+    .ftab.faufg .fstart{font-size:23px; line-height:1.3; margin-top:6px; padding-bottom:10px;}
+    .ftab.faufg .fz-term{font-size:30px;}
+    .ftab.faufg ol.fzeilen{margin-top:6px;}
+    .ftab.faufg ol.fzeilen li{padding:6px 8px; min-height:48px; gap:12px; grid-template-columns:26px minmax(0,1fr) auto;}
+    .ftab.faufg .ft-hinweis{text-align:left;}
+    .ftab.faufg .fbildbox{margin:10px 0 4px;}
+    .ftab.faufg .fbild{max-height:24vh; max-width:480px;}
+    .ftab.faufg .ft-feld textarea{height:142px;}
+    .ftab.faufg .ft-nav{align-self:start;}
+    .ftab.faufg .ft-nav .btn{font-size:18px; padding:12px 8px;}
+    .ftab.faufg .fmitbild{display:grid; grid-template-columns:minmax(0,1fr) 42%; column-gap:18px; align-content:start;}
+    .ftab.faufg .fmitbild > *{grid-column:1 / span 2;}
+    .ftab.faufg .fmitbild > .fzeilen{grid-column:1; grid-row:3;}
+    .ftab.faufg .fmitbild > .fbildbox{grid-column:2; grid-row:3; margin:12px 0 0;}
+    .ftab.faufg .fmitbild .fbild{max-height:46vh;}
+  }
   .ft-uebersicht{list-style:none; margin:0; padding:0; background:var(--surface-page); border:1px solid var(--line-1); border-radius:6px;}
   .ft-uebersicht li{
     display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:16px; align-items:baseline;
@@ -962,6 +1037,7 @@
     font-size:20px; font-weight:600;
   }
   .hpunkte{font-family:var(--mono); color:var(--mathe);}
+  body.handy .hwrap{min-height:calc(100dvh - 3px);}   /* 3 px Farbstreifen oben */
   .hbody{flex:1; display:flex; flex-direction:column; gap:14px; padding:16px;}
   .hmitte{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; text-align:center; padding:24px;}
   .hmitte > .ic{color:var(--ok);}
@@ -18211,6 +18287,13 @@ function fMischen(n){
    FEHLERJAGD: Anzeige
    ----------------------------------------------------------------------- */
 
+/* iPad quer: hohe Bilder stehen neben den Zeilen, flache (Zahlenstrahl)
+   darueber, sonst waere ihre Beschriftung zu klein. */
+function fBildKlasse(a){
+  var v = /viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/.exec(a.bild || "");
+  return a.bild && !(v && v[1] / v[2] > 2.8) ? " fmitbild" : "";
+}
+
 function fRender(){
   var a = faufgabe(), auf = (fstate.phase === "loesung");
 
@@ -18219,6 +18302,7 @@ function fRender(){
   el("fStart").style.display = a.start ? "block" : "none";
   el("fBild").innerHTML = a.bild || "";
   el("fBild").style.display = a.bild ? "block" : "none";
+  el("fBild").parentNode.className = "floesung" + fBildKlasse(a);
 
   var ol = el("fZeilen");
   ol.innerHTML = "";
@@ -18241,6 +18325,7 @@ function fRender(){
     ol.appendChild(li);
   });
   el("fTimerBox").style.display = fstate.tab ? "none" : "";
+  el("fSpielPhase").className = "fjagd" + (auf && (fstate.tab || fstate.gruppen > 4) ? " fantw" : "");
 
   el("fKorrektur").style.display = auf ? "block" : "none";
   if(auf){
@@ -31761,8 +31846,8 @@ function ftRender(){
     return '<li data-tz="' + (i + 1) + '"' + (ant.z === i + 1 ? ' class="gewaehlt"' : '') + '>' +
       '<span class="fz-term">' + d.t + '</span><span class="fz-op">' + (d.op || "") + '</span></li>';
   }).join("");
-  body.innerHTML = '<div class="ftab">' +
-    '<div class="floesung"><span class="label">' + a.auftrag + '</span>' +
+  body.innerHTML = '<div class="ftab faufg">' +
+    '<div class="floesung' + fBildKlasse(a) + '"><span class="label">' + a.auftrag + '</span>' +
       (a.start ? '<div class="fstart">' + a.start + '</div>' : '') +
       (a.bild ? '<div class="fbildbox">' + a.bild + '</div>' : '') +
       '<ol class="fzeilen">' + zeilen + '</ol></div>' +
@@ -47415,6 +47500,7 @@ function zeigeSeite(name){
   });
   document.body.classList.toggle("handy", name === "quizHandy");
   document.body.classList.toggle("start", name === "startseite");
+  document.body.classList.toggle("fquer", name === "fehlerGame");
   document.body.classList.toggle("einstellung",
     ["setup", "bingoSetup", "fehlerSetup", "quizSetup", "diagSetup"].indexOf(name) >= 0);
   if(name === "mmSetup") document.body.classList.add("einstellung");

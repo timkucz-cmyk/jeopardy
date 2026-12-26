@@ -23,6 +23,21 @@ einsammeln (mehrere Teile wechseln alle 1,6 s) und im Beamer-Tab
 Codes im Wechsel gemalt werden. Für eine zweite Gruppe im selben Browser
 `fehlerjagd_tablet_v1` löschen.
 
+### Fehlerjagd auf dem iPad quer
+
+Von 1000 bis 1400 px Breite und bis 900 px Höhe im Querformat gilt ein eigenes,
+kompaktes Layout (Medienabfrage „Fehlerjagd: iPad quer“, am Beamer über
+`body.fquer`, am Tablet über `.ftab.faufg`). Ziel: jede Aufgabe passt bei
+1180×820 ohne Scrollen, auch aufgelöst. Deshalb zentral ändern und keine Aufgabe
+kürzen. Regeln:
+
+- Zeilen 30 px, Tippflächen mindestens 44 px, Beschriftung im Bild möglichst ab 12 px.
+- Hohe Bilder stehen neben den Zeilen, flache (Breite über 2,8-mal Höhe) darüber;
+  das entscheidet `fBildKlasse` am `viewBox`.
+- Ab fünf Gruppen oder mit Tablet-Antworten steht die Wertung nach dem Auflösen
+  breiter, die Knöpfe neben dem Namen (`fantw`).
+- Beamer (1920×1080) und Hochformat bleiben unberührt.
+
 ### Live-Quiz
 
 Der Browser-Durchlauf zeigt nur die Beamer-Seite. Das Tablet ist dieselbe
