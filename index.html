@@ -23926,7 +23926,7 @@ var Q10_ENERGIEFORMEN = {
     {
       b:4,
       q:"Welche Größe ist <b>keine</b> Energie?",
-      a:["Leistung, gemessen in Watt", "Wärme, gemessen in Joule", "Arbeit, gemessen in Joule", "Stromverbrauch in kWh"], r:0,
+      a:["Leistung, gemessen in Watt", "Wärme, gemessen in Joule", "Arbeit, gemessen in Joule", "elektrische Energie, gemessen in kWh"], r:0,
       s:"Leistung sagt, wie schnell Energie umgewandelt oder übertragen wird (Energie pro Zeit). Wärme und Arbeit sind übertragene Energie, kWh ist eine Energieeinheit."
     },
     {
@@ -37000,7 +37000,7 @@ var DM_10_ENERGIE = {
       h:"Ein Teil der Energie ist noch Höhenenergie.",
       b:[[dmSw("E_kin", "400 J"), "Das ist die Höhenenergie in 1 m Höhe."],
          [dmSw("E_kin", "2400 J"), "Die Gesamtenergie bleibt 2000 J."]] },
-    { q:"Eine schwerere Fahrerin startet am selben Ort, zusammen 60 kg. Wie schnell ist sie im Ziel?", k:"60 kg statt 40 kg: Tempo im Ziel?",
+    { q:"Eine schwerere Fahrerin startet am selben Ort, zusammen 60 kg. Ist sie im Ziel schneller, langsamer oder genauso schnell?", k:"60 kg statt 40 kg: Tempo im Ziel?",
       e:"genauso schnell", s:"Die Masse kürzt sich: "+dmU(phM("½ · v² = g · H"))+". Mehr Masse heißt mehr Energie, aber auch mehr zu beschleunigen.",
       h:"Schreibe die Energieerhaltung auf. Was passiert mit der Masse?",
       b:[["schneller", "Mehr Höhenenergie, aber auch mehr kinetische Energie für dasselbe Tempo."],
@@ -44894,13 +44894,13 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Energie­entwertung # Ein Teil wird zu nicht nutzbarer thermischer Energie",
     "Wirkungsgrad # nutzbare durch zugeführte Energie",
     "Energiefluss­diagramm # Pfeile zeigen, wohin die Energie geht",
-    "Flaschenzug # halbe Kraft, doppelter Weg",
+    "Flaschenzug # Seil über mehrere Rollen: weniger Kraft, dafür mehr Weg",
     "goldene Regel der Mechanik # Was man an Kraft spart, legt man an Weg zu",
     "Perpetuum mobile # Maschine, die ewig läuft, gibt es nicht",
-    "Achterbahn # Höhenenergie und Bewegungsenergie wechseln sich ab",
-    "Pendel # kommt höchstens auf die Ausgangshöhe zurück"
+    "Achterbahn # Der Wagen fährt ohne Motor durch Täler und über Hügel",
+    "Pendel # Schwingt am Faden hin und her, höchstens bis zur Ausgangshöhe"
   ], [
-    "$E_{H} = m · g · h$ # Formel # Wie berechnet man die Höhenenergie?",
+    "$E_{pot} = m · g · H$ # Formel # Wie berechnet man die Höhenenergie?",
     "$E_{kin} = {1/2} · m · v²$ # Formel # Wie berechnet man die Bewegungsenergie?",
     "$P = {E/t}$ # Formel # Wie berechnet man die Leistung?",
     "200 J # Höhenenergie # Ein 10-kg-Sack wird 2 m gehoben, rechne mit 10 N/kg. Wie groß ist die Höhenenergie?",
@@ -45007,7 +45007,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Durchschnitts­geschwindigkeit # Gesamtweg durch Gesamtzeit",
     "Brems­verzögerung # Negative Beschleunigung",
     "Anfangs­geschwindigkeit # Geschwindigkeit zu Beginn der Messung",
-    "Fallröhre # Darin fallen Feder und Kugel gleich schnell",
+    "Fallröhre # Luftleeres Glasrohr, in dem Feder und Kugel gleich schnell fallen",
     "Galileo Galilei # untersuchte die Fallbewegung",
     "Vollbremsung # So stark bremsen wie möglich",
     "Startbahn # Dort beschleunigt ein Flugzeug"
