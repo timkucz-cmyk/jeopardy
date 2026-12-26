@@ -12550,6 +12550,116 @@ KATALOGE.push({ id:"ph9_optik",
 ]});
 /* ENDE PAKET ph9_optik */
 
+/* PAKET JEOPARDY ph9_radio */
+/* Zeichenhilfen Radioaktivitaet, nutzt ph7Op… aus dem Paket ph7_optik */
+function ph9RaR(x){ return +x.toFixed(1); }
+function ph9RaNr(x, y, n){
+  return '<circle cx="' + x + '" cy="' + y + '" r="14" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2"/><text x="' + x + '" y="' + (y + 6.5) + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:700">' + n + '</text>';
+}
+function ph9RaRe(x, y, b, h, farbe, rand){ return '<rect x="' + x + '" y="' + y + '" width="' + b + '" height="' + h + '" style="fill:var(' + farbe + '); stroke:var(--fg-1); stroke-width:' + (rand === undefined ? 2 : rand) + '"/>'; }
+/* Zerfallskurve exakt: n Startwert, T Halbwertszeit */
+function ph9RaKurve(n, T, xmax, gx, lx, gy, xname, yname){
+  var p = [], i;
+  for(i = 0; i <= 80; i++) p.push([xmax*i/80, n*Math.pow(0.5, xmax*i/80/T)]);
+  /* Achsenname unter die Achse, sonst laeuft die Kurve hindurch */
+  return kDia({xmax:xmax, ymax:n, gx:gx, lx:lx, gy:gy, xname:xname, yname:yname, linien:[{p:p, farbe:"--mathe"}]}).replace('y="228" text-anchor="end">' + xname, 'y="277" text-anchor="end">' + xname);
+}
+KATALOGE.push({ id:"ph9_radio",
+  titel:"Physik — Radioaktivität", fach:"Physik", stufe:"9", inhalt:"Radioaktivität",
+  unter:"Klasse 9, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner sinnvoll", bezug:"Checkliste 9",
+  kategorien:[
+  jK("Atomkern und Isotope", [
+    ["I", "Nenne", "Fachwissen", 1, "Bausteine des Atoms", "**Nenne** die drei Bausteine eines Atoms. **Gib** jeweils die Ladung und den Ort **an**.",
+      ["**Proton:** positiv, im Kern", "**Neutron:** ungeladen, im Kern", "**Elektron:** negativ, in der Hülle"]],
+    ["I–II", "Bestimme", "Fachwissen", 2, "Zwei Sorten Kalium", "Kalium hat die Kernladungszahl 19. In der Natur kommen unter anderem Kalium-39 und Kalium-40 vor.<br><br>**Bestimme** für beide neutralen Atome die Zahl der Protonen, Neutronen und Elektronen. **Gib an**, wie man solche Atomsorten nennt.",
+      ["**Kalium-39:** 19 Protonen, $39 - 19 = 20$ Neutronen, 19 Elektronen", "**Kalium-40:** 19 Protonen, $40 - 19 = 21$ Neutronen, 19 Elektronen", "Gleiche Protonenzahl, verschiedene Neutronenzahl: Das sind **Isotope**."]],
+    ["II", "Deute", "Erkenntnisgewinnung", 3, "Rutherfords Versuch", "Rutherfords Team schoss positive Alphateilchen auf eine sehr dünne Goldfolie.<br>1) Fast alle flogen geradeaus hindurch.<br>2) Einige wurden abgelenkt.<br>3) Sehr wenige prallten zurück.<br><br>**Deute** jede Beobachtung.",
+      ["1) Das Atom ist **fast leer**.", "2) Im Atom gibt es eine **positive** Ladung, die die positiven Alphateilchen abstößt.", "3) Diese Ladung und fast die ganze Masse sitzen in einem **winzigen, schweren Kern**. Nur selten fliegt ein Teilchen genau darauf zu."]],
+    ["II–III", "Erkläre", "Fachwissen", 4, "Kräfte im Kern", "Calcium-40 hat 20 Protonen und 20 Neutronen, Blei-208 hat 82 Protonen und 126 Neutronen. Beide Kerne sind stabil.<br><br>**Vergleiche** die Neutronenzahl je Proton. **Erkläre** den Unterschied mit den Kräften im Kern.",
+      ["Calcium: $20 : 20 = 1$, Blei: $126 : 82 ≈ 1,5$", "**Coulombkraft:** Alle Protonen im Kern stoßen einander ab, auch über den ganzen Kern hinweg.", "**Kernkraft:** Sie hält Protonen und Neutronen zusammen, wirkt aber nur zwischen direkten Nachbarn.", "Je mehr Protonen, desto stärker die Abstoßung. Zusätzliche Neutronen bringen **Kernkraft ohne weitere Abstoßung**."]],
+    ["III", "Beurteile", "Bewertung", 5, "Das Atom als Modell", "Ein Atom ist etwa 50 000-mal so breit wie sein Kern. Lina will ein maßstäbliches Modell bauen, der Kern ist eine Perle mit 2 mm Durchmesser.<br><br>**Berechne** den Durchmesser des Atoms. **Beurteile** übliche Atombilder im Buch und den Satz: „Zwischen Kern und Elektronen ist Luft.“",
+      ["$50 000·2 [mm] = 100 000 [mm] = 100 [m]$. Das Modell wäre so groß wie ein Fußballfeld.", "**Bilder im Buch** sind nicht maßstäblich, der Kern ist viel zu groß gezeichnet. Aufbau und Ladungen zeigen sie trotzdem gut.", "**„Luft“ ist falsch:** Luft besteht selbst aus Atomen. Zwischen Kern und Elektronen ist kein Stoff.", "Fast die ganze Masse sitzt im winzigen Kern."]]
+  ]),
+  jK("Alpha, Beta, Gamma", [
+    ["I", "Ordne zu", "Fachwissen", 1, "Drei Strahlungsarten", "**Ordne** Alpha-, Beta- (β⁻) und Gammastrahlung **zu**, woraus sie besteht:<br><br>Elektronen, elektromagnetische Strahlung, Heliumkerne<br><br>**Gib** jeweils die Ladung **an**.",
+      ["**Alpha:** Heliumkerne (2 Protonen, 2 Neutronen), positiv", "**Beta (β⁻):** schnelle Elektronen aus dem Kern, negativ", "**Gamma:** energiereiche elektromagnetische Strahlung, ungeladen"]],
+    ["I–II", "Ordne zu", "Fachwissen", 2, "Was schirmt ab?", "Drei Strahlungsarten treffen auf Papier, 5 mm Aluminium und 5 cm Blei.<br><br>**Ordne** den Strahlungen 1 bis 3 die Namen **zu** und **begründe**.",
+      ["**1 Beta:** geht durch Papier, wird von einigen Millimetern Aluminium gestoppt", "**2 Alpha:** wird schon von Papier gestoppt", "**3 Gamma:** geht durch Papier und Aluminium. Dickes Blei schwächt sie stark, ein kleiner Rest kommt durch."],
+      ph7OpSvg(480, 214, ph9RaRe(140, 26, 4, 156, "--surface-page", 1.5) + ph9RaRe(245, 26, 12, 156, "--line-2") + ph9RaRe(345, 26, 48, 156, "--fg-3") +
+        ph7OpP(50, 52, 244, 52, "--mathe", 0.3) + ph7OpP(50, 104, 139, 104, "--mathe", 0.6) + ph7OpP(50, 156, 344, 156, "--mathe", 0.2) + ph7OpW("M393 156H450", "--mathe", 1.4, "5 5") +
+        ph9RaNr(28, 52, 1) + ph9RaNr(28, 104, 2) + ph9RaNr(28, 156, 3) + ph7OpT(142, 206, "Papier") + ph7OpT(251, 206, "Aluminium") + ph7OpT(369, 206, "Blei"))],
+    ["II", "Begründe", "Fachwissen", 3, "Ablenkung im Magnetfeld", "Ein Präparat sendet alle drei Strahlungsarten aus. Das Bild zeigt ihre Wege im Magnetfeld. Die Kreuze bedeuten: Das Feld zeigt in die Bildebene hinein. In Wirklichkeit ist der Unterschied der Krümmungen noch viel größer.<br><br>**Ordne** Alpha, Beta (β⁻) und Gamma **zu** und **begründe**.",
+      ["**2 Gamma:** keine Ladung, also keine Ablenkung", "**1 und 3** werden in entgegengesetzte Richtungen abgelenkt. Ihre Ladungen haben verschiedene Vorzeichen.", "**3 Beta:** Elektronen haben eine sehr kleine Masse und werden stark abgelenkt.", "**1 Alpha:** Heliumkerne haben eine über 7000-mal so große Masse und werden nur wenig abgelenkt."],
+      (function(){
+        /* Feld zeigt in die Zeichenebene, Teilchen fliegen nach rechts: positive nach oben, negative nach unten */
+        var s = ph9RaRe(140, 8, 260, 190, "--surface-soft", 1.5), i, j, d = "", h = 520 - Math.sqrt(520*520 - 260*260), k;
+        for(i = 0; i < 5; i++) for(j = 0; j < 4; j++) d += "M" + (161 + 52*i) + " " + (27 + 48*j) + "l10 10m0 -10l-10 10";
+        k = Math.sqrt(105*105 - 12*12);
+        s += ph7OpW(d, "--line-3", 1.5) + ph7OpP(48, 103, 140, 103, "--mathe", 0.6) + ph7OpP(140, 103, 440, 103, "--mathe", 0.93);
+        s += ph7OpW("M140 103A520 520 0 0 0 400 " + ph9RaR(103 - h), "--mathe") + ph7OpP(400, ph9RaR(103 - h), 440, ph9RaR(103 - h - 40*Math.tan(Math.asin(0.5))), "--mathe", 0.7);
+        s += ph7OpW("M140 103A105 105 0 0 1 " + ph9RaR(140 + Math.sqrt(105*105 - 10*10)) + " 198", "--mathe") + ph7OpP(244.5, 198, 247, 222, "--mathe", 0.6);
+        return ph7OpSvg(480, 232, s + ph9RaRe(12, 90, 36, 26, "--fg-3") + ph7OpT(8, 140, "Präparat", "start") + ph9RaNr(460, 16, 1) + ph9RaNr(460, 103, 2) + ph9RaNr(275, 215, 3) + ph7OpT(396, 222, "Magnetfeld", "end"));
+      })()],
+    ["II–III", "Werte aus", "Erkenntnisgewinnung", 4, "Unbekanntes Präparat", "Samir misst die Impulse pro Minute hinter verschiedenen Stoffen. Der Abstand bleibt gleich, die Nullrate ist 20.<br><br>ohne Stoff: 1220, Papier: 1215<br>5 mm Aluminium: 420, 5 cm Blei: 38<br><br>**Werte** die Messung **aus**: Welche Strahlungsarten kommen am Zählrohr an?",
+      ["**Papier:** fast keine Änderung, 5 Impulse liegen in der Schwankung. Es ist **keine Alphastrahlung** nachweisbar.", "**Aluminium:** Die Rate sinkt stark, um rund 800. Es ist **Betastrahlung** dabei.", "Hinter dem Aluminium bleiben $420 - 20 = 400$ Impulse pro Minute: **Gammastrahlung**.", "**Blei** lässt nur noch einen kleinen Rest über der Nullrate durch. Das passt zu Gammastrahlung."]],
+    ["III", "Beurteile", "Bewertung", 5, "Bestrahlt oder radioaktiv?", "Frau Kaya wurde im Krankenhaus von außen mit Gammastrahlung behandelt. Herr Lund hat für seine Schilddrüse radioaktives Iod geschluckt.<br><br>**Beurteile** für beide, ob andere in ihrer Nähe danach Strahlung abbekommen können.",
+      ["**Frau Kaya:** Die Quelle blieb im Gerät. Gammastrahlung macht den Körper nicht radioaktiv, so wie dich Lampenlicht nicht zur Lampe macht. Besuch ist **unbedenklich**.", "**Herr Lund:** Der radioaktive **Stoff** ist in seinem Körper. Ein Teil der Strahlung gelangt nach außen.", "Er bleibt deshalb einige Tage auf einer besonderen Station. Das Iod zerfällt und wird ausgeschieden.", "Entscheidend ist: Traf jemanden nur Strahlung, oder hat er radioaktive Stoffe am oder im Körper?"]]
+  ]),
+  jK("Kerne zerfallen", [
+    ["I", "Gib an", "Fachwissen", 1, "Was ändert sich?", "**Gib an**, wie sich Massenzahl und Kernladungszahl ändern<br>a) beim Alphazerfall,<br>b) beim Betazerfall (β⁻),<br>c) beim Aussenden von Gammastrahlung.",
+      ["a) Massenzahl **um 4 kleiner**, Kernladungszahl **um 2 kleiner**", "b) Massenzahl **gleich**, Kernladungszahl **um 1 größer**", "c) Beide bleiben **gleich**, der Kern gibt nur Energie ab."]],
+    ["I–II", "Stelle auf", "Fachwissen", 2, "Zerfall von Americium", "Americium-241 (Am, Kernladungszahl 95) ist ein Alphastrahler.<br><br>**Stelle** die Zerfallsgleichung **auf**.<br>Ausschnitt aus dem Periodensystem: 92 U, 93 Np, 94 Pu, 95 Am, 96 Cm",
+      ["Massenzahl: $241 - 4 = 237$", "Kernladungszahl: $95 - 2 = 93$, das ist Neptunium (Np).", "$^{241}_{95}[Am] → ^{237}_{93}[Np] + ^{4}_{2}[He]$"]],
+    ["II", "Korrigiere", "Fachwissen", 3, "Fehler in der Gleichung", "Cäsium-137 (Cs, Kernladungszahl 55) sendet β⁻-Strahlung aus. Ole meint: „Ein Elektron fliegt weg, also bleibt Xenon-137 mit der Kernladungszahl 54.“<br><br>**Erkläre** Oles Fehler und **korrigiere**. Periodensystem: 54 Xe, 55 Cs, 56 Ba",
+      ["Das Elektron kommt nicht aus der Hülle, sondern aus dem **Kern**. Es ist negativ geladen.", "Im Kern wird ein **Neutron zu einem Proton** und einem Elektron (dazu ein Antineutrino).", "Der Kern hat danach ein Proton **mehr**: $55 + 1 = 56$, das ist Barium.", "$^{137}_{55}[Cs] → ^{137}_{56}[Ba] + ^{0}_{-1}[e]$", "Kontrolle: $56 + (-1) = 55$"]],
+    ["II–III", "Bestimme", "Erkenntnisgewinnung", 4, "Zerfallsreihe lesen", "Das Bild zeigt den Anfang der Zerfallsreihe von Thorium-232 in der Nuklidkarte.<br><br>**Bestimme** für jeden der vier Schritte die Zerfallsart und **nenne** die Nuklide 1 bis 4 mit Massenzahl.",
+      ["**α:** zwei Protonen und zwei Neutronen weniger. **β⁻:** ein Neutron weniger, ein Proton mehr", "Schritt 1 ist α: $90 + 142 = 232$, dann $88 + 140 = 228$, also **Radium-228**", "Schritte 2 und 3 sind β⁻: **Actinium-228**, dann **Thorium-228**", "Schritt 4 ist α: $88 + 136 = 224$, also **Radium-224**"],
+      (function(){
+        var s = "", i, j, X = function(n){ return 96 + 52*(n - 136); }, Y = function(z){ return 10 + 48*(90 - z); };
+        for(i = 136; i <= 142; i++){ for(j = 88; j <= 90; j++) s += ph9RaRe(X(i), Y(j), 52, 48, "--surface-page", 0.7); s += ph7OpT(X(i) + 26, 176, i); }
+        [["Ra", 88], ["Ac", 89], ["Th", 90]].forEach(function(q){ s += ph7OpT(86, Y(q[1]) + 31, q[1] + " " + q[0], "end"); });
+        [[142, 90, 140, 88], [140, 88, 139, 89], [139, 89, 138, 90], [138, 90, 136, 88]].forEach(function(q, k){
+          var x1 = X(q[0]) + 26, y1 = Y(q[1]) + 24, x2 = X(q[2]) + 26, y2 = Y(q[3]) + 24, l = Math.sqrt((x2 - x1)*(x2 - x1) + (y2 - y1)*(y2 - y1)), a = 16/l;
+          s += ph7OpP(ph9RaR(x1 + a*(x2 - x1)), ph9RaR(y1 + a*(y2 - y1)), ph9RaR(x2 - a*(x2 - x1)), ph9RaR(y2 - a*(y2 - y1)), "--mathe", l > 100 ? 0.6 : 0.6) + (k < 3 ? "" : "");
+        });
+        s += ph9RaNr(X(140) + 26, Y(88) + 24, 1) + ph9RaNr(X(139) + 26, Y(89) + 24, 2) + ph9RaNr(X(138) + 26, Y(90) + 24, 3) + ph9RaNr(X(136) + 26, Y(88) + 24, 4);
+        return ph7OpSvg(480, 206, s + ph7OpT(X(142) + 26, Y(90) + 30, "Start") + ph7OpT(278, 200, "Zahl der Neutronen"));
+      })()],
+    ["III", "Bestimme", "Fachwissen", 5, "Von Uran bis Blei", "Uran-238 (Kernladungszahl 92) wird über viele α- und β⁻-Zerfälle zu stabilem Blei-206 (Kernladungszahl 82).<br><br>**Bestimme**, wie viele Zerfälle von jeder Art nötig sind. **Begründe** deinen Weg.",
+      ["Nur α ändert die **Massenzahl**, jedes Mal um 4. Deshalb beginnt man damit.", "$238 - 206 = 32$ und $32 : 4 = 8$, also **8 α-Zerfälle**", "Dadurch sinkt die Kernladungszahl um $8·2 = 16$ auf $92 - 16 = 76$.", "Blei hat aber 82. Jeder β⁻-Zerfall erhöht sie um 1: $82 - 76 = 6$, also **6 β⁻-Zerfälle**."]]
+  ]),
+  jK("Zählrohr und Nullrate", [
+    ["I", "Nenne", "Fachwissen", 1, "Knacken ohne Präparat", "Das Zählrohr knackt, obwohl kein Präparat in der Nähe ist.<br><br>**Nenne** den Fachbegriff für diese Zählrate und zwei Ursachen.",
+      ["Das ist die **Nullrate**.", "Ursachen: Strahlung aus dem **Weltall**, radioaktive Stoffe in **Gestein** und Baustoffen, **Radon** in der Luft", "Sie ist natürlich und überall vorhanden."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Nullrate abziehen", "Ohne Präparat zählt Elif in 5 Minuten 90 Impulse. Mit Präparat zählt sie in 2 Minuten 456 Impulse.<br><br>**Berechne** die Impulsrate, die allein vom Präparat kommt.",
+      ["Nullrate: $90 : 5 = 18$ Impulse pro Minute", "Mit Präparat: $456 : 2 = 228$ Impulse pro Minute", "Nur Präparat: $228 - 18 = 210$ **Impulse pro Minute**", "Erst auf die gleiche Zeit umrechnen, dann abziehen."]],
+    ["II", "Erkläre", "Fachwissen", 3, "Wie ein Zählrohr zählt", "Das Bild zeigt ein Geiger-Müller-Zählrohr im Schnitt.<br><br>**Benenne** die Teile 1 bis 3. **Erkläre**, wie ein einzelner Impuls entsteht.",
+      ["**1** dünnes Fenster, **2** Zählgas, **3** Zähldraht (Pluspol), die Metallwand ist der Minuspol", "Strahlung dringt durch das Fenster ein und **ionisiert** Gasatome: Elektronen werden herausgeschlagen.", "Die Elektronen werden zum Draht beschleunigt und schlagen unterwegs weitere heraus. Eine **Elektronenlawine** entsteht.", "Es fließt kurz ein **Strom**. Er wird als ein Impuls gezählt und als Knacken hörbar."],
+      ph7OpSvg(480, 206, '<path d="M120 40H350V140H120" style="fill:var(--surface-soft); stroke:var(--fg-1); stroke-width:5"/>' + ph7OpW("M120 40V140", "--mathe", 3) + ph7OpW("M165 90H450V110", "--fg-1", 3) + ph9RaRe(344, 80, 12, 20, "--surface-page", 1.5) +
+        ph9RaRe(405, 110, 70, 34, "--surface-page") + ph7OpT(440, 133, "Zähler") + ph7OpW("M440 144V182H375M362 182H235V142", "--fg-1", 2.5) + ph7OpW("M375 168V196", "--fg-1", 3) + ph7OpW("M362 174V190", "--fg-1", 6) + ph7OpT(390, 172, "+") + ph7OpT(346, 172, "−") +
+        ph7OpP(20, 66, 108, 78, "--mathe", 0.8) + ph7OpT(18, 50, "Strahlung", "start") + ph7OpW("M104 118H119", "--fg-1", 1.8) + ph9RaNr(90, 118, 1) + ph9RaNr(200, 64, 2) + ph7OpW("M290 104V92", "--fg-1", 1.8) + ph9RaNr(290, 118, 3))],
+    ["II–III", "Prüfe", "Erkenntnisgewinnung", 4, "Doppelter Abstand", "Emil misst an einem kleinen Gammapräparat:<br>10 cm Abstand: 420 Impulse pro Minute<br>20 cm Abstand: 120 Impulse pro Minute<br>Nullrate: 20 Impulse pro Minute<br><br>Er vermutet: „Bei doppeltem Abstand kommt nur ein Viertel an.“ **Prüfe** das und **erkläre**, warum der erste Blick täuscht.",
+      ["Direkt verglichen: $420 : 120 = 3,5$, das passt scheinbar nicht.", "Die **Nullrate** muss abgezogen werden: $420 - 20 = 400$ und $120 - 20 = 100$", "$400 : 100 = 4$. Die Vermutung **passt** zur Messung.", "Die Nullrate kommt aus der Umgebung. Sie hängt nicht vom Abstand zum Präparat ab und verfälscht den Vergleich."]],
+    ["III", "Beurteile", "Bewertung", 5, "Strahlt der Stein?", "Lea misst fünfmal je eine Minute ohne Stein: 17, 22, 19, 25 und 17 Impulse. Mit einem Stein vom Strand misst sie einmal: 24 Impulse. „Der Stein strahlt!“<br><br>**Beurteile** Leas Schluss. **Verbessere** ihre Messung.",
+      ["Mittelwert ohne Stein: $(17 + 22 + 19 + 25 + 17) : 5 = 20$", "Zerfälle sind **zufällig**, die Werte schwanken hier von 17 bis 25.", "24 liegt in diesem Bereich. Der Schluss ist **nicht belegt**, aber auch nicht widerlegt.", "**Besser:** mit und ohne Stein viel länger messen, z. B. je 30 Minuten, bei gleichem Aufbau und Ort. Dann fällt der Zufall weniger ins Gewicht.", "Erst ein deutlicher Unterschied der Raten spricht für Strahlung aus dem Stein."]]
+  ]),
+  jK("Halbwertszeit", [
+    ["I", "Erkläre", "Fachwissen", 1, "Bedeutung", "Iod-131 hat eine Halbwertszeit von rund 8 Tagen.<br><br>**Erkläre**, was das bedeutet. **Gib an**, welcher Anteil der Iodkerne nach 8 Tagen noch da ist.",
+      ["In 8 Tagen zerfällt im Mittel die **Hälfte** der noch vorhandenen Kerne.", "Nach 8 Tagen ist noch **die Hälfte** (50 %) da."]],
+    ["I–II", "Bestimme", "Erkenntnisgewinnung", 2, "Kurve lesen", "Technetium-99m wird bei Untersuchungen im Krankenhaus benutzt.<br><br>**Bestimme** mit dem Diagramm die Halbwertszeit und die Aktivität nach 24 Stunden.",
+      ["Start: 800 MBq, die Hälfte sind 400 MBq.", "400 MBq liest man bei **6 Stunden** ab. Kontrolle: 200 MBq bei 12 Stunden", "24 Stunden sind 4 Halbwertszeiten: $800 → 400 → 200 → 100 → 50$", "Nach 24 Stunden sind es noch **50 MBq**."],
+      ph9RaKurve(800, 6, 24, 2, 4, 100, "t in h", "Aktivität in MBq")],
+    ["II", "Widerlege", "Kommunikation", 3, "Alles zerfallen?", "Tarek sagt: „In einer Halbwertszeit zerfällt die Hälfte. Nach zwei Halbwertszeiten ist also alles weg.“<br><br>**Widerlege** das mit 1600 Kernen. **Gib** die Zahl nach 1, 2, 3 und 4 Halbwertszeiten **an** und **skizziere** den Graphen.",
+      ["In jeder Halbwertszeit zerfällt die Hälfte der **noch vorhandenen** Kerne, nicht der ursprünglichen.", "$1600 → 800 → 400 → 200 → 100$", "Nach zwei Halbwertszeiten ist noch **ein Viertel** da.", "Der Graph fällt erst steil, dann immer flacher. Er ist keine Gerade."]],
+    ["II–III", "Bestimme", "Fachwissen", 4, "Alte Feuerstelle", "Lebendes Holz enthält immer etwas Kohlenstoff-14 (Halbwertszeit rund 5700 Jahre). In Holzkohle aus einer Feuerstelle ist noch ein Achtel davon übrig.<br><br>**Bestimme** ihr Alter. **Begründe**, warum die Methode bei 66 Millionen Jahre alten Knochen versagt.",
+      ["Ein Achtel: $~{1|2}·~{1|2}·~{1|2} = ~{1|8}$, also **3 Halbwertszeiten**", "$3·5700 = 17 100$, die Holzkohle ist rund **17 000 Jahre** alt.", "Stirbt der Baum, nimmt er kein neues C-14 mehr auf. Ab dann nimmt der Anteil nur noch ab.", "66 Millionen Jahre sind über 10 000 Halbwertszeiten. Es ist **kein C-14 mehr** aus dem lebenden Tier da, das man messen könnte."]],
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Zerfall mit Würfeln", "600 Würfel stehen für Atomkerne. In jeder Runde werden alle geworfen, jede Sechs gilt als zerfallen und kommt weg.<br><br>**Bestimme**, nach welcher Runde im Mittel erstmals weniger als die Hälfte übrig ist. **Beurteile** mit dem Modell: „Ein Kern, der lange nicht zerfallen ist, ist bald dran.“",
+      ["In jeder Runde bleiben im Mittel $~{5|6}$ der Würfel übrig.", "$600 → 500 → 417 → 347 → 289$. Nach **Runde 4** ist es weniger als die Hälfte (300).", "Ein Würfel merkt sich nichts. Auch nach zehn Runden ohne Sechs ist die Chance wieder $~{1|6}$.", "Genauso **altert ein Kern nicht**. Seine Chance zu zerfallen bleibt immer gleich, die Aussage ist falsch.", "Vorhersagen kann man nur für **viele** Kerne, nie für einen einzelnen."]]
+  ])
+]});
+/* ENDE PAKET ph9_radio */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -25613,6 +25723,63 @@ Q_SAETZE.push({ fach:"Physik", stufe:"9", titel:"Brechung und Linsen",
   ])
 });
 /* ENDE PAKET ph9_optik */
+
+/* PAKET QUIZ ph9_radio */
+/* Atommodell Lithium-7: 3 Protonen (+), 4 Neutronen (leer), 3 Elektronen (schwarz) */
+function ph9RaAtom(){
+  var s = "", x = 150, y = 95;
+  [44, 78].forEach(function(r){ s += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" style="fill:none; stroke:var(--line-3); stroke-width:1.8"/>'; });
+  function p(a, b){ return '<circle cx="' + a + '" cy="' + b + '" r="10" style="fill:var(--mathe); stroke:var(--fg-1); stroke-width:1.5"/>' + '<path d="M' + (a - 5) + ' ' + b + 'h10m-5 -5v10" style="stroke:var(--surface-page); stroke-width:2.2"/>'; }
+  function n(a, b){ return '<circle cx="' + a + '" cy="' + b + '" r="10" style="fill:var(--line-2); stroke:var(--fg-1); stroke-width:1.5"/>'; }
+  function e(a, b){ return '<circle cx="' + a + '" cy="' + b + '" r="6" style="fill:var(--fg-1)"/>'; }
+  [0, 1, 2, 3, 4, 5].forEach(function(i){ var a = x + ph9RaR(19*Math.cos(i*Math.PI/3)), b = y + ph9RaR(19*Math.sin(i*Math.PI/3)); s += i % 2 ? n(a, b) : p(a, b); });
+  s += n(x, y) + e(x, y - 44) + e(x, y + 44) + e(x + 78, y);
+  return ph7OpSvg(480, 190, s + p(300, 50) + n(300, 95) + e(300, 140) + ph7OpT(322, 57, "Proton", "start") + ph7OpT(322, 102, "Neutron", "start") + ph7OpT(322, 147, "Elektron", "start"));
+}
+Q_SAETZE.push({ fach:"Physik", stufe:"9", titel:"Radioaktivität",
+  unter:"Klasse 9, Training: Atombau und Isotope, Strahlungsarten, Abschirmung und Schutz, Zerfallsgleichungen, Zählrohr und Nullrate, Halbwertszeit. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Atombau und Isotope", "Strahlungsarten", "Abschirmung und Schutz", "Zerfallsgleichungen", "Zählrohr und Nullrate", "Halbwertszeit"],
+  fragen:jQ([
+    [0, "Welche Massenzahl hat dieses Atom (nicht maßstäblich)?", ["7", "3", "4", "10"], "Die Massenzahl zählt Protonen und Neutronen im Kern: $3 + 4 = 7$. Elektronen zählen nicht mit.", ph9RaAtom()],
+    [0, "Was haben alle Isotope eines Elements gemeinsam?", ["die Zahl der Protonen", "die Zahl der Neutronen", "die Massenzahl", "die Halbwertszeit"], "Die Protonenzahl legt das Element fest. Isotope unterscheiden sich in der Neutronenzahl."],
+    [0, "Wie viele Neutronen hat ein Kern $^{235}_{92}[U]$?", ["143", "92", "235", "327"], "Massenzahl minus Kernladungszahl: $235 - 92 = 143$"],
+    [0, "Wo steckt fast die ganze Masse eines Atoms?", ["im Atomkern", "in den Elektronen", "gleichmäßig im ganzen Atom", "am äußeren Rand der Hülle"], "Protonen und Neutronen haben fast die 2000-fache Masse eines Elektrons."],
+    [0, "Protonen stoßen einander ab. Warum fliegt ein stabiler Kern trotzdem nicht auseinander?", ["Die Kernkraft hält ihn zusammen.", "Die Schwerkraft hält ihn zusammen.", "Die Elektronen drücken ihn zusammen.", "Die Neutronen sind negativ geladen."], "Sie wirkt nur auf sehr kurze Entfernung, ist dort aber stärker als die Abstoßung."],
+    [0, "Welches Atom ist ein Isotop von $^{12}_{6}[C]$?", ["$^{14}_{6}[C]$", "$^{12}_{5}[B]$", "$^{14}_{7}[N]$", "$^{12}_{7}[N]$"], "Isotope haben die gleiche Kernladungszahl, hier 6."],
+
+    [1, "Woraus besteht Alphastrahlung?", ["aus Heliumkernen", "aus Elektronen", "aus einzelnen Protonen", "aus einzelnen Neutronen"], "Ein Alphateilchen besteht aus zwei Protonen und zwei Neutronen."],
+    [1, "Woher stammen die Elektronen der β⁻-Strahlung?", ["Sie entstehen im Kern.", "Sie kommen aus der Atomhülle.", "Sie kommen aus der Luft.", "Sie lösen sich von Protonen."], "Ein Neutron wird zu einem Proton, dabei entsteht ein Elektron und verlässt den Kern."],
+    [1, "Welche Strahlung wird im Magnetfeld nicht abgelenkt?", ["Gammastrahlung", "Alphastrahlung", "β⁻-Strahlung", "β⁺-Strahlung"], "Sie trägt keine Ladung. Alpha- und Betateilchen sind geladen."],
+    [1, "Warum nennt man Alpha-, Beta- und Gammastrahlung ionisierend?", ["Sie kann Elektronen aus Atomen lösen.", "Sie besteht immer aus Ionen.", "Sie macht alle Stoffe radioaktiv.", "Sie lädt jeden Körper negativ auf."], "Aus neutralen Atomen werden dabei Ionen. In Zellen kann das Schäden auslösen, viele davon repariert der Körper."],
+    [1, "Was gilt für Gammastrahlung?", ["Sie gehört zur gleichen Art wie Licht.", "Sie besteht aus schnellen Elektronen.", "Sie besteht aus winzigen Kernstücken.", "Sie ist elektrisch positiv geladen."], "Sie ist elektromagnetische Strahlung, hat aber viel mehr Energie als sichtbares Licht."],
+
+    [2, "Ein Blatt Papier stoppt fast die ganze Strahlung eines Präparats. Was sendet es vor allem aus?", ["Alphastrahlung", "Betastrahlung", "Gammastrahlung", "Neutronenstrahlung"], "Alphateilchen geben ihre Energie auf sehr kurzer Strecke ab. Die anderen gehen durch Papier hindurch."],
+    [2, "Ein Apfel wird mit Gammastrahlung aus Cobalt-60 bestrahlt. Was gilt danach?", ["Er ist nicht radioaktiv.", "Er ist für Stunden radioaktiv.", "Er ist dauerhaft radioaktiv.", "Er enthält jetzt Cobalt-60."], "Bestrahlen überträgt Energie, aber keine radioaktiven Stoffe."],
+    [2, "Warum fasst man ein Präparat mit einer langen Zange an?", ["Mehr Abstand verringert die Dosis.", "Metall zieht die Strahlung an.", "Die Zange stoppt alle Strahlung.", "So zerfallen weniger Kerne."], "Abstand halten, abschirmen, kurz bleiben: Damit bleibt die Dosis klein. Der Zerfall lässt sich nicht beeinflussen."],
+    [2, "Ein Alphastrahler liegt in einer geschlossenen Dose. Wann wäre er am gefährlichsten?", ["wenn man seinen Staub einatmet", "wenn man 1 m neben der Dose steht", "wenn man die Dose kurz berührt", "wenn man die Dose fotografiert"], "Außen hält schon die Dose die Alphateilchen auf. Im Körper treffen sie direkt auf lebende Zellen."],
+    [2, "In deinem Körper steckt natürliches Kalium-40. Was gilt?", ["Du bist immer etwas radioaktiv.", "Du wirst nur durch Unfälle radioaktiv.", "Das Kalium-40 strahlt im Körper nicht.", "Das Kalium-40 stammt aus Kraftwerken."], "Bei Erwachsenen zerfallen davon rund 4000 Kerne pro Sekunde. Wir nehmen Kalium mit der Nahrung auf, das ist normal."],
+
+    [3, "Radon-222 (Kernladungszahl 86) sendet ein Alphateilchen aus. Was entsteht?", ["$^{218}_{84}[Po]$", "$^{222}_{87}[Fr]$", "$^{220}_{84}[Po]$", "$^{218}_{86}[Rn]$"], "Massenzahl $222 - 4 = 218$, Kernladungszahl $86 - 2 = 84$"],
+    [3, "Wie ändert sich ein Kern beim β⁻-Zerfall?", ["ein Proton mehr, ein Neutron weniger", "ein Proton weniger, ein Neutron mehr", "ein Elektron weniger, sonst gleich", "ein Proton mehr, sonst gleich"], "Ein Neutron wird zu einem Proton. Die Massenzahl bleibt gleich."],
+    [3, "$^{60}_{27}[Co] → ^{60}_{28}[Ni] + X$. Welches Teilchen ist X (ohne Antineutrino)?", ["ein Elektron", "ein Heliumkern", "ein Proton", "ein Neutron"], "Massenzahl 0, Ladungszahl $27 - 28 = -1$: Das ist ein Elektron, also β⁻-Strahlung."],
+    [3, "Ein Kern sendet nur Gammastrahlung aus. Was ändert sich?", ["Er hat weniger Energie.", "Er hat weniger Protonen.", "Er hat weniger Neutronen.", "Er wird zu einem anderen Element."], "Massenzahl und Kernladungszahl bleiben gleich. Der Kern geht in einen Zustand mit weniger Energie über."],
+    [3, "Ein Kern zerfällt erst durch α, dann zweimal durch β⁻. Was ist entstanden?", ["ein Isotop des Ausgangselements", "wieder genau der gleiche Kern", "ein Kern mit größerer Massenzahl", "ein Kern mit zwei Protonen weniger"], "Kernladungszahl: $-2 + 1 + 1 = 0$. Die Massenzahl ist aber um 4 kleiner."],
+
+    [4, "Ohne Präparat zählst du 20 Impulse pro Minute, mit Präparat 170. Wie viele kommen im Mittel vom Präparat?", ["150", "170", "190", "85"], "Die Nullrate wird abgezogen: $170 - 20 = 150$"],
+    [4, "Du misst zweimal gleich und zählst erst 98, dann 105 Impulse. Woran liegt das?", ["Der Zerfall ist zufällig.", "Das Zählrohr ist defekt.", "Das Präparat wird stärker.", "Die Nullrate wurde vergessen."], "Solche Schwankungen sind normal. Ein Mittelwert aus vielen Messungen ist genauer."],
+    [4, "Was gibt die Einheit Becquerel (Bq) an?", ["Zerfälle pro Sekunde", "Impulse pro Minute", "Dauer bis zum Zerfall", "Schaden im Körper"], "1 Bq bedeutet: Im Mittel zerfällt ein Kern pro Sekunde. Das ist die Aktivität."],
+    [4, "Ein Präparat hat 500 Bq. Das Zählrohr daneben zeigt nur 40 Impulse pro Sekunde. Warum?", ["Nur ein Teil der Strahlung trifft es.", "Die Nullrate verdeckt den Rest.", "Die meisten Kerne sind schon zerfallen.", "Es zählt nur jede zweite Sekunde."], "Das Präparat strahlt in alle Richtungen. Außerdem löst nicht jede Strahlung im Zählrohr einen Impuls aus."],
+    [4, "Was löst im Zählrohr einen Impuls aus?", ["Strahlung ionisiert das Gas.", "Strahlung erwärmt den Draht.", "Strahlung biegt das Fenster.", "Strahlung lädt die Batterie."], "Die frei werdenden Elektronen lösen eine Lawine aus, und es fließt kurz ein Strom."],
+
+    [5, "Welche Halbwertszeit hat der Stoff?", ["4 Stunden", "2 Stunden", "8 Stunden", "16 Stunden"], "Von 80 auf 40 dauert es 4 Stunden, von 40 auf 20 noch einmal 4 Stunden.", ph9RaKurve(80, 4, 16, 1, 2, 10, "t in h", "Kerne in Millionen").replace('style="font-family', 'style="max-height:min(37vh, calc(60vh - 275px)); font-family')],
+    [5, "Welcher Anteil der Kerne ist nach zwei Halbwertszeiten noch da?", ["ein Viertel", "gar nichts mehr", "die Hälfte", "ein Achtel"], "Erst die Hälfte, dann die Hälfte davon: $~{1|2}·~{1|2} = ~{1|4}$"],
+    [5, "Radon-222 hat rund 4 Tage Halbwertszeit. Von 800 Kernen sind nach 12 Tagen im Mittel noch wie viele da?", ["100", "200", "400", "267"], "12 Tage sind drei Halbwertszeiten: $800 → 400 → 200 → 100$"],
+    [5, "Ein Atomkern ist nach drei Halbwertszeiten noch nicht zerfallen. Was gilt für ihn?", ["Seine Chance ist so groß wie am Anfang.", "Er zerfällt jetzt in sehr kurzer Zeit.", "Er ist jetzt dauerhaft stabil geworden.", "Seine Chance ist dreimal so groß."], "Gemeint ist die Chance, in der nächsten Halbwertszeit zu zerfallen: immer 50 %. Ein Kern altert nicht."],
+    [5, "Wie lässt sich die Halbwertszeit eines Präparats verkürzen?", ["im Alltag gar nicht", "durch starkes Erhitzen", "durch Zerkleinern", "durch Abschirmen mit Blei"], "Sie ist eine Eigenschaft der Kerne. Wärme, Druck und Form ändern daran praktisch nichts."],
+    [5, "Zwei Proben haben gleich viele radioaktive Kerne. A hat 1 Tag Halbwertszeit, B 100 Jahre. Was gilt jetzt?", ["A hat die größere Aktivität.", "B hat die größere Aktivität.", "Beide haben gleich große Aktivität.", "A hat noch gar keine Aktivität."], "In A zerfallen pro Sekunde viel mehr Kerne. Dafür ist A auch schneller abgeklungen."]
+  ])
+});
+/* ENDE PAKET ph9_radio */
 
 /* == ENDE QUIZ-PAKETE == */
 
