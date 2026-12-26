@@ -49586,7 +49586,7 @@ klPaket({ k:"maq2stochastik", fach:"Mathematik", stufe:"Q2", titel:"Normalvertei
     ["fehler", "Falsch # $H_{0}$ wird nicht verworfen, also stimmt $H_{0}$.", "Fehler # fehlenden Gegenbeleg für einen Beweis gehalten", "Auch andere Werte von $p$ können zu den Daten passen."],
     ["fehler", "Falsch # Doppelt so viele Befragte, halb so breites Konfidenz&shy;intervall", "Fehler # Wurzel aus $n$ nicht beachtet", "Für die halbe Breite braucht man viermal so viele Befragte."],
     ["fehler", "Falsch # $μ = 30$, Varianz 16, also $μ + σ = 46$", "Fehler # Varianz und Standard&shy;abweichung verwechselt", "$σ = √{16} = 4$, also $μ + σ = 34$"],
-    ["fehler", "Falsch # $X$ binomialverteilt: $P(X ≤ 12) ≈ Φ(~{12 - μ|σ})$", "Fehler # halbe Breite der letzten Säule vergessen", "Die Säule zu 12 reicht bis 12,5."],
+    ["fehler", "Falsch # $X$ binomial&shy;verteilt: $P(X ≤ 12)$ ist etwa $Φ(~{12 - μ|σ})$.", "Fehler # halbe Breite der letzten Säule vergessen", "Die Säule zu 12 reicht bis 12,5."],
     ["fehler", "Falsch # $φ(3) = 0,2$, also tritt 3 mit 20 % auf.", "Fehler # Höhe der Kurve als Wahrschein&shy;lichkeit gelesen", "Wahrscheinlichkeiten sind Flächen unter der Dichtefunktion."]
   ] },
   kreuz:{ unter:"Wichtige Wörter rund um Normalverteilung, Umfragen und Tests", a:[
@@ -49641,8 +49641,8 @@ klPaket({ k:"maq1integral", fach:"Mathematik", stufe:"Q1", titel:"Integralrechnu
   memory:{ unter:"Fachwörter, Flächen und Integrale, Gründe, Ansätze und typische Fehler", a:[
     ["begriff", "Begriff # Stamm&shy;funktion", "Bedeutung # Das ist $x^{5} - 1$ für $f(x) = 5x^{4}$.", "Abgeleitet ergibt $x^{5} - 1$ wieder $5x^{4}$."],
     ["begriff", "Begriff # Integrations&shy;konstante", "Bedeutung # beliebige Zahl, die beim Ableiten wegfällt", "Deshalb hat $f$ unendlich viele Stammfunktionen $F(x) + C$."],
-    ["begriff", "Begriff # Obersumme", "Bedeutung # Näherung mit Rechtecken, die nie zu klein ist", "Jedes Rechteck reicht bis zum größten Funktionswert in seinem Streifen."],
-    ["begriff", "Begriff # Mittelwert von $f$ auf $[a;b]$", "Bedeutung # konstanter Funktions&shy;wert, der auf $[a;b]$ dasselbe Integral ergibt", "Es gilt $m·(b - a) = ∫_{a}^{b} f(x) dx$, auch bei negativen Funktionswerten."],
+    ["begriff", "Begriff # Obersumme", "Bedeutung # Näherung für das Integral mit Rechtecken, nie zu klein", "Jedes Rechteck reicht bis zum größten Funktionswert in seinem Streifen."],
+    ["begriff", "Begriff # Mittelwert von $f$ auf $[a;b]$", "Bedeutung # konstanter Funktions&shy;wert, der auf $[a;b]$ dasselbe Integral wie $f$ ergibt", "Es gilt $m·(b - a) = ∫_{a}^{b} f(x) dx$, auch bei negativen Funktionswerten."],
     ["darst", "Bild # Fläche 1", "Integral # $∫_{0}^{2} (x + 1) dx$", "Gerade mit dem $y$-Achsenabschnitt 1, Grenzen 0 und 2", maq1iKlein([-4, 5, -1, 4], [function(x){ return x + 1; }], [0, 2, function(x){ return x + 1; }])],
     ["darst", "Bild # Fläche 2", "Integral # $∫_{-1}^{1} (x + 1) dx$", "Dieselbe Gerade, aber die Grenzen sind $-1$ und 1.", maq1iKlein([-4, 5, -1, 4], [function(x){ return x + 1; }], [-1, 1, function(x){ return x + 1; }])],
     ["darst", "Bild # Fläche 3", "Integral # $∫_{-2}^{2} (2 - ~{1|2}x^{2}) dx$", "Nach unten offene Parabel mit den Nullstellen $-2$ und 2", maq1iKlein([-4, 5, -1, 4], [function(x){ return 2 - 0.5*x*x; }], [-2, 2, function(x){ return 2 - 0.5*x*x; }])],
