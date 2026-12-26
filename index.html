@@ -49765,6 +49765,51 @@ klPaket({ k:"maq1integral", fach:"Mathematik", stufe:"Q1", titel:"Integralrechnu
 });
 /* ENDE PAKET maq1_integral_klein */
 
+/* PAKET SPIELE maq1_geometrie_klein */
+klPaket({ k:"maq1geometrie", fach:"Mathematik", stufe:"Q1", titel:"Skalarprodukt und Ebenen",
+  fehler:{ unter:"Skalarprodukt, Normalenvektor, Ebenengleichungen, Lage, Schnittpunkt und Winkel", a:[
+    ["Prüfen Sie, ob $>{a}$ und $>{b}$ orthogonal sind.", "$>{a} = #{2|3|-1}$ und $>{b} = #{4|-2|2}$", ["$2·4 = 8$, $3·(-2) = -6$, $(-1)·2 = -2$", "$>{a}·>{b} = #{8|-6|-2}$", "Das ist nicht der Nullvektor.", "$>{a}$ und $>{b}$ sind nicht orthogonal."], 2, "Produkte nicht addiert", "$>{a}·>{b} = 8 - 6 - 2 = 0$",
+      "Das Skalarprodukt ist eine Zahl: die Summe der drei Produkte. Sie ist 0, also sind die Vektoren orthogonal."],
+    ["Bestimmen Sie mit dem Vektorprodukt $>{u} × >{v}$ einen Normalenvektor der Ebene mit den Spannvektoren $>{u}$ und $>{v}$.", "$>{u} = #{1|2|0}$ und $>{v} = #{3|1|2}$", ["1. Koordinate: $2·2 - 0·1 = 4$", "2. Koordinate: $1·2 - 0·3 = 2$", "3. Koordinate: $1·1 - 2·3 = -5$", "$>{n} = #{4|2|-5}$"], 2, "Reihenfolge in der 2. Koordinate vertauscht", "2. Koordinate: $0·3 - 1·2 = -2$",
+      "Probe: $#{4|2|-5}·#{1|2|0} = 8$, nicht 0. Richtig ist $>{n} = #{4|-2|-5}$."],
+    ["Bestimmen Sie die Koordinatenform der Ebene durch $P$ mit dem Normalenvektor $>{n}$.", "$P(3|-1|2)$ und $>{n} = #{2|5|4}$", ["$E: 2x_{1} + 5x_{2} + 4x_{3} = d$", "$P$ liegt in $E$ und legt $d$ fest.", "$d = 3 + (-1) + 2 = 4$", "$E: 2x_{1} + 5x_{2} + 4x_{3} = 4$"], 3, "Koordinaten von $P$ nur addiert", "$d = 2·3 + 5·(-1) + 4·2 = 9$",
+      "Man setzt $P$ in die linke Seite ein, also mit den Faktoren aus $>{n}$. Das ist $>{p}·>{n}$."],
+    ["Bestimmen Sie eine Koordinatenform der abgebildeten Ebene.", "", ["Spurpunkte: $(3|0|0)$, $(0|1|0)$ und $(0|0|2)$", "Ansatz: $a·x_{1} + b·x_{2} + c·x_{3} = 6$", "Ablesen: $a = 3$, $b = 1$ und $c = 2$", "$E: 3x_{1} + x_{2} + 2x_{3} = 6$"], 3, "Achsenabschnitte als Koeffizienten benutzt", "Einsetzen: $3a = 6$, $b = 6$, $2c = 6$, also $a = 2$, $b = 6$, $c = 3$",
+      "Jeder Spurpunkt muss die Gleichung erfüllen. Richtig ist $E: 2x_{1} + 6x_{2} + 3x_{3} = 6$.", agBild({eb:[2, 6, 3, 6], lang:3.9, box:3})],
+    ["Untersuchen Sie die Lage von $g$ und $E$.", "$g: >{x} = #{1|0|3} + t·#{4|-2|6}$ und $E: 2x_{1} - x_{2} + 3x_{3} = 5$", ["$#{4|-2|6} = 2·#{2|-1|3}$: Der Richtungsvektor von $g$ ist parallel zum Normalenvektor von $E$.", "Deshalb verläuft $g$ parallel zu $E$.", "Stützpunkt einsetzen: $2 - 0 + 9 = 11 ≠ 5$", "$g$ ist echt parallel zu $E$."], 2, "Normalenvektor für einen Spannvektor gehalten", "Deshalb steht $g$ senkrecht auf $E$.",
+      "$>{n}$ steht senkrecht auf $E$, also auch jede Gerade in Richtung von $>{n}$. $g$ schneidet $E$ in genau einem Punkt."],
+    ["Berechnen Sie den Schnittpunkt von $g$ und $E$.", "$g: >{x} = #{2|1|0} + t·#{1|-1|3}$ und $E: x_{1} - 2x_{2} + x_{3} = 12$", ["$(2 + t) - 2·(1 - t) + 3t = 12$", "$2 + t - 2 - 2t + 3t = 12$", "$2t = 12$, also $t = 6$", "$S(8|-5|18)$"], 2, "Vorzeichen beim Auflösen der Klammer falsch", "$2 + t - 2 + 2t + 3t = 12$",
+      "$-2·(-t)$ ergibt $+2t$. Dann ist $6t = 12$, also $t = 2$ und $S(4|-1|6)$. Probe: $4 + 2 + 6 = 12$ ✓"],
+    ["Berechnen Sie den Schnittwinkel zweier Ebenen mit den Normalenvektoren $>{m}$ und $>{n}$.", "$>{m} = #{1|2|2}$ und $>{n} = #{-4|0|-3}$", ["$>{m}·>{n} = -4 + 0 - 6 = -10$", "$cos(φ) = ~{-10|3·5} = -~{2|3}$", "$φ ≈ 131,8°$ ist der Winkel zwischen $>{m}$ und $>{n}$.", "Der Schnittwinkel der Ebenen ist 131,8°."], 4, "Stumpfen Winkel nicht umgerechnet", "Der Schnittwinkel der Ebenen ist $180° - 131,8° = 48,2°$.",
+      "Schnittwinkel von Ebenen sind höchstens 90° groß. Mit dem Betrag im Zähler erhält man gleich 48,2°."],
+    ["Geben Sie eine Parameterform der Ebene $E$ durch $A$, $B$ und $C$ an.", "$A(1|0|2)$, $B(3|1|2)$ und $C(1|2|5)$", ["Spannvektoren von $E$ sind $>{OB}$ und $>{OC}$.", "$E: >{x} = #{1|0|2} + r·#{3|1|2} + s·#{1|2|5}$", "$r = 1$ und $s = 0$ ergibt $(4|1|4)$.", "Auch der Punkt $(4|1|4)$ liegt also in $E$."], 1, "Ortsvektoren als Spannvektoren benutzt", "Spannvektoren von $E$ sind $>{AB}$ und $>{AC}$.",
+      "Spannvektoren verlaufen in der Ebene. Richtig ist $E: >{x} = #{1|0|2} + r·#{2|1|0} + s·#{0|2|3}$."]
+  ] },
+  kreuz:{ unter:"Wichtige Wörter rund um Vektoren, Geraden und Ebenen im Raum", a:[
+    "Skalarprodukt # $>{a}·>{b}$ ist kein Vektor, sondern eine Zahl. Man nennt es …",
+    "Kreuzprodukt # $>{u} × >{v}$ ist keine Zahl, sondern ein Vektor. Man nennt es …",
+    "orthogonal # Aus $>{a}·>{b} = 0$ folgt: Die Pfeile $>{a}$ und $>{b}$ (beide nicht null) sind …",
+    "Normalenvektor # Aus $E: 2x_{1} + 5x_{3} = 1$ liest man 2, 0 und 5 ab. Das ergibt einen …",
+    "Spannvektoren # $>{x} = >{p} + r·>{u} + s·>{v}$: So heißen $>{u}$ und $>{v}$.",
+    "Stützvektor # $>{x} = >{p} + r·>{u} + s·>{v}$: So heißt $>{p}$.",
+    "Ebene # $x_{3} = 0$ beschreibt im Raum keine Gerade, sondern eine …",
+    "Koordinatenform # $2x_{1} - x_{2} + x_{3} = 4$: So steht $E$ in der …",
+    "Punktprobe # Einsetzen ergibt $4 = 4$, also liegt $P$ in $E$. Das war eine …",
+    "Spurpunkt # $(4|0|0)$ erfüllt $x_{1} + 2x_{2} + x_{3} = 4$ und liegt auf einer Achse: Er ist ein …",
+    "parallel # $E: x_{1} + x_{3} = 2$ und $F: x_{1} + x_{3} = 7$ sind zueinander …",
+    "identisch # $E: x_{1} + x_{2} = 1$ und $F: 3x_{1} + 3x_{2} = 3$ sind nicht verschieden, sondern …",
+    "windschief # Kein gemeinsamer Punkt, verschiedene Richtungen: $g$ und $h$ sind …",
+    "Schnittpunkt # $g$ und $h$ haben nur $(1|2|0)$ gemeinsam. Das ist ihr …",
+    "Schnittwinkel # Dach und Boden treffen sich unter 35°. Das ist ihr …",
+    "Kosinus # Winkel zwischen zwei Vektoren: Die Formel mit $>{a}·>{b}$ liefert zuerst den …",
+    "Sinus # $90° - φ$ spart man sich bei $g$ und $E$, wenn man statt $cos$ gleich den … nimmt.",
+    "Raute # Sind $>{a} + >{b}$ und $>{a} - >{b}$ senkrecht, so spannen $>{a}$ und $>{b}$ eine … auf.",
+    "Betrag # $√{2^{2} + 1^{2} + 2^{2}} = 3$ ist der … von $#{2|1|2}$.",
+    "Pyramide # Körper mit den Ecken $(0|0|0)$, $(2|0|0)$, $(0|2|0)$, $(2|2|0)$ und $(1|1|3)$"
+  ] }
+});
+/* ENDE PAKET maq1_geometrie_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
