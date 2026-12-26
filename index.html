@@ -51305,6 +51305,177 @@ klPaket({ k:"ph9optik", fach:"Physik", stufe:"9", titel:"Brechung und Linsen",
 });
 /* ENDE PAKET ph9_optik_klein */
 
+/* PAKET SPIELE ph10_induktion_klein */
+/* Stabmagnet (Südpol zur Spule) vor einer geschlossenen Spule, r: 1 hin, -1 weg, 0 ruht; nutzt ph10In… und ph9EmB */
+function ph10KlM(r){
+  var i, d = "";
+  for(i = 0; i < 5; i++) d += "M" + (168 + 18*i) + " 102L" + (173 + 18*i) + " 42";
+  return ph10InSvg(260, 168, ph9EmB(8, 54, 48, 36, "N") + ph9EmB(56, 54, 48, 36, "S") +
+    '<rect x="156" y="46" width="96" height="52" rx="4" style="fill:var(--surface-page); stroke:var(--fg-3); stroke-width:2"/>' + ph10InLin(d + "M168 102V128H240V102", "--mathe", 3.5) +
+    (r ? ph10InPf(r > 0 ? 24 : 90, 36, r > 0 ? 90 : 24, 36, "--fg-1") : ph10InTxt(56, 42, "ruht")) + ph10InTxt(56, 116, "Magnet") + ph10InTxt(204, 154, "Spule"));
+}
+/* kompakter Transformator mit a Windungen links und b rechts */
+function ph10KlT(a, b){
+  function sp(x, n, q){
+    var d = "", i, y = 72 - (n - 1)*7;
+    for(i = 0; i < n; i++) d += "M" + (x - 20) + " " + (y + 14*i + 2) + "L" + (x + 20) + " " + (y + 14*i - 2);
+    return ph10InLin(d + "M" + (x + 20*q) + " " + (y - 2*q) + "H" + (x + 42*q) + "M" + (x + 20*q) + " " + (y + 14*(n - 1) - 2*q) + "H" + (x + 42*q), "--mathe", 3.5);
+  }
+  return ph10InSvg(260, 168, '<path d="M66 8H194V136H66ZM96 38H164V106H96Z" style="fill:var(--mathe-soft); fill-rule:evenodd; stroke:var(--fg-1); stroke-width:2.5"/>' + sp(81, a, -1) + sp(179, b, 1) + ph10InTxt(18, 78, "U₁") + ph10InTxt(242, 78, "U₂") + ph10InTxt(130, 160, "Transformator"));
+}
+klPaket({ k:"ph10induktion", fach:"Physik", stufe:"10", titel:"Induktion und Transformator",
+  memory:{ unter:"Fachwörter, Bilder, Gründe, Aufgaben und typische Fehler. Transformatoren ideal, also ohne Verluste", a:[
+    ["begriff", "Begriff # Induktion", "Bedeutung # Eine Spannung entsteht, weil sich ein Magnetfeld ändert.", "Zum Beispiel, wenn ein Magnet in eine Spule taucht."],
+    ["begriff", "Begriff # Lenz’sche Regel", "Bedeutung # Ein Induktions&shy;strom hemmt immer seine Ursache.", "Sonst entstünde Energie aus dem Nichts."],
+    ["begriff", "Begriff # Lorentzkraft", "Bedeutung # Kraft, die geladene Teilchen im Magnetfeld ablenkt", "Sie wirkt nur, wenn sich die Teilchen quer oder schräg zu den Feldlinien bewegen."],
+    ["begriff", "Begriff # Frequenz", "Bedeutung # Anzahl der Schwin&shy;gungen je Sekunde", "Man misst sie in Hertz."],
+    ["begriff", "Begriff # Sekundär&shy;spule", "Bedeutung # Wicklung, an die man beim Trafo das Gerät anschließt", "Die Primärspule liegt an der Spannungsquelle."],
+    ["darst", "Bild # Magnet bewegt sich auf eine geschlossene Spule zu", "Bedeutung # Die Spule stößt den Magneten ab.", "Der Induktionsstrom hemmt die Annäherung.", ph10KlM(1)],
+    ["darst", "Bild # Magnet bewegt sich von einer geschlossenen Spule weg", "Bedeutung # Die Spule zieht den Magneten an.", "Der Induktionsstrom hemmt das Entfernen.", ph10KlM(-1)],
+    ["darst", "Bild # Magnet ruht vor einer geschlossenen Spule", "Bedeutung # In der Spule fließt kein Strom.", "Das Magnetfeld in der Spule ändert sich nicht.", ph10KlM(0)],
+    ["darst", "Bild # Trafo mit 6 Windungen links und 3 rechts", "Bedeutung # Die Wechsel&shy;spannung wird halbiert.", "Links 6, rechts 3 Windungen", ph10KlT(6, 3)],
+    ["darst", "Bild # Trafo mit 2 Windungen links und 4 rechts", "Bedeutung # Die Wechsel&shy;spannung wird verdoppelt.", "Links 2, rechts 4 Windungen", ph10KlT(2, 4)],
+    ["erkl", "Frage # Warum liefert ein Trafo an einer Batterie keine dauernde Spannung?", "Antwort # Gleichstrom erzeugt ein konstantes Magnetfeld.", "Nur beim Ein- und Ausschalten entsteht kurz eine Spannung."],
+    ["erkl", "Frage # Warum nutzt sich eine Wirbelstrom&shy;bremse kaum ab?", "Antwort # Magnete und Metallplatte berühren sich nicht.", "Gebremst wird durch das Magnetfeld der Wirbelströme."],
+    ["erkl", "Frage # Warum überträgt man Energie mit Hoch&shy;spannung?", "Antwort # Bei gleicher Leistung genügt ein kleinerer Strom.", "Dadurch erwärmen sich die Leitungen weniger."],
+    ["erkl", "Frage # Warum leuchtet das Licht am Dynamo im Stand nicht?", "Antwort # Der Magnet am Rad dreht sich nicht mehr.", "Ohne Drehung ändert sich das Magnetfeld in der Spule nicht. Manche Lampen haben dafür einen Speicher."],
+    ["erkl", "Frage # Warum erhitzt ein Induktions&shy;herd keinen Topf aus Glas?", "Antwort # Glas leitet nicht, dort fließen keine Wirbel&shy;ströme.", "Heiß wird nur ein Topfboden aus passendem Metall."],
+    ["verf", "Aufgabe # 100 Win&shy;dungen liefern 5 mV. Und 400 bei gleicher Bewegung?", "Ergebnis # 20 mV", "Vierfache Windungszahl: 4 · 5 = 20"],
+    ["verf", "Aufgabe # Eine Schwingung dauert 0,01 s. Frequenz?", "Ergebnis # 100 Hz", "1 : 0,01 = 100"],
+    ["verf", "Aufgabe # Trafo: 12 V und 2 A hinein, 4 V heraus. Strom heraus?", "Ergebnis # 6 A", "Leistung 12 · 2 = 24, also 24 W. Dann 24 : 4 = 6"],
+    ["verf", "Aufgabe # Leitung mit 2 Ω, es fließen 10 A. Verlust&shy;leistung?", "Ergebnis # 200 W", "$P_{V} = R·I^{2}$, also 2 · 100 = 200"],
+    ["fehler", "Falsche Aussage # Ein starker Magnet, der still in der Spule liegt, liefert Spannung.", "Fehler # Starkes Feld mit Feld&shy;änderung verwechselt", "Ohne Änderung des Magnetfelds wird keine Spannung induziert."],
+    ["fehler", "Falsche Aussage # Der Trafo macht aus 12 V mehr, nämlich 230 V. So gewinnt man Energie.", "Fehler # Höhere Spannung für mehr Leistung gehalten", "Der Strom ist dafür kleiner, die Leistung wird nicht größer."],
+    ["fehler", "Falsche Aussage # Halber Strom in der Leitung, halbe Verluste.", "Fehler # Quadrat in $R·I^{2}$ übersehen", "Es bleibt nur ein Viertel der Verluste."],
+    ["fehler", "Falsche Aussage # Ein Proton wird zur selben Seite abgelenkt wie ein Elektron.", "Fehler # Vorzeichen der Ladung nicht beachtet", "Das Proton ist positiv, die Kraft zeigt entgegengesetzt."],
+    ["fehler", "Falsche Aussage # Der Strom fließt durch den Eisenkern in die zweite Spule.", "Fehler # Spulen für leitend verbunden gehalten", "Das wechselnde Magnetfeld überträgt die Energie."]
+  ] },
+  speed:{ unter:"Induktion, Lenz, Lorentzkraft, Generator, Trafo und Stromnetz. Transformatoren ideal, wenn nichts anderes dasteht", a:[
+    ["Induktion und Lenz",
+      [1, "Ein starker Magnet ruht in einer Spule.", "Induzierte Spannung?", ["keine", "eine große", "eine kleine", "eine wechselnde"], "Das Magnetfeld in der Spule ändert sich nicht.", ["Auch ein starkes Feld muss sich ändern.", "Nur eine Änderung induziert eine Spannung.", "Dafür müsste sich das Feld ständig ändern."]],
+      [1, "Der Magnet taucht langsamer in die Spule.", "Die Spannung ist …", ["kleiner", "größer", "gleich", "null"], "Das Magnetfeld ändert sich langsamer.", ["Größer ist sie bei schneller Bewegung.", "Es kommt auf das Tempo der Änderung an.", "Das Feld ändert sich ja noch."]],
+      [1, "Einheit der induzierten", "Spannung?", ["Volt", "Ampere", "Hertz", "Watt"], "Kurz: V", ["Ampere gehört zur Stromstärke.", "Hertz gehört zur Frequenz.", "Watt gehört zur Leistung."]],
+      [1, "Lenz: Ein Induktionsstrom", "… seine Ursache.", ["hemmt", "verstärkt", "ersetzt", "verdoppelt"], "Das folgt aus der Energieerhaltung.", ["Dann entstünde Energie aus dem Nichts.", "", "Dann entstünde Energie aus dem Nichts."]],
+      [1, "Ein Magnet fällt durch vier Rohre.", "Wo ist er am langsamsten?", ["Kupfer", "Holz", "Kunststoff", "Glas"], "Nur im Kupfer fließen Induktionsströme."],
+      [2, "200 Windungen: 8 mV. Gleiche Bewegung,", "600 Windungen?", ["24 mV", "8 mV", "72 mV", "408 mV"], "Dreifache Windungszahl: 3 · 8 = 24", ["Mehr Windungen geben mehr Spannung.", "Nur mal 3, nicht mal 9.", "Malnehmen, nicht addieren."]],
+      [2, "Eine Spule wird auf einen ruhenden Magneten", "geschoben. Spannung?", ["ja, beim Schieben", "nein, Magnet ruht", "ja, auch danach", "nur mit Batterie"], "Das Magnetfeld in der Spule wird stärker.", ["Es zählt die Änderung des Feldes in der Spule.", "Danach ändert sich das Feld nicht mehr.", ""]],
+      [2, "Magnet hinein: Zeiger nach links.", "Magnet heraus: Zeiger …", ["nach rechts", "nach links", "bleibt bei null", "dreht im Kreis"], "Erst wird das Feld stärker, dann schwächer.", ["Jetzt wird das Feld schwächer, nicht stärker.", "Auch beim Herausziehen ändert sich das Feld.", ""]],
+      [2, "Die Wirbelstrombremse hält einen stehenden Wagen", "mit …", ["gar keiner Kraft", "voller Kraft", "halber Kraft", "seiner Gewichtskraft"], "Ohne Bewegung fließen keine Wirbelströme.", ["Ohne Bewegung ändert sich kein Feld.", "Ohne Bewegung ändert sich kein Feld.", ""]],
+      [3, "Ein Südpol nähert sich einer geschlossenen Spule.", "Nahes Ende?", ["Südpol", "Nordpol", "Pluspol", "kein Pol"], "Gleiche Pole stoßen sich ab: Das hemmt.", ["Der würde den Magneten anziehen.", "Gefragt ist ein Magnetpol.", "Das Feld ändert sich, also fließt ein Strom."]],
+      [3, "Ein Magnet taucht in einen geschlitzten Aluring.", "Rundherum fließt …", ["kein Strom", "ein großer Strom", "Wechselstrom", "Gleichstrom"], "Der Schlitz unterbricht den Ring.", ["So wäre es im Ring ohne Schlitz.", "", ""]],
+      [3, "Welche Spule liefert beim selben Magneten", "am meisten? Tempo gleich", ["900 Windungen", "600 Windungen", "300 Windungen", "alle gleich viel"], "Mehr Windungen, größere Spannung", ["", "", "Die Windungszahl zählt mit."]]],
+    ["Lorentzkraft und Generator",
+      [1, "Linke Hand, bewegte Elektronen:", "Der Zeigefinger zeigt …", ["das Magnetfeld", "die Kraft", "die Bewegung", "die Spannung"], "Vom Nordpol zum Südpol", ["Die zeigt der Mittelfinger.", "Die zeigt der Daumen.", ""]],
+      [1, "Generator: Aus Bewegungsenergie wird", "…", ["elektrische Energie", "chemische Energie", "Lageenergie", "Lichtenergie"], "Umgekehrt wie beim Elektromotor", ["Das passiert beim Laden eines Akkus.", "", ""]],
+      [1, "Der feststehende Teil im Generator", "heißt …", ["Stator", "Rotor", "Dynamo", "Kern"], "Der Rotor dreht sich.", ["Der Rotor dreht sich.", "Der Dynamo ist selbst ein Generator.", ""]],
+      [1, "Unser Stromnetz:", "Welche Frequenz?", ["50 Hz", "230 Hz", "60 Hz", "100 Hz"], "50 Schwingungen in jeder Sekunde", ["230 ist die Spannung in Volt.", "60 Hz hat das Netz in den USA.", "100-mal je Sekunde wechselt die Polung."]],
+      [2, "Ein Elektron ruht im Magnetfeld.", "Lorentzkraft?", ["keine", "zum Nordpol", "zum Südpol", "im Kreis herum"], "Sie wirkt nur auf bewegte Ladungen.", ["Pole ziehen ruhende Ladungen nicht an.", "Pole ziehen ruhende Ladungen nicht an.", "Dafür müsste es sich bewegen."]],
+      [2, "Proton statt Elektron, sonst alles gleich:", "Die Kraft zeigt …", ["entgegengesetzt", "genauso", "nach vorn", "nach hinten"], "Das Proton ist positiv geladen.", ["Die Ladungen haben verschiedene Vorzeichen.", "Die Kraft steht senkrecht zur Bewegung.", "Die Kraft steht senkrecht zur Bewegung."]],
+      [2, "Eine Schwingung dauert 0,2 s.", "Frequenz?", ["5 Hz", "0,2 Hz", "2 Hz", "20 Hz"], "1 : 0,2 = 5", ["0,2 s ist die Periodendauer.", "2 Schwingungen dauern nur 0,4 s.", "20 Schwingungen dauern schon 4 s."]],
+      [2, "Ein Generator liefert 10 Hz.", "Periodendauer?", ["0,1 s", "10 s", "1 s", "0,01 s"], "1 : 10 = 0,1", ["10 ist die Zahl der Schwingungen je Sekunde.", "In 1 s sind es schon 10 Schwingungen.", "So kurz ist sie bei 100 Hz."]],
+      [2, "Der Generator dreht sich doppelt so schnell.", "Die Frequenz …", ["verdoppelt sich", "halbiert sich", "bleibt gleich", "vervierfacht sich"], "Jede Umdrehung dauert halb so lange.", ["Die Periodendauer halbiert sich.", "Gleich bliebe sie bei gleichem Tempo.", ""]],
+      [2, "Am Handgenerator kommt eine Lampe dazu.", "Das Drehen wird …", ["schwerer", "leichter", "nicht anders", "unmöglich"], "Der Induktionsstrom hemmt die Drehung.", ["Die Energie für die Lampe kommt von dir.", "Die Energie für die Lampe kommt von dir.", ""]],
+      [3, "Elektron nach rechts, Feld aus dem Blatt heraus.", "Kraft?", ["nach oben", "nach unten", "nach rechts", "aus dem Blatt"], "Linke Hand: Daumen rechts, Zeigefinger zu dir", ["Das liefert die rechte Hand. Nimm die linke.", "Die Kraft steht senkrecht zur Bewegung.", "Das ist die Richtung des Magnetfelds."]],
+      [3, "Elektron nach unten, Feld ins Blatt hinein.", "Kraft?", ["nach links", "nach rechts", "nach unten", "ins Blatt"], "Linke Hand: Daumen unten, Zeigefinger ins Blatt", ["Das liefert die rechte Hand. Nimm die linke.", "Die Kraft steht senkrecht zur Bewegung.", "Das ist die Richtung des Magnetfelds."]]],
+    ["Transformator",
+      [1, "Damit ein Trafo dauerhaft arbeitet,", "braucht er …", ["Wechselspannung", "Gleichspannung", "Dauermagnete", "eine Batterie"], "Das Magnetfeld im Kern muss sich ständig ändern.", ["Dann bleibt das Magnetfeld konstant.", "Deren Feld bleibt gleich.", "Sie liefert nur Gleichspannung."]],
+      [1, "Kern des Trafos:", "Welches Metall?", ["Eisen", "Kupfer", "Aluminium", "Gold"], "Eisen verstärkt und führt das Magnetfeld.", ["Aus Kupfer sind die Spulen.", "Aluminium verstärkt das Feld nicht.", ""]],
+      [1, "Trafo: Die Spule an der Quelle", "heißt …", ["Primärspule", "Sekundärspule", "Rotorspule", "Generatorspule"], "Primär heißt: zuerst.", ["An ihr hängt das Gerät.", "", ""]],
+      [1, "Beide Spulen haben gleich viele Windungen,", "6 V hinein. Heraus?", ["6 V", "12 V", "3 V", "0 V"], "Gleiche Windungszahl, gleiche Spannung", ["Die Spannungen addieren sich nicht.", "Die Spannung teilt sich nicht auf.", "Bei Wechselspannung wird immer induziert."]],
+      [1, "Idealer Trafo: 200 W hinein.", "Heraus?", ["200 W", "100 W", "400 W", "0 W"], "Ideal heißt: ohne Verluste.", ["Ideal geht nichts verloren.", "Ein Trafo erzeugt keine Energie.", ""]],
+      [2, "$N_{1} = 100$, $N_{2} = 300$, $U_{1} = 5 [V]$", "$U_{2}$?", ["15 V", "5 V", "1,7 V", "205 V"], "Dreifache Windungszahl: 3 · 5 = 15", ["Die Windungszahlen sind verschieden.", "Mehr Windungen: malnehmen, nicht teilen.", "Malnehmen, nicht addieren."]],
+      [2, "$N_{1} = 600$, $N_{2} = 60$, $U_{1} = 90 [V]$", "$U_{2}$?", ["9 V", "900 V", "90 V", "30 V"], "Ein Zehntel der Windungen: 90 : 10 = 9", ["Weniger Windungen: teilen, nicht malnehmen.", "Die Windungszahlen sind verschieden.", "Teile durch 10, nicht durch 3."]],
+      [2, "Ein Trafo macht aus 230 V nur 12 V. Sekundär", "hat er …", ["weniger Windungen", "mehr Windungen", "gleich viele", "gar keine"], "Kleinere Spannung, weniger Windungen", ["Dann wäre die Spannung größer.", "Dann blieben es 230 V.", ""]],
+      [2, "Am Gerät: 100 W bei 20 V.", "Stromstärke?", ["5 A", "2\u202f000 A", "80 A", "0,2 A"], "100 : 20 = 5", ["Teilen, nicht malnehmen.", "Teilen, nicht abziehen.", "Leistung durch Spannung, nicht umgekehrt."]],
+      [2, "Echter Trafo: 100 W hinein, 96 W heraus.", "4 W werden zu …", ["Wärme", "Spannung", "Lageenergie", "nichts"], "Kern und Spulen erwärmen sich.", ["Spannung ist keine Form von Energie.", "", "Energie verschwindet nicht."]],
+      [3, "Ein Trafo verdoppelt die Spannung.", "Die Stromstärke …", ["halbiert sich", "verdoppelt sich", "bleibt gleich", "viertelt sich"], "Spannung mal Stromstärke bleibt gleich.", ["Dann wäre die Leistung viermal so groß.", "Dann wäre die Leistung doppelt so groß.", "Dann wäre die Leistung nur halb so groß."]],
+      [3, "10 V und 3 A hinein, 6 V heraus.", "Strom heraus?", ["5 A", "3 A", "1,8 A", "30 A"], "10 · 3 = 30, also 30 W. Dann 30 : 6 = 5", ["Die Leistung bleibt gleich, nicht der Strom.", "Kleinere Spannung heißt größerer Strom.", "30 W ist die Leistung. Teile noch durch 6 V."]]],
+    ["Stromnetz und Hochspannung",
+      [1, "Spannung an der Steckdose:", "Wie groß?", ["230 V", "12 V", "50 V", "380 kV"], "Lebensgefährlich, dort nie experimentieren!", ["", "50 ist die Frequenz in Hertz.", "Das haben die größten Freileitungen."]],
+      [1, "Eine Steckdose ist kaputt.", "Wer repariert sie?", ["eine Fachkraft", "du selbst", "ein Freund", "deine Nachbarin"], "230 V sind lebensgefährlich."],
+      [1, "Drachen neben einer Hochspannungsleitung", "steigen lassen?", ["nie", "nur kurz", "nur bei Regen", "nur mit Schuhen"], "Strom kann über die Schnur fließen: Lebensgefahr!"],
+      [1, "Wie viel Volt sind", "20 kV?", ["20\u202f000 V", "200 V", "2\u202f000 V", "0,02 V"], "Kilo heißt Tausend.", ["Mal 1\u202f000, nicht mal 10.", "Mal 1\u202f000, nicht mal 100.", "Malnehmen, nicht teilen."]],
+      [1, "Gleiche Leistung, höhere Spannung:", "Der Strom wird …", ["kleiner", "größer", "umgepolt", "nicht anders"], "Leistung = Spannung mal Stromstärke", ["Dann würde auch die Leistung größer.", "", "Dann würde die Leistung größer."]],
+      [2, "Vor der Fernleitung macht ein Trafo die Spannung", "…", ["höher", "niedriger", "gleichmäßig", "zu null"], "So fließt weniger Strom, die Verluste sinken.", ["Das passiert erst auf dem Weg zu den Häusern.", "", ""]],
+      [2, "5 kW bei 1\u202f000 V:", "Stromstärke?", ["5 A", "0,2 A", "50 A", "5\u202f000 A"], "5\u202f000 : 1\u202f000 = 5", ["Leistung durch Spannung, nicht umgekehrt.", "", "5\u202f000 W ist die Leistung."]],
+      [2, "Von 500 kW gehen 2 % verloren.", "Wie viel ist das?", ["10 kW", "250 kW", "2 kW", "100 kW"], "1 % sind 5 kW, 2 % sind 10 kW.", ["250 kW wären 50 %.", "2 ist die Prozentzahl.", "100 kW wären 20 %."]],
+      [2, "Leitung mit 4 Ω, es fließen 5 A.", "Verlustleistung?", ["100 W", "20 W", "80 W", "400 W"], "$P_{V} = R·I^{2}$, also 4 · 25 = 100", ["Quadriere noch die Stromstärke.", "Quadriere die Stromstärke, nicht den Widerstand.", "Nur die Stromstärke wird quadriert."]],
+      [3, "Dreifacher Strom in derselben Leitung:", "Verluste?", ["9-mal so groß", "3-mal so groß", "6-mal so groß", "gleich groß"], "$3^{2} = 9$", ["Die Stromstärke geht im Quadrat ein.", "3 zum Quadrat ist 9, nicht 6.", "Mehr Strom, mehr Verluste"]],
+      [3, "Gleiche Leistung, Spannung 10-mal so groß.", "Leitungsverluste?", ["ein Hundertstel", "ein Zehntel", "zehnmal so groß", "gleich groß"], "Ein Zehntel Strom, im Quadrat ein Hundertstel", ["So stark sinkt der Strom. Noch quadrieren.", "Der Strom wird kleiner, nicht größer.", "Der Strom wird kleiner."]]]
+  ] },
+  kreuz:{ unter:"Induktion, Geräte und Stromnetz in Fachwörtern", a:[
+    "Transformator # Er macht aus 230 V zum Beispiel 12 V.",
+    "Generator # Er macht im Kraftwerk aus Bewegung elektrische Energie.",
+    "Dynamo # Er sitzt am Fahrrad und versorgt das Licht.",
+    "Eisenkern # Er steckt in beiden Spulen und besteht aus dünnen Blechen.",
+    "Faraday # Dieser englische Forscher entdeckte 1831 die Induktion.",
+    "Lenz # Nach diesem Physiker heißt eine Regel. Auch ein altes Wort für Frühling.",
+    "Hertz # In dieser Einheit gibt man an, wie oft etwas je Sekunde schwingt.",
+    "Windrad # Es steht oft an der Küste und hat drei lange Flügel.",
+    "Aluminium # Dieses leichte Metall steckt in Getränkedosen und leitet gut.",
+    "Elektronen # Für ihre Bewegung steht bei der Regel der linken Hand der Daumen.",
+    "Mikrofon # In dieses Gerät spricht man hinein, der Schall bewegt darin eine Membran.",
+    "Volt # An der Steckdose liegen 230 davon an.",
+    "Primärspule # Sie ist beim Trafo mit der Spannungsquelle verbunden.",
+    "Gleichspannung # Eine Batterie liefert sie. Ein Trafo kann damit nicht arbeiten.",
+    "Wirbelstrom # Er fließt in einer Metallplatte im Kreis und bremst die Achterbahn.",
+    "Hochspannung # Mit ihr überträgt man Energie über weite Strecken mit kleinen Verlusten.",
+    "Freileitung # Ihre Drähte hängen offen an hohen Masten, sie liegt also nicht als Kabel in der Erde.",
+    "Polarlicht # Es leuchtet am Nachthimmel, wenn Teilchen von der Sonne ankommen.",
+    "Magnet # Bewegst du ihn in eine Spule hinein, entsteht eine Spannung.",
+    "Solarzelle # Sie liefert elektrische Energie aus Licht, ganz ohne drehende Teile."
+  ] },
+  stirn:{ unter:"Begriffe erklären und Aufgaben im Kopf lösen, Transformatoren ohne Verluste", begriffe:[
+      "Transformator # Gerät mit zwei Spulen, das eine Wechselspannung größer oder kleiner macht",
+      "Generator # Maschine, in der sich etwas dreht und dadurch eine Spannung entsteht",
+      "Dynamo # kleines Kraftwerk am Fahrrad, das beim Treten die Lampe versorgt",
+      "Eisenkern # Metallteil im Trafo, das in beiden Spulen steckt und das Magnetfeld führt",
+      "Primärspule # die Spule im Trafo, an die man die Quelle anschließt",
+      "Sekundärspule # die Spule im Trafo, an der man die neue Spannung abnimmt",
+      "Windung # einmal mit dem Draht ganz um den Kern herum",
+      "Induktionsherd # Kochfeld, bei dem der Topfboden selbst heiß wird",
+      "Wirbelstrombremse # Sie bremst Achterbahnen ohne Berührung, mit Magneten und Metallplatten.",
+      "Lenz’sche Regel # Merksatz: Der erzeugte Strom arbeitet immer gegen das, was ihn auslöst.",
+      "Energieerhaltung # Naturgesetz, nach dem Energie nie entsteht oder verschwindet",
+      "Elektron # winziges Teilchen mit negativer Ladung, das im Draht wandert",
+      "Magnetfeld # unsichtbarer Bereich um einen Magneten, man zeichnet ihn mit Linien",
+      "Lorentzkraft # Sie lenkt fliegende Elektronen zwischen Magneten zur Seite ab.",
+      "Wechselspannung # Sie liegt an der Steckdose: Plus und Minus tauschen ständig die Plätze.",
+      "Frequenz # Sie sagt, wie oft etwas in einer Sekunde schwingt.",
+      "Periodendauer # die Zeit für eine einzige Schwingung",
+      "Steckdose # Hier kommt der Strom aus der Wand. Nie hineinfassen!",
+      "Hochspannungsleitung # dicke Seile an hohen Masten, unter denen man nie Drachen steigen lässt",
+      "Windrad # hoher Turm mit drei Flügeln, der an der Küste elektrische Energie liefert",
+      "Mikrofon # Gerät, das aus deiner Stimme ein elektrisches Signal macht",
+      "Umspannwerk # eingezäunte Anlage mit großen Trafos zwischen Fernleitung und Ortsnetz",
+      "Polarlicht # grüner Schein am Himmel im hohen Norden, ausgelöst von der Sonne",
+      "Voltmeter # Messgerät für die Spannung, auch Spannungsmesser genannt"
+    ], loesungen:[
+      "12 V # Spannung # Ein Trafo hat primär 500 und sekundär 100 Windungen. 60 V Wechselspannung hinein. Wie viel kommt heraus?",
+      "40 V # Spannung # Ein Trafo hat primär 50 und sekundär 200 Windungen. 10 V Wechselspannung hinein. Wie viel kommt heraus?",
+      "30 mV # Spannung # Ein Magnet induziert in 100 Windungen 6 mV. Wie viel sind es bei 500 Windungen und gleicher Bewegung?",
+      "0 V # Spannung # In einer Spule liegt seit einer Stunde ein Magnet still. Welche Spannung induziert er jetzt?",
+      "110\u202f000 V # Spannung # Eine Leitung hat 110 kV. Wie viel Volt sind das?",
+      "800 Windungen # Windungszahl # Ein Trafo macht aus 10 V sekundär 100 V. Primär hat er 80 Windungen. Und sekundär?",
+      "4 : 1 # Verhältnis # Ein Trafo macht aus 80 V nur 20 V. Wie verhalten sich die Windungszahlen primär zu sekundär?",
+      "8 A # Stromstärke # Ein Trafo gibt 48 W bei 6 V ab. Welcher Strom fließt?",
+      "2 A # Stromstärke # In einen Trafo gehen 10 V und 4 A hinein, 20 V kommen heraus. Welcher Strom kommt heraus?",
+      "25 A # Stromstärke # Eine Leitung überträgt 500 kW bei 20 kV. Welcher Strom fließt?",
+      "60 W # Leistung # Ein Trafo nimmt bei 20 V einen Strom von 3 A auf. Welche Leistung ist das?",
+      "90 W # Verlustleistung # Ein Kabel hat 10 Ω, es fließen 3 A. Wie groß ist die Verlustleistung?",
+      "4-mal so groß # Vergleich # In einer Leitung verdoppelt sich der Strom. Wie ändern sich die Verluste?",
+      "ein Neuntel # Anteil # In einer Leitung sinkt der Strom auf ein Drittel. Welcher Anteil der Verluste bleibt?",
+      "4 Hz # Frequenz # Eine Schwingung dauert 0,25 s. Wie groß ist die Frequenz?",
+      "0,5 s # Periodendauer # Ein Generator liefert eine Spannung mit 2 Hz. Wie lange dauert eine Schwingung?",
+      "Nordpol # Magnetpol # Du ziehst einen Südpol von einer geschlossenen Spule weg. Welcher Pol entsteht an ihrem nahen Ende?",
+      "nach oben # Richtung # Ein Elektron fliegt nach links, das Magnetfeld zeigt ins Blatt hinein. Wohin wirkt die Kraft?",
+      "Gleichspannung # Fachbegriff # Welche Art von Spannung liefert eine Batterie?",
+      "Rotor # Bauteil # Wie heißt der Teil des Generators, der sich dreht?",
+      "Proton # Teilchen # Welches Teilchen aus dem Atomkern wird andersherum abgelenkt als ein Elektron?"
+    ] }
+});
+/* ENDE PAKET ph10_induktion_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
