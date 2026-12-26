@@ -9420,6 +9420,133 @@ KATALOGE.push({ id:"mae_ableitung",
 ]});
 /* ENDE PAKET mae_ableitung */
 
+/* PAKET JEOPARDY ma10_potenzen */
+function ma10pSvg(w, h, inhalt){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' + inhalt + '</svg></div>';
+}
+function ma10pTxt(x, y, t, stil){
+  return '<text x="' + x + '" y="' + y + '" text-anchor="middle" style="fill:var(--fg-1); ' + (stil || "") + '">' + t + '</text>';
+}
+/* Sierpinski-Dreieck, Stufe 0 bis 2 */
+function ma10pSier(){
+  var s = "";
+  function dr(x, y, a, n){
+    var h = a*0.866;
+    if(!n){ s += '<path d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'h' + a.toFixed(1) + 'l' + (-a/2).toFixed(1) + ' ' + (-h).toFixed(1) + 'z" style="fill:var(--mathe-soft); stroke:var(--mathe); stroke-width:2; stroke-linejoin:round"/>'; return; }
+    dr(x, y, a/2, n - 1); dr(x + a/2, y, a/2, n - 1); dr(x + a/4, y - h/2, a/2, n - 1);
+  }
+  [0, 1, 2].forEach(function(n){ dr(15 + n*160, 135, 130, n); s += ma10pTxt(80 + n*160, 162, "Stufe " + n); });
+  return ma10pSvg(480, 172, s);
+}
+/* Baum: jeder Ast teilt sich in drei Aeste, Stufe 1 und 2 */
+function ma10pBaum(){
+  var s = "", t = "", i, j, x, y;
+  function li(x1, y1, x2, y2){ s += '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" style="stroke:var(--fg-1); stroke-width:3; stroke-linecap:round"/>'; }
+  li(210, 240, 210, 185);
+  for(i = -1; i <= 1; i++){
+    x = 210 + i*125; y = 110; li(210, 185, x, y);
+    for(j = -1; j <= 1; j++){ li(x, y, x + j*36, 40); s += '<circle cx="' + (x + j*36) + '" cy="40" r="6" style="fill:var(--mathe)"/>'; }
+    s += '<circle cx="' + x + '" cy="110" r="6" style="fill:var(--mathe)"/>';
+  }
+  t = ma10pTxt(440, 191, "Stufe 0") + ma10pTxt(440, 116, "Stufe 1") + ma10pTxt(440, 46, "Stufe 2");
+  return ma10pSvg(480, 250, '<circle cx="210" cy="185" r="6" style="fill:var(--mathe)"/>' + s + t);
+}
+/* Zahlengerade von -5 bis 5 mit Marken A bis D */
+function ma10pGerade(marken){
+  var s = '<path d="M10 70H470m-9 -5l9 5l-9 5" style="stroke:var(--fg-2); stroke-width:2; fill:none"/>', i;
+  for(i = -5; i <= 5; i++){
+    s += '<path d="M' + (235 + i*43) + ' 63v14" style="stroke:var(--fg-2); stroke-width:2"/>' + ma10pTxt(235 + i*43, 100, String(i).replace("-", "−"));
+  }
+  marken.forEach(function(m, k){
+    var x = 235 + m[0]*43;
+    s += '<circle cx="' + x + '" cy="70" r="5.5" style="fill:var(--mathe)"/>' + ma10pTxt(x + (m[1] || 0), 48, "ABCD".charAt(k), "font-weight:700; font-size:22px");
+  });
+  return ma10pSvg(480, 112, s);
+}
+/* Groessenleiter in Metern, jeder Schritt Faktor 10 */
+function ma10pLeiter(){
+  var s = '<path d="M15 100H470m-9 -5l9 5l-9 5" style="stroke:var(--fg-2); stroke-width:2; fill:none"/>', i, x;
+  for(i = 0; i <= 6; i++){
+    x = 45 + i*65;
+    s += '<path d="M' + x + ' 93v14" style="stroke:var(--fg-2); stroke-width:2"/><text x="' + x + '" y="133" text-anchor="middle" style="fill:var(--fg-1)">10<tspan dy="-8" style="font-size:14px">−' + (8 - i) + '</tspan></text>';
+  }
+  [[110, "Virus"], [175, "Bakterium"], [305, "Haar"], [435, "Erbse"]].forEach(function(m){
+    s += '<circle cx="' + m[0] + '" cy="100" r="6" style="fill:var(--mathe)"/><path d="M' + m[0] + ' 90V' + (m[1] === "Bakterium" ? 40 : 66) + '" style="stroke:var(--mathe); stroke-width:2"/>' +
+      ma10pTxt(m[0], m[1] === "Bakterium" ? 32 : 58, m[1], "font-weight:600");
+  });
+  return ma10pSvg(480, 165, s + ma10pTxt(240, 160, "Größe in m", "font-weight:600"));
+}
+KATALOGE.push({ id:"ma10_potenzen",
+  titel:"Mathematik — Potenzen", fach:"Mathematik", stufe:"10", inhalt:"Potenzen",
+  unter:"Klasse 10, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Checkliste 10",
+  kategorien:[
+  jK("Basis und Exponent", [
+    ["I", "Schreibe", "K6, K2", 1, "Potenzschreibweise", "**Schreibe** $(-3)·(-3)·(-3)·(-3)$ als Potenz. Gib Basis, Exponent und Wert der Potenz an.",
+      ["$(-3)^{4}$, die Klammer ist nötig.", "Basis $-3$, Exponent $4$, Wert $81$"]],
+    ["I–II", "Berechne", "K6", 2, "Vorzeichen und Klammern", "**Berechne** und erkläre die Vorzeichen:<br>a) $-5^{2}$<br>b) $(-5)^{2}$<br>c) $(-5)^{3}$",
+      ["a) $-25$: Ohne Klammer wird nur die 5 quadriert.", "b) $25$: zwei negative Faktoren, Produkt positiv", "c) $-125$: drei negative Faktoren, Produkt negativ"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler beim Potenzieren", "Levi rechnet:<br>a) $2·3^{2} = 6^{2} = 36$<br>b) $0,2^{3} = 0,8$<br><br>**Erkläre** die Fehler und **korrigiere**.",
+      ["a) Potenz vor Punkt: Der Exponent gehört nur zur 3. $2·3^{2} = 2·9 = 18$", "b) Die Ziffer 8 stimmt, das Komma nicht. Jeder Faktor bringt eine Nachkommastelle.", "$0,2·0,2·0,2 = 0,04·0,2 = 0,008$"]],
+    ["II–III", "Bestimme", "K3, K5", 4, "Muster mit Potenzen beschreiben", "In jeder Stufe wird aus jedem gefärbten Dreieck das mittlere Viertel entfernt.<br><br>**Bestimme** für Stufe 4 und für Stufe $n$ die Anzahl der gefärbten Dreiecke und ihren Anteil an der Fläche von Stufe 0.",
+      ["Aus jedem Dreieck werden 3 neue. Stufe 4: $3^{4} = 81$, Stufe $n$: $3^{n}$", "In jeder Stufe bleiben $~{3|4}$ der Fläche übrig.", "Stufe 4: $(~{3|4})^{4} = ~{81|256}$, Stufe $n$: $(~{3|4})^{n}$"],
+      ma10pSier()],
+    ["III", "Ermittle", "K3, K1", 5, "Letzte Ziffer einer Potenz", "**Ermittle** ohne Taschenrechner die letzte Ziffer von $3^{50}$. Begründe dein Vorgehen.",
+      ["Letzte Ziffern von $3^{1}$, $3^{2}$, $3^{3}$, …: 3, 9, 7, 1, 3, 9, 7, 1, …", "Für die letzte Ziffer zählt nur die letzte Ziffer davor. Deshalb wiederholt sich das Muster alle 4 Schritte.", "$50 = 12·4 + 2$, also dieselbe Ziffer wie bei $3^{2}$", "Die letzte Ziffer ist **9**."]]
+  ]),
+  jK("Minus im Exponenten", [
+    ["I", "Schreibe", "K6", 1, "Potenz und Bruch", "**Schreibe**<br>a) $4^{-3}$ als Bruch,<br>b) $~{1|49}$ als Potenz mit negativem Exponenten.",
+      ["a) $4^{-3} = ~{1|4^{3}} = ~{1|64}$", "b) $~{1|49} = ~{1|7^{2}} = 7^{-2}$ (auch $49^{-1}$ ist richtig)"]],
+    ["I–II", "Berechne", "K6", 2, "Kehrwert einer Potenz", "**Berechne** ohne Taschenrechner:<br>a) $(~{2|5})^{-2}$<br>b) $3·10^{-2}$",
+      ["a) Kehrwert bilden: $(~{5|2})^{2} = ~{25|4}$", "b) Der Exponent gehört nur zur 10: $3·~{1|100} = 0,03$"]],
+    ["II", "Begründe", "K1", 3, "Exponent 0 und negative Exponenten", "Es ist $5^{3} = 125$, $5^{2} = 25$ und $5^{1} = 5$.<br><br>**Begründe** mit dieser Reihe, warum man $5^{0} = 1$ und $5^{-2} = ~{1|25}$ festlegt.",
+      ["Sinkt der Exponent um 1, wird der Wert durch 5 geteilt.", "Fortsetzen: $5^{0} = 5 : 5 = 1$", "$5^{-1} = 1 : 5 = ~{1|5}$ und $5^{-2} = ~{1|5} : 5 = ~{1|25}$", "So bleibt das Muster erhalten, und die Potenzgesetze gelten weiter."]],
+    ["II–III", "Ordne", "K6, K1", 4, "Potenzen ordnen", "**Ordne** ohne Taschenrechner, beginne mit der kleinsten Zahl:<br>$2^{-3}$; $(-2)^{3}$; $(~{1|2})^{-3}$; $-2^{-2}$",
+      ["$2^{-3} = ~{1|8}$ und $(-2)^{3} = -8$", "$(~{1|2})^{-3} = 2^{3} = 8$ und $-2^{-2} = -~{1|4}$", "$(-2)^{3} < -2^{-2} < 2^{-3} < (~{1|2})^{-3}$", "Merke: Das Minus im Exponenten macht eine Zahl nicht negativ."]],
+    ["III", "Beurteile", "K1, K3", 5, "Aussage über negative Exponenten", "Ayla sagt: „Für jede Zahl $a > 0$ und jede natürliche Zahl $n ≥ 1$ ist $a^{-n}$ kleiner als $a^{n}$.“<br><br>**Beurteile** die Aussage. Unterscheide verschiedene Fälle für $a$.",
+      ["So allgemein ist sie **falsch**.", "$a > 1$: $a^{n} > 1$, der Kehrwert $a^{-n}$ ist kleiner als 1. Hier stimmt sie.", "$a = 1$: Beide Werte sind 1.", "$0 < a < 1$: Es ist umgekehrt, zum Beispiel $(~{1|2})^{1} = ~{1|2}$, aber $(~{1|2})^{-1} = 2$."]]
+  ]),
+  jK("Wurzeln als Potenzen", [
+    ["I", "Schreibe", "K6", 1, "Wurzel und Potenz", "a) **Schreibe** $^{5}√{a}$ für $a > 0$ als Potenz.<br>b) **Berechne** $64^{1/3}$.",
+      ["a) $a^{1/5}$: Der Wurzelexponent steht im Nenner.", "b) $^{3}√{64} = 4$, denn $4^{3} = 64$"]],
+    ["I–II", "Berechne", "K6", 2, "Gebrochene Exponenten", "**Berechne** ohne Taschenrechner:<br>a) $16^{3/4}$<br>b) $25^{-1/2}$",
+      ["a) Erst die Wurzel: $^{4}√{16} = 2$, dann $2^{3} = 8$", "b) $~{1|√{25}} = ~{1|5}$"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler beim gebrochenen Exponenten", "Tuana rechnet $27^{2/3} = 27·~{2|3} = 18$.<br><br>**Erkläre** den Fehler und **korrigiere**. Begründe, dass das Ergebnis zwischen 1 und 27 liegen muss.",
+      ["Der Exponent ist kein Faktor. Der Nenner 3 steht für die dritte Wurzel, der Zähler 2 für das Quadrat.", "$27^{2/3} = (^{3}√{27})^{2} = 3^{2} = 9$", "Die Basis ist größer als 1 und $~{2|3}$ liegt zwischen 0 und 1. Also liegt der Wert zwischen $27^{0} = 1$ und $27^{1} = 27$."]],
+    ["II–III", "Zeige", "K3, K6", 4, "Oberfläche aus dem Volumen", "Ein Würfel hat die Kantenlänge $a$ und das Volumen $V$.<br><br>**Zeige**, dass für die Oberfläche $O = 6·V^{2/3}$ gilt. Berechne $O$ für $V = 27 [dm³]$.",
+      ["$V = a^{3}$, also $a = V^{1/3}$", "$O = 6·a^{2} = 6·(V^{1/3})^{2} = 6·V^{2/3}$", "$V = 27 [dm³]$: Kante 3 dm, $O = 6·9 = 54$, also **54 dm²**"],
+      aeDia({b:5, h:4, s:46, fl:[[[0.6, 0.3], [3.1, 0.3], [3.1, 2.8], [0.6, 2.8]]], li:[[0.6, 0.3, 3.1, 0.3], [3.1, 0.3, 3.1, 2.8], [3.1, 2.8, 0.6, 2.8], [0.6, 2.8, 0.6, 0.3], [3.1, 0.3, 4.1, 1.2], [4.1, 1.2, 4.1, 3.7], [4.1, 3.7, 1.6, 3.7], [1.6, 3.7, 0.6, 2.8], [3.1, 2.8, 4.1, 3.7]],
+        st:[[0.6, 0.3, 1.6, 1.2], [1.6, 1.2, 4.1, 1.2], [1.6, 1.2, 1.6, 3.7]], t:[[1.85, -0.05, "a"], [3.85, 0.5, "a"], [4.4, 2.4, "a"]]})],
+    ["III", "Begründe", "K1, K6", 5, "Warum die Basis positiv sein muss", "Rico sagt: „$(-8)^{1/3} = -2$, denn $(-2)^{3} = -8$.“ Es ist aber $~{1|3} = ~{2|6}$.<br><br>**Berechne** auch $(-8)^{2/6}$ als sechste Wurzel und **begründe**, warum man bei gebrochenen Exponenten nur positive Basen zulässt.",
+      ["$^{6}√{(-8)^{2}} = ^{6}√{64} = 2$, denn $2^{6} = 64$", "Mit $~{1|3}$ käme $-2$ heraus, mit $~{2|6}$ aber $2$.", "Der Wert darf nicht davon abhängen, wie man den Bruch schreibt.", "Bei positiver Basis gibt es diesen Widerspruch nicht: $8^{1/3} = 2$ und $8^{2/6} = ^{6}√{64} = 2$"]]
+  ]),
+  jK("Potenzgesetze", [
+    ["I", "Vereinfache", "K6", 1, "Gleiche Basis", "**Vereinfache** ($y ≠ 0$):<br>a) $x^{4}·x^{5}$<br>b) $y^{8} : y^{2}$",
+      ["a) Exponenten addieren: $x^{9}$", "b) Exponenten subtrahieren: $y^{6}$"]],
+    ["I–II", "Berechne", "K6", 2, "Gleiche Exponenten, Potenz hoch", "a) **Schreibe** $(2a^{3})^{4}$ ohne Klammer.<br>b) **Berechne** geschickt $25^{3}·4^{3}$.",
+      ["a) Jeden Faktor potenzieren: $2^{4}·a^{3·4} = 16a^{12}$", "b) Gleicher Exponent, Basen multiplizieren: $(25·4)^{3} = 100^{3} = 1 000 000$"]],
+    ["II", "Begründe", "K1, K2", 3, "Potenzgesetz begründen", "Ben rechnet $4^{2}·4^{3} = 16^{5}$.<br><br>**Widerlege** Ben, indem du die Potenzen als Produkte schreibst. **Begründe** damit das Gesetz $a^{m}·a^{n} = a^{m + n}$ für natürliche Zahlen $m$ und $n$.",
+      ["$4^{2}·4^{3} = (4·4)·(4·4·4) = 4^{5}$. Die Basis bleibt 4.", "Allgemein: erst $m$ Faktoren $a$, dann $n$ Faktoren $a$", "Zusammen sind es $m + n$ Faktoren $a$, also $a^{m + n}$."]],
+    ["II–III", "Vereinfache", "K6", 4, "Negative und gebrochene Exponenten", "**Vereinfache** zu einer einzigen Potenz ($a ≠ 0$, $b > 0$):<br>a) $~{a^{4}·a^{-1}|a^{5}}$<br>b) $^{3}√{b}·√{b}$",
+      ["a) Zähler: $a^{4 + (-1)} = a^{3}$", "$a^{3 - 5} = a^{-2} = ~{1|a^{2}}$", "b) $b^{1/3}·b^{1/2} = b^{2/6 + 3/6} = b^{5/6}$"]],
+    ["III", "Vergleiche", "K3, K1", 5, "Große Potenzen vergleichen", "**Vergleiche** ohne Taschenrechner: Welche Zahl ist größer, $2^{30}$ oder $3^{20}$? Begründe mit Potenzgesetzen.",
+      ["Auf denselben Exponenten bringen: $30 = 3·10$ und $20 = 2·10$", "$2^{30} = (2^{3})^{10} = 8^{10}$", "$3^{20} = (3^{2})^{10} = 9^{10}$", "Gleicher Exponent, größere Basis: $3^{20}$ ist größer."]]
+  ]),
+  jK("Große und kleine Zahlen", [
+    ["I", "Schreibe", "K6", 1, "Wissenschaftliche Schreibweise", "**Schreibe** in wissenschaftlicher Schreibweise:<br>a) 5 300 000<br>b) 0,00048",
+      ["a) $5,3·10^{6}$: Komma 6 Stellen nach links", "b) $4,8·10^{-4}$: Komma 4 Stellen nach rechts"]],
+    ["I–II", "Berechne", "K6", 2, "Mit Zehnerpotenzen rechnen", "**Berechne** $(3·10^{5})·(4·10^{-2})$. Gib das Ergebnis in wissenschaftlicher Schreibweise an.",
+      ["Zahlen und Zehnerpotenzen getrennt: $12·10^{5 + (-2)} = 12·10^{3}$", "Vor dem Komma nur eine Ziffer: $1,2·10^{4}$"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Addieren mit Zehnerpotenzen", "Zoe rechnet $6·10^{5} + 2·10^{4} = 8·10^{9}$.<br><br>**Erkläre** den Fehler und **korrigiere**.",
+      ["Exponenten addiert man nur beim Multiplizieren.", "Zum Addieren auf dieselbe Zehnerpotenz bringen: $2·10^{4} = 0,2·10^{5}$", "$6·10^{5} + 0,2·10^{5} = 6,2·10^{5}$", "Kontrolle: $600 000 + 20 000 = 620 000$ ✓"]],
+    ["II–III", "Berechne", "K4, K6", 4, "Laufzeit des Lichts", "Die Sonne ist etwa $1,5·10^{11} [m]$ von der Erde entfernt. Licht legt in einer Sekunde etwa $3·10^{8} [m]$ zurück.<br><br>**Berechne**, wie lange das Sonnenlicht zur Erde braucht. Gib die Zeit in Minuten und Sekunden an.",
+      ["$~{1,5·10^{11}|3·10^{8}} = 0,5·10^{3} = 500$, also 500 s", "$500 = 8·60 + 20$, also **8 min 20 s**"]],
+    ["III", "Beurteile", "K4, K1", 5, "Größen vergleichen", "Ein Mensch hat etwa $2,5·10^{13}$ rote Blutkörperchen mit je $8·10^{-6} [m]$ Durchmesser. Der Mond ist etwa $3,8·10^{8} [m]$ entfernt.<br><br>Luca sagt: „Als Kette reichen sie bis zum Mond.“ **Beurteile** die Aussage.",
+      ["Länge der Kette: $2,5·10^{13}·8·10^{-6} = 20·10^{7} = 2·10^{8}$, also $2·10^{8} [m]$", "Vergleich: $~{2·10^{8}|3,8·10^{8}} ≈ 0,5$", "**Falsch.** Die Kette reicht nur etwa halb so weit.", "Die Werte sind gerundet, der Unterschied ist aber fast ein Faktor 2."]]
+  ])
+]});
+/* ENDE PAKET ma10_potenzen */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -21585,6 +21712,49 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"E", titel:"Ableitung",
   ])
 });
 /* ENDE PAKET mae_ableitung */
+
+/* PAKET QUIZ ma10_potenzen */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"10", titel:"Potenzen",
+  unter:"Klasse 10, Training: Potenzbegriff, negative und gebrochene Exponenten, Potenzgesetze, wissenschaftliche Schreibweise. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Basis und Exponent", "Negative Exponenten", "Wurzeln und Brüche im Exponenten", "Gleiche Basis", "Gleicher Exponent, Potenz hoch", "Wissenschaftliche Schreibweise"],
+  fragen:jQ([
+    [0, "Was gibt bei $7^{4}$ die 4 an?", ["wie oft die 7 als Faktor steht", "mit welcher Zahl man 7 multipliziert", "wie oft man die 7 addiert", "den Wert der Potenz"], "$7^{4} = 7·7·7·7$. Die 4 ist der Exponent."],
+    [0, "Welchen Wert hat $(-3)^{3}$?", ["$-27$", "$27$", "$-9$", "$9$"], "Drei negative Faktoren: $9·(-3) = -27$"],
+    [0, "Welchen Wert hat $-4^{2}$?", ["$-16$", "$16$", "$-8$", "$8$"], "Ohne Klammer gehört das Minus nicht zur Basis: $-(4·4) = -16$"],
+    [0, "Welchen Wert hat $0,3^{2}$?", ["$0,09$", "$0,9$", "$0,6$", "$0,009$"], "$0,3·0,3$ hat zwei Nachkommastellen."],
+    [0, "Jeder Ast teilt sich in jeder Stufe in drei neue Äste. Wie viele Astenden gibt es in Stufe 5?", ["$3^{5}$", "$5^{3}$", "$3·5$", "$3^{6}$"], "Stufe 1: 3, Stufe 2: $3·3 = 3^{2}$, Stufe 5: $3^{5}$", ma10pBaum()],
+    [1, "Welche Zahl ist gleich $2^{-5}$?", ["$~{1|32}$", "$-32$", "$-10$", "$~{1|10}$"], "$2^{-5} = ~{1|2^{5}}$. Das Minus im Exponenten bedeutet Kehrwert."],
+    [1, "Welchen Wert hat $12^{0}$?", ["$1$", "$0$", "$12$", "nicht definiert"], "$a^{0} = 1$ für jede Zahl $a ≠ 0$, zum Beispiel $12^{1} : 12 = 1$."],
+    [1, "Welche Zahl ist gleich $(~{3|4})^{-2}$?", ["$~{16|9}$", "$~{9|16}$", "$-~{9|16}$", "$-~{3|2}$"], "Kehrwert bilden, dann quadrieren: $(~{4|3})^{2} = ~{16|9}$"],
+    [1, "Welche Marke zeigt $2^{-2}$?", ["A", "B", "C", "D"], "$2^{-2} = ~{1|4} = 0,25$. A steht für $-4$, D für $2^{2}$.", ma10pGerade([[-4], [-0.25, -5], [0.25, 5], [4]]), {fest:1, r:2}],
+    [1, "Welcher Ausdruck ist **nicht** definiert?", ["$0^{-2}$", "$(-2)^{0}$", "$0^{2}$", "$(-2)^{-2}$"], "$0^{-2}$ wäre $~{1|0^{2}}$, und durch 0 kann man nicht teilen."],
+    [1, "Welche Potenz ist gleich $~{1|1000}$?", ["$10^{-3}$", "$-10^{3}$", "$10^{1/3}$", "$(-10)^{3}$"], "$~{1|1000} = ~{1|10^{3}} = 10^{-3}$"],
+    [2, "Wie schreibt man $^{4}√{a}$ für $a > 0$ als Potenz?", ["$a^{1/4}$", "$a^{4}$", "$a^{-4}$", "$a^{-1/4}$"], "Probe: $(a^{1/4})^{4} = a^{1} = a$"],
+    [2, "Welchen Wert hat $49^{1/2}$?", ["$7$", "$24,5$", "$~{1|49}$", "$98$"], "Hoch $~{1|2}$ bedeutet Quadratwurzel, nicht die Hälfte: $√{49} = 7$"],
+    [2, "Welchen Wert hat $8^{-1/3}$?", ["$~{1|2}$", "$-2$", "$2$", "$-~{8|3}$"], "Minus: Kehrwert, $~{1|3}$: dritte Wurzel. $~{1|^{3}√{8}} = ~{1|2}$"],
+    [2, "Welchen Wert hat $4^{3/2}$?", ["$8$", "$6$", "$16$", "$64$"], "$(√{4})^{3} = 2^{3} = 8$. 6 entsteht, wenn man 4 mit $~{3|2}$ multipliziert."],
+    [2, "Welcher Term ist für $a > 0$ gleich $a^{2/5}$?", ["$^{5}√{a^{2}}$", "$√{a^{5}}$", "$^{5}√{2a}$", "$~{2|5}·a$"], "Nenner: Wurzelexponent, Zähler: Exponent unter der Wurzel"],
+    [2, "Zwischen welchen ganzen Zahlen liegt $^{3}√{50}$?", ["zwischen 3 und 4", "zwischen 2 und 3", "zwischen 7 und 8", "zwischen 16 und 17"], "$3^{3} = 27$ und $4^{3} = 64$. Zwischen 7 und 8 liegt $√{50}$."],
+    [3, "Welche Potenz ist gleich $5^{3}·5^{4}$?", ["$5^{7}$", "$25^{7}$", "$5^{12}$", "$25^{12}$"], "Gleiche Basis: Basis behalten, Exponenten addieren"],
+    [3, "Welcher Term ist für $x ≠ 0$ gleich $x^{2} : x^{6}$?", ["$~{1|x^{4}}$", "$x^{4}$", "$~{1|x^{3}}$", "$x^{3}$"], "$x^{2 - 6} = x^{-4} = ~{1|x^{4}}$"],
+    [3, "Welchen Term kannst du **nicht** zu einer einzigen Potenz von $a$ zusammenfassen ($a > 0$)?", ["$a^{3} + a^{4}$", "$a^{3}·a^{4}$", "$a^{4} : a^{3}$", "$(a^{3})^{4}$"], "Für Summen gibt es kein Potenzgesetz. Probe mit $a = 1$: $1 + 1 = 2$, jede Potenz von 1 ist aber 1."],
+    [3, "Welche Potenz ist gleich $2^{6} + 2^{6}$?", ["$2^{7}$", "$4^{6}$", "$2^{12}$", "$4^{12}$"], "$2·2^{6} = 2^{7}$. Probe: $64 + 64 = 128$"],
+    [3, "Welche Potenz ist für $a > 0$ gleich $a^{1/2}·a^{1/4}$?", ["$a^{3/4}$", "$a^{1/8}$", "$a^{1/6}$", "$a^{2/6}$"], "Exponenten addieren: $~{1|2} + ~{1|4} = ~{3|4}$"],
+    [3, "Welchen Wert hat $(7^{9} : 7^{8})·7^{-1}$?", ["$1$", "$7$", "$0$", "$49$"], "$9 - 8 - 1 = 0$, also $7^{0} = 1$"],
+    [4, "Welcher Term ist gleich $(a^{4})^{2}$?", ["$a^{8}$", "$a^{6}$", "$a^{16}$", "$2a^{4}$"], "$a^{4}·a^{4} = a^{8}$, die Exponenten werden multipliziert."],
+    [4, "Welcher Term ist gleich $(2x)^{3}$?", ["$8x^{3}$", "$2x^{3}$", "$6x^{3}$", "$8x$"], "Beide Faktoren potenzieren: $2^{3}·x^{3}$"],
+    [4, "Welche Potenz ist gleich $4^{5}·25^{5}$?", ["$100^{5}$", "$100^{10}$", "$100^{25}$", "$29^{5}$"], "Gleicher Exponent: Basen multiplizieren, Exponent behalten"],
+    [4, "Welche Potenz ist gleich $9^{4}$?", ["$3^{8}$", "$3^{6}$", "$3^{12}$", "$3^{16}$"], "$9 = 3^{2}$, also $(3^{2})^{4} = 3^{8}$"],
+    [4, "Welcher Term ist für $x ≠ 0$ gleich $(x^{-2})^{3}$?", ["$~{1|x^{6}}$", "$x$", "$x^{6}$", "$-x^{6}$"], "$(-2)·3 = -6$ und $x^{-6} = ~{1|x^{6}}$"],
+    [5, "Welche Zahl steht in wissenschaftlicher Schreibweise?", ["$4,07·10^{5}$", "$40,7·10^{4}$", "$0,407·10^{6}$", "$407·10^{3}$"], "Alle vier sind gleich groß, aber nur hier steht genau eine Ziffer (nicht 0) vor dem Komma."],
+    [5, "Wie lautet 0,0009 in wissenschaftlicher Schreibweise?", ["$9·10^{-4}$", "$9·10^{-3}$", "$9·10^{-5}$", "$9·10^{4}$"], "Das Komma wandert 4 Stellen nach rechts bis hinter die 9."],
+    [5, "Welchen Wert hat $(6·10^{8}) : (2·10^{2})$?", ["$3·10^{6}$", "$3·10^{4}$", "$4·10^{6}$", "$3·10^{10}$"], "$6 : 2 = 3$ und $10^{8 - 2} = 10^{6}$"],
+    [5, "Etwa wievielmal so groß wie ein Virus ist die Dicke eines Haars?", ["1000-mal", "3-mal", "30-mal", "300-mal"], "Drei Schritte, jeder ein Faktor 10: $10^{-4} : 10^{-7} = 10^{3}$", ma10pLeiter()],
+    [5, "Welche Zahl ist am größten?", ["$3·10^{-5}$", "$9·10^{-6}$", "$5·10^{-6}$", "$8·10^{-7}$"], "Erst die Zehnerpotenz vergleichen: $10^{-5}$ ist größer als $10^{-6}$ und $10^{-7}$."],
+    [5, "Welchen Wert hat $4·10^{5} + 3·10^{4}$?", ["$4,3·10^{5}$", "$7·10^{9}$", "$7·10^{5}$", "$4,3·10^{9}$"], "$400 000 + 30 000 = 430 000$"]
+  ])
+});
+/* ENDE PAKET ma10_potenzen */
 
 /* == ENDE QUIZ-PAKETE == */
 
