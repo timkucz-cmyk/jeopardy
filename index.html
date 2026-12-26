@@ -47199,6 +47199,52 @@ klPaket({ k:"ma7funktionen", fach:"Mathematik", stufe:"7", titel:"Funktionen und
 });
 /* ENDE PAKET ma7_funktionen_klein */
 
+/* PAKET SPIELE ma7_prozent_klein */
+klPaket({ k:"ma7prozent", fach:"Mathematik", stufe:"7", titel:"Prozent- und Zinsrechnung",
+  fehler:{ unter:"Anteile, Prozentwert, Prozentsatz, Grundwert, Preisänderungen und Zinsen", a:[
+    ["Wie viel Prozent der Felder sind gefärbt?", "", ["6 Felder sind gefärbt, 9 sind weiß.", "Der gefärbte Anteil ist $~{6|9}$ = $~{2|3}$.", "Das sind etwa 67 %."], 2, "Teil mit Rest statt mit Ganzem verglichen", "Der gefärbte Anteil ist $~{6|15}$ = $~{2|5}$.",
+      "Das Ganze sind alle 15 Felder, nicht nur die weißen. $~{2|5}$ = $~{40|100}$ = 40 %. 67 % kann nicht stimmen, denn weniger als die Hälfte ist gefärbt.",
+      ma6bRaster(5, 3, 1.5, 0.9, function(i, k){ return k === 0 || (k === 1 && i === 0); })],
+    ["Von 240 Kindern einer Schule kommen 15 % zu Fuß. Wie viele sind das?", "", ["15 % = 1,5", "240 · 1,5 = 360", "360 Kinder kommen zu Fuß."], 1, "Prozent falsch in eine Dezimalzahl umgewandelt", "15 % = 0,15",
+      "15 % sind 15 Hundertstel. 240 · 0,15 = 36, also 36 Kinder. 360 wären mehr Kinder, als die Schule hat."],
+    ["Von 40 Losen sind 26 Nieten. Wie viel Prozent der Lose gewinnen?", "", ["Anteil der Nieten: $~{26|40}$", "$~{26|40}$ = $~{13|20}$ = $~{65|100}$", "Also sind 65 % der Lose Nieten.", "Es gewinnen 65 % der Lose."], 4, "Teil und Rest verwechselt", "Es gewinnen 100 % − 65 % = 35 % der Lose.",
+      "Alle Lose zusammen sind 100 %. Probe: 14 von 40 Losen gewinnen, $~{14|40}$ = $~{35|100}$ = 35 %."],
+    ["Im Schulchor singen 18 Kinder aus Klasse 7. Das sind 30 % des Chors. Wie groß ist der Chor?", "", ["30 % = 0,3", "Die 18 Kinder sind der Grundwert.", "18 · 0,3 = 5,4", "Der Chor hat etwa 5 Kinder."], 2, "Grundwert und Prozentwert verwechselt", "Die 18 Kinder sind der Prozentwert.",
+      "Der Grundwert ist der ganze Chor, er ist gesucht: 18 : 0,3 = 60, also 60 Kinder. Der Chor muss größer sein als 18."],
+    ["Eine Jahreskarte fürs Schwimmbad kostet 80 €. Der Preis steigt zweimal nacheinander um 10 %. Was kostet sie dann?", "", ["Erste Erhöhung: 10 % von 80 € sind 8 €.", "Preis danach: 88 €", "Zweite Erhöhung: wieder 8 €", "Neuer Preis: 96 €"], 3, "Zweimal denselben Grundwert benutzt", "Zweite Erhöhung: 10 % von 88 € sind 8,80 €.",
+      "Bei der zweiten Erhöhung ist der schon gestiegene Preis der Grundwert. Die Karte kostet dann 96,80 €."],
+    ["Eine Kugel Eis kostet statt 1,60 € jetzt 2,00 €. Um wie viel Prozent ist sie teurer?", "", ["Der Grundwert ist der alte Preis: 1,60 €", "Sie kostet 0,40 € mehr.", "Der Prozentsatz ist 0,40 = 40 %.", "Sie ist 40 % teurer."], 3, "Euro als Prozent gelesen", "Der Prozentsatz ist 0,40 : 1,60 = 0,25 = 25 %.",
+      "0,40 € ist der Prozentwert. Für den Prozentsatz teilt man ihn noch durch den Grundwert. Die Kugel ist 25 % teurer."],
+    ["900 € liegen 3 Monate auf einem Konto, der Zinssatz ist 4 % im Jahr. Wie viel Zinsen gibt es?", "", ["Jahreszinsen: 900 € · 0,04 = 36 €", "3 Monate sind 0,3 Jahre.", "36 € · 0,3 = 10,80 €", "Es gibt 10,80 € Zinsen."], 2, "Mit 10 statt mit 12 Monaten gerechnet", "3 Monate sind $~{3|12}$ = 0,25 Jahre.",
+      "Ein Jahr hat 12 Monate, 3 Monate sind ein Vierteljahr. Es gibt 36 € : 4 = 9 € Zinsen."],
+    ["Eine Regenjacke kostet 75 €. Es gibt 40 % Rabatt. Was kostet sie jetzt?", "", ["Der neue Preis ist 40 % vom alten.", "40 % = 0,4", "75 € · 0,4 = 30 €", "Die Jacke kostet jetzt 30 €."], 1, "Rabatt mit neuem Preis verwechselt", "Der neue Preis ist 60 % vom alten.",
+      "40 % werden abgezogen, 100 % − 40 % = 60 % bleiben. 75 € · 0,6 = 45 €. Die 30 € sind nur die Ersparnis."]
+  ] },
+  kreuz:{ unter:"Wichtige Wörter rund um Prozente und Zinsen", a:[
+    "Grundwert # In „30 % von 90 € sind 27 €“ sind die 90 € der …",
+    "Prozentwert # In „20 % von 45 kg sind 9 kg“ sind die 9 kg der …",
+    "Prozentsatz # In „12 von 48 Kindern sind 25 %“ sind die 25 % der …",
+    "Rabatt # „Heute alles 20 % billiger!“ Der Laden gibt 20 % …",
+    "Zinsen # Du hast 500 € auf dem Sparkonto. Nach einem Jahr zahlt dir die Bank dafür 10 € …",
+    "Zinssatz # Die Bank bietet „2 % im Jahr“ für Erspartes. Die 2 % sind der …",
+    "Kapital # Fachwort für die 800 €, die du bei der Bank anlegst",
+    "Guthaben # Ist dein Konto nicht im Minus, sondern im Plus, dann hast du ein …",
+    "Hundertstel # 7 % sind sieben …",
+    "Hälfte # 50 % der Kinder sind genau die … der Kinder.",
+    "Fünftel # 20 % vom Taschengeld sind genau ein … davon.",
+    "Ganze # 100 % sind immer das …",
+    "Anteil # 9 von 36 Kindern, also 25 %, fahren Rad. So groß ist der … der Radfahrer.",
+    "Kreisdiagramm # Darin gehört zu 25 % ein Winkel von 90 Grad.",
+    "Erhöhung # Von 20 € auf 23 €: Der Preis steigt. Das ist eine … um 15 %.",
+    "Prozentpunkte # Von 40 % auf 45 % sind es nicht 5 % mehr, sondern 5 …",
+    "Faktor # Bei 15 % Rabatt ist es 0,85. Damit nimmst du den alten Preis mal.",
+    "Mehrwertsteuer # Sie steckt in fast jedem Preis und steht extra auf dem Kassenbon.",
+    "Jahr # Ohne andere Angabe gilt der Zinssatz immer für ein …",
+    "teurer # Kostet ein Heft 110 % vom alten Preis, dann ist es 10 % … (Adjektiv)"
+  ] }
+});
+/* ENDE PAKET ma7_prozent_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
