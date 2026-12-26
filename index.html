@@ -8237,6 +8237,98 @@ KATALOGE.push({ id:"mae_stochastik",
 ]});
 /* ENDE PAKET mae_stochastik */
 
+/* PAKET JEOPARDY maq1_integral */
+/* eDia mit gefaerbten Flaechen: fl = [[von, bis, oben, unten]] (unten fehlt: x-Achse), tx = [[x, y, Text]] */
+function maq1iFl(o){
+  function X(x){ return +(30 + (x - o.xmin)*426/(o.xmax - o.xmin)).toFixed(1); }
+  function Y(y){ return +(22 + (o.ymax - y)*248/(o.ymax - o.ymin)).toFixed(1); }
+  var v = "", n = "";
+  (o.fl || []).forEach(function(a){
+    var p = [], i, x;
+    for(i = 0; i <= 40; i++){ x = a[0] + (a[1] - a[0])*i/40; p.push(X(x) + "," + Y(a[2](x))); }
+    for(i = 40; i >= 0; i--){ x = a[0] + (a[1] - a[0])*i/40; p.push(X(x) + "," + Y(a[3] ? a[3](x) : 0)); }
+    v += '<polygon points="' + p.join(" ") + '" style="fill:var(--mathe-soft); stroke:var(--mathe); stroke-width:1.5"/>';
+  });
+  (o.tx || []).forEach(function(t){
+    n += '<text x="' + X(t[0]) + '" y="' + (Y(t[1]) + 6) + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:700; paint-order:stroke; stroke:var(--surface-page); stroke-width:4px">' + t[2].replace(/[a-z]/gi, function(c){ return '<tspan style="font-style:italic">' + c + '</tspan>'; }) + '</text>';
+  });
+  return eDia(o).replace('<g style="stroke:var(--line-2)', function(m){ return v + m; }).replace("</svg>", function(m){ return n + m; });
+}
+KATALOGE.push({ id:"maq1_integral",
+  titel:"Mathematik — Integralrechnung", fach:"Mathematik", stufe:"Q1", inhalt:"Integralrechnung",
+  unter:"Q1, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Checkliste Q1",
+  kategorien:[
+  jK("Rückwärts ableiten", [
+    ["I", "Prüfe", "K6", 1, "Begriff Stammfunktion", "**Prüfen** Sie, ob $F(x) = x^{4} - 2x + 9$ eine Stammfunktion von $f(x) = 4x^{3} - 2$ ist.",
+      ["$F'(x) = 4x^{3} - 2 = f(x)$", "Ja. Die Konstante 9 fällt beim Ableiten weg."]],
+    ["I–II", "Bestimme", "K6", 2, "Stammfunktion bestimmen", "**Bestimmen** Sie eine Stammfunktion von $f(x) = x^{3} - ~{6|x^{2}} + 5$.",
+      ["Umschreiben: $~{6|x^{2}} = 6x^{-2}$", "Exponent um 1 erhöhen, durch den neuen Exponenten teilen: $-6x^{-2}$ wird zu $6x^{-1}$.", "$F(x) = ~{1|4}x^{4} + ~{6|x} + 5x$", "Probe durch Ableiten ✓"]],
+    ["II", "Bestimme", "K6", 3, "Stammfunktion durch einen Punkt", "**Bestimmen** Sie die Stammfunktion von $f(x) = 3x^{2} - 4x$, deren Graph durch $P(2|5)$ verläuft.",
+      ["Alle Stammfunktionen: $F(x) = x^{3} - 2x^{2} + C$", "$F(2) = 8 - 8 + C = 5$, also $C = 5$", "$F(x) = x^{3} - 2x^{2} + 5$"]],
+    ["II", "Beschreibe", "K5, K1", 3, "Graphisch integrieren", "Gezeigt ist der Graph von $f$. $F$ ist eine Stammfunktion von $f$.<br><br>**Beschreiben** Sie, wo $F$ steigt und fällt und wo $F$ Extremstellen hat.",
+      ["$f$ gibt die Steigung von $F$ an, denn $F' = f$.", "$F$ steigt für $-1 < x < 3$, denn dort ist $f(x) > 0$. Sonst fällt $F$.", "$x = -1$: Wechsel von $-$ nach $+$, **Minimum** von $F$", "$x = 3$: Wechsel von $+$ nach $-$, **Maximum** von $F$"],
+      eDia({vorn:1, xmin:-3, xmax:5, ymin:-3, ymax:3, gx:1, gy:1, fn:[function(x){ return -0.5*(x + 1)*(x - 3); }]})],
+    ["III", "Widerlege", "K1, K6", 4, "Produkte integrieren", "Zoe integriert $f(x) = 2x·3x^{2}$ faktorweise und erhält $F(x) = x^{2}·x^{3}$.<br><br>**Widerlegen** Sie das Ergebnis, **begründen** Sie, warum das Verfahren scheitert, und **geben** Sie eine richtige Stammfunktion **an**.",
+      ["Zoes Ergebnis ist $x^{5}$, abgeleitet $5x^{4}$. Es ist aber $f(x) = 6x^{3}$.", "Grund: Die Ableitung eines Produkts ist nicht das Produkt der Ableitungen (Produktregel). Rückwärts geht es also auch nicht faktorweise.", "Erst ausmultiplizieren: $F(x) = ~{6|4}x^{4} = 1,5x^{4}$"]]
+  ]),
+  jK("Hauptsatz und Regeln", [
+    ["I", "Berechne", "K6", 1, "Hauptsatz anwenden", "**Berechnen** Sie $∫_{1}^{3} (2x + 1) dx$.",
+      ["Stammfunktion: $F(x) = x^{2} + x$", "$F(3) - F(1) = 12 - 2 = 10$"]],
+    ["I–II", "Begründe", "K1", 2, "Integrationskonstante", "Alina rechnet ein bestimmtes Integral mit $F(x) = x^{3}$, Yusuf mit $G(x) = x^{3} + 7$.<br><br>**Begründen** Sie, dass beide dasselbe Ergebnis erhalten.",
+      ["Beide sind Stammfunktionen von $f(x) = 3x^{2}$.", "$G(b) - G(a) = (b^{3} + 7) - (a^{3} + 7) = b^{3} - a^{3}$", "Die Konstante hebt sich beim Subtrahieren auf."]],
+    ["II", "Korrigiere", "K1, K6", 3, "Vorzeichenfehler finden", "Can rechnet mit $F(x) = x^{3} - x^{2}$:<br>$∫_{-1}^{2} (3x^{2} - 2x) dx = (8 - 4) - (1 - 1) = 4$<br><br>**Erklären** Sie den Fehler und **korrigieren** Sie.",
+      ["Die Stammfunktion stimmt. Falsch ist $F(-1)$, denn $(-1)^{3} = -1$.", "$F(-1) = -1 - 1 = -2$", "$F(2) - F(-1) = 4 - (-2) = 6$"]],
+    ["II", "Bestimme", "K6, K3", 4, "Obere Grenze gesucht", "**Bestimmen** Sie die Zahl $b > 0$, für die $∫_{0}^{b} (2x - 2) dx = 8$ gilt.",
+      ["$F(x) = x^{2} - 2x$, also $F(b) - F(0) = b^{2} - 2b$", "$b^{2} - 2b - 8 = 0$", "$b_{1} = 4$ und $b_{2} = -2$", "Wegen $b > 0$ ist $b = 4$. Probe: $16 - 8 = 8$ ✓"]],
+    ["III", "Begründe", "K1, K5", 5, "Idee des Hauptsatzes", "$A(x)$ ist der Flächeninhalt unter dem Graphen von $f$ von 0 bis $x$. Rechts kommt ein schmaler Streifen der Breite $h$ dazu.<br><br>**Begründen** Sie mit dem Streifen, dass $A'(x) = f(x)$ gilt.",
+      ["Der Streifen hat den Inhalt $A(x + h) - A(x)$.", "Er ist fast ein Rechteck: $A(x + h) - A(x) ≈ f(x)·h$", "Teilen durch $h$: $~{A(x + h) - A(x)|h} ≈ f(x)$", "Für $h → 0$ wird links die Ableitung $A'(x)$ und die Näherung exakt. $A$ ist also eine Stammfunktion von $f$."],
+      maq1iFl({xmin:-0.5, xmax:6, ymin:-0.7, ymax:4, gx:1, gy:1, lx:20, ly:20, fn:[function(x){ return 1 + 0.6*x - 0.05*x*x; }],
+        fl:[[0, 3, function(x){ return 1 + 0.6*x - 0.05*x*x; }], [3, 3.6, function(x){ return 1 + 0.6*x - 0.05*x*x; }]],
+        tx:[[1.6, 0.8, "A(x)"], [2.95, -0.35, "x"], [3.8, -0.35, "x + h"], [5.2, 3.2, "f"]]})]
+  ]),
+  jK("Integral als Bilanz", [
+    ["I", "Gib an", "K5", 1, "Integral und Flächeninhalt", "Die linke Fläche ist 8 FE groß, die rechte 2 FE.<br><br>**Geben** Sie $∫_{0}^{6} f(x) dx$ und den gesamten Flächeninhalt **an**.",
+      ["Integral: Flächen unter der $x$-Achse zählen negativ, $8 - 2 = 6$", "Flächeninhalt: $8 + 2 = 10$, also 10 FE"],
+      maq1iFl({vorn:1, xmin:-1, xmax:7, ymin:-3, ymax:5, gx:1, gy:1, fn:[function(x){ return 4 - x; }], fl:[[0, 4, function(x){ return 4 - x; }], [4, 6, function(x){ return 4 - x; }]]})],
+    ["I–II", "Bestimme", "K6, K5", 3, "Untersumme und Obersumme", "Der Flächeninhalt unter dem Graphen von $f(x) = ~{1|4}x^{2} + 1$ über $[0;4]$ wird mit vier Streifen der Breite 1 abgeschätzt.<br><br>**Bestimmen** Sie Untersumme und Obersumme.",
+      ["Funktionswerte an den Stellen 0 bis 4: $1$; $1,25$; $2$; $3,25$; $5$", "Untersumme (linke Ränder, $f$ steigt): $1 + 1,25 + 2 + 3,25 = 7,5$", "Obersumme (rechte Ränder): $1,25 + 2 + 3,25 + 5 = 11,5$", "Der Inhalt liegt dazwischen (genau: $~{28|3} ≈ 9,33$)."]],
+    ["II", "Begründe", "K1, K5", 3, "Vorzeichen ohne Rechnung", "**Begründen** Sie ohne Stammfunktion, ob das Integral positiv, negativ oder null ist:<br>a) $∫_{-2}^{2} (x^{3} - x) dx$<br>b) $∫_{0}^{1} (x^{2} - x) dx$",
+      ["a) **Null:** Der Graph ist punktsymmetrisch zum Ursprung, das Intervall symmetrisch. Die Anteile heben sich auf.", "b) **Negativ:** Für $0 < x < 1$ ist $x^{2} < x$. Der Graph liegt unterhalb der $x$-Achse."]],
+    ["II", "Bestimme", "K6, K2", 3, "Integrationsregeln", "Es gilt $∫_{0}^{3} f(x) dx = 4$ und $∫_{0}^{5} f(x) dx = -1$.<br><br>**Bestimmen** Sie $∫_{3}^{5} f(x) dx$ und $∫_{0}^{3} (2·f(x) + 1) dx$.",
+      ["Intervalle zusammensetzen: $4 + ∫_{3}^{5} f(x) dx = -1$, also $∫_{3}^{5} f(x) dx = -5$", "Faktor und Summe trennen: $2·4 + ∫_{0}^{3} 1 dx = 8 + 3 = 11$", "Häufiger Fehler: Für die 1 nur 1 statt 3 addieren."]],
+    ["III", "Beurteile", "K1, K3", 4, "Vergleich zweier Integrale", "Elif sagt: „Ist $∫_{0}^{4} f(x) dx > ∫_{0}^{4} g(x) dx$, dann liegt der Graph von $f$ im ganzen Intervall über dem von $g$.“<br><br>**Beurteilen** Sie die Aussage. **Prüfen** Sie auch die Umkehrung.",
+      ["**Falsch.** Gegenbeispiel: $f(x) = x$ und $g(x) = 1$", "Die Integrale sind 8 und 4, aber für $0 ≤ x < 1$ liegt $f$ unter $g$.", "Das Integral bilanziert das ganze Intervall, nicht jede Stelle.", "Die Umkehrung stimmt: Liegt $f$ überall über $g$, ist $f(x) - g(x) > 0$ und damit auch das Integral der Differenz."]]
+  ]),
+  jK("Flächen an Graphen", [
+    ["I", "Gib an", "K5, K6", 1, "Ansatz aus dem Bild", "Der Graph gehört zu $f(x) = 2x - ~{1|2}x^{2}$.<br><br>**Geben** Sie ein Integral für den Inhalt der gefärbten Fläche **an**.",
+      ["Grenzen sind die Nullstellen 0 und 4.", "$A = ∫_{0}^{4} (2x - ~{1|2}x^{2}) dx$"],
+      maq1iFl({xmin:-1, xmax:5, ymin:-2, ymax:3, gx:1, gy:1, fn:[function(x){ return 2*x - 0.5*x*x; }], fl:[[0, 4, function(x){ return 2*x - 0.5*x*x; }]]})],
+    ["I–II", "Berechne", "K6", 3, "Fläche mit der x-Achse", "**Berechnen** Sie den Inhalt der Fläche, die der Graph von $f(x) = 9 - x^{2}$ mit der $x$-Achse einschließt.",
+      ["Nullstellen: $x_{1} = -3$ und $x_{2} = 3$", "$F(x) = 9x - ~{1|3}x^{3}$", "$F(3) - F(-3) = 18 - (-18) = 36$, also 36 FE"]],
+    ["II", "Berechne", "K6, K5", 3, "Fläche zwischen zwei Graphen", "Die Graphen von $f(x) = 4x - x^{2}$ und $g(x) = x$ schließen eine Fläche ein.<br><br>**Berechnen** Sie ihren Inhalt.",
+      ["Schnittstellen: $4x - x^{2} = x$, also $x·(3 - x) = 0$, $x_{1} = 0$ und $x_{2} = 3$", "Obere minus untere Funktion: $f(x) - g(x) = 3x - x^{2}$", "$∫_{0}^{3} (3x - x^{2}) dx = 13,5 - 9 = 4,5$, also 4,5 FE"]],
+    ["II–III", "Korrigiere", "K1, K6", 4, "Vorzeichenwechsel beachten", "Gesucht ist der Flächeninhalt zwischen dem Graphen von $f(x) = x^{2} - 4$ und der $x$-Achse über $[0;3]$. Lea rechnet $∫_{0}^{3} f(x) dx = -3$ und antwortet „3 FE“.<br><br>**Erklären** Sie den Fehler und **korrigieren** Sie.",
+      ["$f$ wechselt bei $x = 2$ das Vorzeichen. Im Integral heben sich Teile auf.", "Mit $F(x) = ~{1|3}x^{3} - 4x$: $∫_{0}^{2} f(x) dx = -~{16|3}$", "$∫_{2}^{3} f(x) dx = -3 + ~{16|3} = ~{7|3}$", "Beträge addieren: $A = ~{16|3} + ~{7|3} = ~{23|3} ≈ 7,67$, also etwa 7,67 FE"]],
+    ["III", "Zeige", "K1, K3", 5, "Parabel im Rechteck", "Für $a > 0$ schließt der Graph von $f(x) = a^{2} - x^{2}$ mit der $x$-Achse eine Fläche ein. Ein Rechteck der Höhe $a^{2}$ umschließt sie genau.<br><br>**Zeigen** Sie: Die Fläche füllt immer $~{2|3}$ des Rechtecks.",
+      ["Nullstellen $-a$ und $a$, Rechteck: $2a·a^{2} = 2a^{3}$", "Symmetrie nutzen: $A = 2·∫_{0}^{a} (a^{2} - x^{2}) dx$", "$A = 2·(a^{3} - ~{1|3}a^{3}) = ~{4|3}a^{3}$", "Anteil: $~{4|3}a^{3} : 2a^{3} = ~{2|3}$, unabhängig von $a$"]]
+  ]),
+  jK("Bestand und Mittelwert", [
+    ["I", "Deute", "K4, K2", 1, "Integral im Sachzusammenhang", "$r(t)$ ist die Zuflussrate eines Beckens in Litern pro Minute, $t$ die Zeit in Minuten.<br><br>**Deuten** Sie $∫_{2}^{10} r(t) dt = 240$.",
+      ["Zwischen der 2. und der 10. Minute kommen insgesamt **240 Liter** dazu.", "Wie viel Wasser im Becken ist, weiß man erst mit dem Anfangsbestand."]],
+    ["I–II", "Berechne", "K6", 2, "Mittelwert berechnen", "**Berechnen** Sie den Mittelwert von $f(x) = 3x^{2} + 1$ auf $[0;2]$.",
+      ["$∫_{0}^{2} (3x^{2} + 1) dx = 8 + 2 = 10$", "Durch die Intervalllänge teilen: $~{1|2}·10 = 5$"]],
+    ["II", "Bestimme", "K4, K5", 3, "Weg aus dem Diagramm", "Das Diagramm zeigt die Geschwindigkeit eines Fahrrads.<br><br>**Bestimmen** Sie den Weg in 12 s und die mittlere Geschwindigkeit.",
+      ["Der Weg ist die Fläche unter dem Graphen.", "$~{1|2}·4·6 + 6·6 + ~{1|2}·2·6 = 12 + 36 + 6 = 54$, also **54 m**", "Mittelwert: $~{54|12} = 4,5$, also **4,5 m/s**"],
+      kDia({xmax:14, ymax:8, gx:2, gy:2, xname:"t in s", yname:"v in m/s", linien:[{p:[[0, 0], [4, 6], [10, 6], [12, 0]]}]})],
+    ["II–III", "Ermittle", "K4, K6", 5, "Bestand aus Änderungsrate", "Ein Becken enthält anfangs 20 m³ Wasser. Die Änderungsrate ist $f(t) = 12 - 3t$ ($t$ in h, $f(t)$ in $[m³/h]$, $0 ≤ t ≤ 8$).<br><br>**Ermitteln** Sie den größten Bestand und wann wieder 20 m³ im Becken sind.",
+      ["Bestand: $B(t) = 20 + 12t - 1,5t^{2}$", "Größter Bestand, wo $f$ von $+$ nach $-$ wechselt: $12 - 3t = 0$, also $t = 4$", "$B(4) = 20 + 48 - 24 = 44$, also **44 m³**", "$12t - 1,5t^{2} = 0$ ergibt $t = 0$ oder $t = 8$: **nach 8 Stunden**"]],
+    ["III", "Beurteile", "K1, K3", 5, "Mittelwert und Randwerte", "Mia berechnet den Mittelwert von $f$ auf $[0;6]$ immer als $~{f(0) + f(6)|2}$.<br><br>**Beurteilen** Sie das Verfahren an $f(x) = x^{2}$ und **nennen** Sie eine Art von Funktionen, für die es stimmt.",
+      ["Mia: $~{0 + 36|2} = 18$", "Richtig: $~{1|6}·∫_{0}^{6} x^{2} dx = ~{1|6}·72 = 12$. Im Allgemeinen ist das Verfahren **falsch**.", "Die Parabel verläuft unter der Strecke zwischen den Randpunkten, deshalb ist 18 zu groß.", "Bei **linearen** Funktionen stimmt es: Die Werte ändern sich gleichmäßig, die Fläche ist (falls $f > 0$) ein Trapez."]]
+  ])
+]});
+/* ENDE PAKET maq1_integral */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -19935,6 +20027,51 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"E", titel:"Stochastik-Grundlagen",
   ])
 });
 /* ENDE PAKET mae_stochastik */
+
+/* PAKET QUIZ maq1_integral */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"Q1", titel:"Integralrechnung",
+  unter:"Q1, Training: Stammfunktionen, Hauptsatz, orientierter Flächeninhalt, Flächen an Graphen, Bestand aus Änderungsrate, Mittelwert. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Stammfunktionen", "Hauptsatz und Regeln", "Orientierter Flächeninhalt", "Flächen an Graphen", "Bestand aus Änderungsrate", "Mittelwert"],
+  fragen:jQ([
+    [0, "Wann ist $F$ eine Stammfunktion von $f$?", ["$F'(x) = f(x)$", "$f'(x) = F(x)$", "$F'(x) = f'(x)$", "$F(x) = f(x) + C$"], "Leitet man $F$ ab, erhält man $f$."],
+    [0, "Welche Funktion ist eine Stammfunktion von $f(x) = x^{5}$?", ["$~{1|6}x^{6}$", "$5x^{4}$", "$x^{6}$", "$~{1|5}x^{6}$"], "Exponent um 1 erhöhen, durch den neuen Exponenten teilen. $5x^{4}$ ist die Ableitung."],
+    [0, "Welche Funktion ist eine Stammfunktion von $f(x) = 6x^{2} - 2$?", ["$2x^{3} - 2x + 7$", "$2x^{3} - 2$", "$6x^{3} - 2x$", "$12x$"], "Ableiten zur Probe: $6x^{2} - 2$. Die 7 fällt weg."],
+    [0, "Welche Funktion ist eine Stammfunktion von $f(x) = ~{1|x^{2}}$?", ["$-~{1|x}$", "$~{1|x}$", "$-~{2|x^{3}}$", "$~{1|3x^{3}}$"], "$x^{-2}$ hat die Stammfunktion $-x^{-1}$. $-~{2|x^{3}}$ ist die Ableitung."],
+    [0, "$F$ ist Stammfunktion von $f(x) = 2x$ mit $F(3) = 10$. Welche Gleichung hat $F$?", ["$F(x) = x^{2} + 1$", "$F(x) = x^{2} + 10$", "$F(x) = x^{2} + 7$", "$F(x) = 2x + 4$"], "$F(3) = 9 + C = 10$, also $C = 1$"],
+    [0, "Gezeigt ist der Graph von $f$. An welcher Stelle hat jede Stammfunktion $F$ ein Maximum?", ["$x = 1$", "$x = 4$", "$x = 2,5$", "$x = 0$"], "$F' = f$ wechselt bei 1 von $+$ nach $-$. Bei 4 hat $F$ ein Minimum.",
+      eDia({vorn:1, xmin:-1, xmax:6, ymin:-2.5, ymax:4, gx:1, gy:1, fn:[function(x){ return 0.75*(x - 1)*(x - 4); }]})],
+    [1, "$F$ ist eine Stammfunktion von $f$. Womit berechnet man $∫_{a}^{b} f(x) dx$?", ["$F(b) - F(a)$", "$F(a) - F(b)$", "$f(b) - f(a)$", "$F(b) + F(a)$"], "Hauptsatz: Stammfunktion an der oberen Grenze minus an der unteren."],
+    [1, "Welchen Wert hat $∫_{1}^{4} 2x dx$?", ["$15$", "$6$", "$17$", "$16$"], "$4^{2} - 1^{2} = 16 - 1 = 15$. $6$ entsteht, wenn man $f(4) - f(1)$ rechnet."],
+    [1, "Welchen Wert hat $∫_{-1}^{1} 3x^{2} dx$?", ["$2$", "$0$", "$1$", "$6$"], "$1^{3} - (-1)^{3} = 1 + 1 = 2$. Der Graph liegt über der $x$-Achse, der Wert kann nicht 0 sein."],
+    [1, "Welchen Wert hat $∫_{2}^{6} 5 dx$?", ["$20$", "$5$", "$30$", "$0$"], "Rechteck mit der Breite $6 - 2 = 4$ und der Höhe 5"],
+    [1, "$∫_{0}^{2} f(x) dx = 3$ und $∫_{2}^{5} f(x) dx = 4$. Wie groß ist $∫_{0}^{5} 2·f(x) dx$?", ["$14$", "$7$", "$9$", "$24$"], "Teilintegrale addieren, dann verdoppeln: $2·(3 + 4) = 14$"],
+    [1, "$∫_{1}^{4} f(x) dx = 6$. Wie groß ist $∫_{4}^{1} f(x) dx$?", ["$-6$", "$6$", "$0$", "$~{1|6}$"], "Vertauscht man die Grenzen, wechselt das Vorzeichen."],
+    [2, "Über $[0;5]$ schließt der Graph von $f$ mit der $x$-Achse unterhalb 2 FE und oberhalb 4,5 FE ein. Wie groß ist $∫_{0}^{5} f(x) dx$?", ["$2,5$", "$6,5$", "$-2,5$", "$4,5$"], "$-2 + 4,5 = 2,5$. $6,5$ ist der gesamte Flächeninhalt."],
+    [2, "Welches Integral hat den Wert 0?", ["$∫_{-2}^{2} x^{5} dx$", "$∫_{-2}^{2} x^{4} dx$", "$∫_{0}^{2} x^{5} dx$", "$∫_{-2}^{0} x^{4} dx$"], "Der Graph von $x^{5}$ ist punktsymmetrisch zum Ursprung, die Anteile links und rechts heben sich auf."],
+    [2, "Der Graph von $f$ ist symmetrisch zur $y$-Achse und $∫_{0}^{4} f(x) dx = 3$. Wie groß ist $∫_{-4}^{4} f(x) dx$?", ["$6$", "$0$", "$3$", "$-3$"], "Links liegt das Spiegelbild mit gleichem Vorzeichen: $2·3 = 6$. 0 gilt bei Punktsymmetrie."],
+    [2, "Es gilt $∫_{0}^{6} f(x) dx = 0$. Was folgt daraus?", ["Flächen über und unter der Achse sind gleich groß.", "Der Graph liegt auf der $x$-Achse.", "Der Graph schneidet die $x$-Achse nur einmal.", "Die Randwerte $f(0)$ und $f(6)$ sind gleich groß."], "Das Integral ist eine Bilanz: Positive und negative Anteile gleichen sich aus."],
+    [2, "$f$ ist positiv und streng monoton steigend. Alle Streifen werden halbiert. Was passiert mit der Obersumme?", ["Sie wird kleiner und nähert sich dem Integral.", "Sie wird größer und nähert sich dem Integral.", "Sie wird kleiner und nähert sich der Null.", "Sie bleibt gleich, die Untersumme wächst."], "Mit schmaleren Streifen ragen die Rechtecke weniger über den Graphen hinaus."],
+    [3, "Gesucht ist die Fläche, die ein Graph mit der $x$-Achse einschließt. Was bestimmt man zuerst?", ["die Nullstellen", "die Extremstellen", "die Wendestellen", "den $y$-Achsenabschnitt"], "Die Nullstellen sind die Grenzen der Integration."],
+    [3, "Die Parabel gehört zu $f$, die Gerade zu $g$. Welches Integral gibt die gefärbte Fläche an?", ["$∫_{-2}^{1} (f(x) - g(x)) dx$", "$∫_{-2}^{1} (g(x) - f(x)) dx$", "$∫_{-2}^{1} (f(x) + g(x)) dx$", "$∫_{-2}^{2} (f(x) - g(x)) dx$"], "Obere minus untere Funktion, Grenzen sind die Schnittstellen $-2$ und 1.",
+      maq1iFl({vorn:1, xmin:-3, xmax:3, ymin:-1, ymax:5, gx:1, gy:1, fn:[function(x){ return 4 - x*x; }, function(x){ return x + 2; }], fl:[[-2, 1, function(x){ return 4 - x*x; }, function(x){ return x + 2; }]]})],
+    [3, "Wie groß ist die Fläche unter dem Graphen von $f(x) = 3x^{2}$ über $[0;2]$?", ["8 FE", "12 FE", "6 FE", "24 FE"], "$F(x) = x^{3}$, also $2^{3} - 0^{3} = 8$. 12 ist $f(2)$."],
+    [3, "$f$ wechselt in $[0;5]$ nur bei 2 das Vorzeichen. $∫_{0}^{2} f(x) dx = -3$, $∫_{2}^{5} f(x) dx = 7$. Wie groß ist die Fläche zwischen Graph und $x$-Achse?", ["10 FE", "4 FE", "7 FE", "21 FE"], "Beträge addieren: $3 + 7 = 10$. 4 ist der Wert des Integrals."],
+    [3, "An welchen Stellen schneiden sich die Graphen von $f(x) = x^{2}$ und $g(x) = 4x$?", ["$0$ und $4$", "$0$ und $2$", "$-2$ und $2$", "$-4$ und $4$"], "$x^{2} - 4x = x·(x - 4) = 0$. Wer durch $x$ teilt, verliert die Lösung 0."],
+    [3, "Wie groß ist die gefärbte Fläche?", ["8 FE", "12 FE", "6 FE", "4 FE"], "Trapez: $~{1 + 3|2}·4 = 8$, oder Rechteck 4 plus Dreieck 4.",
+      maq1iFl({vorn:1, xmin:-1, xmax:5, ymin:-1, ymax:4, gx:1, gy:1, fn:[function(x){ return 0.5*x + 1; }], fl:[[0, 4, function(x){ return 0.5*x + 1; }]]})],
+    [4, "$r(t)$ ist eine Rate in Litern pro Minute, $t$ die Zeit in Minuten. Welche Einheit hat $∫_{0}^{9} r(t) dt$?", ["Liter", "Liter pro Minute", "Liter pro Minute²", "Minuten"], "Rate mal Zeit: Liter pro Minute mal Minuten ergibt Liter."],
+    [4, "Gezeigt ist die Änderungsrate $f$ eines Bestands für $0 ≤ t ≤ 6$. Wann ist der Bestand am größten?", ["bei $t = 5$", "bei $t = 2$", "bei $t = 0$", "bei $t = 6$"], "Bis $t = 5$ ist die Rate positiv, der Bestand wächst. Bei $t = 2$ wächst er am schnellsten.",
+      eDia({xmin:0, xmax:6.5, bis:6, ymin:-3, ymax:3, gx:1, gy:1, xname:"t", yname:"f(t)", fn:[function(t){ return -0.25*(t + 1)*(t - 5); }]})],
+    [4, "Ein Tank enthält 50 Liter. Die Änderungsrate beträgt $-4$ Liter pro Minute. Wie viel ist nach 5 Minuten im Tank?", ["30 Liter", "70 Liter", "20 Liter", "46 Liter"], "$50 + 5·(-4) = 30$. 20 Liter sind abgeflossen."],
+    [4, "Ein Auto fährt mit $v(t) = 6t$ an ($t$ in s, $v$ in m/s). Welchen Weg legt es in den ersten 2 s zurück?", ["12 m", "24 m", "6 m", "3 m"], "$∫_{0}^{2} 6t dt = 3·2^{2} = 12$. 24 entsteht, wenn man Endgeschwindigkeit mal Zeit rechnet."],
+    [4, "$r(t)$ ist die Änderungsrate eines Pegels in cm/h, $t$ die Zeit in h. Was bedeutet $∫_{0}^{24} r(t) dt = -15$?", ["Er liegt am Ende 15 cm tiefer als am Anfang.", "Er steht am Ende bei einem Wert von −15 cm.", "Er sinkt in jeder Stunde um genau 15 cm.", "Er sinkt den ganzen Tag, ohne zu steigen."], "Das Integral gibt die gesamte Änderung an. Zwischendurch kann der Pegel auch steigen."],
+    [5, "Mit welchem Term berechnet man den Mittelwert von $f$ auf $[a;b]$?", ["$~{1|b - a}·∫_{a}^{b} f(x) dx$", "$(b - a)·∫_{a}^{b} f(x) dx$", "$~{1|2}·(f(a) + f(b))$", "$~{f(b) - f(a)|b - a}$"], "Integral durch Intervalllänge. Der letzte Bruch wäre die mittlere Änderungsrate."],
+    [5, "$∫_{2}^{7} f(x) dx = 20$. Wie groß ist der Mittelwert von $f$ auf $[2;7]$?", ["$4$", "$100$", "$10$", "$~{20|7}$"], "Das Intervall hat die Länge $7 - 2 = 5$, also $20 : 5 = 4$."],
+    [5, "Wie groß ist der Mittelwert von $f(x) = 2x$ auf $[0;6]$?", ["$6$", "$36$", "$12$", "$3$"], "$~{1|6}·∫_{0}^{6} 2x dx = ~{36|6} = 6$. 36 ist das Integral."],
+    [5, "$f$ ist positiv, $m$ ist der Mittelwert von $f$ auf $[a;b]$. Was gilt für das Rechteck über $[a;b]$ mit der Höhe $m$?", ["Es ist so groß wie die Fläche unter dem Graphen.", "Es ist halb so groß wie die Fläche unter dem Graphen.", "Es berührt den höchsten Punkt des Graphen.", "Es hat den Umfang der Fläche unter dem Graphen."], "$m·(b - a) = ∫_{a}^{b} f(x) dx$"]
+  ])
+});
+/* ENDE PAKET maq1_integral */
 
 /* == ENDE QUIZ-PAKETE == */
 
