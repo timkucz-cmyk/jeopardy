@@ -9042,6 +9042,141 @@ KATALOGE.push({ id:"phq1_magnetfeld",
 ]});
 /* ENDE PAKET phq1_magnetfeld */
 
+/* PAKET JEOPARDY phq1_wellen */
+/* Rahmen, Text, Punkt fuer eigene Zeichnungen */
+function phq1WeSvg(w, h, inhalt){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h +
+    '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' + inhalt + '</svg></div>';
+}
+function phq1WeTxt(x, y, t, anker, farbe){
+  return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anker || "middle") + '" style="fill:var(' + (farbe || "--fg-1") + '); font-weight:600; paint-order:stroke; stroke:var(--surface-page); stroke-width:4px">' + t + '</text>';
+}
+function phq1WePkt(x, y){ return '<circle cx="' + x + '" cy="' + y + '" r="6" style="fill:var(--fg-1)"/>'; }
+/* Diagramm: fn [[Funktion, farbig?, gestrichelt?]], t [[x, y, Text, farbig?]] */
+function phq1WeDia(o){
+  var W = 480, H = o.h || 300, L = o.ly ? 50 : 26, R = 26, T = 34, B = 58, s = "", x, y;
+  function X(v){ return +(L + (v - o.xmin)*(W - L - R)/(o.xmax - o.xmin)).toFixed(1); }
+  function Y(v){ return +(T + (o.ymax - v)*(H - T - B)/(o.ymax - o.ymin)).toFixed(1); }
+  function de(n){ return String(+n.toFixed(2)).replace(".", ",").replace("-", "−"); }
+  var xa = o.xmin < 0 ? X(0) : L, y0 = Y(0), g = "", z = "";
+  for(x = o.xmin; x <= o.xmax + 1e-9; x += o.gx){
+    g += "M" + X(x) + " " + T + "V" + (H - B);
+    if(Math.abs(x/o.lx - Math.round(x/o.lx)) < 1e-6 && (x > 1e-9 || o.xmin < 0)) z += phq1WeTxt(X(x), H - B + 22, de(x), "middle", "--fg-3");
+  }
+  for(y = o.ymin; y <= o.ymax + 1e-9; y += o.gy){
+    g += "M" + L + " " + Y(y) + "H" + (W - R);
+    if(o.ly && Math.abs(y) > 1e-9) z += phq1WeTxt(xa - 8, Y(y) + 6, de(y), "end", "--fg-3");
+  }
+  s += '<path d="' + g + '" style="stroke:var(--line-2); stroke-width:1; fill:none"/>';
+  s += '<path d="M' + L + ' ' + y0 + 'H' + (W - 8) + 'l-8 -5m8 5l-8 5M' + xa + ' ' + (H - B) + 'V8l-5 8m5 -8l5 8" style="stroke:var(--fg-3); stroke-width:1.6; fill:none"/>';
+  o.fn.forEach(function(f){
+    var p = [], i, v;
+    for(i = 0; i <= 400; i++){ v = o.xmin + (o.xmax - o.xmin)*i/400; p.push(X(v) + "," + Y(f[0](v))); }
+    s += '<polyline points="' + p.join(" ") + '" style="fill:none; stroke:var(' + (f[1] ? "--mathe" : "--fg-1") + '); stroke-width:3.5; stroke-linejoin:round' + (f[2] ? "; stroke-dasharray:9 6" : "") + '"/>';
+  });
+  s += z + phq1WeTxt(W - 10, H - 8, o.xname, "end") + phq1WeTxt(xa + 12, 20, o.yname, "start");
+  (o.t || []).forEach(function(t){ s += phq1WeTxt(X(t[0]), Y(t[1]), t[2], "middle", t[3] ? "--mathe" : "--fg-1"); });
+  return phq1WeSvg(W, H, s);
+}
+function phq1WeSin(a, l, x0){ return function(x){ return a*Math.sin(2*Math.PI*(x - x0)/l); }; }
+/* Seil zwischen festen Enden mit n Baeuchen: beide Umkehrlagen */
+function phq1WeSeil(n, laenge){
+  var s = "", v, i, d;
+  [1, -1].forEach(function(v){
+    for(i = 0, d = ""; i <= 200; i++) d += (i ? "L" : "M") + (40 + 2*i) + " " + (70 - v*38*Math.sin(n*Math.PI*i/200)).toFixed(1);
+    s += '<path d="' + d + '" style="stroke:var(' + (v > 0 ? "--fg-1" : "--mathe") + '); stroke-width:3; fill:none' + (v > 0 ? "" : "; stroke-dasharray:8 5") + '"/>';
+  });
+  s += '<path d="M40 25V115M440 25V115" style="stroke:var(--fg-1); stroke-width:6"/>';
+  s += '<path d="M40 140H440M40 133V147M440 133V147" style="stroke:var(--fg-2); stroke-width:1.8; fill:none"/>' + phq1WeTxt(240, 147, laenge);
+  return phq1WeSvg(480, 160, s);
+}
+/* Wellenfronten an einer Grenze: 45 Grad, Geschwindigkeiten 3 : 2 */
+function phq1WeFronten(){
+  var a = Math.PI/4, b = Math.asin(Math.sin(a)*2/3), d = "", i;
+  function linie(x, y, dx, dy, len){
+    var t0 = 0, t1 = len, p = (20 - x)/dx, q = (460 - x)/dx;
+    t0 = Math.max(t0, Math.min(p, q)); t1 = Math.min(t1, Math.max(p, q));
+    if(t1 > t0) d += "M" + (x + t0*dx).toFixed(1) + " " + (y + t0*dy).toFixed(1) + "L" + (x + t1*dx).toFixed(1) + " " + (y + t1*dy).toFixed(1);
+  }
+  for(i = -3; i < 11; i++){
+    linie(30 + 68*i, 125, Math.cos(a), -Math.sin(a), 110/Math.sin(a));
+    linie(30 + 68*i, 125, -Math.cos(b), Math.sin(b), 110/Math.sin(b));
+  }
+  return phq1WeSvg(480, 250, '<path d="M20 125H460V235H20Z" style="fill:var(--mathe-soft)"/><path d="' + d + '" style="stroke:var(--mathe); stroke-width:2.5; fill:none"/>' +
+    '<path d="M20 125H460" style="stroke:var(--fg-1); stroke-width:3"/>' + phq1WeTxt(75, 40, "Medium 1") + phq1WeTxt(75, 225, "Medium 2"));
+}
+KATALOGE.push({ id:"phq1_wellen",
+  titel:"Physik — Wellen, Interferenz, Licht", fach:"Physik", stufe:"Q1", inhalt:"Wellen, Interferenz, Licht",
+  unter:"Q1, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner nötig", bezug:"Checkliste Q1",
+  kategorien:[
+  jK("Wellen beschreiben", [
+    ["I", "Beschreibe", "Fachwissen", 1, "Wellenarten", "**Beschreiben** Sie den Unterschied zwischen einer Transversalwelle und einer Longitudinalwelle. Nennen Sie je ein Beispiel.",
+      ["**Transversal:** Schwingung senkrecht zur Ausbreitungsrichtung, z. B. Seilwelle, Licht.", "**Longitudinal:** Schwingung parallel zur Ausbreitungsrichtung, z. B. Schall in Luft."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Ultraschall", "Ein Ultraschallgerät sendet mit 3,5 MHz. In Körpergewebe breitet sich Schall mit etwa 1540 m/s aus.<br><br>**Berechnen** Sie die Wellenlänge im Gewebe und **geben** Sie **an**, welche Größe sich beim Übergang in ein anderes Medium nicht ändert.",
+      ["$λ = ~{c|f} = ~{1540 [m/s]|3,5·10^{6} [Hz]}$", "$λ = 4,4·10^{-4} [m] = 0,44 [mm]$", "Die **Frequenz** bleibt gleich, der Sender gibt sie vor."]],
+    ["II", "Bestimme", "Kommunikation", 3, "Momentbilder auswerten", "Eine Seilwelle läuft nach rechts. Das zweite Momentbild (gestrichelt) entstand 0,20 s nach dem ersten. In dieser Zeit lief sie um weniger als eine Wellenlänge weiter.<br><br>**Bestimmen** Sie Amplitude, Wellenlänge, Geschwindigkeit und Frequenz.",
+      ["Ablesen: Amplitude 2 cm, $λ = 4 [m]$", "Ein Berg wandert von 1 m nach 2 m: $c = ~{1,0 [m]|0,20 [s]} = 5,0 [m/s]$", "$f = ~{c|λ} = ~{5,0 [m/s]|4 [m]} ≈ 1,3 [Hz]$"],
+      phq1WeDia({xmin:0, xmax:8, ymin:-3, ymax:3, gx:1, gy:1, lx:2, ly:1, xname:"x in m", yname:"y in cm", fn:[[phq1WeSin(2, 4, 0)], [phq1WeSin(2, 4, 1), 1, 1]]})],
+    ["II–III", "Erkläre", "Fachwissen", 4, "Brechung nach Huygens", "Wasserwellen laufen aus tiefem Wasser (30 cm/s) schräg in flaches Wasser (20 cm/s). Der Einfallswinkel zum Lot beträgt 45°.<br><br>**Erklären** Sie mit dem Huygens’schen Prinzip, warum sich die Richtung ändert, und **berechnen** Sie den Brechungswinkel.",
+      ["Jeder Punkt der Grenze sendet Elementarwellen aus, sobald die Wellenfront ihn erreicht.", "Im flachen Wasser wachsen sie langsamer. Der zuerst angekommene Teil der Front bleibt zurück: Sie **dreht** sich.", "$~{sin(α)|sin(β)} = ~{c_{1}|c_{2}}$, also $sin(β) = sin(45°)·~{20|30} ≈ 0,471$", "$β ≈ 28°$, zum Lot hin gebrochen"]],
+    ["III", "Begründe", "Erkenntnisgewinnung", 5, "Drei Polarisationsfilter", "Zwei Polarisationsfilter sind gekreuzt (90°), dahinter ist es dunkel. Nun schiebt man einen dritten Filter unter 45° **zwischen** beide. Es wird wieder heller.<br><br>**Begründen** Sie das und **erläutern** Sie, warum es mit Schall in Luft keinen solchen Versuch gibt.",
+      ["Ein Filter lässt nur die **Komponente** der Feldstärke in seiner Durchlassrichtung durch. Das Licht dahinter schwingt in dieser Richtung.", "Ohne dritten Filter: Die Komponente unter 90° ist null.", "Mit drittem Filter: Unter 45° bleibt eine Komponente, das Licht schwingt danach unter 45°. Davon hat auch der letzte Filter wieder eine Komponente.", "Schall in Luft ist **longitudinal**. Quer zur Ausbreitung schwingt nichts, er ist nicht polarisierbar."]]
+  ]),
+  jK("Stehende Wellen und Doppler", [
+    ["I", "Gib an", "Fachwissen", 1, "Knoten und Bäuche", "**Geben** Sie für eine stehende Welle mit der Wellenlänge $λ$ **an**:<br>a) Abstand zweier benachbarter Knoten,<br>b) Abstand von einem Knoten zum nächsten Bauch.",
+      ["a) $~{λ|2}$", "b) $~{λ|4}$, denn der Bauch liegt genau zwischen zwei Knoten."]],
+    ["I–II", "Bestimme", "Fachwissen", 2, "Stehende Welle auf dem Seil", "Ein Seil wird mit 50 Hz angeregt. Das Bild zeigt beide Umkehrlagen der stehenden Welle.<br><br>**Bestimmen** Sie die Wellenlänge und die Ausbreitungsgeschwindigkeit auf dem Seil.",
+      ["Drei Bäuche: $3·~{λ|2} = 1,80 [m]$, also $λ = 1,20 [m]$", "$c = λ·f = 1,20 [m]·50 [Hz] = 60 [m/s]$"],
+      phq1WeSeil(3, "1,80 m")],
+    ["II", "Berechne", "Fachwissen", 3, "Einseitig geschlossene Pfeife", "Eine 25 cm lange Pfeife ist an einem Ende geschlossen ($c = 340 [m/s]$).<br><br>**Berechnen** Sie die Frequenz des Grundtons und **begründen** Sie, dass der nächste Ton die dreifache und nicht die doppelte Frequenz hat.",
+      ["Geschlossenes Ende Knoten, offenes Ende Bauch: $l = ~{λ|4}$, also $λ = 1,00 [m]$", "$f = ~{c|λ} = 340 [Hz]$", "Knoten und Bauch an den Enden passen als Nächstes bei $l = 3·~{λ|4}$. Die Wellenlänge ist ein Drittel, die Frequenz **dreifach** (1020 Hz).", "Bei doppelter Frequenz läge am offenen Ende ein Knoten."]],
+    ["II–III", "Beurteile", "Bewertung", 4, "Krankenwagen", "Eine Sirene (440 Hz) fährt mit 20 m/s genau auf Sie zu ($c = 340 [m/s]$, $f′ = f·~{c|c - v}$).<br><br>**Berechnen** Sie die gehörte Frequenz und **beurteilen** Sie: „Je näher der Wagen kommt, desto höher wird der Ton.“",
+      ["$f′ = 440 [Hz]·~{340|340 - 20} ≈ 468 [Hz]$", "Die Aussage ist **falsch**: $f′$ hängt von der Geschwindigkeit ab, nicht vom Abstand.", "Bei konstanter Geschwindigkeit bleibt der Ton gleich hoch, er wird nur **lauter**. Erst beim Vorbeifahren sinkt er."]],
+    ["III", "Begründe", "Erkenntnisgewinnung", 5, "Schokolade in der Mikrowelle", "Schokolade liegt ohne Drehteller im Mikrowellengerät (2,45 GHz). Benachbarte geschmolzene Stellen sind etwa 6,0 cm voneinander entfernt.<br><br>**Begründen** Sie, wie die Stellen entstehen, **bestimmen** Sie daraus die Lichtgeschwindigkeit und nennen Sie einen Grund für die Abweichung.",
+      ["Die Wände reflektieren die Mikrowellen. Es entstehen **stehende Wellen**, in den Bäuchen des elektrischen Feldes wird stark erwärmt.", "Abstand der Bäuche: $~{λ|2} = 6,0 [cm]$, also $λ = 12,0 [cm]$", "$c = λ·f = 0,120·2,45·10^{9} [m/s] ≈ 2,9·10^{8} [m/s]$", "Grund z. B.: Die Mitte der breiten Schmelzstellen ist schlecht ablesbar. Das Muster ist dreidimensional, nicht jeder Abstand ist genau $~{λ|2}$."]]
+  ]),
+  jK("Überlagerung zweier Wellen", [
+    ["I", "Nenne", "Fachwissen", 1, "Interferenzbedingungen", "Zwei Quellen schwingen gleichphasig mit gleicher Wellenlänge $λ$.<br><br>**Nennen** Sie die Bedingungen für den Gangunterschied $Δs$ bei größter Verstärkung und bei größter Abschwächung.",
+      ["Verstärkung: $Δs = k·λ$ mit $k = 0, 1, 2, …$", "Abschwächung: $Δs = (k - ~{1|2})·λ$ mit $k = 1, 2, 3, …$"]],
+    ["I–II", "Prüfe", "Fachwissen", 2, "Zwei Lautsprecher", "Zwei Lautsprecher senden gleichphasig einen Ton mit 680 Hz ($c = 340 [m/s]$). Emre ist 3,00 m vom einen und 4,25 m vom anderen entfernt.<br><br>**Prüfen** Sie, ob er in einem Maximum oder in einem Minimum steht.",
+      ["$λ = ~{340 [m/s]|680 [Hz]} = 0,50 [m]$", "$Δs = 4,25 [m] - 3,00 [m] = 1,25 [m] = 2,5·λ$", "Die Wellen kommen gegenphasig an: **Minimum**. Ganz still ist es nicht, die Amplituden sind etwas verschieden."]],
+    ["II", "Bestimme", "Kommunikation", 3, "Überlagerung im Diagramm", "Das Momentbild zeigt zwei Wellen mit gleicher Wellenlänge, die beide nach rechts laufen.<br><br>**Bestimmen** Sie Amplitude und Wellenlänge der Überlagerung. **Geben** Sie **an**, um welche Strecke man die gestrichelte Welle mindestens verschieben muss, damit die Amplitude am größten wird.",
+      ["Berg trifft auf Tal, die Wellen sind **gegenphasig**: Amplitude $3 [cm] - 1 [cm] = 2 [cm]$", "Die Wellenlänge bleibt 4 m.", "Verschieben um $~{λ|2} = 2 [m]$: Dann sind sie gleichphasig, die Amplitude ist 4 cm."],
+      phq1WeDia({xmin:0, xmax:8, ymin:-4, ymax:4, gx:1, gy:1, lx:2, ly:1, h:320, xname:"x in m", yname:"y in cm", fn:[[phq1WeSin(3, 4, 0)], [phq1WeSin(-1, 4, 0), 1, 1]]})],
+    ["II–III", "Bestimme", "Erkenntnisgewinnung", 5, "Maxima zwischen zwei Quellen", "Zwei Lautsprecher stehen 3,0 m voneinander entfernt und senden gleichphasig Töne mit $λ = 0,80 [m]$.<br><br>**Bestimmen** Sie, wie viele Maxima auf der Strecke zwischen ihnen liegen und welchen Abstand benachbarte Maxima haben.",
+      ["Im Abstand $x$ von der Mitte ist ein Weg um $x$ länger, der andere um $x$ kürzer: $Δs = 2x$", "Maxima bei $2x = k·λ$, also $x = k·0,40 [m]$: Abstand **0,40 m**", "$x$ ist höchstens 1,5 m: $k = 0, 1, 2, 3$", "Mitte und je drei auf beiden Seiten: **7 Maxima**"]],
+    ["III", "Beurteile", "Bewertung", 5, "Energie bei Interferenz", "„Im Minimum löschen sich zwei Wellen aus. Dort wird ihre Energie vernichtet.“<br><br>**Beurteilen** Sie die Aussage. Vergleichen Sie dazu die Intensität in Maximum und Minimum mit der einer einzelnen Welle (gleiche Amplituden, Intensität proportional zum Quadrat der Amplitude).",
+      ["Der erste Satz **stimmt**: gegenphasig und gleiche Amplitude ergibt null.", "**Maximum:** doppelte Amplitude, **vierfache** Intensität. **Minimum:** Intensität null.", "Im Mittel über das Muster: doppelte Intensität, genau wie bei zwei Wellen ohne Interferenz.", "Die Energie wird also nicht vernichtet, sondern **umverteilt**, von den Minima in die Maxima."]]
+  ]),
+  jK("Doppelspalt und Gitter", [
+    ["I", "Beschreibe", "Fachwissen", 1, "Doppelspaltversuch", "Rotes Laserlicht fällt auf einen Doppelspalt.<br><br>**Beschreiben** Sie das Bild auf einem weit entfernten Schirm und **geben** Sie **an**, welche Eigenschaft des Lichts es zeigt.",
+      ["Abwechselnd helle und dunkle Streifen in nahezu gleichen Abständen, in der Mitte ein heller.", "Es ist ein Interferenzmuster: Es zeigt die **Welleneigenschaft** des Lichts."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Streifenabstand", "Ein Laser (633 nm) beleuchtet einen Doppelspalt mit dem Spaltabstand 0,25 mm. Der Schirm ist 3,00 m entfernt.<br><br>**Berechnen** Sie den Abstand benachbarter Maxima (Kleinwinkelnäherung).",
+      ["$Δa = ~{λ·e|d} = ~{633·10^{-9}·3,00|0,25·10^{-3}} [m]$", "$Δa ≈ 7,6·10^{-3} [m] = 7,6 [mm]$"]],
+    ["II", "Bestimme", "Erkenntnisgewinnung", 3, "Wellenlänge messen", "Das Diagramm zeigt die Intensität hinter einem Doppelspalt ($d = 0,20 [mm]$, Schirmabstand $e = 1,90 [m]$). Die Winkel sind klein.<br><br>**Bestimmen** Sie die Wellenlänge und **erläutern** Sie, warum man über mehrere Streifen misst.",
+      ["Von $-12 [mm]$ bis $12 [mm]$ sind es vier Abstände: $Δa = 24 [mm] : 4 = 6,0 [mm]$", "$λ = ~{Δa·d|e} = ~{6,0·10^{-3}·0,20·10^{-3}|1,90} [m] ≈ 6,3·10^{-7} [m]$", "$λ ≈ 630 [nm]$, rotes Licht", "Der Ablesefehler verteilt sich auf vier Abstände und wird je Abstand **kleiner**."],
+      phq1WeDia({xmin:-15, xmax:15, ymin:0, ymax:1.2, gx:3, gy:0.2, lx:6, h:260, xname:"x in mm", yname:"Intensität", fn:[[function(x){ var c = Math.cos(Math.PI*x/6); return c*c; }]]})],
+    ["II–III", "Beurteile", "Erkenntnisgewinnung", 4, "Näherung am Gitter", "Grünes Laserlicht (532 nm) fällt senkrecht auf ein Gitter mit 600 Strichen pro mm. Der Schirm ist 1,00 m entfernt.<br><br>**Berechnen** Sie den Abstand des Maximums 1. Ordnung von der Mitte und **beurteilen** Sie, ob die Kleinwinkelnäherung hier brauchbar ist.",
+      ["$g = ~{1 [mm]|600} ≈ 1,667 [µm]$", "$sin(α) = ~{λ|g} ≈ 0,319$, also $α ≈ 18,6°$", "$a = e·tan(α) ≈ 0,337 [m]$", "Näherung: $a ≈ ~{λ·e|g} ≈ 0,319 [m]$, etwa 5 % zu klein.", "Für Messungen ist sie hier **nicht brauchbar**. Man rechnet mit $sin(α)$ und $tan(α)$."]],
+    ["III", "Begründe", "Fachwissen", 5, "Scharfe Maxima", "Ein Doppelspalt und ein Gitter mit 100 beleuchteten Spalten haben denselben Spaltabstand. An einer Stelle ist der Gangunterschied benachbarter Spalte $1,01·λ$.<br><br>**Begründen** Sie, dass es dort beim Doppelspalt fast ganz hell, beim Gitter aber dunkel ist.",
+      ["**Doppelspalt:** Zwei Wellen, nur um $0,01·λ$ gegen das Maximum verschoben. Sie verstärken sich fast vollständig.", "**Gitter:** Die Verschiebungen summieren sich. Zwischen Spalt 1 und Spalt 51 sind es $50·1,01·λ = 50,5·λ$: **Auslöschung**.", "Ebenso löschen sich 2 und 52, 3 und 53 bis 50 und 100 aus.", "Deshalb sind Gittermaxima so schmal. An den Stellen mit $Δs = k·λ$ sind beide hell."]]
+  ]),
+  jK("Licht und Spektren", [
+    ["I", "Ordne", "Fachwissen", 1, "Elektromagnetisches Spektrum", "**Ordnen** Sie nach steigender Wellenlänge:<br>Infrarot, Röntgenstrahlung, Mikrowellen, Ultraviolett, sichtbares Licht.",
+      ["Röntgenstrahlung, Ultraviolett, sichtbares Licht, Infrarot, Mikrowellen", "Frequenz und Photonenenergie nehmen in dieser Reihenfolge ab."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "WLAN und Licht", "Ein WLAN sendet mit 2,4 GHz ($c = 3,0·10^{8} [m/s]$).<br><br>**Berechnen** Sie die Wellenlänge und **vergleichen** Sie sie mit der von grünem Licht (500 nm).",
+      ["$λ = ~{c|f} = ~{3,0·10^{8} [m/s]|2,4·10^{9} [Hz]} = 0,125 [m]$", "$~{0,125 [m]|500·10^{-9} [m]} = 2,5·10^{5}$", "Die WLAN-Welle ist 250 000-mal so lang."]],
+    ["II", "Erkläre", "Fachwissen", 3, "Weißes Licht am Gitter", "Weißes Licht fällt senkrecht auf ein Gitter. In der Mitte des Schirms ist ein weißer Streifen, daneben auf beiden Seiten ein Farbband.<br><br>**Erklären** Sie beides und **geben** Sie **an**, welche Farbe innen liegt.",
+      ["**Mitte:** Der Gangunterschied ist für alle Wellenlängen null. Alle Farben verstärken sich, zusammen ergeben sie Weiß.", "**1. Ordnung:** $sin(α) = ~{λ|g}$, also hat jede Farbe ihren eigenen Winkel.", "Innen liegt **Violett** (kleinste Wellenlänge), außen Rot."]],
+    ["II–III", "Untersuche", "Erkenntnisgewinnung", 4, "Überlappende Ordnungen", "Weißes Licht (400 nm bis 750 nm) fällt senkrecht auf ein Gitter mit $g = 5,0 [µm]$.<br><br>**Untersuchen** Sie, ob sich die Spektren 1. und 2. Ordnung und die Spektren 2. und 3. Ordnung überlappen.",
+      ["Der Winkel hängt vom Gangunterschied $g·sin(α) = k·λ$ ab.", "1. Ordnung: 400 nm bis 750 nm<br>2. Ordnung: 800 nm bis 1500 nm<br>3. Ordnung: 1200 nm bis 2250 nm", "1. und 2.: **keine Überlappung**, denn $750 < 800$.", "2. und 3.: **Überlappung** zwischen 1200 nm und 1500 nm. Die Werte sind kleiner als $g$, also sichtbar."]],
+    ["III", "Begründe", "Erkenntnisgewinnung", 5, "Dunkle Linie im Spektrum", "Licht einer hellen Glühlampe geht durch Natriumdampf. Im Spektrum fehlt fast das Licht bei 589 nm. Ohne Lampe sendet eine Natriumflamme genau dort eine helle Linie aus.<br><br>**Begründen** Sie beides und **folgern** Sie, was die dunkle Linie bei 589 nm im Sonnenspektrum bedeutet.",
+      ["Natriumatome nehmen nur Photonen mit passender Energie $h·f = ΔE$ auf. Diese fehlen im Lampenlicht.", "Sie geben die Energie wieder ab, aber in **alle Richtungen**. In Blickrichtung bleibt eine dunkle Linie.", "Angeregt in der Flamme senden sie dieselbe Photonenenergie aus: **helle Linie** an gleicher Stelle.", "**Folgerung:** Das Licht aus dem heißen Inneren hat kühleres Gas mit Natrium durchlaufen. Die Hülle der Sonne **enthält Natrium**."]]
+  ])
+]});
+/* ENDE PAKET phq1_wellen */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -21068,6 +21203,53 @@ Q_SAETZE.push({ fach:"Physik", stufe:"Q1", titel:"Magnetfeld und Induktion",
   ])
 });
 /* ENDE PAKET phq1_magnetfeld */
+
+/* PAKET QUIZ phq1_wellen */
+Q_SAETZE.push({ fach:"Physik", stufe:"Q1", titel:"Wellen, Interferenz, Licht",
+  unter:"Q1, Training: Kenngrößen, Huygens, Interferenz, stehende Wellen, Dopplereffekt, Doppelspalt, Gitter, Spektren. Einzelspalt und Michelson nur für eN, sonst abwählen. Ohne Taschenrechner.",
+  sekunden:50, bereiche:["Kenngrößen und Wellenarten", "Beugung und Brechung", "Überlagerung zweier Wellen", "Stehende Wellen, Dopplereffekt", "Doppelspalt und Gitter", "EM-Wellen und Spektren", "Einzelspalt, Michelson (nur eN)"],
+  fragen:jQ([
+    [0, "Das Bild zeigt eine Welle zu einem festen Zeitpunkt. Wie groß ist die Wellenlänge?", ["4 m", "2 m", "6 m", "1 m"], "Von Berg zu Berg: 1 m bis 5 m, also 4 m. Von Nulldurchgang zu Nulldurchgang ist es nur $~{λ|2}$.",
+      phq1WeDia({xmin:0, xmax:6, ymin:-3, ymax:3, gx:1, gy:1, lx:1, ly:1, xname:"x in m", yname:"y in cm", fn:[[phq1WeSin(2, 4, 0)]]})],
+    [0, "Das Diagramm zeigt die Schwingung an einem Ort. Die Welle läuft mit 3 m/s. Wie groß ist ihre Wellenlänge?", ["1,5 m", "6 m", "3 m", "0,5 m"], "Ablesen: $T = 0,5 [s]$. Dann $λ = c·T = 3·0,5 [m] = 1,5 [m]$",
+      phq1WeDia({xmin:0, xmax:1, ymin:-3, ymax:3, gx:0.125, gy:1, lx:0.25, ly:1, xname:"t in s", yname:"y in cm", fn:[[phq1WeSin(2, 0.5, 0)]]})],
+    [0, "Eine Welle läuft über ein gespanntes Seil. Was transportiert sie von einem Ende zum anderen?", ["Energie", "Seilstücke", "Energie und Seilstücke", "weder Energie noch Seilstücke"], "Jedes Seilstück schwingt nur um seine Ruhelage."],
+    [0, "Welche Welle lässt sich nicht polarisieren?", ["Schall in Luft", "Licht", "Mikrowellen", "Radiowellen"], "Schall in Luft ist longitudinal. Polarisieren kann man nur Transversalwellen."],
+    [0, "Schall geht von Luft in Wasser über. Dort ist er etwa viermal so schnell. Wie ändert sich die Wellenlänge?", ["Sie wird viermal so groß.", "Sie sinkt auf ein Viertel.", "Sie bleibt gleich.", "Sie wird doppelt so groß."], "Die Frequenz bleibt gleich, also ist $λ = ~{c|f}$ proportional zu $c$."],
+    [1, "Was ist jeder Punkt einer Wellenfront nach dem Huygens’schen Prinzip?", ["Ausgangspunkt einer Elementarwelle", "Knoten einer stehenden Welle", "Ort mit der Auslenkung null", "Umkehrpunkt der ganzen Welle"], "Die Einhüllende aller Elementarwellen ist die neue Wellenfront."],
+    [1, "Wasserwellen mit $λ = 2 [cm]$ treffen auf einen Spalt. Bei welcher Spaltbreite fächern sie sich dahinter am stärksten auf?", ["1 cm", "5 cm", "10 cm", "20 cm"], "Je kleiner der Spalt im Vergleich zur Wellenlänge, desto stärker die Beugung."],
+    [1, "Eine Welle geht von einem Medium in ein anderes über. Das Bild zeigt ihre Wellenfronten. Wo läuft sie schneller?", ["in Medium 1", "in Medium 2", "in beiden gleich schnell", "im Bild nicht erkennbar"], "In Medium 1 ist der Abstand der Fronten größer, also die Wellenlänge. Bei gleicher Frequenz ist dann auch $c$ größer.",
+      phq1WeFronten(), {fest:1, r:0}],
+    [1, "Hinter einer Hausecke hört man Stimmen, sieht die Personen aber nicht. Warum?", ["Schall hat die größere Wellenlänge.", "Schall ist langsamer als Licht.", "Schall hat die größere Frequenz.", "Schall ist eine Longitudinalwelle."], "Beugung ist stark, wenn Hindernis und Wellenlänge ähnlich groß sind. Licht hat weniger als 1 µm."],
+    [1, "Licht hat in Luft die Wellenlänge 600 nm. Welche hat es in Glas ($n = 1,5$)?", ["400 nm", "600 nm", "900 nm", "300 nm"], "Licht ist in Glas um den Faktor 1,5 langsamer. Bei gleicher Frequenz: $600 [nm] : 1,5 = 400 [nm]$"],
+    [2, "Zwei Quellen senden gleichphasig mit $λ = 4 [cm]$. Punkt P ist 22 cm und 28 cm von ihnen entfernt. Was gilt in P?", ["Minimum, $Δs = 1,5·λ$", "Maximum, $Δs = 1,5·λ$", "Minimum, $Δs = 3·λ$", "Maximum, $Δs = 3·λ$"], "$Δs = 28 [cm] - 22 [cm] = 6 [cm] = 1,5·λ$. Berg trifft auf Tal."],
+    [2, "Zwei Quellen schwingen gleichphasig. Welcher Gangunterschied gehört zum Maximum 2. Ordnung?", ["$2·λ$", "$λ$", "$~{λ|2}$", "$~{3|2}·λ$"], "Maximum $k$-ter Ordnung: $Δs = k·λ$. Die 0. Ordnung hat den Gangunterschied null."],
+    [2, "Zwei gleich laute Lautsprecher schwingen genau gegenphasig. Was liegt an Punkten, die von beiden gleich weit entfernt sind?", ["ein Minimum", "ein Maximum", "abwechselnd Maximum und Minimum", "die Lautstärke eines Lautsprechers"], "Gleiche Wege, aber die Quellen sind um $~{λ|2}$ versetzt: Auslöschung."],
+    [2, "Zwei Wellen gleicher Frequenz haben die Amplituden 5 cm und 3 cm. Sie treffen gegenphasig zusammen. Welche Amplitude entsteht?", ["2 cm", "8 cm", "0 cm", "4 cm"], "Gegenphasig werden die Amplituden subtrahiert: $5 [cm] - 3 [cm] = 2 [cm]$"],
+    [2, "Wann nennt man zwei Quellen kohärent?", ["Ihre Phasendifferenz bleibt konstant.", "Ihre Amplituden sind gleich groß.", "Sie schwingen genau gleichphasig.", "Sie liegen dicht nebeneinander."], "Die Phasendifferenz muss nicht null sein. Sie darf sich nur nicht ändern, sonst verwischt das Muster."],
+    [3, "Das Bild zeigt eine stehende Welle auf einem Seil. Wie groß ist die Wellenlänge?", ["1 m", "0,5 m", "2 m", "4 m"], "Vier Bäuche auf 2 m, jeder ist $~{λ|2} = 0,5 [m]$ lang.", phq1WeSeil(4, "2 m")],
+    [3, "Zwei Wellen gleicher Frequenz und Amplitude bilden eine stehende Welle. Was gilt für sie?", ["Sie laufen in entgegengesetzte Richtungen.", "Sie laufen in dieselbe Richtung.", "Sie sind um $~{λ|2}$ verschoben.", "Sie sind verschieden schnell."], "Oft ist die zweite Welle die reflektierte erste."],
+    [3, "Eine Gitarrensaite wird durch Greifen auf $~{2|3}$ ihrer Länge verkürzt. Die Spannkraft bleibt gleich. Wie ändert sich die Grundfrequenz?", ["Sie wird 1,5-mal so groß.", "Sie sinkt auf $~{2|3}$.", "Sie bleibt gleich.", "Sie verdoppelt sich."], "$λ = 2·l$ sinkt auf $~{2|3}$, $c$ bleibt gleich: $f = ~{c|λ}$ steigt auf das $~{3|2}$-Fache."],
+    [3, "Eine Pfeife ist an einem Ende geschlossen. Wie lang ist sie, wenn sie im Grundton mit der Wellenlänge $λ$ schwingt?", ["$~{λ|4}$", "$~{λ|2}$", "$λ$", "$~{3|4}·λ$"], "Knoten am geschlossenen, Bauch am offenen Ende: Das ist ein Viertel der Wellenlänge."],
+    [3, "Das Bild zeigt Wellenfronten einer bewegten Schallquelle. Wo hört man den höheren Ton?", ["in A", "in B", "in A und B gleich hoch", "im Bild nicht erkennbar"], "In B kommen die Fronten dichter an. Die Quelle bewegt sich auf B zu.",
+      phq1WeSvg(480, 280, [1, 2, 3, 4].map(function(i){ return '<circle cx="' + (290 - 15*i) + '" cy="140" r="' + 30*i + '" style="fill:none; stroke:var(--mathe); stroke-width:2.5"/>'; }).join("") + phq1WePkt(290, 140) + phq1WePkt(60, 140) + phq1WePkt(410, 140) + phq1WeTxt(60, 124, "A") + phq1WeTxt(410, 124, "B")), {fest:1, r:1}],
+    [4, "Am Doppelspalt wird rotes Laserlicht durch grünes ersetzt. Wie ändert sich das Muster?", ["Die Streifen rücken zusammen.", "Die Streifen rücken auseinander.", "Die Abstände bleiben gleich.", "Die Mitte wird dunkel."], "Grün hat die kleinere Wellenlänge, der Streifenabstand ist proportional zu $λ$."],
+    [4, "Doppelspalt: $d = 0,5 [mm]$, $λ = 500 [nm]$, Schirmabstand 2 m. Welchen Abstand haben benachbarte Maxima (kleine Winkel)?", ["2 mm", "0,5 mm", "4 mm", "20 mm"], "$Δa = ~{λ·e|d} = ~{5·10^{-7}·2|5·10^{-4}} [m] = 2·10^{-3} [m]$"],
+    [4, "Ein Gitter hat 200 Striche pro Millimeter. Wie groß ist die Gitterkonstante?", ["5 µm", "200 µm", "0,2 µm", "2 µm"], "$g = ~{1 [mm]|200} = ~{1000 [µm]|200} = 5 [µm]$"],
+    [4, "Licht mit 600 nm fällt senkrecht auf ein Gitter mit $g = 2 [µm]$. Welche ist die höchste Ordnung, die auftritt?", ["3", "2", "4", "6"], "$sin(α) = k·~{600|2000} = 0,3·k$ darf höchstens 1 sein: $k = 3$ ergibt 0,9, $k = 4$ schon 1,2."],
+    [4, "Beim Doppelspalt hält man einen der beiden Spalte zu. Was geschieht mit den feinen Interferenzstreifen?", ["Sie verschwinden.", "Sie werden halb so hell.", "Sie rücken auseinander.", "Sie rücken zusammen."], "Es fehlt die zweite Welle. Übrig bleibt ein breiter Lichtfleck, das Beugungsbild des einzelnen Spalts."],
+    [4, "Man ersetzt einen Doppelspalt durch ein Gitter mit gleichem Spaltabstand. Wie ändern sich die Maxima?", ["schmaler, an denselben Stellen", "breiter, an denselben Stellen", "schmaler, weiter außen", "schmaler, weiter innen"], "Die Lage hängt nur vom Spaltabstand ab. Viele Spalte löschen das Licht neben den Maxima aus."],
+    [5, "Was haben Radiowellen, Licht und Röntgenstrahlung im Vakuum gemeinsam?", ["die Geschwindigkeit", "die Frequenz", "die Wellenlänge", "die Photonenenergie"], "Alle elektromagnetischen Wellen breiten sich im Vakuum mit $c ≈ 3·10^{8} [m/s]$ aus."],
+    [5, "Welche dieser Strahlungen hat die größte Frequenz?", ["Ultraviolett", "Infrarot", "Mikrowellen", "sichtbares Licht"], "Kleinste Wellenlänge, also größte Frequenz."],
+    [5, "Weißes Licht fällt auf ein Gitter. Welche Farbe liegt im Spektrum 1. Ordnung ganz außen?", ["Rot", "Violett", "Grün", "Weiß"], "Rot hat die größte Wellenlänge und wird am Gitter am stärksten abgelenkt."],
+    [5, "Ein Radiosender strahlt mit 100 MHz. Wie groß ist die Wellenlänge? ($c = 3·10^{8} [m/s]$)", ["3 m", "30 m", "300 m", "0,3 m"], "$λ = ~{3·10^{8} [m/s]|10^{8} [Hz]} = 3 [m]$"],
+    [5, "Wie stehen in einer Lichtwelle im Vakuum $>{E}$, $>{B}$ und die Ausbreitungsrichtung zueinander?", ["alle drei paarweise senkrecht", "alle drei parallel", "nur $>{E}$ und $>{B}$ parallel", "nur $>{E}$ parallel zur Ausbreitung"], "Licht ist eine Transversalwelle."],
+    [6, "Ein Einzelspalt wird schmaler gemacht. Wie ändert sich das Hauptmaximum auf dem Schirm?", ["Es wird breiter.", "Es wird schmaler.", "Es bleibt gleich breit.", "Es verschwindet."], "Erstes Minimum bei $b·sin(α) = λ$. Kleineres $b$ ergibt einen größeren Winkel."],
+    [6, "Einzelspalt: Welchen Gangunterschied haben die beiden Randstrahlen im 1. Minimum?", ["$λ$", "$~{λ|2}$", "$2·λ$", "$0$"], "Teilt man den Spalt in zwei Hälften, hat jeder Strahl der einen einen Partner in der anderen mit $~{λ|2}$ Unterschied."],
+    [6, "Im Michelson-Interferometer wird ein Spiegel um $~{λ|4}$ verschoben. Um wie viel ändert sich der Gangunterschied?", ["$~{λ|2}$", "$~{λ|4}$", "$λ$", "$~{λ|8}$"], "Das Licht läuft den zusätzlichen Weg hin und zurück. Aus einem Maximum wird ein Minimum."]
+  ])
+});
+/* ENDE PAKET phq1_wellen */
 
 /* == ENDE QUIZ-PAKETE == */
 
