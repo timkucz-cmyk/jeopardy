@@ -45302,8 +45302,10 @@ function klPaket(o){
   }
   if(o.bingo){
     r = kopf(o.bingo);
-    r.pool = o.bingo.pool.map(function(h, i){ return { k:"p" + i, h:jT(h) }; });
-    r.aufgaben = o.bingo.a.map(function(z){ var x = { e:"p" + z[0], q:jT(z[2]), s:jT(z[3]) }; if(z[1]) x.auftrag = jT(z[1]); return x; });
+    /* Schluessel mit mehr als 5 Zeichen: der kleine Pool nimmt zwei Spalten (bbreit) */
+    var bk = o.bingo.pool.some(function(h){ return h.replace(/[$\[\]{}^]/g, "").length > 4; }) ? "zahl-" : "p";
+    r.pool = o.bingo.pool.map(function(h, i){ return { k:bk + i, h:'<span style="white-space:nowrap">' + jT(h) + '</span>' }; });
+    r.aufgaben = o.bingo.a.map(function(z){ var x = { e:bk + z[0], q:jT(z[2]), s:jT(z[3]) }; if(z[1]) x.auftrag = jT(z[1]); return x; });
     B_SAETZE.push(r);
   }
 }
@@ -45842,6 +45844,158 @@ klPaket({ k:"ma5flaechen", fach:"Mathematik", stufe:"5", titel:"Größen, Umfang
   ] }
 });
 /* ENDE PAKET ma5_flaechen_klein */
+
+/* PAKET SPIELE ma5_koerper_klein */
+klPaket({ k:"ma5koerper", fach:"Mathematik", stufe:"5", titel:"Quader und Würfel",
+  fehler:{ unter:"Kanten, Netze, Oberflächeninhalt, Volumen und Liter", a:[
+    ["Ein Quader ist 9 cm lang, 6 cm breit und 4 cm hoch. Wie lang sind alle Kanten zusammen?", "", ["Jede Länge kommt am Quader zweimal vor.", "9 + 6 + 4 = 19", "2 · 19 = 38, also 38 cm"], 1, "Kanten übersehen", "Jede Länge kommt am Quader viermal vor.",
+      "Ein Quader hat 12 Kanten: vier lange, vier breite und vier hohe. 4 · 19 = 76, also 76 cm."],
+    ["Ein Quader ist 10 cm lang, 5 cm breit und 2 cm hoch. Reichen 100 cm² Papier zum Bekleben?", "", ["oben 50 cm², vorn 20 cm², rechts 10 cm²", "50 + 20 + 10 = 80", "Der Oberflächeninhalt ist 80 cm².", "Das Papier reicht."], 3, "Nur drei Flächen", "Der Oberflächeninhalt ist 160 cm².",
+      "Unten, hinten und links fehlen. Jede Fläche kommt zweimal vor: 2 · 80 = 160. Das Papier reicht nicht."],
+    ["Eine Holzleiste ist 2 m lang, 5 cm breit und 3 cm hoch. Ist ihr Volumen größer als 1 dm³?", "", ["2 · 5 · 3 = 30, also 30 cm³", "1 dm³ = 1 000 cm³", "30 cm³ sind weniger als 1 dm³."], 1, "Verschiedene Einheiten", "200 · 5 · 3 = 3 000, also 3 000 cm³",
+      "Erst alles in Zentimeter umwandeln: 2 m = 200 cm. 3 000 cm³ sind 3 dm³, also mehr als 1 dm³."],
+    ["Ein Becken ist innen 5 dm lang, 4 dm breit und 3 dm hoch. Wie viele Eimer mit 10 l braucht man zum Füllen?", "", ["5 · 4 · 3 = 60, also 60 dm³", "1 dm³ = 10 l", "60 dm³ = 600 l", "600 : 10 = 60, also 60 Eimer"], 2, "Liter falsch umgewandelt", "1 dm³ = 1 l",
+      "In einen Würfel mit 1 dm langen Kanten passt genau 1 l. In das Becken passen 60 l, das sind 6 Eimer."],
+    ["Ein Quader hat das Volumen 96 cm³. Er ist 6 cm lang und 4 cm breit. Wie hoch ist er?", "", ["1 cm hohe Schicht: 6 · 4 = 24, also 24 cm³", "Höhe: 96 − 24 = 72, also 72 cm", "Der Quader ist 72 cm hoch."], 2, "Abgezogen statt geteilt", "96 : 24 = 4",
+      "Man fragt: Wie viele Schichten passen hinein? Es sind 4 Schichten, also ist der Quader 4 cm hoch."],
+    ["Kann man aus dieser Figur einen Würfel falten?", "", ["Die Figur hat sechs Quadrate.", "Ein Würfel hat auch sechs Flächen.", "Alle Quadrate hängen zusammen.", "Also ist sie ein Würfelnetz.", "Man kann einen Würfel falten."], 4, "Falscher Schluss", "Sie ist trotzdem kein Würfelnetz.",
+      "Die Viererreihe läuft einmal herum. Beide Quadrate darüber klappen auf dieselbe Seite. Unten bleibt der Würfel offen.",
+      ma5kSvg(480, 112, ma5kNetz([[0, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1]], 140, 6, 50))],
+    ["Jeder kleine Würfel hat das Volumen 1 cm³. Welches Volumen hat der Körper? Er hat keine Lücken.", "", ["Quadrate vorn: 8, oben: 12, rechts: 6", "8 + 12 + 6 = 26, also 26 Würfel", "Sein Volumen ist 26 cm³."], 2, "Quadrate statt Würfel gezählt", "Der Körper besteht aus 24 Würfeln.",
+      "Viele Würfel zeigen mehrere Quadrate, andere sieht man gar nicht. Richtig: 2 Schichten mit je 4 · 3 = 12 Würfeln.",
+      ma5kSvg(480, 140, ma5kWuerfel([[0, 0, 0], [1, 0, 0], [2, 0, 0], [3, 0, 0], [0, 1, 0], [1, 1, 0], [2, 1, 0], [3, 1, 0], [0, 2, 0], [1, 2, 0], [2, 2, 0], [3, 2, 0], [0, 0, 1], [1, 0, 1], [2, 0, 1], [3, 0, 1], [0, 1, 1], [1, 1, 1], [2, 1, 1], [3, 1, 1], [0, 2, 1], [1, 2, 1], [2, 2, 1], [3, 2, 1]], 142, 134, 42))],
+    ["Ein Würfel hat 2 cm lange Kanten. Alle Kanten werden dreimal so lang. Wie groß ist das neue Volumen?", "", ["vorher: 2 · 2 · 2 = 8, also 8 cm³", "Das Volumen wird dreimal so groß.", "3 · 8 = 24, also 24 cm³"], 2, "Nur eine Richtung bedacht", "Das Volumen wird 27-mal so groß.",
+      "Der Würfel wächst in Länge, Breite und Höhe: 3 · 3 · 3 = 27. Neu sind es 6 · 6 · 6 = 216, also 216 cm³."]
+  ] },
+  memory:{ unter:"Fachwörter, Bilder, Gründe, Rechenwege und typische Fehler", a:[
+    ["begriff", "Begriff # Kante", "Bedeutung # Linie, an der zwei Flächen zusammenstoßen", "Ein Quader hat 12 davon."],
+    ["begriff", "Begriff # Ecke", "Bedeutung # Punkt, an dem sich drei Kanten treffen", "Ein Quader hat 8 davon."],
+    ["begriff", "Begriff # Netz", "Bedeutung # Körper, aufgeklappt und flach hingelegt", "Faltet man es zusammen, entsteht wieder der Körper."],
+    ["begriff", "Begriff # Volumen", "Bedeutung # So viel passt in einen Körper hinein.", "Man misst es in cm³, dm³, m³ oder Litern."],
+    ["begriff", "Begriff # Oberflächen&shy;inhalt", "Bedeutung # Größe aller Flächen zusammen", "So viel Papier braucht man mindestens zum Bekleben."],
+    ["darst", "Bild # Quader aus kleinen Würfeln", "Rechnung # 3 · 2 · 2", "3 lang, 2 breit und 2 hoch: 12 kleine Würfel", ma5kSvg(220, 130, ma5kWuerfel([[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 1, 0], [1, 1, 0], [2, 1, 0], [0, 0, 1], [1, 0, 1], [2, 0, 1], [0, 1, 1], [1, 1, 1], [2, 1, 1]], 28, 122, 44))],
+    ["darst", "Bild # Körper aus kleinen Würfeln", "Rechnung # 2 · 2 + 1", "Unten liegen 4 Würfel, oben liegt noch einer: 5 kleine Würfel", ma5kSvg(220, 130, ma5kWuerfel([[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 1, 1]], 50, 122, 44))],
+    ["darst", "Bild # Netz aus Quadraten", "Körper # Würfel", "Sechs gleiche Quadrate, jedes wird eine Fläche.", ma5kSvg(220, 130, ma5kNetz([[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]], 30, 5, 40))],
+    ["darst", "Bild # Netz aus Rechtecken", "Körper # Quader, aber kein Würfel", "Es gibt drei verschiedene Rechtecke, jedes zweimal.", ma5kSvg(220, 130, ma5kW("M25 45h30v40h-30Z", 3) + ma5kW("M55 45h60v40h-60Z", 3) + ma5kW("M115 45h30v40h-30Z", 3) + ma5kW("M145 45h60v40h-60Z", 3) + ma5kW("M55 15h60v30h-60Z", 3) + ma5kW("M55 85h60v30h-60Z", 3))],
+    ["darst", "Volumen # 1 dm³", "Gleich viel # 1 Liter", "Das ist ein Würfel mit 10 cm langen Kanten."],
+    ["erkl", "Aussage # Jeder Würfel ist ein Quader.", "Grund # Quadrate sind besondere Rechtecke.", "Ein Quader braucht nur sechs Rechtecke. Die hat der Würfel."],
+    ["erkl", "Aussage # Ein Quader hat 12 Kanten.", "Grund # 4 oben, 4 unten, 4 dazwischen", "Zähle sie an einem Schuhkarton nach."],
+    ["erkl", "Aussage # 1 cm³ = 1 000 mm³", "Grund # 10 Schichten mit je 100 kleinen Würfeln", "In jeder Schicht liegen 10 Reihen mit je 10 Würfeln."],
+    ["erkl", "Aussage # Drei Flächen ausrechnen reicht. Dann mal 2.", "Grund # Flächen gegenüber sind gleich groß.", "Oben ist so groß wie unten, vorn wie hinten, links wie rechts."],
+    ["erkl", "Aussage # Im Schrägbild zeichnet man Kanten nach hinten kürzer.", "Grund # Sonst sieht der Körper zu tief aus.", "Meist zeichnet man sie halb so lang."],
+    ["verf", "Aufgabe # Oberflächen&shy;inhalt: Würfel, Kanten 10 cm", "Guter Weg # 6 · 100", "Sechs Flächen mit je 100 cm²: 600 cm²"],
+    ["verf", "Aufgabe # Wie viel Pappe? Würfel ohne Deckel, Kanten 10 cm", "Guter Weg # 5 · 100", "Ohne Deckel bleiben fünf Flächen: 500 cm²"],
+    ["verf", "Aufgabe # Höhe: Volumen 40 cm³, Boden 8 cm²", "Guter Weg # 40 : 8", "Eine 1 cm hohe Schicht hat 8 cm³. Es sind 5 Schichten, also 5 cm."],
+    ["verf", "Aufgabe # Alle Kanten zusammen: Würfel, Kanten 7 cm", "Guter Weg # 12 · 7", "12 gleich lange Kanten: 84 cm"],
+    ["fehler", "Falsche Rechnung # Volumen: Würfel, Kanten 5 cm: 25 cm³", "Fehler # Höhe vergessen", "Richtig: 5 · 5 · 5 = 125, also 125 cm³"],
+    ["fehler", "Falsche Rechnung # Volumen: Quader, 4 cm, 2 cm, 1 cm: 7 cm³", "Fehler # addiert statt mal&shy;genommen", "Richtig: 4 · 2 · 1 = 8, also 8 cm³"],
+    ["fehler", "Falsche Rechnung # 2 m³ = 200 l", "Fehler # mal 100 statt mal 1 000 gerechnet", "Richtig: 2 000 l"],
+    ["fehler", "Falsche Rechnung # Alle Kanten: Würfel, Kanten 5 cm: 40 cm", "Fehler # Ecken statt Kanten gezählt", "Ein Würfel hat 8 Ecken, aber 12 Kanten: 60 cm"],
+    ["fehler", "Falsche Rechnung # Oberflächen&shy;inhalt: Würfel, Kanten 2 cm: 16 cm²", "Fehler # nur vier Flächen gezählt", "Richtig: 6 · 4 = 24, also 24 cm²"]
+  ] },
+  kreuz:{ unter:"Wichtige Wörter zu Körpern, Netzen, Oberfläche und Volumen", a:[
+    "Würfel # Du brauchst ihn bei vielen Brettspielen. Er zeigt 1 bis 6.",
+    "Quader # Diese Form haben Schuhkarton und Ziegelstein.",
+    "Körper # Sammelname für alle Formen, die Länge, Breite und Höhe haben",
+    "Kugel # Form von einem Ball: ganz rund, ohne Kanten",
+    "Fläche # Die Wand eines Zimmers ist eine, der Boden und die Decke auch.",
+    "Kante # Eine Streichholzschachtel hat zwölf davon.",
+    "Ecke # Eine Streichholzschachtel hat acht davon.",
+    "Quadrat # Auf jeder Seite eines Zauberwürfels siehst du diese Figur.",
+    "Netz # So nennt man einen Körper, den man aufgeklappt und flach hingelegt hat.",
+    "falten # Papier entlang einer Linie knicken (Verb)",
+    "Schrägbild # Zeichnung, auf der eine Kiste räumlich aussieht",
+    "gestrichelt # So zeichnet man Linien, die am echten Karton verdeckt sind.",
+    "Oberfläche # Beim Einpacken eines Geschenks wird sie ganz mit Papier bedeckt.",
+    "Deckel # Fehlt er, ist die Schachtel oben offen.",
+    "Volumen # Fachwort für den Rauminhalt",
+    "Schicht # eine Lage kleiner Würfel in einer Kiste, überall gleich hoch",
+    "Höhe # Volumen beim Quader: Länge mal Breite mal …",
+    "Liter # Einheit für Getränke: So viel Milch ist meist in einer Packung.",
+    "Milliliter # Kleine Einheit: In eine Dose Limonade passen etwa 330 davon.",
+    "Kubikmeter # Große Einheit: So viel wie 1 000 l"
+  ] },
+  stirn:{ unter:"Begriffe erklären und Aufgaben im Kopf lösen", begriffe:[
+      "Würfelnetz # sechs verbundene Quadrate, aus denen man einen Körper falten kann",
+      "Oberflächeninhalt # So viel Papier braucht man mindestens, um ein Paket ganz zu bekleben.",
+      "Rauminhalt # deutsches Wort für Volumen",
+      "Kubikzentimeter # Einheit: So viel Platz braucht ein Würfel mit 1 cm langen Kanten.",
+      "Kubikdezimeter # Einheit mit langem Namen, genauso groß wie ein Liter",
+      "Grundfläche # die Fläche, auf der ein Körper steht",
+      "verdeckte Kante # Linie am Körper, die man von vorn nicht sieht. Man zeichnet sie gestrichelt.",
+      "Kantenmodell # Körper, nur aus Stäben und Knetkugeln gebaut",
+      "Länge # Sie gehört zu den Maßen einer Kiste, zusammen mit Breite und Höhe.",
+      "räumlich # So ist ein Körper mit Länge, Breite und Höhe: nicht flach, sondern …",
+      "gegenüber # So liegen auf einem Spielwürfel die 1 und die 6 zueinander.",
+      "aufklappen # Das machst du mit einem Karton, damit du sein Netz siehst.",
+      "einpacken # ein Geschenk rundherum mit Papier bedecken",
+      "stapeln # Kisten übereinanderstellen",
+      "füllen # Wasser in einen Eimer laufen lassen, bis nichts mehr hineinpasst",
+      "Schuhkarton # Schachtel mit Deckel, in der man neue Turnschuhe kauft",
+      "Ziegelstein # eckiger, oft roter Stein, aus dem man Häuser baut",
+      "Zuckerwürfel # kleines süßes Stück mit acht Ecken, das man in den Tee wirft",
+      "Zauberwürfel # buntes Drehspiel mit sechs Farben",
+      "Aquarium # Behälter aus Glas, in dem Fische schwimmen",
+      "Messbecher # Gefäß mit Strichen in der Küche, damit misst man Milch oder Wasser ab",
+      "Zylinder # Körper mit der Form einer Konservendose"
+    ], loesungen:[
+      "12 Kanten # Anzahl # Wie viele Kanten hat ein Ziegelstein?",
+      "9 Kanten # Anzahl # Im Schrägbild sind 3 Kanten eines Quaders verdeckt. Wie viele sieht man?",
+      "4 Ecken # Anzahl # Wie viele Ecken hat eine einzelne Fläche eines Würfels?",
+      "5 Flächen # Anzahl # Eine Kiste hat keinen Deckel. Wie viele Flächen hat sie außen?",
+      "Würfel # Körper # Ich bin ein Quader mit lauter gleich langen Kanten. Wer bin ich?",
+      "7 # Summe # Wie viel ergeben zwei gegenüberliegende Zahlen auf einem Spielwürfel zusammen?",
+      "24 cm # Länge aller Kanten # Ein Würfel hat 2 cm lange Kanten. Wie lang sind alle 12 zusammen?",
+      "4 cm # gezeichnete Länge # Eine Kante nach hinten ist 8 cm lang. Im Schrägbild zeichnest du sie halb so lang.",
+      "10 cm # Kantenlänge # Ein Würfel hat das Volumen 1 dm³. Wie viele Zentimeter ist eine Kante lang?",
+      "6 cm # Höhe # Volumen 30 cm³, eine 1 cm hohe Schicht hat 5 cm³. Wie hoch ist der Quader?",
+      "6 cm² # Oberflächeninhalt # Ein Würfel hat 1 cm lange Kanten.",
+      "120 cm² # Oberflächeninhalt # Eine Fläche eines Würfels ist 20 cm² groß.",
+      "24 cm³ # Volumen # Ein Quader ist 4 cm lang, 3 cm breit und 2 cm hoch.",
+      "8 cm³ # Volumen # Ein Würfel hat 2 cm lange Kanten.",
+      "40 Würfel # Anzahl # In eine Schicht passen 10 kleine Würfel. Es gibt 4 Schichten. Wie viele Würfel sind es?",
+      "3 l # Volumen # Wie viele Liter sind 3 000 ml?",
+      "500 ml # Volumen # Wie viele Milliliter hat ein halber Liter?",
+      "5 000 l # Volumen # Wie viele Liter passen in 5 m³?",
+      "1 cm³ # Volumen # Wie viele Kubikzentimeter sind 1 ml?",
+      "5 Becher # Anzahl # In einer Flasche ist 1 l Saft. Wie viele Becher mit 200 ml kannst du füllen?"
+    ] },
+  bingo:{ unter:"Kanten, Oberflächeninhalt, Volumen und Liter", pool:["30 cm³", "27 cm³", "96 cm²", "22 cm²", "36 cm", "5 cm", "2 l", "750 ml", "1 m³", "8 Ecken", "9 cm²", "40 dm³", "300 ml", "4 cm", "100 cm³", "18 m³"], a:[
+    [0, "Volumen:", "Quader, 6 cm, 5 cm und 1 cm", "6 · 5 · 1 = 30"],
+    [0, "Volumen:", "5 Schichten mit je 6 cm³", "5 · 6 = 30"],
+    [1, "Volumen:", "Würfel, Kanten 3 cm", "3 · 3 · 3 = 27"],
+    [1, "Volumen:", "Quader, 9 cm, 3 cm und 1 cm", "9 · 3 · 1 = 27"],
+    [2, "Oberflächeninhalt:", "Würfel, Kanten 4 cm", "6 · 16 = 96"],
+    [2, "Oberflächeninhalt:", "Quader, 6 cm, 6 cm und 1 cm", "2 · 36 + 4 · 6 = 72 + 24 = 96"],
+    [3, "Oberflächeninhalt:", "Quader, 3 cm, 2 cm und 1 cm", "2 · 6 + 2 · 3 + 2 · 2 = 22"],
+    [3, "Oberflächeninhalt:", "Quader, 5 cm, 1 cm und 1 cm", "4 · 5 + 2 · 1 = 22"],
+    [4, "Alle Kanten zusammen:", "Würfel, Kanten 3 cm", "12 · 3 = 36"],
+    [4, "Alle Kanten zusammen:", "Quader, 5 cm, 3 cm und 1 cm", "4 · (5 + 3 + 1) = 4 · 9 = 36"],
+    [5, "Höhe:", "Volumen 60 cm³, Boden 12 cm²", "60 : 12 = 5"],
+    [5, "Eine Kante:", "Würfel, alle Kanten zusammen 60 cm", "60 : 12 = 5"],
+    [6, "Wandle um in l:", "2 000 cm³", "1 000 cm³ = 1 l, also 2 l"],
+    [6, "Volumen in l:", "Quader, 20 cm, 10 cm und 10 cm", "20 · 10 · 10 = 2 000, und 2 000 cm³ = 2 l"],
+    [7, "Rechne in ml:", "1 l − 250 ml", "1 000 ml − 250 ml = 750 ml"],
+    [7, "Volumen zusammen:", "3 Gläser mit je 250 ml", "3 · 250 = 750"],
+    [8, "Wandle um in m³:", "1 000 l", "1 000 l = 1 000 dm³ = 1 m³"],
+    [8, "Volumen in m³:", "Würfel, Kanten 10 dm", "10 dm = 1 m, und 1 · 1 · 1 = 1"],
+    [9, "Wie viele Ecken?", "ein Ziegelstein", "4 oben und 4 unten"],
+    [9, "Wie viele Ecken?", "zwei einzelne Quadrate zusammen", "2 · 4 = 8"],
+    [10, "Eine Fläche:", "Würfel, Kanten 3 cm", "3 · 3 = 9"],
+    [10, "Eine Fläche:", "Würfel, Oberflächeninhalt 54 cm²", "54 : 6 = 9"],
+    [11, "Volumen:", "Quader, 5 dm, 4 dm und 2 dm", "5 · 4 · 2 = 40"],
+    [11, "Wandle um in dm³:", "40 l", "1 l = 1 dm³"],
+    [12, "Wandle um in ml:", "300 cm³", "1 cm³ = 1 ml"],
+    [12, "Volumen zusammen:", "2 Dosen mit je 150 ml", "2 · 150 = 300"],
+    [13, "Eine Kante:", "Würfel, Volumen 64 cm³", "4 · 4 · 4 = 64"],
+    [13, "Höhe:", "Volumen 80 cm³, Boden 20 cm²", "80 : 20 = 4"],
+    [14, "Volumen:", "Quader, 10 cm, 5 cm und 2 cm", "10 · 5 · 2 = 100"],
+    [14, "Wandle um in cm³:", "100 ml", "1 ml = 1 cm³"],
+    [15, "Volumen:", "Quader, 3 m, 3 m und 2 m", "3 · 3 · 2 = 18"],
+    [15, "Volumen:", "Quader, 6 m, 3 m und 1 m", "6 · 3 · 1 = 18"]
+  ] }
+});
+/* ENDE PAKET ma5_koerper_klein */
 
 /* == ENDE SPIELE-PAKETE == */
 
