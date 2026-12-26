@@ -12894,6 +12894,115 @@ KATALOGE.push({ id:"ma9_quadrat",
 ]});
 /* ENDE PAKET ma9_quadrat */
 
+/* PAKET JEOPARDY ma9_pythagoras */
+/* rechtwinkliges Dreieck mit den Ecken A, B und dem rechten Winkel in C, n = Namen von [AB, BC, CA] */
+function ma9pDrei(b, h, A, B, C, n){
+  var sx = (A[0] + B[0] + C[0])/3, sy = (A[1] + B[1] + C[1])/3;
+  function r(P){ var x = P[0] - C[0], y = P[1] - C[1], l = Math.sqrt(x*x + y*y); return [x/l, y/l]; }
+  function t(P, Q, s){
+    var x = (P[0] + Q[0])/2, y = (P[1] + Q[1])/2, nx = Q[1] - P[1], ny = P[0] - Q[0], l = Math.sqrt(nx*nx + ny*ny);
+    var v = nx*(x - sx) + ny*(y - sy) > 0 ? 0.38/l : -0.38/l;
+    return [x + nx*v, y + ny*v, s];
+  }
+  var u = r(A), v = r(B);
+  return aeDia({b:b, h:h, fl:[[A, B, C]], li:[A.concat(B), B.concat(C), C.concat(A)], rw:[[C[0], C[1], u[0], u[1], v[0], v[1]]],
+    t:[t(A, B, n[0]), t(B, C, n[1]), t(C, A, n[2])]});
+}
+/* Beweisfigur mit x Einheiten Rand links und rechts: grosses Quadrat mit der Seite a + b, vier Dreiecke gefaerbt, Seiten a und b beschriftet */
+function ma9pBeweis(x){
+  var y = 0.3, a = 2.6, b = 1.4, s = a + b;
+  var E = [x + a, y], F = [x + s, y + a], G = [x + b, y + s], H = [x, y + b];
+  return aeDia({b:2*x + s, h:4.6, s:44, rw:[[x, y, 1, 0, 0, 1], [x + s, y, -1, 0, 0, 1], [x + s, y + s, -1, 0, 0, -1], [x, y + s, 1, 0, 0, -1]], fl:[[[x, y], E, H], [[x + s, y], F, E], [[x + s, y + s], G, F], [[x, y + s], H, G]],
+    li:[[x, y, x + s, y], [x + s, y, x + s, y + s], [x + s, y + s, x, y + s], [x, y + s, x, y]], ak:[E.concat(F), F.concat(G), G.concat(H), H.concat(E)],
+    t:[[x + a/2, y - 0.32, "a"], [x + a + b/2, y - 0.32, "b"], [x + s + 0.3, y + a/2, "a"], [x + s + 0.3, y + a + b/2, "b"],
+      [x + s - a/2, y + s + 0.3, "a"], [x + b/2, y + s + 0.3, "b"], [x - 0.3, y + s - a/2, "a"], [x - 0.3, y + b/2, "b"],
+      [x + 2.95, y + 1.55, "c"], [x + 2.45, y + 2.95, "c"], [x + 1.05, y + 2.45, "c"], [x + 1.55, y + 1.05, "c"]]});
+}
+/* Quader im Schraegbild: vordere Ecke unten links (x|y), Breite b, Hoehe h, Tiefenvektor (p|q); Ecken A bis H */
+function ma9pQuader(o){
+  var x = o.x, y = o.y, b = o.br, h = o.ho, p = o.p, q = o.q;
+  var A = [x, y], B = [x + b, y], C = [x + b + p, y + q], D = [x + p, y + q];
+  function hoch(P){ return [P[0], P[1] + h]; }
+  var P = {A:A, B:B, C:C, D:D, E:hoch(A), F:hoch(B), G:hoch(C), H:hoch(D)};
+  function l(k){ return P[k.charAt(0)].concat(P[k.charAt(1)]); }
+  return aeDia({b:o.b, h:o.h, s:o.s, li:["AB", "BC", "BF", "AE", "EF", "FG", "GH", "HE", "CG"].map(l), st:["AD", "DC", "DH"].map(l),
+    ak:(o.weg || []).map(l), pk:(o.punkte || []).map(function(k){ return P[k]; }), t:o.t});
+}
+KATALOGE.push({ id:"ma9_pythagoras",
+  titel:"Mathematik — Satz des Pythagoras", fach:"Mathematik", stufe:"9", inhalt:"Satz des Pythagoras",
+  unter:"Klasse 9, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Checkliste 9",
+  kategorien:[
+  jK("Den Satz verstehen", [
+    ["I", "Gib an", "K2, K6", 1, "Katheten und Hypotenuse", "**Gib** die Hypotenuse und die Katheten **an**. Schreibe die passende Gleichung nach Pythagoras auf.",
+      ["Die Hypotenuse $r$ liegt dem rechten Winkel gegenüber.", "Katheten: $s$ und $t$", "$s^{2} + t^{2} = r^{2}$"],
+      ma9pDrei(6, 3.7, [0.5, 0.6], [5.5, 1.9], [1.518, 3.366], ["r", "s", "t"])],
+    ["I–II", "Erkläre", "K1, K2", 2, "Falsche Gleichung", "Im Dreieck $ABC$ liegt $a$ gegenüber von $A$, $b$ gegenüber von $B$, $c$ gegenüber von $C$. Es ist $α = 90°$. Juna schreibt: $a^{2} + b^{2} = c^{2}$.<br><br>**Erkläre** ihren Fehler und gib die richtige Gleichung an.",
+      ["Juna nimmt an, dass $c$ immer die Hypotenuse ist.", "Der rechte Winkel liegt bei $A$. Gegenüber liegt $a$, also ist $a$ die Hypotenuse.", "Richtig: $b^{2} + c^{2} = a^{2}$"]],
+    ["II", "Bestimme", "K3, K1", 3, "Das dritte Quadrat", "Über jeder Seite eines rechtwinkligen Dreiecks wird ein Quadrat gezeichnet. Zwei der Quadrate sind 20 cm² und 36 cm² groß.<br><br>**Bestimme** alle möglichen Flächeninhalte des dritten Quadrats.",
+      ["Es ist nicht gesagt, zu welchen Seiten die beiden Quadrate gehören. Zwei Fälle:", "Beide liegen an den Katheten: $20 + 36 = 56$, also **56 cm²**", "Das größere liegt an der Hypotenuse: $36 - 20 = 16$, also **16 cm²**", "Das kleinere kann nicht an der Hypotenuse liegen, denn sie ist die längste Seite."]],
+    ["II–III", "Beurteile", "K1, K3", 4, "Katheten verändern", "**Beurteile** die Aussagen über rechtwinklige Dreiecke:<br>1) „Verdoppelt man beide Katheten, dann verdoppelt sich die Hypotenuse.“<br>2) „Verlängert man beide Katheten um 2 cm, dann wird auch die Hypotenuse 2 cm länger.“",
+      ["1) **Wahr:** $(2a)^{2} + (2b)^{2} = 4·(a^{2} + b^{2})$", "Das ist $4c^{2} = (2c)^{2}$. Die neue Hypotenuse ist $2c$.", "2) **Falsch.** Gegenbeispiel: Katheten 3 cm und 4 cm, Hypotenuse 5 cm", "Danach 5 cm und 6 cm: $√{25 + 36} = √{61}$. Das ist weniger als $√{64} = 8$, aber mehr als 7."]],
+    ["III", "Begründe", "K1, K5", 5, "Stumpfer Winkel", "Das Dreieck $ABC$ hat bei $C$ einen stumpfen Winkel. Die Höhe $h$ trifft die Verlängerung von $!{BC}$.<br><br>**Begründe** mit dem Bild, dass $c^{2}$ hier **größer** ist als $a^{2} + b^{2}$.",
+      ["Kleines Dreieck rechts: $x^{2} + h^{2} = b^{2}$", "Großes rechtwinkliges Dreieck: $c^{2} = (a + x)^{2} + h^{2}$", "Klammer auflösen: $c^{2} = a^{2} + 2ax + x^{2} + h^{2}$", "Einsetzen: $c^{2} = a^{2} + b^{2} + 2ax$", "$2ax$ ist positiv, also ist $c^{2} > a^{2} + b^{2}$."],
+      aeDia({b:7.4, h:3.4, s:44, fl:[[[0.6, 0.6], [4.4, 0.6], [6.6, 3]]], li:[[0.6, 0.6, 4.4, 0.6], [4.4, 0.6, 6.6, 3], [6.6, 3, 0.6, 0.6]], st:[[4.4, 0.6, 6.6, 0.6], [6.6, 0.6, 6.6, 3]], rw:[[6.6, 0.6, -1, 0, 0, 1]],
+        t:[[0.25, 0.5, "B"], [4.4, 0.2, "C"], [6.95, 3.1, "A"], [2.5, 0.2, "a"], [5.5, 0.2, "x"], [6.9, 1.8, "h"], [5.75, 1.55, "b"], [3.3, 2.1, "c"]]})]
+  ]),
+  jK("Seiten berechnen", [
+    ["I", "Berechne", "K6", 1, "Hypotenuse oder Kathete", "**Berechne** die fehlende Seite im rechtwinkligen Dreieck:<br>a) Katheten 10 cm und 24 cm<br>b) Hypotenuse 15 cm, eine Kathete 9 cm",
+      ["a) $√{10^{2} + 24^{2}} = √{676} = 26$, also 26 cm", "b) $√{15^{2} - 9^{2}} = √{144} = 12$, also 12 cm"]],
+    ["I–II", "Berechne", "K6, K2", 2, "Genau und geschätzt", "**Berechne** die fehlende Seite als Wurzel. Gib auch die beiden benachbarten ganzen Zahlen an, zwischen denen sie liegt.<br>a) Katheten 5 cm und 6 cm<br>b) Hypotenuse 9 cm, eine Kathete 3 cm",
+      ["a) $√{25 + 36} = √{61}$ (in cm)", "$49 < 61 < 64$, also zwischen 7 und 8", "b) $√{81 - 9} = √{72} = 6√{2}$ (in cm)", "$64 < 72 < 81$, also zwischen 8 und 9"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Zwei Fehler", "Finn rechnet in rechtwinkligen Dreiecken:<br>a) Katheten 7 cm und 24 cm:<br>$x = √{7^{2} + 24^{2}} = 7 + 24 = 31$<br>b) Hypotenuse 20 cm, Kathete 16 cm:<br>$x = √{20^{2} + 16^{2}} = √{656}$<br><br>**Erkläre** die Fehler und **korrigiere**.",
+      ["a) Aus einer Summe darf man die Wurzel **nicht einzeln** ziehen.", "Richtig: $√{49 + 576} = √{625} = 25$, also 25 cm", "b) Gesucht ist eine **Kathete**, also muss man subtrahieren. $√{656}$ wäre länger als die Hypotenuse.", "Richtig: $√{400 - 256} = √{144} = 12$, also 12 cm"]],
+    ["II–III", "Bestimme", "K3, K6", 4, "Nur der Unterschied", "In einem rechtwinkligen Dreieck ist eine Kathete 24 cm lang. Die Hypotenuse ist 8 cm länger als die andere Kathete.<br><br>**Bestimme** die beiden fehlenden Seitenlängen mit einer Gleichung.",
+      ["Andere Kathete $x$, Hypotenuse $x + 8$ (in cm)", "$x^{2} + 24^{2} = (x + 8)^{2}$", "$x^{2} + 576 = x^{2} + 16x + 64$", "$512 = 16x$, also $x = 32$", "Die Kathete ist **32 cm**, die Hypotenuse **40 cm** lang."]],
+    ["III", "Widerlege", "K1, K6", 5, "Einfach die Wurzel ziehen?", "Paul meint: „Aus $a^{2} + b^{2} = c^{2}$ folgt $a + b = c$. Man muss nur überall die Wurzel ziehen.“<br><br>**Widerlege** das mit einem Bild vom Dreieck. **Begründe** dann mit $(a + b)^{2}$, dass $a + b$ in **jedem** rechtwinkligen Dreieck größer ist als $c$.",
+      ["Im Bild: $a + b$ ist der Umweg über die Ecke mit dem rechten Winkel, $c$ der gerade Weg. Der Umweg ist länger.", "$(a + b)^{2} = a^{2} + 2ab + b^{2}$", "Mit Pythagoras: $(a + b)^{2} = c^{2} + 2ab$", "$2ab$ ist positiv, also ist $(a + b)^{2} > c^{2}$.", "Beide Längen sind positiv, daher gilt $a + b > c$."]]
+  ]),
+  jK("Figuren und Abstände", [
+    ["I", "Berechne", "K6, K5", 1, "Diagonale im Rechteck", "Ein Rechteck ist 15 cm lang und 8 cm breit.<br><br>**Berechne** die Länge der Diagonale.",
+      ["Die Diagonale ist die Hypotenuse, die Rechteckseiten sind die Katheten.", "$d^{2} = 15^{2} + 8^{2} = 225 + 64 = 289$", "$d = 17$, also 17 cm"]],
+    ["I–II", "Berechne", "K5, K6", 2, "Abstand zweier Punkte", "**Berechne** den Abstand der Punkte $A(-1|2)$ und $B(5|4)$ im Koordinatensystem (1 Einheit = 1 cm). Eine Wurzel genügt als Ergebnis.",
+      ["Unterschied der $x$-Werte: $5 - (-1) = 6$", "Unterschied der $y$-Werte: $4 - 2 = 2$", "Abstand: $√{6^{2} + 2^{2}} = √{40} = 2√{10}$ (in cm)"]],
+    ["II", "Bestimme", "K3, K5", 3, "Umfang des Trapezes", "**Bestimme** den Umfang des Trapezes (Längen in cm).",
+      ["Hilfsdreieck: Lote die obere rechte Ecke auf die Grundseite.", "Katheten: $15 - 9 = 6$ und 8", "Schräge Seite: $√{6^{2} + 8^{2}} = √{100} = 10$", "Umfang: $15 + 10 + 9 + 8 = 42$, also 42 cm"],
+      aeDia({b:7.4, h:4, s:42, li:[[0.7, 0.6, 6.7, 0.6], [6.7, 0.6, 4.3, 3.8], [4.3, 3.8, 0.7, 3.8], [0.7, 3.8, 0.7, 0.6]], rw:[[0.7, 0.6, 1, 0, 0, 1], [0.7, 3.8, 1, 0, 0, -1]], t:[[3.7, 0.2, "15"], [2.5, 4.15, "9"], [0.35, 2.2, "8"]]})],
+    ["II–III", "Leite her", "K1, K6", 4, "Gleichseitiges Dreieck", "Ein gleichseitiges Dreieck hat die Seitenlänge $a$.<br><br>**Leite** eine Formel für die Höhe $h$ **her**. Gib damit den Flächeninhalt für $a = 4 [cm]$ als Wurzelterm an.",
+      ["Die Höhe halbiert die Grundseite. Es entsteht ein rechtwinkliges Dreieck mit der Hypotenuse $a$ und den Katheten $~{a|2}$ und $h$.", "$h^{2} = a^{2} - ~{a^{2}|4} = ~{3|4}a^{2}$, also $h = ~{a|2}·√{3}$", "Für $a = 4$ ist $h = 2√{3}$.", "$A = ~{1|2}·4·2√{3} = 4√{3}$ (in cm²)"]],
+    ["III", "Beurteile", "K1, K3", 5, "Längere Grundseite", "Zwei gleichschenklige Dreiecke haben 5 cm lange Schenkel. Die Grundseite ist einmal 6 cm und einmal 8 cm lang. Kim: „Das zweite hat den größeren Flächeninhalt.“<br><br>**Beurteile** das. **Erkläre** das Ergebnis mit rechtwinkligen Dreiecken und finde ein weiteres Paar mit gleichem Flächeninhalt, dessen Schenkel 13 cm lang sind.",
+      ["Grundseite 6 cm: Höhe $√{25 - 9} = 4$, Flächeninhalt 12 cm²", "Grundseite 8 cm: Höhe $√{25 - 16} = 3$, Flächeninhalt 12 cm². Kim hat **nicht recht**.", "Beide bestehen aus zwei Dreiecken mit 3 cm, 4 cm und 5 cm. Sie sind nur anders zusammengelegt.", "Aus $5^{2} + 12^{2} = 13^{2}$ folgt: Grundseiten 10 cm und 24 cm, beide Male 60 cm²"]]
+  ]),
+  jK("Alltag und Körper", [
+    ["I", "Berechne", "K4, K6", 1, "Abkürzung", "Ein rechteckiger Rasen ist 40 m lang und 30 m breit. Statt außen an zwei Seiten entlang geht Amira auf der Diagonale.<br><br>**Berechne**, wie viele Meter sie spart.",
+      ["Diagonale: $√{40^{2} + 30^{2}} = √{2500} = 50$, also 50 m", "Außen herum: $40 + 30 = 70$, also 70 m", "Amira spart **20 m**."]],
+    ["I–II", "Berechne", "K4, K6", 2, "Leiter an der Wand", "Eine 2,5 m lange Leiter lehnt an einer senkrechten Hauswand. Ihr Fuß steht auf ebenem Boden 0,7 m von der Wand entfernt.<br><br>**Berechne**, wie hoch die Leiter reicht. Tipp: Rechne in dm.",
+      ["Die Leiter ist die Hypotenuse, gesucht ist eine Kathete.", "$h^{2} = 25^{2} - 7^{2} = 625 - 49 = 576$", "$h = 24$, also 24 dm. Die Leiter reicht **2,4 m** hoch."]],
+    ["II", "Berechne", "K5, K3", 3, "Diagonale durch den Quader", "Ein Quader ist 9 cm lang, 6 cm breit und 2 cm hoch.<br><br>**Gib** zwei rechtwinklige Dreiecke **an**, mit denen man die Raumdiagonale $e$ findet, und **berechne** $e$.",
+      ["Dreieck in der Grundfläche: Katheten 9 cm und 6 cm, Hypotenuse $d$", "$d^{2} = 81 + 36 = 117$", "Dreieck im Inneren: Katheten $d$ und die Höhe 2 cm, Hypotenuse $e$", "$e^{2} = 117 + 4 = 121$, also $e = 11$. Die Raumdiagonale ist **11 cm** lang."],
+      ma9pQuader({b:12.6, h:4.3, s:32, x:0.6, y:0.6, br:9, ho:2, p:2.6, q:1.5, weg:["AC", "AG"], t:[[5.1, 0.15, "9"], [0.2, 1.6, "2"], [11.2, 1.1, "6"], [8.3, 1.1, "d"], [8.3, 3.35, "e"]]})],
+    ["II–III", "Beurteile", "K4, K1", 4, "Schrank aufrichten", "Ein Schrank ist 2,20 m hoch und 60 cm tief. Er liegt fertig aufgebaut auf der Rückwand und soll über die untere Kante aufgerichtet werden. Der Raum ist 2,25 m hoch. Milan: „5 cm Luft, das passt.“<br><br>**Beurteile** das mit einer Rechnung.",
+      ["Beim Kippen muss die **Diagonale** der Seitenwand unter die Decke passen.", "In cm: $d^{2} = 220^{2} + 60^{2} = 48400 + 3600 = 52000$", "Raumhöhe im Quadrat: $225^{2} = 50625$", "$52000 > 50625$, also ist $d$ länger als 2,25 m. Der Schrank stößt an, Milan hat **nicht recht**.", "Man muss ihn zum Beispiel im Stehen aufbauen."]],
+    ["III", "Widerlege", "K1, K3", 5, "Kürzester Weg", "Eine Ameise läuft auf einem Würfel (Kante 10 cm) von $A$ nach $G$. Jo hält den markierten Weg über Kante und Flächendiagonale für den kürzesten.<br><br>**Widerlege** das mit einem Stück Würfelnetz ($√{2} ≈ 1,41$ und $√{5} ≈ 2,24$).",
+      ["Jos Weg: $10 + 10√{2} ≈ 24,1$ (in cm)", "Vorderseite und rechte Seite nebeneinander in eine Ebene klappen: Rechteck mit 20 cm und 10 cm", "Darin ist die gerade Strecke von $A$ nach $G$ die kürzeste.", "$√{20^{2} + 10^{2}} = √{500} = 10√{5} ≈ 22,4$ (in cm)", "Der Weg quer über beide Flächen ist **kürzer** als Jos Weg."],
+      ma9pQuader({b:8, h:4.7, s:42, x:1.9, y:0.5, br:3, ho:3, p:1.3, q:0.8, weg:["AB", "BG"], punkte:["A", "G"], t:[[1.55, 0.4, "A"], [6.55, 4.4, "G"]]})]
+  ]),
+  jK("Beweis und Umkehrung", [
+    ["I", "Prüfe", "K6, K1", 1, "Rechtwinklig oder nicht?", "**Prüfe**, ob das Dreieck rechtwinklig ist:<br>a) Seiten 20 cm, 21 cm, 29 cm<br>b) Seiten 5 cm, 6 cm, 8 cm",
+      ["Die beiden kürzeren Seiten quadrieren und addieren, dann mit dem Quadrat der längsten vergleichen.", "a) $400 + 441 = 841 = 29^{2}$: **ja**", "b) $25 + 36 = 61$, aber $8^{2} = 64$: **nein**"]],
+    ["I–II", "Entscheide", "K1, K4", 2, "Satz oder Umkehrung?", "**Entscheide** und begründe kurz: Braucht man den Satz des Pythagoras oder seine Umkehrung?<br>a) Breite und Höhe eines rechteckigen Tors sind bekannt, gesucht ist die Diagonale.<br>b) Man misst drei Längen an einer Zimmerecke und will wissen, ob sie rechtwinklig ist.",
+      ["a) **Satz:** Der rechte Winkel ist bekannt, eine Länge wird gesucht.", "b) **Umkehrung:** Die Längen sind bekannt, auf den rechten Winkel wird geschlossen."]],
+    ["II", "Korrigiere", "K1, K6", 3, "Falsch geprüft", "Ein Dreieck $ABC$ hat die Seiten $a = 41 [cm]$, $b = 9 [cm]$ und $c = 40 [cm]$. Nele rechnet $41^{2} + 9^{2} = 1762$ und $40^{2} = 1600$. Sie sagt: „Nicht rechtwinklig.“<br><br>**Erkläre** den Fehler, **korrigiere** und gib an, wo ein rechter Winkel liegt.",
+      ["Die **längste** Seite muss allein stehen, das ist hier $a$ und nicht $c$.", "$9^{2} + 40^{2} = 81 + 1600 = 1681 = 41^{2}$", "Das Dreieck ist rechtwinklig. Der rechte Winkel liegt gegenüber von $a$, also bei $A$."]],
+    ["II–III", "Beweise", "K1, K5", 4, "Beweis mit Flächen", "Vier gleiche rechtwinklige Dreiecke liegen in einem großen Quadrat. In der Mitte bleibt ein Quadrat mit der Seite $c$ frei.<br><br>**Beweise** damit den Satz des Pythagoras. Berechne dazu die große Fläche auf zwei Arten.",
+      ["Als Ganzes: $(a + b)^{2} = a^{2} + 2ab + b^{2}$", "Aus Teilen: $4·~{1|2}ab + c^{2} = 2ab + c^{2}$", "Beide Terme beschreiben dieselbe Fläche: $a^{2} + 2ab + b^{2} = 2ab + c^{2}$", "Auf beiden Seiten $2ab$ abziehen: $a^{2} + b^{2} = c^{2}$"],
+      ma9pBeweis(2.2)],
+    ["III", "Begründe", "K1", 5, "Sicher ein rechter Winkel?", "Von einem Dreieck 1 weiß man nur: $a^{2} + b^{2} = c^{2}$. Man zeichnet ein Dreieck 2 mit den Katheten $a$ und $b$ und einem rechten Winkel dazwischen.<br><br>**Begründe** in Schritten, dass dann auch Dreieck 1 rechtwinklig ist.",
+      ["Dreieck 2 hat eine Hypotenuse $d$. Dort gilt der **Satz des Pythagoras**: $a^{2} + b^{2} = d^{2}$", "In Dreieck 1 gilt $a^{2} + b^{2} = c^{2}$, also ist $c^{2} = d^{2}$.", "Längen sind positiv, daher ist $c = d$.", "Beide Dreiecke haben gleich lange Seiten. Nach **sss** sind sie kongruent.", "Also hat auch Dreieck 1 einen rechten Winkel, und zwar gegenüber von $c$."]]
+  ])
+]});
+/* ENDE PAKET ma9_pythagoras */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -26123,6 +26232,56 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"9", titel:"Quadratische Funktionen und
   ])
 });
 /* ENDE PAKET ma9_quadrat */
+
+/* PAKET QUIZ ma9_pythagoras */
+/* Strecke auf Kaestchen, ein Kaestchen ist 1 cm breit */
+function ma9pGitter(b, h, l){
+  var S = 40, g = "", i;
+  for(i = 0; i <= b; i++) g += "M" + (22 + i*S) + " 22V" + (22 + h*S);
+  for(i = 0; i <= h; i++) g += "M22 " + (22 + i*S) + "H" + (22 + b*S);
+  return aeDia({b:b, h:h, ak:[l], pk:[[l[0], l[1]], [l[2], l[3]]]}).replace(/<svg[^>]*>/, function(m){ return m + '<path d="' + g + '" style="stroke:var(--line-2); stroke-width:1.5; fill:none"/>'; });
+}
+Q_SAETZE.push({ fach:"Mathematik", stufe:"9", titel:"Satz des Pythagoras",
+  unter:"Klasse 9, Training: Katheten und Hypotenuse, Satz als Gleichung, Seiten berechnen, Figuren und Abstände, Alltag und Körper, Beweis und Umkehrung. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Katheten und Hypotenuse", "Satz als Gleichung", "Seiten berechnen", "Figuren und Abstände", "Alltag und Körper", "Beweis und Umkehrung"],
+  fragen:jQ([
+    [0, "Welche Seite ist die Hypotenuse?", ["$v$", "$u$", "$w$", "Es gibt hier keine."], "Der rechte Winkel liegt unten. Gegenüber liegt $v$, die längste Seite.", ma9pDrei(8.5, 3.4, [1.75, 2.8], [6.75, 2.8], [3.55, 0.4], ["v", "w", "u"])],
+    [0, "Wo liegt die Hypotenuse in einem rechtwinkligen Dreieck?", ["gegenüber vom rechten Winkel", "gegenüber vom kleinsten Winkel", "direkt am rechten Winkel", "immer unten im Dreieck"], "Direkt am rechten Winkel liegen die beiden Katheten. Die Lage auf dem Blatt spielt keine Rolle."],
+    [0, "Im Dreieck $PQR$ liegt der rechte Winkel bei $Q$. Welche Seite ist die Hypotenuse?", ["$!{PR}$", "$!{PQ}$", "$!{QR}$", "Das hängt von den Längen ab."], "Die Hypotenuse berührt die Ecke mit dem rechten Winkel nicht."],
+    [0, "Wie viele Hypotenusen hat ein gleichseitiges Dreieck?", ["keine", "eine", "zwei", "drei"], "Alle Winkel sind 60° groß. Eine Hypotenuse gibt es nur im rechtwinkligen Dreieck.", null, {fest:1, r:0}],
+    [0, "Welche Aussage über rechtwinklige Dreiecke stimmt?", ["Die Katheten können gleich lang sein.", "Eine Kathete kann die längste Seite sein.", "Die Hypotenuse kann die kürzeste Seite sein.", "Zwei Winkel können rechte Winkel sein."], "Mit gleich langen Katheten ist das Dreieck auch gleichschenklig, die spitzen Winkel sind dann 45° groß."],
+    [1, "Was sagt der Satz des Pythagoras über Flächen aus?", ["Beide Kathetenquadrate sind zusammen so groß wie das Hypotenusenquadrat.", "Beide Kathetenquadrate sind zusammen so groß wie das Dreieck.", "Alle drei Quadrate über den Seiten sind gleich groß.", "Das Hypotenusenquadrat ist doppelt so groß wie jedes Kathetenquadrat."], "Mit Katheten $a$, $b$ und Hypotenuse $c$: $a^{2} + b^{2} = c^{2}$"],
+    [1, "Dreieck $ABC$ mit $β = 90°$, Seite $b$ liegt gegenüber von $β$. Welche Gleichung gilt?", ["$a^{2} + c^{2} = b^{2}$", "$a^{2} + b^{2} = c^{2}$", "$b^{2} + c^{2} = a^{2}$", "$a + c = b$"], "$b$ liegt dem rechten Winkel gegenüber und ist die Hypotenuse. Sie steht allein."],
+    [1, "Die Quadrate über den Katheten sind 7 cm² und 11 cm² groß. Wie groß ist das Quadrat über der Hypotenuse?", ["18 cm²", "170 cm²", "4 cm²", "324 cm²"], "$7 + 11 = 18$. Die Flächen sind schon Quadrate, man quadriert nicht noch einmal."],
+    [1, "In welchem Dreieck $ABC$ gilt $a^{2} + b^{2} = c^{2}$ sicher?", ["wenn $γ = 90°$ ist", "wenn $α = 90°$ ist", "wenn alle Winkel spitz sind", "wenn $a = b$ ist"], "$c$ muss die Hypotenuse sein, also gegenüber von $γ = 90°$ liegen."],
+    [1, "Ein rechtwinkliges Dreieck hat die Hypotenuse $k$ und die Katheten $m$ und $n$. Was gilt für $m^{2}$?", ["$k^{2} - n^{2}$", "$n^{2} - k^{2}$", "$k^{2} + n^{2}$", "$(k - n)^{2}$"], "Aus $m^{2} + n^{2} = k^{2}$ folgt $m^{2} = k^{2} - n^{2}$."],
+    [2, "Die Katheten sind 12 cm und 16 cm lang. Wie lang ist die Hypotenuse?", ["20 cm", "28 cm", "14 cm", "24 cm"], "$√{144 + 256} = √{400} = 20$. Bei 28 cm wurden nur die Längen addiert."],
+    [2, "Hypotenuse 25 cm, eine Kathete 20 cm. Wie lang ist die andere Kathete?", ["15 cm", "5 cm", "45 cm", "$√{1025} [cm]$"], "$√{625 - 400} = √{225} = 15$. Für eine Kathete wird subtrahiert."],
+    [2, "Die Katheten sind 2 cm und 5 cm lang. Wie lang ist die Hypotenuse?", ["$√{29} [cm]$", "$√{7} [cm]$", "$7 [cm]$", "$√{21} [cm]$"], "$2^{2} + 5^{2} = 4 + 25 = 29$"],
+    [2, "Hypotenuse 7 cm, eine Kathete 5 cm. Wie lang ist die andere Kathete?", ["$√{24} [cm]$", "$√{74} [cm]$", "$2 [cm]$", "$√{2} [cm]$"], "$7^{2} - 5^{2} = 49 - 25 = 24$"],
+    [2, "Die Katheten sind $√{5} [cm]$ und $2 [cm]$ lang. Wie lang ist die Hypotenuse?", ["$3 [cm]$", "$√{7} [cm]$", "$√{29} [cm]$", "$9 [cm]$"], "$(√{5})^{2} + 2^{2} = 5 + 4 = 9$ und $√{9} = 3$"],
+    [2, "Welcher Term gibt die Hypotenuse zu den Katheten $a$ und $b$ an?", ["$√{a^{2} + b^{2}}$", "$a + b$", "$a^{2} + b^{2}$", "$√{a + b}$"], "Erst quadrieren und addieren, dann die Wurzel aus der ganzen Summe ziehen."],
+    [3, "Ein Quadrat hat die Seitenlänge 7 cm. Wie lang ist seine Diagonale?", ["$7√{2} [cm]$", "$14 [cm]$", "$√{14} [cm]$", "$3,5√{2} [cm]$"], "$√{49 + 49} = √{49·2} = 7√{2}$"],
+    [3, "Ein Rechteck hat eine 26 cm lange Diagonale und eine 24 cm lange Seite. Wie lang ist die andere Seite?", ["10 cm", "2 cm", "50 cm", "12 cm"], "Die Diagonale ist die Hypotenuse: $√{676 - 576} = √{100} = 10$"],
+    [3, "Ein Kästchen ist 1 cm breit. Wie lang ist die Strecke?", ["$√{20} [cm]$", "$6 [cm]$", "$√{12} [cm]$", "$4 [cm]$"], "4 Kästchen nach rechts und 2 nach oben: $√{4^{2} + 2^{2}} = √{20}$", ma9pGitter(10, 4, [3, 1, 7, 3])],
+    [3, "Ein gleichschenkliges Dreieck hat die Basis 12 cm und 10 cm lange Schenkel. Was gilt für die Höhe $h$ auf die Basis (in cm)?", ["$h^{2} = 10^{2} - 6^{2}$", "$h^{2} = 12^{2} - 10^{2}$", "$h^{2} = 10^{2} + 6^{2}$", "$h^{2} = 12^{2} + 10^{2}$"], "Die Höhe halbiert die Basis. Der Schenkel ist die Hypotenuse, also $h = 8$."],
+    [3, "Die Diagonalen einer Raute sind 16 cm und 30 cm lang. Wie lang ist eine Seite?", ["17 cm", "34 cm", "23 cm", "46 cm"], "Die Diagonalen halbieren sich und sind senkrecht: $√{8^{2} + 15^{2}} = 17$. Bei 34 cm fehlt das Halbieren."],
+    [3, "Ein gleichseitiges Dreieck hat 6 cm lange Seiten. Wie lang ist die Höhe?", ["$√{27} [cm]$", "$√{45} [cm]$", "$√{72} [cm]$", "$3 [cm]$"], "Seite 6 ist die Hypotenuse, die halbe Grundseite 3 eine Kathete: $√{36 - 9} = √{27} = 3√{3}$"],
+    [4, "Eine 6,5 m lange Leiter lehnt an einer senkrechten Wand. Ihr Fuß ist 2,5 m von der Wand entfernt. Wie hoch reicht sie?", ["6 m", "4 m", "5,5 m", "9 m"], "$6,5^{2} - 2,5^{2} = 42,25 - 6,25 = 36$ und $√{36} = 6$"],
+    [4, "Welche Strecke ist eine Raumdiagonale?", ["$!{AG}$", "$!{AC}$", "$!{BE}$", "$!{CF}$"], "$!{AG}$ läuft mitten durch den Würfel. Die anderen drei liegen jeweils auf einer Seitenfläche.", ma9pQuader({b:10.4, h:4.5, s:42, x:3.1, y:0.6, br:2.6, ho:2.6, p:1.3, q:0.8, t:[[2.8, 0.3, "A"], [5.8, 0.2, "B"], [7.35, 1.3, "C"], [4.1, 1.65, "D"], [2.75, 3.2, "E"], [6, 2.85, "F"], [7.35, 4.1, "G"], [4.1, 4.2, "H"]]})],
+    [4, "Ein Quader hat die Kanten 1 cm, 4 cm und 8 cm. Wie lang ist die Raumdiagonale?", ["9 cm", "13 cm", "$√{65} [cm]$", "$√{17} [cm]$"], "$√{1 + 16 + 64} = √{81} = 9$. $√{65}$ und $√{17}$ sind nur Flächendiagonalen."],
+    [4, "Ein Würfel hat die Kantenlänge $a$. Wie lang ist die Raumdiagonale?", ["$a√{3}$", "$a√{2}$", "$3a$", "$2a$"], "$√{a^{2} + a^{2} + a^{2}} = √{3a^{2}} = a√{3}$"],
+    [4, "Eine Türöffnung ist 2 m hoch und 1 m breit. Welche dünne Platte passt schräg gerade noch hindurch (kürzere Seite angegeben)?", ["2,2 m", "2,3 m", "2,5 m", "3 m"], "Diagonale: $√{4 + 1} = √{5}$. $2,2^{2} = 4,84$ passt, $2,3^{2} = 5,29$ ist zu groß."],
+    [5, "Welches Dreieck ist rechtwinklig?", ["7 cm, 24 cm, 25 cm", "4 cm, 5 cm, 6 cm", "6 cm, 7 cm, 8 cm", "5 cm, 10 cm, 12 cm"], "$49 + 576 = 625 = 25^{2}$. Zum Vergleich: $16 + 25 = 41$, aber $6^{2} = 36$."],
+    [5, "Dreieck $ABC$ mit $a = 15 [cm]$, $b = 17 [cm]$, $c = 8 [cm]$. Wo liegt ein rechter Winkel?", ["bei $B$", "bei $A$", "bei $C$", "nirgends"], "$15^{2} + 8^{2} = 289 = 17^{2}$. Der rechte Winkel liegt gegenüber der längsten Seite $b$."],
+    [5, "Was gilt für drei Strecken mit 3 cm, 4 cm und 7 cm?", ["Sie bilden kein Dreieck.", "Sie bilden ein rechtwinkliges Dreieck.", "Sie bilden ein stumpfwinkliges Dreieck.", "Sie bilden ein spitzwinkliges Dreieck."], "$3 + 4 = 7$: Die beiden kurzen Strecken liegen flach auf der langen. Pythagoras verlangt $3^{2} + 4^{2}$, das ist $5^{2}$."],
+    [5, "Dreieck $PQR$: Aus einem rechten Winkel bei $R$ folgt $p^{2} + q^{2} = r^{2}$. Wie heißt die Umkehrung?", ["Aus $p^{2} + q^{2} = r^{2}$ folgt: rechter Winkel bei $R$.", "Aus einem rechten Winkel bei $R$ folgt $r^{2} = p^{2} + q^{2}$.", "Aus $p^{2} + q^{2} ≠ r^{2}$ folgt: kein rechter Winkel bei $R$.", "Aus $p + q = r$ folgt: rechter Winkel bei $R$."], "Bei der Umkehrung tauschen Bedingung und Folgerung die Plätze."],
+    [5, "Wie groß sind die Dreiecke zusammen?", ["$2ab$", "$4ab$", "$ab$", "$a^{2} + b^{2}$"], "Vier Dreiecke mit den Katheten $a$ und $b$: $4·~{1|2}·a·b = 2ab$", ma9pBeweis(4.1)],
+    [5, "Lina misst 20 rechtwinklige Dreiecke aus. Immer passt $a^{2} + b^{2} = c^{2}$. Was hat sie gezeigt?", ["Der Satz passt zu ihren Beispielen.", "Der Satz ist damit bewiesen.", "Die Umkehrung ist damit bewiesen.", "Der Satz gilt nur für diese 20 Dreiecke."], "Beispiele sind kein Beweis. Er muss für alle rechtwinkligen Dreiecke gelten."],
+    [5, "Ein Dreieck hat die Seiten 5 cm, 12 cm und 13 cm. Wann bleibt es rechtwinklig?", ["Alle Seiten werden verdoppelt.", "Alle Seiten werden 1 cm länger.", "Nur die Katheten werden verdoppelt.", "Nur die Hypotenuse wird 1 cm länger."], "$10^{2} + 24^{2} = 676 = 26^{2}$. Bei plus 1 cm: $6^{2} + 13^{2} = 205$, aber $14^{2} = 196$."]
+  ])
+});
+/* ENDE PAKET ma9_pythagoras */
 
 /* == ENDE QUIZ-PAKETE == */
 
