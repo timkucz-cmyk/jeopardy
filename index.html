@@ -51758,6 +51758,118 @@ klPaket({ k:"ph10energie", fach:"Physik", stufe:"10", titel:"Energie, Arbeit, Le
 });
 /* ENDE PAKET ph10_energie_klein */
 
+/* PAKET SPIELE ph10_versorgung_klein */
+/* Energiefluss fuer kleine Karten: grosse Schrift */
+function ph10VkFluss(zu, nutz){
+  var n = 100*nutz/zu;
+  return ph10VeSvg(300, 205, ph10VeLin("M8 25H190L206 " + (25 + n/2) + "L190 " + (25 + n) + "H165V160L" + (165 - (100 - n)/2) + " 178L" + (65 + n) + " 160V125H8Z", "--fg-1", 2.5, "--mathe-soft") +
+    ph10VeTxt(62, 82, zu + " MW") + ph10VeTxt(253, 32 + n/2, nutz + " MW") + ph10VeTxt(226, 158, "Abwärme")).replace("font-size:19px", "font-size:22px");
+}
+klPaket({ k:"ph10versorgung", fach:"Physik", stufe:"10", titel:"Kernenergie und Energieversorgung",
+  memory:{ unter:"Kernspaltung, Strahlenschutz, Kraftwerke und Speicher", a:[
+    ["begriff", "Begriff # Ketten&shy;reaktion", "Bedeutung # Freie Neutronen lösen immer weitere Spaltungen aus.", "Im Reaktor hält man sie so, dass im Mittel ein Neutron je Spaltung eine neue auslöst."],
+    ["begriff", "Begriff # Moderator", "Bedeutung # Stoff, der schnelle Neutronen abbremst", "Langsame Neutronen spalten Uran-235 viel eher."],
+    ["begriff", "Begriff # Steuerstab", "Bedeutung # Bauteil, das Neutronen einfängt", "Je tiefer er im Reaktor steckt, desto kleiner ist die Leistung."],
+    ["begriff", "Begriff # Kern&shy;fusion", "Bedeutung # Leichte Kerne ver&shy;schmelzen zu einem schwereren.", "So wird in der Sonne aus Wasserstoff Helium."],
+    ["begriff", "Begriff # Kraft-Wärme-Kopplung", "Bedeutung # Ein Kraftwerk liefert Strom und Fernwärme.", "So wird viel mehr vom Brennstoff genutzt."],
+    ["darst", "Spaltung # U-235 + 1 Neutron → Ba-144 + Kr-89 + ?", "Fehlender Teil # 3 Neutronen", "235 + 1 − 144 − 89 = 3"],
+    ["darst", "Energiekette # chemisch → thermisch → kinetisch → elektrisch", "Anlage # Kohle&shy;kraftwerk", "Verbrennen, Dampf, Turbine, Generator"],
+    ["darst", "Energiekette # potenziell → kinetisch → elektrisch", "Anlage # Pumpspeicher&shy;werk, das ins Netz liefert", "Wasser strömt aus dem Oberbecken durch die Turbine."],
+    ["darst", "Energiefluss # 400 MW zugeführt, 160 MW elektrisch", "Wirkungsgrad # 40 %", "160 : 400 = 0,4", ph10VkFluss(400, 160)],
+    ["darst", "Energiefluss # 400 MW zugeführt, 240 MW elektrisch", "Wirkungsgrad # 60 %", "240 : 400 = 0,6", ph10VkFluss(400, 240)],
+    ["erkl", "Frage # Warum ist ein Alphastrahler vor allem im Körper gefährlich?", "Antwort # Dort schützt keine Haut die lebenden Zellen.", "Von außen kommt Alphastrahlung kaum durch die oberste Hautschicht."],
+    ["erkl", "Frage # Warum geht das Personal beim Röntgen aus dem Raum?", "Antwort # Abstand und Wand verringern die Dosis.", "Es ist jeden Tag bei vielen Aufnahmen dabei."],
+    ["erkl", "Frage # Warum taugt frischer Reaktorbrennstoff nicht für eine Bombe?", "Antwort # Sein Anteil an Uran-235 ist zu klein.", "Üblich sind 3 bis 5 %, in Kernwaffen rund 90 %."],
+    ["erkl", "Frage # Warum braucht ein Netz mit viel Solarstrom Speicher?", "Antwort # Erzeugung und Bedarf fallen oft nicht zusammen.", "Mittags ist oft zu viel da, abends zu wenig."],
+    ["erkl", "Frage # Warum muss ein Endlager so lange dicht bleiben?", "Antwort # Manche Abfälle haben sehr große Halbwerts&shy;zeiten.", "Plutonium-239 hat rund 24\u202f000 Jahre Halbwertszeit."],
+    ["verf", "Aufgabe # Ein Kraftwerk liefert 6 h lang 300 MW. Energie?", "Ergebnis # 1\u202f800 MWh", "$E = P·t$, also 300 · 6"],
+    ["verf", "Aufgabe # 900 MW zugeführt, Wirkungsgrad 30 %. Elektrische Leistung?", "Ergebnis # 270 MW", "0,3 · 900 = 270"],
+    ["verf", "Aufgabe # Welcher Anteil ist nach vier Halbwerts&shy;zeiten übrig?", "Ergebnis # ein Sechzehntel", "Viermal halbieren: 1/2, 1/4, 1/8, 1/16"],
+    ["verf", "Aufgabe # Doppelter Abstand zu einer kleinen Quelle. Dosis je Stunde?", "Ergebnis # ein Viertel", "Die Strahlung verteilt sich auf die vierfache Fläche."],
+    ["verf", "Aufgabe # Ein Speicher nimmt 150 MWh auf und gibt 120 MWh ab. Wirkungs&shy;grad?", "Ergebnis # 80 %", "120 : 150 = 0,8"],
+    ["fehler", "Falsche Aussage # Die Wolke über dem Kühlturm ist radioaktiver Rauch.", "Fehler # Konden&shy;siertes Kühl&shy;wasser nicht erkannt", "Das Kühlwasser hat einen eigenen Kreislauf und kommt nicht in den Reaktor."],
+    ["fehler", "Falsche Aussage # Bestrahlte Gewürze strahlen danach selbst.", "Fehler # Bestrahlt mit radioaktiv verwechselt", "Die Strahlung bleibt nicht in den Gewürzen."],
+    ["fehler", "Falsche Aussage # Wasserstoff ist eine Energie&shy;quelle wie der Wind.", "Fehler # Speicher für eine Quelle gehalten", "Man muss ihn erst mit Energie herstellen."],
+    ["fehler", "Falsche Aussage # 55 % erneuerbar beim Strom heißt: 55 % unserer ganzen Energie sind erneuerbar.", "Fehler # Wärme und Verkehr vergessen", "Dort ist der Anteil viel kleiner. Insgesamt waren es 2025 rund 24 %."]
+  ] },
+  speed:{ unter:"Kernspaltung, Strahlenschutz, Kraftwerke, erneuerbare Energien und Speicher", a:[
+    ["Kernspaltung und Reaktor",
+      [1, "Welchen Kern spalten langsame Neutronen", "im Reaktor?", ["Uran-235", "Uran-238", "Helium-4", "Barium-141"], "Es macht nur 3 bis 5 % des Brennstoffs aus.", ["Langsame Neutronen spalten es kaum.", "", "Barium entsteht erst bei der Spaltung."]],
+      [1, "Neutronen, die je Spaltung frei werden:", "", ["2 bis 3", "keine", "10 bis 20", "über 100"], "Nur so ist eine Kettenreaktion möglich.", ["Dann gäbe es keine Kettenreaktion.", "", ""]],
+      [1, "Steuerstäbe weiter hinein:", "Die Leistung …", ["sinkt", "steigt", "bleibt gleich", "verdoppelt sich"], "Die Stäbe fangen Neutronen ein.", ["Es gibt weniger Spaltungen, nicht mehr.", "Es gibt danach weniger Spaltungen.", ""]],
+      [1, "Was macht der Moderator", "mit Neutronen?", ["abbremsen", "einfangen", "spalten", "erzeugen"], "Langsame Neutronen spalten Uran-235 leichter.", ["Das ist die Aufgabe der Steuerstäbe.", "Gespalten werden Urankerne.", "Neutronen entstehen bei der Spaltung."]],
+      [1, "Woher kommt die Energie der Sonne?", "", ["Kernfusion", "Kernspaltung", "Verbrennung", "Erdwärme"], "Wasserstoffkerne verschmelzen zu Helium.", ["In der Sonne verschmelzen Kerne.", "Das wäre eine chemische Reaktion.", ""]],
+      [2, "Uran-235 nimmt ein Neutron auf.", "Massenzahl jetzt?", ["236", "235", "234", "237"], "235 + 1 = 236", ["Auch das Neutron zählt mit.", "Das Neutron kommt dazu.", ""]],
+      [2, "Kern mit Massenzahl 236, Teile mit 95 und 139", "Freie Neutronen?", ["2", "1", "3", "4"], "236 − 95 − 139 = 2"],
+      [2, "Uran: 92 Protonen, ein Bruchstück hat 56.", "Und das andere?", ["36", "46", "56", "148"], "92 − 56 = 36", ["Gleich groß sind die Teile hier nicht.", "Zusammen müssen es 92 sein.", "Subtrahiere, statt zu addieren."]],
+      [2, "Jede Spaltung löst zwei neue aus: 1, 2, 4, …", "Nächste Zahl?", ["8", "6", "7", "16"], "Sie verdoppelt sich jedes Mal.", ["Verdoppeln, nicht 2 addieren", "", "Das ist erst die übernächste Zahl."]],
+      [2, "Gesamtmasse nach der Spaltung:", "", ["etwas kleiner", "etwas größer", "genau gleich", "halb so groß"], "Zum Unterschied gehört die freie Energie.", ["Es wird Energie frei, keine aufgenommen.", "Ein kleiner Teil fehlt: $E = m·c^{2}$", ""]],
+      [2, "Der Reaktor ist gerade abgeschaltet.", "Muss man noch kühlen?", ["ja, noch lange", "nein, er ist kalt", "ja, eine Minute", "nein, nie wieder"], "Die Spaltprodukte zerfallen weiter.", ["Spaltprodukte erzeugen weiter Wärme.", "Auch nach Tagen entsteht noch viel Wärme.", "Spaltprodukte erzeugen weiter Wärme."]],
+      [3, "Wohin strömt der Dampf", "nach der Turbine?", ["zum Kondensator", "zum Generator", "zum Reaktor", "ins Freie"], "Dort wird er wieder zu Wasser.", ["Der Generator braucht nur die Drehung.", "", "Über dem Kühlturm siehst du nur Kühlwasser."]]],
+    ["Strahlung und Schutz",
+      [1, "Einheit für die Strahlendosis", "eines Menschen?", ["Sievert", "Becquerel", "Joule", "Hertz"], "Kurz: Sv", ["Damit zählt man Zerfälle je Sekunde.", "Das ist die Einheit der Energie.", ""]],
+      [1, "Welche Strahlung stoppt schon", "ein Blatt Papier?", ["Alphastrahlung", "Betastrahlung", "Gammastrahlung", "Röntgenstrahlung"], "Sie hat eine sehr kurze Reichweite.", ["Dafür braucht man etwa 5 mm Aluminium.", "Sie wird erst durch dickes Blei stark schwächer.", ""]],
+      [1, "Was verringert deine Dosis?", "", ["mehr Abstand", "mehr Zeit", "weniger Blei", "weniger Abstand"], "Die Strahlung verteilt sich auf mehr Fläche.", ["Längere Zeit heißt größere Dosis.", "Blei schirmt ab.", "Nah an der Quelle ist die Dosis größer."]],
+      [1, "Radioaktives Gas im Keller:", "", ["Radon", "Methan", "Helium", "Stickstoff"], "Es dringt aus dem Boden ein.", ["", "Helium ist nicht radioaktiv.", "Stickstoff ist nicht radioaktiv."]],
+      [2, "Was ist nach zwei Halbwertszeiten", "übrig?", ["ein Viertel", "die Hälfte", "nichts", "ein Achtel"], "Zweimal halbieren", ["Das gilt nach einer Halbwertszeit.", "Es wird immer nur halbiert.", "Das gilt nach drei Halbwertszeiten."]],
+      [2, "Halbwertszeit 30 Jahre.", "Ein Achtel ist übrig nach …", ["90 Jahren", "60 Jahren", "240 Jahren", "30 Jahren"], "Dreimal halbieren: 3 · 30 = 90", ["Dann ist noch ein Viertel übrig.", "Halbiere dreimal, nicht achtmal.", "Dann ist noch die Hälfte übrig."]],
+      [2, "Halbe Zeit neben der Quelle:", "Dosis?", ["halb so groß", "ein Viertel", "gleich groß", "doppelt so groß"], "Die Dosis ist proportional zur Zeit.", ["Das gilt beim doppelten Abstand.", "Kürzere Zeit heißt kleinere Dosis.", "Kürzere Zeit heißt kleinere Dosis."]],
+      [2, "Kleine Quelle, in 1 m: 90 µSv je Stunde", "In 3 m je Stunde?", ["10 µSv", "30 µSv", "270 µSv", "87 µSv"], "Neunfache Fläche: 90 : 9 = 10", ["Teile durch 3 · 3, nicht nur durch 3.", "Weiter weg ist die Dosis kleiner.", ""]],
+      [2, "Umrechnen in µSv:", "2 mSv = ?", ["2\u202f000 µSv", "200 µSv", "20 µSv", "0,002 µSv"], "1 mSv sind 1\u202f000 µSv.", ["", "", "µSv ist kleiner, also wird die Zahl größer."]],
+      [2, "Im Flugzeug ist die Dosis größer als am Boden.", "Grund?", ["weniger Luft oben", "mehr Radon", "heiße Triebwerke", "dünner Boden"], "Kosmische Strahlung wird weniger abgeschirmt.", ["Radon kommt aus dem Erdboden.", "", "Die Strahlung kommt aus dem Weltall."]],
+      [3, "Natürlich: 2 mSv im Jahr, je Flug 0,05 mSv", "Gleich viel bei …", ["40 Flügen", "10 Flügen", "4 Flügen", "100 Flügen"], "40 · 0,05 = 2", ["Das sind erst 0,5 mSv.", "Das sind erst 0,2 mSv.", "Das sind schon 5 mSv."]]],
+    ["Kraftwerke und Wirkungsgrad",
+      [1, "Welches Kraftwerk verbrennt", "keinen Brennstoff?", ["Kernkraftwerk", "Kohlekraftwerk", "Gaskraftwerk", "Holzkraftwerk"], "Dort werden Kerne gespalten."],
+      [1, "Was treibt im Kohlekraftwerk", "die Turbine an?", ["Dampf", "Rauch", "Kühlwasser", "Kohlenstaub"], "Heißer Dampf unter hohem Druck", ["Er geht durch den Schornstein.", "Es nimmt nur die Abwärme auf.", "Er wird im Kessel verbrannt."]],
+      [1, "Wo entsteht im Kraftwerk", "die elektrische Energie?", ["im Generator", "im Kessel", "im Kondensator", "im Kühlturm"], "Die Turbine dreht ihn.", ["Dort entsteht der Dampf.", "Dort wird Dampf wieder zu Wasser.", "Dort wird Abwärme abgegeben."]],
+      [1, "500 MW zugeführt, 200 MW elektrisch", "Wirkungsgrad?", ["40 %", "60 %", "20 %", "250 %"], "200 : 500 = 0,4", ["Das ist der Anteil der Abwärme.", "", "Teile den nutzbaren Teil durch das Ganze."]],
+      [1, "Welche Einheit gehört zur Leistung?", "", ["MW", "MWh", "kWh", "MJ"], "Leistung ist Energie pro Zeit.", ["Das ist eine Einheit der Energie.", "Das ist eine Einheit der Energie.", "Das ist eine Einheit der Energie."]],
+      [2, "200 MW, 5 h lang", "Energie?", ["1\u202f000 MWh", "40 MWh", "205 MWh", "1\u202f000 MW"], "200 · 5 = 1\u202f000", ["Multipliziere, statt zu teilen.", "Multipliziere, statt zu addieren.", "MW ist eine Einheit der Leistung."]],
+      [2, "Wirkungsgrad 35 %", "Nicht genutzter Anteil?", ["65 %", "35 %", "135 %", "75 %"], "100 − 35 = 65", ["Das ist der genutzte Teil.", "Mehr als 100 % sind nicht möglich.", ""]],
+      [2, "800 MW zugeführt, Wirkungsgrad 50 %", "Elektrische Leistung?", ["400 MW", "750 MW", "1\u202f600 MW", "50 MW"], "Die Hälfte von 800", ["50 % heißt die Hälfte, nicht minus 50.", "Mehr als zugeführt geht nicht.", "50 ist der Prozentsatz."]],
+      [2, "Ein Heizkraftwerk nutzt zusätzlich …", "", ["die Abwärme", "den Atommüll", "das Tageslicht", "den Wind"], "Damit heizt man Gebäude in der Nähe."],
+      [2, "300 MWh Strom, Wirkungsgrad 30 %", "Brennstoffenergie?", ["1\u202f000 MWh", "90 MWh", "330 MWh", "390 MWh"], "300 : 0,3 = 1\u202f000", ["Hinein muss mehr Energie als heraus.", "Teile durch 0,3, statt zu addieren.", "Teile durch 0,3, statt 30 % zu addieren."]],
+      [2, "Am meisten CO₂ je kWh Wärme?", "", ["Braunkohle", "Steinkohle", "Heizöl", "Erdgas"], "Rund 0,4 kg CO₂ je kWh Wärme", ["Der Wert liegt etwas niedriger.", "", "Es hat unter diesen den kleinsten Wert."]],
+      [3, "300 MW elektrisch, 600 MW Abwärme", "Wirkungsgrad?", ["rund 33 %", "50 %", "rund 67 %", "30 %"], "300 von insgesamt 900 MW", ["Teile durch die ganze zugeführte Leistung.", "Das ist der Anteil der Abwärme.", ""]]],
+    ["Erneuerbare und Speicher",
+      [1, "Welche Quelle ist erneuerbar?", "", ["Wind", "Erdgas", "Uran", "Steinkohle"], "Er entsteht durch die Sonne immer neu.", ["Erdgas ist ein fossiler Brennstoff.", "Uran wird abgebaut und wächst nicht nach.", "Steinkohle ist ein fossiler Brennstoff."]],
+      [1, "Energie im Oberbecken", "eines Pumpspeichers?", ["potenziell", "chemisch", "elektrisch", "thermisch"], "Das Wasser liegt hoch.", ["So ist es im Akku.", "Elektrisch wird sie erst im Generator.", ""]],
+      [1, "Energie in einem geladenen Akku?", "", ["chemisch", "potenziell", "kinetisch", "thermisch"], "Beim Entladen wird sie elektrisch.", ["So ist es im Oberbecken eines Pumpspeichers.", "", "So ist es in einem Warmwasserspeicher."]],
+      [1, "Elektrolyse: Wasser wird zu …", "", ["H₂ und O₂", "H₂ und CO₂", "N₂ und O₂", "CO₂ und O₂"], "Wasserstoff und Sauerstoff", ["In Wasser ist kein Kohlenstoff.", "In Wasser ist kein Stickstoff.", "In Wasser ist kein Kohlenstoff."]],
+      [1, "Was liefert eine Solaranlage", "um Mitternacht?", ["nichts", "die Hälfte", "gleich viel", "das Doppelte"], "Ohne Licht keine elektrische Energie"],
+      [2, "600 W Licht auf dem Modul, davon 20 % nutzbar", "Elektrisch?", ["120 W", "580 W", "480 W", "30 W"], "Ein Fünftel von 600", ["20 % heißt ein Fünftel, nicht minus 20.", "Das ist der Teil, der nicht genutzt wird.", "20 % heißt durch 5, nicht durch 20."]],
+      [2, "Akku mit 90 %, 50 kWh hinein", "Heraus?", ["45 kWh", "5 kWh", "40 kWh", "55 kWh"], "0,9 · 50 = 45", ["Das ist der Verlust.", "Es fehlen 10 % von 50, nicht 10 kWh.", "Mehr als hinein kommt nie heraus."]],
+      [2, "Windrad: 6 h lang 3 MW", "Energie?", ["18 MWh", "2 MWh", "9 MWh", "0,5 MWh"], "3 · 6 = 18", ["Multipliziere, statt zu teilen.", "Multipliziere, statt zu addieren.", "Multipliziere, statt zu teilen."]],
+      [2, "Abgas einer Brennstoffzelle", "mit Wasserstoff?", ["Wasser", "CO₂", "Methan", "Ruß"], "Wasserstoff reagiert mit Sauerstoff.", ["Wasserstoff enthält keinen Kohlenstoff.", "", "Wasserstoff enthält keinen Kohlenstoff."]],
+      [2, "Elektrolyse 70 %, Brennstoffzelle 50 %", "Zusammen?", ["35 %", "120 %", "60 %", "20 %"], "0,7 · 0,5 = 0,35", ["Multipliziere, statt zu addieren.", "Multipliziere, statt zu mitteln.", "Multipliziere, statt abzuziehen."]],
+      [2, "Mittags zu viel Solarstrom, abends zu wenig.", "Was hilft?", ["ein Speicher", "mehr Solarmodule", "ein Kühlturm", "ein Moderator"], "Er verschiebt Energie in den Abend.", ["Sie liefern im Dunkeln auch nichts.", "", ""]],
+      [3, "Windstille Nacht. Was liefert trotzdem?", "", ["Erdwärme", "Windrad", "Solarmodul", "Solarkocher"], "Unter der Erde ist es immer warm.", ["Bei Windstille dreht es sich nicht.", "Nachts fehlt das Licht.", "Nachts fehlt das Licht."]]]
+  ] },
+  kreuz:{ unter:"Fachwörter vom Atomkern bis zum Speicher", a:[
+    "Neutron # Ungeladenes Teilchen, das beim Auftreffen einen Urankern spalten kann",
+    "Uran # Metall mit 92 Protonen im Kern, Brennstoff in Kernkraftwerken",
+    "Moderator # Im Fernsehen führt er durch die Sendung, im Kernkraftwerk ist er oft Wasser.",
+    "Kettenreaktion # Sie läuft weiter, wenn jede Spaltung im Mittel mindestens eine neue auslöst.",
+    "Kondensator # Hier wird der Dampf im Kraftwerk wieder zu flüssigem Wasser.",
+    "Generator # Er wird gedreht und liefert elektrische Energie, ähnlich wie ein Fahrraddynamo.",
+    "Turbine # Strömender Dampf versetzt ihre Schaufeln in Drehung.",
+    "Reaktor # Darin stehen die Brennstäbe, darin werden Kerne gespalten.",
+    "Kühlturm # Hohes Bauwerk am Kraftwerk, über dem oft weiße Wolken stehen",
+    "Endlager # Dort soll hochradioaktiver Abfall eine Million Jahre sicher liegen.",
+    "Halbwertszeit # Bei Cäsium-137 beträgt sie rund 30 Jahre.",
+    "Radon # Radioaktives Gas, gegen das im Keller regelmäßiges Lüften hilft",
+    "Sievert # Diese Einheit beschreibt, wie stark Strahlung auf Menschen wirkt.",
+    "Blei # Schweres Metall, das oft in Schürzen beim Röntgen steckt",
+    "Abwärme # Heizkraftwerke nutzen sie, andere Kraftwerke geben sie an Fluss oder Luft ab.",
+    "Erdgas # Fossiler Brennstoff, der fast nur aus Methan besteht",
+    "Wasserstoff # In der Sonne verschmelzen seine Kerne zu Helium.",
+    "Elektrolyse # So zerlegt man Wasser mit Strom in zwei Gase.",
+    "Akku # Er speichert Solarstrom vom Mittag chemisch für den Abend.",
+    "Erdwärme # Erneuerbare Energie, die Tag und Nacht aus der Tiefe kommt"
+  ] }
+});
+/* ENDE PAKET ph10_versorgung_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
