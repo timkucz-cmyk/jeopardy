@@ -7172,7 +7172,7 @@ var PHYSIK_Q2_QUANTEN = [
    von selbst aufrecht. Eine Formel bricht nicht um, deshalb kurz halten.
    ======================================================================= */
 function jM(s){
-  s = s.replace(/-/g, "−");
+  s = s.replace(/-/g, "−").replace(/''/g, "″").replace(/'/g, "′");
   var wort = /^(sin|cos|tan|log|ln|lim)(?![A-Za-z])/;
   /* ab der oeffnenden Klammer bei i bis zur passenden schliessenden */
   function bis(t, i){
@@ -7212,14 +7212,14 @@ function jM(s){
       if(w && !/[A-Za-z]/.test(t[i - 1] || "")){ o += w[1] + (/[A-Za-z0-9α-ω]/.test(t[i + w[1].length] || "") ? " " : ""); i += w[1].length; continue; }
       if(t[i] === "<") o += "&lt;";
       else if(t[i] === ">") o += "&gt;";
-      else if(/[A-Za-zα-ορ-ω]/.test(t[i])) o += "<i" + (/[′″]/.test(t[i + 1] || "") ? ' class="mm-strich"' : "") + ">" + t[i] + "</i>";
+      else if(/[A-Za-zα-ορ-ω]/.test(t[i])) o += "<i" + (/[′″]/.test(t[i + 1] || "") || (t[i] === "f" && t[i + 1] === "(") ? ' class="mm-strich"' : "") + ">" + t[i] + "</i>" + (/[FTVW]/.test(t[i]) && t[i + 1] === "(" || t[i] === "f" && /[′″]/.test(t[i + 1] || "") ? "\u200a" : "");
       else o += t[i];
       i++;
     }
     return o;
   }
   /* kursiver letzter Buchstabe ragt nach rechts: Haarspatium anfuegen */
-  return '<span class="m agm">' + teil(s).replace(/<\/i>(<\/span>)?$/, "$&\u200a\u200a") + "</span>";
+  return '<span class="m agm">' + teil(s).replace(/<\/i>(<\/(span|sup|sub)>)*$/, "$&\u200a\u200a") + "</span>";
 }
 
 /* Text mit $Formel$ und **Operator** in HTML */
