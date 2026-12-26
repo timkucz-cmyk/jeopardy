@@ -10036,6 +10036,93 @@ KATALOGE.push({ id:"ph10_klima",
 ]});
 /* ENDE PAKET ph10_klima */
 
+/* PAKET JEOPARDY ph10_bewegung */
+/* vier kleine Diagramme A bis D; d in Bildpunkten ab Ursprung (x 0 bis 150, y 0 bis 105 nach oben) */
+function ph10BeVier(yname, b){
+  function pf(d){ return '<path d="' + d + '" style="stroke:var(--fg-3); stroke-width:1.8; fill:none"/>'; }
+  function txt(x, y, t, k){ return '<text x="' + x + '" y="' + y + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:600' + (k ? "; font-style:italic" : "") + '">' + t + '</text>'; }
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 480 350" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' +
+    b.map(function(d, i){
+      return '<g transform="translate(' + (50 + (i % 2)*240) + ' ' + (i > 1 ? 318 : 143) + ')">' +
+        pf("M0 0H172M164 -5L172 0L164 5M0 0V-124M-5 -116L0 -124L5 -116") +
+        '<path transform="scale(1 -1)" d="' + d + '" style="stroke:var(--mathe); stroke-width:3.5; fill:none; stroke-linejoin:round; stroke-linecap:round"/>' +
+        txt(168, 22, "t", 1) + txt(-14, -108, yname, 1) + txt(-34, -60, "ABCD".charAt(i)) + '</g>';
+    }).join("") + '</svg></div>';
+}
+KATALOGE.push({ id:"ph10_bewegung",
+  titel:"Physik — Bewegungen", fach:"Physik", stufe:"10", inhalt:"Bewegungen",
+  unter:"Klasse 10, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Checkliste 10",
+  kategorien:[
+  jK("Weg, Zeit, Tempo", [
+    ["I", "Nenne", "Fachwissen", 1, "Grundgrößen", "**Nenne** Formelzeichen und eine Einheit für Strecke, Zeit und Geschwindigkeit. **Gib an**, was $3 [m/s]$ bedeutet.",
+      ["Strecke $s$ in m, Zeit $t$ in s, Geschwindigkeit $v$ in m/s (oder km/h)", "$3 [m/s]$: In jeder Sekunde werden 3 m zurückgelegt."]],
+    ["I–II", "Prüfe", "Fachwissen", 2, "Einheiten umrechnen", "In einer Tempo-30-Zone misst eine Klasse bei einem Auto $9 [m/s]$.<br><br>**Prüfe**, ob das Auto zu schnell war.",
+      ["$9 [m/s] = 9·3,6 [km/h] = 32,4 [km/h]$", "Es war etwas zu schnell.", "Kontrolle: In einer Stunde sind es $9·3600 [m] = 32 400 [m]$."]],
+    ["II", "Korrigiere", "Erkenntnisgewinnung", 3, "Mittlere Geschwindigkeit", "Elif fährt 12 km zum See mit $24 [km/h]$ und auf demselben Weg gegen den Wind mit $12 [km/h]$ zurück.<br>Sie sagt: „Im Mittel waren das $18 [km/h]$.“<br><br>**Korrigiere** und **erkläre** den Fehler.",
+      ["Hinweg: $12 : 24 = 0,5$, also 0,5 h. Rückweg: 1 h", "$v = ~{s|t} = ~{24 [km]|1,5 [h]} = 16 [km/h]$", "**Fehler:** Elif mittelt die Geschwindigkeiten. Langsam war sie aber doppelt so lange unterwegs wie schnell."]],
+    ["II–III", "Beurteile", "Bewertung", 4, "Abschnittskontrolle", "Kameras messen, wie lange ein Auto für einen 3 km langen Abschnitt braucht: 100 s. Erlaubt sind $100 [km/h]$.<br>Der Fahrer sagt: „An beiden Kameras bin ich genau 100 gefahren.“<br><br>**Beurteile**, ob ihn das entlastet.",
+      ["$v = ~{3000 [m]|100 [s]} = 30 [m/s] = 108 [km/h]$", "Das ist die **mittlere** Geschwindigkeit. Er meint die **momentane** Geschwindigkeit an zwei Stellen.", "Beides kann stimmen. Dann war er dazwischen aber zeitweise schneller als $108 [km/h]$.", "Die Aussage entlastet ihn **nicht**."]],
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Messfehler", "Ein Auto braucht für 50 m gestoppte 5,8 s. Die Stoppuhrzeit kann um 0,3 s falsch sein.<br><br>**Beurteile**, ob es sicher schneller als $30 [km/h]$ war. **Begründe**, warum eine Messstrecke von 10 m schlechter wäre.",
+      ["Bei $30 [km/h]$ braucht man für 50 m: $t = 50·3,6 : 30 [s] = 6,0 [s]$", "Die wahre Zeit liegt zwischen 5,5 s und 6,1 s.", "Auch 6,1 s sind möglich, das wäre langsamer als $30 [km/h]$. Die Messung **reicht nicht** als Nachweis.", "10 m dauern nur etwa 1,2 s. Der Fehler von 0,3 s wäre dann ein Viertel der Messzeit, bei 50 m ist es ein Zwanzigstel."]]
+  ]),
+  jK("t-s-Diagramme", [
+    ["I", "Gib an", "Kommunikation", 1, "Graphen deuten", "**Gib an**, was ein Körper macht, wenn sein Graph im t-s-Diagramm<br>a) waagerecht verläuft,<br>b) eine steigende Gerade ist,<br>c) eine fallende Gerade ist.",
+      ["a) Er steht.", "b) Er entfernt sich mit konstanter Geschwindigkeit vom Bezugspunkt.", "c) Er kommt mit konstanter Geschwindigkeit auf den Bezugspunkt zu."]],
+    ["I–II", "Bestimme", "Kommunikation", 2, "Steigung ablesen", "Das Diagramm zeigt die Bewegung eines Spielzeugautos.<br><br>**Bestimme** den Startort und die Geschwindigkeit.",
+      ["Startort: 4 m vom Bezugspunkt entfernt", "Steigungsdreieck: in 8 s kommen 16 m dazu", "$v = ~{20 [m] - 4 [m]|8 [s]} = 2 [m/s]$", "Falsch wäre 20 m : 8 s, denn der Graph beginnt nicht bei 0 m."],
+      kDia({xmax:10, ymax:24, gx:1, gy:4, lx:2, xname:"t in s", yname:"s in m", linien:[{p:[[0, 4], [8, 20]]}]})],
+    ["II", "Beschreibe", "Kommunikation", 3, "Zusammengesetzte Bewegung", "Das Diagramm zeigt, wie weit eine Schwimmerin vom Startblock entfernt ist.<br><br>**Beschreibe** ihre Bewegung mit den Geschwindigkeiten und **berechne** die mittlere Geschwindigkeit für die gesamten 100 m.",
+      ["0 bis 50 s: Sie schwimmt 50 m hin, $v = 1 [m/s]$.", "50 bis 60 s: Sie macht Pause am Beckenrand.", "60 bis 100 s: Sie schwimmt 50 m zurück, in 40 s, also mit $1,25 [m/s]$.", "Gesamt: 100 m in 100 s, die Pause zählt mit. Im Mittel $1 [m/s]$."],
+      kDia({xmax:120, ymax:60, gx:10, gy:10, lx:20, xname:"t in s", yname:"s in m", linien:[{p:[[0, 0], [50, 50], [60, 50], [100, 0]]}]})],
+    ["II–III", "Korrigiere", "Erkenntnisgewinnung", 4, "Fehler im Diagramm", "Eine Straßenbahn fährt 30 s lang mit $10 [m/s]$, hält 20 s und fährt 20 s lang mit $5 [m/s]$ weiter. Levi zeichnet den Graphen im Bild.<br><br>**Erkläre** seinen Fehler und **skizziere** den richtigen Graphen.",
+      ["Während des Halts bleibt der **Ort** gleich, die Bahn steht bei 300 m. Null ist nur die Geschwindigkeit.", "Der senkrechte Strich hieße: In 0 s ist die Bahn 300 m zurückgesprungen.", "Richtig: gerade von (0|0) bis (30|300), waagerecht bis (50|300), dann flacher bis (70|400), denn $5·20 = 100$."],
+      kDia({xmax:80, ymax:500, gx:10, gy:100, xname:"t in s", yname:"s in m", linien:[{p:[[0, 0], [30, 300], [30, 0], [50, 0], [70, 100]]}]})],
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Mögliche Bewegungen", "**Beurteile** für jeden Graphen, ob sich ein Mensch auf einer Straße so bewegen kann. **Beschreibe** die möglichen Bewegungen.",
+      ["**A möglich:** Er kommt auf den Bezugspunkt zu und wird dabei immer langsamer.", "**B unmöglich:** Zur selben Zeit wäre er an zwei Orten.", "**C unmöglich:** Er würde den Ort wechseln, ohne dass Zeit vergeht.", "**D fast möglich:** Er läuft gleichmäßig weg und sofort zurück. In Wirklichkeit dauert das Umkehren kurz, die Spitze ist rund."],
+      ph10BeVier("s", ["M0 100C30 35 80 12 150 8", "M75 95A40 40 0 1 0 74.9 95Z", "M0 25H75V85H150", "M0 0L75 95L150 0"])]
+  ]),
+  jK("Gesetz und Treffpunkt", [
+    ["I", "Bestimme", "Fachwissen", 1, "Bewegungsgesetz lesen", "Ein Skateboard bewegt sich nach dem Gesetz<br>$s = 3 [m/s]·t + 12 [m]$.<br><br>**Bestimme** Startort, Geschwindigkeit und den Ort nach 5 s.",
+      ["Startort 12 m, Geschwindigkeit $3 [m/s]$", "$s = 3·5 [m] + 12 [m] = 27 [m]$"]],
+    ["I–II", "Bestimme", "Fachwissen", 2, "Gesetz aufstellen", "Ein Roller fährt gleichförmig auf eine Ampel zu. Sein Abstand zur Ampel:<br>nach 0 s: 50 m, nach 2 s: 42 m, nach 4 s: 34 m.<br><br>**Bestimme** das Bewegungsgesetz und die Zeit, nach der er die Ampel erreicht.",
+      ["In 2 s nimmt der Abstand um 8 m ab: $v = -4 [m/s]$", "$s = -4 [m/s]·t + 50 [m]$", "Ampel bei $s = 0$: $t = 50 : 4 [s] = 12,5 [s]$"]],
+    ["II", "Berechne", "Fachwissen", 3, "Einholen", "Tarik joggt mit $4 [m/s]$. Ida läuft 30 m hinter ihm in dieselbe Richtung mit $5,5 [m/s]$.<br><br>**Stelle** beide Bewegungsgesetze **auf** und **berechne**, wann und wo Ida ihn einholt.",
+      ["Bezugspunkt ist Idas Startort.", "Ida: $s = 5,5·t$ und Tarik: $s = 4·t + 30$ (in m und s)", "Gleichsetzen: $5,5·t = 4·t + 30$, also $1,5·t = 30$ und $t = 20 [s]$", "Ort: $5,5·20 [m] = 110 [m]$. Probe: $4·20 + 30 = 110$"]],
+    ["II–III", "Berechne", "Fachwissen", 4, "Entgegenkommen", "Zwei Bahnhöfe A und B sind 90 km voneinander entfernt. Um 10:00 Uhr fährt ein Güterzug mit $60 [km/h]$ in A los, um 10:30 Uhr ein Schnellzug mit $120 [km/h]$ in B, ihm entgegen.<br><br>**Berechne**, wann und wo sie sich begegnen.",
+      ["Um 10:30 Uhr ist der Güterzug schon 30 km gefahren. Es bleiben 60 km.", "Beide zusammen verkürzen den Abstand um 180 km je Stunde.", "$t = 60 : 180 [h] = ~{1|3} [h]$, also 20 min: **10:50 Uhr**", "Ort: 30 km + 20 km = **50 km von A** entfernt. Probe von B aus: 40 km"]],
+    ["III", "Beurteile", "Bewertung", 5, "Überholen", "Ein Auto ($25 [m/s]$) will ein Gespann ($20 [m/s]$) überholen. Dazu muss es 100 m mehr zurücklegen als das Gespann. Gegenverkehr käme mit $25 [m/s]$.<br><br>**Beurteile**, ob 600 m freie Sicht reichen.",
+      ["Das Auto gewinnt in jeder Sekunde 5 m. Das Überholen dauert $100 : 5 [s] = 20 [s]$.", "Es fährt dabei $25·20 [m] = 500 [m]$.", "Der Gegenverkehr kommt in derselben Zeit **auch 500 m** näher.", "Nötig sind also mindestens 1000 m. 600 m reichen **nicht**, das Überholen wäre lebensgefährlich."]]
+  ]),
+  jK("Beschleunigen und t-v", [
+    ["I", "Entscheide", "Fachwissen", 1, "Bewegungsarten", "**Entscheide**, ob die Bewegung gleichförmig ist, ob der Körper schneller oder ob er langsamer wird.<br>a) Du stehst auf einer laufenden Rolltreppe.<br>b) Ein Stein fällt von einer Brücke.<br>c) Eine S-Bahn fährt in den Halt ein.",
+      ["a) gleichförmig: Tempo und Richtung bleiben gleich", "b) wird schneller (beschleunigt)", "c) wird langsamer (gebremst, negative Beschleunigung)"]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Beschleunigung", "Eine S-Bahn beschleunigt gleichmäßig in 20 s aus dem Stand auf $72 [km/h]$.<br><br>**Berechne** die Beschleunigung in m/s² und **erkläre**, was der Wert bedeutet.",
+      ["$72 [km/h] = 20 [m/s]$", "$a = ~{Δv|Δt} = ~{20 [m/s]|20 [s]} = 1 [m/s²]$", "Bedeutung: In jeder Sekunde wird die Bahn um $1 [m/s]$ schneller."]],
+    ["II", "Bestimme", "Kommunikation", 3, "t-v-Diagramm auswerten", "Das Diagramm zeigt die Fahrt eines Aufzugs nach oben.<br><br>**Bestimme** die Beschleunigung beim Anfahren und beim Bremsen und den Weg für die ganze Fahrt.",
+      ["Anfahren: $a = ~{2 [m/s]|2 [s]} = 1 [m/s²]$", "Bremsen von 8 s bis 12 s: $a = ~{-2 [m/s]|4 [s]} = -0,5 [m/s²]$", "Der Weg ist die Fläche unter dem Graphen:", "$~{1|2}·2·2 + 6·2 + ~{1|2}·4·2 = 2 + 12 + 4 = 18$, also 18 m"],
+      kDia({xmax:14, ymax:3, gx:1, gy:0.5, lx:2, xname:"t in s", yname:"v in m/s", linien:[{p:[[0, 0], [2, 2], [8, 2], [12, 0]]}]})],
+    ["II–III", "Beurteile", "Erkenntnisgewinnung", 4, "Schnittpunkt im t-v-Diagramm", "Rad A und Rad B sind bei $t = 0$ nebeneinander. Kim sagt: „Nach 4 s holt B das Rad A ein.“<br><br>**Beurteile** die Aussage und **bestimme**, wann B wirklich neben A ist.",
+      ["Nach 4 s sind beide **gleich schnell**, nicht am gleichen Ort. Kim liest es wie ein t-s-Diagramm.", "Wege bis 4 s (Flächen): A $4·4 [m] = 16 [m]$, B $~{1|2}·4·4 [m] = 8 [m]$", "Gleicher Weg heißt gleiche Fläche:", "Nach **8 s** hat A $4·8 [m] = 32 [m]$ und B $~{1|2}·8·8 [m] = 32 [m]$."],
+      kDia({xmax:10, ymax:10, gx:1, gy:2, xname:"t in s", yname:"v in m/s", linien:[{p:[[0, 4], [9, 4]], name:"A", at:[9.2, 3.7]}, {p:[[0, 0], [9, 9]], name:"B", at:[9.2, 8.8], farbe:"--mathe"}]})],
+    ["III", "Beurteile", "Bewertung", 5, "Anhalteweg", "Mia fährt mit dem Rad $5 [m/s]$. 12 m vor ihr geht eine Autotür auf. Nach der Reaktionszeit bremst sie in 2 s gleichmäßig bis zum Stand.<br><br>**Skizziere** den t-v-Graphen und **beurteile**: „Mit Handy reagiere ich in 2 s statt 1 s, das macht nichts aus.“",
+      ["Graph: waagerecht bei $5 [m/s]$, dann in 2 s gerade auf null. Mit Handy ist das waagerechte Stück 2 s lang statt 1 s.", "Bremsweg (Dreieck): $~{1|2}·2·5 [m] = 5 [m]$", "Ohne Handy: $5 [m] + 5 [m] = 10 [m]$, sie hält vor der Tür.", "Mit Handy: $10 [m] + 5 [m] = 15 [m]$, sie prallt gegen die Tür. Die Aussage ist **falsch**."]]
+  ]),
+  jK("Kraft und Bewegung", [
+    ["I", "Gib an", "Fachwissen", 1, "Gesamtkraft", "Ein Wagen rollt geradeaus.<br><br>**Gib an**, wie sich seine Geschwindigkeit ändert, wenn die Gesamtkraft auf ihn<br>a) null ist,<br>b) in Fahrtrichtung wirkt,<br>c) gegen die Fahrtrichtung wirkt.",
+      ["a) gar nicht, er rollt gleichförmig weiter", "b) Er wird schneller.", "c) Er wird langsamer."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Grundgleichung", "Ein Lastenrad hat mit Fahrer 120 kg. Der Antrieb wirkt mit 100 N nach vorn, Reibung und Luftwiderstand mit zusammen 40 N nach hinten.<br><br>**Berechne** die Beschleunigung.",
+      ["Gesamtkraft: $F = 100 [N] - 40 [N] = 60 [N]$", "$a = ~{F|m} = ~{60 [N]|120 [kg]} = 0,5 [m/s²]$"]],
+    ["II", "Erkläre", "Fachwissen", 3, "Trägheit", "In einem ICE wirft Sami einen Ball senkrecht hoch. Der Zug fährt gleichförmig mit $250 [km/h]$ geradeaus.<br><br>**Erkläre**, wo der Ball landet und was sich ändert, wenn der Zug während des Flugs bremst.",
+      ["Der Ball hat beim Abwurf schon die Geschwindigkeit des Zugs und behält sie in Fahrtrichtung bei (**Trägheit**).", "Er landet wieder **in Samis Hand**.", "Bremst der Zug, wird Sami langsamer, der Ball in Fahrtrichtung nicht: Er landet **weiter vorn**."]],
+    ["II–III", "Werte aus", "Erkenntnisgewinnung", 4, "Messreihe auswerten", "Ein Wagen wird mit verschiedenen Kräften gezogen (Reibung vernachlässigt):<br>0,2 N: $0,4 [m/s²]$; 0,4 N: $0,8 [m/s²]$; 0,6 N: $1,2 [m/s²]$.<br><br>**Werte** die Messung **aus**: Zusammenhang, Masse des Wagens, Vorhersage für 0,6 N und 0,5 kg Zusatzmasse.",
+      ["Doppelte Kraft, doppelte Beschleunigung; dreifache Kraft, dreifache Beschleunigung: $a$ ist **proportional** zu $F$.", "$m = ~{F|a} = ~{0,2 [N]|0,4 [m/s²]} = 0,5 [kg]$", "Mit Zusatzmasse sind es 1 kg, also doppelt so viel.", "$a = ~{0,6 [N]|1 [kg]} = 0,6 [m/s²]$, die Hälfte von vorher"]],
+    ["III", "Beurteile", "Bewertung", 5, "Gurt im Auto", "Aufprall mit $15 [m/s]$: Mit Gurt kommt ein Mensch (60 kg) in etwa 0,1 s zum Stand.<br>Jonte: „Kurz vor dem Ziel brauche ich keinen Gurt, ich stütze mich mit den Armen ab.“<br><br>**Beurteile** das mit der Kraft.<br>Rechne mit $g = 10 [N/kg]$.",
+      ["Beschleunigung: $a = 15 [m/s] : 0,1 [s] = 150 [m/s²]$ (Betrag)", "Kraft: $F = m·a = 60·150 [N] = 9000 [N]$", "Das entspricht der Gewichtskraft von **900 kg**. So viel können Arme nicht halten.", "Ohne Gurt bewegt man sich durch die Trägheit weiter und prallt auf. Die Bremszeit ist dann noch kürzer, die Kraft noch größer. Die Aussage ist **falsch**."]]
+  ])
+]});
+/* ENDE PAKET ph10_bewegung */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -22439,6 +22526,57 @@ Q_SAETZE.push({ fach:"Physik", stufe:"10", titel:"Klima",
   ])
 });
 /* ENDE PAKET ph10_klima */
+
+/* PAKET QUIZ ph10_bewegung */
+Q_SAETZE.push({ fach:"Physik", stufe:"10", titel:"Bewegungen",
+  unter:"Klasse 10, Training: Geschwindigkeit, t-s- und t-v-Diagramme, Bewegungsgesetz, Beschleunigung, Kraft. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Geschwindigkeit", "t-s-Diagramme", "Bewegungsgesetz und Treffpunkt", "Beschleunigung", "t-v-Diagramme", "Kraft und Bewegung"],
+  fragen:jQ([
+    [0, "Ein Motorrad fährt $54 [km/h]$. Wie viel ist das in m/s?", ["$15 [m/s]$", "$194,4 [m/s]$", "$5,4 [m/s]$", "$0,9 [m/s]$"], "$54 : 3,6 = 15$. Der Wert in m/s ist immer kleiner als der in km/h."],
+    [0, "Welche Angabe beschreibt die größte Geschwindigkeit?", ["$20 [m/s]$", "$65 [km/h]$", "1 km in 1 Minute", "100 m in 10 s"], "In km/h: 72, 65, 60 und 36"],
+    [0, "Du fährst 45 min mit dem Rad und schaffst 12 km. Wie groß ist deine mittlere Geschwindigkeit?", ["$16 [km/h]$", "$9 [km/h]$", "$12 [km/h]$", "$27 [km/h]$"], "In 15 min sind es 4 km, in 60 min also 16 km."],
+    [0, "Ein Blitzer misst die Zeit für eine sehr kurze Strecke. Was bestimmt er damit näherungsweise?", ["die Momentangeschwindigkeit", "die mittlere Geschwindigkeit der Fahrt", "die Höchstgeschwindigkeit der Fahrt", "die Beschleunigung an dieser Stelle"], "Je kürzer die Messstrecke, desto näher liegt der Wert an der momentanen Geschwindigkeit."],
+    [0, "Mia sitzt im fahrenden Zug, ihr Koffer liegt im Gepäcknetz. Welche Aussage stimmt?", ["Von Mia aus gesehen ruht der Koffer.", "Vom Bahnsteig aus gesehen ruht der Koffer.", "Von Mia aus gesehen fährt der Koffer.", "Von jedem Ort aus gesehen ruht der Koffer."], "Ob etwas ruht, hängt vom Bezugssystem ab."],
+    [0, "Eine Wanderin geht 1 h mit $4 [km/h]$ und fährt dann 0,5 h mit $10 [km/h]$ Rad. Wie groß ist die mittlere Geschwindigkeit?", ["$6 [km/h]$", "$7 [km/h]$", "$9 [km/h]$", "$14 [km/h]$"], "4 km + 5 km = 9 km in 1,5 h"],
+
+    [1, "Ein Bus fährt gleichmäßig, hält und fährt langsamer weiter. Welches t-s-Diagramm passt?", ["Bild A", "Bild B", "Bild C", "Bild D"], "Beim Halt ist der Graph waagerecht, danach steigt er flacher weiter. A zeigt eine schnellere Weiterfahrt, B eine Rückkehr, C einen Halt am Anfang.",
+      ph10BeVier("s", ["M0 0L50 30L95 30L150 100", "M0 0L50 75L95 75L150 25", "M0 0L45 0L95 75L150 100", "M0 0L50 70L95 70L150 100"]), {fest:1, r:3}],
+    [1, "Eine Gerade im t-s-Diagramm geht durch (2 s | 5 m) und (6 s | 25 m). Wie groß ist die Geschwindigkeit?", ["$5 [m/s]$", "$2,5 [m/s]$", "$4 [m/s]$", "$20 [m/s]$"], "In 4 s kommen 20 m dazu."],
+    [1, "Die t-s-Graphen von zwei Läuferinnen schneiden sich. Was gilt in diesem Moment auf jeden Fall?", ["Sie sind am selben Ort.", "Sie sind gleich schnell.", "Sie laufen in dieselbe Richtung.", "Sie sind gleich weit gelaufen."], "Gleiche Zeit und gleicher Ort. Startorte, Tempo und Richtung können verschieden sein."],
+    [1, "Ein t-s-Graph steigt, wird aber immer flacher. Was macht der Körper?", ["Er wird langsamer.", "Er fährt bergab.", "Er kommt zurück.", "Er fährt gleichförmig."], "Die Steigung ist die Geschwindigkeit. Sie nimmt ab."],
+    [1, "Der t-s-Graph eines Körpers ist eine fallende Gerade. Was macht der Körper?", ["Er kommt gleichmäßig schnell näher.", "Er wird gleichmäßig langsamer.", "Er rollt einen Hang hinunter.", "Er entfernt sich immer langsamer."], "Der Abstand $s$ zum Bezugspunkt nimmt in jeder Sekunde um gleich viel ab."],
+
+    [2, "Welches Gesetz passt? Start 5 m vom Bezugspunkt entfernt, danach entfernt sich der Körper weiter mit $3 [m/s]$.", ["$s = 3 [m/s]·t + 5 [m]$", "$s = 5 [m/s]·t + 3 [m]$", "$s = 3 [m/s]·t - 5 [m]$", "$s = -3 [m/s]·t + 5 [m]$"], "Die Geschwindigkeit steht vor $t$, der Startort wird addiert."],
+    [2, "Welches Gesetz gehört zum Graphen ($t$ in s, $s$ in m)?", ["$s = -2·t + 12$", "$s = 2·t + 12$", "$s = -12·t + 6$", "$s = -2·t + 6$"], "Start bei 12 m, in 6 s geht es 12 m zurück.",
+      kDia({xmax:8, ymax:14, gx:1, gy:2, xname:"t in s", yname:"s in m", linien:[{p:[[0, 12], [6, 0]]}]})],
+    [2, "Zwei Radfahrer starten 36 km voneinander entfernt und fahren aufeinander zu, mit $15 [km/h]$ und $21 [km/h]$. Wann treffen sie sich?", ["nach 1 h", "nach 2 h", "nach 2,4 h", "nach 6 h"], "Zusammen verkürzen sie den Abstand um 36 km je Stunde."],
+    [2, "Ein Hund ($9 [m/s]$) ist 20 m hinter einem Hasen ($7 [m/s]$). Wann holt er ihn ein, wenn beide geradeaus laufen?", ["nach 10 s", "nach 1,25 s", "nach 2,2 s", "nach 20 s"], "Der Hund kommt in jeder Sekunde nur 2 m näher."],
+    [2, "Du rufst gegen eine Felswand und hörst das Echo nach 2 s. Wie weit ist die Wand entfernt (Schall: $340 [m/s]$)?", ["340 m", "680 m", "170 m", "1360 m"], "Der Schall läuft in 2 s hin **und** zurück, für einen Weg braucht er 1 s."],
+    [2, "Ein Zug fährt gleichförmig. In 5 min schafft er 9 km. Wie weit kommt er in 20 min?", ["36 km", "24 km", "45 km", "180 km"], "Vierfache Zeit, vierfacher Weg"],
+
+    [3, "Ein Roller startet aus dem Stand mit $a = 3 [m/s²]$. Wie schnell ist er nach 5 s?", ["$15 [m/s]$", "$8 [m/s]$", "$3 [m/s]$", "$75 [m/s]$"], "Jede Sekunde kommen $3 [m/s]$ dazu."],
+    [3, "Ein Auto bremst gleichmäßig in 4 s von $30 [m/s]$ auf $10 [m/s]$. Wie groß ist die Beschleunigung?", ["$-5 [m/s²]$", "$5 [m/s²]$", "$-7,5 [m/s²]$", "$-2,5 [m/s²]$"], "Die Geschwindigkeit ändert sich um $-20 [m/s]$ in 4 s."],
+    [3, "Der Tacho zeigt immer $40 [km/h]$. Bei welcher Fahrt ist die Bewegung trotzdem beschleunigt?", ["durch eine Kurve", "geradeaus auf ebener Straße", "geradeaus den Berg hinauf", "geradeaus gegen den Wind"], "In der Kurve ändert sich die Richtung der Geschwindigkeit. Auch das ist eine Beschleunigung."],
+    [3, "Messwerte im Abstand von je 1 s: 0, 2, 5 und $9 [m/s]$. Wie ist die Bewegung?", ["ungleichmäßig beschleunigt", "gleichmäßig beschleunigt", "gleichförmig", "gleichmäßig gebremst"], "Die Zunahme wächst: 2, dann 3, dann $4 [m/s]$ je Sekunde."],
+    [3, "Welches Fahrzeug hat die größte Beschleunigung?", ["Rad: in 2 s von 0 auf $5 [m/s]$", "Auto: in 10 s von 0 auf $20 [m/s]$", "ICE: in 100 s von 0 auf $50 [m/s]$", "Flugzeug: konstant $250 [m/s]$"], "$2,5 [m/s²]$; $2 [m/s²]$; $0,5 [m/s²]$; $0 [m/s²]$. Schnell sein heißt nicht stark beschleunigen."],
+
+    [4, "Welchen Weg legt der Körper in den ersten 4 s zurück?", ["12 m", "24 m", "6 m", "1,5 m"], "Fläche unter dem Graphen: $~{1|2}·4·6 [m] = 12 [m]$",
+      kDia({xmax:10, ymax:8, gx:1, gy:1, lx:2, xname:"t in s", yname:"v in m/s", linien:[{p:[[0, 0], [4, 6], [9, 6]]}]})],
+    [4, "Ein Auto fährt gleichförmig, bremst bis zum Stand und bleibt stehen. Welches t-v-Diagramm passt?", ["Bild A", "Bild B", "Bild C", "Bild D"], "Gleichförmig heißt hier waagerecht über null, Stehen heißt $v = 0$. C wäre im t-s-Diagramm eine Fahrt mit Halt.",
+      ph10BeVier("v", ["M0 80H60V40H150", "M0 80H60L110 0H150", "M0 0L70 80H150", "M0 80L110 0H150"]), {fest:1, r:1}],
+    [4, "Ein Graph im t-v-Diagramm fällt von $8 [m/s]$ auf $2 [m/s]$. Was macht der Körper?", ["Er fährt vorwärts und wird langsamer.", "Er fährt rückwärts zum Startort.", "Er fährt gleichmäßig bergab.", "Er bleibt am Ende stehen."], "$v$ bleibt positiv, also ändert sich die Richtung nicht."],
+    [4, "Im t-v-Diagramm liegt eine waagerechte Gerade bei $4 [m/s]$. Wie sieht der Graph im t-s-Diagramm aus?", ["steigende Gerade", "waagerechte Gerade", "fallende Gerade", "immer steilere Kurve"], "In jeder Sekunde kommen 4 m Weg dazu."],
+    [4, "Eine Gerade im t-v-Diagramm geht durch (0 s | $2 [m/s]$) und (4 s | $10 [m/s]$). Wie groß ist die Beschleunigung?", ["$2 [m/s²]$", "$2,5 [m/s²]$", "$8 [m/s²]$", "$0,5 [m/s²]$"], "In 4 s kommen $8 [m/s]$ dazu."],
+
+    [5, "Ein Puck gleitet geradeaus und ohne Reibung über das Eis. Was passiert nach dem Schlag?", ["Er behält seine Geschwindigkeit.", "Er wird allmählich langsamer.", "Er wird allmählich schneller.", "Er gleitet, bis die Kraft aufgebraucht ist."], "Ohne Gesamtkraft ändert sich die Geschwindigkeit nicht. Eine Kraft wird nicht mitgenommen."],
+    [5, "Auf einen Wagen mit 3 kg wirkt die Gesamtkraft 12 N. Wie groß ist die Beschleunigung?", ["$4 [m/s²]$", "$36 [m/s²]$", "$0,25 [m/s²]$", "$9 [m/s²]$"], "$a = F : m = 12 : 3$"],
+    [5, "Ein Bus fährt ruckartig an, stehende Fahrgäste kippen nach hinten. Warum?", ["Ihr Körper ist träge und bleibt zurück.", "Eine Kraft zieht sie nach hinten.", "Die Luft im Bus drückt sie nach hinten.", "Ihre Gewichtskraft wird größer."], "Der Bus nimmt nur die Füße mit. Der Oberkörper bleibt zunächst in Ruhe."],
+    [5, "Kraft **und** Masse werden verdoppelt. Wie ändert sich die Beschleunigung?", ["Sie bleibt gleich.", "Sie verdoppelt sich.", "Sie halbiert sich.", "Sie vervierfacht sich."], "$a = F : m$. Beide Änderungen heben sich auf."],
+    [5, "Eine Fallschirmspringerin sinkt mit konstant $5 [m/s]$. Vergleiche Luftwiderstand und Gewichtskraft.", ["Beide sind gleich groß.", "Die Gewichtskraft ist etwas größer.", "Der Luftwiderstand ist etwas größer.", "Beide sind null."], "Konstante Geschwindigkeit bedeutet: Die Gesamtkraft ist null."],
+    [5, "Ein Auto (1200 kg) soll mit $2 [m/s²]$ beschleunigen, 400 N bremsen es. Welche Antriebskraft braucht es?", ["2800 N", "2400 N", "2000 N", "1000 N"], "Gesamtkraft $1200·2 [N] = 2400 [N]$, dazu 400 N gegen die bremsenden Kräfte"]
+  ])
+});
+/* ENDE PAKET ph10_bewegung */
 
 /* == ENDE QUIZ-PAKETE == */
 
