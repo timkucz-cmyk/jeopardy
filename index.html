@@ -15947,7 +15947,7 @@ var B5_MITTEL = {
     {e:"120", q:"360 : 3",      s:"36 : 3 = 12, also 360 : 3 = 120."},
     {e:"144", q:"12 · 12",      s:"Zerlegen: 12 · 10 = 120 und 12 · 2 = 24, zusammen 144."},
     {e:"144", q:"200 − 56",     s:"200 − 60 = 140, dann 4 wieder dazu."},
-    {e:"150", q:"6 · 25",       s:"Vier Vierteln sind 100, zwei weitere Viertel sind 50."},
+    {e:"150", q:"6 · 25",       s:"Vier mal 25 ist 100, dazu zwei mal 25, also 50."},
     {e:"150", q:"450 : 3",      s:"45 : 3 = 15, also 450 : 3 = 150."},
     {e:"180", q:"15 · 12",      s:"Zerlegen: 15 · 10 = 150 und 15 · 2 = 30, zusammen 180."},
     {e:"180", q:"900 : 5",      s:"900 : 10 = 90, durch 5 ist doppelt so viel: 180."},
@@ -15971,10 +15971,10 @@ var B5_SCHWER = {
     {e:"14",   q:"2 · (25 − 18)",    s:"Klammer zuerst: 25 − 18 = 7, dann verdoppeln."},
     {e:"14",   q:"126 : 9",          s:"Neunerreihe: 9 · 14 = 126."},
     {e:"23",   q:"100 − 7 · 11",     s:"Punkt vor Strich: 7 · 11 = 77, dann 100 − 77."},
-    {e:"23",   q:"184 : 8",          s:"Schriftlich: 16 : 8 = 2, Rest 24, und 24 : 8 = 3."},
+    {e:"23",   q:"184 : 8",          s:"Schriftlich: 18 : 8 = 2 Rest 2, dann 24 : 8 = 3."},
     {e:"36",   q:"4 · (15 − 6)",     s:"Klammer zuerst: 15 − 6 = 9, dann 4 · 9."},
     {e:"36",   q:"6 · 12 − 6 · 6",   s:"Beide Produkte zuerst: 72 − 36. Oder 6 · (12 − 6)."},
-    {e:"45",   q:"225 : 5",          s:"Schriftlich: 22 : 5 = 4, Rest 25, und 25 : 5 = 5."},
+    {e:"45",   q:"225 : 5",          s:"Schriftlich: 22 : 5 = 4 Rest 2, dann 25 : 5 = 5."},
     {e:"45",   q:"3 · 20 − 15",      s:"Punkt vor Strich: 3 · 20 = 60, dann 60 − 15."},
     {e:"60",   q:"5 · 24 : 2",       s:"Von links nach rechts: 5 · 24 = 120, dann halbieren."},
     {e:"60",   q:"780 : 13",         s:"13 · 6 = 78, also 13 · 60 = 780."},
@@ -15991,7 +15991,7 @@ var B5_SCHWER = {
     {e:"288",  q:"24 · 12",          s:"Zerlegen: 24 · 10 = 240 und 24 · 2 = 48, zusammen 288."},
     {e:"288",  q:"2304 : 8",         s:"Schriftlich: 23 : 8 = 2 Rest 7, 70 : 8 = 8 Rest 6, 64 : 8 = 8."},
     {e:"375",  q:"15 · 25",          s:"Zerlegen: 15 · 20 = 300 und 15 · 5 = 75, zusammen 375."},
-    {e:"375",  q:"3000 : 8",         s:"Erst dritteln geht nicht, aber halbieren: 1500, 750, 375."},
+    {e:"375",  q:"3000 : 8",         s:"Dreimal halbieren: 1500, 750, 375."},
     {e:"420",  q:"35 · 12",          s:"Zerlegen: 35 · 10 = 350 und 35 · 2 = 70, zusammen 420."},
     {e:"420",  q:"2520 : 6",         s:"Schriftlich: 25 : 6 = 4 Rest 1, 12 : 6 = 2, 0 : 6 = 0."},
     {e:"512",  q:"32 · 16",          s:"Zerlegen: 32 · 10 = 320 und 32 · 6 = 192, zusammen 512."},
@@ -22463,7 +22463,7 @@ var Q6_BRUECHE = {
       b:2,
       q:"Welcher Bruch gehört zum Punkt "+M("P")+"?"+q6Strahl(4, 2, 5),
       a:[f(5,4), f(5,8), f(1,4), f(4,5)], r:0,
-      s:"Jede Einheit ist in 4 Teile geteilt. "+M("P")+" liegt 5 Viertel rechts von 0: "+f(5,4)+". "+f(5,8)+" teilt durch alle 8 Striche bis 2, "+f(1,4)+" zählt erst ab 1."
+      s:"Jede Einheit ist in 4 Teile geteilt. "+M("P")+" liegt 5 Viertel rechts von 0: "+f(5,4)+". "+f(5,8)+" teilt durch alle 8 Abschnitte bis 2, "+f(1,4)+" zählt erst ab 1."
     },
     {
       b:2,
@@ -22513,7 +22513,7 @@ var Q6_BRUECHE = {
       b:3,
       q:"Berechne "+f(7,10)+" − "+f(1,2)+" + "+f(3,5)+".",
       a:[f(4,5), gz(1,4,5), f(9,17)], r:0, zeit:45,
-      s:"Hauptnenner 10: "+f(7,10)+" − "+f(5,10)+" + "+f(6,10)+" = "+f(8,10)+" = "+f(4,5)+". "+gz(1,4,5)+" übersieht das Minus, "+f(9,17)+" rechnet Zähler und Nenner einzeln."
+      s:"Hauptnenner 10: "+f(7,10)+" − "+f(5,10)+" + "+f(6,10)+" = "+f(8,10)+" = "+f(4,5)+". "+gz(1,4,5)+" übersieht das Minus, "+f(9,17)+" verrechnet die Zähler und addiert alle Nenner."
     },
 
     /* ---- 4 Multiplizieren und Dividieren ---- */
@@ -22609,7 +22609,7 @@ var Q6_BRUECHE = {
       b:6,
       q:f(3,4)+" l Saft werden gleichmäßig auf 6 Gläser verteilt. Wie viel kommt in jedes Glas?",
       a:[f(1,8)+" l", gz(4,1,2)+" l", f(3,10)+" l"], r:0,
-      s:f(3,4)+" : 6 = "+f(3,24)+" = "+f(1,8)+" l. "+gz(4,1,2)+" l entsteht durch Malnehmen, das wäre mehr Saft als in der Flasche."
+      s:f(3,4)+" : 6 = "+f(3,24)+" = "+f(1,8)+" l. "+gz(4,1,2)+" l entsteht durch Malnehmen, das wäre mehr Saft als vorher."
     },
     {
       b:6,
@@ -43852,12 +43852,12 @@ var SN_SAETZE = [SN_QUADRAT9,
     "50 m # Abkürzung # Ein Platz ist 30 m breit und 40 m lang. Wie lang ist der Weg quer über den Platz?"
   ]),
   snSatzAus("zylinder9", "Mathematik", "9", "Prismen und Zylinder", "Volumen, Mantel, Oberfläche, Schrägbild", [
-    "Prisma # Grund- und Deckfläche sind gleich und parallel",
+    "Prisma # Grund- und Deckfläche sind gleiche, parallele Vielecke",
     "Zylinder # Körper wie eine Konservendose",
     "Quader # Körper aus sechs Rechtecken",
     "Würfel # Körper aus sechs gleichen Quadraten",
-    "Grundfläche # Fläche, auf der der Körper steht",
-    "Deckfläche # Fläche oben",
+    "Grundfläche # Eine der zwei gleichen, parallelen Flächen eines Prismas. Mal Höhe ergibt sie das Volumen.",
+    "Deckfläche # Liegt beim Prisma parallel gegenüber der Grundfläche",
     "Mantelfläche # Alle Seitenflächen zusammen",
     "Oberflächen­inhalt # Alle Flächen des Körpers zusammen",
     "Volumen # Rauminhalt",
@@ -44685,7 +44685,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Der Körper steht still # Bedeutung # Was bedeutet eine waagerechte Linie im Zeit-Weg-Diagramm?",
     "steilere Gerade # Diagramm # Woran erkennt man im Zeit-Weg-Diagramm den schnelleren Körper?",
     "1 km # Entfernung # Zwischen Blitz und Donner vergehen 3 Sekunden. Wie weit ist das Gewitter etwa weg?",
-    "Rückwärts­bewegung # Bedeutung # Was bedeutet eine fallende Gerade im Zeit-Weg-Diagramm?",
+    "Rückwärts­bewegung # Bedeutung # Eine Gerade im Zeit-Weg-Diagramm fällt. Wie bewegt sich der Körper zum Startpunkt?",
     "Treffpunkt # Bedeutung # Zwei Geraden im Zeit-Weg-Diagramm schneiden sich. Was bedeutet das?",
     "60 km/h # Durchschnittsgeschwindigkeit # Du fährst 30 km in einer halben Stunde. Wie groß ist die Durchschnittsgeschwindigkeit?",
     "5 km/h # Geschwindigkeit # Wie schnell geht ein Mensch ungefähr?"
@@ -44734,7 +44734,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Windung # einmal um den Kern gewickelt",
     "Eisenkern # verstärkt das Magnetfeld einer Spule",
     "Oersted # entdeckte, dass Strom ein Magnetfeld erzeugt",
-    "gerader Leiter # hat ein kreisförmiges Magnetfeld",
+    "gerader Leiter # Fließt Strom, hat er ein kreisförmiges Magnetfeld",
     "Feldlinien # verlaufen im Inneren einer Spule fast parallel",
     "Linke-Faust-Regel # zeigt die Richtung des Magnetfelds um einen Leiter, Daumen in Elektronenrichtung",
     "Elektromotor # dreht sich durch Magnetkräfte",
@@ -44750,7 +44750,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Totpunkt # Stellung, aus der ein Motor nicht von selbst anläuft",
     "Umpolen # Plus und Minus vertauschen"
   ], [
-    "mehr Windungen # Maßnahme # Der Strom bleibt gleich. Wie wird eine Spule zu einem stärkeren Elektromagneten?",
+    "mehr Windungen # Maßnahme # Strom, Spulenlänge und Eisenkern bleiben gleich. Wie wird der Elektromagnet stärker?",
     "Eisenkern einsetzen # Maßnahme # Was kann man in eine Spule stecken, um das Magnetfeld zu verstärken?",
     "Es verschwindet # Magnetfeld # Was passiert mit dem Magnetfeld einer Spule, wenn man den Strom ausschaltet?",
     "Nord- und Südpol tauschen # Wirkung # Was passiert, wenn man den Strom durch einen Elektromagneten umpolt?",
@@ -44774,7 +44774,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Zerstreuungs­linse # in der Mitte dünner als am Rand",
     "Brennpunkt # Dort treffen sich parallele Strahlen hinter der Sammellinse",
     "Brennweite # Abstand von der Linse zum Brennpunkt",
-    "optische Achse # Gerade durch die Mitte der Linse",
+    "optische Achse # Gerade durch die Mitte der Linse, senkrecht zur Linse",
     "Parallelstrahl # wird zum Brennpunktstrahl",
     "Mittelpunkt­strahl # geht ungebrochen durch die Linse",
     "Bildweite # Abstand von der Linse zum Bild",
@@ -44820,7 +44820,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Ionisation # Elektronen werden aus Atomen herausgeschlagen",
     "Marie Curie # entdeckte Polonium und Radium",
     "Rutherford # schoss Alphateilchen auf eine Goldfolie",
-    "Uran # schweres radioaktives Element",
+    "Uran # Schweres radioaktives Element, Brennstoff im Kernkraftwerk",
     "C-14-Methode # bestimmt das Alter von Knochen und Holz",
     "Abschirmung # Blei schützt vor Strahlung"
   ], [
