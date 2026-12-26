@@ -11277,6 +11277,96 @@ KATALOGE.push({ id:"ma10_aehnlich",
 ]});
 /* ENDE PAKET ma10_aehnlich */
 
+/* PAKET JEOPARDY ma8_flaechen */
+/* Figur auf Kästchen: aeDia mit dünnem Gitter dahinter */
+function ma8flGitter(o){
+  var S = o.s || 40, g = "", i;
+  for(i = 0; i <= o.b; i++) g += "M" + (22 + i*S) + " 22V" + (22 + o.h*S);
+  for(i = 0; i <= o.h; i++) g += "M22 " + (22 + i*S) + "H" + (22 + o.b*S);
+  return aeDia(o).replace(/<svg[^>]*>/, function(m){ return m + '<path d="' + g + '" style="stroke:var(--line-2); stroke-width:1; fill:none"/>'; });
+}
+/* geschlossener Streckenzug als Linienliste */
+function ma8flZug(p){ return p.map(function(q, i){ var r = p[(i + 1) % p.length]; return [q[0], q[1], r[0], r[1]]; }); }
+KATALOGE.push({ id:"ma8_flaechen",
+  titel:"Mathematik — Flächeninhalt und Vierecke", fach:"Mathematik", stufe:"8", inhalt:"Flächeninhalt und Vierecke",
+  unter:"Klasse 8, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier, Stift und Geodreieck genügen", bezug:"Checkliste 8",
+  kategorien:[
+  jK("Haus der Vierecke", [
+    ["I", "Nenne", "K2", 1, "Vierecke erkennen", "**Nenne** jeweils den genauesten Namen:<br>a) vier rechte Winkel, Nachbarseiten verschieden lang<br>b) genau ein Paar paralleler Seiten<br>c) beide Paare gegenüberliegender Seiten parallel, Nachbarseiten verschieden lang, kein rechter Winkel",
+      ["a) **Rechteck**", "b) **Trapez**", "c) **Parallelogramm**"]],
+    ["I–II", "Gib an", "K2, K5", 2, "Steckbrief der Diagonalen", "In drei Vierecken halbieren sich die Diagonalen gegenseitig. **Gib** jeweils den genauesten Namen **an**.<br>a) Sie sind gleich lang, aber nicht senkrecht zueinander.<br>b) Sie sind senkrecht zueinander, aber verschieden lang.<br>c) Sie sind gleich lang und senkrecht zueinander.",
+      ["a) **Rechteck**", "b) **Raute**", "c) **Quadrat:** Es ist Rechteck und Raute zugleich."]],
+    ["II", "Bestimme", "K3, K6", 3, "Fehlende Winkel", "**Bestimme** alle Winkel.<br>a) Parallelogramm $ABCD$: $α$ ist doppelt so groß wie $β$.<br>b) Drachen $ABCD$ mit der Symmetrieachse $AC$: $α = 110°$ und $γ = 50°$",
+      ["a) Nachbarwinkel ergeben zusammen 180°: $2β + β = 180°$, also $β = 60°$", "$α = γ = 120°$ und $β = δ = 60°$", "b) Winkelsumme 360°: Für $β$ und $δ$ bleiben $360° - 110° - 50° = 200°$.", "Wegen der Symmetrie gilt $β = δ = 100°$."]],
+    ["II–III", "Erkläre", "K1, K3", 4, "Wackeliger Rahmen", "Vier gleich lange Latten sind an den Ecken drehbar verschraubt.<br><br>**Erkläre**, welche Vierecke man damit einstellen kann. **Begründe**, warum eine fünfte Latte als Diagonale den Rahmen stabil macht.",
+      ["Alle vier Seiten sind gleich lang: Es entstehen **Rauten** mit verschiedenen Winkeln, auch ein Quadrat.", "Vier Seitenlängen legen ein Viereck also nicht fest.", "Die Diagonale zerlegt den Rahmen in **zwei Dreiecke**.", "Von jedem Dreieck liegen drei Seiten fest. Nach **SSS** kann sich kein Winkel mehr ändern."]],
+    ["III", "Begründe", "K1", 5, "Von Winkeln zu Seiten", "In einem Viereck $ABCD$ sind gegenüberliegende Winkel gleich groß: $α = γ$ und $β = δ$.<br><br>**Begründe**, dass das Viereck ein Parallelogramm ist.",
+      ["Winkelsumme: $α + β + γ + δ = 2α + 2β = 360°$, also $α + β = 180°$", "Verlängere $!{AB}$ über $B$ hinaus. Der Nebenwinkel von $β$ ist $180° - β = α$.", "Dieser Winkel und $α$ liegen als **Stufenwinkel** an $AD$ und $BC$. Sie sind gleich groß, also ist $AD$ parallel zu $BC$.", "Ebenso folgt aus $β + γ = 180°$, dass $AB$ parallel zu $CD$ ist."]]
+  ]),
+  jK("Dreiecke", [
+    ["I", "Bestimme", "K5, K6", 1, "Höhe finden", "Ein Kästchen ist 1 cm lang. Von $C$ gehen die Strecken $p$, $q$ und $r$ aus.<br><br>**Bestimme**, welche die Höhe auf $!{AB}$ ist, und berechne den Flächeninhalt des Dreiecks $ABC$.",
+      ["Die Höhe ist $q$: Sie steht **senkrecht** auf $!{AB}$.", "$A = ~{1|2}·9·4 = 18$, also 18 cm²"],
+      ma8flGitter({b:11, h:6, s:34, li:ma8flZug([[1, 1], [10, 1], [4, 5]]), ak:[[4, 5, 2, 1], [4, 5, 4, 1], [4, 5, 6, 1]], t:[[0.6, 0.6, "A"], [10.4, 0.6, "B"], [4, 5.5, "C"], [2.8, 1.6, "p"], [4.35, 2.2, "q"], [5.75, 2.5, "r"]]})],
+    ["I–II", "Bestimme", "K5, K1", 2, "Stumpfer Winkel", "Ein Kästchen ist 1 cm lang.<br><br>**Beschreibe**, wo die Höhe auf $!{AB}$ liegt, und **bestimme** den Flächeninhalt des Dreiecks.",
+      ["Der Winkel bei $B$ ist stumpf. Die Höhe von $C$ liegt **außerhalb** des Dreiecks und trifft auf die Verlängerung von $!{AB}$.", "$g = 5 [cm]$ und $h = 4 [cm]$", "$A = ~{1|2}·5·4 = 10$, also 10 cm²"],
+      ma8flGitter({b:10, h:6, s:34, fl:[[[1, 1], [6, 1], [9, 5]]], li:ma8flZug([[1, 1], [6, 1], [9, 5]]), t:[[0.6, 0.6, "A"], [6.3, 0.6, "B"], [9.4, 5.4, "C"]]})],
+    ["II", "Korrigiere", "K1, K6", 3, "Falsche Höhe", "Malte rechnet: $A = ~{1|2}·14·13 = 91$ (Längen in cm).<br><br>**Erkläre** seinen Fehler und **korrigiere**. Berechne auch die Höhe auf der 15 cm langen Seite.",
+      ["Die Seite mit 13 cm steht nicht senkrecht auf der Grundseite, sie ist **keine Höhe**.", "Richtig: $A = ~{1|2}·14·12 = 84$, also 84 cm²", "Höhe auf der anderen Seite: $~{1|2}·15·h = 84$", "$h = 168 : 15 = 11,2$, also 11,2 cm"],
+      aeDia({b:7.8, h:6.8, s:31, li:ma8flZug([[0.4, 0.6], [7.4, 0.6], [2.9, 6.6]]), st:[[2.9, 6.6, 2.9, 0.6]], rw:[[2.9, 0.6, 1, 0, 0, 1]], t:[[3.9, 0, "14"], [1.1, 3.8, "13"], [5.8, 3.8, "15"], [3.45, 2.7, "12"]]})],
+    ["II–III", "Beurteile", "K1, K4", 4, "Grundstück teilen", "Ein dreieckiges Grundstück $ABC$ soll durch einen geraden Zaun, der in $C$ beginnt, in zwei gleich große Teile geteilt werden. Emre schlägt vor: „Der Zaun muss den Winkel bei $C$ halbieren.“<br><br>**Beurteile** das. **Beschreibe** und begründe eine Lösung, die immer passt.",
+      ["Lösung: Der Zaun endet in der **Mitte von** $!{AB}$.", "Dann haben beide Teile gleich lange Grundseiten auf $AB$ und dieselbe Höhe von $C$ aus, also den gleichen Flächeninhalt.", "Emres Zaun trifft die Mitte nur, wenn $!{AC}$ und $!{BC}$ gleich lang sind. Im Allgemeinen ist sein Vorschlag **falsch**."]],
+    ["III", "Untersuche", "K1, K3", 5, "Genau ein Dreieck?", "Ein Dreieck $ABC$ hat die Seite $c = 6 [cm]$ und den Flächeninhalt 12 cm².<br><br>**Untersuche**, ob es genau ein solches Dreieck gibt, wenn zusätzlich gilt:<br>a) $α = 90°$ &nbsp; b) $b = 5 [cm]$<br>Gespiegelte und gedrehte Dreiecke zählen nicht als neu.",
+      ["Höhe auf $c$: $~{1|2}·6·h = 12$, also $h = 4 [cm]$. $C$ liegt auf einer Parallelen zu $AB$ im Abstand 4 cm.", "a) **Ja:** $!{AC}$ ist selbst die Höhe, also $b = 4 [cm]$. Mit $c$ und $α$ ist das Dreieck nach SWS festgelegt.", "b) **Nein:** Der Kreis um $A$ mit Radius 5 cm schneidet die Parallele in **zwei** Punkten.", "In einem Dreieck ist $α$ spitz, im anderen stumpf. Sie sind nicht kongruent."]]
+  ]),
+  jK("Parallele Seiten", [
+    ["I", "Berechne", "K5, K6", 1, "Trapez hochkant", "**Gib** die parallelen Seiten und die Höhe des Trapezes **an** und **berechne** den Flächeninhalt (Längen in cm).",
+      ["Parallel sind die Seiten mit 2 cm und 5 cm.", "Die Höhe ist ihr Abstand: 4 cm", "$A = ~{1|2}·(2 + 5)·4 = 14$, also 14 cm²"],
+      aeDia({b:5.4, h:5.6, s:36, fl:[[[0.7, 0.6], [4.7, 0.6], [4.7, 5.6], [0.7, 2.6]]], li:ma8flZug([[0.7, 0.6], [4.7, 0.6], [4.7, 5.6], [0.7, 2.6]]), rw:[[0.7, 0.6, 1, 0, 0, 1], [4.7, 0.6, -1, 0, 0, 1]], t:[[0.3, 1.6, "2"], [2.7, 0.1, "4"], [5.1, 3.1, "5"], [2.4, 4.5, "5"]]})],
+    ["I–II", "Berechne", "K3, K6", 2, "Vom Umfang zur Höhe", "Ein Parallelogramm hat den Umfang 24 cm. Die Seite $a$ ist 8 cm lang, die Höhe $h_{a}$ beträgt 3 cm.<br><br>**Berechne** $b$, den Flächeninhalt und $h_{b}$.",
+      ["$2·8 + 2·b = 24$, also $b = 4 [cm]$", "$A = a·h_{a} = 8·3 = 24$, also 24 cm²", "$b·h_{b} = 24$, also $h_{b} = 24 : 4 = 6$, also 6 cm"]],
+    ["II", "Erkläre", "K1, K5", 3, "Formel für das Trapez", "**Erkläre** mit dem Bild, warum für das gefärbte Trapez $A = ~{1|2}·(a + c)·h$ gilt.",
+      ["Zwei gleiche Trapeze bilden zusammen ein **Parallelogramm**, das zweite ist um 180° gedreht.", "Die Grundseite des Parallelogramms ist $a + c$, die Höhe $h$.", "Sein Flächeninhalt ist $(a + c)·h$. Ein Trapez ist davon die **Hälfte**."],
+      aeDia({b:7.4, h:3.4, s:44, fl:[[[0.2, 0.6], [4.2, 0.6], [3.2, 2.8], [1.2, 2.8]]], li:ma8flZug([[0.2, 0.6], [6.2, 0.6], [7.2, 2.8], [1.2, 2.8]]).concat([[4.2, 0.6, 3.2, 2.8]]), st:[[1.2, 2.8, 1.2, 0.6]], rw:[[1.2, 0.6, 1, 0, 0, 1]], t:[[2.4, 0.2, "a"], [5.2, 0.2, "c"], [2.2, 3.2, "c"], [5.2, 3.2, "a"], [1.5, 1.8, "h"]]})],
+    ["II–III", "Beurteile", "K4, K1", 4, "Halb voller Kanal", "Ein Kanal hat einen Querschnitt in Form eines Trapezes: oben 9 m breit, unten 3 m, 2 m tief. Das Wasser steht 1 m hoch. Ceyda: „Halbe Tiefe, also halber Querschnitt.“<br><br>**Beurteile** das mit einer Rechnung.",
+      ["Ganzer Querschnitt: $~{1|2}·(9 + 3)·2 = 12$, also 12 m²", "Auf halber Höhe liegt die Breite genau in der Mitte zwischen 3 m und 9 m: 6 m", "Wasser: $~{1|2}·(6 + 3)·1 = 4,5$, also 4,5 m²", "Das ist **weniger als die Hälfte** (6 m²), denn unten ist der Kanal schmaler. Ceyda hat nicht recht."],
+      aeDia({b:9.4, h:2.9, s:42, fl:[[[3.2, 0.5], [6.2, 0.5], [7.7, 1.5], [1.7, 1.5]]], li:[[0.2, 2.5, 3.2, 0.5], [3.2, 0.5, 6.2, 0.5], [6.2, 0.5, 9.2, 2.5]], ak:[[1.7, 1.5, 7.7, 1.5]], st:[[0.2, 2.5, 9.2, 2.5]], t:[[4.7, 2.85, "9 Meter"], [4.7, 0.1, "3 Meter"], [4.7, 1.05, "Wasser"]]})],
+    ["III", "Begründe", "K1, K3", 5, "Schmetterling im Trapez", "Im Trapez $ABCD$ ist $AB$ parallel zu $CD$. Die Diagonalen schneiden sich in $S$.<br><br>**Begründe**, dass die beiden gefärbten Dreiecke immer den gleichen Flächeninhalt haben.",
+      ["Betrachte die großen Dreiecke $ABC$ und $ABD$.", "Beide haben die Grundseite $!{AB}$. Die Höhen sind gleich, denn $C$ und $D$ liegen auf einer Parallelen zu $AB$.", "Also haben $ABC$ und $ABD$ den **gleichen Flächeninhalt**.", "Beide enthalten das Dreieck $ABS$. Nimmt man es weg, bleiben $BCS$ und $ASD$ übrig: gleich groß."],
+      aeDia({b:7.6, h:3.8, s:42, fl:[[[0.4, 0.4], [3.29, 2.46], [1.6, 3.4]], [[7.0, 0.4], [4.6, 3.4], [3.29, 2.46]]], li:ma8flZug([[0.4, 0.4], [7, 0.4], [4.6, 3.4], [1.6, 3.4]]).concat([[0.4, 0.4, 4.6, 3.4], [7, 0.4, 1.6, 3.4]]), t:[[0, 0.2, "A"], [7.4, 0.2, "B"], [5, 3.6, "C"], [1.2, 3.6, "D"], [3.29, 1.95, "S"]]})]
+  ]),
+  jK("Drachen und Raute", [
+    ["I", "Berechne", "K4, K6", 1, "Stoff für einen Drachen", "Für einen Drachen werden zwei Leisten senkrecht zueinander verbunden, sie bilden die Diagonalen. Die Leisten sind 90 cm und 60 cm lang.<br><br>**Berechne**, wie viel cm² Stoff man ohne Rand braucht.",
+      ["$A = ~{1|2}·e·f$", "$A = ~{1|2}·90·60 = 2700$, also 2700 cm²"]],
+    ["I–II", "Berechne", "K6, K3", 2, "Raute auf zwei Wegen", "Eine Raute hat 5 cm lange Seiten. Ihre Diagonalen sind 6 cm und 8 cm lang.<br><br>**Berechne** den Flächeninhalt und den Abstand zweier gegenüberliegender Seiten.",
+      ["Mit den Diagonalen: $A = ~{1|2}·6·8 = 24$, also 24 cm²", "Jede Raute ist auch ein Parallelogramm: $A = a·h$", "$5·h = 24$, also $h = 4,8$. Der Abstand ist 4,8 cm."]],
+    ["II", "Bestimme", "K5, K3", 3, "Drachen im Koordinatensystem", "Ein Drachen $ABCD$ hat die Ecken $A(1|3)$, $B(4|1)$, $C(9|3)$ und die Symmetrieachse $AC$ (1 Einheit = 1 cm).<br><br>**Bestimme** $D$ und den Flächeninhalt. $B$ wird parallel zu $AC$ verschoben, $D$ wandert als Spiegelpunkt mit. Wo liegt $B$, wenn eine Raute entsteht?",
+      ["$B$ an $AC$ spiegeln: $D(4|5)$", "Diagonalen: $e = 8 [cm]$ und $f = 4 [cm]$", "$A = ~{1|2}·8·4 = 16$, also 16 cm²", "Bei der Raute halbieren sich die Diagonalen. Die Mitte von $!{AC}$ ist $(5|3)$, also nach $B(5|1)$."]],
+    ["II–III", "Beurteile", "K1, K3", 4, "Rauten mit gleicher Seite", "Nele behauptet: „Alle Rauten mit 6 cm Seitenlänge haben den Flächeninhalt 36 cm².“<br><br>**Beurteile** das. Welche Flächeninhalte sind möglich?",
+      ["Flächeninhalt: $A = 6·h$, wobei $h$ der Abstand gegenüberliegender Seiten ist.", "Je schiefer die Raute, desto kleiner ist $h$. Die Höhe ist höchstens so lang wie die Seite: $h ≤ 6 [cm]$", "36 cm² gilt nur für das **Quadrat**. Neles Aussage ist **falsch**.", "Möglich sind alle Werte über 0 cm² bis 36 cm²."]],
+    ["III", "Begründe", "K1, K3", 5, "Nur senkrechte Diagonalen", "Im Viereck stehen die Diagonalen $e$ und $f$ senkrecht aufeinander, es ist aber kein Drachen.<br><br>**Begründe**, dass trotzdem $A = ~{1|2}·e·f$ gilt.",
+      ["Zeichne durch jede Ecke eine Parallele zur anderen Diagonale. Es entsteht ein **Rechteck** mit den Seiten $e$ und $f$.", "Die Diagonalen zerlegen es in vier kleine Rechtecke.", "Von jedem kleinen Rechteck gehört genau die **Hälfte** zum Viereck, denn eine Viereckseite ist dort die Diagonale.", "Also ist $A$ die Hälfte von $e·f$. Symmetrie braucht man nicht."],
+      aeDia({b:7.8, h:4.4, s:40, li:ma8flZug([[0.3, 1.8], [2.7, 0.2], [7.3, 1.8], [2.7, 4.2]]), ak:[[0.3, 1.8, 7.3, 1.8], [2.7, 0.2, 2.7, 4.2]], rw:[[2.7, 1.8, 1, 0, 0, 1]], t:[[4.8, 1.45, "e"], [2.4, 2.9, "f"]]})]
+  ]),
+  jK("Zerlegen und Ergänzen", [
+    ["I", "Berechne", "K5, K6", 1, "Pfeil", "**Berechne** den Flächeninhalt des Pfeils (Längen in cm).",
+      ["Zerlegen in Rechteck und Dreieck", "Rechteck: $5·2 = 10$", "Dreieck: $~{1|2}·4·3 = 6$", "Zusammen: 16 cm²"],
+      aeDia({b:9.2, h:4.6, s:38, fl:[[[0.6, 1.3], [5.6, 1.3], [5.6, 3.3], [0.6, 3.3]], [[5.6, 0.3], [8.6, 2.3], [5.6, 4.3]]], li:[[0.6, 1.3, 5.6, 1.3], [0.6, 3.3, 5.6, 3.3], [0.6, 1.3, 0.6, 3.3], [5.6, 0.3, 5.6, 1.3], [5.6, 3.3, 5.6, 4.3], [5.6, 0.3, 8.6, 2.3], [5.6, 4.3, 8.6, 2.3]], st:[[5.6, 1.3, 5.6, 3.3], [5.6, 2.3, 8.6, 2.3]], rw:[[0.6, 1.3, 1, 0, 0, 1], [0.6, 3.3, 1, 0, 0, -1], [5.6, 2.3, 1, 0, 0, -1]], t:[[3.1, 0.9, "5"], [0.25, 2.3, "2"], [5.25, 2.65, "4"], [6.9, 2.65, "3"]]})],
+    ["I–II", "Berechne", "K4, K6", 2, "Giebel streichen", "Eine dreieckige Giebelwand ist unten 8 m breit und 5 m hoch. Darin ist ein rechteckiges Fenster, 2 m breit und 1,5 m hoch. Ein Liter Farbe reicht für 6 m².<br><br>**Berechne**, wie viele volle Liter Farbe man für einen Anstrich kaufen muss.",
+      ["Wand: $~{1|2}·8·5 = 20$, also 20 m²", "Ohne Fenster: $20 - 2·1,5 = 17$, also 17 m²", "$17 : 6 ≈ 2,8$. Man braucht **3 Liter**, denn 2 Liter reichen nur für 12 m²."]],
+    ["II", "Bestimme", "K3, K6", 3, "Rückwärts zur Seite", "Das Fünfeck besteht aus einem Rechteck und einem Dreieck. Es ist 52 cm² groß (Längen in cm).<br><br>**Stelle** eine Gleichung **auf** und **bestimme** $x$.",
+      ["Rechteck: $8·x$, Dreieck: $~{1|2}·8·3 = 12$", "$8x + 12 = 52$", "$8x = 40$, also $x = 5$. Die Seite ist 5 cm lang."],
+      aeDia({b:5.4, h:4.8, s:48, li:[[0.4, 0.6, 2.9, 0.6], [0.4, 4.6, 2.9, 4.6], [0.4, 0.6, 0.4, 4.6], [2.9, 0.6, 4.4, 3.2], [2.9, 4.6, 4.4, 3.2]], st:[[2.9, 0.6, 2.9, 4.6], [2.9, 3.2, 4.4, 3.2]], rw:[[0.4, 0.6, 1, 0, 0, 1], [0.4, 4.6, 1, 0, 0, -1], [2.9, 3.2, 1, 0, 0, -1]], t:[[1.65, 0.25, "x"], [0.1, 2.6, "8"], [3.55, 3.4, "3"]]})],
+    ["II–III", "Bestimme", "K3, K5", 4, "Schiefes Dreieck", "Ein Kästchen ist 1 cm lang. Keine Dreiecksseite liegt auf einer Gitterlinie.<br><br>**Bestimme** den Flächeninhalt genau, ohne zu messen. Erkläre deinen Weg.",
+      ["Das Dreieck durch ein **Rechteck** mit 6 cm und 5 cm ergänzen: 30 cm²", "Drei rechtwinklige Dreiecke außen: $~{1|2}·6·2 = 6$, $~{1|2}·4·3 = 6$ und $~{1|2}·2·5 = 5$", "$30 - 6 - 6 - 5 = 13$, also 13 cm²"],
+      ma8flGitter({b:8, h:7, s:32, fl:[[[1, 1], [7, 3], [3, 6]]], li:ma8flZug([[1, 1], [7, 3], [3, 6]])})],
+    ["III", "Begründe", "K1, K3", 5, "Beliebiger Punkt im Rechteck", "Im Rechteck (12 cm lang, 7 cm breit) liegt der Punkt $P$ an einer **beliebigen** Stelle im Inneren.<br><br>**Begründe**, dass die gefärbte Fläche immer gleich groß ist, und gib den Flächeninhalt an.",
+      ["Beide Dreiecke haben eine 12 cm lange Grundseite. Ihre Höhen $h_{1}$ und $h_{2}$ sind die Abstände von $P$ zu diesen Seiten.", "Zusammen reichen die Höhen über die ganze Breite: $h_{1} + h_{2} = 7 [cm]$, egal wo $P$ liegt.", "$~{1|2}·12·h_{1} + ~{1|2}·12·h_{2} = 6·(h_{1} + h_{2}) = 6·7 = 42$", "Es sind immer 42 cm², die **Hälfte** des Rechtecks."],
+      aeDia({b:7, h:4.4, s:40, fl:[[[0.5, 0.6], [6.5, 0.6], [2.6, 2.7]], [[0.5, 4.1], [6.5, 4.1], [2.6, 2.7]]], li:ma8flZug([[0.5, 0.6], [6.5, 0.6], [6.5, 4.1], [0.5, 4.1]]).concat([[0.5, 0.6, 2.6, 2.7], [6.5, 0.6, 2.6, 2.7], [0.5, 4.1, 2.6, 2.7], [6.5, 4.1, 2.6, 2.7]]), pk:[[2.6, 2.7]], t:[[3.35, 2.66, "P", "start"], [3.5, 0.2, "12"], [6.85, 2.35, "7"]]})]
+  ])
+]});
+/* ENDE PAKET ma8_flaechen */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
