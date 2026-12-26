@@ -10358,6 +10358,140 @@ KATALOGE.push({ id:"phe_kinematik",
 ]});
 /* ENDE PAKET phe_kinematik */
 
+/* PAKET JEOPARDY phe_dynamik */
+/* Diagramm mit Achsenzahlen ausserhalb des Gitters.
+   li = [{p:[[x,y]], f:Farbe, st:gestrichelt}], tx = [[x, y, Text, Farbe]] */
+function phdyDia(o){
+  var W = 480, H = 300, L = 60, R = 26, T = 34, B = 54, s, g = "", t = "", v;
+  function X(x){ return +(L + (x - o.x[0])*(W - L - R)/(o.x[1] - o.x[0])).toFixed(1); }
+  function Y(y){ return +(T + (o.y[1] - y)*(H - T - B)/(o.y[1] - o.y[0])).toFixed(1); }
+  function de(n){ return String(+n.toFixed(2)).replace(".", ",").replace("-", "−"); }
+  for(v = o.x[0]; v <= o.x[1] + 1e-9; v += o.gx){
+    g += "M" + X(v) + " " + T + "V" + (H - B);
+    t += '<text x="' + X(v) + '" y="' + (H - B + 22) + '" text-anchor="middle">' + de(v) + '</text>';
+  }
+  for(v = o.y[0]; v <= o.y[1] + 1e-9; v += o.gy){
+    g += "M" + L + " " + Y(v) + "H" + (W - R);
+    t += '<text x="' + (L - 9) + '" y="' + (Y(v) + 6) + '" text-anchor="end">' + de(v) + '</text>';
+  }
+  s = '<path d="' + g + '" style="stroke:var(--line-2); stroke-width:1; fill:none"/><g style="fill:var(--fg-3)">' + t + '</g>' +
+    '<path d="M' + L + ' ' + (H - B) + 'H' + (W - 8) + 'm-8 -5l8 5l-8 5M' + L + ' ' + (H - B) + 'V10m-5 8l5 -8l5 8" style="stroke:var(--fg-3); stroke-width:1.8; fill:none"/>' +
+    '<g style="fill:var(--fg-1); font-weight:600"><text x="' + (W - R) + '" y="' + (H - 7) + '" text-anchor="end">' + o.xn + '</text><text x="' + (L + 12) + '" y="21">' + o.yn + '</text></g>';
+  (o.li || []).forEach(function(l){
+    s += '<polyline points="' + l.p.map(function(p){ return X(p[0]) + "," + Y(p[1]); }).join(" ") + '" style="fill:none; stroke:var(' + (l.f || "--fg-1") + '); stroke-width:3.5; stroke-linejoin:round' + (l.st ? "; stroke-dasharray:9 7" : "") + '"/>';
+  });
+  (o.tx || []).forEach(function(p){ s += phdyTxt(X(p[0]), Y(p[1]) + 6, p[2], p[3]); });
+  return phdySvg(W, H, s);
+}
+function phdySvg(w, h, inhalt){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' + inhalt + '</svg></div>';
+}
+function phdyTxt(x, y, t, farbe){
+  return '<text x="' + x + '" y="' + y + '" text-anchor="middle" style="fill:var(' + (farbe || "--fg-1") + '); font-weight:700; paint-order:stroke; stroke:var(--surface-page); stroke-width:4px">' + t + '</text>';
+}
+function phdyPf(x1, y1, x2, y2, farbe){
+  var w = Math.atan2(y2 - y1, x2 - x1), d = "M" + x1 + " " + y1 + "L" + x2 + " " + y2;
+  [2.6, -2.6].forEach(function(a){ d += "M" + x2 + " " + y2 + "l" + (12*Math.cos(w + a)).toFixed(1) + " " + (12*Math.sin(w + a)).toFixed(1); });
+  return '<path d="' + d + '" style="stroke:var(' + (farbe || "--mathe") + '); stroke-width:3.5; fill:none; stroke-linecap:round"/>';
+}
+function phdyWeg(d, st){ return '<path d="' + d + '" style="stroke:var(--fg-1); stroke-width:' + (st ? '2; stroke-dasharray:7 5' : '2.5') + '; fill:none"/>'; }
+function phdyFl(d){ return '<path d="' + d + '" style="stroke:var(--fg-1); stroke-width:2.5; fill:var(--mathe-soft)"/>'; }
+/* Klotz auf schiefer Ebene 30 Grad, Gewichtskraft 3 zerlegt in 1 und 2 */
+function phdyEbene(){
+  var c = Math.cos(Math.PI/6), s = 0.5, x = 235, y = 113.6, g = 130;
+  var hx = x - g*s*c, hy = y + g*s*s, nx = x + g*c*s, ny = y + g*c*c;
+  return phdySvg(480, 290, '<path d="M30 262H440L440 ' + (262 - 410*Math.tan(Math.PI/6)).toFixed(1) + 'Z" style="fill:none; stroke:var(--fg-1); stroke-width:2.5"/>' +
+    '<g transform="translate(' + x + ' ' + y + ') rotate(-30)"><rect x="-38" y="-26" width="76" height="52" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/></g>' +
+    '<path d="M100 262A70 70 0 0 0 90.6 227" style="stroke:var(--fg-2); stroke-width:2; fill:none"/>' + phdyTxt(77, 255, '<tspan style="font-style:italic">α</tspan>') +
+    phdyWeg("M" + hx + " " + hy + "L" + x + " " + (y + g) + "L" + nx + " " + ny, 1) +
+    phdyPf(x, y, x, y + g, "--fg-1") + phdyPf(x, y, hx, hy) + phdyPf(x, y, nx, ny) +
+    phdyTxt(hx - 14, hy + 2, "1", "--mathe") + phdyTxt(nx + 16, ny + 8, "2", "--mathe") + phdyTxt(x - 15, y + g - 4, "3"));
+}
+KATALOGE.push({ id:"phe_dynamik",
+  titel:"Physik — Kräfte, Impuls, Energie", fach:"Physik", stufe:"E-Phase", inhalt:"Kräfte, Impuls, Energie",
+  unter:"E-Phase, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner nötig", bezug:"Checkliste E",
+  kategorien:[
+  jK("Newton’sche Axiome", [
+    ["I", "Ordne zu", "Fachwissen", 1, "Axiome erkennen", "**Ordnen** Sie jeder Beobachtung das passende Newton’sche Axiom **zu**:<br>a) Beim Sprung vom Boot treibt das Boot zurück.<br>b) Bei gleicher Kraft beschleunigt ein beladener Lkw weniger als ein leerer.<br>c) Im bremsenden Bus rutscht die Tasche nach vorn.",
+      ["a) **3. Axiom**, Wechselwirkung: Person und Boot üben gleich große, entgegengesetzte Kräfte aufeinander aus.", "b) **2. Axiom**, $F = m·a$: Größere Masse, kleinere Beschleunigung", "c) **1. Axiom**, Trägheit: Die Tasche behält ihre Geschwindigkeit bei, der Bus nicht."]],
+    ["I–II", "Vergleiche", "Kommunikation", 2, "Gleichgewicht und Gegenkraft", "Eine Lampe hängt ruhig an einem Kabel.<br><br>**Geben** Sie **an**, welche Kraft der Gewichtskraft das Gleichgewicht hält und welche ihre Gegenkraft (3. Axiom) ist. **Vergleichen** Sie, wo die Kräfte angreifen.",
+      ["**Gleichgewicht:** Das Kabel zieht die Lampe nach oben. Beide Kräfte greifen an der **Lampe** an.", "**Gegenkraft:** Die Lampe zieht die Erde nach oben. Diese Kraft greift an der **Erde** an.", "Kraft und Gegenkraft wirken nie am selben Körper, sie können sich nicht aufheben."]],
+    ["II", "Berechne", "Fachwissen", 4, "Gekoppelte Körper", "Ein Wagen (0,80 kg) wird über einen Faden von einem Massestück (0,20 kg) gezogen. Reibung, Faden- und Rollenmasse werden vernachlässigt, $g = 9,81 [m/s²]$.<br><br>**Berechnen** Sie die Beschleunigung und die Kraft im Faden.",
+      ["Antrieb: $F_{G} = 0,20·9,81 [N] ≈ 1,96 [N]$", "Beschleunigt werden **beide** Körper: $a = ~{1,96 [N]|1,00 [kg]} ≈ 2,0 [m/s²]$", "Der Faden zieht nur den Wagen: $F = 0,80·1,96 [N] ≈ 1,6 [N]$", "Sie ist kleiner als $F_{G}$, sonst würde das Massestück nicht beschleunigt."],
+      phdySvg(480, 210, phdyWeg("M20 100H360V200") + phdyFl("M90 50H210V86H90Z") + '<circle cx="115" cy="91" r="9" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2.5"/><circle cx="185" cy="91" r="9" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2.5"/>' +
+        phdyWeg("M210 70H376M392 86V130") + '<circle cx="376" cy="86" r="16" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2.5"/>' + phdyWeg("M360 100L376 86") + phdyFl("M372 130H412V170H372Z") + phdyTxt(150, 40, "0,80 kg") + phdyTxt(438, 195, "0,20 kg"))],
+    ["II–III", "Deute", "Erkenntnisgewinnung", 5, "Waage im Aufzug", "Eine Person (60 kg) steht im Aufzug auf einer Waage. Das Diagramm zeigt die Kraft auf die Waage. Der Aufzug steht zu Beginn, $g = 10 [m/s²]$.<br><br>**Deuten** Sie den Verlauf und **bestimmen** Sie die größte Geschwindigkeit.",
+      ["In Ruhe: $F_{G} = 600 [N]$", "**0 bis 2 s:** 60 N mehr, also $a = ~{60 [N]|60 [kg]} = 1 [m/s²]$ nach oben. Der Aufzug fährt nach oben an.", "**2 bis 6 s:** Kräftegleichgewicht, er fährt gleichförmig weiter.", "**6 bis 8 s:** $a = -1 [m/s²]$, er bremst bis zum Stillstand.", "Größte Geschwindigkeit: $1 [m/s²]·2 [s] = 2 [m/s]$"],
+      phdyDia({x:[0, 10], y:[520, 680], gx:1, gy:20, xn:"t in s", yn:"F in N", li:[{p:[[0, 660], [2, 660], [2, 600], [6, 600], [6, 540], [8, 540], [8, 600], [10, 600]]}]})],
+    ["III", "Beurteile", "Kommunikation", 5, "Pferd und Wagen", "„Ein Pferd zieht den Wagen, und der Wagen zieht nach dem 3. Axiom genauso stark am Pferd zurück. Die Kräfte heben sich auf, also können sie nie anfahren.“<br><br>**Beurteilen** Sie diese Argumentation.",
+      ["Richtig ist: Beide Kräfte sind gleich groß und entgegengesetzt.", "**Fehler:** Sie greifen an **verschiedenen** Körpern an. Aufheben können sich nur Kräfte am selben Körper.", "**Wagen:** Er wird schneller, wenn das Pferd stärker zieht, als die Rollreibung bremst.", "**Pferd:** Es drückt den Boden nach hinten, der Boden drückt es nach vorn (Haftreibung). Ist diese Kraft größer als der Zug des Wagens, wird es schneller."]]
+  ]),
+  jK("Reibung und schiefe Ebene", [
+    ["I", "Gib an", "Fachwissen", 1, "Einflüsse auf die Gleitreibung", "**Geben** Sie die Formel für die Gleitreibungskraft **an**. Welche Größen beeinflussen sie, welche im üblichen Modell nicht?<br>Normalkraft, Auflagefläche, Material, Geschwindigkeit",
+      ["$F_{R} = μ_{G}·F_{N}$", "**Einfluss:** Normalkraft und Materialpaarung (sie steckt in $μ_{G}$)", "**Kein Einfluss im Modell:** Auflagefläche und Geschwindigkeit"]],
+    ["I–II", "Gib an", "Fachwissen", 2, "Kräfte auf der schiefen Ebene", "Die Kraft 3 ist die Gewichtskraft $m·g$.<br><br>**Benennen** Sie die Kräfte 1 und 2 und **geben** Sie ihre Terme mit $α$ **an**. **Prüfen** Sie die Terme für $α = 0°$.",
+      ["**1: Hangabtriebskraft**, $F_{H} = m·g·sin(α)$", "**2: Komponente senkrecht zur Ebene**, $m·g·cos(α)$. Ihr Betrag ist gleich der Normalkraft $F_{N}$.", "Für $α = 0°$: $F_{H} = 0$ und $F_{N} = m·g$. Das passt zur waagerechten Ebene."],
+      phdyEbene()],
+    ["II", "Berechne", "Fachwissen", 3, "Skiabfahrt", "Ein Skifahrer gleitet einen Hang mit 20° Neigung hinab.<br>$μ_{G} = 0,05$, $g = 9,81 [m/s²]$, Luftwiderstand vernachlässigt<br><br>**Berechnen** Sie seine Beschleunigung. **Begründen** Sie, dass man die Masse nicht braucht.",
+      ["$m·a = m·g·sin(α) - μ_{G}·m·g·cos(α)$", "$m$ steht in **jedem** Summanden und kürzt sich: $a = g·(sin(α) - μ_{G}·cos(α))$", "$a = 9,81·(0,342 - 0,05·0,940) [m/s²]$", "$a ≈ 2,9 [m/s²]$"]],
+    ["II–III", "Deute", "Erkenntnisgewinnung", 4, "Haft- und Gleitreibung", "An einem ruhenden Klotz ($F_{N} = 20 [N]$, waagerechter Tisch) zieht man immer stärker, bis er gleitet. Das Diagramm zeigt die Reibungskraft.<br><br>**Deuten** Sie den Verlauf und **bestimmen** Sie beide Reibungszahlen.",
+      ["**0 bis 3 s:** Der Klotz ruht. Die Haftreibung ist immer so groß wie die Zugkraft und wächst mit ihr.", "**Bei 3 s:** Größte Haftreibung, der Klotz reißt los: $μ_{H} = ~{6 [N]|20 [N]} = 0,3$", "**Danach:** Er gleitet, die Reibung ist kleiner und konstant: $μ_{G} = ~{4 [N]|20 [N]} = 0,2$"],
+      phdyDia({x:[0, 6], y:[0, 8], gx:1, gy:2, xn:"t in s", yn:"Reibungskraft in N", li:[{p:[[0, 0], [3, 6], [3.1, 4], [6, 4]]}]})],
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Ziehen oder schieben", "Eine Kiste (40 kg) gleitet nach rechts über waagerechten Boden, $μ_{G} = 0,40$ und $g = 9,81 [m/s²]$. In A wird sie nach rechts gezogen, in B nach rechts geschoben.<br><br>**Beurteilen** Sie mit einer Rechnung, was günstiger ist.",
+      ["Waagerecht wirken in beiden Fällen $200 [N]·cos(30°) ≈ 173 [N]$.", "Senkrecht: $200 [N]·sin(30°) = 100 [N]$, Gewichtskraft $392 [N]$", "**A (ziehen):** $F_{N} = 292 [N]$ und $F_{R} ≈ 117 [N]$. Die Kiste wird schneller.", "**B (schieben):** $F_{N} = 492 [N]$ und $F_{R} ≈ 197 [N]$. Das ist mehr als 173 N, die Kiste wird langsamer.", "**Ziehen** ist günstiger, denn es verringert die Normalkraft."],
+      phdySvg(480, 190, [0, 240].map(function(x, i){
+        return phdyWeg("M" + (x + 10) + " 160H" + (x + 225)) + phdyFl(i ? "M365 90H455V160H365Z" : "M20 90H110V160H20Z") +
+          (i ? phdyPf(278, 75, 365, 125) + phdyWeg("M278 125H365", 1) + phdyTxt(312, 119, "30°") + phdyTxt(300, 62, "200 N", "--mathe") : phdyPf(110, 125, 197, 75) + phdyWeg("M110 125H215", 1) + phdyTxt(168, 118, "30°") + phdyTxt(172, 62, "200 N", "--mathe")) +
+          phdyTxt(i ? 410 : 65, 132, i ? "B" : "A");
+      }).join(""))]
+  ]),
+  jK("Impuls und Kraft", [
+    ["I", "Gib an", "Fachwissen", 1, "Größe Impuls", "**Geben** Sie **an**:<br>a) Formel und Einheit des Impulses,<br>b) wie sich zwei Impulse mit gleichem Betrag unterscheiden können,<br>c) wodurch sich der Impuls eines Körpers ändert.",
+      ["a) $p = m·v$, Einheit $1 [kg·m/s] = 1 [N·s]$", "b) In der **Richtung**. Auf einer Geraden zeigt das Vorzeichen sie an.", "c) Durch eine resultierende Kraft, die eine Zeit lang wirkt: $Δp = F·Δt$"]],
+    ["I–II", "Berechne", "Fachwissen", 3, "Tennisschlag", "Ein Tennisball (58 g) kommt mit 25 m/s auf den Schläger zu und fliegt mit 30 m/s in die Gegenrichtung zurück. Der Kontakt dauert 5,0 ms.<br><br>**Berechnen** Sie die mittlere Kraft auf den Ball.",
+      ["Vorzeichen: vorher $-25 [m/s]$, nachher $+30 [m/s]$", "$Δv = 30 [m/s] - (-25 [m/s]) = 55 [m/s]$", "$Δp = 0,058·55 [N·s] ≈ 3,2 [N·s]$", "$F = ~{Δp|Δt} = ~{3,19 [N·s]|0,0050 [s]} ≈ 0,64 [kN]$"]],
+    ["II", "Erkläre", "Bewertung", 4, "Knautschzone", "Eine Person (75 kg) wird bei einem Aufprall bis zum Stillstand gebremst, einmal mit und einmal ohne Knautschzone.<br><br>**Ordnen** Sie A und B zu und **erklären** Sie die Schutzwirkung. **Bestimmen** Sie die Geschwindigkeit vor dem Aufprall.",
+      ["**B** gehört zur Knautschzone, A zum starren Auto.", "Die Fläche unter dem Graphen ist $Δp$. Sie ist in beiden Fällen gleich: $~{1|2}·0,030 [s]·70 [kN] = 1050 [N·s]$ (Probe B: $~{1|2}·0,100 [s]·21 [kN]$)", "Die Knautschzone **verlängert die Zeit**. Bei gleichem $Δp$ sinkt dadurch die Kraft.", "$v = ~{1050 [N·s]|75 [kg]} = 14 [m/s] ≈ 50 [km/h]$"],
+      phdyDia({x:[0, 100], y:[0, 70], gx:10, gy:10, xn:"t in ms", yn:"F in kN", li:[{p:[[0, 0], [15, 70], [30, 0]]}, {p:[[0, 0], [50, 21], [100, 0]], f:"--mathe"}], tx:[[26, 50, "A"], [68, 24, "B", "--mathe"]]})],
+    ["II–III", "Prüfe", "Fachwissen", 4, "Start einer Rakete", "Eine Rakete (50 t) stößt pro Sekunde 250 kg Gas mit 3,0 km/s nach unten aus, $g = 9,81 [m/s²]$.<br><br>**Prüfen** Sie, ob sie abhebt. **Begründen** Sie, warum ihre Beschleunigung danach bei gleichem Schub zunimmt.",
+      ["Impuls des Gases in 1 s: $250·3000 [N·s] = 7,5·10^{5} [N·s]$", "Rückstoß auf die Rakete: $F = ~{Δp|Δt} = 750 [kN]$", "Gewichtskraft: $50·10^{3}·9,81 [N] ≈ 491 [kN]$. Sie ist kleiner, die Rakete **hebt ab**.", "$a = ~{750 [kN] - 491 [kN]|50 [t]} ≈ 5,2 [m/s²]$", "Die Rakete verliert ständig Treibstoff. Mit kleinerer Masse wächst $a$ bei gleichem Schub."]],
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Astronautin in Not", "Eine Astronautin (100 kg ohne Werkzeug) schwebt 10 m von der Station entfernt in Ruhe. Sie hat ein Werkzeug (2,0 kg).<br><br>**Beurteilen** Sie zwei Ideen:<br>a) Schwimmbewegungen machen,<br>b) das Werkzeug mit 5,0 m/s werfen.",
+      ["Ohne äußere Kraft bleibt der Gesamtimpuls **null**.", "a) **Hilft nicht:** Im Vakuum gibt es kein Wasser und keine Luft, die sie nach hinten drücken könnte. Es fehlt ein Wechselwirkungspartner.", "b) **Hilft**, wenn sie von der Station **weg** wirft: $0 = 100 [kg]·v + 2,0 [kg]·(-5,0 [m/s])$", "$v = 0,10 [m/s]$ zur Station hin. Für 10 m braucht sie $100 [s]$."]]
+  ]),
+  jK("Stöße", [
+    ["I", "Vergleiche", "Fachwissen", 1, "Stoßarten", "**Vergleichen** Sie den elastischen und den vollkommen unelastischen Stoß: Was bleibt jeweils erhalten? Wie bewegen sich die Körper danach?",
+      ["**Beide:** Der Gesamtimpuls bleibt erhalten (keine äußeren Kräfte).", "**Elastisch:** Auch die kinetische Energie bleibt erhalten, die Körper trennen sich wieder.", "**Vollkommen unelastisch:** Ein Teil der kinetischen Energie wird umgewandelt (Verformung, Erwärmung). Die Körper bewegen sich gemeinsam weiter."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Ankoppeln während der Fahrt", "Ein Güterwagen (20 t) fährt mit 3,0 m/s auf einen zweiten (40 t) auf, der mit 1,0 m/s in dieselbe Richtung rollt. Sie koppeln an.<br><br>**Berechnen** Sie die gemeinsame Geschwindigkeit.",
+      ["Vorher: $20 [t]·3,0 [m/s] + 40 [t]·1,0 [m/s] = 100 [t·m/s]$", "Nachher: $60 [t]·u = 100 [t·m/s]$", "$u ≈ 1,7 [m/s]$. Sie liegt zwischen beiden Anfangswerten ✓"]],
+    ["II", "Prüfe", "Erkenntnisgewinnung", 4, "Stoß im Diagramm", "Zwei Wagen stoßen reibungsfrei zusammen: A mit 2,0 kg, B mit 1,0 kg.<br><br>**Prüfen** Sie mit Werten aus dem Diagramm, ob der Impuls erhalten bleibt und ob der Stoß elastisch ist.",
+      ["**Impuls vorher:** $2,0·3 [N·s] + 0 = 6 [N·s]$", "**Impuls nachher:** $2,0·1 [N·s] + 1,0·4 [N·s] = 6 [N·s]$ ✓", "**Energie vorher:** $~{1|2}·2,0·3^{2} [J] = 9 [J]$", "**Energie nachher:** $~{1|2}·2,0·1^{2} [J] + ~{1|2}·1,0·4^{2} [J] = 1 [J] + 8 [J] = 9 [J]$", "Beide Größen sind gleich: Der Stoß ist **elastisch**."],
+      phdyDia({x:[0, 6], y:[0, 5], gx:1, gy:1, xn:"t in s", yn:"v in m/s", li:[{p:[[0, 3], [2.8, 3], [3.2, 1], [6, 1]]}, {p:[[0, 0], [2.8, 0], [3.2, 4], [6, 4]], f:"--mathe"}], tx:[[1, 3.5, "A"], [1, 0.5, "B", "--mathe"], [5, 1.5, "A"], [5, 4.5, "B", "--mathe"]]})],
+    ["II–III", "Bestimme", "Fachwissen", 5, "Frontaler Stoß mit Knete", "Wagen A (0,50 kg) fährt mit 0,80 m/s nach rechts, Wagen B (1,5 kg) mit 0,40 m/s nach links. Durch Knete bleiben sie aneinander haften.<br><br>**Bestimmen** Sie die Geschwindigkeit danach und den Anteil der umgewandelten kinetischen Energie.",
+      ["Positive Richtung rechts: $p = 0,50·0,80 [N·s] - 1,5·0,40 [N·s] = -0,20 [N·s]$", "$u = ~{-0,20 [N·s]|2,0 [kg]} = -0,10 [m/s]$, also nach **links**", "Energie vorher: $0,16 [J] + 0,12 [J] = 0,28 [J]$ (beide positiv)", "Energie nachher: $~{1|2}·2,0·0,10^{2} [J] = 0,010 [J]$", "Umgewandelt: $~{0,27 [J]|0,28 [J]} ≈ 96 [%]$ in Verformung und Erwärmung"]],
+    ["III", "Beurteile", "Bewertung", 5, "Unfall rekonstruieren", "Auto A (1500 kg) fuhr auf das stehende, ungebremste Auto B (1000 kg) auf. Verkeilt rutschten beide 10 m bis zum Stillstand ($μ_{G} = 0,70$, $g = 9,81 [m/s²]$).<br><br>**Beurteilen** Sie die Aussage „Ich fuhr höchstens 50 km/h“.",
+      ["Rutschen: $~{1|2}M·u^{2} = μ_{G}·M·g·s$, die Masse kürzt sich", "$u = √{2·0,70·9,81·10} [m/s] ≈ 11,7 [m/s]$", "Stoß: $1500 [kg]·v = 2500 [kg]·u$, also $v ≈ 19,5 [m/s] ≈ 70 [km/h]$", "Die Aussage ist **nicht glaubhaft**. Bei 50 km/h wären sie nur etwa 5 m weit gerutscht.", "Unsicher ist vor allem $μ_{G}$. Für 50 km/h müsste es halb so groß sein, etwa bei Nässe."]]
+  ]),
+  jK("Energie umwandeln", [
+    ["I", "Gib an", "Fachwissen", 1, "Trampolin", "**Geben** Sie **an**, welche mechanischen Energieformen beim senkrechten Trampolinspringen jeweils vorliegen (Lageenergie ab dem tiefsten Punkt gemessen):<br>a) tiefster Punkt<br>b) beim Verlassen des Tuchs<br>c) höchster Punkt",
+      ["a) nur **Spannenergie**", "b) **kinetische Energie** und Lageenergie (potenzielle Energie)", "c) nur **Lageenergie**, denn dort ist $v = 0$"]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Skaterin in der Rampe", "Eine Skaterin startet aus der Ruhe 2,5 m über dem tiefsten Punkt einer Rampe.<br>Reibung vernachlässigt, $g = 9,81 [m/s²]$<br><br>**Berechnen** Sie ihre Geschwindigkeit am tiefsten Punkt.",
+      ["Energieerhaltung: $m·g·h = ~{1|2}·m·v^{2}$, die Masse kürzt sich", "$v = √{2·g·h} = √{2·9,81·2,5} [m/s]$", "$v ≈ 7,0 [m/s]$, das sind etwa 25 km/h"]],
+    ["II", "Bestimme", "Erkenntnisgewinnung", 4, "Energie auf der Rampe", "Eine Kiste rutscht aus der Ruhe eine 6 m lange Rampe hinab. Gezeigt sind Lageenergie (L) und kinetische Energie (K) entlang des Wegs $s$.<br><br>**Bestimmen** Sie die Reibungskraft und den Anteil der Energie, der unten nicht mehr mechanisch vorliegt.",
+      ["Oben: 120 J Lageenergie. Unten: 90 J kinetische Energie.", "$120 [J] - 90 [J] = 30 [J]$ wurden durch Reibung in **thermische Energie** umgewandelt.", "$F_{R} = ~{30 [J]|6 [m]} = 5 [N]$", "Anteil: $~{30 [J]|120 [J]} = 25 [%]$"],
+      phdyDia({x:[0, 7], y:[0, 150], gx:1, gy:30, xn:"s in m", yn:"E in J", li:[{p:[[0, 120], [6, 0]]}, {p:[[0, 0], [6, 90]], f:"--mathe"}], tx:[[1.3, 112, "L"], [5.2, 95, "K", "--mathe"]]})],
+    ["II–III", "Ermittle", "Erkenntnisgewinnung", 4, "Federkanone", "Eine Feder ($D = 200 [N/m]$) wird 5,0 cm gespannt und schießt eine Kugel (20 g) senkrecht nach oben, $g = 9,81 [m/s²]$.<br><br>**Ermitteln** Sie die ideale Steighöhe ab der gespannten Lage. Gemessen werden 1,0 m: Welcher Anteil der Energie „fehlt“?",
+      ["Spannenergie: $~{1|2}·D·s^{2} = ~{1|2}·200·0,050^{2} [J] = 0,25 [J]$", "Am höchsten Punkt: $m·g·h = 0,25 [J]$, also $h = ~{0,25|0,020·9,81} [m] ≈ 1,3 [m]$", "Bei 1,0 m sind es $0,020·9,81·1,0 [J] ≈ 0,20 [J]$.", "Etwa **0,05 J (rund 20 %)** sind anders umgewandelt: Reibung, Luftwiderstand, Bewegung der Feder."]],
+    ["III", "Begründe", "Erkenntnisgewinnung", 5, "Zwei Bahnen", "Zwei gleiche Körper gleiten reibungsfrei mit derselben Anfangsgeschwindigkeit nach rechts, einer auf Bahn A, einer auf Bahn B. Sie heben nicht ab.<br><br>**Begründen** Sie, ob am Ende einer schneller ist und wer zuerst ankommt.",
+      ["**Am Ende gleich schnell:** Start und Ziel liegen auf gleicher Höhe. Die Lageenergie ist gleich, also auch die kinetische Energie.", "**B kommt zuerst an:** In der Mulde wird Lageenergie in kinetische Energie umgewandelt, B ist dort schneller.", "Die Bahn hinab schiebt B auch nach vorn: Die **waagerechte** Geschwindigkeit ist in der Mulde größer als bei A und fällt erst am Ende wieder auf denselben Wert.", "Der längere Weg von B ändert daran nichts."],
+      phdySvg(480, 210, [0, 100].map(function(y, i){
+        return phdyWeg("M20 " + (y + 62) + (i ? "H130C160 162 165 197 195 197H285C315 197 320 162 350 162H460" : "H460")) +
+          phdyFl("M50 " + (y + 38) + "h34v24h-34z") + phdyPf(84, y + 50, 124, y + 50) + phdyTxt(26, y + 48, i ? "B" : "A") + phdyWeg("M445 " + (y + 62) + "v-34", 1) + phdyTxt(445, y + 20, "Ziel");
+      }).join(""))]
+  ])
+]});
+/* ENDE PAKET phe_dynamik */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
