@@ -12210,6 +12210,131 @@ KATALOGE.push({ id:"ph9_druck",
 ]});
 /* ENDE PAKET ph9_druck */
 
+/* PAKET JEOPARDY ma9_wahrsch */
+function ma9wSvg(w, h, inhalt){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' + inhalt + '</svg></div>';
+}
+function ma9wTxt(x, y, t, stil){
+  return '<text x="' + x + '" y="' + y + '" text-anchor="middle" style="fill:var(--fg-1); ' + (stil || "") + '">' + t + '</text>';
+}
+/* Zweistufiger Baum: k = [[Name, Ast, [[Name, Ast], [Name, Ast]]], …], "a/b" wird ein Bruch, x und y kursiv, Werte stehen auf den Aesten */
+function ma9wBaum(k){
+  var s = "", t = "", y1 = [46, 150], y2 = [[22, 70], [126, 174]];
+  function li(x1, y1, x2, y2){ s += '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" style="stroke:var(--fg-2); stroke-width:2; stroke-linecap:round"/>'; }
+  function wert(x, y, w){
+    var b = w.split("/"), h = b.length === 2 ? 38 : 24;
+    t += '<rect x="' + (x - (h > 30 ? 13 : 19)) + '" y="' + (y - h/2) + '" width="' + (h > 30 ? 26 : 38) + '" height="' + h + '" style="fill:var(--surface-page)"/>';
+    if(h > 30) t += ma9wTxt(x, y - 4, b[0], "font-size:18px") + ma9wTxt(x, y + 16, b[1], "font-size:18px") + '<path d="M' + (x - 9) + ' ' + y + 'h18" style="stroke:var(--fg-1); stroke-width:1.6"/>';
+    else t += ma9wTxt(x, y + 7, w, /[a-z]/.test(w) ? "font-style:italic; font-weight:700; font-size:22px" : "");
+  }
+  function knoten(x, y, n){ s += ma9wTxt(x, y + 7, n, "font-weight:700; font-size:21px; fill:var(--mathe)"); }
+  s += '<circle cx="18" cy="98" r="5" style="fill:var(--fg-2)"/>';
+  k.forEach(function(a, i){
+    li(24, i ? 100 : 96, 196, y1[i]); knoten(212, y1[i], a[0]); wert(110, (98 + y1[i])/2, a[1]);
+    a[2].forEach(function(b, j){
+      li(228, y1[i] + (j ? 3 : -3), 408, y2[i][j]); knoten(424, y2[i][j], b[0]);
+      wert(355, y2[i][j] + (j ? -5 : 5), b[1]);
+    });
+  });
+  return ma9wSvg(445, 196, s + t);
+}
+/* Gluecksrad: f = [[Name, Winkel, Winkel anzeigen], …], Beginn oben, im Uhrzeigersinn */
+function ma9wRad(f){
+  var s = "", w = 0, r = 88, cx = 215, cy = 110;
+  function p(g, q){ var a = (g - 90)*Math.PI/180; return [(cx + q*Math.cos(a)).toFixed(1), (cy + q*Math.sin(a)).toFixed(1)]; }
+  f.forEach(function(x, i){
+    var a = p(w, r), b = p(w + x[1], r), m = p(w + x[1]/2, 62), g = p(w + x[1]/2, 112);
+    s += '<path d="M' + cx + ' ' + cy + 'L' + a.join(" ") + 'A' + r + ' ' + r + ' 0 ' + (x[1] > 180 ? 1 : 0) + ' 1 ' + b.join(" ") + 'z" style="fill:' + (i === 1 ? "var(--mathe-soft)" : "var(--surface-page)") + '; stroke:var(--fg-1); stroke-width:2.5; stroke-linejoin:round"/>' +
+      ma9wTxt(m[0], +m[1] + 8, x[0], "font-weight:700; font-size:23px");
+    if(x[2]) s += ma9wTxt(g[0], +g[1] + 7, x[1] + "°");
+    w += x[1];
+  });
+  return ma9wSvg(430, 204, s + '<path d="M205 6h20l-10 24z" style="fill:var(--mathe)"/>');
+}
+/* Saeulen relativer Haeufigkeiten: w = [[Name, Wert], …], Achse bis 0,5 */
+function ma9wSaeulen(w){
+  var s = "", i;
+  for(i = 0; i <= 5; i++){
+    s += '<path d="M55 ' + (175 - i*28) + 'H400" style="stroke:var(--fg-2); stroke-width:' + (i ? 0.7 : 2) + '; opacity:' + (i ? 0.5 : 1) + '"/>';
+    if(i % 2 === 0) s += '<text x="46" y="' + (181 - i*28) + '" text-anchor="end" style="fill:var(--fg-1)">' + (i ? "0," + i : "0") + '</text>';
+  }
+  w.forEach(function(x, k){
+    s += '<rect x="' + (90 + k*105) + '" y="' + (175 - x[1]*280) + '" width="60" height="' + x[1]*280 + '" style="fill:var(--mathe)"/>' + ma9wTxt(120 + k*105, 198, x[0]);
+  });
+  return ma9wSvg(430, 206, s + '<text x="55" y="18" style="fill:var(--fg-1); font-weight:600">relative Häufigkeit</text>');
+}
+KATALOGE.push({ id:"ma9_wahrsch",
+  titel:"Mathematik — Wahrscheinlichkeit", fach:"Mathematik", stufe:"9", inhalt:"Wahrscheinlichkeit",
+  unter:"Klasse 9, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen. Würfel und Münzen sind fair, wenn nichts anderes dasteht", bezug:"Checkliste 9",
+  kategorien:[
+  jK("Ergebnis und Ereignis", [
+    ["I", "Gib an", "K6", 1, "Ergebnismenge und Ereignis", "Aus dem Wort SOMMER wird ein Buchstabe blind gezogen und notiert.<br><br>**Gib** die Ergebnismenge und das Ereignis „Vokal“ als Mengen **an**.",
+      ["Ergebnismenge: {S; O; M; E; R}. Das M steht nur einmal in der Menge.", "Ereignis „Vokal“: {O; E}"]],
+    ["I–II", "Nenne", "K2", 2, "Gegenereignis in Worten", "Eine Münze wird dreimal geworfen. **Nenne** jeweils das Gegenereignis:<br>a) „keinmal Kopf“<br>b) „höchstens einmal Kopf“<br>c) „alle drei Würfe gleich“",
+      ["a) „mindestens einmal Kopf“", "b) „mindestens zweimal Kopf“", "c) „Kopf und Zahl kommen beide vor“", "Merke: Zum Gegenereignis gehören **alle** übrigen Ergebnisse."]],
+    ["II", "Beschreibe", "K5, K2", 2, "Mengen und Worte wechseln", "Ein roter und ein blauer Würfel werden geworfen. $(3|5)$ heißt: Rot zeigt 3, Blau zeigt 5.<br><br>a) **Gib** „Augensumme 4“ als Menge **an**.<br>b) **Beschreibe** ${(3|6); (4|5); (5|4); (6|3)}$ in Worten.",
+      ["a) ${(1|3); (2|2); (3|1)}$", "$(1|3)$ und $(3|1)$ sind verschiedene Ergebnisse, $(2|2)$ gibt es nur einmal.", "b) „Die Augensumme ist 9.“"]],
+    ["II–III", "Korrigiere", "K1, K6", 3, "Fehler beim Gegenereignis", "Bei drei Ja-Nein-Fragen wird geraten. Mila sagt: „Alles richtig hat die Wahrscheinlichkeit $~{1|8}$. Das Gegenereignis ist alles falsch, also $~{7|8}$.“<br><br>**Erkläre** den Fehler und **korrigiere**.",
+      ["Das Gegenereignis zu „alles richtig“ ist „**mindestens eine** Antwort falsch“. Es hat die Wahrscheinlichkeit $1 - ~{1|8} = ~{7|8}$.", "„Alles falsch“ ist nur ein Teil davon: $~{1|2}·~{1|2}·~{1|2} = ~{1|8}$"]],
+    ["III", "Beurteile", "K1, K6", 4, "Bedingung für ein Gegenereignis", "Ein Würfel wird geworfen.<br>$A$: „gerade Zahl“, $B$: „Primzahl“<br><br>Tarek sagt: „$P(A) + P(B) = 1$, also ist $B$ das Gegenereignis zu $A$.“ **Beurteile** die Aussage.",
+      ["$A = {2; 4; 6}$ und $B = {2; 3; 5}$, also $P(A) = P(B) = ~{1|2}$. Die Summe stimmt.", "Trotzdem ist die Folgerung **falsch**: Die 2 gehört zu beiden Ereignissen, die 1 zu keinem.", "Das Gegenereignis enthält genau die Ergebnisse, die nicht in $A$ liegen: $!{A} = {1; 3; 5}$"]]
+  ]),
+  jK("Laplace oder nicht?", [
+    ["I", "Berechne", "K6", 1, "Laplace-Regel", "Auf 15 gleichen Karten stehen die Zahlen 1 bis 15. Eine Karte wird blind gezogen.<br><br>**Berechne** die Wahrscheinlichkeit für „durch 4 teilbar“.",
+      ["Günstig: 4, 8 und 12", "$P = ~{3|15} = ~{1|5} = 20 %$"]],
+    ["I–II", "Entscheide", "K1", 2, "Laplace-Experiment erkennen", "**Entscheide** und begründe kurz, ob die Ergebnisse gleich wahrscheinlich sind.<br>a) Kronkorken werfen: Innenseite oben oder unten<br>b) von 26 Karten A bis Z eine blind ziehen: Buchstabe<br>c) dieselben Karten: Vokal oder Konsonant",
+      ["a) **Nein**, davon kann man nicht ausgehen. Der Kronkorken hat zwei verschiedene Seiten.", "b) **Ja**, jede Karte hat die Wahrscheinlichkeit $~{1|26}$.", "c) **Nein**, es gibt nur 5 Vokale, aber 21 Konsonanten."]],
+    ["II", "Bestimme", "K5, K6", 3, "Glücksrad mit ungleichen Feldern", "Das Glücksrad wird einmal gedreht.<br><br>**Bestimme** die Wahrscheinlichkeiten für A, B und C. Gib ein Ereignis mit der Wahrscheinlichkeit $~{2|3}$ an.",
+      ["Anteil am Vollwinkel: $P(B) = ~{120|360} = ~{1|3}$ und $P(C) = ~{60|360} = ~{1|6}$", "$P(A) = ~{180|360} = ~{1|2}$", "„A oder C“ (nicht B): $~{1|2} + ~{1|6} = ~{2|3}$"],
+      ma9wRad([["A", 180, 0], ["B", 120, 1], ["C", 60, 1]])],
+    ["II–III", "Beurteile", "K1, K3", 4, "Augensummen vergleichen", "Zwei Würfel werden geworfen. Ayla gewinnt bei Augensumme 5, Jakob bei 10.<br><br>Jakob sagt: „Das ist fair. 5 ist 1 + 4 oder 2 + 3, und 10 ist 4 + 6 oder 5 + 5.“ **Beurteile** das.",
+      ["Gleich wahrscheinlich sind die 36 Paare, wenn man die Würfel unterscheidet.", "Summe 5: $(1|4)$, $(4|1)$, $(2|3)$, $(3|2)$, also $~{4|36}$", "Summe 10: $(4|6)$, $(6|4)$, $(5|5)$, also $~{3|36}$", "**Nicht fair**, Ayla hat die größere Chance. $(5|5)$ gibt es nur einmal."]],
+    ["III", "Ermittle", "K3, K1", 5, "Urneninhalt anpassen", "In einer Urne sind 4 rote und 8 blaue Kugeln. Es sollen nur rote Kugeln dazukommen, danach wird eine Kugel blind gezogen.<br><br>a) **Ermittle**, wie viele es sein müssen, damit $P([rot]) = ~{3|5}$ gilt.<br>b) **Begründe**, ob $P([rot]) = 1$ möglich ist.",
+      ["a) Die 8 blauen Kugeln bleiben und sind dann $~{2|5}$ aller Kugeln.", "$~{1|5}$ sind 4 Kugeln, insgesamt also 20 Kugeln.", "Davon sind 12 rot. Es kommen **8 rote** dazu.", "b) **Nein.** Die blauen Kugeln bleiben in der Urne, ihr Anteil wird nur kleiner, aber nie 0."]]
+  ]),
+  jK("Häufigkeit und Prognose", [
+    ["I", "Berechne", "K6", 1, "Relative Häufigkeit", "Ein Kronkorken landete bei 80 Würfen 48-mal mit der Innenseite nach oben.<br><br>**Berechne** die relative Häufigkeit als gekürzten Bruch und in Prozent.",
+      ["$~{48|80} = ~{3|5}$", "$~{3|5} = 0,6 = 60 %$"]],
+    ["I–II", "Berechne", "K4, K2", 2, "Prognose", "Ein Glücksrad auf dem Schulfest zeigt mit der Wahrscheinlichkeit 0,15 „Preis“. Es wird 400-mal gedreht.<br><br>**Berechne**, wie viele Preise zu erwarten sind. Erkläre, warum es nicht genau so viele sein müssen.",
+      ["$400·0,15 = 60$, also etwa **60 Preise**", "Die Prognose ist ein Richtwert. Der Zufall führt zu kleinen Abweichungen, zum Beispiel 54 oder 67 Preise."]],
+    ["II", "Beschreibe", "K5, K4", 3, "Wahrscheinlichkeit schätzen", "Ein Glücksrad hat 5 gleich große Felder, einige sind gelb. Das Diagramm zeigt die relative Häufigkeit $h$ von „Gelb“ nach $n$ Drehungen.<br><br>**Beschreibe** den Verlauf und **bestimme**, wie viele Felder vermutlich gelb sind.",
+      ["Am Anfang schwankt $h$ stark, danach immer weniger.", "Bei vielen Drehungen liegt $h$ nahe bei 0,4. Das ist ein guter Schätzwert für die Wahrscheinlichkeit.", "$0,4 = ~{2|5}$, also vermutlich **2 gelbe Felder**"],
+      kDia({xmax:500, ymax:0.8, gx:100, gy:0.2, xname:"n", yname:"h", linien:[{p:[[10, 0.7], [20, 0.55], [30, 0.467], [50, 0.36], [80, 0.4375], [100, 0.42], [150, 0.38], [200, 0.415], [250, 0.392], [300, 0.407], [350, 0.397], [400, 0.4025], [450, 0.398], [500, 0.402]]}]})],
+    ["II–III", "Erkläre", "K1, K2", 3, "Zufall hat kein Gedächtnis", "Eine faire Münze zeigte fünfmal hintereinander Kopf. Leo sagt: „Jetzt ist Zahl dran, sonst gleicht sich das nie aus.“<br><br>**Erkläre**, was daran falsch ist.",
+      ["Die Münze hat kein Gedächtnis. Beim nächsten Wurf ist $P([Zahl]) = ~{1|2}$ wie immer.", "Zahl muss nichts aufholen. Der Vorsprung von Kopf fällt bei vielen Würfen nur immer weniger ins Gewicht.", "Beispiel: Danach 1000 Würfe mit 500-mal Kopf ergeben $~{505|1005} ≈ 50,2 %$."]],
+    ["III", "Beurteile", "K1, K4", 5, "Anzahl der Versuche beachten", "Zwei Würfel werden geprüft.<br>Würfel A: 30 Würfe, 8 Sechsen<br>Würfel B: 1200 Würfe, 260 Sechsen<br><br>**Beurteile**, bei welchem Würfel der Verdacht besser begründet ist, dass er nicht fair ist.",
+      ["Zu erwarten sind bei A $30·~{1|6} = 5$ und bei B $1200·~{1|6} = 200$ Sechsen.", "Relative Häufigkeiten: A etwa 27 %, B etwa 22 %, fair wären etwa 17 %.", "A weicht stärker ab, aber bei nur 30 Würfen sind solche Schwankungen normal.", "Bei 1200 Würfen müsste der Anteil nahe an $~{1|6}$ liegen. Der Verdacht ist bei **B** besser begründet."]]
+  ]),
+  jK("Baumdiagramm und Pfade", [
+    ["I", "Bestimme", "K5", 1, "Baumdiagramm ergänzen", "**Bestimme** die fehlenden Wahrscheinlichkeiten $x$ und $y$.",
+      ["Die Äste, die von einem Punkt ausgehen, ergeben zusammen 1.", "$x = 1 - ~{5|8} = ~{3|8}$", "$y = 1 - ~{1|3} = ~{2|3}$"],
+      ma9wBaum([["A", "5/8", [["C", "1/3"], ["D", "y"]]], ["B", "x", [["C", "1/2"], ["D", "1/2"]]]])],
+    ["I–II", "Berechne", "K6", 2, "Produktregel", "Ein Glücksrad zeigt mit der Wahrscheinlichkeit 0,3 Rot, sonst Blau. Es wird zweimal gedreht.<br><br>**Berechne** die Wahrscheinlichkeit für<br>a) zweimal Rot,<br>b) erst Rot, dann Blau.",
+      ["Entlang eines Pfades wird multipliziert.", "a) $0,3·0,3 = 0,09$", "b) $0,3·0,7 = 0,21$"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler bei den Pfadregeln", "Hanna trifft jeden Elfmeter mit der Wahrscheinlichkeit 0,8. Sie schießt zweimal und rechnet:<br>a) zwei Treffer: $0,8 + 0,8 = 1,6$<br>b) genau ein Treffer: $0,8·0,2 = 0,16$<br><br>**Erkläre** die Fehler und **korrigiere**.",
+      ["a) Entlang des Pfades wird multipliziert: $0,8·0,8 = 0,64$. Mehr als 1 kann eine Wahrscheinlichkeit nie sein.", "b) Ein Pfad fehlt. Der Treffer kann zuerst oder zuletzt fallen.", "$0,8·0,2 + 0,2·0,8 = 0,32$"]],
+    ["II–III", "Bestimme", "K1, K3", 4, "Mindestens einmal", "Ein Würfel wird dreimal geworfen. Noah sagt: „Die Wahrscheinlichkeit für mindestens eine 6 ist $3·~{1|6} = ~{1|2}$.“<br><br>**Widerlege** den Rechenweg, indem du ihn auf sechs Würfe überträgst. **Bestimme** den richtigen Wert für drei Würfe.",
+      ["Bei sechs Würfen ergäbe sein Weg $6·~{1|6} = 1$. Eine 6 wäre sicher, das stimmt nicht.", "Gegenereignis: „keine 6“ mit $~{5|6}·~{5|6}·~{5|6} = ~{125|216}$", "$P = 1 - ~{125|216} = ~{91|216}$, das sind etwa 42 %."]],
+    ["III", "Untersuche", "K3, K4", 5, "Faires Spiel", "Ein Glücksrad ist zu $~{3|4}$ rot und zu $~{1|4}$ blau. Es wird zweimal gedreht. Team A gewinnt bei zwei gleichen Farben, Team B bei zwei verschiedenen.<br><br>**Untersuche**, ob das Spiel fair ist. Ändere das Glücksrad so, dass es fair ist.",
+      ["Gleiche Farben: $~{3|4}·~{3|4} + ~{1|4}·~{1|4} = ~{10|16} = ~{5|8}$", "Verschiedene Farben: $1 - ~{5|8} = ~{3|8}$, also **nicht fair**", "Halb rot, halb blau: Gleiche Farben haben $~{1|4} + ~{1|4} = ~{1|2}$. Dann ist es fair."]]
+  ]),
+  jK("Mit oder ohne Zurücklegen", [
+    ["I", "Entscheide", "K4", 1, "Urnenmodell wählen", "**Entscheide**: Ziehen mit oder ohne Zurücklegen?<br>a) Ein Würfel wird dreimal geworfen.<br>b) Zwei Kinder der Klasse werden für ein Team ausgelost.<br>c) Eine PIN besteht aus vier zufälligen Ziffern, Ziffern dürfen mehrfach vorkommen.",
+      ["a) **mit**: Jede Zahl kann erneut fallen.", "b) **ohne**: Kein Kind kann zweimal ausgelost werden.", "c) **mit**: Jede Ziffer steht immer wieder zur Wahl."]],
+    ["I–II", "Berechne", "K6, K4", 2, "Ziehen ohne Zurücklegen", "In einer Tüte sind 3 rote und 7 gelbe Bonbons. Amira zieht blind eines und isst es, dann zieht sie ein zweites.<br><br>**Berechne** die Wahrscheinlichkeit für zwei rote Bonbons.",
+      ["1. Zug: $~{3|10}$, 2. Zug: noch 2 rote von 9, also $~{2|9}$", "$~{3|10}·~{2|9} = ~{6|90} = ~{1|15}$"]],
+    ["II", "Bestimme", "K5, K6", 3, "Baumdiagramm deuten", "Aus einer Urne mit roten (R) und blauen (B) Kugeln wird zweimal blind gezogen.<br><br>**Bestimme** den Inhalt der Urne vor dem ersten Zug, begründe, ob zurückgelegt wird, und berechne $P([zwei verschiedene Farben])$.",
+      ["Inhalt: 4 rote und 5 blaue Kugeln", "**Ohne Zurücklegen:** Im 2. Zug sind nur noch 8 Kugeln da.", "$~{4|9}·~{5|8} + ~{5|9}·~{4|8} = ~{40|72} = ~{5|9}$"],
+      ma9wBaum([["R", "4/9", [["R", "3/8"], ["B", "5/8"]]], ["B", "5/9", [["R", "4/8"], ["B", "4/8"]]]])],
+    ["II–III", "Vergleiche", "K3, K1", 4, "Mit und ohne Zurücklegen", "In einer Urne sind 2 rote und 2 blaue Kugeln. Es wird zweimal blind gezogen.<br><br>**Vergleiche** die Wahrscheinlichkeit für zwei verschiedene Farben mit und ohne Zurücklegen. Erkläre den Unterschied ohne Formel.",
+      ["Mit Zurücklegen: $~{1|2}·~{1|2} + ~{1|2}·~{1|2} = ~{1|2}$", "Ohne Zurücklegen: $~{2|4}·~{2|3} + ~{2|4}·~{2|3} = ~{2|3}$", "Ohne Zurücklegen fehlt eine Kugel der ersten Farbe. Die andere Farbe ist dann in der Überzahl."]],
+    ["III", "Beurteile", "K1, K3", 5, "Sockenproblem", "In einer Schublade liegen lose 6 schwarze und 4 weiße Socken. Emil greift im Dunkeln zwei heraus und sagt: „Zwei Farben, also passen sie mit 50 %.“<br><br>**Beurteile** das. **Bestimme**, bei wie vielen Socken er sicher zwei gleichfarbige hat.",
+      ["Zwei schwarze: $~{6|10}·~{5|9} = ~{30|90}$, zwei weiße: $~{4|10}·~{3|9} = ~{12|90}$", "Zusammen $~{42|90} = ~{7|15}$, etwa 47 %. Emils Wert liegt nahe daran, seine Begründung ist aber **falsch**.", "„Passt“ und „passt nicht“ sind nicht automatisch gleich wahrscheinlich.", "Sicher ist es bei **3 Socken**: Bei nur zwei Farben muss eine doppelt vorkommen."]]
+  ])
+]});
+/* ENDE PAKET ma9_wahrsch */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -25117,6 +25242,53 @@ Q_SAETZE.push({ fach:"Physik", stufe:"9", titel:"Dichte, Druck, Auftrieb",
   ])
 });
 /* ENDE PAKET ph9_druck */
+
+/* PAKET QUIZ ma9_wahrsch */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"9", titel:"Wahrscheinlichkeit",
+  unter:"Klasse 9, Training: Ergebnis und Ereignis, Laplace-Regel, Gegenereignis, Baumdiagramm und Pfadregeln, mit und ohne Zurücklegen, relative Häufigkeit. Ohne Taschenrechner. Würfel und Münzen sind fair, wenn nichts anderes dasteht.",
+  sekunden:45, bereiche:["Ergebnis und Ereignis", "Laplace-Regel", "Gegenereignis", "Baumdiagramm und Pfadregeln", "Mit und ohne Zurücklegen", "Häufigkeit und Prognose"],
+  fragen:jQ([
+    [0, "Welche Aussage stimmt?", ["Ein Ereignis ist eine Menge von Ergebnissen.", "Ein Ergebnis ist eine Menge von Ereignissen.", "Ergebnis und Ereignis bedeuten dasselbe.", "Ein Ereignis tritt bei jedem Versuch ein."], "Beispiel Würfel: 4 ist ein Ergebnis, „gerade Zahl“ ist das Ereignis ${2; 4; 6}$."],
+    [0, "Ein Würfel wird geworfen. Welche Menge gehört zu „höchstens 4“?", ["${1; 2; 3; 4}$", "${4; 5; 6}$", "${1; 2; 3}$", "${5; 6}$"], "„Höchstens 4“ heißt 4 oder weniger. ${4; 5; 6}$ ist „mindestens 4“."],
+    [0, "Zwei Würfel werden geworfen. Notiert wird, um wie viel sich die Zahlen unterscheiden. Wie viele Ergebnisse gibt es?", ["6", "5", "11", "36"], "Der Unterschied kann 0, 1, 2, 3, 4 oder 5 sein. Die 0 wird leicht vergessen."],
+    [0, "Eine Münze wird dreimal geworfen, die Reihenfolge zählt. Wie viele Ergebnisse gibt es?", ["8", "6", "4", "3"], "$2·2·2 = 8$. Ohne Reihenfolge wären es nur 4."],
+    [0, "Zwei Würfel werden geworfen. Welches Ereignis ist unmöglich?", ["Die Summe ist 1.", "Das Produkt ist 1.", "Beide Zahlen sind gleich.", "Die Summe ist 12."], "Die kleinste Summe ist $1 + 1 = 2$. Das Produkt 1 entsteht bei zwei Einsen."],
+    [1, "Bei welchem Versuch sind alle Ergebnisse gleich wahrscheinlich?", ["eine von 20 Losnummern blind ziehen", "eine Reißzwecke werfen: Spitze oben oder nicht", "Elfmeter schießen: Tor oder kein Tor", "Wetter morgen: Regen oder kein Regen"], "Zwei mögliche Ergebnisse heißt noch nicht, dass beide die Wahrscheinlichkeit $~{1|2}$ haben."],
+    [1, "In einem Beutel sind 4 rote und 6 grüne Kugeln. Eine wird blind gezogen. Wie groß ist $P([rot])$?", ["$~{2|5}$", "$~{2|3}$", "$~{1|4}$", "$~{1|2}$"], "Günstig durch **alle**: $~{4|10} = ~{2|5}$. Bei $~{4|6}$ wurde nur durch die grünen geteilt."],
+    [1, "Wie groß ist $P([C])$ bei einer Drehung?", ["$~{1|8}$", "$~{1|3}$", "$~{1|4}$", "$~{45|100}$"], "$~{45|360} = ~{1|8}$. Die Felder sind verschieden groß, deshalb nicht $~{1|3}$.",
+      ma9wRad([["A", 180, 0], ["B", 135, 1], ["C", 45, 1]])],
+    [1, "Zwei faire Münzen werden geworfen. Wie wahrscheinlich ist „einmal Kopf und einmal Zahl“?", ["$~{1|2}$", "$~{1|3}$", "$~{1|4}$", "$~{3|4}$"], "Gleich wahrscheinlich sind KK, KZ, ZK und ZZ. Zwei davon passen."],
+    [1, "Ein Würfel wird geworfen. Welches Ereignis hat die Wahrscheinlichkeit $~{1|3}$?", ["durch 3 teilbar", "größer als 3", "genau 3", "höchstens 3"], "Durch 3 teilbar sind 3 und 6: $~{2|6} = ~{1|3}$"],
+    [1, "Zwei Würfel werden geworfen. Welche Augensumme ist am wahrscheinlichsten?", ["7", "6", "12", "Alle sind gleich wahrscheinlich."], "Für die 7 gibt es 6 von 36 Paaren, für die 6 nur 5 und für die 12 nur eines."],
+    [2, "Es gilt $P(E) = 0,08$. Wie groß ist $P(!{E})$?", ["$0,92$", "$0,2$", "$0,82$", "$1,08$"], "$1 - 0,08 = 0,92$"],
+    [2, "Eine Münze wird viermal geworfen. Was ist das Gegenereignis zu „mindestens einmal Zahl“?", ["viermal Kopf", "viermal Zahl", "genau einmal Zahl", "höchstens einmal Zahl"], "„Mindestens einmal Zahl“ tritt nur dann nicht ein, wenn gar keine Zahl fällt."],
+    [2, "Aus den Zahlen 1 bis 10 wird eine gezogen. Was ist das Gegenereignis zu „kleiner als 4“?", ["mindestens 4", "größer als 4", "höchstens 4", "genau 4"], "Übrig bleiben 4 bis 10. Die 4 gehört dazu."],
+    [2, "Eine Münze wird dreimal geworfen. Wie wahrscheinlich ist „mindestens einmal Kopf“?", ["$~{7|8}$", "$~{3|8}$", "$~{1|8}$", "$~{1|2}$"], "$1 - P([keinmal Kopf]) = 1 - ~{1|8} = ~{7|8}$. $~{3|8}$ gehört zu „genau einmal Kopf“."],
+    [2, "Ein Team gewinnt mit der Wahrscheinlichkeit 0,5 und verliert mit 0,3. Sonst endet das Spiel unentschieden. Wie groß ist $P([kein Sieg])$?", ["$0,5$", "$0,3$", "$0,2$", "$0,8$"], "$1 - 0,5 = 0,5$. Zu „kein Sieg“ gehört auch das Unentschieden: $0,3 + 0,2$."],
+    [3, "Wie berechnest du die Wahrscheinlichkeit eines Pfades?", ["Werte entlang des Pfades multiplizieren", "Werte entlang des Pfades addieren", "Wert am letzten Ast des Pfades ablesen", "Mittelwert der Äste des Pfades bilden"], "Das ist die Produktregel. Addiert werden erst die Ergebnisse verschiedener Pfade."],
+    [3, "Wie wahrscheinlich ist „erst A, dann B“?", ["$0,3$", "$1,1$", "$0,6$", "$0,1$"], "$0,5·0,6 = 0,3$. $0,1$ gehört zu „erst B, dann A“.",
+      ma9wBaum([["A", "0,5", [["A", "0,4"], ["B", "0,6"]]], ["B", "0,5", [["A", "0,2"], ["B", "0,8"]]]])],
+    [3, "Welche Zahl gehört an die Stelle $x$?", ["$0,4$", "$0,3$", "$0,1$", "$0,6$"], "Die Äste, die vom selben Punkt ausgehen, ergeben zusammen 1: $1 - 0,6 = 0,4$",
+      ma9wBaum([["R", "0,7", [["R", "0,6"], ["B", "x"]]], ["B", "0,3", [["R", "0,9"], ["B", "0,1"]]]])],
+    [3, "Ein Glücksrad zeigt mit der Wahrscheinlichkeit $~{1|4}$ Rot. Wie wahrscheinlich ist bei zwei Drehungen zweimal Rot?", ["$~{1|16}$", "$~{1|2}$", "$~{1|8}$", "$~{1|4}$"], "$~{1|4}·~{1|4} = ~{1|16}$. Bei $~{1|2}$ wurde addiert."],
+    [3, "Zu einem Ereignis gehören zwei Pfade mit den Wahrscheinlichkeiten 0,2 und 0,3. Wie wahrscheinlich ist es?", ["$0,5$", "$0,06$", "$0,25$", "$0,6$"], "Summenregel: $0,2 + 0,3 = 0,5$. Verschiedene Pfade werden addiert."],
+    [3, "Kaan trifft jeden Freiwurf mit der Wahrscheinlichkeit 0,7. Er wirft zweimal. Wie wahrscheinlich ist genau ein Treffer?", ["$0,42$", "$0,21$", "$0,49$", "$0,91$"], "Zwei Pfade: $0,7·0,3 + 0,3·0,7 = 0,42$. $0,91$ gehört zu „mindestens ein Treffer“."],
+    [3, "Eine Münze wird fünfmal geworfen. Wie viele Pfade hat das vollständige Baumdiagramm?", ["32", "10", "25", "16"], "Jede Stufe verdoppelt die Zahl der Pfade: $2^{5} = 32$"],
+    [4, "In einer Urne sind 5 rote und 3 blaue Kugeln. Rot wird blind gezogen und **nicht** zurückgelegt. Wie wahrscheinlich ist Rot im 2. Zug?", ["$~{4|7}$", "$~{5|8}$", "$~{4|8}$", "$~{5|7}$"], "Es fehlt eine rote Kugel: noch 4 rote von insgesamt 7."],
+    [4, "Welcher Versuch passt zum Ziehen **ohne** Zurücklegen?", ["zwei Karten vom Stapel nehmen", "zweimal denselben Würfel werfen", "ein Glücksrad zweimal drehen", "eine Münze zweimal werfen"], "Die erste Karte kann nicht noch einmal gezogen werden. Bei den anderen ist jedes Ergebnis erneut möglich."],
+    [4, "In einer Urne sind 1 rote und 2 blaue Kugeln. Es wird zweimal blind **ohne** Zurücklegen gezogen. Wie wahrscheinlich ist zweimal Blau?", ["$~{1|3}$", "$~{4|9}$", "$~{2|3}$", "$~{1|6}$"], "$~{2|3}·~{1|2} = ~{1|3}$. $~{4|9}$ gilt mit Zurücklegen."],
+    [4, "Welcher Urnenversuch passt zum Baum?", ["3 rote, 4 blaue, mit Zurücklegen", "3 rote, 4 blaue, ohne Zurücklegen", "3 rote, 7 blaue, mit Zurücklegen", "4 rote, 3 blaue, ohne Zurücklegen"], "$~{3|7}$ heißt 3 rote von 7 Kugeln. Im 2. Zug sind alle Werte gleich geblieben, also wurde zurückgelegt.",
+      ma9wBaum([["R", "3/7", [["R", "3/7"], ["B", "4/7"]]], ["B", "4/7", [["R", "3/7"], ["B", "4/7"]]]])],
+    [4, "Auf einem von zehn Zetteln ist ein Kreuz. Zehn Kinder ziehen nacheinander blind je einen Zettel. Wer hat die größte Chance auf das Kreuz?", ["alle gleich", "das erste Kind", "das fünfte Kind", "das letzte Kind"], "Jedes Kind: $~{1|10}$. Zum Beispiel das zweite: $~{9|10}·~{1|9} = ~{1|10}$"],
+    [5, "Bei 40 Würfen fiel 8-mal die 6. Wie groß ist die relative Häufigkeit?", ["20 %", "8 %", "32 %", "5 %"], "$~{8|40} = ~{1|5} = 20 %$"],
+    [5, "Ein fairer Würfel wird sehr oft geworfen. Was ist zu erwarten?", ["Der Anteil der Sechsen liegt nahe bei $~{1|6}$.", "Jede Zahl fällt genau gleich oft.", "Unter je sechs Würfen ist eine 6.", "Lange ohne 6 macht eine 6 wahrscheinlicher."], "Der **Anteil** nähert sich der Wahrscheinlichkeit an. Eine feste Reihenfolge oder Anzahl folgt daraus nicht."],
+    [5, "Eine faire Münze zeigte fünfmal nacheinander Kopf. Wie groß ist $P([Zahl])$ beim nächsten Wurf?", ["genau $~{1|2}$", "größer als $~{1|2}$", "genau $~{1|64}$", "genau $~{5|6}$"], "Die Münze hat kein Gedächtnis. $~{1|64}$ ist die Wahrscheinlichkeit für die ganze Reihe aus sechs Würfen."],
+    [5, "Welche Urne passt zu 1000 Zügen mit Zurücklegen?", ["5 rote, 3 blaue, 2 grüne", "4 rote, 3 blaue, 3 grüne", "3 rote, 5 blaue, 2 grüne", "5 rote, 5 blaue, 2 grüne"], "Die Anteile liegen nahe bei 0,5, 0,3 und 0,2, also bei 5, 3 und 2 von 10 Kugeln.",
+      ma9wSaeulen([["rot", 0.49], ["blau", 0.31], ["grün", 0.2]])],
+    [5, "Ein Würfel wird 300-mal geworfen. Wie oft ist „1 oder 2“ ungefähr zu erwarten?", ["100-mal", "50-mal", "150-mal", "200-mal"], "$P = ~{2|6} = ~{1|3}$ und $300·~{1|3} = 100$"]
+  ])
+});
+/* ENDE PAKET ma9_wahrsch */
 
 /* == ENDE QUIZ-PAKETE == */
 
