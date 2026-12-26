@@ -13448,6 +13448,117 @@ KATALOGE.push({ id:"ma5_koerper",
 ]});
 /* ENDE PAKET ma5_koerper */
 
+/* PAKET JEOPARDY ma6_teilbarkeit */
+/* Zeichenhilfen in Pixeln, y nach unten: Weg (art: 0 Linie, 1 betont, 2 duenn), Text, Rahmen */
+function ma6tW(d, art){
+  return '<path d="' + d + '" style="fill:none; stroke-linecap:round; stroke-linejoin:round; ' + ['stroke:var(--fg-1); stroke-width:2.5', 'stroke:var(--mathe); stroke-width:3.5', 'stroke:var(--fg-2); stroke-width:1.5'][art || 0] + '"/>';
+}
+function ma6tT(x, y, t){ return '<text x="' + x + '" y="' + y + '" text-anchor="middle" style="fill:var(--fg-1)">' + t + '</text>'; }
+function ma6tSvg(b, h, inhalt){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + b + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:20px">' + inhalt + '</svg></div>';
+}
+/* Zerlegungsbaum: oben eine Zahl, darunter zwei, unten vier; "" = leeres Kaestchen */
+function ma6tBaum(z){
+  var p = [[300, 22], [200, 82], [400, 82], [150, 142], [250, 142], [350, 142], [450, 142]];
+  return ma6tSvg(600, 164, [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]].map(function(k){ return ma6tW("M" + p[k[0]][0] + " " + p[k[0]][1] + "L" + p[k[1]][0] + " " + p[k[1]][1], 2); }).join("") +
+    p.map(function(q, i){
+      return '<rect x="' + (q[0] - 27) + '" y="' + (q[1] - 18) + '" width="54" height="36" rx="6" style="fill:' + (z[i] ? "var(--mathe-soft)" : "var(--surface-page)") + '; stroke:var(--fg-1); stroke-width:2"/>' + (z[i] ? ma6tT(q[0], q[1] + 7, z[i]) : "");
+    }).join(""));
+}
+/* Zahlentafel 1 bis 30: Vielfache von a gefaerbt, Vielfache von b eingekreist */
+function ma6tTafel(a, b){
+  var s = "", i, x, y;
+  for(i = 1; i <= 30; i++){
+    x = 90 + ((i - 1) % 10)*42; y = 4 + Math.floor((i - 1)/10)*42;
+    s += '<rect x="' + x + '" y="' + y + '" width="42" height="42" style="fill:' + (i % a ? "none" : "var(--mathe-soft)") + '; stroke:var(--fg-2); stroke-width:1.5"/>';
+    if(i % b === 0) s += '<circle cx="' + (x + 21) + '" cy="' + (y + 21) + '" r="17" style="fill:none; stroke:var(--mathe); stroke-width:3"/>';
+    s += ma6tT(x + 21, y + 28, i);
+  }
+  return ma6tSvg(600, 134, s);
+}
+/* drei gleich grosse Spruenge ab 0, nur die letzte Landung ist beschriftet */
+function ma6tSpruenge(ziel){
+  var s = ma6tW("M60 74H545M536 68l9 6l-9 6"), i;
+  for(i = 0; i < 4; i++) s += ma6tW("M" + (80 + 135*i) + " 66v16");
+  for(i = 0; i < 3; i++) s += ma6tW("M" + (80 + 135*i) + " 62Q" + (147.5 + 135*i) + " -24 " + (215 + 135*i) + " 62M" + (207 + 135*i) + " 53l8 9l3 -12", 1);
+  return ma6tSvg(600, 112, s + ma6tT(80, 104, "0") + ma6tT(485, 104, ziel));
+}
+/* Plaettchen in r Reihen zu je n */
+function ma6tPlaettchen(r, n){
+  var s = "", i, k;
+  for(i = 0; i < r; i++) for(k = 0; k < n; k++) s += '<circle cx="' + (300 + (k - (n - 1)/2)*40) + '" cy="' + (22 + i*36) + '" r="14" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2"/>';
+  return ma6tSvg(600, 8 + r*36, s);
+}
+KATALOGE.push({ id:"ma6_teilbarkeit",
+  titel:"Mathematik — Teilbarkeit", fach:"Mathematik", stufe:"6", inhalt:"Teilbarkeit",
+  unter:"Klasse 6, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Fachcurriculum 6",
+  kategorien:[
+  jK("Teiler und Vielfache", [
+    ["I", "Nenne", "K6", 1, "Teiler und Vielfache", "**Nenne**<br>a) alle Teiler von 28,<br>b) die ersten vier Vielfachen von 9 (ohne 0).",
+      ["a) In Paaren suchen: $1 · 28$, $2 · 14$, $4 · 7$. Teiler: **1, 2, 4, 7, 14, 28**", "b) **9, 18, 27, 36**"]],
+    ["I–II", "Ergänze", "K2, K1", 2, "Das richtige Wort", "**Ergänze** „Teiler“ oder „Vielfaches“ und begründe mit einer Rechnung. Einmal passt beides:<br>a) 6 ist ein … von 42.<br>b) 72 ist ein … von 8.<br>c) 5 ist ein … von 5.",
+      ["a) **Teiler**, denn $42 : 6 = 7$", "b) **Vielfaches**, denn $9 · 8 = 72$", "c) **Beides** passt, denn $5 : 5 = 1$ und $1 · 5 = 5$"]],
+    ["II", "Bestimme", "K4, K3", 3, "Gruppen im Sport", "30 Kinder sollen in gleich große Gruppen eingeteilt werden. In jeder Gruppe sollen mindestens 4 und höchstens 12 Kinder sein.<br><br>**Bestimme** alle Möglichkeiten.",
+      ["Die Gruppengröße muss ein **Teiler von 30** sein: 1, 2, 3, 5, 6, 10, 15, 30", "Zwischen 4 und 12 liegen 5, 6 und 10.", "Möglich sind **6 Gruppen zu 5**, **5 Gruppen zu 6** oder **3 Gruppen zu 10** Kindern."]],
+    ["II–III", "Widerlege", "K1", 4, "Immer zu zweit?", "Noah sagt: „Teiler findet man immer in Paaren, zum Beispiel $2 · 18 = 36$. Also hat jede Zahl eine gerade Anzahl von Teilern.“<br><br>**Widerlege** das mit der Zahl 36. **Erkläre**, bei welchen Zahlen es nicht klappt.",
+      ["Paare: $1 · 36$, $2 · 18$, $3 · 12$, $4 · 9$, $6 · 6$", "Teiler: 1, 2, 3, 4, 6, 9, 12, 18, 36. Das sind **neun**, also eine ungerade Anzahl.", "Im Paar $6 · 6$ steht **zweimal dieselbe Zahl**. Sie zählt nur einmal.", "Das passiert bei allen Zahlen „Zahl mal sich selbst“, zum Beispiel auch bei 9, 16 und 25."]],
+    ["III", "Untersuche", "K1, K2", 5, "Vielfache addieren", "Lea behauptet: „Addiere ich zwei Vielfache von 7, kommt wieder ein Vielfaches von 7 heraus.“<br>Tom ergänzt: „Und ist eine Summe durch 7 teilbar, dann sind es beide Summanden auch.“<br><br>**Untersuche** beide Aussagen und **begründe**.",
+      ["Lea: Beispiel $14 + 21 = 35$ und $35 = 5 · 7$", "Begründung: 14 sind 2 Siebenerpäckchen, 21 sind 3 Siebenerpäckchen. Zusammen sind es wieder nur ganze Siebenerpäckchen. Das gilt immer, Lea hat **recht**.", "Tom: Gegenbeispiel $3 + 4 = 7$. Die Summe ist durch 7 teilbar, 3 und 4 sind es nicht. Tom hat **nicht recht**."]]
+  ]),
+  jK("Regeln anwenden", [
+    ["I", "Entscheide", "K6", 1, "Letzte Ziffer", "**Entscheide** ohne zu dividieren, welche der Zahlen<br>230 &nbsp;&nbsp; 345 &nbsp;&nbsp; 412<br>teilbar sind<br>a) durch 2, &nbsp; b) durch 5, &nbsp; c) durch 10.",
+      ["a) Letzte Ziffer gerade: **230 und 412**", "b) Letzte Ziffer 0 oder 5: **230 und 345**", "c) Letzte Ziffer 0: nur **230**"]],
+    ["I–II", "Prüfe", "K1, K6", 2, "Endet auf 3", "Elif sagt: „73 endet auf 3, also ist 73 durch 3 teilbar.“<br><br>**Prüfe** das mit der richtigen Regel. Prüfe auch, ob 5274 durch 3 und durch 9 teilbar ist.",
+      ["Es kommt auf die **Quersumme** an, nicht auf die letzte Ziffer.", "73: $7 + 3 = 10$, nicht durch 3 teilbar. Elif hat **nicht recht**.", "5274: $5 + 2 + 7 + 4 = 18$. 18 ist durch 3 und durch 9 teilbar, also ist es 5274 auch."]],
+    ["II", "Bestimme", "K3, K6", 3, "Verwischte Ziffer", "Bei der Zahl 47□ ist die letzte Ziffer verwischt.<br><br>**Bestimme** alle Ziffern, die passen, wenn die Zahl teilbar ist<br>a) durch 2,<br>b) durch 3,<br>c) durch 2 und durch 3.",
+      ["a) gerade Ziffern: **0, 2, 4, 6, 8**", "b) $4 + 7 = 11$. Bis 12, 15 und 18 fehlen 1, 4 und 7: **1, 4, 7**", "c) Nur die **4** steht in beiden Listen. Die Zahl ist 474."]],
+    ["II–III", "Erkläre", "K1, K2", 4, "Nur zwei Ziffern", "Für die Teilbarkeit durch 4 schaut man nur auf die letzten beiden Ziffern.<br><br>**Prüfe** 7316 und 5122. **Erkläre** am Beispiel 7316, warum man die 73 vorn nicht beachten muss.",
+      ["7316: $16 : 4 = 4$, also durch 4 **teilbar**", "5122: 22 ist nicht durch 4 teilbar, also **nicht teilbar**", "$7316 = 73 · 100 + 16$", "$100 = 25 · 4$. Darum sind alle vollen Hunderter durch 4 teilbar. Es kommt nur noch auf die 16 an."]],
+    ["III", "Beurteile", "K1", 5, "Zwei Regeln auf einmal", "**Beurteile** beide Aussagen und **begründe**.<br>A: „Ist eine Zahl durch 2 und durch 4 teilbar, dann ist sie auch durch 8 teilbar.“<br>B: „Ist eine Zahl durch 2 und durch 3 teilbar, dann ist sie auch durch 6 teilbar.“",
+      ["A ist **falsch**. Gegenbeispiel 12: Sie ist durch 2 und durch 4 teilbar, aber nicht durch 8.", "Durch 4 teilbar heißt immer auch durch 2 teilbar. Die 2 bringt nichts Neues.", "B **stimmt**. Vielfache von 3 sind 3, 6, 9, 12, 15, 18, …", "Sie sind abwechselnd ungerade und gerade. Die geraden sind 6, 12, 18, …, also genau die Vielfachen von 6."]]
+  ]),
+  jK("Primzahlen", [
+    ["I", "Nenne", "K6", 1, "Von 10 bis 20", "**Nenne** alle Primzahlen zwischen 10 und 20.",
+      ["Eine Primzahl hat genau zwei Teiler: 1 und sich selbst.", "Es sind **11, 13, 17 und 19**."]],
+    ["I–II", "Entscheide", "K1, K6", 2, "Prim oder nicht?", "**Entscheide** bei jeder Zahl, ob sie eine Primzahl ist, und begründe:<br>1 &nbsp;&nbsp; 2 &nbsp;&nbsp; 37 &nbsp;&nbsp; 51",
+      ["1: **nein**, sie hat nur einen Teiler", "2: **ja**, sie hat genau die Teiler 1 und 2", "37: **ja**, sie hat nur die Teiler 1 und 37", "51: **nein**, denn $51 = 3 · 17$ (Quersumme 6)"]],
+    ["II", "Bestimme", "K5, K1", 3, "Plättchen legen", "Finn legt Plättchen in gleich langen Reihen zu einem vollen Rechteck. Eine einzelne Reihe zählt auch. Gedrehte Rechtecke zählen nicht extra.<br><br>**Bestimme** alle Rechtecke mit 12 und mit 13 Plättchen. Was hat das mit Primzahlen zu tun?",
+      ["12 Plättchen: 1 Reihe zu 12, 2 Reihen zu 6, 3 Reihen zu 4", "13 Plättchen: nur **1 Reihe zu 13**", "Reihen und Plättchen je Reihe sind Teiler der Zahl.", "Geht nur die einzelne Reihe, hat die Zahl nur die Teiler 1 und sich selbst. Dann ist sie (ab 2) eine **Primzahl**."]],
+    ["II–III", "Prüfe", "K1, K6", 4, "Lange genug gesucht?", "Mila prüft 91: „Nicht durch 2, 3 oder 5 teilbar, also eine Primzahl.“<br><br>**Prüfe** ihr Ergebnis. Entscheide dann, ob 97 eine Primzahl ist. **Erkläre**, warum man bei 97 nur Teiler bis 9 testen muss.",
+      ["Mila hat zu früh aufgehört: $91 = 7 · 13$. Die 91 ist **keine** Primzahl.", "97 ist nicht durch 2, 3, 5 oder 7 teilbar. Damit fallen auch 4, 6, 8 und 9 weg.", "Wären beide Zahlen eines Teilerpaares 10 oder größer, dann wäre das Produkt mindestens $10 · 10 = 100$. Das ist zu groß.", "Eine Zahl im Paar müsste also kleiner als 10 sein. 97 ist eine **Primzahl**."]],
+    ["III", "Untersuche", "K1, K3", 5, "Primzahlen addieren", "Jo addiert zwei verschiedene Primzahlen und behauptet: „Das Ergebnis ist nie wieder eine Primzahl.“<br><br>**Untersuche** die Behauptung mit Beispielen. **Erkläre**, wann das Ergebnis eine Primzahl sein kann und wann nicht.",
+      ["Oft stimmt es: $3 + 5 = 8$ und $7 + 11 = 18$", "Gegenbeispiel: $2 + 3 = 5$. Jo hat **nicht recht**.", "Alle Primzahlen außer 2 sind ungerade. Ungerade plus ungerade ist gerade und hier größer als 2, also nie eine Primzahl.", "Es klappt daher nur, wenn die **2** dabei ist, aber nicht immer: $2 + 7 = 9$."]]
+  ]),
+  jK("Primfaktoren", [
+    ["I", "Zerlege", "K6", 1, "Zwei Zahlen zerlegen", "**Zerlege** in Primfaktoren:<br>a) 20<br>b) 63",
+      ["a) $20 = 4 · 5 = 2 · 2 · 5$", "b) $63 = 9 · 7 = 3 · 3 · 7$"]],
+    ["I–II", "Ergänze", "K5, K6", 2, "Baum mit Lücken", "Im Baum steht über zwei Zahlen immer ihr Produkt. **Ergänze** die leeren Felder und schreibe die Primfaktorzerlegung von 90 auf.",
+      ["Rechts in der Mitte: $90 : 6 = 15$", "Unten links: $6 = 2 · 3$, also fehlt die **3**", "Unten rechts: $15 = 3 · 5$, also fehlt die **3**", "$90 = 2 · 3 · 3 · 5$"],
+      ma6tBaum(["90", "6", "", "2", "", "", "5"])],
+    ["II", "Korrigiere", "K1, K6", 3, "Zweimal 60", "Zwei Kinder sollen 60 in Primfaktoren zerlegen.<br>Samuel: $60 = 4 · 15$<br>Mina: $60 = 1 · 2 · 2 · 3 · 5$<br><br>**Erkläre**, was jeweils nicht stimmt, und **korrigiere**.",
+      ["Samuel ist noch nicht fertig: 4 und 15 sind **keine Primzahlen**. $4 = 2 · 2$ und $15 = 3 · 5$", "Bei Mina steht eine 1. Das Produkt stimmt, aber **1 ist keine Primzahl** und gehört nicht in die Zerlegung.", "Richtig: $60 = 2 · 2 · 3 · 5$"]],
+    ["II–III", "Entscheide", "K1, K6", 4, "Teiler ablesen", "Von einer Zahl kennst du nur die Primfaktorzerlegung: $2 · 2 · 3 · 7$.<br><br>**Entscheide** ohne die Zahl auszurechnen, ob sie durch 6, 8, 10 und 14 teilbar ist. **Begründe** jeweils.",
+      ["6: **ja**, denn $6 = 2 · 3$ und beide Faktoren sind dabei", "8: **nein**, denn $8 = 2 · 2 · 2$ und es gibt nur zwei Zweien", "10: **nein**, denn $10 = 2 · 5$ und die 5 fehlt", "14: **ja**, denn $14 = 2 · 7$ und beide Faktoren sind dabei"]],
+    ["III", "Untersuche", "K3, K1", 5, "Kims Geheimzahl", "Kim sagt: „Meine Zahl ist kleiner als 100 und ungerade. In ihrer Zerlegung kommen drei verschiedene Primfaktoren vor.“<br><br>**Untersuche**, ob es so eine Zahl gibt. Welche Zahlen unter 50 gibt es, wenn die Zahl gerade sein darf?",
+      ["Ungerade heißt: Die 2 kommt nicht vor. Die kleinsten Primfaktoren sind dann 3, 5 und 7.", "$3 · 5 · 7 = 105$ ist schon größer als 100. So eine Zahl gibt es **nicht**.", "Mit der 2: $2 · 3 · 5 = 30$ und $2 · 3 · 7 = 42$", "Danach kommt $2 · 2 · 3 · 5 = 60$, das ist zu groß. Unter 50 gibt es nur **30 und 42**."]]
+  ]),
+  jK("Gemeinsames finden", [
+    ["I", "Nenne", "K6", 1, "Gemeinsame Teiler", "**Nenne** alle gemeinsamen Teiler von 12 und 18. Welcher ist der größte?",
+      ["Teiler von 12: 1, 2, 3, 4, 6, 12", "Teiler von 18: 1, 2, 3, 6, 9, 18", "Gemeinsam: **1, 2, 3, 6**. Der größte ist **6**."]],
+    ["I–II", "Bestimme", "K5, K6", 2, "Muster in der Tafel", "Die Vielfachen einer Zahl sind gefärbt, die Vielfachen einer anderen Zahl sind eingekreist.<br><br>**Bestimme** beide Zahlen, ihr kleinstes gemeinsames Vielfaches und das nächste gemeinsame Vielfache.",
+      ["Gefärbt: Vielfache von **6**. Eingekreist: Vielfache von **8**", "Gefärbt und eingekreist ist zuerst die **24**. Das ist das kleinste gemeinsame Vielfache.", "Das nächste ist $2 · 24 = 48$, also **48**."],
+      ma6tTafel(6, 8)],
+    ["II", "Bestimme", "K4, K6", 3, "Zwei Blinklichter", "Ein rotes Licht blinkt alle 6 Sekunden, ein blaues alle 10 Sekunden. Gerade haben beide gleichzeitig geblinkt.<br><br>**Bestimme**, wann sie das nächste Mal gleichzeitig blinken. Wie oft passiert das in den nächsten 100 Sekunden?",
+      ["Rot: 6, 12, 18, 24, 30, …", "Blau: 10, 20, 30, …", "Nach **30 Sekunden** blinken beide wieder gleichzeitig.", "Das wiederholt sich alle 30 Sekunden: nach 30, 60 und 90 Sekunden, also **dreimal**"]],
+    ["II–III", "Korrigiere", "K1, K4", 4, "Tüten für das Fest", "24 Stifte und 36 Sticker sollen auf möglichst viele Tüten verteilt werden. In allen Tüten soll das Gleiche sein, nichts bleibt übrig. Ole rechnet: „Das kleinste gemeinsame Vielfache ist 72, also 72 Tüten.“<br><br>**Erkläre** seinen Fehler und **korrigiere**.",
+      ["72 Tüten sind mehr, als es Stifte gibt. Das kann nicht sein.", "Die Zahl der Tüten muss 24 **und** 36 teilen. Gesucht ist also der größte gemeinsame **Teiler**.", "Gemeinsame Teiler: 1, 2, 3, 4, 6, 12. Der größte ist 12.", "Es werden **12 Tüten**, jede mit 2 Stiften und 3 Stickern."]],
+    ["III", "Untersuche", "K1, K3", 5, "Einfach multiplizieren?", "Ava behauptet: „Das kleinste gemeinsame Vielfache zweier Zahlen finde ich immer, wenn ich sie multipliziere.“<br><br>**Untersuche** das für 3 und 5, für 4 und 6 und für 4 und 9. **Erkläre**, wann Avas Weg klappt.",
+      ["3 und 5: Das kleinste ist 15, und $3 · 5 = 15$. Es klappt.", "4 und 6: Das kleinste ist 12, aber $4 · 6 = 24$. Es klappt **nicht**.", "4 und 9: Das kleinste ist 36, und $4 · 9 = 36$. Es klappt.", "4 und 6 haben den gemeinsamen Teiler 2. Avas Weg klappt nur, wenn die Zahlen **außer 1 keinen gemeinsamen Teiler** haben. Das Produkt ist aber immer ein gemeinsames Vielfaches."]]
+  ])
+]});
+/* ENDE PAKET ma6_teilbarkeit */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -26910,6 +27021,51 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"5", titel:"Quader und Würfel",
   ])
 });
 /* ENDE PAKET ma5_koerper */
+
+/* PAKET QUIZ ma6_teilbarkeit */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"6", titel:"Teilbarkeit",
+  unter:"Klasse 6, Training: Teiler und Vielfache, Teilbarkeitsregeln, Primzahlen, Primfaktoren, gemeinsame Teiler und Vielfache. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Teiler und Vielfache", "Teilbar durch 2, 3, 5, 10", "Teilbar durch 4 und 9", "Primzahlen", "Primfaktoren", "Gemeinsame Teiler und Vielfache"],
+  fragen:jQ([
+    [0, "Welche Zahl ist ein Teiler von 24?", ["8", "48", "9", "16"], "$24 : 8 = 3$ geht ohne Rest. 48 ist ein Vielfaches von 24."],
+    [0, "Welche Zahl ist ein Vielfaches von 8?", ["56", "4", "54", "18"], "$7 · 8 = 56$. Die 4 ist ein Teiler von 8."],
+    [0, "Wie viele Teiler hat die Zahl 16?", ["5", "4", "6", "8"], "Es sind 1, 2, 4, 8 und 16."],
+    [0, "Du springst ab 0 immer gleich weit. Auf welcher Zahl landest du nie?", ["44", "42", "54", "60"], "Drei Sprünge ergeben 18, ein Sprung ist also 6 lang. 44 ist kein Vielfaches von 6.",
+      ma6tSpruenge("18")],
+    [0, "Was ist die Zahl 9 von der Zahl 9?", ["Teiler und Vielfaches", "nur Teiler", "nur Vielfaches", "keins von beiden"], "$9 : 9 = 1$ und $1 · 9 = 9$. Das gilt für jede Zahl außer 0."],
+    [0, "28 Kinder sollen gleich große Gruppen bilden, niemand bleibt übrig. Welche Größe geht nicht?", ["6", "4", "7", "14"], "6 ist kein Teiler von 28, 4 Kinder bleiben übrig."],
+    [1, "Welche Zahl ist durch 2 und durch 5 teilbar?", ["470", "475", "472", "527"], "Die letzte Ziffer muss gerade sein und 0 oder 5 heißen. Das schafft nur die 0."],
+    [1, "Worauf schaut man, wenn man die Teilbarkeit durch 3 prüft?", ["auf die Quersumme", "auf die letzte Ziffer", "auf die letzten zwei Ziffern", "auf die erste Ziffer"], "Ist die Quersumme durch 3 teilbar, dann ist es auch die Zahl."],
+    [1, "Welche Zahl ist durch 3 teilbar?", ["141", "143", "133", "163"], "$1 + 4 + 1 = 6$. Die anderen enden auf 3, aber ihre Quersummen sind 8, 7 und 10."],
+    [1, "Wie groß ist die Quersumme von 4076?", ["17", "13", "8", "16"], "$4 + 0 + 7 + 6 = 17$"],
+    [1, "Die Zahl 5□1 soll durch 3 teilbar sein. Welche Ziffer passt?", ["3", "1", "2", "4"], "$5 + 1 = 6$, mit der 3 sind es 9. Auch 0, 6 und 9 würden passen."],
+    [1, "Welche Zahl ist durch 2 und durch 3 teilbar?", ["138", "135", "134", "136"], "138 ist gerade, und $1 + 3 + 8 = 12$ ist durch 3 teilbar."],
+    [2, "Welche Zahl ist durch 4 teilbar?", ["716", "714", "734", "754"], "Es zählen die letzten beiden Ziffern: 16 ist durch 4 teilbar, 14, 34 und 54 sind es nicht."],
+    [2, "Welche Zahl ist durch 9 teilbar?", ["4563", "2379", "1499", "5009"], "$4 + 5 + 6 + 3 = 18$. Die letzte Ziffer 9 hilft hier nicht."],
+    [2, "Was gilt für jede Zahl, die durch 9 teilbar ist?", ["Sie ist durch 3 teilbar.", "Sie endet auf 9.", "Sie ist ungerade.", "Sie ist durch 6 teilbar."], "$9 = 3 · 3$. Die 18 endet nicht auf 9 und ist gerade, die 27 ist nicht durch 6 teilbar."],
+    [2, "Welche Zahl ist durch 3, aber nicht durch 9 teilbar?", ["51", "54", "72", "53"], "Die Quersumme von 51 ist 6. Die 6 ist durch 3 teilbar, aber nicht durch 9."],
+    [2, "Welche Zahl ist durch 2 und durch 4, aber nicht durch 8 teilbar?", ["28", "40", "18", "56"], "$28 = 7 · 4$, aber $28 : 8$ geht nicht auf. 18 ist nicht durch 4 teilbar."],
+    [3, "Welche Zahl ist eine Primzahl?", ["29", "27", "21", "39"], "$27 = 3 · 9$, $21 = 3 · 7$ und $39 = 3 · 13$"],
+    [3, "Warum ist 1 keine Primzahl?", ["Sie hat nur einen Teiler.", "Sie hat gar keinen Teiler.", "Sie ist ungerade.", "Sie ist durch 1 teilbar."], "Eine Primzahl hat genau zwei Teiler: 1 und sich selbst."],
+    [3, "Wie viele gerade Primzahlen gibt es?", ["eine", "keine", "zwei", "unendlich viele"], "Nur die 2. Alle anderen geraden Zahlen haben zusätzlich den Teiler 2."],
+    [3, "Welche Zahl ist ungerade, aber keine Primzahl?", ["57", "47", "53", "59"], "$57 = 3 · 19$. Das zeigt die Quersumme 12."],
+    [3, "Wie viele Primzahlen liegen zwischen 40 und 50?", ["3", "2", "4", "5"], "Es sind 41, 43 und 47. $45 = 5 · 9$ und $49 = 7 · 7$"],
+    [3, "15 Plättchen kann man in 3 Reihen zu je 5 legen. Bei welcher Anzahl gibt es nur eine einzige lange Reihe oder Reihen mit je einem Plättchen?", ["17", "21", "25", "9"], "17 ist eine Primzahl. $21 = 3 · 7$, $25 = 5 · 5$ und $9 = 3 · 3$",
+      ma6tPlaettchen(3, 5)],
+    [4, "Welche Rechnung ist die Primfaktorzerlegung von 36?", ["$2 · 2 · 3 · 3$", "$4 · 9$", "$2 · 3 · 6$", "$1 · 6 · 6$"], "Alle Faktoren müssen Primzahlen sein. 1, 4, 6 und 9 sind keine."],
+    [4, "Über zwei Zahlen steht ihr Produkt. Was steht ganz oben?", ["84", "14", "42", "25"], "$2 · 2 = 4$ und $3 · 7 = 21$, also oben $4 · 21 = 84$",
+      ma6tBaum(["", "", "", "2", "2", "3", "7"])],
+    [4, "Welche Zahl hat die Primfaktorzerlegung $2 · 3 · 11$?", ["66", "16", "55", "61"], "$2 · 3 = 6$ und $6 · 11 = 66$"],
+    [4, "Welche Zahl hat den Primfaktor 7?", ["35", "27", "37", "17"], "$35 = 5 · 7$. Die letzte Ziffer sagt nichts darüber aus."],
+    [4, "Eine Zahl hat die Primfaktorzerlegung $2 · 3 · 5 · 7$. Durch welche Zahl ist sie nicht teilbar?", ["4", "6", "14", "15"], "$4 = 2 · 2$, aber die 2 kommt nur einmal vor. 6, 14 und 15 stecken als $2 · 3$, $2 · 7$ und $3 · 5$ darin."],
+    [5, "Was ist der größte gemeinsame Teiler von 16 und 24?", ["8", "4", "2", "48"], "$16 : 8 = 2$ und $24 : 8 = 3$. 48 ist ein gemeinsames Vielfaches."],
+    [5, "Was ist das kleinste gemeinsame Vielfache von 4 und 10?", ["20", "40", "2", "14"], "Vielfache von 10: 10, 20, … Die 20 ist als erste auch durch 4 teilbar."],
+    [5, "Was ist der größte gemeinsame Teiler von 8 und 9?", ["1", "72", "2", "3"], "8 hat die Teiler 1, 2, 4, 8 und 9 hat die Teiler 1, 3, 9."],
+    [5, "Um 8:00 Uhr fahren zwei Busse zusammen ab. Bus A fährt alle 12 min, Bus B alle 15 min. Wann fahren sie das nächste Mal zusammen ab?", ["9:00 Uhr", "8:27 Uhr", "8:30 Uhr", "11:00 Uhr"], "Das kleinste gemeinsame Vielfache von 12 und 15 ist 60."],
+    [5, "Zwei Bänder sind 18 cm und 30 cm lang. Sie werden ohne Rest in gleich lange Stücke geschnitten. Wie lang ist ein Stück höchstens?", ["6 cm", "3 cm", "9 cm", "90 cm"], "6 ist der größte gemeinsame Teiler von 18 und 30."]
+  ])
+});
+/* ENDE PAKET ma6_teilbarkeit */
 
 /* == ENDE QUIZ-PAKETE == */
 
