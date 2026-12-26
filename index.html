@@ -51712,6 +51712,52 @@ klPaket({ k:"ph10elektr", fach:"Physik", stufe:"10", titel:"Elektrizität",
 });
 /* ENDE PAKET ph10_elektr_klein */
 
+/* PAKET SPIELE ph10_energie_klein */
+klPaket({ k:"ph10energie", fach:"Physik", stufe:"10", titel:"Energie, Arbeit, Leistung",
+  fehler:{ unter:"Arbeit, Leistung, Wirkungsgrad, Energieformen berechnen und Energieerhaltung", a:[
+    ["Ein Auto mit 1\u202f000 kg wird von $10 [m/s]$ auf $20 [m/s]$ schneller. Um wie viel nimmt seine kinetische Energie zu?", "", ["Bei $10 [m/s]$: $~{1|2}·1\u202f000·10^{2} [J] = 50\u202f000 [J]$", "Das sind 50 kJ.", "Bei doppeltem Tempo ist es doppelt so viel: 100 kJ.", "Zunahme: $100 [kJ] - 50 [kJ] = 50 [kJ]$"], 3, "Quadrat bei der Geschwindigkeit vergessen", "Bei doppeltem Tempo ist es viermal so viel: 200 kJ.",
+      "Die Energie wächst mit $v^{2}$. Richtig ist eine Zunahme um $200 [kJ] - 50 [kJ] = 150 [kJ]$."],
+    ["Nele trägt einen Rucksack mit konstantem Tempo 30 m weit über den ebenen Schulhof. Die Gewichtskraft auf ihn ist 80 N. Welche Arbeit verrichtet ihre Tragekraft?", "", ["Nele hält den Rucksack mit 80 N nach oben.", "$W = F·s = 80·30 [J] = 2\u202f400 [J]$", "Der Rucksack hat jetzt 2\u202f400 J mehr Energie."], 2, "Kraft und Weg in verschiedene Richtungen multipliziert", "Die Kraft zeigt nach oben, der Weg nach vorn: $W = 0 [J]$",
+      "$W = F·s$ gilt nur für die Kraft in Wegrichtung. Höhe und Tempo sind gleich geblieben, der Rucksack hat also nicht mehr Energie."],
+    ["Eine Pumpe verrichtet in 3 min eine Arbeit von 90 kJ. Wie groß ist ihre Leistung?", "", ["Umrechnen: $90 [kJ] = 90\u202f000 [J]$", "Leistung ist Arbeit durch Zeit.", "$P = 90\u202f000 : 3 [W] = 30\u202f000 [W]$", "Das sind 30 kW."], 3, "Minuten nicht in Sekunden umgerechnet", "$P = 90\u202f000 : 180 [W] = 500 [W]$",
+      "Ein Watt ist ein Joule pro Sekunde, 3 min sind 180 s. 30 kW wären viel für eine kleine Pumpe."],
+    ["Ein Motor hebt eine Last und gibt ihr 240 J. Weitere 60 J werden zu thermischer Energie. Wie groß ist der Wirkungsgrad?", "", ["Zugeführt wurden 240 J.", "Nutzbar sind $240 [J] - 60 [J] = 180 [J]$.", "Wirkungsgrad: $180 : 240 = 0,75$", "Das sind 75 %."], 1, "Nutzbare Energie für die zugeführte gehalten", "Zugeführt wurden $240 [J] + 60 [J] = 300 [J]$.",
+      "Die 240 J kommen bei der Last an, sie sind der nutzbare Teil. Richtig ist $240 : 300 = 0,8$, also 80 %."],
+    ["Ein Stein fällt aus der Ruhe 5 m tief. Wie schnell ist er unten (ohne Luftwiderstand, $g = 10 [N/kg]$)?", "", ["Ansatz: $~{1|2}·m·v^{2} = m·g·h$", "Die Masse fällt weg: $v^{2} = 2·g·h$", "$v^{2} = 2·10·5 = 100$", "$v = 100 : 2 = 50$, also $50 [m/s]$", "Das sind $50·3,6 [km/h] = 180 [km/h]$."], 4, "Halbiert, statt die Wurzel zu ziehen", "$v = √{100} = 10$, also $10 [m/s]$",
+      "Gesucht ist die Zahl, die mit sich selbst multipliziert 100 ergibt. $10 [m/s]$ sind $36 [km/h]$."],
+    ["Eine Kugel mit 1 kg und eine mit 3 kg fallen aus derselben Höhe (ohne Luftwiderstand). Vergleiche ihre Geschwindigkeiten am Boden.", "", ["Oben hat die schwere Kugel dreimal so viel Energie.", "Unten ist das alles kinetische Energie.", "Die schwere Kugel ist dort also dreimal so schnell.", "Kommt die leichte mit $6 [m/s]$ an, hat die schwere $18 [m/s]$."], 3, "Mehr Energie mit mehr Tempo gleichgesetzt", "Beide Kugeln sind dort gleich schnell.",
+      "Die dreifache Energie steckt in der dreifachen Masse. In $~{1|2}·m·v^{2} = m·g·h$ fällt $m$ weg."],
+    ["Eine Kiste mit 40 kg wird über eine 6 m lange Rampe auf 1,5 m Höhe geschoben (ohne Reibung, $g = 10 [N/kg]$). Welche Arbeit ist nötig?", "", ["Senkrecht heben: $40·10·1,5 [J] = 600 [J]$", "Auf der Rampe genügen statt 400 N nur 100 N.", "Die Arbeit ist deshalb auch nur ein Viertel: 150 J.", "Die Rampe spart also 450 J."], 3, "Kraft mit Arbeit verwechselt", "Die Arbeit bleibt gleich: $100·6 [J] = 600 [J]$",
+      "Ein Viertel der Kraft, aber vierfacher Weg. Die Kiste hat am Ende in beiden Fällen gleich viel potenzielle Energie."],
+    ["Das Diagramm zeigt die Kraft beim Dehnen einer Feder. Welche Arbeit ist bis 0,4 m nötig?", "", ["Bei 0,4 m zieht man mit 20 N.", "$W = 20·0,4 [J] = 8 [J]$", "Die Feder hat dann 8 J Spannenergie."], 2, "Mit der größten Kraft auf dem ganzen Weg gerechnet", "$W$ ist das Dreieck: $~{1|2}·0,4·20 [J] = 4 [J]$",
+      "Am Anfang ist die Kraft klein, sie wächst erst. Die Arbeit ist die Fläche unter dem Graphen.",
+      kDia({xmax:0.5, ymax:30, gx:0.05, gy:5, lx:0.1, xname:"s in m", yname:"F in N", linien:[{p:[[0, 0], [0.4, 20]]}]})]
+  ] },
+  kreuz:{ unter:"Einheiten, Energieformen und Fachwörter", a:[
+    "Joule # So viel Energie bekommt eine Tafel Schokolade, wenn du sie 1 m hochhebst: 1 …",
+    "Watt # Auf einem Föhn steht „2000 W“. Ausgesprochen heißt die Einheit …",
+    "Kilowatt # Auf dem Wasserkocher steht 2 kW. Das sind zwei …",
+    "Arbeit # Trägt man die Kraft über dem Weg auf, ist sie die Fläche unter dem Graphen.",
+    "Leistung # Wer dieselbe Treppe schneller hinaufläuft, hat dabei die größere …",
+    "Wirkungsgrad # Nutzbare Energie geteilt durch zugeführte Energie",
+    "Spannenergie # Ein gebogenes Lineal hat sie gespeichert, kurz bevor es zurückschnellt.",
+    "chemisch # Adjektiv zur Energie, die in Holz, Brot und Akkus steckt",
+    "kinetisch # Adjektiv zur Energie, die ein fahrender Zug durch sein Tempo hat",
+    "potenziell # Adjektiv (mit z) zur Energie, die Wasser in einem hoch gelegenen Stausee hat",
+    "thermisch # Adjektiv zur Energie, die nach dem Bremsen in der warmen Felge steckt",
+    "Reibung # Ihretwegen kommt eine Kugel auf der Kugelbahn nicht wieder ganz so hoch.",
+    "Rampe # Schräge am Lkw: Man braucht weniger Kraft, aber einen längeren Weg.",
+    "Masse # Sie fällt in $~{1|2}·m·v^{2} = m·g·h$ auf beiden Seiten weg.",
+    "Geschwindigkeit # Verdoppelt man sie, vervierfacht sich die Energie eines fahrenden Autos.",
+    "Bezugshöhe # Dort setzt man $h = 0$ fest. Das Wort endet auf den Namen der Größe $h$.",
+    "Umwandlung # Aus Licht wird in der Solarzelle elektrische Energie. Das nennt man …",
+    "Erhaltung # Energie geht nie verloren: Das ist der Satz von der … der Energie.",
+    "Feder # Je größer ihre Konstante $D$, desto mehr Kraft braucht man zum Dehnen.",
+    "Quadrat # $v^{2}$ ist von $v$ das …"
+  ] }
+});
+/* ENDE PAKET ph10_energie_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
