@@ -12117,6 +12117,99 @@ KATALOGE.push({ id:"ph9_kraefte",
 ]});
 /* ENDE PAKET ph9_kraefte */
 
+/* PAKET JEOPARDY ph9_druck */
+/* nutzt ph10InSvg, ph10InPf, ph10InTxt, ph10InLin aus dem Paket ph10_induktion */
+/* Flüssigkeit als Fläche, d = Pfad */
+function ph9DrW(d){ return '<path d="' + d + '" style="fill:#2C6DB5; fill-opacity:.22; stroke:none"/>'; }
+/* Rechteck, z. B. fester Körper */
+function ph9DrR(x, y, b, h){ return '<rect x="' + x + '" y="' + y + '" width="' + b + '" height="' + h + '" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/>'; }
+function ph9DrT(x, y, t, anker){ return '<text x="' + x + '" y="' + y + '" text-anchor="' + anker + '" style="fill:var(--fg-1); font-weight:600">' + t + '</text>'; }
+/* offenes Becken mit Wasserspiegel bei y + 14 */
+function ph9DrB(x, y, b, h){ return ph9DrW("M" + x + " " + (y + 14) + "h" + b + "V" + (y + h) + "h-" + b + "Z") + ph10InLin("M" + x + " " + (y + 14) + "h" + b, "--fg-3", 2) + ph10InLin("M" + x + " " + y + "v" + h + "h" + b + "v-" + h, "--fg-1", 3.5); }
+/* Messzylinder von 0 bis 250 ml, Füllstand v; Boden bei y = 200, 50 ml sind 36 Bildpunkte */
+function ph9DrZ(x, v, stein){
+  function Y(m){ return 200 - 0.72*m; }
+  var i, s = ph9DrW("M" + x + " " + Y(v) + "h70V200h-70Z") + ph10InLin("M" + x + " " + Y(v) + "h70", "--fg-3", 2.5), d = "";
+  for(i = 10; i <= 250; i += 10) d += "M" + x + " " + Y(i).toFixed(1) + "h" + (i % 50 ? 12 : 24);
+  s += ph10InLin(d, "--fg-1", 1.5) + ph10InLin("M" + x + " 8V200h70V8", "--fg-1", 3);
+  for(i = 50; i <= 250; i += 50) s += ph9DrT(x - 8, Y(i) + 6, i, "end");
+  return s + (stein ? '<path d="M' + (x + 28) + ' 198l-3 -18l12 -14l20 4l7 16l-5 12Z" style="fill:var(--fg-3); stroke:var(--fg-1); stroke-width:2"/>' : "");
+}
+KATALOGE.push({ id:"ph9_druck",
+  titel:"Physik — Dichte, Druck, Auftrieb", fach:"Physik", stufe:"9", inhalt:"Dichte, Druck, Auftrieb",
+  unter:"Klasse 9, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen. Ortsfaktor gerundet: 10 N/kg", bezug:"Fachcurriculum 9",
+  kategorien:[
+  jK("Dichte", [
+    ["I", "Gib an", "Fachwissen", 1, "Was die Dichte angibt", "**Gib** die Formel für die Dichte mit zwei üblichen Einheiten **an**. Was bedeutet $ρ = 2,7 [g/cm³]$ bei Aluminium?",
+      ["$ρ = ~{m|V}$ (Masse durch Volumen), Einheiten g/cm³ und kg/m³", "Jeder Kubikzentimeter Aluminium hat die Masse **2,7 g**."]],
+    ["I–II", "Bestimme", "Erkenntnisgewinnung", 2, "Dichte eines Steins", "Ein Stein mit 130 g wird ganz in Wasser getaucht. Die Zylinder zeigen den Wasserstand in ml vorher und nachher.<br><br>**Bestimme** das Volumen und die Dichte des Steins.",
+      ["Vorher 150 ml, nachher 200 ml: Der Stein verdrängt 50 ml.", "$V = 50 [cm³]$, denn 1 ml ist 1 cm³.", "$ρ = ~{m|V} = ~{130 [g]|50 [cm³]} = 2,6 [g/cm³]$"],
+      ph10InSvg(480, 210, ph9DrZ(120, 150, false) + ph9DrZ(320, 200, true))],
+    ["II", "Bestimme", "Kommunikation", 3, "Masse und Volumen", "Das Diagramm gehört zu zwei Stoffen.<br>Zur Auswahl: Alkohol $0,8 [g/cm³]$; Wasser $1,0 [g/cm³]$; Glas $2,5 [g/cm³]$; Aluminium $2,7 [g/cm³]$<br><br>**Bestimme** die Stoffe A und B. **Beschreibe**, wo die Gerade für Wasser liegt.",
+      ["**A:** $20 [g] : 8 [cm³] = 2,5 [g/cm³]$, also **Glas**", "**B:** $8 [g] : 10 [cm³] = 0,8 [g/cm³]$, also **Alkohol**", "Wasser: Gerade durch den Ursprung, bei 10 cm³ sind es 10 g. Sie liegt **zwischen A und B**, knapp über B.", "Je größer die Dichte, desto steiler die Gerade."],
+      kDia({xmax:12, ymax:28, gx:1, gy:4, lx:2, xname:"V in cm³", yname:"m in g", linien:[{p:[[0, 0], [8, 20]], name:"A", at:[8.2, 20]}, {p:[[0, 0], [10, 8]], name:"B", at:[10.2, 8]}]})],
+    ["II–III", "Prüfe", "Bewertung", 4, "Die Goldmedaille", "Eine Goldmedaille hat die Masse 525 g und das Volumen 50 cm³.<br>Dichten: Gold $19,3 [g/cm³]$, Silber $10,5 [g/cm³]$<br><br>**Prüfe**, ob sie aus reinem Gold ist. Welche Masse hätte dann eine gleich große Medaille? **Erkläre**, warum das Aussehen täuscht.",
+      ["$ρ = ~{525 [g]|50 [cm³]} = 10,5 [g/cm³]$", "Das passt zu **Silber**, nicht zu Gold.", "Aus reinem Gold: $m = 19,3 [g/cm³] · 50 [cm³] = 965 [g]$, fast doppelt so viel", "Sie ist nur dünn **vergoldet**. Die Farbe kommt von der Oberfläche, die Dichte vom ganzen Körper."]],
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Wiegt Luft etwas?", "Ein Klassenraum ist 10 m lang, 8 m breit und 3 m hoch. Luft hat die Dichte $1,2 [kg/m³]$.<br>Paul: „Die Luft im Raum wiegt fast nichts, höchstens ein Kilo.“<br><br>**Beurteile** Pauls Aussage und **entwickle** einen Versuch, der zeigt, dass Luft eine Masse hat.",
+      ["$V = 10 · 8 · 3 [m³] = 240 [m³]$", "$m = ρ · V = 1,2 [kg/m³] · 240 [m³] = 288 [kg]$. Paul liegt **weit daneben**.", "Die Dichte ist klein, aber das Volumen ist groß.", "Versuch: Einen Ball mit fester Hülle wiegen, kräftig **aufpumpen** und wieder wiegen. Die Waage zeigt mehr an.", "Wichtig: Der Ball darf dabei kaum größer werden. Bei einem weichen Luftballon verfälscht der Auftrieb in der Luft das Ergebnis."]]
+  ]),
+  jK("Druck", [
+    ["I", "Gib an", "Fachwissen", 1, "Formel und Einheiten", "**Gib** die Formel für den Druck **an**. Was bedeutet 1 Pa, und wie viel Hektopascal sind 1 bar?",
+      ["$p = ~{F|A}$ (Kraft durch Fläche, Kraft senkrecht zur Fläche)", "$1 [Pa] = 1 [N/m²]$: Auf 1 m² wirkt die Kraft 1 N.", "$1 [bar] = 1000 [hPa] = 100 000 [Pa]$"]],
+    ["I–II", "Erkläre", "Fachwissen", 2, "Messer und Bagger", "**Erkläre** mit den Größen Kraft, Fläche und Druck,<br>a) warum ein scharfes Messer besser schneidet als ein stumpfes,<br>b) warum ein Bagger auf weichem Boden breite Ketten hat.",
+      ["a) Scharfe Klinge: sehr **kleine Fläche**. Bei gleicher Kraft ist der Druck **groß**.", "b) Breite Ketten: **große Fläche**. Bei gleicher Gewichtskraft ist der Druck **klein**, der Bagger sinkt kaum ein."]],
+    ["II", "Vergleiche", "Bewertung", 3, "Absatz gegen Elefant", "Eine Person (60 kg) steht kurz mit ihrem ganzen Gewicht auf einem Absatz von 1 cm². Ein Elefant (4000 kg) steht auf vier Füßen mit je 1000 cm².<br><br>**Vergleiche** den Druck auf den Boden in N/cm² ($g = 10 [N/kg]$). Wer hinterlässt eher Dellen im Holzboden?",
+      ["Person: $p = 600 [N] : 1 [cm²] = 600 [N/cm²]$", "Elefant: $p = 40 000 [N] : 4000 [cm²] = 10 [N/cm²]$", "Unter dem Absatz ist der Druck **60-mal so groß**. Er macht eher Dellen.", "Der Elefant drückt mit größerer Kraft, aber sie verteilt sich auf eine viel größere Fläche."]],
+    ["II–III", "Berechne", "Fachwissen", 4, "Hebebühne", "Ein Auto drückt mit 12 000 N auf Kolben 2. Beide Kolben stehen auf Öl. Kolben 1 hat 5 cm², Kolben 2 hat 200 cm² Fläche.<br><br>**Berechne** die nötige Kraft $F_{1}$. **Begründe**, wie hoch das Auto steigt, wenn man Kolben 1 um 20 cm hineindrückt.",
+      ["Druck im Öl: $p = 12 000 [N] : 200 [cm²] = 60 [N/cm²]$, er ist **überall gleich**.", "$F_{1} = p · A_{1} = 60 [N/cm²] · 5 [cm²] = 300 [N]$", "Öl lässt sich kaum zusammendrücken. Verschoben werden $5 [cm²] · 20 [cm] = 100 [cm³]$.", "Das Auto steigt um $100 [cm³] : 200 [cm²] = 0,5 [cm]$. Kleinere Kraft, längerer Weg."],
+      ph10InSvg(480, 160, ph9DrW("M80 80H120V115H260V80H420V150H80Z") + ph10InLin("M80 45V150H420V45M120 45V115H260V45", "--fg-1", 3.5) + ph9DrR(82, 66, 36, 14) + ph9DrR(262, 66, 156, 14) + ph10InPf(100, 38, 100, 64) + ph10InPf(340, 6, 340, 64) + ph9DrT(91, 28, "F₁", "start") + ph9DrT(354, 26, "12 000 N", "start") + ph10InTxt(50, 80, "1") + ph10InTxt(450, 80, "2") + ph10InTxt(190, 139, "Öl"))],
+    ["III", "Beurteile", "Bewertung", 5, "Der Saugnapf", "Ein Saugnapf mit 20 cm² Fläche hält an einer Glasscheibe.<br>Ida: „Innen ist fast keine Luft. Dieser Unterdruck saugt den Napf an die Scheibe.“<br><br>**Beurteile** Idas Erklärung. **Bestimme** die größte mögliche Haltekraft, wenn man senkrecht zur Scheibe zieht (Luftdruck $10 [N/cm²]$). Würde er auf dem Mond halten?",
+      ["Dass innen **weniger Druck** herrscht, stimmt. Unterdruck **zieht aber nicht**.", "Die Luft **außen drückt** den Napf an die Scheibe, von innen drückt fast nichts dagegen.", "Größter Wert, wenn innen gar keine Luft ist: $F = 10 [N/cm²] · 20 [cm²] = 200 [N]$", "Echte Saugnäpfe halten weniger, weil innen etwas Luft bleibt.", "Auf dem Mond gibt es keine Lufthülle, also keinen Luftdruck. Der Napf hält dort **nicht**."]]
+  ]),
+  jK("Schweredruck und Luftdruck", [
+    ["I", "Beschreibe", "Fachwissen", 1, "Druck im Wasser", "**Beschreibe**, wodurch der Schweredruck in einer Flüssigkeit entsteht, wovon er abhängt und in welche Richtungen er wirkt.",
+      ["Ursache: die **Gewichtskraft** auf die Flüssigkeit darüber", "Er hängt ab von der **Tiefe**, der **Dichte** der Flüssigkeit und dem Ortsfaktor: $p = ρ · g · h$", "Er wirkt in **alle Richtungen** gleich stark."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Tauchbecken", "**Berechne** mit $p = ρ · g · h$ den Schweredruck in 5 m Wassertiefe ($ρ = 1000 [kg/m³]$, $g = 10 [N/kg]$). Wie groß ist dort der gesamte Druck, wenn der Luftdruck 1 bar beträgt?",
+      ["$p = 1000 [kg/m³] · 10 [N/kg] · 5 [m] = 50 000 [Pa]$", "$50 000 [Pa] = 500 [hPa] = 0,5 [bar]$", "Gesamter Druck: $1 [bar] + 0,5 [bar] = 1,5 [bar]$"]],
+    ["II", "Vergleiche", "Erkenntnisgewinnung", 3, "Drei Gefäße", "In allen drei Gefäßen steht das Wasser gleich hoch.<br><br>**Vergleiche** den Druck am Boden und begründe. Was ändert sich, wenn man das Wasser in A durch Öl mit kleinerer Dichte ersetzt?",
+      ["Der Druck am Boden ist in **A, B und C gleich groß**.", "Er hängt nur von der **Tiefe** und der Dichte ab, nicht von der Form und nicht von der Wassermenge.", "Mit Öl ist der Druck in A bei gleicher Höhe **kleiner**, weil die Dichte kleiner ist."],
+      ph10InSvg(480, 160, ph9DrW("M50 30H150V120H50ZM205 30H225V95H265V120H205ZM330 30H450L410 120H370Z") + ph10InLin("M50 30H150M205 30H225M330 30H450", "--fg-3", 2) + ph10InLin("M50 12V120H150V12M205 12V120H265V95H225V12M322 12L370 120H410L458 12", "--fg-1", 3.5) + ph10InTxt(100, 148, "A") + ph10InTxt(235, 148, "B") + ph10InTxt(390, 148, "C"))],
+    ["II–III", "Werte aus", "Kommunikation", 4, "Luftdruck und Höhe", "Das Diagramm zeigt den Luftdruck über dem Meeresspiegel.<br><br>**Werte** es **aus**: Wie groß ist er in 3 km Höhe? Um wie viel fällt er von 0 auf 2 km und von 8 auf 10 km? **Erkläre** den Unterschied. Wäre der Graph für Wassertiefen genauso gekrümmt?",
+      ["In 3 km Höhe: etwa **700 hPa**", "Von 0 auf 2 km: etwa **200 hPa**. Von 8 auf 10 km: nur etwa **100 hPa**", "Unten wird die Luft vom Gewicht der Luft darüber **zusammengedrückt**. Ihre Dichte ist dort größer, je Kilometer fehlt beim Aufstieg mehr Luft.", "Wasser lässt sich kaum zusammendrücken, seine Dichte ist überall fast gleich. Der Druck steigt mit der Tiefe **gleichmäßig**, der Graph ist eine Gerade."],
+      kDia({xmax:10, ymax:1100, gx:1, gy:100, lx:2, xname:"Höhe in km", yname:"p in hPa", linien:[{p:[[0, 1013], [1, 899], [2, 795], [3, 701], [4, 616], [5, 540], [6, 472], [7, 411], [8, 356], [9, 307], [10, 264]]}]})],
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Der lange Trinkhalm", "Timo steht auf einem Balkon und will Wasser durch einen 12 m langen, senkrechten Schlauch trinken. Er sagt: „Mit einer starken Pumpe statt meinem Mund klappt das sicher.“<br>Der Schweredruck von Wasser steigt je 10 m um 1 bar, der Luftdruck ist 1 bar.<br><br>**Beurteile** Timos Idee. **Entwickle** eine Lösung, die funktioniert.",
+      ["Beim Trinken wird oben nur der Druck **kleiner**. Hochgedrückt wird das Wasser vom **Luftdruck** auf die Wasseroberfläche.", "Kleiner als null kann der Druck oben nicht werden. Der Luftdruck von 1 bar trägt also höchstens eine Wassersäule von etwa **10 m**.", "12 m schafft deshalb **keine Pumpe**, die oben steht.", "Lösung: eine Pumpe **unten**, die das Wasser mit mehr als 1,2 bar Überdruck nach oben drückt."]]
+  ]),
+  jK("Auftrieb", [
+    ["I", "Gib an", "Fachwissen", 1, "Das archimedische Prinzip", "**Gib** das archimedische Prinzip **an**. In welche Richtung wirkt die Auftriebskraft?",
+      ["Die **Auftriebskraft** ist so groß wie die **Gewichtskraft auf die verdrängte Flüssigkeit**.", "Sie wirkt senkrecht nach **oben**."]],
+    ["I–II", "Bestimme", "Erkenntnisgewinnung", 2, "Stein am Kraftmesser", "Ein Stein hängt an einem Kraftmesser. In der Luft zeigt er 8 N an, ganz im Wasser 5 N.<br><br>**Bestimme** die Auftriebskraft und das Volumen des Steins ($g = 10 [N/kg]$, Wasser: $1 [g/cm³]$).",
+      ["$F_{A} = 8 [N] - 5 [N] = 3 [N]$", "Auf das verdrängte Wasser wirkt die Gewichtskraft 3 N, es hat die Masse 0,3 kg = 300 g.", "300 g Wasser haben das Volumen 300 cm³. Der Stein hat also **300 cm³**."]],
+    ["II", "Vergleiche", "Fachwissen", 3, "Drei Kugeln im Wasser", "Drei gleich große Kugeln werden im Wasser festgehalten: A aus Holz, B aus Aluminium, C aus Blei.<br><br>**Vergleiche** die Auftriebskräfte und begründe. Was geschieht beim Loslassen?",
+      ["Alle drei verdrängen **gleich viel Wasser**, also sind die Auftriebskräfte **gleich groß**.", "Weder das Material noch die Tiefe spielt eine Rolle.", "Verschieden sind nur die **Gewichtskräfte**.", "Holz steigt auf, Aluminium und Blei sinken: Bei ihnen ist die Gewichtskraft größer als die Auftriebskraft."],
+      ph10InSvg(480, 165, ph9DrB(60, 5, 360, 155) + [[130, 115, "A"], [240, 60, "B"], [350, 90, "C"]].map(function(k){ return '<circle cx="' + k[0] + '" cy="' + k[1] + '" r="24" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2.5"/>' + ph10InTxt(k[0], k[1] + 7, k[2]); }).join(""))],
+    ["II–III", "Begründe", "Fachwissen", 4, "Woher der Auftrieb kommt", "Ein Würfel mit 10 cm Kantenlänge ist unter Wasser. An seiner Oberseite ist der Schweredruck $0,2 [N/cm²]$, an seiner Unterseite $0,3 [N/cm²]$.<br><br>**Begründe** mit einer Rechnung, warum er Auftrieb erfährt. **Prüfe** das Ergebnis mit dem archimedischen Prinzip ($g = 10 [N/kg]$, 1 l Wasser: 1 kg).",
+      ["Jede Fläche: $A = 10 [cm] · 10 [cm] = 100 [cm²]$", "Oben: $0,2 [N/cm²] · 100 [cm²] = 20 [N]$ nach unten. Unten: $0,3 [N/cm²] · 100 [cm²] = 30 [N]$ nach oben", "Es bleiben $10 [N]$ nach oben, die **Auftriebskraft**. Die Kräfte auf die Seiten heben sich auf.", "Prüfung: Verdrängt werden 1000 cm³ = 1 l, also 1 kg Wasser mit der Gewichtskraft **10 N**. Das stimmt überein."],
+      ph10InSvg(480, 190, ph9DrB(60, 5, 360, 180) + ph9DrR(215, 99, 40, 40) + ph9DrT(270, 104, "0,2 N/cm²", "start") + ph9DrT(270, 146, "0,3 N/cm²", "start") + ph10InLin("M186 99H208M186 139H208M197 99V139", "--fg-3", 1.8) + ph9DrT(180, 125, "10 cm", "end"))],
+    ["III", "Untersuche", "Erkenntnisgewinnung", 5, "Stein über der Waage", "Ein Becher mit Wasser steht auf einer Waage, sie zeigt 500 g. Ein Stein (260 g, 100 cm³) hängt an einem Faden und wird ganz ins Wasser getaucht. Er berührt den Boden nicht, nichts läuft über.<br><br>**Untersuche**, was die Waage nun anzeigt und was sie zeigt, wenn der Stein auf dem Boden liegt und der Faden locker ist. **Begründe**.",
+      ["Der Stein verdrängt 100 cm³ Wasser, das sind 100 g. Das Wasser drückt ihn mit der **Auftriebskraft 1 N** nach oben.", "**Gegenkraft:** Der Stein drückt das Wasser genauso stark nach unten.", "Die Waage zeigt deshalb 100 g mehr: **600 g**. Den Rest des Steins hält der Faden.", "Liegt der Stein auf dem Boden, hält kein Faden mehr mit. Die Waage zeigt $500 [g] + 260 [g] = 760 [g]$."]]
+  ]),
+  jK("Schwimmen und Sinken", [
+    ["I", "Gib an", "Fachwissen", 1, "Steigen, schweben, sinken", "Ein Körper wird ganz unter Wasser losgelassen.<br><br>**Gib an**, wann er steigt, schwebt oder sinkt. **Vergleiche** dazu Auftriebskraft $F_{A}$ und Gewichtskraft $F_{G}$ und die Dichten.",
+      ["**steigt:** $F_{A} > F_{G}$, seine Dichte ist kleiner als die von Wasser", "**schwebt:** $F_{A} = F_{G}$, gleiche Dichte", "**sinkt:** $F_{A} < F_{G}$, seine Dichte ist größer"]],
+    ["I–II", "Entscheide", "Fachwissen", 2, "Schwimmt es?", "Dichten in g/cm³: Alkohol 0,8; Eis 0,9; Wasser 1,0; Eisen 7,9; Quecksilber 13,5; Gold 19,3<br><br>**Entscheide** begründet, ob es schwimmt:<br>a) Eis in Alkohol<br>b) Eisen in Quecksilber<br>c) Gold in Quecksilber",
+      ["a) Eis **sinkt** in Alkohol: $0,9 > 0,8$", "b) Eisen **schwimmt** auf Quecksilber: $7,9 < 13,5$", "c) Gold **sinkt**: $19,3 > 13,5$", "Entscheidend ist der Vergleich mit der Dichte der **Flüssigkeit**."]],
+    ["II", "Erkläre", "Fachwissen", 3, "Von der Elbe in die Nordsee", "Ein Frachter fährt aus der Elbe (Süßwasser) in die Nordsee (Salzwasser, größere Dichte). Seine Ladung bleibt gleich.<br>Emre: „Dort liegt er höher im Wasser, weil die Auftriebskraft größer ist.“<br><br>**Erkläre**, was daran stimmt und was nicht.",
+      ["Richtig: Er liegt in der Nordsee **höher** im Wasser.", "Falsch: Die Auftriebskraft ist in beiden Fällen **gleich groß**, nämlich so groß wie die Gewichtskraft auf das Schiff. Sonst würde es nicht ruhig schwimmen.", "Salzwasser hat eine größere Dichte. Für dieselbe Auftriebskraft muss das Schiff **weniger Volumen** verdrängen."]],
+    ["II–III", "Berechne", "Fachwissen", 4, "Das Floß", "Ein Floß aus Holz ($500 [kg/m³]$) ist 4 m lang, 2,5 m breit und 0,2 m dick. Es schwimmt in einem See ($1000 [kg/m³]$).<br><br>**Berechne**, wie tief es leer eintaucht. Wie viele Personen mit je 50 kg trägt es höchstens, bis seine Oberseite auf Höhe des Wassers liegt?",
+      ["$V = 4 · 2,5 · 0,2 [m³] = 2 [m³]$, $m = 500 [kg/m³] · 2 [m³] = 1000 [kg]$", "Es muss 1000 kg Wasser verdrängen, das ist 1 m³, also das halbe Volumen: Es taucht **10 cm** ein.", "Ganz eingetaucht verdrängt es 2 m³, also 2000 kg Wasser.", "Bleiben $2000 [kg] - 1000 [kg] = 1000 [kg]$ für Personen: höchstens **20 Personen**. Sicher wäre das nicht, schon kleine Wellen laufen dann über."]],
+    ["III", "Untersuche", "Erkenntnisgewinnung", 5, "Der Stein im Boot", "In einem kleinen Teich schwimmt ein Boot. Darin liegt ein Stein (26 kg, 10 l Volumen). Der Stein wird ins Wasser geworfen und sinkt.<br><br>**Untersuche**, ob der Wasserspiegel im Teich steigt, sinkt oder gleich bleibt. (1 l Wasser: 1 kg)",
+      ["**Stein im Boot:** Das Boot verdrängt wegen des Steins zusätzlich 26 kg Wasser, also **26 l**.", "**Stein am Boden:** Er verdrängt nur noch sein eigenes Volumen, **10 l**.", "Es werden 16 l weniger verdrängt: Der Wasserspiegel **sinkt** (in einem Teich nur sehr wenig).", "Grund: Das Boot muss die ganze Gewichtskraft auf den Stein ausgleichen. Am Boden trägt der Grund einen Teil davon."]]
+  ])
+]});
+/* ENDE PAKET ph9_druck */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -24976,6 +25069,54 @@ Q_SAETZE.push({ fach:"Physik", stufe:"9", titel:"Kräfte und Hebel",
   ])
 });
 /* ENDE PAKET ph9_kraefte */
+
+/* PAKET QUIZ ph9_druck */
+Q_SAETZE.push({ fach:"Physik", stufe:"9", titel:"Dichte, Druck, Auftrieb",
+  unter:"Klasse 9, Training: Dichte, Druck, Druck in Wasser und Luft, Auftrieb, Schwimmen und Sinken. Ortsfaktor gerundet: 10 N/kg, Dichte von Wasser: 1 g/cm³.",
+  sekunden:45, bereiche:["Dichte", "Druck", "Druck im Wasser", "Luftdruck", "Auftrieb", "Schwimmen und Sinken"],
+  fragen:jQ([
+    [0, "Ein Körper hat die Masse 60 g und das Volumen 20 cm³. Welche Dichte hat er?", ["$3 [g/cm³]$", "$0,33 [g/cm³]$", "$40 [g/cm³]$", "$1200 [g/cm³]$"], "$ρ = m : V = 60 [g] : 20 [cm³]$"],
+    [0, "Du brichst eine Tafel Schokolade in zwei Hälften. Was gilt für die Dichte einer Hälfte?", ["Sie ist gleich geblieben.", "Sie hat sich halbiert.", "Sie hat sich verdoppelt.", "Sie hat sich geviertelt."], "Masse und Volumen halbieren sich beide, der Quotient bleibt gleich."],
+    [0, "Welche Masse haben 100 cm³ Aluminium ($2,7 [g/cm³]$)?", ["270 g", "27 g", "37 g", "2700 g"], "$m = ρ · V = 2,7 [g/cm³] · 100 [cm³]$"],
+    [0, "Wie viel sind $1 [g/cm³]$ in kg/m³?", ["$1000 [kg/m³]$", "$1 [kg/m³]$", "$100 [kg/m³]$", "$0,001 [kg/m³]$"], "1 m³ Wasser hat die Masse 1000 kg, also 1 t."],
+    [0, "Wie bestimmst du das Volumen eines Schlüssels am einfachsten?", ["in Wasser tauchen, Anstieg ablesen", "auf eine Waage legen, Masse ablesen", "Länge mal Breite mal Höhe rechnen", "an einen Kraftmesser hängen"], "Der Schlüssel verdrängt genau so viel Wasser, wie er selbst Platz braucht."],
+
+    [1, "Eine Kraft von 200 N wirkt auf 4 cm². Wie groß ist der Druck?", ["$50 [N/cm²]$", "$800 [N/cm²]$", "$0,02 [N/cm²]$", "$196 [N/cm²]$"], "$p = F : A = 200 [N] : 4 [cm²]$"],
+    [1, "Du stehst erst auf zwei Füßen, dann auf einem. Was ändert sich am Boden?", ["Der Druck verdoppelt sich.", "Die Kraft verdoppelt sich.", "Druck und Kraft verdoppeln sich.", "Druck und Kraft bleiben gleich."], "Die Gewichtskraft bleibt gleich, die Fläche halbiert sich."],
+    [1, "Jemand ist ins Eis eingebrochen. Warum legen sich Retter flach auf eine Leiter?", ["Die größere Fläche verringert den Druck.", "Die Leiter verringert ihre Gewichtskraft.", "Im Liegen ist ihre Masse kleiner.", "Die Leiter verteilt die Wärme besser."], "Gewichtskraft und Masse bleiben gleich. Zuerst immer den Notruf 112 wählen!"],
+    [1, "Welche Einheit gehört **nicht** zum Druck?", ["N·m", "Pa", "bar", "N/cm²"], "N·m ist die Einheit des Drehmoments. Druck ist Kraft **durch** Fläche."],
+    [1, "Ein Fahrradreifen hat 4 bar Überdruck. Wie viel sind 4 bar in Hektopascal?", ["4000 hPa", "400 hPa", "40 hPa", "40 000 hPa"], "1 bar = 1000 hPa"],
+    [1, "Öldruck: Kolben 1 hat 2 cm², Kolben 2 hat 20 cm². An Kolben 1 drückst du mit 30 N. Welche Kraft wirkt an Kolben 2?", ["300 N", "30 N", "3 N", "600 N"], "Der Druck ist überall $15 [N/cm²]$. Zehnfache Fläche, zehnfache Kraft"],
+
+    [2, "In welchem Punkt ist der Druck am größten?", ["A", "B", "C", "Er ist überall gleich."], "Es zählt nur die Tiefe unter dem Wasserspiegel, nicht wie viel Platz über dem Punkt ist.",
+      ph10InSvg(480, 190, ph9DrW("M60 24H200V80H420V180H60Z") + ph10InLin("M60 24H200", "--fg-3", 2) + ph10InLin("M60 8V180H420V80H200V8", "--fg-1", 3.5) + [[130, 110, "A"], [130, 60, "B"], [380, 160, "C"]].map(function(k){ return '<circle cx="' + k[0] + '" cy="' + k[1] + '" r="5" style="fill:var(--mathe)"/>' + ph10InTxt(k[0] + 18, k[1] + 7, k[2]); }).join("")), {fest:1, r:2}],
+    [2, "Wovon hängt der Schweredruck in einem See **nicht** ab?", ["von der Größe des Sees", "von der Tiefe", "von der Dichte des Wassers", "vom Ortsfaktor"], "$p = ρ · g · h$: Die Wassermenge kommt nicht vor."],
+    [2, "Je 10 m Tiefe steigt der Wasserdruck um 1 bar. Der Luftdruck ist 1 bar. Wie groß ist der gesamte Druck in 40 m Tiefe?", ["5 bar", "4 bar", "40 bar", "41 bar"], "4 bar durch das Wasser, dazu 1 bar Luftdruck"],
+    [2, "Ein Fisch schwimmt 3 m unter der Oberfläche. Von wo drückt das Wasser auf ihn?", ["von allen Seiten", "nur von oben", "nur von unten", "nur von vorn"], "Der Schweredruck wirkt in alle Richtungen."],
+    [2, "Aus einem Eimer spritzt Wasser durch drei gleiche Löcher in verschiedener Höhe. Wo kommt es am schnellsten heraus?", ["am untersten Loch", "am mittleren Loch", "am obersten Loch", "an allen gleich schnell"], "Unten ist der Druck am größten."],
+
+    [3, "Wie groß ist der Luftdruck am Meer ungefähr?", ["1000 hPa", "10 hPa", "100 hPa", "10 000 hPa"], "Das ist etwa 1 bar oder $10 [N/cm²]$."],
+    [3, "Eine verschlossene Chipstüte wird vom Tal auf einen Berg gebracht. Was passiert mit ihr?", ["Sie bläht sich auf.", "Sie wird zusammengedrückt.", "Sie bleibt genau gleich.", "Sie wird deutlich schwerer."], "Oben ist der Luftdruck kleiner. Die Luft in der Tüte drückt nun stärker als die Luft außen."],
+    [3, "Warum steigt Saft in einem Trinkhalm nach oben?", ["Der Luftdruck außen drückt ihn hoch.", "Der Unterdruck im Mund zieht ihn hoch.", "Der Halm macht den Saft leichter.", "Der Saft will die Leere ausfüllen."], "Im Mund wird der Druck kleiner. Die Luft drückt weiter auf den Saft im Glas und schiebt ihn hinauf."],
+    [3, "Auf deine Hand drückt die Luft mit rund 1000 N. Warum merkst du das kaum?", ["Die Luft drückt von allen Seiten.", "Luft hat gar keine Masse.", "Die Haut hält den Druck ab.", "Luftdruck wirkt nur nach oben."], "Von oben und von unten drückt die Luft gleich stark, auch im Körper herrscht dieser Druck."],
+    [3, "Wodurch entsteht der Luftdruck?", ["durch die Gewichtskraft auf die Luft", "durch den Wind in Bodennähe", "durch die Drehung der Erde", "durch den Sauerstoff in der Luft"], "Die ganze Lufthülle über uns drückt nach unten. Auf Bergen ist weniger Luft darüber."],
+
+    [4, "Der Würfel wird unter Wasser losgelassen. Was passiert?", ["Er steigt nach oben.", "Er sinkt nach unten.", "Er bleibt, wo er ist.", "Er steigt erst, dann sinkt er."], "Die Auftriebskraft ist größer als die Gewichtskraft. Die Gesamtkraft zeigt nach oben.",
+      ph10InSvg(480, 170, ph9DrB(90, 3, 300, 164) + ph9DrR(218, 78, 44, 44) + ph10InPf(240, 100, 240, 28) + ph10InPf(240, 100, 240, 145) + ph9DrT(254, 46, "Auftriebskraft", "start") + ph9DrT(254, 148, "Gewichtskraft", "start"))],
+    [4, "Ein Kraftmesser zeigt für einen Stein in Luft 9 N, ganz im Wasser 6 N. Wie groß ist die Auftriebskraft?", ["3 N", "6 N", "9 N", "15 N"], "Um 3 N entlastet das Wasser den Kraftmesser."],
+    [4, "Ein Stein hängt ganz im Wasser, erst 1 m, dann 4 m tief. Wie ändert sich die Auftriebskraft?", ["Sie bleibt gleich.", "Sie wird viermal so groß.", "Sie wird größer.", "Sie wird kleiner."], "Der Druck wächst oben und unten gleich viel, der Unterschied bleibt."],
+    [4, "Eine Eisenkugel und eine gleich große Glaskugel hängen ganz im Wasser. Welche erfährt die größere Auftriebskraft?", ["Beide erfahren gleich viel.", "die Eisenkugel", "die Glaskugel", "keine, beide würden sinken"], "Gleiches Volumen, gleich viel verdrängtes Wasser. Auch wer sinkt, erfährt Auftrieb."],
+    [4, "Ein Körper verdrängt 500 g Wasser. Wie groß ist die Auftriebskraft ($g = 10 [N/kg]$)?", ["5 N", "50 N", "500 N", "0,5 N"], "Gewichtskraft auf das verdrängte Wasser: $0,5 [kg] · 10 [N/kg]$"],
+    [4, "Ein Körper ist ganz untergetaucht. Warum ist die Auftriebskraft in Salzwasser größer als in Süßwasser?", ["Salzwasser hat eine größere Dichte.", "Er verdrängt mehr Liter Wasser.", "Das Salz macht den Körper leichter.", "Salzwasser hat eine kleinere Dichte."], "Derselbe Körper verdrängt gleich viele Liter, aber jeder Liter Salzwasser hat mehr Masse."],
+
+    [5, "Eine Holzscheibe schwimmt. Du sägst ein kleines Stück ab. Was macht das Stück im Wasser?", ["Es schwimmt auch.", "Es sinkt, weil es klein ist.", "Es schwebt in der Mitte.", "Es sinkt, sobald es nass wird."], "Die Dichte ist gleich geblieben. Auf Größe oder Masse allein kommt es nicht an."],
+    [5, "Ein Boot mit der Gewichtskraft 3000 N schwimmt ruhig. Wie groß ist die Auftriebskraft?", ["3000 N", "etwas mehr als 3000 N", "etwas weniger als 3000 N", "0 N"], "Es ruht, also herrscht Kräftegleichgewicht."],
+    [5, "Ein Eisennagel sinkt. Warum schwimmt ein großes Schiff aus Stahl?", ["Seine mittlere Dichte ist kleiner als die von Wasser.", "Auf so große Schiffe wirkt keine Gewichtskraft.", "Stahl hat eine kleinere Dichte als Wasser.", "Sein Motor hält es an der Oberfläche."], "Im Schiff ist viel Luft. Es zählt die Dichte des ganzen Schiffs, nicht die von Stahl."],
+    [5, "Wie bringt ein U-Boot sich zum Sinken?", ["Es füllt Tanks mit Wasser.", "Es füllt Tanks mit Luft.", "Es pumpt Wasser hinaus.", "Es macht sein Volumen größer."], "Die Masse nimmt zu, das Volumen bleibt gleich. So wird die mittlere Dichte größer als die von Wasser."],
+    [5, "Ein Körper hat die Masse 90 g und das Volumen 100 cm³. Was macht er in Wasser?", ["Er schwimmt.", "Er schwebt.", "Er sinkt langsam.", "Er sinkt schnell."], "Dichte: $0,9 [g/cm³]$, kleiner als die von Wasser"]
+  ])
+});
+/* ENDE PAKET ph9_druck */
 
 /* == ENDE QUIZ-PAKETE == */
 
