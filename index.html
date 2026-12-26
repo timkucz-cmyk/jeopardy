@@ -9764,6 +9764,132 @@ KATALOGE.push({ id:"ma10_gleichungen",
 ]});
 /* ENDE PAKET ma10_gleichungen */
 
+/* PAKET JEOPARDY ph10_versorgung */
+/* Rahmen, Pfeil, Text und Linie fuer eigene Zeichnungen */
+function ph10VeSvg(w, h, inhalt){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h +
+    '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' + inhalt + '</svg></div>';
+}
+function ph10VeLin(d, farbe, b, voll){ return '<path d="' + d + '" style="stroke:var(' + (farbe || "--fg-1") + '); stroke-width:' + (b || 3) + '; fill:' + (voll ? 'var(' + voll + ')' : 'none') + '; stroke-linejoin:round"/>'; }
+function ph10VePf(x1, y1, x2, y2, farbe){
+  var w = Math.atan2(y2 - y1, x2 - x1), d = "M" + x1 + " " + y1 + "L" + x2 + " " + y2;
+  [2.6, -2.6].forEach(function(a){ d += "M" + x2 + " " + y2 + "l" + (11*Math.cos(w + a)).toFixed(1) + " " + (11*Math.sin(w + a)).toFixed(1); });
+  return ph10VeLin(d, farbe, 3);
+}
+function ph10VeTxt(x, y, t){
+  return '<text x="' + x + '" y="' + y + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:600; paint-order:stroke; stroke:var(--surface-page); stroke-width:4px">' + t + '</text>';
+}
+function ph10VeNr(x, y, n){
+  return '<circle cx="' + x + '" cy="' + y + '" r="14" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2"/><text x="' + x + '" y="' + (y + 6.5) + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:700">' + n + '</text>';
+}
+/* Druckwasserreaktor mit nummerierten Teilen 1 bis 5 */
+function ph10VeKkw(){
+  var i, staebe = "";
+  for(i = 0; i < 4; i++) staebe += "M" + (42 + 12*i) + " 120V185";
+  return ph10VeSvg(480, 270,
+    ph10VeLin("M30 80H90V205H30Z", "--fg-1", 2.5, "--mathe-soft") + ph10VeLin(staebe, "--fg-2", 5) +
+    ph10VeLin("M150 60H215V205H150Z", "--fg-1", 2.5, "--surface-page") +
+    ph10VeLin("M90 105H165L200 120L165 135L200 150L165 165L165 188H90", "--mathe", 4) + ph10VePf(108, 105, 128, 105, "--mathe") + ph10VePf(130, 188, 110, 188, "--mathe") +
+    ph10VeLin("M182 60V30H290V62", "--fg-1", 3) + ph10VePf(225, 30, 250, 30) +
+    ph10VeLin("M275 75L335 45V135L275 105Z", "--fg-1", 2.5, "--mathe-soft") +
+    ph10VeLin("M335 90H375", "--fg-1", 6) + ph10VeLin("M375 90a32 32 0 1 0 64 0a32 32 0 1 0 -64 0Z", "--fg-1", 2.5, "--surface-page") +
+    ph10VeLin("M320 128V175", "--fg-1", 3) + ph10VePf(320, 140, 320, 160) +
+    ph10VeLin("M265 175H375V230H265Z", "--fg-1", 2.5, "--surface-page") +
+    ph10VeLin("M265 218H182V205", "--fg-1", 3) + ph10VePf(245, 218, 222, 218) +
+    ph10VeLin("M465 190H350L335 202L350 214H465", "--fg-3", 4) + ph10VePf(410, 190, 390, 190, "--fg-3") + ph10VePf(420, 214, 440, 214, "--fg-3") +
+    ph10VeTxt(415, 250, "Kühlwasser") +
+    ph10VeNr(60, 100, 1) + ph10VeNr(182, 82, 2) + ph10VeNr(307, 90, 3) + ph10VeNr(407, 90, 4) + ph10VeNr(290, 202, 5));
+}
+/* Energieflussdiagramm: Breite der Pfeile passend zur Leistung */
+function ph10VeFluss(zu, nutz, tz, tn, tr){
+  var k = 100/zu, n = nutz*k, y = 45, u = y + 100;
+  return ph10VeSvg(480, 250,
+    ph10VeLin("M20 " + y + "H350L370 " + (y + n/2) + "L350 " + (y + n) + "H290V200L" + (290 - (100 - n)/2) + " 220L" + (290 - 100 + n) + " 200V" + u + "H20Z", "--fg-1", 2.5, "--mathe-soft") +
+    ph10VeTxt(105, 101, tz) + ph10VeTxt(425, y + n/2 + 7, tn) + ph10VeTxt(360, 180, tr));
+}
+/* Leistung einer Solaranlage und Bedarf ueber einen Tag, vereinfacht */
+function ph10VeTag(){
+  var p = [], t;
+  for(t = 6; t <= 20; t += 0.25) p.push([t, 80*Math.pow(Math.sin(Math.PI*(t - 6)/14), 1.6)]);
+  return kDia({xmax:24, ymax:100, gx:2, lx:4, gy:20, xname:"t in h", yname:"Leistung in MW", linien:[
+    {p:[[0, 40], [24, 40]], name:"Bedarf", at:[0.6, 45]}, {p:[[0, 0]].concat(p, [[24, 0]]), farbe:"--mathe", name:"Solar", at:[16.6, 72]}]});
+}
+/* Dosisleistung ueber dem Abstand, 400 bei 1 m */
+function ph10VeDosis(){
+  var p = [], r;
+  for(r = 1; r <= 3.601; r += 0.05) p.push([r, 400/(r*r)]);
+  return kDia({xmax:5, ymax:400, gx:0.5, lx:1, gy:50, xname:"Abstand in m", yname:"Dosis in µSv je Stunde", linien:[{p:p}]});
+}
+KATALOGE.push({ id:"ph10_versorgung",
+  titel:"Physik — Kernenergie und Energieversorgung", fach:"Physik", stufe:"10", inhalt:"Kernenergie und Energieversorgung",
+  unter:"Klasse 10, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner sinnvoll", bezug:"Checkliste 10",
+  kategorien:[
+  jK("Kernspaltung", [
+    ["I", "Beschreibe", "Fachwissen", 1, "Ablauf der Spaltung", "**Beschreibe**, was passiert, wenn ein langsames Neutron auf einen Kern von Uran-235 trifft und ihn spaltet.",
+      ["Der Kern nimmt das Neutron auf und wird instabil.", "Er zerfällt in **zwei mittelschwere Kerne**.", "Dabei werden **2 bis 3 Neutronen** und **Energie** frei."]],
+    ["I–II", "Bestimme", "Fachwissen", 2, "Spaltungsgleichung", "Ein Kern Uran-235 (92 Protonen) nimmt ein Neutron auf. Es entstehen Xenon-140 (54 Protonen), ein Strontiumkern und zwei freie Neutronen.<br><br>**Bestimme** Protonenzahl und Massenzahl des Strontiumkerns.",
+      ["Protonen: $92 - 54 = 38$", "Massenzahl vorher: $235 + 1 = 236$", "Massenzahl Strontium: $236 - 140 - 2 = 94$", "Es entsteht **Strontium-94** mit 38 Protonen."]],
+    ["II", "Berechne", "Fachwissen", 4, "Massendefekt", "Wird 1 kg Uran-235 vollständig gespalten, haben alle Produkte zusammen rund 1 g weniger Masse.<br><br>**Berechne** mit $E = m·c^{2}$ die frei werdende Energie und die Masse an Steinkohle, die dafür verbrennen müsste.<br>$c = 3·10^{8} [m/s]$, Steinkohle: $3·10^{7} [J]$ je kg",
+      ["$m = 1 [g] = 0,001 [kg]$", "$E = 0,001·(3·10^{8})^{2} [J] = 9·10^{13} [J]$", "Steinkohle: $~{9·10^{13}|3·10^{7}} [kg] = 3·10^{6} [kg]$", "Das sind rund **3000 t** Steinkohle."]],
+    ["II–III", "Ordne zu", "Erkenntnisgewinnung", 3, "Kettenreaktion im Diagramm", "**Ordne** die Graphen A, B und C **zu**: Kernwaffe, Reaktor mit gleichbleibender Leistung, Reaktor beim Abschalten. Begründe mit der Zahl der Neutronen, die eine neue Spaltung auslösen.",
+      ["**A Kernwaffe:** Je Spaltung löst im Mittel mehr als ein Neutron eine neue aus. Die Zahl wächst immer schneller.", "**B gleichbleibende Leistung:** Im Mittel löst genau ein Neutron eine neue Spaltung aus.", "**C Abschalten:** Es ist im Mittel weniger als ein Neutron. Die Kettenreaktion kommt zum Erliegen."],
+      kDia({xmax:4, ymax:100, gx:1, gy:20, xname:"Generation", yname:"Zahl der Spaltungen", linien:[
+        {p:[[0, 16], [1, 24], [2, 36], [3, 54], [4, 81]], name:"A", at:[3.05, 66]}, {p:[[0, 16], [4, 16]], farbe:"--mathe", name:"B", at:[3.4, 21]}, {p:[[0, 16], [1, 8], [2, 4], [3, 2], [4, 1]], farbe:"--fg-2", name:"C", at:[0.35, 1.5]}]})],
+    ["III", "Beurteile", "Bewertung", 5, "Reaktor und Kernwaffe", "„Bei einem Unfall kann ein Kernkraftwerk explodieren wie eine Atombombe.“<br><br>**Beurteile** die Aussage.<br>Anteil von Uran-235: im Brennstoff eines üblichen Reaktors 3 bis 5 %, in Kernwaffen rund 90 %.",
+      ["**Falsch am Vergleich:** Bei 3 bis 5 % Uran-235 fangen viele andere Kerne die Neutronen ein. Eine Kettenreaktion wie in einer Bombe ist damit nicht möglich.", "**Trotzdem gefährlich:** Fällt die Kühlung aus, kann der Reaktorkern schmelzen.", "Dampf oder Wasserstoff können explodieren und **radioaktive Stoffe** freisetzen (z. B. Tschernobyl 1986, Fukushima 2011).", "**Urteil:** Der Vergleich stimmt nicht, schwere Unfälle sind aber möglich."]]
+  ]),
+  jK("Kernkraftwerk", [
+    ["I", "Nenne", "Fachwissen", 2, "Aufbau", "Die Skizze zeigt ein Kernkraftwerk mit Druckwasserreaktor.<br><br>**Nenne** die Teile 1 bis 5.",
+      ["1 Reaktor (Druckbehälter mit Brennstäben)", "2 Dampferzeuger", "3 Turbine", "4 Generator", "5 Kondensator"], ph10VeKkw()],
+    ["I–II", "Erkläre", "Fachwissen", 2, "Reaktor regeln", "**Erkläre**, wie sich die Kettenreaktion in einem Druckwasserreaktor ändert, wenn<br>a) die Steuerstäbe weiter hineingefahren werden,<br>b) das Wasser zwischen den Brennstäben fehlt.",
+      ["a) Die Stäbe **fangen mehr Neutronen ein**. Es gibt weniger Spaltungen, die Leistung sinkt.", "b) Das Wasser ist der **Moderator**. Fehlt es, bleiben die Neutronen schnell und spalten Uran-235 viel seltener. Die Kettenreaktion endet.", "Achtung: Ohne Wasser fehlt auch die Kühlung."]],
+    ["II", "Erkläre", "Fachwissen", 3, "Getrennte Kreisläufe", "Im Reaktor wird Wasser auf rund 320 °C erhitzt. Es überträgt seine Wärme an einen zweiten, getrennten Wasserkreislauf.<br><br>**Erkläre**, warum das Wasser im Reaktor flüssig bleibt und welchen Vorteil die Trennung hat.",
+      ["Das Wasser steht unter **hohem Druck** (rund 150-mal so hoch wie der Luftdruck). Dadurch liegt die Siedetemperatur über 320 °C.", "Das Reaktorwasser enthält **radioaktive Stoffe**.", "Durch die Trennung gelangen sie im Normalbetrieb nicht in Turbine und Kondensator."]],
+    ["II–III", "Berechne", "Fachwissen", 4, "Nachwärme", "Ein Reaktor hat 4000 MW Wärmeleistung. Direkt nach dem Abschalten sind es noch rund 6 %, nach einem Tag rund 0,5 %.<br><br>**Berechne** beide Leistungen. **Erkläre**, woher diese Wärme kommt und was daraus für die Sicherheit folgt.",
+      ["Direkt danach: $0,06·4000 [MW] = 240 [MW]$", "Nach einem Tag: $0,005·4000 [MW] = 20 [MW]$", "Die Kettenreaktion ist beendet, aber die **radioaktiven Spaltprodukte zerfallen weiter**.", "Der Reaktor muss auch nach dem Abschalten zuverlässig gekühlt werden, sonst kann der Kern schmelzen."]],
+    ["III", "Beurteile", "Bewertung", 5, "Endlager", "In Deutschland soll ein Endlager für hochradioaktive Abfälle eine Million Jahre sicher sein. Fynn meint: „300 Jahre reichen.“<br><br>**Beurteile** seine Aussage.<br>Halbwertszeiten: Cäsium-137 rund 30 Jahre, Plutonium-239 rund 24 000 Jahre",
+      ["**Cäsium-137:** 300 Jahre sind 10 Halbwertszeiten. Es bleibt $(~{1|2})^{10} ≈ 0,001$, also rund ein Tausendstel. Dafür passt die Aussage ungefähr.", "**Plutonium-239:** 300 Jahre sind nur rund ein Achtzigstel der Halbwertszeit. Fast alles ist noch da.", "Eine Million Jahre sind für Plutonium-239 rund 42 Halbwertszeiten, dann ist fast nichts übrig.", "**Urteil:** Wegen der langlebigen Stoffe reichen 300 Jahre nicht."]]
+  ]),
+  jK("Strahlung und Mensch", [
+    ["I", "Nenne", "Fachwissen", 1, "Strahlenschutz", "Im Labor wird mit einer radioaktiven Quelle gearbeitet.<br><br>**Nenne** drei Maßnahmen, mit denen man die eigene Strahlendosis klein hält.",
+      ["großen **Abstand** halten", "Strahlung **abschirmen**, z. B. mit Blei", "**Aufenthaltsdauer** kurz halten", "Auch möglich: schwache Quelle wählen, nichts essen oder trinken"]],
+    ["I–II", "Vergleiche", "Fachwissen", 2, "Dosen vergleichen", "Die natürliche Strahlendosis beträgt in Deutschland im Mittel rund 2,1 mSv pro Jahr. Ein Flug von Frankfurt nach New York und zurück bringt rund 0,1 mSv zusätzlich.<br><br>**Vergleiche** beide Dosen und **nenne** die Ursache der Dosis beim Fliegen.",
+      ["$2,1 [mSv] : 0,1 [mSv] = 21$", "Die natürliche Jahresdosis ist rund **21-mal** so groß wie die Dosis durch die Flugreise.", "Ursache: **kosmische Strahlung**. In großer Höhe schirmt weniger Luft sie ab."]],
+    ["II", "Erkläre", "Fachwissen", 3, "Radon im Keller", "Aus dem Boden dringt das Gas Radon in Keller ein. Es sendet Alphastrahlung aus, die schon durch die Haut aufgehalten wird.<br><br>**Erkläre**, warum Radon trotzdem gefährlich ist, und **nenne** zwei Schutzmaßnahmen.",
+      ["Radon und seine Zerfallsprodukte werden **eingeatmet**.", "In der Lunge trifft die Alphastrahlung **lebende Zellen** direkt. Sie gibt ihre Energie auf sehr kurzer Strecke ab und kann die Erbsubstanz schädigen.", "Das Risiko für Lungenkrebs steigt.", "Schutz: regelmäßig **lüften**, Risse im Kellerboden **abdichten**"]],
+    ["II–III", "Bestimme", "Erkenntnisgewinnung", 4, "Abstand oder Zeit", "Amira arbeitet 30 min lang 1 m von einer kleinen Strahlenquelle entfernt.<br><br>**Bestimme** mit dem Diagramm ihre Dosis. **Vergleiche**, was mehr bringt: halbe Zeit oder doppelter Abstand.",
+      ["Bei 1 m: 400 µSv je Stunde, in 30 min also **200 µSv**", "Halbe Zeit (15 min): $200 [µSv] : 2 = 100 [µSv]$", "Doppelter Abstand (2 m): 100 µSv je Stunde, in 30 min **50 µSv**", "Der doppelte Abstand bringt mehr: Die Dosis sinkt auf ein Viertel statt auf die Hälfte."], ph10VeDosis()],
+    ["III", "Beurteile", "Bewertung", 5, "CT ja oder nein", "Nach einem Sturz hat Nilay starke Kopfschmerzen und ist benommen. Die Ärztin rät zu einem CT des Kopfes (rund 2 mSv). Nilay lehnt ab: „Strahlung ist immer gefährlich.“<br><br>**Beurteile** die Entscheidung mit Nutzen und Risiko.",
+      ["**Risiko:** Ionisierende Strahlung kann Zellen schädigen. Bei 2 mSv ist das zusätzliche Krebsrisiko sehr klein. Die natürliche Dosis eines Jahres ist ähnlich groß.", "**Nutzen:** Das CT kann eine Hirnblutung zeigen, die schnell behandelt werden muss.", "**Urteil:** Hier überwiegt der Nutzen deutlich.", "Ohne medizinischen Grund wäre das CT nicht gerechtfertigt, denn jede unnötige Dosis soll man vermeiden."]]
+  ]),
+  jK("Kraftwerke im Vergleich", [
+    ["I", "Gib an", "Fachwissen", 1, "Umwandlungskette", "**Gib** die Energieumwandlungen in einem Kohlekraftwerk als Kette **an**, vom Brennstoff bis zum Stromnetz.",
+      ["chemische Energie (Kohle)", "→ thermische Energie (Dampf)", "→ kinetische Energie (Turbine)", "→ elektrische Energie (Generator)"]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Wirkungsgrad", "Das Energieflussdiagramm gehört zu einem Kohlekraftwerk.<br><br>**Berechne** den Wirkungsgrad und die Leistung, die als Abwärme abgegeben wird.",
+      ["$η = ~{570 [MW]|1500 [MW]} = 0,38 = 38 %$", "Abwärme: $1500 [MW] - 570 [MW] = 930 [MW]$"], ph10VeFluss(1500, 570, "1500 MW", "570 MW", "Abwärme ?")],
+    ["II", "Vergleiche", "Fachwissen", 3, "Kohle und Gas", "Ein Kohlekraftwerk hat 40 % Wirkungsgrad, ein modernes Gaskraftwerk mit Gas- und Dampfturbine 60 %. Beide sollen 1200 MWh elektrische Energie liefern.<br><br>**Vergleiche** die nötige Brennstoffenergie und die Abwärme.",
+      ["Kohle: $1200 [MWh] : 0,4 = 3000 [MWh]$, Abwärme 1800 MWh", "Gas: $1200 [MWh] : 0,6 = 2000 [MWh]$, Abwärme 800 MWh", "Das Gaskraftwerk braucht ein Drittel weniger Brennstoffenergie und gibt weniger als halb so viel Abwärme ab."]],
+    ["II–III", "Vergleiche", "Bewertung", 4, "Abwärme nutzen", "Ein Heizkraftwerk macht aus 100 MWh Gas 36 MWh elektrische Energie und 54 MWh Fernwärme.<br><br>**Vergleiche** den Gasbedarf mit dem bei getrennter Erzeugung: Kraftwerk (Wirkungsgrad 40 %) und Gasheizungen (90 %).",
+      ["Kraftwerk: $36 [MWh] : 0,4 = 90 [MWh]$", "Heizungen: $54 [MWh] : 0,9 = 60 [MWh]$", "Getrennt zusammen: **150 MWh** statt 100 MWh", "Das Heizkraftwerk spart ein Drittel des Gases, weil es die Abwärme zum Heizen nutzt. Das lohnt sich nur, wenn in der Nähe Wärme gebraucht wird."]],
+    ["III", "Erörtere", "Bewertung", 5, "Kernenergie abwägen", "Einige Länder bauen neue Kernkraftwerke, andere sind ausgestiegen, Deutschland 2023.<br><br>**Erörtere** die Nutzung der Kernenergie: je zwei Argumente dafür und dagegen. **Gib an**, wo physikalische Fakten enden und eine Wertung beginnt.",
+      ["**Dafür:** kaum CO₂ im Betrieb, Strom unabhängig von Wind und Sonne, wenig Brennstoff nötig", "**Dagegen:** hochradioaktiver Abfall für sehr lange Zeit, Risiko schwerer Unfälle, teurer und langer Bau", "**Fakten** kann man messen: CO₂ je kWh, Halbwertszeiten, Kosten.", "**Wertung** ist, wie schwer man seltene Unfälle, Abfall, Klima und Kosten gewichtet.", "Beide Ergebnisse sind möglich. Es zählt die nachvollziehbare Begründung."]]
+  ]),
+  jK("Erneuerbare und Speicher", [
+    ["I", "Nenne", "Fachwissen", 1, "Speicherformen", "**Nenne** die Energieform, die gespeichert ist<br>a) im Oberbecken eines Pumpspeicherwerks,<br>b) in einem geladenen Akku,<br>c) in einem Tank mit Wasserstoff,<br>d) in einem Behälter mit heißem Wasser.",
+      ["a) potenzielle Energie (Höhenenergie)", "b) chemische Energie", "c) chemische Energie", "d) thermische Energie"]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Solaranlage", "Auf 30 m² Solarmodule fallen mittags 800 W Sonnenstrahlung je m². Der Wirkungsgrad beträgt 20 %.<br><br>**Berechne** die elektrische Leistung und die Energie, die in 2 h geliefert wird.",
+      ["Strahlung: $30·800 [W] = 24 000 [W] = 24 [kW]$", "elektrisch: $0,2·24 [kW] = 4,8 [kW]$", "Energie: $E = P·t = 4,8 [kW]·2 [h] = 9,6 [kWh]$"]],
+    ["II", "Bestimme", "Erkenntnisgewinnung", 3, "Tagesverlauf", "Das Diagramm zeigt vereinfacht einen Sommertag in einer Stadt mit großem Solarpark.<br><br>**Bestimme**, wann der Park mehr liefert als gebraucht wird. **Erkläre**, was die Stadt mit dem Überschuss und in der Nacht tun kann.",
+      ["Überschuss etwa von **9 bis 17 Uhr**. Dort liegt der Graph „Solar“ über dem Bedarf.", "**Überschuss:** Akkus laden, Wasser hochpumpen, Wasserstoff erzeugen, ins Netz abgeben oder Verbraucher in den Mittag verschieben", "**Nacht:** Speicher entladen, Windstrom oder andere Kraftwerke nutzen"], ph10VeTag()],
+    ["II–III", "Vergleiche", "Bewertung", 4, "Akku und Wasserstoff", "200 kWh Windstrom sollen gespeichert werden.<br>Weg 1: Akku, Wirkungsgrad 90 %<br>Weg 2: Elektrolyse (65 %), später Brennstoffzelle (60 %)<br><br>**Vergleiche** die Energie, die du zurückbekommst. **Begründe**, wann Weg 2 trotzdem sinnvoll ist.",
+      ["Akku: $200 [kWh]·0,9 = 180 [kWh]$", "Wasserstoff: $200 [kWh]·0,65·0,6 = 78 [kWh]$, insgesamt 39 %", "Der Akku liefert mehr als doppelt so viel zurück.", "Wasserstoff ist sinnvoll, wenn man **große Mengen über Monate** speichern will oder wo Akkus zu schwer sind, z. B. in Schiffen. Auch die Stahlindustrie kann ihn direkt nutzen."]],
+    ["III", "Beurteile", "Bewertung", 5, "Strom ist nicht alles", "2025 deckten erneuerbare Energien in Deutschland rund 55 % des Stromverbrauchs, 19 % der Wärme und 8 % der Energie im Verkehr.<br><br>„Mehr als die Hälfte unserer Energie ist also erneuerbar.“ **Beurteile** die Aussage.",
+      ["Die 55 % gelten nur für den **Strom**.", "Wärme und Verkehr brauchen viel Energie, vor allem aus Erdgas und Erdöl. Dort ist der Anteil viel kleiner.", "Der Gesamtanteil muss zwischen 8 % und 55 % liegen. Er betrug 2025 rund **24 %**.", "**Urteil:** Die Aussage ist falsch, sie verwechselt Strom mit der gesamten Energie.", "Wärmepumpen und Elektroautos verbinden die Bereiche: Dann hilft erneuerbarer Strom auch bei Wärme und Verkehr."]]
+  ])
+]});
+/* ENDE PAKET ph10_versorgung */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -22079,6 +22205,49 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"10", titel:"Gleichungen und ganzration
   ])
 });
 /* ENDE PAKET ma10_gleichungen */
+
+/* PAKET QUIZ ph10_versorgung */
+Q_SAETZE.push({ fach:"Physik", stufe:"10", titel:"Kernenergie und Energieversorgung",
+  unter:"Klasse 10, Training: Kernspaltung, Kernkraftwerk, Strahlung und Schutz, Kraftwerke, erneuerbare Energien, Speicher. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Kernspaltung und Fusion", "Kernkraftwerk", "Strahlung und Schutz", "Kraftwerke und Wirkungsgrad", "Erneuerbare Energien", "Speicher und Wasserstoff"],
+  fragen:jQ([
+    [0, "Welches Teilchen löst im Reaktor die Spaltung eines Urankerns aus?", ["ein Neutron", "ein Proton", "ein Elektron", "ein Alphateilchen"], "Neutronen sind ungeladen. Der positive Kern stößt sie nicht ab."],
+    [0, "Jede Spaltung löst drei neue aus. In der 1. Generation gibt es eine Spaltung. Wie viele sind es in der 4. Generation?", ["27", "9", "12", "81"], "1, 3, 9, 27: Die Zahl verdreifacht sich dreimal."],
+    [0, "Uran-235 nimmt ein Neutron auf und spaltet sich in Barium-141 und Krypton-92. Wie viele Neutronen werden frei?", ["3", "2", "1", "4"], "$235 + 1 - 141 - 92 = 3$"],
+    [0, "Ein Reaktor läuft mit gleichbleibender Leistung. Wie viele Neutronen je Spaltung lösen im Mittel eine neue Spaltung aus?", ["1", "0", "2", "3"], "Bei mehr als einem würde die Leistung steigen, bei weniger als einem sinken."],
+    [0, "Vergleiche die Gesamtmasse aller Teilchen vor und nach einer Kernspaltung.", ["Nachher ist sie etwas kleiner.", "Nachher ist sie etwas größer.", "Sie ist vorher und nachher gleich.", "Nachher ist sie halb so groß."], "Zum Massenunterschied gehört die frei werdende Energie: $E = m·c^{2}$"],
+    [0, "Welche Kerne verschmelzen heute im Inneren der Sonne?", ["Wasserstoffkerne", "Urankerne", "Kohlenstoffkerne", "Eisenkerne"], "Aus Wasserstoff entsteht Helium. Das ist Kernfusion, keine Spaltung."],
+    [1, "Welche Aufgabe hat der Moderator in einem Reaktor?", ["Er bremst Neutronen ab.", "Er fängt Neutronen ein.", "Er beschleunigt Neutronen.", "Er spaltet Neutronen."], "Langsame Neutronen spalten Uran-235 viel eher als schnelle."],
+    [1, "In welchem Teil des Kernkraftwerks wird der Dampf wieder zu flüssigem Wasser?", ["in Teil 5", "in Teil 2", "in Teil 3", "in Teil 4"], "Teil 5 ist der Kondensator. Dort nimmt das Kühlwasser die Wärme des Dampfes auf.", ph10VeKkw()],
+    [1, "Steuerstäbe enthalten oft Bor oder Cadmium. Welche Eigenschaft ist dabei wichtig?", ["Sie nehmen Neutronen gut auf.", "Sie lassen sich leicht spalten.", "Sie leiten Strom besonders gut.", "Sie senden viele Neutronen aus."], "Eingefangene Neutronen können keine neue Spaltung auslösen."],
+    [1, "Woraus besteht die weiße Wolke über dem Kühlturm eines Kernkraftwerks?", ["aus Wassertröpfchen", "aus Kohlenstoffdioxid", "aus radioaktivem Rauch", "aus Abgasen der Turbine"], "Im Kühlturm verdunstet Kühlwasser. Der Dampf kondensiert an der Luft zu Tröpfchen."],
+    [1, "In welchem Jahr gingen die letzten Kernkraftwerke in Deutschland vom Netz?", ["2023", "2011", "2016", "2002"], "Am 15. April 2023 wurden Isar 2, Emsland und Neckarwestheim 2 abgeschaltet."],
+    [2, "Iod-131 hat eine Halbwertszeit von rund 8 Tagen. Welcher Anteil ist nach 24 Tagen noch übrig?", ["ein Achtel", "ein Drittel", "ein Viertel", "ein Sechstel"], "24 Tage sind drei Halbwertszeiten: $~{1|2}·~{1|2}·~{1|2} = ~{1|8}$"],
+    [2, "Was gibt eine Dosis in Sievert (Sv) an?", ["wie stark Strahlung auf Menschen wirkt", "wie viele Kerne je Sekunde zerfallen", "wie lange ein Stoff noch strahlt", "wie weit Strahlung in der Luft reicht"], "Die Zahl der Zerfälle je Sekunde gibt man in Becquerel (Bq) an."],
+    [2, "Du gehst dreimal so weit von einer kleinen Strahlenquelle weg. Wie groß ist die Dosis je Stunde noch?", ["ein Neuntel", "ein Drittel", "ein Sechstel", "ein Achtel"], "Die Strahlung verteilt sich auf eine $3^{2} = 9$-mal so große Fläche."],
+    [2, "Eine Strahlung geht durch Papier, wird aber von 5 mm dickem Aluminium gestoppt. Welche ist es?", ["Betastrahlung", "Alphastrahlung", "Gammastrahlung", "Neutronenstrahlung"], "Alphastrahlung stoppt schon Papier. Gammastrahlung wird erst durch dickes Blei stark geschwächt."],
+    [2, "Was trägt in Deutschland im Mittel am meisten zur natürlichen Strahlendosis bei?", ["Radon in der Atemluft", "Strahlung aus dem Weltall", "Kalium in der Nahrung", "Uran im Trinkwasser"], "Das Gas dringt aus dem Boden in Häuser ein. Es macht rund die Hälfte der natürlichen Dosis aus."],
+    [2, "Gewürze werden mit Gammastrahlung keimfrei gemacht. Sind sie danach radioaktiv?", ["Nein, die Strahlung bleibt nicht darin.", "Nein, Gewürze halten die Strahlung ab.", "Ja, aber nur für einige Stunden.", "Ja, sie strahlen danach dauerhaft."], "Bestrahlt ist nicht radioaktiv. Gefährlich wäre es, wenn radioaktive Stoffe auf die Gewürze kämen."],
+    [3, "Ein Kraftwerk gibt von 1000 MW zugeführter Leistung 650 MW als Abwärme ab. Wie groß ist der Wirkungsgrad?", ["35 %", "65 %", "54 %", "15 %"], "Elektrisch nutzbar sind $1000 - 650 = 350$ MW, also 35 %."],
+    [3, "Ein Kraftwerk liefert 4 h lang 500 MW. Wie viel elektrische Energie ist das?", ["2000 MWh", "125 MWh", "2000 MW", "504 MWh"], "$E = P·t$. MW ist die Einheit der Leistung, nicht der Energie."],
+    [3, "Wohin gelangt der größte Teil der nicht genutzten Energie eines Dampfkraftwerks?", ["mit dem Kühlwasser in die Umwelt", "durch Reibung in die Turbine", "als Schall in die Umgebung", "als Strahlung in die Kabel"], "Der Dampf gibt beim Kondensieren viel Wärme an das Kühlwasser ab."],
+    [3, "Was haben Kohle- und Kernkraftwerke gemeinsam?", ["Heißer Dampf treibt eine Turbine an.", "Ein Brennstoff wird mit Luft verbrannt.", "Im Betrieb entsteht viel CO₂ im Kessel.", "Ihr Brennstoff ist erneuerbar."], "Nur die Wärmequelle ist verschieden: Verbrennung oder Kernspaltung."],
+    [3, "Welcher Brennstoff setzt beim Verbrennen am wenigsten CO₂ je kWh Wärme frei?", ["Erdgas", "Braunkohle", "Steinkohle", "Heizöl"], "Erdgas rund 0,2 kg, Braunkohle rund 0,4 kg CO₂ je kWh Wärme"],
+    [3, "Was bedeutet Kraft-Wärme-Kopplung?", ["Die Abwärme wird zum Heizen genutzt.", "Die Abwärme wird zu Kohle gemacht.", "Zwei Turbinen sitzen auf einer Welle.", "Heizungen liefern Dampf ans Kraftwerk."], "So nutzt ein Heizkraftwerk bis zu etwa 90 % der Brennstoffenergie."],
+    [4, "Das Diagramm zeigt die Leistung eines Windrads. Was passiert, wenn der Wind von 14 auf 20 m/s zunimmt?", ["Die Leistung bleibt gleich.", "Die Leistung steigt weiter.", "Die Leistung sinkt langsam.", "Das Windrad schaltet ab."], "Ab etwa 12 m/s begrenzt das Windrad seine Leistung, damit nichts überlastet wird. Erst bei Sturm schaltet es ab.",
+      kDia({xmax:24, ymax:4, gx:2, lx:4, gy:1, xname:"Wind in m/s", yname:"Leistung in MW", linien:[{p:[[0, 0], [3, 0], [4, 0.11], [5, 0.22], [6, 0.38], [7, 0.6], [8, 0.89], [9, 1.27], [10, 1.74], [11, 2.31], [12, 3], [24, 3]]}]})],
+    [4, "Auf ein Solarmodul mit 2 m² treffen 1000 W je m². Der Wirkungsgrad ist 20 %. Wie groß ist die elektrische Leistung?", ["400 W", "200 W", "2000 W", "100 W"], "20 % von 2000 W"],
+    [4, "Welche erneuerbare Energiequelle ist vom Wetter fast unabhängig?", ["Erdwärme", "Windenergie", "Sonnenenergie", "Wasserkraft am Fluss"], "Einige hundert Meter unter der Erde ist die Temperatur das ganze Jahr gleich."],
+    [4, "Wie viel des deutschen Stromverbrauchs deckten erneuerbare Energien im Jahr 2025?", ["gut die Hälfte", "rund ein Zehntel", "rund ein Viertel", "über neun Zehntel"], "Es waren rund 55 %. Im Jahr 2000 waren es rund 6 %."],
+    [4, "Ein Windrad liefert im Jahr so viel wie in 2000 h bei voller Leistung von 5 MW. Wie viel Energie ist das?", ["10 GWh", "10 MWh", "2,5 GWh", "400 MWh"], "$5 [MW]·2000 [h] = 10 000 [MWh] = 10 [GWh]$"],
+    [5, "Ein Pumpspeicherwerk nimmt 200 MWh auf. Sein Wirkungsgrad ist 75 %. Wie viel gibt es wieder ab?", ["150 MWh", "50 MWh", "125 MWh", "275 MWh"], "Drei Viertel von 200 MWh. Die übrigen 50 MWh erwärmen vor allem Wasser und Maschinen."],
+    [5, "Was entsteht in einer Brennstoffzelle, die mit Wasserstoff arbeitet?", ["Wasser", "Kohlenstoffdioxid", "Sauerstoff", "Methan"], "Wasserstoff reagiert mit Sauerstoff aus der Luft. Dabei wird elektrische Energie abgegeben."],
+    [5, "Warum gilt Wasserstoff als Energiespeicher und nicht als Energiequelle?", ["Man muss ihn mit Energie herstellen.", "Er gibt beim Nutzen keine Energie ab.", "Er setzt beim Verbrennen CO₂ frei.", "Man kann ihn nicht in Tanks lagern."], "Auf der Erde ist er meist gebunden, z. B. in Wasser. Das Abtrennen kostet Energie."],
+    [5, "Welcher Speicher eignet sich am besten, um viel Solarstrom vom Sommer für den Winter zu speichern?", ["Wasserstoff unter der Erde", "Akkus in Elektroautos", "schnell rotierende Schwungräder", "Kondensatoren im Stromnetz"], "Große Hohlräume im Salzgestein können riesige Mengen über Monate aufnehmen."],
+    [5, "1000 kg Wasser werden 360 m hoch gepumpt. Wie viel Höhenenergie ist das? (g = 10 N/kg, 1 kWh = 3,6 MJ)", ["1 kWh", "3,6 kWh", "10 kWh", "100 kWh"], "$1000·10·360 [J] = 3,6 [MJ] = 1 [kWh]$. Darum brauchen Pumpspeicher so viel Wasser."]
+  ])
+});
+/* ENDE PAKET ph10_versorgung */
 
 /* == ENDE QUIZ-PAKETE == */
 
