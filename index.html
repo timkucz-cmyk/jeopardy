@@ -47245,6 +47245,88 @@ klPaket({ k:"ma7prozent", fach:"Mathematik", stufe:"7", titel:"Prozent- und Zins
 });
 /* ENDE PAKET ma7_prozent_klein */
 
+/* PAKET SPIELE ma8_terme_klein */
+klPaket({ k:"ma8terme", fach:"Mathematik", stufe:"8", titel:"Terme",
+  memory:{ unter:"Fachwörter, Texte und Bilder, Gründe, geschicktes Umformen und typische Fehler", a:[
+    ["begriff", "Begriff # Variable", "Bedeutung # Buchstabe, für den man Zahlen einsetzen kann", "In $4x + 9$ ist $x$ die Variable."],
+    ["begriff", "Begriff # Koeffizient", "Bedeutung # Zahl, mit der eine Variable multipliziert wird", "In $8x$ ist die 8 der Koeffizient."],
+    ["begriff", "Begriff # gleichwertige Terme", "Bedeutung # haben bei jeder Einsetzung denselben Wert", "Zum Beispiel $x + x$ und $2x$"],
+    ["begriff", "Begriff # ausklammern", "Bedeutung # aus einer Summe ein Produkt machen", "Zum Beispiel $4a + 4b = 4·(a + b)$"],
+    ["begriff", "Begriff # aus&shy;multiplizieren", "Bedeutung # aus einem Produkt eine Summe machen", "Zum Beispiel $4·(a + b) = 4a + 4b$"],
+    ["darst", "Text # Dreifaches einer Zahl, vermindert um 4", "Term # $3x - 4$", "Erst wird verdreifacht, dann subtrahiert."],
+    ["darst", "Text # Dreifaches der Differenz aus einer Zahl und 4", "Term # $3·(x - 4)$", "Erst wird subtrahiert, dann verdreifacht. Deshalb steht eine Klammer."],
+    ["darst", "Bild # Rechteck", "Flächen&shy;inhalt # $5x + 10$", "Linkes Feld: $5 · x$, rechtes Feld: $5 · 2 = 10$",
+      aeDia({b:5.4, h:2.4, li:[[0.8, 0.2, 5.2, 0.2], [0.8, 1.7, 5.2, 1.7], [0.8, 0.2, 0.8, 1.7], [3.6, 0.2, 3.6, 1.7], [5.2, 0.2, 5.2, 1.7]], t:[[2.2, 2.1, "x"], [4.4, 2.1, "2"], [0.4, 0.95, "5"]]})],
+    ["darst", "Bild # Quadrat", "Flächen&shy;inhalt # $x^{2} + 6x + 9$", "Zwei Quadrate $x^{2}$ und $3 · 3 = 9$, dazu zwei Rechtecke mit je $3x$",
+      aeDia({b:4.2, h:4, li:[[0.8, 0.2, 4, 0.2], [0.8, 1.2, 4, 1.2], [0.8, 3.4, 4, 3.4], [0.8, 0.2, 0.8, 3.4], [3, 0.2, 3, 3.4], [4, 0.2, 4, 3.4]], t:[[1.9, 3.8, "x"], [3.5, 3.8, "3"], [0.4, 2.3, "x"], [0.4, 0.7, "3"]]})],
+    ["darst", "Bild # Dreieck", "Umfang # $2a + b$", "Zwei Seiten sind gleich lang: $a + a + b = 2a + b$",
+      aeDia({b:4, h:2.9, li:[[0.4, 0.5, 3.6, 0.5], [0.4, 0.5, 2, 2.8], [3.6, 0.5, 2, 2.8]], t:[[0.8, 1.9, "a"], [3.2, 1.9, "a"], [2, 0.1, "b"]]})],
+    ["erkl", "Aussage # $x^{2} + x$ lässt sich nicht zusammenfassen.", "Grund # Die beiden Teile sind nicht gleichartig.", "Für $x = 3$ sind es $9 + 3$, also ein Quadrat und eine Seite."],
+    ["erkl", "Aussage # $-x$ kann positiv sein.", "Grund # Für $x$ darf man auch negative Zahlen einsetzen.", "Für $x = -5$ ist $-x = 5$."],
+    ["erkl", "Aussage # $2n$ ist für jede natürliche Zahl $n$ gerade.", "Grund # Das Produkt enthält den Faktor 2.", "Zum Beispiel $2 · 7 = 14$"],
+    ["erkl", "Aussage # $n$ und $n + 1$ haben eine ungerade Summe.", "Grund # Genau eine der beiden Zahlen ist ungerade.", "$n + n + 1 = 2n + 1$, zum Beispiel $6 + 7 = 13$"],
+    ["erkl", "Aussage # $(a - b)^{2} = (b - a)^{2}$", "Grund # Gegenzahlen haben dasselbe Quadrat.", "$a - b$ und $b - a$ sind Gegenzahlen. Beispiel: $3^{2} = (-3)^{2} = 9$"],
+    ["verf", "Aufgabe # $103^{2}$", "Guter Weg # $100^{2} + 2·100·3 + 3^{2}$", "1. binomische Formel: 10&#8239;000 + 600 + 9 = 10&#8239;609"],
+    ["verf", "Aufgabe # $29 · 31$", "Guter Weg # $30^{2} - 1^{2}$", "3. binomische Formel: $(30 - 1)·(30 + 1) = 900 - 1 = 899$"],
+    ["verf", "Aufgabe # $9x^{2} + 6x$ als Produkt", "Guter Weg # $3x·(3x + 2)$", "$3x$ steckt in beiden Summanden: $3x · 3x = 9x^{2}$ und $3x · 2 = 6x$"],
+    ["verf", "Aufgabe # $5x - (2x - 7)$", "Guter Weg # $5x - 2x + 7$", "Das Minus dreht beide Vorzeichen in der Klammer um. Ergebnis: $3x + 7$"],
+    ["verf", "Aufgabe # $(x + 1)·(y + 6)$", "Guter Weg # $x·y + 6x + y + 6$", "Jeder Summand der ersten Klammer wird mit jedem der zweiten multipliziert."],
+    ["fehler", "Falsche Rechnung # $6x - x = 6$", "Fehler # $x$ weggestrichen statt $1x$ subtrahiert", "Richtig: $6x - 1x = 5x$"],
+    ["fehler", "Falsche Rechnung # $(x + 8)^{2} = x^{2} + 64$", "Fehler # Das doppelte Produkt fehlt.", "Richtig: $x^{2} + 16x + 64$"],
+    ["fehler", "Falsche Rechnung # $2·(x + 9) = 2x + 9$", "Fehler # nur den ersten Summanden multipliziert", "Richtig: $2x + 18$"],
+    ["fehler", "Falsche Rechnung # $x · x = 2x$", "Fehler # Produkt mit Summe verwechselt", "Richtig: $x · x = x^{2}$. Dagegen ist $x + x = 2x$."]
+  ] },
+  domino:{ unter:"Ein Term wandert durch Umfang, Fläche, Klammern und binomische Formeln", kopf:"Jede Lösung heißt $T$. Setze sie in der nächsten Aufgabe für $T$ ein.", start:"$T = x + 3$", traegt:true, a:[
+    ["Ein Stück Draht wird zu einem Quadrat mit der Seitenlänge $T$ gebogen. Wie lang ist der Draht?", "Quadrat<br>Seite $T$<br>Umfang?", "$T = 4x + 12$", "$4·(x + 3) = 4x + 12$", "Alle vier Seiten sind gleich lang. Setze eine Klammer.",
+      "$T = 4x + 3$ # Auch die 3 muss mit 4 multipliziert werden.", "$T = 4x + 7$ # Du hast 4 und 3 addiert. Rechne $4 · 3$."],
+    ["Von diesem Draht der Länge $T$ schneidest du $x - 2$ ab. Wie lang ist der Rest?", "$T - (x - 2)$", "$T = 3x + 14$", "$4x + 12 - (x - 2) = 4x + 12 - x + 2 = 3x + 14$", "Setze das abgeschnittene Stück in Klammern.",
+      "$T = 3x + 10$ # Das Minus vor der Klammer macht aus $-2$ ein $+2$.", "$T = 5x + 10$ # Du hast das Stück addiert. Der Draht wird aber kürzer."],
+    ["Der Rest der Länge $T$ wird um 2 gekürzt und in 3 gleich lange Teile zerlegt. Wie lang ist ein Teil?", "$(T - 2) : 3$", "$T = x + 4$", "$3x + 14 - 2 = 3x + 12$ und $(3x + 12) : 3 = x + 4$", "Kürze zuerst und teile dann jeden Summanden.",
+      "$T = x + 12$ # Auch die 12 muss durch 3 geteilt werden.", "$T = 3x + 4$ # Auch $3x$ muss durch 3 geteilt werden."],
+    ["Ein Rechteck ist $T$ lang und $x$ breit. Wie groß ist sein Flächeninhalt?", "Rechteck<br>$T$ mal $x$<br>Fläche?", "$T = x^{2} + 4x$", "$x·(x + 4) = x^{2} + 4x$", "Multipliziere jeden Summanden mit $x$.",
+      "$T = x^{2} + 4$ # Auch die 4 muss mit $x$ multipliziert werden.", "$T = 4x + 8$ # Das ist der Umfang, gesucht ist der Flächeninhalt."],
+    ["Von der Fläche $T$ wird ein Quadrat mit der Seitenlänge $x$ abgeschnitten. Wie groß ist der Rest?", "$T$ ohne<br>Quadrat mit<br>Seite $x$", "$T = 4x$", "$x^{2} + 4x - x^{2} = 4x$", "Welchen Flächeninhalt hat das Quadrat?",
+      "$T = 4$ # Nur $x^{2}$ fällt weg. Das $x$ hinter der 4 bleibt.", "$T = 2x^{2} + 4x$ # Du hast das Quadrat addiert statt subtrahiert."],
+    ["Welchen Wert hat der Term $T$ für $x = -3$?", "$T$ für<br>$x = -3$", "$T = -12$", "$4 · (-3) = -12$", "Zwischen Zahl und Variable steht ein unsichtbares Malzeichen.",
+      "$T = 12$ # Plus mal Minus ergibt Minus.", "$T = 1$ # Du hast 4 und $-3$ addiert. $4x$ heißt 4 mal $x$."],
+    ["Löse die Klammer auf und fasse zusammen: $3·(2x + 4) + T$", "$3·(2x + 4)$<br>$+ T$", "$T = 6x$", "$6x + 12 + (-12) = 6x$", "Multipliziere beide Summanden mit 3.",
+      "$T = 6x - 8$ # Auch die 4 muss mit 3 multipliziert werden.", "$T = 6x + 24$ # Du hast 12 addiert. $T$ ist aber negativ."],
+    ["Berechne das Quadrat von $T$.", "$T$ zum<br>Quadrat", "$T = 36x^{2}$", "$6x · 6x = 36x^{2}$", "Schreibe das Quadrat als Produkt aus zwei gleichen Faktoren.",
+      "$T = 6x^{2}$ # Auch die 6 wird quadriert.", "$T = 12x^{2}$ # $6^{2}$ ist 36. Du hast die 6 verdoppelt."],
+    ["$T - 25$ ist ein Produkt aus zwei Klammern. Wie heißt die Klammer mit dem Pluszeichen?", "$T - 25$<br>Klammer<br>mit Plus?", "$T = 6x + 5$", "3. binomische Formel: $36x^{2} - 25 = (6x - 5)·(6x + 5)$", "Von welchen Termen sind $T$ und 25 die Quadrate?",
+      "$T = 6x + 25$ # 25 ist das Quadrat von 5. In der Klammer steht die 5.", "$T = 36x + 5$ # $36x^{2}$ ist das Quadrat von $6x$, nicht von $36x$."],
+    ["Multipliziere $T^{2}$ aus. Wie heißt der mittlere Summand, der mit einfachem $x$?", "$T^{2}$<br>mittlerer<br>Summand?", "$T = 60x$", "$(6x + 5)^{2} = 36x^{2} + 60x + 25$, denn $2 · 6x · 5 = 60x$", "Denke an das doppelte Produkt.",
+      "$T = 30x$ # Das Produkt $6x · 5$ kommt zweimal vor.", "$T = 11x$ # Du hast 6 und 5 addiert statt multipliziert."],
+    ["Klammere bei $T + 24$ den Faktor 12 aus. Welcher Term steht dann in der Klammer?", "$T + 24$<br>$= 12·(?)$", "$T = 5x + 2$", "$60x + 24 = 12·(5x + 2)$", "Teile jeden Summanden durch 12.",
+      "$T = 5x + 24$ # Auch die 24 muss durch 12 geteilt werden.", "$T = 48x + 12$ # Du hast 12 subtrahiert. Ausklammern heißt teilen."],
+    ["Welchen Wert hat der Term $T$ für $x = 0,5$?", "$T$ für<br>$x = 0,5$", "$T = 4,5$", "$5 · 0,5 + 2 = 2,5 + 2 = 4,5$", "Rechne Punkt vor Strich.",
+      "$T = 7,5$ # Du hast 5 und 0,5 addiert. $5x$ heißt 5 mal $x$.", "$T = 2,5$ # Das ist erst $5 · 0,5$. Der zweite Summand fehlt."]
+  ] },
+  kreuz:{ unter:"Wichtige Wörter rund um Terme", a:[
+    "Variable # Das $y$ in $3y + 8$ ist eine …",
+    "Koeffizient # Fachwort für die 7 in $7x$",
+    "Term # Ausdruck wie $5a - 2$. Eine Gleichung besteht aus zwei davon.",
+    "Klammer # In $4·(x + 1)$ steht die Summe in einer …",
+    "Summand # In $6x + 9$ ist $6x$ der erste …",
+    "Faktor # In $5·(a + 2)$ ist die 5 der erste …",
+    "Produkt # $3·(x + 8)$ ist ein …, denn zuletzt wird multipliziert.",
+    "Summe # $2x + 11$ ist eine …, denn zuletzt wird addiert.",
+    "Differenz # $x - 10$ ist eine …",
+    "Quotient # $x : 4$ ist ein …",
+    "Quadrat # $n^{2}$ liest man „$n$ hoch zwei“ oder „$n$ zum …“.",
+    "ausklammern # Das machst du, wenn aus $8a + 8b$ das Produkt $8·(a + b)$ wird. (Verb)",
+    "zusammenfassen # Das machst du bei $9y - 2y = 7y$. (Verb)",
+    "gleichwertig # So heißen $x + x$ und $2x$: Beim Einsetzen kommt immer dasselbe heraus. (Adjektiv)",
+    "gleichartig # So heißen $4x$ und $9x$, aber nicht $4x$ und $9x^{2}$. (Adjektiv)",
+    "binomische # $(a + b)^{2} = a^{2} + 2ab + b^{2}$ ist die erste … Formel.",
+    "Vorzeichen # Aus $-(x - 5)$ wird $-x + 5$. Bei jedem Summanden ändert sich das …",
+    "Exponent # In $x^{3}$ ist die 3 der … (Fachwort)",
+    "Hälfte # $~{x|2}$ beschreibt die … von $x$.",
+    "Nachfolger # $n + 1$ ist der … der natürlichen Zahl $n$."
+  ] }
+});
+/* ENDE PAKET ma8_terme_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
