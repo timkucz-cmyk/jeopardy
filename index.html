@@ -52,6 +52,7 @@
   .m{font-family:var(--math); font-style:normal;}
   /* Formeln in Grossbuchstaben-Labels nicht mitverwandeln: aus x wuerde X, aus beta ein Beta */
   .label .m{text-transform:none; letter-spacing:0;}
+  .floesung > .label{text-transform:none; letter-spacing:0; font-size:1.125rem; line-height:1.35;} /* Auftrag: Einheiten wie g und ml nicht gross */
   .m i{font-style:italic;}
   .num{font-variant-numeric:tabular-nums;}
 
@@ -943,7 +944,7 @@
     body.fquer ol.fzeilen li{padding:7px 12px; gap:16px; grid-template-columns:34px minmax(0,1fr) auto;}
     body.fquer ol.fzeilen.mitwahl li{grid-template-columns:34px minmax(0,1fr) auto auto;}
     body.fquer .fz-term{font-size:clamp(28px, 4.2vh, 44px); text-wrap:pretty;}
-    body.fquer .floesung > .label{font-size:clamp(15px, 1.9vh, 20px); letter-spacing:.06em;}
+    body.fquer .floesung > .label{font-size:clamp(18px, 2.6vh, 28px); letter-spacing:0;}
     body.fquer .fkorrektur{margin-top:14px; padding:14px 22px;}
     body.fquer .fk-zeile{font-size:clamp(23px, 3.2vh, 34px); margin-top:6px;}
     body.fquer .fk-art{font-size:clamp(19px, 2.2vh, 23px);}
