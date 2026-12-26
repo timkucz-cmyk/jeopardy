@@ -10989,6 +10989,128 @@ KATALOGE.push({ id:"phe_kreis",
 ]});
 /* ENDE PAKET phe_kreis */
 
+/* PAKET JEOPARDY phq1_schwingung */
+/* nutzt phdyDia, phdySvg, phdyTxt, phdyPf, phdyWeg aus phe_dynamik */
+function phsgKurve(f, a, b){
+  var p = [], i;
+  for(i = 0; i <= 160; i++) p.push([a + (b - a)*i/160, f(a + (b - a)*i/160)]);
+  return p;
+}
+function phsgKreuze(p, dx, dy){
+  var l = [];
+  p.forEach(function(q){
+    l.push({p:[[q[0] - dx, q[1] - dy], [q[0] + dx, q[1] + dy]], f:"--mathe"}, {p:[[q[0] - dx, q[1] + dy], [q[0] + dx, q[1] - dy]], f:"--mathe"});
+  });
+  return l;
+}
+function phsgKugel(x, y, r, st){
+  return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" style="fill:' + (st ? "none; stroke-dasharray:6 4" : "var(--mathe-soft)") + '; stroke:var(--fg-1); stroke-width:2.5"/>';
+}
+function phsgKu(t){ return '<tspan style="font-style:italic">' + t + '</tspan>'; }
+/* Resonanzkurve: Eigenfrequenz 2, Erregeramplitude 1, Daempfung g */
+function phsgReso(g){ return function(f){ return 4/Math.sqrt(Math.pow(4 - f*f, 2) + g*g*f*f); }; }
+/* Fadenpendel mit Kraftzerlegung */
+function phsgFaden(){
+  var a = 28*Math.PI/180, l = 190, x = 210 + l*Math.sin(a), y = 22 + l*Math.cos(a), g = 100, h = g*Math.sin(a), n = g*Math.cos(a);
+  var hx = x - h*Math.cos(a), hy = y + h*Math.sin(a), nx = x + n*Math.sin(a), ny = y + n*Math.cos(a);
+  function r(z){ return +z.toFixed(1); }
+  return phdySvg(480, 310, phdyWeg("M140 22H280") + phdyWeg("M210 22V212", 1) + phdyWeg("M210 22L" + r(x) + " " + r(y)) +
+    '<path d="M210 212A190 190 0 0 0 ' + r(x) + ' ' + r(y) + '" style="fill:none; stroke:var(--fg-2); stroke-width:2; stroke-dasharray:3 5"/>' +
+    phdyWeg("M" + r(hx) + " " + r(hy) + "L" + r(x) + " " + r(y + g) + "L" + r(nx) + " " + r(ny), 1) + phsgKugel(r(x), r(y), 12) +
+    phdyPf(r(x), r(y), r(x), r(y + g), "--fg-1") + phdyPf(r(x), r(y), r(hx), r(hy)) + phdyPf(r(x), r(y), r(nx), r(ny), "--fg-1") +
+    phdyTxt(222, 82, phsgKu("α")) + phdyTxt(272, 102, phsgKu("l")) + phdyTxt(232, 236, phsgKu("s")) + phdyTxt(r(hx) + 2, r(hy) - 12, "1", "--mathe") + phdyTxt(r(nx) + 16, r(ny) + 2, "2") + phdyTxt(r(x) - 16, r(y + g) + 2, "3"));
+}
+/* Hemmungspendel nach Galilei */
+function phsgNagel(){
+  return phdySvg(480, 260, phdyWeg("M170 20H310") + phdyWeg("M240 20L171.6 207.9") + phdyWeg("M240 20V220", 1) + phsgKugel(171.6, 207.9, 13) + phsgKugel(240, 220, 13, 1) +
+    '<circle cx="246" cy="170" r="5" style="fill:var(--mathe)"/>' + phdyTxt(282, 176, "Nagel", "--mathe") + phdyWeg("M345 20h16M345 170h16M353 20V170") + phdyTxt(396, 102, "0,75 m") + phdyWeg("M90 20h16M90 220h16M98 20V220") + phdyTxt(56, 126, "1,00 m"));
+}
+/* vier Pendel an einer gespannten Schnur, Laengen 40, 20, 40, 60 cm */
+function phsgPendel(){
+  return phdySvg(480, 245, phdyWeg("M20 20V45M460 20V45M20 32H460") + [[80, 110, "E"], [185, 55, "A"], [290, 110, "B"], [395, 165, "C"]].map(function(p, i){
+    return phdyWeg("M" + p[0] + " 32v" + p[1]) + phsgKugel(p[0], 32 + p[1], i ? 11 : 15) + phdyTxt(p[0], 32 + p[1] + 38, p[2], i ? "" : "--mathe") + phdyTxt(p[0] + 34, 32 + p[1]/2 + 6, ["40 cm", "20 cm", "40 cm", "60 cm"][i]);
+  }).join(""));
+}
+KATALOGE.push({ id:"phq1_schwingung",
+  titel:"Physik — Schwingungen", fach:"Physik", stufe:"Q1", inhalt:"Schwingungen",
+  unter:"Q1, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner nötig (Bogenmaß)", bezug:"Checkliste Q1",
+  kategorien:[
+  jK("Schwingung beschreiben", [
+    ["I", "Gib an", "Fachwissen", 1, "Voraussetzungen", "**Geben** Sie **an**:<br>a) zwei Voraussetzungen, damit ein Körper mechanisch schwingen kann,<br>b) die Bedingung, unter der die Schwingung harmonisch ist.",
+      ["a) eine **rücktreibende Kraft** zur Ruhelage und die **Trägheit** des Körpers, die ihn über die Ruhelage hinaus bewegt", "b) Die rücktreibende Kraft ist proportional zur Auslenkung: $F = -D·y$"]],
+    ["I–II", "Bestimme", "Erkenntnisgewinnung", 2, "Kenngrößen ablesen", "**Bestimmen** Sie Amplitude, Periodendauer, Frequenz und Kreisfrequenz. Zu welchen Zeitpunkten der ersten Periode steht der Körper kurz still?",
+      ["Amplitude 3 cm, $T = 0,4 [s]$", "$f = ~{1|T} = 2,5 [Hz]$ und $ω = ~{2π|T} ≈ 15,7 [s]^{-1}$", "Stillstand in den Umkehrpunkten: 0 s, 0,2 s und 0,4 s"],
+      eDia({xmin:0, xmax:0.8, ymin:-4, ymax:4, gx:0.1, gy:1, fn:[function(t){ return 3*Math.cos(5*Math.PI*t); }], xname:"t in s", yname:"y in cm", vorn:1})],
+    ["II", "Stelle auf", "Fachwissen", 4, "Boje im Wasser", "Eine Boje schwingt näherungsweise harmonisch mit der Amplitude 40 cm, 12-mal pro Minute. Bei $t = 0$ geht sie durch die Ruhelage nach oben.<br><br>**Stellen** Sie die Schwingungsgleichung **auf**. **Berechnen** Sie die Auslenkung nach 1,0 s.",
+      ["$T = ~{60 [s]|12} = 5,0 [s]$, $ω = ~{2π|5,0 [s]} ≈ 1,26 [s]^{-1}$", "Start in der Ruhelage nach oben, also Sinus: $y(t) = 40 [cm]·sin(~{2π|5,0 [s]}·t)$", "$y(1,0 [s]) = 40 [cm]·sin(1,26) ≈ 38 [cm]$ (Taschenrechner im Bogenmaß)", "Kontrolle: Der Umkehrpunkt folgt erst bei $~{T|4} = 1,25 [s]$ ✓"]],
+    ["II–III", "Ordne zu", "Erkenntnisgewinnung", 4, "Auslenkung, Tempo, Beschleunigung", "Die Graphen zeigen Auslenkung $y$, Geschwindigkeit $v$ und Beschleunigung $a$ einer harmonischen Schwingung, auf gleiche Höhe skaliert.<br><br>**Ordnen** Sie zu und **begründen** Sie.",
+      ["$a$ und $y$ haben immer entgegengesetzte Vorzeichen ($F = -D·y$). Das passt nur zu B und C, also ist A die Geschwindigkeit.", "$v$ ist die Steigung von $y$: Bei $t = 0$ ist A positiv, $y$ muss dort steigen. Das gilt für **C**.", "**C:** $y$, **A:** $v$, **B:** $a$", "Kontrolle: B ist die Steigung von A ✓"],
+      phdyDia({x:[0, 4], y:[-1.5, 1.5], gx:0.5, gy:0.5, xn:"t in s", yn:"y, v, a (skaliert)", li:[{p:[[0, 0], [4, 0]], f:"--fg-3", st:1}, {p:phsgKurve(function(t){ return Math.cos(Math.PI*t/2); }, 0, 4)}, {p:phsgKurve(function(t){ return -Math.sin(Math.PI*t/2); }, 0, 4), f:"--mathe"}, {p:phsgKurve(function(t){ return Math.sin(Math.PI*t/2); }, 0, 4), f:"--fg-2", st:1}],
+        tx:[[0.2, 1.2, "A"], [3, 1.2, "B", "--mathe"], [1, 1.2, "C", "--fg-2"]]})],
+    ["III", "Beurteile", "Kommunikation", 4, "Springender Ball", "Ein Ball springt senkrecht auf und ab, Energieverluste werden vernachlässigt. Enno sagt: „Die Bewegung wiederholt sich regelmäßig, also ist sie eine harmonische Schwingung.“<br><br>**Beurteilen** Sie die Aussage.",
+      ["Richtig: Die Bewegung ist **periodisch**.", "Harmonisch heißt mehr: Die Kraft muss proportional zur Auslenkung sein.", "Im Flug wirkt aber die **konstante** Gewichtskraft. Der $t$-$y$-Graph besteht dort aus Parabelbögen, nicht aus einer Sinuskurve.", "Nur beim kurzen Bodenkontakt wirkt eine Kraft ähnlich wie bei einer Feder.", "Die Aussage ist **falsch**."]]
+  ]),
+  jK("Federpendel", [
+    ["I", "Gib an", "Fachwissen", 1, "Periodendauer", "**Geben** Sie die Formel für die Periodendauer eines Federpendels **an**. Welche dieser Größen beeinflussen sie nicht?<br>Masse, Amplitude, Federhärte, Fallbeschleunigung",
+      ["$T = 2π·√{m/D}$", "**Kein Einfluss:** Amplitude (solange das Hooke’sche Gesetz gilt) und Fallbeschleunigung"]],
+    ["I–II", "Berechne", "Fachwissen", 3, "Von der Dehnung zur Periode", "Hängt man 200 g an eine Feder, wird sie um 8,0 cm länger, $g = 9,81 [m/s²]$.<br><br>**Berechnen** Sie die Federhärte und die Periodendauer, wenn der Körper an dieser Feder schwingt (Federmasse vernachlässigt).",
+      ["$D = ~{F_{G}|s} = ~{0,200·9,81 [N]|0,080 [m]} ≈ 24,5 [N/m]$", "$T = 2π·√{0,200/24,5} [s]$", "$T ≈ 0,57 [s]$"]],
+    ["II", "Werte aus", "Erkenntnisgewinnung", 4, "Messreihe linearisieren", "Eine Gruppe hat die Periodendauer eines Federpendels für mehrere Massen gemessen.<br><br>**Erklären** Sie, warum $T^{2}$ statt $T$ aufgetragen ist. **Bestimmen** Sie die Federhärte.",
+      ["$T^{2} = ~{4π^{2}|D}·m$ ist proportional zu $m$. Man erhält eine Ursprungsgerade, $T$ über $m$ wäre eine Wurzelkurve.", "Steigung der Ausgleichsgeraden: $~{1,0 [s²]|0,50 [kg]} = 2,0 [s²/kg]$", "$D = ~{4π^{2}|2,0} [N/m] ≈ 20 [N/m]$"],
+      phdyDia({x:[0, 0.6], y:[0, 1.2], gx:0.1, gy:0.2, xn:"m in kg", yn:"T² in s²", li:phsgKreuze([[0.1, 0.2], [0.2, 0.39], [0.3, 0.61], [0.4, 0.8], [0.5, 1.0]], 0.01, 0.03)})],
+    ["II–III", "Zeige", "Erkenntnisgewinnung", 5, "Gewichtskraft stört nicht", "Ein Körper hängt an einer Feder, für die das Hooke’sche Gesetz gilt. Reibung wird vernachlässigt. Er wird von der neuen Ruhelage aus um $y$ nach unten ausgelenkt.<br><br>**Zeigen** Sie, dass er trotz der Gewichtskraft harmonisch schwingt.",
+      ["In der Ruhelage ist die Feder um $s_{0}$ gedehnt: $D·s_{0} = m·g$", "Bei der Auslenkung $y$ nach unten zieht die Feder mit $D·(s_{0} + y)$ nach oben.", "Resultierende (unten positiv): $F = m·g - D·(s_{0} + y) = -D·y$", "Sie ist proportional zu $y$ und zeigt zur Ruhelage. Die Gewichtskraft verschiebt nur die Ruhelage."]],
+    ["III", "Bestimme", "Erkenntnisgewinnung", 5, "Waage in der Raumstation", "In einer Raumstation sitzt eine Astronautin auf einem Stuhl an einer Feder ($D = 600 [N/m]$). Der leere Stuhl schwingt mit 1,0 s, mit ihr mit 2,4 s.<br><br>**Begründen** Sie, warum eine Personenwaage hier versagt. **Bestimmen** Sie die Masse der Astronautin.",
+      ["Station und Astronautin fallen gemeinsam um die Erde. Sie drückt nicht auf die Waage, die Anzeige wäre null.", "Die Schwingung hängt von der **Trägheit** ab: $m = ~{D·T^{2}|4π^{2}}$", "Leer: $m = ~{600·1,0^{2}|4π^{2}} [kg] ≈ 15 [kg]$", "Mit Person: $m = ~{600·2,4^{2}|4π^{2}} [kg] ≈ 88 [kg]$", "Masse der Astronautin: etwa **72 kg** (ungerundet weitergerechnet)"]]
+  ]),
+  jK("Fadenpendel", [
+    ["I", "Gib an", "Fachwissen", 1, "Formel und Näherungen", "**Geben** Sie die Formel für die Periodendauer eines Fadenpendels **an**. **Nennen** Sie zwei Annahmen, unter denen sie gilt.",
+      ["$T = 2π·√{l/g}$", "Zwei von: **kleine Auslenkung** (bis etwa 10°), Masse des Fadens vernachlässigbar, Körper klein gegenüber $l$, kaum Reibung"]],
+    ["I–II", "Berechne", "Fachwissen", 3, "Länge aus der Zeit", "Ein Kronleuchter hängt an einem langen Seil und schwingt leicht. Für 10 Schwingungen stoppt man 49 s, $g = 9,81 [m/s²]$.<br><br>**Berechnen** Sie die Pendellänge.",
+      ["$T = 4,9 [s]$", "Umstellen: $T^{2} = 4π^{2}·~{l|g}$, also $l = ~{g·T^{2}|4π^{2}}$", "$l = ~{9,81·4,9^{2}|4π^{2}} [m] ≈ 6,0 [m]$"]],
+    ["II", "Korrigiere", "Erkenntnisgewinnung", 4, "Fallbeschleunigung messen", "Jonas misst an einem Fadenpendel: Faden 95,0 cm, Kugelradius 3,0 cm, 20 kleine Schwingungen in 39,6 s. Er setzt $l = 0,950 [m]$ ein und erhält $g ≈ 9,57 [m/s²]$.<br><br>**Erklären** Sie den Fehler und **korrigieren** Sie.",
+      ["Die Pendellänge reicht bis zum **Schwerpunkt** der Kugel: $l = 95,0 [cm] + 3,0 [cm] = 0,980 [m]$", "$T = ~{39,6 [s]|20} = 1,98 [s]$", "$g = ~{4π^{2}·l|T^{2}} = ~{4π^{2}·0,980|1,98^{2}} [m/s²] ≈ 9,87 [m/s²]$", "Der Wert liegt nun nahe am Literaturwert 9,81 m/s²."]],
+    ["II–III", "Leite her", "Erkenntnisgewinnung", 5, "Warum nur kleine Winkel?", "Der Körper ist um den Bogen $s$ ausgelenkt.<br><br>**Benennen** Sie die Kräfte 1 bis 3. **Leiten** Sie aus der rücktreibenden Kraft und $T = 2π·√{m/D}$ die Periodendauer **her**. Wo braucht man kleine Winkel?",
+      ["**3:** Gewichtskraft, **1:** rücktreibende Kraft $m·g·sin(α)$, **2:** Komponente in Fadenrichtung", "**Kleine Winkel:** $sin(α) ≈ α = ~{s|l}$ (Bogenmaß)", "$F ≈ -~{m·g|l}·s$, also harmonisch mit $D = ~{m·g|l}$", "Einsetzen: $T = 2π·√{(m·l)/(m·g)} = 2π·√{l/g}$. Die Masse kürzt sich."],
+      phsgFaden()],
+    ["III", "Ermittle", "Erkenntnisgewinnung", 5, "Pendel mit Nagel", "Ein Pendel wird links losgelassen (kleine Auslenkung). In der Mitte legt sich der Faden an einen Nagel, $g = 9,81 [m/s²]$.<br><br>**Ermitteln** Sie die Periodendauer. **Begründen** Sie, wie hoch der Körper rechts steigt (ohne Reibung).",
+      ["**Links** schwingt es eine halbe Periode mit $l = 1,00 [m]$: $T_{1} ≈ 2,01 [s]$", "**Rechts** eine halbe Periode mit $l = 0,25 [m]$: $T_{2} ≈ 1,00 [s]$", "$T = ~{1|2}·(T_{1} + T_{2}) ≈ 1,5 [s]$", "**Höhe:** Der Nagel verrichtet keine Arbeit. Nach dem Energiesatz steigt der Körper rechts genauso hoch wie links, nur mit größerem Winkel."],
+      phsgNagel()]
+  ]),
+  jK("Energie und Dämpfung", [
+    ["I", "Gib an", "Fachwissen", 1, "Energieformen", "Ein Federpendel schwingt waagerecht und reibungsfrei.<br><br>**Geben** Sie **an**, welche Energieformen vorliegen:<br>a) im Umkehrpunkt<br>b) in der Ruhelage<br>c) dazwischen",
+      ["a) nur **Spannenergie**", "b) nur **kinetische Energie**", "c) beide, ihre Summe ist immer gleich"]],
+    ["I–II", "Berechne", "Fachwissen", 3, "Größte Geschwindigkeit", "Ein Körper (0,20 kg) schwingt reibungsfrei und waagerecht an einer Feder mit $D = 50 [N/m]$ und der Amplitude 4,0 cm.<br><br>**Berechnen** Sie seine größte Geschwindigkeit mit dem Energiesatz.",
+      ["Spannenergie im Umkehrpunkt: $~{1|2}·50·0,040^{2} [J] = 0,040 [J]$", "Ruhelage: $~{1|2}·m·v^{2} = 0,040 [J]$", "$v = √{2·0,040/0,20} [m/s] ≈ 0,63 [m/s]$"]],
+    ["II", "Bestimme", "Erkenntnisgewinnung", 4, "Energiediagramm", "Gezeigt sind Spannenergie S und Gesamtenergie G eines waagerechten Federpendels.<br><br>**Bestimmen** Sie Amplitude und Federhärte. **Vergleichen** Sie Spannenergie und kinetische Energie bei halber Amplitude.",
+      ["Im Umkehrpunkt ist S = G: Amplitude 10 cm, Gesamtenergie 0,20 J", "$0,20 [J] = ~{1|2}·D·(0,10 [m])^{2}$, also $D = 40 [N/m]$", "Bei 5 cm: Spannenergie 0,05 J (ein Viertel), kinetische Energie $0,20 [J] - 0,05 [J] = 0,15 [J]$", "Die kinetische Energie ist dort **3-mal** so groß wie die Spannenergie."],
+      phdyDia({x:[-15, 15], y:[0, 0.3], gx:5, gy:0.05, xn:"y in cm", yn:"E in J", li:[{p:[[-10, 0.2], [10, 0.2]], st:1}, {p:phsgKurve(function(y){ return 0.002*y*y; }, -10, 10), f:"--mathe"}], tx:[[0, 0.225, "G"], [-8.6, 0.09, "S", "--mathe"]]})],
+    ["II–III", "Untersuche", "Erkenntnisgewinnung", 5, "Gedämpfte Schwingung", "**Untersuchen** Sie mit den Amplituden, wie die Schwingung abnimmt. **Bestimmen** Sie, welcher Anteil der Energie in jeder Periode umgewandelt wird.",
+      ["Obere Umkehrpunkte: etwa 8 cm; 6 cm; 4,5 cm; 3,4 cm", "Quotienten: $~{6|8} = 0,75$ und $~{4,5|6} = 0,75$. Die Amplitude nimmt **exponentiell** ab, um 25 % je Periode.", "Die Energie ist proportional zum Quadrat der Amplitude: $0,75^{2} ≈ 0,56$", "In jeder Periode werden etwa **44 %** der noch vorhandenen Energie in thermische Energie umgewandelt."],
+      eDia({xmin:0, xmax:8, ymin:-8, ymax:9, gx:1, gy:1, ly:2, fn:[function(t){ return 8*Math.pow(0.75, t/2)*Math.cos(Math.PI*t); }], bis:7.2, xname:"t in s", yname:"y in cm", vorn:1})],
+    ["III", "Beurteile", "Bewertung", 4, "Stoßdämpfer", "Ein Auto fährt über eine Bodenwelle. Das Diagramm zeigt die Auslenkung der Karosserie bei drei verschiedenen Dämpfungen: A schwarz, B rot, C gestrichelt.<br><br>**Ordnen** Sie die Dämpfungen der Stärke nach und **beurteilen** Sie, welche für die Federung am besten ist.",
+      ["Schwächste Dämpfung **A** (Schwingfall), dann **B**, stärkste **C** (Kriechfall)", "**A:** Das Auto schwingt lange nach. Dabei schwankt die Kraft der Reifen auf die Straße, Lenken und Bremsen werden unsicher.", "**C:** Die Karosserie kehrt nur langsam zurück. Bei der nächsten Welle ist sie noch ausgelenkt, die Federung wirkt hart.", "**B** ist am besten: Sie ist am schnellsten wieder in der Ruhelage, ohne nachzuschwingen (nahe am aperiodischen Grenzfall)."],
+      phdyDia({x:[0, 3], y:[-6, 6], gx:0.5, gy:2, xn:"t in s", yn:"y in cm", li:[{p:[[0, 0], [3, 0]], f:"--fg-3", st:1}, {p:phsgKurve(function(t){ return 5*Math.exp(-0.7*t)*(Math.cos(6*t) + 0.7/6*Math.sin(6*t)); }, 0, 3)}, {p:phsgKurve(function(t){ return 5*(1 + 6*t)*Math.exp(-6*t); }, 0, 3), f:"--mathe"}, {p:phsgKurve(function(t){ return 5*(21.29*Math.exp(-1.71*t) - 1.71*Math.exp(-21.29*t))/19.58; }, 0, 3), f:"--fg-2", st:1}],
+        tx:[[1.1, 3.4, "A"], [0.42, -1.1, "B", "--mathe"], [1.55, 1.3, "C", "--fg-2"]]})]
+  ]),
+  jK("Mitschwingen und Resonanz", [
+    ["I", "Erkläre", "Fachwissen", 1, "Begriffe", "**Erklären** Sie kurz die Begriffe Eigenfrequenz, Erregerfrequenz und Resonanz.",
+      ["**Eigenfrequenz:** So schwingt ein Körper frei, nachdem er einmal angestoßen wurde.", "**Erregerfrequenz:** Mit ihr wird er von außen immer wieder angetrieben.", "**Resonanz:** Liegt die Erregerfrequenz nahe der Eigenfrequenz, wird die Amplitude besonders groß."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Rüttelpiste", "Auf einer Schotterpiste liegen Querrillen im Abstand 0,80 m. Räder mit Aufhängung haben die Eigenfrequenz 12 Hz.<br><br>**Berechnen** Sie, bei welcher Geschwindigkeit die Räder besonders stark schwingen.",
+      ["Resonanz: Die Räder treffen 12 Rillen pro Sekunde.", "$v = 0,80 [m]·12 [Hz] = 9,6 [m/s]$", "Das sind etwa **35 km/h**. Langsamer oder schneller schwingen die Räder schwächer."]],
+    ["II", "Deute", "Erkenntnisgewinnung", 3, "Resonanzkurven", "Dasselbe Pendel wird mit zwei verschiedenen Dämpfungen zum Schwingen angeregt.<br><br>**Deuten** Sie das Diagramm: Eigenfrequenz, Dämpfung und Verhalten bei sehr kleiner und bei großer Frequenz.",
+      ["Beide Maxima liegen bei etwa **2 Hz**, nahe der Eigenfrequenz.", "**B** ist stärker gedämpft: Das Maximum ist niedriger und breiter.", "**Sehr kleine Frequenz:** Das Pendel folgt dem Erreger, die Amplitude ist etwa so groß wie beim Erreger (1 cm).", "**Große Frequenz:** Es kommt wegen der Trägheit nicht mehr mit, die Amplitude geht gegen null."],
+      phdyDia({x:[0, 5], y:[0, 6], gx:1, gy:1, xn:"Erregerfrequenz in Hz", yn:"Amplitude in cm", li:[{p:phsgKurve(phsgReso(0.4), 0, 5)}, {p:phsgKurve(phsgReso(1.1), 0, 5), f:"--mathe"}], tx:[[2.45, 4.3, "A"], [1.35, 2.15, "B", "--mathe"]]})],
+    ["II–III", "Erkläre", "Erkenntnisgewinnung", 5, "Pendel an einer Schnur", "An einer gespannten Schnur hängen vier Pendel. Das Pendel E mit der schweren Kugel wird angestoßen, $g = 9,81 [m/s²]$.<br><br>**Erklären** Sie, welches Pendel am stärksten mitschwingt. **Berechnen** Sie die Frequenz, mit der E die anderen antreibt.",
+      ["E bewegt die Schnur und regt A, B und C an (erzwungene Schwingung).", "**B** schwingt am stärksten: Es ist gleich lang, hat also dieselbe Eigenfrequenz. Das ist Resonanz.", "$T = 2π·√{0,40/9,81} [s] ≈ 1,27 [s]$", "$f = ~{1|T} ≈ 0,79 [Hz]$. Auch A und C werden mit dieser Frequenz angetrieben, ihre Amplitude bleibt klein.", "Die Masse der Kugeln spielt für die Eigenfrequenz keine Rolle."],
+      phsgPendel()],
+    ["III", "Beurteile", "Bewertung", 5, "Pendel im Hochhaus", "Ein Hochhaus schwankt bei Sturm mit $T = 5,0 [s]$. Oben hängt ein schweres Pendel mit Dämpfern, das genauso schnell schwingt ($g = 9,81 [m/s²]$).<br><br>**Berechnen** Sie seine Länge. **Beurteilen** Sie: „Das ist Resonanz, also schwankt das Haus noch stärker.“",
+      ["$l = ~{g·T^{2}|4π^{2}} = ~{9,81·5,0^{2}|4π^{2}} [m] ≈ 6,2 [m]$", "Richtig: Das Pendel ist in Resonanz und schwingt stark.", "**Falsch** ist die Folgerung: Die Energie dafür stammt aus der Schwingung des Hauses. Das Pendel zieht das Haus stets gegen dessen Bewegung.", "Die Dämpfer wandeln diese Energie in thermische Energie um. Das Haus schwankt **weniger**.", "Bei anderer Pendellänge würde kaum Energie übertragen."]]
+  ])
+]});
+/* ENDE PAKET phq1_schwingung */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
