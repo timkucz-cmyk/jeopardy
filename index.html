@@ -744,6 +744,7 @@
      Farben kommen dort schon als CSS-Variablen an. */
   .fbildbox{margin:18px 0 6px; text-align:center;}
   .fbildbox .fbild{display:inline-block; width:100%; max-width:560px; height:auto;}
+  .fbildbox .kl-fb{max-height:min(230px, 26vh);}   /* Pakete der kleinen Spiele */
   .auf-bild{display:block; margin:6px 0 8px;}
   .auf-bild .fbild{width:100%; max-width:260px; height:auto;}
   ol.fzeilen{list-style:none; margin:10px 0 0; padding:0; counter-reset:fz;}
@@ -45154,7 +45155,7 @@ function klPaket(o){
     r.aufgaben = o.fehler.a.map(function(z){
       var x = { auftrag:jT(z[0]), start:jT(z[1]), fehler:z[3], art:jT(z[4]), richtig:jT(z[5]), s:jT(z[6]),
         zeilen:z[2].map(function(y){ y = teile(y); return y[1] ? { t:y[0], op:y[1] } : y[0]; }) };
-      if(z[7]) x.bild = z[7].replace(/class="([^"]*)"/, 'class="fbild $1" style="max-height:21vh; margin:0 auto"');
+      if(z[7]) x.bild = z[7].replace(/<svg class="([^"]*)"/, '<svg class="fbild kl-fb $1"');
       return x;
     });
     F_SAETZE.push(r);
