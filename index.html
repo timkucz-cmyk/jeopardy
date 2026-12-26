@@ -52141,6 +52141,52 @@ klPaket({ k:"phekinematik", fach:"Physik", stufe:"E", titel:"Kinematik",
 });
 /* ENDE PAKET phe_kinematik_klein */
 
+/* PAKET SPIELE phe_dynamik_klein */
+klPaket({ k:"phedynamik", fach:"Physik", stufe:"E", titel:"Kräfte, Impuls, Energie",
+  fehler:{ unter:"Newton’sche Axiome, Reibung und schiefe Ebene, Impuls, Stöße und Energie", a:[
+    ["Ein Massestück (0,50 kg) zieht über Faden und Rolle einen Wagen (1,5 kg). Bestimmen Sie Beschleunigung und Tempo 0,30 s nach dem Loslassen ($g = 10 [m/s²]$, ohne Reibung).", "", ["Antrieb: $F_{G} = 0,50·10 [N] = 5,0 [N]$", "$a = ~{5,0 [N]|1,5 [kg]} ≈ 3,3 [m/s²]$", "Nach 0,30 s: $v ≈ 1,0 [m/s]$"], 2, "Masse des Massestücks nicht mitbeschleunigt", "$a = ~{5,0 [N]|2,0 [kg]} = 2,5 [m/s²]$",
+      "Der Faden verbindet beide Körper, die Kraft beschleunigt also 2,0 kg. Nach 0,30 s ist $v = 0,75 [m/s]$."],
+    ["Eine Kiste (10 kg) rutscht eine Rampe mit 30° Neigung hinab. Bestimmen Sie ihre Beschleunigung ($μ_{G} = 0,20$, $g = 10 [m/s²]$).", "", ["$F_{H} = 100 [N]·sin(30°) = 50 [N]$", "Hangaufwärts wirkt die Gleitreibungskraft $F_{R}$.", "Die Normalkraft ist $F_{N} = m·g = 100 [N]$.", "$F_{R} = 0,20·100 [N] = 20 [N]$", "$a = ~{50 [N] - 20 [N]|10 [kg]} = 3,0 [m/s²]$"], 3, "Normalkraft wie auf ebenem Boden angesetzt", "Die Normalkraft ist $F_{N} = 100 [N]·cos(30°) ≈ 87 [N]$.",
+      "Die Ebene gleicht nur den Anteil senkrecht zu ihr aus. Mit $F_{R} ≈ 17 [N]$ wird $a ≈ 3,3 [m/s²]$."],
+    ["Ein Ball (0,40 kg) trifft senkrecht mit 15 m/s auf eine Wand und fliegt mit 10 m/s zurück. Der Kontakt dauert 0,050 s. Bestimmen Sie den Betrag der mittleren Kraft.", "", ["$Δv = 15 [m/s] - 10 [m/s] = 5 [m/s]$ (Betrag)", "$Δp = 0,40·5 [N·s] = 2,0 [N·s]$", "$F = ~{2,0 [N·s]|0,050 [s]} = 40 [N]$"], 1, "Umkehr der Richtung nicht beachtet", "$Δv = 15 [m/s] + 10 [m/s] = 25 [m/s]$ (Betrag)",
+      "Mit Vorzeichen: $-10 [m/s] - 15 [m/s] = -25 [m/s]$. Richtig sind $Δp = 10 [N·s]$ und $F = 200 [N]$."],
+    ["Wagen A (2 kg, 6 m/s) fährt auf Wagen B (6 kg, in Ruhe) auf und koppelt an. Bestimmen Sie die gemeinsame Geschwindigkeit $u$ (ohne Reibung).", "", ["Der Impuls vorher ist $2 [kg]·6 [m/s] = 12 [N·s]$.", "Nachher bewegen sich 8 kg gemeinsam.", "Die kinetische Energie bleibt beim Ankoppeln erhalten.", "$~{1|2}·8 [kg]·u^{2} = ~{1|2}·2·6^{2} [J] = 36 [J]$", "Also ist $u^{2} = 9 [m²/s²]$ und $u = 3 [m/s]$."], 3, "Kinetische Energie beim unelastischen Stoß für erhalten gehalten", "Nur der Gesamtimpuls bleibt beim Ankoppeln erhalten.",
+      "Beim Ankoppeln wird kinetische Energie umgewandelt. Aus $8 [kg]·u = 12 [N·s]$ folgt $u = 1,5 [m/s]$."],
+    ["Ein Lkw (10 t) prallt auf ein stehendes Auto (1 t). Vergleichen Sie Kräfte und Beschleunigungen während des Stoßes (nur die Kräfte zwischen beiden).", "", ["Das Auto erfährt die 10-fache Kraft wie der Lkw.", "Es hat nur ein Zehntel der Masse.", "Es wird also 100-mal so stark beschleunigt."], 1, "Dem schwereren Körper die größere Kraft zugeschrieben", "Auto und Lkw erfahren gleich große Kräfte.",
+      "Das folgt aus dem 3. Axiom. Das Auto wird wegen seiner kleineren Masse 10-mal so stark beschleunigt."],
+    ["Eine Kiste (20 kg) gleitet flach mit konstantem Tempo, wenn man waagerecht mit 60 N zieht. Nun gleitet sie hochkant auf halber Fläche, gleiches Material. Bestimmen Sie $a$ bei 60 N.", "", ["Flach ist die Gleitreibungskraft 60 N.", "Hochkant ist sie halb so groß, also 30 N.", "Die resultierende Kraft ist $60 [N] - 30 [N] = 30 [N]$.", "$a = ~{30 [N]|20 [kg]} = 1,5 [m/s²]$"], 2, "Gleitreibung von der Auflagefläche abhängig gemacht", "Hochkant ist sie genauso groß, also 60 N.",
+      "Im Modell gilt $F_{R} = μ_{G}·F_{N}$. Beide Größen ändern sich nicht, also ist $a = 0$."],
+    ["Ein Schlitten mit Kind (zusammen 20 kg) rutscht aus der Ruhe einen 50 m langen Hang hinab, Höhe 10 m. Die Reibungskraft ist 20 N, $g = 10 [m/s²]$. Bestimmen Sie das Tempo unten.", "", ["Lageenergie oben: $20·10·10 [J] = 2\u202f000 [J]$", "Durch Reibung umgewandelt: $20 [N]·10 [m] = 200 [J]$", "Kinetische Energie unten: 1\u202f800 J", "$v = √{~{2·1\u202f800|20}} [m/s] ≈ 13 [m/s]$"], 2, "Höhe statt Weg entlang des Hangs eingesetzt", "Durch Reibung umgewandelt: $20 [N]·50 [m] = 1\u202f000 [J]$",
+      "Die Reibungskraft wirkt auf dem ganzen Weg von 50 m. Es bleiben 1\u202f000 J, also $v = 10 [m/s]$."],
+    ["Eine Person (50 kg) steht im Aufzug auf einer Waage, zu Beginn in Ruhe ($g = 10 [m/s²]$). Deuten Sie das Diagramm der Kraft auf die Waage.", "", ["In Ruhe wären es 500 N.", "0 bis 2 s: Er fährt nach oben an.", "2 bis 5 s: Er fährt gleichförmig nach oben.", "5 bis 7 s: Er fährt nach unten."], 4, "Richtung der Beschleunigung für die Richtung der Bewegung gehalten", "5 bis 7 s: Er fährt noch nach oben und bremst.",
+      "50 N weniger heißt $a = -1 [m/s²]$. Vorher sind es 2 m/s nach oben, nach 2 s steht der Aufzug.",
+      phdyDia({x:[0, 8], y:[400, 600], gx:1, gy:50, xn:"t in s", yn:"F in N", li:[{p:[[0, 550], [2, 550], [2, 500], [5, 500], [5, 450], [7, 450], [7, 500], [8, 500]]}]})]
+  ] },
+  kreuz:{ unter:"Fachwörter zu Axiomen, Reibung, Impuls, Stößen und Energie", a:[
+    "Trägheit # Im bremsenden Bus rutscht die Tasche nach vorn. Grund ist ihre …",
+    "Masse # Bei gleicher Kraft gilt: Je größer sie ist, desto kleiner ist die Beschleunigung.",
+    "Newton # Wer 1 kg mit 1 m/s² beschleunigt, braucht als Kraft genau ein …",
+    "Axiom # Grundsatz, den man nicht herleitet. Die Mechanik baut auf drei davon auf.",
+    "Wechselwirkung # A drückt auf B, und B drückt gleich stark auf A: So heißt dieser Vorgang.",
+    "Resultierende # Sie ersetzt alle Kräfte auf einen Körper durch eine einzige.",
+    "Normalkraft # Mit ihr drückt eine Unterlage senkrecht zu ihrer Fläche gegen einen Körper.",
+    "Haftreibung # Sie verhindert, dass der Schuh beim Gehen auf dem Boden wegrutscht.",
+    "Gleitreibung # Sie bremst ein Auto, dessen Räder blockiert über die Straße rutschen.",
+    "Reibungszahl # Sie hat keine Einheit und hängt davon ab, welche Materialien sich berühren.",
+    "Neigungswinkel # Ist er 0°, liegt die Ebene waagerecht.",
+    "Rolle # Über sie läuft der Faden vom Wagen zum Massestück, das an der Tischkante hängt.",
+    "Impuls # In $p = m·v$ steht $p$ für den …",
+    "Rückstoß # Eine Rakete stößt Gas nach hinten aus. Nach vorn treibt sie der …",
+    "Knautschzone # Sie verlängert beim Unfall die Bremszeit und liegt vorn und hinten am Auto.",
+    "elastisch # Bleibt die Bewegungsenergie bei einem Stoß insgesamt gleich, so ist er …",
+    "unelastisch # Zwei Knetkugeln kleben nach dem Stoß aneinander. Der Stoß ist vollkommen … (beginnt mit u)",
+    "Lageenergie # Zusammengesetztes Nomen: Die Skaterin steht oben in der Rampe. Diese Energie wird beim Abfahren kleiner.",
+    "Spannenergie # Diese Energie steckt in einer zusammengedrückten Feder.",
+    "Joule # Ein Körper mit 2 kg und 1 m/s hat an Bewegungsenergie genau ein …"
+  ] }
+});
+/* ENDE PAKET phe_dynamik_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
