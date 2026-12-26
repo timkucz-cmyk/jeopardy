@@ -8461,6 +8461,142 @@ KATALOGE.push({ id:"phe_gravitation",
 ]});
 /* ENDE PAKET phe_gravitation */
 
+/* PAKET JEOPARDY phe_efeld */
+/* Rahmen, Pfeil, Text, Kugel fuer eigene Zeichnungen */
+function pheElSvg(w, h, inhalt){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h +
+    '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' + inhalt + '</svg></div>';
+}
+function pheElPf(x1, y1, x2, y2, farbe){
+  var w = Math.atan2(y2 - y1, x2 - x1), d = "M" + x1 + " " + y1 + "L" + x2 + " " + y2;
+  [2.6, -2.6].forEach(function(a){ d += "M" + x2 + " " + y2 + "l" + (11*Math.cos(w + a)).toFixed(1) + " " + (11*Math.sin(w + a)).toFixed(1); });
+  return '<path d="' + d + '" style="stroke:var(' + (farbe || "--mathe") + '); stroke-width:2.5; fill:none; stroke-linecap:round"/>';
+}
+function pheElTxt(x, y, t, kursiv){
+  return '<text x="' + x + '" y="' + y + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:600; paint-order:stroke; stroke:var(--surface-page); stroke-width:4px' + (kursiv ? "; font-style:italic" : "") + '">' + t + '</text>';
+}
+function pheElKugel(x, y, r, t){
+  return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/>' +
+    (t ? '<text x="' + x + '" y="' + (y + 7) + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:700">' + t + '</text>' : "");
+}
+function pheElPunkt(x, y){ return '<circle cx="' + x + '" cy="' + y + '" r="6" style="fill:var(--fg-1)"/>'; }
+/* positiv geladener Stab, endet rechts bei x */
+function pheElStab(x, y){
+  return '<rect x="10" y="' + (y - 13) + '" width="' + (x - 10) + '" height="26" rx="6" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2.5"/>' +
+    [0, 1, 2, 3].map(function(i){ return pheElTxt(x - 16 - 26*i, y + 7, "+"); }).join("");
+}
+/* Plattenkondensator waagerecht: Zeichen oben und unten */
+function pheElPlatten(x1, x2, y1, y2, oben, unten){
+  var s = '<path d="M' + x1 + ' ' + y1 + 'H' + x2 + 'M' + x1 + ' ' + y2 + 'H' + x2 + '" style="stroke:var(--fg-1); stroke-width:5"/>', x;
+  for(x = x1 + 20; x < x2; x += 40) s += pheElTxt(x, y1 - 9, oben) + pheElTxt(x, y2 + 22, unten);
+  return s;
+}
+/* berechnete Feldlinien zweier Punktladungen [x, y, q], Start an den positiven */
+function pheElFeld(l, marken){
+  var s = "";
+  l.forEach(function(a){
+    if(a[2] < 0) return;
+    for(var i = 0; i < 12; i++){
+      var w = (i + 0.5)*Math.PI/6, x = a[0] + 20*Math.cos(w), y = a[1] + 20*Math.sin(w), d = "M" + x.toFixed(1) + " " + y.toFixed(1), n, ex, ey, e, zu = false, pf = "", drin = true, da, alt = [];
+      for(n = 1; n < 12000 && !zu && Math.abs(x - 240) < 6000; n++){
+        ex = 0; ey = 0;
+        l.forEach(function(b){ var dx = x - b[0], dy = y - b[1], r = Math.sqrt(dx*dx + dy*dy); ex += b[2]*dx/(r*r*r); ey += b[2]*dy/(r*r*r); if(b[2] < 0 && r < 20) zu = true; });
+        e = Math.sqrt(ex*ex + ey*ey); x += 2*ex/e; y += 2*ey/e;
+        if(n % 4 === 0){ da = Math.abs(x - 240) < 260 && Math.abs(y - 150) < 170; if(da) d += (drin ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); drin = da; }
+        alt.push([x, y, Math.atan2(ey, ex)]);
+        if(n === 26) pf = "M" + x.toFixed(1) + " " + y.toFixed(1) + [2.6, -2.6].map(function(t){ var v = Math.atan2(ey, ex) + t; return "m0 0l" + (11*Math.cos(v)).toFixed(1) + " " + (11*Math.sin(v)).toFixed(1) + "M" + x.toFixed(1) + " " + y.toFixed(1); }).join("");
+      }
+      /* lange Linien: zweite Pfeilspitze kurz vor der negativen Ladung */
+      if(zu && n > 150){ da = alt[alt.length - 22]; [2.6, -2.6].forEach(function(t){ pf += "M" + da[0].toFixed(1) + " " + da[1].toFixed(1) + "l" + (11*Math.cos(da[2] + t)).toFixed(1) + " " + (11*Math.sin(da[2] + t)).toFixed(1); }); }
+      s += '<path d="' + d + pf + '" style="stroke:var(--mathe); stroke-width:2; fill:none"/>';
+    }
+  });
+  l.forEach(function(a, i){ s += pheElKugel(a[0], a[1], 18, i + 1); });
+  return pheElSvg(480, 300, s + (marken || ""));
+}
+/* vier kleine I-t-Graphen A bis D */
+function pheElVier(b){
+  return pheElSvg(480, 350, b.map(function(f, i){
+    var d = "", x;
+    for(x = 0; x <= 150; x += 3) d += (d ? "L" : "M") + (50 + x) + " " + (140 - f(x)).toFixed(1);
+    return '<g transform="translate(' + (i % 2)*240 + ' ' + (i > 1 ? 178 : 0) + ')">' + pheElPf(50, 140, 222, 140, "--fg-3") + pheElPf(50, 140, 50, 14, "--fg-3") +
+      '<path d="' + d + '" style="stroke:var(--mathe); stroke-width:3.5; fill:none"/>' + pheElTxt(216, 162, "t", 1) + pheElTxt(70, 26, "I", 1) + pheElTxt(14, 22, "ABCD".charAt(i)) + '</g>';
+  }).join(""));
+}
+KATALOGE.push({ id:"phe_efeld",
+  titel:"Physik — Elektrisches Feld", fach:"Physik", stufe:"E-Phase", inhalt:"Elektrisches Feld",
+  unter:"E-Phase eN, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner nötig", bezug:"Checkliste E",
+  kategorien:[
+  jK("Ladung und Influenz", [
+    ["I", "Beschreibe", "Fachwissen", 1, "Ladungstrennung", "Ein Luftballon wird an einem Wollpullover gerieben und ist danach negativ geladen.<br><br>**Beschreiben** Sie, was dabei mit den Ladungen geschieht und wie der Pullover geladen ist.",
+      ["**Elektronen** gehen vom Pullover auf den Ballon über. Der Ballon hat Elektronenüberschuss.", "Der Pullover hat Elektronenmangel, er ist **positiv** geladen.", "Ladung entsteht dabei nicht, sie wird nur getrennt."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Elementarladung", "Eine Metallkugel trägt die Ladung $-4,8 [nC]$.<br>$e = 1,60·10^{-19} [C]$<br><br>**Berechnen** Sie die Anzahl der überschüssigen Elektronen.",
+      ["Mit den Beträgen: $N = ~{Q|e} = ~{4,8·10^{-9} [C]|1,60·10^{-19} [C]}$", "$N = 3,0·10^{10}$, also 30 Milliarden Elektronen"]],
+    ["II", "Erkläre", "Fachwissen", 3, "Influenz am Elektroskop", "Ein negativ geladener Stab nähert sich dem Teller eines ungeladenen Elektroskops, ohne ihn zu berühren. Der Zeiger schlägt aus.<br><br>**Erklären** Sie das und **geben** Sie **an**, was beim Entfernen des Stabs geschieht.",
+      ["**Influenz:** Der Stab stößt bewegliche Elektronen vom Teller nach unten.", "Zeiger und Halterung sind dort beide negativ geladen und stoßen sich ab.", "Ohne Stab verteilen sich die Elektronen wieder gleichmäßig, der Ausschlag **geht zurück**. Insgesamt war das Elektroskop immer neutral."]],
+    ["II", "Vergleiche", "Fachwissen", 3, "Influenz und Polarisation", "Ein geladener Stab zieht ungeladene Aluschnipsel und ungeladene Papierschnipsel an.<br><br>**Vergleichen** Sie, was in beiden Materialien geschieht, und erklären Sie die Anziehung.",
+      ["**Alu (Leiter), Influenz:** Elektronen verschieben sich durch den ganzen Schnipsel.", "**Papier (Isolator), Polarisation:** Ladungen verschieben sich nur ein wenig innerhalb der Moleküle.", "In beiden Fällen liegt die ungleichnamige Ladung näher am Stab. Dort ist das Feld stärker, die **Anziehung überwiegt**."]],
+    ["III", "Begründe", "Erkenntnisgewinnung", 5, "Laden durch Influenz", "Zwei ungeladene Metallkugeln berühren sich, ein positiver Stab ist nahe an A. Erst trennt man die Kugeln, dann entfernt man den Stab.<br><br>**Begründen** Sie, wie A und B danach geladen sind und was sich bei Kunststoffkugeln ändert.",
+      ["Der Stab zieht Elektronen aus B nach A.", "Beim Trennen können sie nicht zurück: **A ist negativ, B gleich stark positiv** geladen.", "**Kunststoff:** Die Ladungen verschieben sich nur in den Molekülen, zwischen den Kugeln fließt nichts. Ohne Stab sind beide wieder **ungeladen**."],
+      pheElSvg(480, 170, pheElStab(150, 80) + pheElKugel(235, 80, 50, "A") + pheElKugel(337, 80, 50, "B"))]
+  ]),
+  jK("Kraft zwischen Ladungen", [
+    ["I", "Gib an", "Fachwissen", 1, "Coulomb’sches Gesetz", "**Geben** Sie **an**, wie sich die Kraft zwischen zwei Punktladungen ändert, wenn<br>a) eine der beiden Ladungen halbiert wird,<br>b) ihr Abstand halbiert wird.",
+      ["a) Sie halbiert sich, denn $F$ ist proportional zu $Q_{1}$ und $Q_{2}$.", "b) Sie wird viermal so groß, denn $F$ ist proportional zu $~{1|r^{2}}$."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Coulombkraft berechnen", "Zwei kleine Kugeln tragen 40 nC und 60 nC. Ihre Mittelpunkte haben 5,0 cm Abstand.<br>$~{1|4π·ε_{0}} = 8,99·10^{9} [N·m²/C²]$<br><br>**Berechnen** Sie die Kraft zwischen ihnen und **geben** Sie ihre Richtung **an**.",
+      ["$F = ~{1|4π·ε_{0}}·~{Q_{1}·Q_{2}|r^{2}}$", "$F = 8,99·10^{9}·~{40·10^{-9}·60·10^{-9}|0,050^{2}} [N]$", "$F ≈ 8,6·10^{-3} [N] = 8,6 [mN]$, **abstoßend**"]],
+    ["II", "Bestimme", "Fachwissen", 3, "Mehrere Ladungen", "Auf einer Geraden liegen in gleichen Abständen von links nach rechts A ($+Q$), B ($+Q$) und C ($-Q$). Zwischen A und B allein wirkt die Kraft $F$.<br><br>**Bestimmen** Sie Betrag und Richtung der Gesamtkraft auf B und auf A.",
+      ["**Auf B:** A stößt B nach rechts ab ($F$), C zieht B nach rechts an ($F$). Zusammen $2F$ nach **rechts**.", "**Auf A:** B stößt A nach links ab ($F$). C zieht A nach rechts an, bei doppeltem Abstand nur mit $~{1|4}F$.", "Zusammen $~{3|4}F$ nach **links**."]],
+    ["II–III", "Bestimme", "Erkenntnisgewinnung", 4, "Linearisierter Graph", "Zwei gleich geladene Kugeln stoßen sich ab. Aufgetragen ist $F$ gegen $~{1|r^{2}}$.<br>$~{1|4π·ε_{0}} = 9,0·10^{9} [N·m²/C²]$<br><br>**Deuten** Sie den Verlauf und **bestimmen** Sie den Betrag der Ladung $Q$ einer Kugel.",
+      ["Ursprungsgerade: $F$ ist proportional zu $~{1|r^{2}}$, wie es das Coulomb’sche Gesetz sagt.", "Steigung: $~{18·10^{-3} [N]|200 [1/m²]} = 9,0·10^{-5} [N·m²]$", "Sie ist gleich $~{1|4π·ε_{0}}·Q^{2}$, also $Q^{2} = 1,0·10^{-14} [C²]$", "$Q = 1,0·10^{-7} [C] = 0,10 [µC]$ (das Vorzeichen bleibt offen)"],
+      kDia({xmax:200, ymax:20, gx:50, gy:4, xname:"1/r² in 1/m²", yname:"F in mN", linien:[{p:[[0, 0], [200, 18]]}]})],
+    ["III", "Begründe", "Erkenntnisgewinnung", 5, "Coulomb und Gravitation", "Zwischen Proton und Elektron ist die Coulombkraft etwa $2·10^{39}$-mal so groß wie die Gravitationskraft.<br><br>**Begründen** Sie, dass dieser Faktor bei jedem Abstand gilt und warum die Bahnen der Planeten trotzdem von der Gravitation bestimmt werden.",
+      ["Beide Kräfte sind proportional zu $~{1|r^{2}}$. Im Quotienten **kürzt sich** $r^{2}$, übrig bleiben nur Ladungen, Massen und Konstanten.", "Himmelskörper sind fast **neutral:** Anziehung und Abstoßung der vielen Ladungen heben sich praktisch auf.", "Masse gibt es nur mit einem Vorzeichen. Gravitation zieht immer an und **addiert sich** bei großen Körpern."]]
+  ]),
+  jK("Felder und Feldlinien", [
+    ["I", "Nenne", "Fachwissen", 1, "Regeln für Feldlinien", "**Nennen** Sie drei Eigenschaften elektrischer Feldlinien bei ruhenden Ladungen.",
+      ["Sie beginnen bei positiven und enden bei negativen Ladungen.", "Sie schneiden sich nicht.", "Je dichter sie liegen, desto stärker ist das Feld.", "Auf Leiteroberflächen stehen sie senkrecht."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Kraft im Feld", "Ein Elektron befindet sich in einem Feld mit $E = 2,0·10^{4} [N/C]$, das nach rechts zeigt.<br>$e = 1,60·10^{-19} [C]$<br><br>**Berechnen** Sie die Kraft auf das Elektron und **geben** Sie ihre Richtung **an**.",
+      ["$F = e·E = 1,60·10^{-19}·2,0·10^{4} [N] = 3,2·10^{-15} [N]$", "Richtung: nach **links**, denn das Elektron ist negativ geladen."]],
+    ["II", "Deute", "Kommunikation", 3, "Feldlinienbild deuten", "Das Bild zeigt das Feld zweier geladener Kugeln 1 und 2. M liegt genau in der Mitte.<br><br>**Deuten** Sie das Bild: Vorzeichen und Größe der Ladungen, Feldstärke in M.",
+      ["Alle Feldlinien gehen von den Kugeln weg: **beide positiv**.", "Das Bild ist symmetrisch, die Ladungen sind **gleich groß**.", "In M sind beide Felder gleich stark und entgegengesetzt gerichtet: Die Feldstärke ist dort **null**."],
+      pheElFeld([[150, 150, 1], [330, 150, 1]], pheElPunkt(240, 150) + pheElTxt(240, 136, "M"))],
+    ["II–III", "Bestimme", "Fachwissen", 5, "Superposition von Feldern", "$Q_{1} = 3,0 [nC]$ und $Q_{2} = -4,0 [nC]$ sind je 0,30 m von P entfernt.<br>$~{1|4π·ε_{0}} = 9,0·10^{9} [N·m²/C²]$<br><br>**Bestimmen** Sie Betrag und Richtung der Feldstärke in P.",
+      ["$E_{1} = 9,0·10^{9}·~{3,0·10^{-9}|0,30^{2}} [N/C] = 300 [N/C]$, weg von $Q_{1}$: nach **rechts**", "$E_{2} = 400 [N/C]$, hin zu $Q_{2}$: nach **unten**", "$E = √{300^{2} + 400^{2}} [N/C] = 500 [N/C]$", "Richtung: $tan(α) = ~{400|300}$, also $α ≈ 53°$ unter der Waagerechten, nach rechts unten"],
+      pheElSvg(480, 300, '<path d="M120 60H330V250" style="stroke:var(--fg-2); stroke-width:2; stroke-dasharray:7 5; fill:none"/>' + pheElKugel(120, 60, 18, "+") + pheElKugel(330, 250, 18, "−") + pheElPunkt(330, 60) +
+        pheElTxt(352, 52, "P") + pheElTxt(80, 67, '<tspan style="font-style:italic">Q</tspan>₁') + pheElTxt(372, 257, '<tspan style="font-style:italic">Q</tspan>₂') + pheElTxt(225, 46, "0,30 m") + pheElTxt(374, 160, "0,30 m"))],
+    ["III", "Beurteile", "Bewertung", 4, "Auto im Gewitter", "„Im Auto ist man vor Blitzen sicher, weil die Gummireifen isolieren.“<br><br>**Beurteilen** Sie Aussage und Begründung. Gehen Sie auch auf ein Cabrio mit Stoffdach ein.",
+      ["Die Aussage **stimmt** für geschlossene Autos aus Metall, die Begründung **nicht**.", "Der Blitz hat schon Kilometer Luft überwunden. Die Reifen halten ihn nicht auf.", "Die Karosserie wirkt als **Faraday’scher Käfig:** Ladungen verschieben sich außen im Metall, das Innere bleibt nahezu feldfrei. Der Strom fließt außen ab.", "Beim Cabrio mit Stoffdach fehlt oben das Metall, der Schutz ist unvollständig."]]
+  ]),
+  jK("Kondensator und Kapazität", [
+    ["I", "Berechne", "Fachwissen", 1, "Feldstärke im Kondensator", "An zwei Platten im Abstand 4,0 mm liegt die Spannung 600 V.<br><br>**Berechnen** Sie die Feldstärke zwischen den Platten.",
+      ["$E = ~{U|d} = ~{600 [V]|4,0·10^{-3} [m]}$", "$E = 1,5·10^{5} [V/m]$"]],
+    ["I–II", "Erläutere", "Kommunikation", 2, "Angaben deuten", "Auf einem Kondensator steht „470 µF, 25 V“.<br><br>**Erläutern** Sie beide Angaben und **berechnen** Sie die größte zulässige Ladung.",
+      ["470 µF: Je Volt Spannung speichert er 470 µC Ladung ($C = ~{Q|U}$).", "25 V: höchste erlaubte Spannung, darüber kann die Isolierschicht durchschlagen.", "$Q = C·U = 470·10^{-6}·25 [C] ≈ 12 [mC]$"]],
+    ["II", "Berechne", "Fachwissen", 3, "Energie im Kondensator", "Der Kondensator eines Blitzgeräts hat 120 µF und wird auf 330 V geladen.<br><br>**Berechnen** Sie die gespeicherte Energie und die mittlere Leistung, wenn er sich in 1,0 ms ganz entlädt.",
+      ["$W = ~{1|2}·C·U^{2} = ~{1|2}·120·10^{-6}·330^{2} [J] ≈ 6,5 [J]$", "$P = ~{W|t} = ~{6,5 [J]|1,0·10^{-3} [s]} = 6,5 [kW]$", "Wenig Energie, aber in sehr kurzer Zeit."]],
+    ["II–III", "Begründe", "Fachwissen", 4, "Dielektrikum", "Ein Plattenkondensator wird geladen und von der Quelle getrennt. Dann füllt man den Raum zwischen den Platten mit Kunststoff ($ε_{r} = 3$).<br><br>**Begründen** Sie, wie sich Ladung, Kapazität und Spannung ändern.",
+      ["**Ladung gleich:** Sie kann nicht abfließen.", "**Kapazität dreifach:** $C = ε_{0}·ε_{r}·~{A|d}$", "**Spannung ein Drittel:** $U = ~{Q|C}$", "Ursache: Der Kunststoff wird polarisiert. Sein Gegenfeld schwächt das Feld zwischen den Platten."]],
+    ["III", "Untersuche", "Erkenntnisgewinnung", 5, "Entladen des Kondensators", "Bei Stromausfall versorgt ein Kondensator ($470 [µF]$, $U_{0} = 12 [V]$) eine Schaltung mit $R = 10 [kΩ]$. Sie braucht mindestens 6,0 V. Es gilt $U(t) = U_{0}·e^{-t/(R·C)}$.<br><br>**Untersuchen** Sie, ob er 3,0 s überbrückt, und begründen Sie, wie sich die längste mögliche Überbrückungszeit verdoppeln lässt.",
+      ["$R·C = 10·10^{3}·470·10^{-6} [s] = 4,7 [s]$", "$U(3,0 [s]) = 12 [V]·e^{-3,0/4,7} ≈ 6,3 [V]$", "Das ist mehr als 6,0 V: **Ja**, er reicht, aber knapp ($t = 4,7 [s]·ln(2) ≈ 3,3 [s]$).", "Der Verlauf hängt nur von $~{t|R·C}$ ab. **Doppelte Kapazität** (oder doppelter Widerstand) verdoppelt die Zeit auf 6,5 s."]]
+  ]),
+  jK("Ladungen im Feld", [
+    ["I", "Gib an", "Fachwissen", 1, "Elektronenvolt", "Ein Elektron wird aus der Ruhe mit 250 V beschleunigt.<br>$e = 1,60·10^{-19} [C]$<br><br>**Geben** Sie seine kinetische Energie in eV und in J **an**.",
+      ["$E_{kin} = e·U = 250 [eV]$", "$250·1,60·10^{-19} [J] = 4,0·10^{-17} [J]$"]],
+    ["I–II", "Bestimme", "Fachwissen", 3, "Potenzial und Energie", "Zwischen zwei Platten im Abstand 5,0 cm liegt die Spannung 100 V. Die negative Platte hat das Potenzial 0 V. Punkt P ist 2,0 cm von ihr entfernt.<br><br>**Bestimmen** Sie das Potenzial in P und die Arbeit, um $+3,0 [nC]$ von der negativen Platte nach P zu bringen.",
+      ["Homogenes Feld: Das Potenzial wächst gleichmäßig, je cm um 20 V.", "$φ_{P} = 40 [V]$", "$W = q·Δφ = 3,0·10^{-9}·40 [J] = 1,2·10^{-7} [J]$, sie muss zugeführt werden."]],
+    ["II", "Berechne", "Fachwissen", 3, "Elektronen beschleunigen", "Elektronen werden aus der Ruhe mit 2,0 kV beschleunigt.<br>$e = 1,60·10^{-19} [C]$, $m = 9,11·10^{-31} [kg]$<br><br>**Berechnen** Sie ihre Geschwindigkeit (nicht relativistisch).",
+      ["$e·U = ~{1|2}·m·v^{2}$, also $v = √{~{2·e·U|m}}$", "$v = √{~{2·1,60·10^{-19}·2000|9,11·10^{-31}}} [m/s]$", "$v ≈ 2,7·10^{7} [m/s]$, etwa 9 % der Lichtgeschwindigkeit"]],
+    ["II–III", "Begründe", "Fachwissen", 4, "Ablenkung im Querfeld", "Ein Elektron fliegt waagerecht zwischen die Platten.<br><br>**Begründen** Sie Form und Richtung seiner Bahn und **vergleichen** Sie mit einem Proton, das mit derselben Geschwindigkeit einfliegt.",
+      ["Waagerecht wirkt keine Kraft: konstante Geschwindigkeit. Senkrecht wirkt die konstante Kraft $e·E$: gleichmäßig beschleunigt.", "Wie beim waagerechten Wurf entsteht eine **Parabel**, hier nach **unten** zur positiven Platte.", "**Proton:** gleich große Kraft nach **oben**. Wegen der etwa 1800-fachen Masse ist die Ablenkung viel kleiner."],
+      pheElSvg(480, 240, pheElPlatten(150, 450, 50, 185, "−", "+") + pheElPunkt(45, 117) + pheElPf(45, 117, 125, 117) + pheElTxt(45, 100, "e⁻") + pheElTxt(98, 104, "v", 1))],
+    ["III", "Beurteile", "Bewertung", 5, "Millikan-Versuch", "Für die Ladung geladener Öltröpfchen ergibt sich in $10^{-19} [C]$:<br>3,2; 4,8; 8,0; 9,6; 4,8; 11,2<br><br>Mira: „Die Elementarladung beträgt $1,6·10^{-19} [C]$.“<br>Taro: „Es könnten auch $0,8·10^{-19} [C]$ sein.“<br>**Beurteilen** Sie beide Aussagen.",
+      ["Alle Werte sind Vielfache von 1,6: das 2-, 3-, 5-, 6-, 3- und 7-Fache. Miras Wert **passt**.", "Rechnerisch passt auch 0,8. Dann wären es aber **nur gerade** Vielfache. Werte wie 2,4 oder 4,0 fehlen.", "Sechs Messungen schließen Taros Wert nicht streng aus. Je mehr Messungen ohne solche Werte, desto **unwahrscheinlicher** wird er. Bis heute fand man sie bei freien Ladungen nie."]]
+  ])
+]});
+/* ENDE PAKET phe_efeld */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -20257,6 +20393,52 @@ Q_SAETZE.push({ fach:"Physik", stufe:"E", titel:"Gravitation",
   ])
 });
 /* ENDE PAKET phe_gravitation */
+
+/* PAKET QUIZ phe_efeld */
+Q_SAETZE.push({ fach:"Physik", stufe:"E", titel:"Elektrisches Feld",
+  unter:"E-Phase eN, Training: Ladung und Influenz, Coulomb’sches Gesetz, Feldlinien, Plattenkondensator, Spannung und Energie, Kapazität, Laden und Entladen. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Ladung und Influenz", "Kraft zwischen Ladungen", "Feld und Feldlinien", "Plattenkondensator", "Spannung und Energie", "Kapazität, Laden und Entladen"],
+  fragen:jQ([
+    [0, "Ein Körper ist positiv geladen. Was bedeutet das?", ["Er hat weniger Elektronen als Protonen.", "Er hat mehr Elektronen als Protonen.", "Er hat keine Elektronen mehr.", "Er hat keine Neutronen mehr."], "Er hat Elektronen abgegeben. Protonen bleiben fest in den Atomkernen."],
+    [0, "In 0,5 s fließt die Ladung 3 C durch ein Kabel. Wie groß ist die Stromstärke?", ["6 A", "1,5 A", "3,5 A", "0,6 A"], "$I = ~{ΔQ|Δt} = ~{3 [C]|0,5 [s]} = 6 [A]$"],
+    [0, "Ein positiv geladener Stab steht neben einer ungeladenen Metallkugel. Wo hat die Kugel einen Elektronenüberschuss?", ["bei A", "bei B", "überall gleich", "nirgends"], "Influenz: Der Stab zieht bewegliche Elektronen zur nahen Seite. Insgesamt bleibt die Kugel neutral.",
+      pheElSvg(480, 190, pheElStab(170, 95) + pheElKugel(300, 95, 70) + pheElPunkt(236, 95) + pheElPunkt(364, 95) + pheElTxt(256, 102, "A") + pheElTxt(344, 102, "B")), {fest:1, r:0}],
+    [0, "Ein geriebener Kunststoffstab zieht ungeladene Papierschnipsel an. Was geschieht im Papier?", ["Moleküle werden polarisiert.", "Freie Elektronen wandern zum Rand.", "Protonen wandern zum Stab.", "Neue Ladungen entstehen."], "Papier ist ein Isolator. Ladungen verschieben sich nur innerhalb der Moleküle."],
+    [0, "Zwei gleiche Metallkugeln tragen $+8 [nC]$ und $-2 [nC]$. Sie berühren sich kurz. Welche Ladung hat danach jede?", ["$+3 [nC]$", "$+6 [nC]$", "$+5 [nC]$", "$0 [nC]$"], "Zusammen $+6 [nC]$, gleichmäßig auf zwei Kugeln verteilt."],
+    [1, "Beide Punktladungen und ihr Abstand werden verdreifacht. Wie ändert sich die Kraft?", ["Sie bleibt gleich.", "Sie wird dreimal so groß.", "Sie wird neunmal so groß.", "Sie sinkt auf ein Drittel."], "Ladungen: Faktor $3·3 = 9$, Abstand: Faktor $~{1|9}$. Zusammen 1."],
+    [1, "Zwei Punktladungen stoßen sich mit 12 mN ab. Der Abstand wird verdoppelt. Wie groß ist die Kraft jetzt?", ["3 mN", "6 mN", "24 mN", "48 mN"], "$F$ ist proportional zu $~{1|r^{2}}$: $12 [mN] : 4 = 3 [mN]$"],
+    [1, "Zwei Kugeln tragen $+Q$ und $-2Q$. Was gilt für die Beträge der Kräfte auf beide?", ["Sie sind gleich groß.", "Auf $+Q$ wirkt die doppelte Kraft.", "Auf $-2Q$ wirkt die doppelte Kraft.", "Auf $-2Q$ wirkt die vierfache Kraft."], "Wechselwirkungsprinzip: gleich große Kräfte, hier zueinander gerichtet."],
+    [1, "Worin unterscheidet sich die Coulombkraft von der Gravitationskraft?", ["Sie kann auch abstoßend sein.", "Sie nimmt mit dem Abstand ab.", "Sie wirkt auch durch leeren Raum.", "Sie wirkt auf beide Körper gleich stark."], "Es gibt zwei Ladungsarten, aber nur positive Massen. Die anderen Aussagen gelten für beide Kräfte."],
+    [1, "Zwei Ladungen von je 1 C hätten 1 km Abstand. Wie groß wäre die Kraft? ($~{1|4π·ε_{0}} ≈ 9·10^{9} [N·m²/C²]$)", ["$9·10^{3} [N]$", "$9·10^{6} [N]$", "$9·10^{9} [N]$", "$9·10^{0} [N]$"], "$r^{2} = (10^{3} [m])^{2} = 10^{6} [m²]$, also $9·10^{9} : 10^{6} = 9·10^{3}$. 1 C ist eine riesige Ladung."],
+    [2, "Welche Ladungen erzeugen dieses Feld?", ["1 positiv, 2 negativ", "1 negativ, 2 positiv", "beide positiv", "beide negativ"], "Feldlinien beginnen bei positiven und enden bei negativen Ladungen.", pheElFeld([[150, 150, 1], [330, 150, -1]])],
+    [2, "Ein homogenes elektrisches Feld zeigt nach rechts. Wohin zeigt die Kraft auf ein Elektron?", ["nach links", "nach rechts", "nach oben", "nach unten"], "Auf negative Ladungen wirkt die Kraft entgegen der Feldrichtung."],
+    [2, "Auf eine Probeladung von 2 nC wirkt die Kraft 8 µN. Wie groß ist die Feldstärke?", ["$4000 [N/C]$", "$4 [N/C]$", "$250 [N/C]$", "$16 [N/C]$"], "$E = ~{F|q} = ~{8·10^{-6}|2·10^{-9}} [N/C] = 4·10^{3} [N/C]$"],
+    [2, "Zwei Punktladungen $+Q$ und $-Q$ liegen nebeneinander. Was gilt für das Feld genau in der Mitte?", ["Es zeigt zur negativen Ladung.", "Es zeigt zur positiven Ladung.", "Es ist dort null.", "Es zeigt senkrecht zur Verbindungslinie."], "Beide Felder zeigen dort in dieselbe Richtung und verstärken sich."],
+    [2, "Unter welchem Winkel treffen Feldlinien auf die Oberfläche eines geladenen Leiters (Ladungen in Ruhe)?", ["90°", "45°", "0°", "je nach Ladung verschieden"], "Sonst gäbe es eine Kraft entlang der Oberfläche und die Ladungen würden sich bewegen."],
+    [2, "Warum ist das Innere eines Faraday’schen Käfigs feldfrei?", ["Verschobene Ladungen heben das Feld auf.", "Im Metall gibt es keine Ladungen.", "Der Käfig ist mit der Erde verbunden.", "Die Luft im Käfig isoliert das Feld."], "Influenz: Die Elektronen im Metall verschieben sich, bis das Feld im Inneren null ist. Eine Erdung ist nicht nötig."],
+    [3, "300 V liegen an zwei Platten im Abstand 3 mm. Wie groß ist die Feldstärke?", ["$10^{5} [V/m]$", "$10^{2} [V/m]$", "$9·10^{2} [V/m]$", "$10^{-5} [V/m]$"], "$E = ~{U|d} = ~{300 [V]|3·10^{-3} [m]} = 10^{5} [V/m]$"],
+    [3, "In welchem Punkt ist die Kraft auf eine kleine Probeladung am größten?", ["in A", "in B", "in C", "überall gleich"], "Zwischen den Platten ist das Feld homogen, also ist $F = q·E$ überall gleich.",
+      pheElSvg(480, 260, pheElPlatten(80, 400, 50, 205, "+", "−") + [100, 140, 180, 220, 260, 300, 340, 380].map(function(x){ return pheElPf(x, 56, x, 198); }).join("") + [[160, 80, "A"], [240, 128, "B"], [320, 170, "C"]].map(function(p){ return pheElPunkt(p[0], p[1]) + pheElTxt(p[0], p[1] + 25, p[2]); }).join("")), {fest:1, r:3}],
+    [3, "Ein Plattenkondensator bleibt an der Spannungsquelle, der Plattenabstand wird halbiert. Wie ändert sich die Feldstärke?", ["Sie verdoppelt sich.", "Sie halbiert sich.", "Sie bleibt gleich.", "Sie wird viermal so groß."], "$U$ ist konstant und $E = ~{U|d}$."],
+    [3, "Ein geladener Kondensator wird von der Quelle getrennt. Dann zieht man die Platten auseinander. Welche Größe bleibt gleich?", ["die Ladung", "die Spannung", "die Kapazität", "die gespeicherte Energie"], "Die Ladung kann nicht abfließen. Die Kapazität sinkt, Spannung und Energie steigen."],
+    [3, "Ein Elektron und ein Proton sind im selben homogenen Feld frei beweglich. Was gilt für die Beschleunigung?", ["Die des Elektrons ist größer.", "Die des Protons ist größer.", "Beide sind gleich groß.", "Beide sind null."], "Die Kräfte sind gleich groß, aber das Elektron hat viel weniger Masse: $a = ~{F|m}$"],
+    [4, "Eine Ladung von 0,5 C durchläuft die Spannung 12 V. Wie viel Energie wird übertragen?", ["6 J", "24 J", "12,5 J", "0,6 J"], "$W = q·U = 0,5·12 [J] = 6 [J]$"],
+    [4, "Ein Heliumkern (Ladung $2e$) wird aus der Ruhe mit 300 V beschleunigt. Wie groß ist seine kinetische Energie?", ["600 eV", "300 eV", "150 eV", "1200 eV"], "$E_{kin} = 2e·300 [V] = 600 [eV]$. Die Masse spielt für die Energie keine Rolle."],
+    [4, "Elektronen starten aus der Ruhe. Die Beschleunigungsspannung wird neunmal so groß. Wie ändert sich ihre Endgeschwindigkeit?", ["Sie wird dreimal so groß.", "Sie wird neunmal so groß.", "Sie wird 81-mal so groß.", "Sie bleibt gleich."], "$v = √{~{2·e·U|m}}$, also Faktor $√{9} = 3$ (nicht relativistisch)."],
+    [4, "Ein Elektron fliegt parallel zu den Platten in einen Kondensator. Welche Form hat seine Bahn im Feld?", ["Parabelbogen", "Kreisbogen", "gerade Strecke", "Ellipsenbogen"], "Konstante Kraft senkrecht zur Anfangsrichtung, wie beim waagerechten Wurf."],
+    [4, "In welcher Richtung kann man eine Ladung im elektrischen Feld ohne Arbeit verschieben?", ["senkrecht zu den Feldlinien", "in Richtung der Feldlinien", "entgegen den Feldlinien", "im Winkel von 45° zu den Feldlinien"], "Senkrecht zu den Feldlinien ändert sich das Potenzial nicht. Dort verlaufen die Äquipotenziallinien."],
+    [4, "Elektronenvolt (eV) ist eine Einheit für …", ["die Energie.", "die Spannung.", "die Ladung.", "die Feldstärke."], "1 eV ist die Energie, die eine Elementarladung beim Durchlaufen von 1 V aufnimmt."],
+    [5, "Ein Kondensator mit 20 µF wird an 50 V angeschlossen. Welche Ladung speichert er?", ["1 mC", "1 C", "0,4 µC", "2,5 µC"], "$Q = C·U = 20·50 [µC] = 1000 [µC] = 1 [mC]$"],
+    [5, "Die Plattenfläche wird verdoppelt und der Plattenabstand halbiert. Wie ändert sich die Kapazität?", ["Sie wird viermal so groß.", "Sie wird doppelt so groß.", "Sie bleibt gleich.", "Sie sinkt auf ein Viertel."], "$C = ε_{0}·~{A|d}$: Faktor $2·2 = 4$"],
+    [5, "Die Spannung an einem Kondensator wird verdreifacht. Wie ändert sich die gespeicherte Energie?", ["Sie wird neunmal so groß.", "Sie wird dreimal so groß.", "Sie wird sechsmal so groß.", "Sie bleibt gleich."], "$W = ~{1|2}·C·U^{2}$, also Faktor $3^{2} = 9$"],
+    [5, "Ein Kondensator wird über einen Widerstand geladen. Welcher Graph zeigt die Stromstärke $I(t)$?", ["Graph A", "Graph B", "Graph C", "Graph D"], "Beim Einschalten ist $I$ am größten, dann sinkt sie immer langsamer gegen 0. Graph A passt zur Spannung am Kondensator.",
+      pheElVier([function(x){ return 95*(1 - Math.exp(-x/35)); }, function(){ return 65; }, function(x){ return 95*Math.exp(-x/35); }, function(x){ return 0.6*x; }]), {fest:1, r:2}],
+    [5, "Warum sinkt die Stromstärke beim Laden eines Kondensators?", ["Seine Spannung wirkt der Quelle entgegen.", "Die Ladung der Quelle ist aufgebraucht.", "Der Widerstand wird immer größer.", "Seine Kapazität nimmt immer mehr ab."], "Am Widerstand liegt nur noch die Differenz aus Quellen- und Kondensatorspannung."],
+    [5, "Beim Laden wird ein größerer Widerstand eingebaut, die Quelle bleibt gleich. Was ändert sich?", ["Laden dauert länger, Endspannung gleich", "Laden dauert länger, Endspannung kleiner", "Laden geht schneller, Endspannung gleich", "Laden dauert gleich lang, Endspannung kleiner"], "Der Widerstand begrenzt die Stromstärke. Am Ende fließt kein Strom mehr, dann liegt die ganze Quellenspannung am Kondensator."],
+    [5, "Ein Kondensator bleibt an der Quelle und wird ganz mit einem Dielektrikum ($ε_{r} = 2$) gefüllt. Wie ändert sich seine Ladung?", ["Sie verdoppelt sich.", "Sie halbiert sich.", "Sie bleibt gleich.", "Sie wird viermal so groß."], "Die Kapazität verdoppelt sich, die Spannung bleibt gleich: $Q = C·U$"]
+  ])
+});
+/* ENDE PAKET phe_efeld */
 
 /* == ENDE QUIZ-PAKETE == */
 
