@@ -49335,6 +49335,85 @@ klPaket({ k:"maestochastik", fach:"Mathematik", stufe:"E", titel:"Stochastik-Gru
 });
 /* ENDE PAKET mae_stochastik_klein */
 
+/* PAKET SPIELE maq2_analysis_klein */
+klPaket({ k:"maq2analysis", fach:"Mathematik", stufe:"Q2", titel:"Funktionenscharen und Analysis",
+  fehler:{ unter:"Parameter, Ortskurven, Integralfunktion; für eA: ln-Funktion, Umkehrfunktion, uneigentliche Integrale, Rotationsvolumen", a:[
+    ["Bestimmen Sie die Wendestelle von $f_{a}$ in Abhängigkeit von $a$.", "$f_{a}(x) = x^{3} - 6a·x^{2} + a^{3}$", ["$f_{a}'(x) = 3x^{2} - 12a·x$", "$f_{a}''(x) = 6x - 12$", "$6x - 12 = 0$, also $x = 2$", "Für jedes $a$ liegt die Wendestelle bei 2."], 2, "Parameter beim Ableiten verloren", "$f_{a}''(x) = 6x - 12a$",
+      "Der Faktor $a$ bleibt beim Ableiten stehen, genau wie die 12. Richtig ist $x = 2a$."],
+    ["Für welche Werte von $a$ hat $f_{a}$ zwei Nullstellen?", "$f_{a}(x) = x^{2} + 2a·x + 16$", ["$p,q$-Formel: $x = -a ± √{a^{2} - 16}$", "Bedingung: $a^{2} - 16 > 0$, also $a^{2} > 16$", "Das gilt genau für $a > 4$.", "Für $a = -5$ gibt es also keine zwei Nullstellen."], 3, "Negative Werte des Parameters vergessen", "Das gilt genau für $a > 4$ oder $a < -4$.",
+      "Auch das Quadrat von $-5$ ist größer als 16. $f_{-5}(x) = x^{2} - 10x + 16$ hat die Nullstellen 2 und 8."],
+    ["Bestimmen Sie die Ortskurve der Tiefpunkte.", "$f_{a}(x) = x^{2} - 6a·x + 1$", ["$f_{a}'(x) = 2x - 6a$", "Der Tiefpunkt liegt bei $x = 3a$.", "$f_{a}(3a) = 9a^{2} - 18a^{2} + 1 = 1 - 9a^{2}$", "Aus $x = 3a$ folgt $a = 3x$.", "Ortskurve: $y = 1 - 9·(3x)^{2} = 1 - 81x^{2}$"], 4, "Falsch nach dem Parameter aufgelöst", "Aus $x = 3a$ folgt $a = ~{x|3}$.",
+      "Man teilt durch 3. Dann ist $y = 1 - 9·~{x^{2}|9} = 1 - x^{2}$."],
+    ["Der Graph gehört zu $f$. Es ist $I(x) = ∫_{1}^{x} f(t) dt$ für $1 ≤ x ≤ 6$. Wo ist $I$ am größten?", "", ["Nach dem Hauptsatz gilt $I' = f$.", "Von 1 bis 5 ist $f$ nicht negativ.", "Am größten ist $f$ bei 3.", "Also ist auch $I$ bei 3 am größten.", "Ab $x = 3$ nimmt $I$ ab."], 4, "Größte Rate mit größtem Bestand verwechselt", "$I$ ist am größten, wo $f$ von $+$ nach $-$ wechselt: bei 5.",
+      "Zwischen 3 und 5 ist $f$ noch positiv, also wächst $I$ dort weiter. Erst ab 5 nimmt $I$ ab.",
+      eDia({vorn:1, xmin:-1, xmax:7, ymin:-3, ymax:3, gx:1, gy:1, xname:"t", yname:"f(t)", fn:[function(t){ return -0.5*(t - 1)*(t - 5); }]})],
+    ["Berechnen Sie das Integral.", "$∫_{0}^{4} ~{1|2x + 1} dx$", ["Stammfunktion: $F(x) = ln(2x + 1)$", "Obere Grenze: $F(4) = ln(9)$", "Untere Grenze: $F(0) = ln(1) = 0$", "Der Wert ist $ln(9) ≈ 2,20$."], 1, "Innere Ableitung nicht ausgeglichen", "Stammfunktion: $F(x) = ~{1|2}·ln(2x + 1)$",
+      "Probe durch Ableiten: $(ln(2x + 1))' = ~{2|2x + 1}$. Der Faktor $~{1|2}$ gleicht die 2 aus. Der Wert ist $~{1|2}·ln(9) = ln(3) ≈ 1,10$."],
+    ["Bestimmen Sie die Umkehrfunktion.", "$f(x) = (x - 1)^{2} + 3$ für $x ≤ 1$", ["Für $x ≤ 1$ ist $f$ streng monoton fallend.", "$y = (x - 1)^{2} + 3$, also $(x - 1)^{2} = y - 3$", "Wegen $x ≤ 1$ folgt $x - 1 = √{y - 3}$.", "Umkehrfunktion: $f^{-1}(x) = 1 + √{x - 3}$"], 3, "Falsches Vorzeichen der Wurzel", "Wegen $x ≤ 1$ folgt $x - 1 = -√{y - 3}$.",
+      "Für $x ≤ 1$ ist $x - 1$ nicht positiv. Richtig ist $f^{-1}(x) = 1 - √{x - 3}$. Probe: $f(0) = 4$ und $f^{-1}(4) = 0$"],
+    ["Berechnen Sie das uneigentliche Integral.", "$∫_{0}^{∞} 10e^{-2x} dx$", ["Stammfunktion: $F(x) = -5e^{-2x}$", "Untere Grenze: $F(0) = -5·e^{0} = -5·0 = 0$", "Für $b → ∞$ geht $F(b)$ gegen 0.", "Der Wert ist $0 - 0 = 0$."], 2, "$e^{0}$ falsch berechnet", "Untere Grenze: $F(0) = -5·e^{0} = -5·1 = -5$",
+      "$e^{0}$ ist 1. Der Wert ist $0 - (-5) = 5$. Null kann nicht stimmen, denn der Graph liegt ganz über der $x$-Achse."],
+    ["Der Graph von $f$ rotiert über $[0;1]$ um die $x$-Achse. Berechnen Sie das Volumen.", "$f(x) = x^{2} + 1$", ["Ansatz: $V = π·∫_{0}^{1} (x^{2} + 1)^{2} dx$", "Ausmultipliziert: $(x^{2} + 1)^{2} = x^{4} + 1$", "$V = π·(~{1|5} + 1) = ~{6|5}π$", "Das Volumen beträgt etwa 3,77 VE."], 2, "Gemischtes Glied vergessen", "Ausmultipliziert: $(x^{2} + 1)^{2} = x^{4} + 2x^{2} + 1$",
+      "Erste binomische Formel. $V = π·(~{1|5} + ~{2|3} + 1) = ~{28|15}π ≈ 5,86$"]
+  ] },
+  memory:{ unter:"Fachwörter, Graphen und Terme, Gründe, Ansätze und typische Fehler, auch zu den Themen für eA", a:[
+    ["begriff", "Begriff # Funktionen&shy;schar", "Bedeutung # Term mit Parameter: Jeder Wert liefert eine andere Funktion.", "Bei $f_{a}(x) = a·x^{2}$ gehört zu jedem $a$ ein eigener Graph."],
+    ["begriff", "Begriff # Ortskurve", "Bedeutung # Linie, auf der zum Beispiel alle Hochpunkte einer Schar liegen", "In ihrer Gleichung kommt der Parameter nicht mehr vor."],
+    ["begriff", "Begriff # Integral&shy;funktion", "Bedeutung # ordnet jeder oberen Grenze den Wert eines Integrals zu", "$I(x) = ∫_{2}^{x} f(t) dt$, die untere Grenze ist fest."],
+    ["begriff", "Begriff # Umkehr&shy;funktion", "Bedeutung # führt von jedem Funktionswert zurück zur Ausgangs&shy;stelle", "Aus $f(2) = 7$ folgt $f^{-1}(7) = 2$."],
+    ["begriff", "Begriff # uneigent&shy;liches Integral", "Bedeutung # Grenzwert, wenn eine Grenze gegen ∞ geht", "Der Wert kann endlich sein, obwohl die Fläche nie aufhört."],
+    ["darst", "Bild # Schar 1", "Term # $f_{a}(x) = x^{2} + a$", "$a$ verschiebt nach oben oder unten.",
+      eDia({vorn:1, xmin:-5, xmax:5, ymin:-3, ymax:5, gx:1, gy:1, lx:2, ly:2, fn:[function(x){ return x*x - 2; }, function(x){ return x*x; }, function(x){ return x*x + 2; }]})],
+    ["darst", "Bild # Schar 2", "Term # $f_{a}(x) = (x - a)^{2}$", "$a$ verschiebt nach rechts oder links.",
+      eDia({vorn:1, xmin:-5, xmax:5, ymin:-3, ymax:5, gx:1, gy:1, lx:2, ly:2, fn:[function(x){ return (x + 2)*(x + 2); }, function(x){ return x*x; }, function(x){ return (x - 2)*(x - 2); }]})],
+    ["darst", "Bild # Schar 3", "Term # $f_{a}(x) = a·x^{2}$", "$a$ streckt oder staucht, $(0|0)$ liegt auf jedem Graphen.",
+      eDia({vorn:1, xmin:-5, xmax:5, ymin:-3, ymax:5, gx:1, gy:1, lx:2, ly:2, fn:[function(x){ return 0.25*x*x; }, function(x){ return x*x; }, function(x){ return 4*x*x; }]})],
+    ["darst", "Integral # $π·∫_{0}^{3} (f(x))^{2} dx$", "In Worten # Volumen des Körpers bei Rotation um die $x$-Achse", "$π·(f(x))^{2}$ ist der Inhalt der Kreisscheibe an der Stelle $x$."],
+    ["darst", "Integral # $∫_{0}^{3} f(x) dx$", "In Worten # Bilanz der Flächen über und unter der $x$-Achse", "Flächen unter der Achse zählen negativ."],
+    ["erkl", "Aussage # Alle Graphen von $f_{a}(x) = a·(x - 3)$ gehen durch $(3|0)$.", "Grund # Dort wird der Faktor neben dem Parameter null.", "$a·0 = 0$ für jedes $a$"],
+    ["erkl", "Aussage # $I(x) = ∫_{2}^{x} f(t) dt$ hat die Nullstelle 2.", "Grund # Obere und untere Grenze sind dort gleich.", "$∫_{2}^{2} f(t) dt = 0$, egal welche Funktion $f$ ist."],
+    ["erkl", "Aussage # Der Graph von $f(x) = ln(x)$ hat keinen Hochpunkt.", "Grund # Die Ableitung ist überall positiv.", "$f'(x) = ~{1|x} > 0$ für $x > 0$"],
+    ["erkl", "Aussage # $f(x) = x^{2}$ ist auf ganz $ℝ$ nicht umkehrbar.", "Grund # Zu einem Funktionswert gehören zwei Stellen.", "Zum Beispiel ist $f(3) = f(-3) = 9$."],
+    ["erkl", "Aussage # $f$ und $-f$ ergeben bei Rotation das gleiche Volumen.", "Grund # Im Integral steht das Quadrat der Funktionswerte.", "$(-f(x))^{2} = (f(x))^{2}$"],
+    ["verf", "Gesucht # Punkte, die auf allen Graphen der Schar $f_{a}$ liegen", "Ansatz # $f_{a}(x) = f_{b}(x)$ mit $a ≠ b$", "Danach prüft man, ob auch der $y$-Wert nicht von $a$ abhängt."],
+    ["verf", "Gesucht # $a$, sodass $P(2|5)$ auf dem Graphen von $f_{a}$ liegt", "Ansatz # $f_{a}(2) = 5$", "Die Gleichung löst man nach $a$ auf."],
+    ["verf", "Gesucht # Umkehr&shy;funktion von $f$", "Ansatz # $y = f(x)$ nach $x$ auflösen, dann Variablen tauschen", "Beispiel: $y = 2x + 8$, $x = ~{1|2}y - 4$, also $f^{-1}(x) = ~{1|2}x - 4$"],
+    ["verf", "Gesucht # $∫_{1}^{∞} f(x) dx$", "Ansatz # erst bis $b$ integrieren, dann $b → ∞$", "Mit ∞ kann man nicht rechnen wie mit einer Zahl."],
+    ["fehler", "Falsch # $f_{a}(x) = a^{2}·x$, also $f_{a}'(x) = 2a·x$", "Fehler # nach dem Parameter statt nach $x$ abgeleitet", "Richtig: $f_{a}'(x) = a^{2}$"],
+    ["fehler", "Falsch # $H_{a}(2a|a + 1)$, also Ortskurve $y = a + 1$", "Fehler # Parameter nicht durch $x$ ausgedrückt", "$a = ~{x|2}$, also $y = ~{1|2}x + 1$"],
+    ["fehler", "Falsch # $f(x) = 4x$, also $f^{-1}(x) = ~{1|4x}$", "Fehler # Kehrwert des Terms statt Umkehrung", "Richtig: $f^{-1}(x) = ~{1|4}x$"],
+    ["fehler", "Falsch # $f(x) = 3$ rotiert über $[0;2]$: $V = π·3·2$", "Fehler # Radius nicht quadriert", "Richtig: $V = π·3^{2}·2 = 18π$"],
+    ["fehler", "Falsch # $∫_{1}^{x} 2t dt = x^{2}$", "Fehler # untere Grenze nicht eingesetzt", "Richtig: $x^{2} - 1$. Für $x = 1$ muss 0 herauskommen."]
+  ] },
+  domino:{ unter:"Eine Schar untersuchen: Nullstelle, Hochpunkte, Wendepunkte, Ortskurven, Fläche, Integralfunktion", kopf:"Untersuchen Sie Schritt für Schritt die Schar $f_{a}(x) = 3a·x^{2} - x^{3}$ mit $a > 0$.", start:"$3a·x^{2} - x^{3}$<br>$a > 0$", a:[
+    ["Welche Nullstelle hat $f_{a}(x) = 3a·x^{2} - x^{3}$ außer 0?", "Nullstelle<br>außer 0?", "$x = 3a$", "$x^{2}·(3a - x) = 0$, also $x = 0$ oder $x = 3a$", "Klammern Sie $x^{2}$ aus.",
+      "$x = -3a$ # In der Klammer steht $3a - x$, nicht $3a + x$.", "$x = √{3a}$ # Nach dem Ausklammern bleibt $x$ übrig, nicht $x^{2}$."],
+    ["Welchen Term hat die Ableitung $f_{a}'(x)$?", "$f_{a}'(x)$?", "$6a·x - 3x^{2}$", "$3a·2x - 3x^{2} = 6a·x - 3x^{2}$", "Behandeln Sie $a$ wie eine feste Zahl.",
+      "$6x - 3x^{2}$ # Der Faktor $a$ bleibt stehen.", "$3x^{2} - 6a·x$ # Beide Vorzeichen sind vertauscht."],
+    ["An welcher Stelle hat der Graph von $f_{a}$ seinen Hochpunkt?", "Hochpunkt<br>bei $x$?", "$x = 2a$", "$3x·(2a - x) = 0$, bei $2a$ wechselt $f_{a}'$ von $+$ nach $-$", "Setzen Sie $6a·x - 3x^{2}$ gleich 0 und prüfen Sie den Vorzeichenwechsel.",
+      "$x = 0$ # Dort wechselt $f_{a}'$ von $-$ nach $+$, also Tiefpunkt.", "$x = 6a$ # Aus $6a = 3x$ folgt noch: durch 3 teilen."],
+    ["$H_{a}(2a|y)$ ist der Hochpunkt. Wie groß ist $y$?", "$H_{a}(2a|y)$<br>$y$?", "$y = 4a^{3}$", "$3a·(2a)^{2} - (2a)^{3} = 12a^{3} - 8a^{3} = 4a^{3}$", "Setzen Sie $2a$ mit Klammern in $f_{a}(x)$ ein.",
+      "$y = 8a^{3}$ # Das ist nur $(2a)^{3}$.", "$y = 20a^{3}$ # $8a^{3}$ wird abgezogen, nicht addiert."],
+    ["Welche Gleichung hat die Ortskurve der Hochpunkte $H_{a}(2a|4a^{3})$?", "Ortskurve<br>der<br>Hochpunkte?", "$y = ~{1|2}x^{3}$", "$a = ~{x|2}$, also $y = 4·~{x^{3}|8} = ~{1|2}x^{3}$", "Lösen Sie $x = 2a$ nach $a$ auf.",
+      "$y = 4x^{3}$ # $a$ ist nicht $x$, sondern $~{x|2}$.", "$y = 32x^{3}$ # Aus $x = 2a$ folgt $a = ~{x|2}$, nicht $a = 2x$."],
+    ["An welcher Stelle hat $f_{a}$ einen Wendepunkt?", "Wendepunkt<br>bei $x$?", "$x = a$", "$f_{a}''(x) = 6a - 6x = 0$, mit Vorzeichenwechsel", "Leiten Sie $6a·x - 3x^{2}$ noch einmal ab.",
+      "$x = 1$ # Der Parameter bleibt beim Ableiten stehen.", "$x = -a$ # $6a - 6x = 0$ heißt $6x = 6a$."],
+    ["Welche Gleichung hat die Ortskurve der Wendepunkte $W_{a}(a|f_{a}(a))$?", "Ortskurve<br>der Wende-<br>punkte?", "$y = 2x^{3}$", "$f_{a}(a) = 3a^{3} - a^{3} = 2a^{3}$ und $a = x$", "Berechnen Sie zuerst $f_{a}(a)$.",
+      "$y = 2a^{3}$ # In der Ortskurve kommt $a$ nicht mehr vor.", "$y = 3x^{3}$ # Hier fehlt $-a^{3}$."],
+    ["Für welches $a$ geht der Graph von $f_{a}$ durch $P(2|16)$?", "$P(2|16)$<br>auf Graph:<br>$a$?", "$a = 2$", "$3a·4 - 8 = 16$, also $12a = 24$", "Setzen Sie $x = 2$ ein. Es muss 16 herauskommen.",
+      "$a = 4$ # In $3a·x^{2}$ wird die 2 quadriert.", "$a = ~{2|3}$ # Aus $12a - 8 = 16$ folgt $12a = 16 + 8$."],
+    ["Welche Steigung $m$ hat der Graph von $f_{2}(x) = 6x^{2} - x^{3}$ an der Stelle 2?", "$f_{2}$ bei 2:<br>Steigung?", "$m = 12$", "$f_{2}'(x) = 12x - 3x^{2}$, also $24 - 12 = 12$", "Setzen Sie in die Ableitung ein.",
+      "$m = 16$ # Das ist der Funktionswert $f_{2}(2)$.", "$m = 36$ # $3·2^{2}$ wird abgezogen, nicht addiert."],
+    ["Wie groß ist die Fläche zwischen dem Graphen von $f_{2}(x) = 6x^{2} - x^{3}$ und der $x$-Achse über $[0;6]$?", "$f_{2}$, $[0;6]$:<br>Fläche?", "108 FE", "$2·6^{3} - ~{1|4}·6^{4} = 432 - 324 = 108$", "Stammfunktion: $2x^{3} - ~{1|4}x^{4}$",
+      "432 FE # Hier fehlt der zweite Teil der Stammfunktion.", "756 FE # Der zweite Teil wird abgezogen, nicht addiert."],
+    ["Allgemein ist diese Fläche $~{27|4}a^{4}$ groß. Mit welchem Faktor wächst sie, wenn $a$ verdoppelt wird?", "$a$ doppelt:<br>Fläche?", "Faktor 16", "$(2a)^{4} = 16a^{4}$", "Setzen Sie $2a$ mit Klammern ein.",
+      "Faktor 8 # $a$ steht in der vierten Potenz, nicht in der dritten.", "Faktor 2 # Der Exponent 4 gilt auch für die 2."],
+    ["Es ist $I(x) = ∫_{0}^{x} f_{2}(t) dt$. Bei 6 wechselt $f_{2}$ von $+$ nach $-$. Was hat $I$ dort?", "$I$ hat<br>bei 6<br>eine …?", "Hochstelle", "$I' = f_{2}$: erst wächst $I$, danach fällt $I$.", "$f_{2}$ ist die Ableitung von $I$.",
+      "Tiefstelle # Dafür müsste $f_{2}$ von $-$ nach $+$ wechseln.", "Wendestelle # Dafür müsste $f_{2}$ bei 6 eine Extremstelle haben."]
+  ] }
+});
+/* ENDE PAKET maq2_analysis_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
