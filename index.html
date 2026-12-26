@@ -7636,6 +7636,134 @@ KATALOGE.push({ id:"ph10_energie",
 ]});
 /* ENDE PAKET ph10_energie */
 
+/* PAKET JEOPARDY phq2_atom */
+/* Rahmen fuer eigene Zeichnungen */
+function phq2Svg(w, h, inhalt){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h +
+    '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:18px">' + inhalt + '</svg></div>';
+}
+function phq2Txt(x, y, t, anker){
+  return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anker || "middle") + '" style="fill:var(--fg-1)">' + t + '</text>';
+}
+/* Energieniveaus als waagerechte Striche: [[y, Text], ...] zwischen x1 und x2 */
+function phq2Niv(x1, x2, st){
+  return st.map(function(n){
+    return '<path d="M' + x1 + ' ' + n[0] + 'H' + x2 + '" style="stroke:var(--mathe); stroke-width:3; fill:none"/>' +
+      (n[1] ? phq2Txt(x2 + 10, n[0] + 6, n[1], "start") : "");
+  }).join("");
+}
+function phq2Achse(x, y1, y2){
+  return '<path d="M' + x + ' ' + y1 + 'V' + y2 + 'M' + (x - 5) + ' ' + (y2 + 9) + 'L' + x + ' ' + y2 + 'L' + (x + 5) + ' ' + (y2 + 9) + '" style="stroke:var(--fg-2); stroke-width:1.8; fill:none"/>' +
+    '<text x="' + (x + 10) + '" y="' + (y2 + 10) + '" style="fill:var(--fg-1); font-style:italic">E</text>';
+}
+/* Orbitale als Punktwolken (fester Zufall), Kern als Kreuz */
+function phq2Orbitale(){
+  var s = "", z = 7, i, r, w, x, y;
+  function q(){ z = (z*48271) % 2147483647; return z/2147483647; }
+  function pkt(x, y){ return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="1.7"/>'; }
+  function kern(x){ return '<path d="M' + (x - 6) + ' 130h12M' + x + ' 124v12" style="stroke:var(--fg-1); stroke-width:2.5"/>'; }
+  for(i = 0; i < 420; i++){
+    r = -17*Math.log(q()*q()); w = 2*Math.PI*q();
+    if(r < 95) s += pkt(125 + r*Math.cos(w), 130 + r*Math.sin(w));
+  }
+  for(i = 0; i < 2600; i++){
+    x = 220*q() - 110; y = 220*q() - 110; r = Math.sqrt(x*x + y*y);
+    if(r < 108 && q() < y*y*Math.exp(-r/12)/78) s += pkt(355 + x, 130 + y);
+  }
+  return phq2Svg(480, 250, '<g style="fill:var(--mathe); opacity:.75">' + s + '</g>' + kern(125) + kern(355) + phq2Txt(24, 30, "A") + phq2Txt(256, 30, "B"));
+}
+/* Spektren: A dunkle Linien im Farbverlauf, B helle Linien auf Schwarz */
+function phq2Spektren(){
+  function X(l){ return (40 + (l - 390)*400/300).toFixed(1); }
+  var li = [[410, "#7a3cff"], [434, "#4a4cff"], [486, "#22d3ff"], [656, "#ff2a1a"]], s, st;
+  st = [[390, "#4b0092"], [440, "#2a2cff"], [488, "#00c8ff"], [525, "#00c840"], [575, "#ffee00"], [610, "#ff8a00"], [655, "#ff1a00"], [690, "#a00000"]];
+  s = '<defs><linearGradient id="phq2vl">' + st.map(function(p){ return '<stop offset="' + ((p[0] - 390)/300).toFixed(3) + '" stop-color="' + p[1] + '"/>'; }).join("") + '</linearGradient></defs>' +
+    '<rect x="40" y="20" width="400" height="60" fill="url(#phq2vl)"/><rect x="40" y="110" width="400" height="60" fill="#0b0b10"/>';
+  li.forEach(function(l){
+    s += '<path d="M' + X(l[0]) + ' 20v60" style="stroke:#0b0b10; stroke-width:3.5"/><path d="M' + X(l[0]) + ' 110v60" style="stroke:' + l[1] + '; stroke-width:3.5"/>';
+  });
+  return phq2Svg(480, 215, s + phq2Txt(22, 57, "A") + phq2Txt(22, 147, "B") + phq2Txt(40, 200, "390 nm", "start") + phq2Txt(440, 200, "690 nm", "end"));
+}
+/* Nachweis im Abstand r fuer den Grundzustand von Wasserstoff, Maximum bei 53 pm */
+function phq2Radial(){
+  var p = [], r;
+  for(r = 0; r <= 300; r += 5) p.push([r, 7.389*Math.pow(r/53, 2)*Math.exp(-2*r/53)]);
+  return kDia({xmax:300, ymax:1.15, gx:50, gy:2, xname:"r in pm", yname:"Wahrscheinlichkeit (relativ)", linien:[{p:p}]});
+}
+KATALOGE.push({ id:"phq2_atom",
+  titel:"Physik — Atommodell und Spektren", fach:"Physik", stufe:"Q2", inhalt:"Atommodell und Spektren",
+  unter:"Q2 gN, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner nötig", bezug:"Checkliste Q2",
+  kategorien:[
+  jK("Atommodelle im Vergleich", [
+    ["I", "Ordne zu", "Fachwissen", 1, "Modelle zuordnen", "**Ordnen** Sie Bohr, Rutherford, Thomson und das quantenmechanische Modell zu:<br>a) positive Kugel, darin Elektronen<br>b) winziger Kern, sonst fast leerer Raum<br>c) feste Bahnen mit bestimmten Energien<br>d) Orbitale statt Bahnen",
+      ["a) Thomson", "b) Rutherford", "c) Bohr", "d) quantenmechanisches Modell"]],
+    ["I–II", "Erläutere", "Erkenntnisgewinnung", 2, "Streuversuch", "Rutherford schoss positiv geladene α-Teilchen auf eine dünne Goldfolie. Fast alle flogen geradeaus hindurch, ganz wenige prallten zurück.<br><br>**Erläutern** Sie, was aus beiden Beobachtungen folgt.",
+      ["Fast alle hindurch: Das Atom ist **fast leer**.", "Wenige zurück: Es gibt einen winzigen, **positiven** Kern mit fast der gesamten Masse. Nur bei einem nahen Treffer ist die Abstoßung so stark."]],
+    ["II", "Berechne", "Fachwissen", 3, "Größenverhältnis", "Der Kern des Wasserstoffatoms hat etwa $1,7·10^{-15} [m]$ Durchmesser, das Atom etwa $1,1·10^{-10} [m]$.<br><br>**Berechnen** Sie den Durchmesser des Atoms in einem Modell, in dem der Kern ein Tischtennisball (4 cm) ist.",
+      ["Verhältnis: $~{1,1·10^{-10}|1,7·10^{-15}} ≈ 6,5·10^{4}$", "$0,04 [m]·6,5·10^{4} ≈ 2600 [m]$, also etwa **2,6 km**"]],
+    ["II", "Vergleiche", "Kommunikation", 4, "Bohr und Quantenmechanik", "**Vergleichen** Sie für das Wasserstoffatom das Bohr’sche mit dem quantenmechanischen Atommodell. Nennen Sie eine Gemeinsamkeit und zwei Unterschiede.",
+      ["Gemeinsam: Nur bestimmte Energien $E_{n}$ sind möglich, beide liefern dieselben Werte.", "Ort: Bohr nimmt Bahnen mit festem Radius an, die Quantenmechanik gibt nur Wahrscheinlichkeiten an.", "Form: Bei Bohr sind es flache Kreise, Orbitale sind räumlich, zum Beispiel kugelförmig."]],
+    ["III", "Begründe", "Erkenntnisgewinnung", 5, "Grenzen des Rutherford-Modells", "Nach der klassischen Physik strahlt ein kreisendes Elektron ständig Energie ab.<br><br>**Begründen** Sie, dass Rutherfords Modell mit kreisenden Elektronen deshalb zwei Beobachtungen an Atomen widerspricht.",
+      ["Das Elektron würde Energie verlieren und in Sekundenbruchteilen in den Kern stürzen. Atome sind aber **stabil**.", "Auf dem Weg nach innen würde sich die Frequenz stetig ändern, das Licht hätte ein kontinuierliches Spektrum. Leuchtende Gase zeigen aber **einzelne Linien**."]]
+  ]),
+  jK("Orbitale deuten", [
+    ["I", "Gib an", "Fachwissen", 1, "Begriff Orbital", "**Geben** Sie **an**, was ein Orbital über ein Elektron im Atom aussagt.",
+      ["Es zeigt, mit welcher **Wahrscheinlichkeit** man das Elektron an den Orten um den Kern nachweist.", "Gezeichnet wird oft der Bereich, in dem diese Wahrscheinlichkeit zusammen etwa 90 % beträgt."]],
+    ["I–II", "Ordne zu", "Kommunikation", 2, "1s und 2p", "Die Bilder zeigen Schnitte durch das 1s- und das 2p-Orbital von Wasserstoff. Jeder Punkt ist ein möglicher Nachweis, das Kreuz ist der Kern (nicht im selben Maßstab).<br><br>**Ordnen** Sie zu und begründen Sie.",
+      ["**A: 1s**, kugelförmig um den Kern, in alle Richtungen gleich.", "**B: 2p**, zwei Bereiche auf gegenüberliegenden Seiten des Kerns (Hantel).", "In der Ebene zwischen beiden Bereichen wird das Elektron nicht nachgewiesen."],
+      phq2Orbitale()],
+    ["II", "Korrigiere", "Kommunikation", 2, "Fehlvorstellung Bahn", "Mateo schreibt: „Im 2p-Orbital fliegt das Elektron in Form einer Acht um den Kern.“<br><br>**Erklären** Sie den Fehler und **korrigieren** Sie den Satz.",
+      ["Fehler: Die Form des Orbitals wird als Flugbahn gedeutet. Ein Elektron im Atom hat keine Bahn.", "Richtig: „Im 2p-Orbital weist man das Elektron mit großer Wahrscheinlichkeit in einem von zwei Bereichen auf gegenüberliegenden Seiten des Kerns nach.“"]],
+    ["II", "Deute", "Erkenntnisgewinnung", 4, "Abstand vom Kern", "Das Diagramm zeigt für Wasserstoff im Grundzustand, wie wahrscheinlich das Elektron im Abstand $r$ vom Kern nachgewiesen wird. Nach Bohr ist $r = 53 [pm]$.<br><br>**Deuten** Sie das Diagramm und vergleichen Sie mit Bohr.",
+      ["Das Maximum liegt bei etwa 50 pm. Dort ist der Nachweis am wahrscheinlichsten, das passt zu **Bohrs Radius**.", "Anders als bei Bohr sind auch **kleinere und größere** Abstände möglich.", "Weit außen, etwa ab 250 pm, ist ein Nachweis sehr selten. Eine scharfe Grenze hat das Atom nicht."],
+      phq2Radial()],
+    ["III", "Beurteile", "Bewertung", 5, "Zufall und Verteilung", "Bei vielen Wasserstoffatomen im gleichen Zustand wird der Ort des Elektrons gemessen, jedes Mal mit anderem Ergebnis.<br><br>Noor folgert: „Dann kann die Physik hier nichts vorhersagen.“ **Beurteilen** Sie die Aussage.",
+      ["Für die **einzelne Messung** stimmt es: Der Ort ist zufällig, obwohl alle Atome im gleichen Zustand sind.", "Für **viele Messungen** stimmt es nicht: Ihre Verteilung liegt fest und lässt sich berechnen. Das Orbital zeigt genau diese Verteilung.", "Auch die Energie des Zustands ist vorhersagbar. Die Aussage ist also insgesamt falsch."]]
+  ]),
+  jK("Energiestufen", [
+    ["I", "Gib an", "Fachwissen", 1, "Ionisierungsenergie", "Ein Wasserstoffatom hat im Grundzustand die Energie $E_{1} = -13,6 [eV]$.<br><br>**Geben** Sie die Ionisierungsenergie **an** und erklären Sie den Begriff.",
+      ["**13,6 eV**", "So viel Energie braucht man mindestens, um das Elektron ganz vom Atom zu lösen ($E = 0$)."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Energieniveaus berechnen", "Für Wasserstoff gilt $E_{n} = -13,6 [eV]·~{1|n^{2}}$.<br><br>**Berechnen** Sie $E_{5}$ und $E_{6}$ und **geben** Sie **an**, wie sich die Abstände der Niveaus für große $n$ entwickeln.",
+      ["$E_{5} = -13,6 [eV] : 25 ≈ -0,54 [eV]$", "$E_{6} = -13,6 [eV] : 36 ≈ -0,38 [eV]$", "Die Abstände werden immer kleiner, $E_{n}$ nähert sich 0."]],
+    ["II", "Bestimme", "Erkenntnisgewinnung", 3, "Übergänge im Niveauschema", "Atome eines Modellgases haben die drei gezeichneten Energieniveaus. Viele Atome sind im höchsten Zustand.<br><br>**Bestimmen** Sie alle Photonenenergien, die das Gas aussenden kann.",
+      ["$E_{3} → E_{2}$: $-2,0 [eV] - (-5,0 [eV]) = 3,0 [eV]$", "$E_{2} → E_{1}$: $-5,0 [eV] - (-9,0 [eV]) = 4,0 [eV]$", "$E_{3} → E_{1}$: $-2,0 [eV] - (-9,0 [eV]) = 7,0 [eV]$", "Es sind **drei** Photonenenergien, denn die Atome können auch direkt in den Grundzustand wechseln."],
+      phq2Svg(420, 250, phq2Achse(50, 235, 12) + phq2Niv(80, 270, [[225, '<tspan style="font-style:italic">E</tspan>₁ = −9,0 eV'], [125, '<tspan style="font-style:italic">E</tspan>₂ = −5,0 eV'], [50, '<tspan style="font-style:italic">E</tspan>₃ = −2,0 eV']]))],
+    ["II", "Begründe", "Fachwissen", 4, "Passende Photonen", "Wasserstoffatome im Grundzustand treffen auf Photonen mit a) 11,0 eV, b) 12,1 eV und c) 15,0 eV.<br>$E_{1} = -13,6 [eV]$, $E_{2} = -3,4 [eV]$, $E_{3} = -1,51 [eV]$<br><br>**Begründen** Sie jeweils, was geschehen kann.",
+      ["a) **Keine Absorption:** Nötig wären genau 10,2 eV ($E_{2}$) oder 12,1 eV ($E_{3}$).", "b) **Anregung** in den Zustand $n = 3$, die Energie passt genau.", "c) **Ionisation:** 15,0 eV sind mehr als 13,6 eV. Das Elektron löst sich und behält $1,4 [eV]$ als kinetische Energie."]],
+    ["III", "Beurteile", "Bewertung", 5, "Kaltes und heißes Gas", "„Kaltes Wasserstoffgas ist für sichtbares Licht (1,6 eV bis 3,3 eV) durchsichtig, sehr heißes kann es absorbieren.“<br>$E_{n}$ in eV: $-13,6$; $-3,4$; $-1,51$; $-0,85$<br><br>**Beurteilen** Sie die Aussage für einzelne Atome.",
+      ["Kalt: Alle Atome sind im Grundzustand. Die kleinste Anregung braucht $13,6 - 3,4 = 10,2$ eV. Sichtbares Licht reicht **nicht**.", "Sehr heiß: Einige Atome sind durch Stöße schon im Zustand $n = 2$.", "Von dort passen $3,4 - 1,51 = 1,89$ eV und $3,4 - 0,85 = 2,55$ eV. Beides ist **sichtbares** Licht.", "Die Aussage **stimmt**. Das heiße Gas absorbiert aber nur einzelne Wellenlängen."]]
+  ]),
+  jK("Emission und Absorption", [
+    ["I", "Beschreibe", "Fachwissen", 1, "Begriffe", "**Beschreiben** Sie, was bei der Emission und bei der Absorption eines Photons mit der Energie des Atoms geschieht.",
+      ["**Emission:** Das Atom gibt ein Photon ab und wechselt auf ein niedrigeres Energieniveau.", "**Absorption:** Das Atom nimmt ein Photon auf und wechselt auf ein höheres Energieniveau.", "Die Photonenenergie ist jeweils die Differenz der beiden Niveaus."]],
+    ["I–II", "Ordne zu", "Kommunikation", 2, "Spektren zuordnen", "Ein Spektrum stammt von heißem, leuchtendem Wasserstoff, das andere von weißem Licht, das durch heißen Wasserstoff gegangen ist.<br><br>**Ordnen** Sie zu und begründen Sie, warum die Linien an denselben Stellen liegen.",
+      ["**A:** weißes Licht durch das Gas (Absorptionsspektrum), **B:** leuchtendes Gas (Emissionsspektrum)", "Bei beiden Vorgängen wechseln die Atome zwischen denselben Niveaus. Also sind Energiedifferenzen und Wellenlängen gleich."],
+      phq2Spektren()],
+    ["II", "Berechne", "Fachwissen", 3, "Wellenlänge berechnen", "Ein Wasserstoffatom wechselt von $E_{4} = -0,85 [eV]$ zu $E_{2} = -3,40 [eV]$.<br>$h = 6,63·10^{-34} [Js]$, $c = 3,00·10^{8} [m/s]$, $1 [eV] = 1,60·10^{-19} [J]$<br><br>**Berechnen** Sie die Wellenlänge des Photons.",
+      ["$ΔE = 2,55 [eV] = 4,08·10^{-19} [J]$", "$λ = ~{h·c|ΔE} = ~{6,63·10^{-34}·3,00·10^{8}|4,08·10^{-19}} [m]$", "$λ ≈ 4,88·10^{-7} [m] = 488 [nm]$, blaugrünes Licht (genauer Wert: 486 nm)."]],
+    ["II–III", "Untersuche", "Erkenntnisgewinnung", 4, "Elemente nachweisen", "Linien einer Lampe in nm: 434, 447, 486, 502, 588, 656, 668 (Messunsicherheit 1 nm)<br>H: 434, 486, 656 | He: 447, 502, 588, 668<br>Hg: 436, 546, 579 | Na: 589<br><br>**Untersuchen** Sie, welche Elemente die Lampe enthält.",
+      ["**Wasserstoff** und **Helium:** Alle ihre Linien sind vorhanden, zusammen erklären sie das ganze Spektrum.", "**Quecksilber** nicht: Die Linien bei 546 nm und 579 nm fehlen.", "**Natrium** bleibt offen: 588 nm passt im Rahmen der Messunsicherheit, die Linie gehört aber schon zu Helium. Man müsste genauer messen."]],
+    ["III", "Begründe", "Erkenntnisgewinnung", 5, "Dunkle Linien", "Weißes Licht durchquert ein kühles Gas. Die angeregten Atome senden das absorbierte Licht kurz darauf wieder aus.<br><br>**Begründen** Sie, warum hinter dem Gas trotzdem dunkle Linien zu sehen sind und was man beim Blick von der Seite sieht.",
+      ["Absorbiert werden Photonen, die **geradeaus** zum Beobachter unterwegs waren.", "Ausgesendet wird in **alle Richtungen**. Nur ein kleiner Teil geht wieder zum Beobachter, dort ist es bei diesen Wellenlängen viel dunkler.", "Von der Seite sieht man nur das ausgesendete Licht: schwache **helle Linien** auf dunklem Grund."]]
+  ]),
+  jK("Potenzialtopf und PSE", [
+    ["I", "Gib an", "Kommunikation", 1, "Wellenfunktion lesen", "Der Graph zeigt die Wellenfunktion eines Elektrons in einem unendlich hohen Potenzialtopf mit 0,6 nm Breite.<br><br>**Geben** Sie die Quantenzahl $n$ und die Wellenlänge **an**.",
+      ["Drei halbe Wellen passen in den Topf: $n = 3$", "Eine ganze Welle ist $λ = 0,4 [nm]$ lang."],
+      eDia({xmin:0, xmax:0.8, ymin:-1.3, ymax:1.3, gx:0.1, gy:5, bis:0.6, vorn:1, xname:"x in nm", yname:"ψ", fn:[function(x){ return Math.sin(3*Math.PI*x/0.6); }]})],
+    ["I–II", "Berechne", "Fachwissen", 2, "Energie im Potenzialtopf", "Ein Elektron ist in einem unendlich hohen Potenzialtopf mit $L = 0,50 [nm]$. Es gilt $E_{n} = ~{h^{2}·n^{2}|8·m·L^{2}}$.<br>$h = 6,63·10^{-34} [Js]$, $m = 9,11·10^{-31} [kg]$<br><br>**Berechnen** Sie $E_{1}$ in eV ($1 [eV] = 1,60·10^{-19} [J]$).",
+      ["$E_{1} = ~{(6,63·10^{-34})^{2}|8·9,11·10^{-31}·(0,50·10^{-9})^{2}} [J]$", "$E_{1} ≈ 2,41·10^{-19} [J] ≈ 1,5 [eV]$"]],
+    ["II", "Begründe", "Fachwissen", 3, "Hauptgruppen", "**Geben** Sie die Elektronenkonfiguration von Lithium ($Z = 3$) und Natrium ($Z = 11$) **an** und **begründen** Sie, warum beide chemisch ähnlich reagieren.",
+      ["Li: 1s² 2s¹", "Na: 1s² 2s² 2p⁶ 3s¹", "Beide haben **ein Außenelektron** in einem s-Orbital. Es wird leicht abgegeben. Deshalb stehen beide in der 1. Hauptgruppe."]],
+    ["II–III", "Erkläre", "Fachwissen", 4, "Pauli-Prinzip", "In der ersten Periode des Periodensystems stehen 2 Elemente, in der zweiten 8.<br><br>**Erklären** Sie diese Zahlen mit Orbitalen und dem Pauli-Prinzip.",
+      ["Pauli-Prinzip: Keine zwei Elektronen stimmen in allen Quantenzahlen überein. In ein Orbital passen deshalb höchstens **zwei** Elektronen mit verschiedenem Spin.", "$n = 1$: nur das 1s-Orbital, also 2 Elektronen", "$n = 2$: ein 2s- und drei 2p-Orbitale, also $4·2 = 8$ Elektronen"]],
+    ["III", "Beurteile", "Bewertung", 5, "Grenzen des Topfmodells", "Die Bilder zeigen die untersten vier Energieniveaus im unendlich hohen Potenzialtopf und im Wasserstoffatom (nicht im selben Maßstab).<br><br>**Beurteilen** Sie, wie gut der Potenzialtopf als Modell für das Wasserstoffatom taugt.",
+      ["Er taugt **für die Grundidee:** Ein eingesperrtes Elektron hat nur bestimmte Energien, und es gibt einen Grundzustand.", "Er taugt **nicht für die Werte:** Im Topf wachsen die Abstände nach oben ($E_{n}$ wächst mit $n^{2}$), beim Wasserstoff werden sie kleiner.", "Außerdem kann das Elektron den unendlich hohen Topf nie verlassen. Ein Wasserstoffatom lässt sich ionisieren.", "Der Topf ist hier eindimensional, das Atom räumlich."],
+      phq2Svg(480, 270, phq2Achse(30, 235, 12) + phq2Niv(55, 195, [[225, ""], [186, ""], [121, ""], [30, ""]]) + phq2Achse(280, 235, 12) + phq2Niv(305, 445, [[225, ""], [82, ""], [55.5, ""], [46.3, ""]]) + phq2Txt(125, 260, "Potenzialtopf") + phq2Txt(375, 260, "Wasserstoffatom"))]
+  ])
+]});
+/* ENDE PAKET phq2_atom */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
