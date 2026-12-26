@@ -9890,6 +9890,152 @@ KATALOGE.push({ id:"ph10_versorgung",
 ]});
 /* ENDE PAKET ph10_versorgung */
 
+/* PAKET JEOPARDY ph10_klima */
+/* Rahmen, Pfeil, Text und Linie fuer eigene Zeichnungen */
+function ph10KlSvg(w, h, inhalt){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h +
+    '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' + inhalt + '</svg></div>';
+}
+function ph10KlLin(d, farbe, b, voll){ return '<path d="' + d + '" style="stroke:var(' + (farbe || "--fg-1") + '); stroke-width:' + (b || 3) + '; fill:' + (voll ? 'var(' + voll + ')' : 'none') + '; stroke-linejoin:round"/>'; }
+function ph10KlPf(x1, y1, x2, y2, farbe, b){
+  var w = Math.atan2(y2 - y1, x2 - x1), d = "M" + x1 + " " + y1 + "L" + x2 + " " + y2;
+  [2.6, -2.6].forEach(function(a){ d += "M" + x2 + " " + y2 + "l" + (13*Math.cos(w + a)).toFixed(1) + " " + (13*Math.sin(w + a)).toFixed(1); });
+  return ph10KlLin(d, farbe, b || 4);
+}
+function ph10KlTxt(x, y, t, anker){
+  return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anker || "middle") + '" style="fill:var(--fg-1); font-weight:600; paint-order:stroke; stroke:var(--surface-page); stroke-width:4px">' + t + '</text>';
+}
+/* Diagramm mit frei waehlbarem Achsenbeginn; p: Punkte, pk: auch als Punkte zeichnen */
+function ph10KlDia(o){
+  var L = 58, R = 456, T = 36, B = 232, g = "", t = "", s, v;
+  function X(x){ return +(L + (x - o.x[0])*(R - L)/(o.x[1] - o.x[0])).toFixed(1); }
+  function Y(y){ return +(B - (y - o.y[0])*(B - T)/(o.y[1] - o.y[0])).toFixed(1); }
+  for(v = o.x[0]; v <= o.x[1] + 1e-9; v += o.gx){
+    g += "M" + X(v) + " " + T + "V" + B;
+    t += '<text x="' + X(v) + '" y="' + (B + 23) + '" text-anchor="middle">' + v + '</text>';
+  }
+  for(v = o.y[0]; v <= o.y[1] + 1e-9; v += o.gy){
+    g += "M" + L + " " + Y(v) + "H" + R;
+    t += '<text x="' + (L - 8) + '" y="' + (Y(v) + 6) + '" text-anchor="end">' + String(v).replace(".", ",") + '</text>';
+  }
+  s = ph10KlLin(g, "--line-2", 1) + ph10KlLin("M" + L + " " + (T - 8) + "V" + B + "H" + (R + 8), "--fg-3", 2) + '<g style="fill:var(--fg-3)">' + t + '</g>' +
+    ph10KlLin("M" + o.p.map(function(q){ return X(q[0]) + " " + Y(q[1]); }).join("L"), "--mathe", o.pk ? 2 : 3.5);
+  if(o.pk) o.p.forEach(function(q){ s += '<circle cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="5" style="fill:var(--fg-1)"/>'; });
+  return ph10KlSvg(480, 285, s + ph10KlTxt(L - 40, 20, o.yn, "start") + ph10KlTxt(R + 8, 279, o.xn, "end"));
+}
+/* Saeulen mit Beschriftung: [[Name, Wert, Text], …] */
+function ph10KlSaeulen(max, w, yn){
+  var s = ph10KlLin("M30 230H460", "--fg-3", 2), b = 420/w.length;
+  w.forEach(function(q, i){
+    var x = 40 + i*b, h = Math.max(2, 175*q[1]/max);
+    s += ph10KlLin("M" + (x + 8) + " 230V" + (230 - h).toFixed(1) + "H" + (x + b - 12) + "V230Z", "--fg-1", 2, "--mathe-soft") +
+      ph10KlTxt(x + b/2 - 2, 255, q[0]) + (q[2] ? ph10KlTxt(x + b/2 - 2, 222 - h, q[2]) : "");
+  });
+  return ph10KlSvg(480, 268, s + ph10KlTxt(30, 20, yn, "start"));
+}
+/* Strahlungsbilanz: Sonne herein, reflektiert, Infrarot hinaus */
+function ph10KlBilanz(a, b, c){
+  return ph10KlSvg(480, 250, ph10KlLin("M20 205H460V235H20Z", "--fg-1", 2, "--mathe-soft") + ph10KlTxt(240, 227, "Erde mit Atmosphäre") +
+    ph10KlPf(60, 45, 130, 200, "--mathe", 6) + ph10KlPf(150, 200, 220, 45, "--mathe", 4) + ph10KlPf(370, 200, 370, 45, "--fg-1", 5) +
+    ph10KlTxt(75, 28, "Sonnenlicht") + ph10KlTxt(225, 28, "reflektiert") + ph10KlTxt(375, 28, "Infrarot ins All") +
+    ph10KlTxt(66, 140, a) + ph10KlTxt(232, 140, b) + ph10KlTxt(420, 140, c));
+}
+/* Treibhauseffekt mit nummerierten Vorgaengen */
+function ph10KlTreibhaus(){
+  function nr(x, y, n){ return '<circle cx="' + x + '" cy="' + y + '" r="14" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2"/>' + '<text x="' + x + '" y="' + (y + 6.5) + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:700">' + n + '</text>'; }
+  return ph10KlSvg(480, 280, ph10KlLin("M20 90H460V135H20Z", "--fg-3", 1.5, "--surface-page") + ph10KlLin("M20 235H460V268H20Z", "--fg-1", 2, "--mathe-soft") +
+    ph10KlTxt(240, 259, "Erdoberfläche") + ph10KlTxt(30, 119, "Treibhausgase", "start") +
+    ph10KlPf(155, 25, 195, 230, "--mathe", 6) + ph10KlPf(260, 232, 260, 118, "--fg-1", 6) + ph10KlPf(345, 118, 345, 230, "--fg-1", 4) + ph10KlPf(415, 105, 415, 25, "--fg-1", 4) +
+    nr(200, 60, 1) + nr(285, 185, 2) + nr(370, 185, 3) + nr(440, 60, 4) + ph10KlTxt(95, 30, "Sonne"));
+}
+/* schwimmendes Eis (A) und Eis auf einem Stein (B) */
+function ph10KlEis(){
+  function glas(x){ return ph10KlLin("M" + x + " 125V215H" + (x + 160) + "V125Z", "--fg-3", 1.5, "--mathe-soft") + ph10KlLin("M" + x + " 40V215H" + (x + 160) + "V40", "--fg-1", 3.5); }
+  return ph10KlSvg(480, 255, glas(50) + glas(270) +
+    ph10KlLin("M100 118H160V178H100Z", "--fg-1", 2.5, "--surface-page") + ph10KlTxt(130, 155, "Eis") +
+    ph10KlLin("M300 215L310 112H390L400 215Z", "--fg-1", 2.5, "--fg-3") + ph10KlTxt(350, 175, "Stein") +
+    ph10KlLin("M320 52H380V112H320Z", "--fg-1", 2.5, "--surface-page") + ph10KlTxt(350, 89, "Eis") + ph10KlTxt(130, 244, "Glas A") + ph10KlTxt(350, 244, "Glas B"));
+}
+/* Kreislauf aus vier Kaesten, je zwei Zeilen */
+function ph10KlKreis(k){
+  var o = [[20, 15], [270, 15], [270, 145], [20, 145]];
+  return ph10KlSvg(480, 225, k.map(function(z, i){
+    var x = o[i][0], y = o[i][1];
+    return '<rect x="' + x + '" y="' + y + '" width="190" height="64" rx="8" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2"/>' +
+      z.map(function(t, j){ return '<text x="' + (x + 95) + '" y="' + (z.length > 1 ? y + 27 + 23*j : y + 39) + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:600">' + t + '</text>'; }).join("");
+  }).join("") + ph10KlPf(215, 47, 262, 47) + ph10KlPf(365, 84, 365, 138) + ph10KlPf(265, 177, 218, 177) + ph10KlPf(115, 140, 115, 86));
+}
+KATALOGE.push({ id:"ph10_klima",
+  titel:"Physik — Klima", fach:"Physik", stufe:"10", inhalt:"Klima",
+  unter:"Klasse 10, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner sinnvoll", bezug:"Checkliste 10",
+  kategorien:[
+  jK("Wetter und Klima", [
+    ["I", "Entscheide", "Fachwissen", 1, "Begriffe unterscheiden", "**Entscheide** jeweils: Wetter oder Klima?<br>a) Am Samstag stürmt es auf Sylt.<br>b) In Norddeutschland ist der Juli im Mittel der wärmste Monat.<br>c) Gestern waren es in Lübeck 28 °C.<br>d) In der Sahara regnet es sehr selten.",
+      ["a) Wetter", "b) Klima", "c) Wetter", "d) Klima", "Wetter ist der Zustand der Luft zu einer bestimmten Zeit, Klima das Mittel über viele Jahre."]],
+    ["I–II", "Erkläre", "Fachwissen", 2, "Mittel über 30 Jahre", "Klimawerte sind meist Mittelwerte über 30 Jahre.<br><br>**Erkläre**, warum fünf Jahre zu kurz wären.",
+      ["Das Wetter schwankt von Jahr zu Jahr stark.", "Bei nur fünf Jahren verändert ein einziges sehr kaltes oder heißes Jahr den Mittelwert deutlich.", "Über 30 Jahre gleichen sich solche Schwankungen weitgehend aus. Dann wird ein langfristiger Trend sichtbar."]],
+    ["II", "Nimm Stellung", "Erkenntnisgewinnung", 3, "Messreihe deuten", "Das Diagramm zeigt für jedes vierte Jahr das Jahresmittel einer Wetterstation (vereinfacht). Mila sagt: „Seit 2020 wird es kälter, die Erwärmung ist vorbei.“<br><br>**Nimm** mit dem Diagramm **Stellung**.",
+      ["Mila hat richtig abgelesen: 2020 waren es 10,5 °C, 2024 nur 9,9 °C.", "Solche Rückgänge gab es schon früher, z. B. von 2000 bis 2004 und von 2008 bis 2012. Danach stieg die Temperatur weiter.", "Über die ganze Zeit zeigt der **Trend** nach oben, von rund 8,5 °C auf rund 10 °C.", "Vier Jahre sind zu kurz. Die Aussage ist nicht belegt."],
+      ph10KlDia({x:[1984, 2024], y:[8, 11], gx:8, gy:0.5, pk:1, xn:"Jahr", yn:"Jahresmittel in °C", p:[[1984, 8.4], [1988, 8.9], [1992, 9.0], [1996, 8.5], [2000, 9.6], [2004, 9.1], [2008, 9.7], [2012, 9.3], [2016, 9.8], [2020, 10.5], [2024, 9.9]]})],
+    ["II–III", "Erkläre", "Fachwissen", 4, "Land und Meer", "Von 1850–1900 bis 2011–2020 stieg die Temperatur im weltweiten Mittel um rund 1,1 °C, über Land um 1,6 °C, über dem Meer um 0,9 °C.<br><br>**Erkläre** den Unterschied zwischen Land und Meer. **Begründe**, warum das Mittel näher am Meereswert liegt.",
+      ["Wasser hat eine **große spezifische Wärmekapazität**: Es braucht viel Energie, um 1 kg um 1 °C zu erwärmen.", "Das Meer verteilt die Energie durch Strömungen auf eine dicke Schicht. An Land erwärmt sich nur eine dünne Bodenschicht.", "Über dem Meer verdunstet mehr Wasser, das kühlt die Oberfläche.", "**Mittelwert:** Rund 70 % der Erdoberfläche sind Meer. Der Meereswert zählt deshalb mehr."]],
+    ["III", "Beurteile", "Bewertung", 5, "Vorhersage und Projektion", "„Niemand kennt das Wetter in vier Wochen. Also sind Berechnungen zum Klima im Jahr 2080 wertlos.“<br><br>**Beurteile** die Aussage. Du kannst mit vielen Würfen eines Würfels vergleichen.",
+      ["**Richtig:** Das Wetter an einem bestimmten Tag ist so weit voraus nicht vorhersagbar.", "**Falsch:** Beim Klima geht es um **Mittelwerte und Häufigkeiten**.", "Vergleich: Niemand kennt den nächsten Wurf. Trotzdem ist der Mittelwert von 1000 Würfen gut vorhersagbar, und ein veränderter Würfel verschiebt ihn.", "**Grenze:** Klimarechnungen hängen davon ab, wie viel Treibhausgas der Mensch ausstößt. Man rechnet deshalb mehrere Szenarien und gibt Bereiche an.", "**Urteil:** Unsicher heißt nicht wertlos."]]
+  ]),
+  jK("Erde im Gleichgewicht", [
+    ["I", "Nenne", "Fachwissen", 1, "Zwei Arten Strahlung", "**Nenne** die Strahlung, die<br>a) die Sonne am stärksten aussendet,<br>b) der Erdboden selbst abgibt.<br>**Gib an**, welche von beiden du sehen kannst.",
+      ["a) **sichtbares Licht** (dazu viel nahes Infrarot und etwas UV)", "b) **Infrarotstrahlung** (Wärmestrahlung)", "Sehen kann man nur das sichtbare Licht."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Strahlungsbilanz", "Die Skizze zeigt die mittlere Strahlungsleistung je m² (gerundet).<br><br>**Berechne**, wie viel absorbiert wird und wie viel Prozent reflektiert werden. **Gib an**, wie viel Infrarotstrahlung im Gleichgewicht ins All geht.",
+      ["absorbiert: $340 [W] - 100 [W] = 240 [W]$ je m²", "reflektiert: $~{100|340} ≈ 0,29$, also rund **30 %**", "Im Gleichgewicht wird so viel abgegeben wie aufgenommen: **240 W** je m²"], ph10KlBilanz("340 W", "100 W", "?")],
+    ["II", "Beschreibe", "Fachwissen", 3, "Treibhauseffekt", "**Beschreibe** mit der Skizze den Treibhauseffekt. Gehe auf die Vorgänge 1 bis 4 ein.",
+      ["1: **Sonnenlicht** gelangt durch die Atmosphäre zum Boden und wird dort zum großen Teil absorbiert.", "2: Der erwärmte Boden sendet **Infrarotstrahlung** aus. Treibhausgase absorbieren einen großen Teil davon.", "3: Sie strahlen selbst Infrarot ab, auch **zurück zum Boden**. Er wird dadurch wärmer.", "4: Ein Teil der Infrarotstrahlung gelangt **ins All**."], ph10KlTreibhaus()],
+    ["II–III", "Korrigiere", "Kommunikation", 3, "Ozonloch", "Arjun erklärt: „Durch das Ozonloch kommt mehr Sonnenlicht herein. Die Wärme kann dann wegen der Treibhausgase nicht mehr hinaus. So entsteht der Klimawandel.“<br><br>**Korrigiere** die Erklärung.",
+      ["**Ozonloch:** Durch die dünnere Ozonschicht kommt mehr **UV-Strahlung** an. Das ist ein anderes Problem und nicht die Ursache der Erwärmung.", "**„Nicht mehr hinaus“:** Es geht weiter Infrarotstrahlung ins All, zunächst nur weniger, als Energie ankommt.", "**Richtig:** Zusätzliche Treibhausgase absorbieren mehr Infrarot und strahlen mehr zum Boden zurück. Die Erde erwärmt sich, bis wieder ein Gleichgewicht erreicht ist."]],
+    ["III", "Erkläre", "Fachwissen", 5, "Neues Gleichgewicht", "Angenommen, der CO₂-Gehalt der Luft verdoppelt sich schnell und bleibt dann gleich.<br><br>**Erkläre**, wie sich die Temperatur der Erde danach entwickelt. **Begründe**, warum sie nicht sofort, aber auch nicht endlos steigt.",
+      ["Zuerst geht **weniger Infrarot ins All**, als Sonnenenergie absorbiert wird. Die Erde nimmt Energie auf und erwärmt sich.", "**Nicht sofort:** Vor allem die Meere brauchen sehr viel Energie, um wärmer zu werden. Das dauert Jahrzehnte bis Jahrhunderte.", "**Nicht endlos:** Je wärmer die Erde ist, desto mehr Infrarot strahlt sie ab.", "Sind Aufnahme und Abgabe wieder gleich groß, bleibt die Temperatur konstant, aber auf einem **höheren Wert**."]]
+  ]),
+  jK("Treibhausgase", [
+    ["I", "Nenne", "Fachwissen", 1, "Gase und Quellen", "**Nenne** drei Treibhausgase und zu zweien je eine Quelle, für die der Mensch verantwortlich ist.",
+      ["**Kohlenstoffdioxid:** Verbrennen von Kohle, Erdöl, Erdgas; Rodung; Zement", "**Methan:** Rinderhaltung, Reisanbau, Mülldeponien, undichte Gasleitungen", "**Lachgas:** gedüngte Felder", "Auch möglich: Wasserdampf"]],
+    ["I–II", "Berechne", "Fachwissen", 2, "CO₂ im Raum", "Die Luft enthielt 2023 im Mittel rund 420 ppm CO₂. Ein leerer Klassenraum hat 200 m³ Luft.<br><br>**Berechne** das Volumen des CO₂ darin in Litern.<br>1 ppm ist ein Millionstel, 1 m³ = 1000 l",
+      ["$420 [ppm] = ~{420|1 000 000} = 0,00042$", "$200 [m³]·0,00042 = 0,084 [m³]$", "Das sind **84 l**, von insgesamt 200 000 l Luft."]],
+    ["II", "Bestimme", "Erkenntnisgewinnung", 3, "CO₂-Kurve", "Das Diagramm zeigt den CO₂-Gehalt der Luft auf Hawaii (gerundet).<br><br>**Bestimme**, um wie viel ppm er von 1960 bis 1980 und von 2000 bis 2020 im Mittel pro Jahr gestiegen ist. **Deute** den Unterschied.",
+      ["1960 bis 1980: von rund 317 auf 339 ppm, also $22 : 20 ≈ 1,1$ ppm pro Jahr", "2000 bis 2020: von rund 370 auf 414 ppm, also $44 : 20 = 2,2$ ppm pro Jahr", "Der Anstieg ist etwa **doppelt so schnell**. Es wird mehr CO₂ ausgestoßen als früher.", "Ablesewerte dürfen um wenige ppm abweichen."],
+      ph10KlDia({x:[1960, 2020], y:[300, 420], gx:10, gy:20, xn:"Jahr", yn:"CO₂ in ppm", p:[[1960, 317], [1965, 320], [1970, 326], [1975, 331], [1980, 339], [1985, 346], [1990, 354], [1995, 361], [2000, 370], [2005, 380], [2010, 390], [2015, 401], [2020, 414]]})],
+    ["II–III", "Beurteile", "Bewertung", 4, "Undichte Leitung", "Erdgas ist fast reines Methan. 1000 kg werden verbrannt, dabei entstehen 2750 kg CO₂. Auf dem Weg entweichen weitere 20 kg. 1 kg Methan wirkt in 100 Jahren etwa wie 28 kg CO₂.<br><br>**Beurteile** mit einer Rechnung, wie wichtig dichte Leitungen sind.",
+      ["Leck: $20·28 [kg] = 560 [kg]$ CO₂-Äquivalente", "Vergleich: $~{560|2750} ≈ 0,20$", "Nur 2 % Verlust erhöhen die Klimawirkung um rund **20 %**. Dichte Leitungen sind also sehr wirksam.", "Bei rund 100 kg Verlust (10 %) wäre das Leck so schädlich wie das Verbrennen selbst."]],
+    ["III", "Beurteile", "Bewertung", 5, "Wasserdampf", "„Wasserdampf trägt am meisten zum Treibhauseffekt bei. Also ist das CO₂ aus Kraftwerken unwichtig.“<br><br>**Beurteile** die Aussage. Bedenke, wovon die Menge an Wasserdampf in der Luft abhängt.",
+      ["**Richtig:** Wasserdampf hat den größten Anteil am natürlichen Treibhauseffekt.", "Seine Menge hängt aber von der **Temperatur** ab. Zu viel Wasserdampf kondensiert und regnet nach Tagen ab.", "CO₂ regnet nicht ab. Ein Teil bleibt Jahrhunderte und länger in der Luft und **erwärmt** sie.", "Wärmere Luft kann mehr Wasserdampf enthalten. Das **verstärkt** die Erwärmung durch CO₂.", "**Urteil:** Der erste Satz stimmt, die Folgerung ist falsch."]]
+  ]),
+  jK("Belege und Folgen", [
+    ["I", "Nenne", "Fachwissen", 1, "Beobachtungen", "**Nenne** drei Beobachtungen oder Messungen, die zeigen, dass sich die Erde erwärmt.",
+      ["höhere Mitteltemperatur der Luft", "wärmere Meere, steigender Meeresspiegel", "schrumpfende Gletscher, weniger Meereis im Sommer", "Auch möglich: Pflanzen blühen früher, Hitzewellen sind häufiger"]],
+    ["I–II", "Berechne", "Erkenntnisgewinnung", 2, "Meeresspiegel", "Von 1901 bis 2018 stieg der Meeresspiegel weltweit um rund 20 cm. Von 2006 bis 2018 waren es im Mittel 3,7 mm pro Jahr.<br><br>**Berechne** den mittleren Anstieg pro Jahr für den ganzen Zeitraum und **vergleiche**.",
+      ["Zeitraum: $2018 - 1901 = 117$ Jahre", "$200 [mm] : 117 ≈ 1,7 [mm]$ pro Jahr", "3,7 mm sind gut **doppelt so viel**. Der Anstieg ist schneller geworden."]],
+    ["II", "Erkläre", "Erkenntnisgewinnung", 3, "Modellversuch mit Eis", "In beiden Gläsern steht das Wasser zu Beginn gleich hoch. Das Eis schmilzt vollständig.<br><br>**Erkläre**, was mit dem Wasserstand in A und B passiert. **Übertrage** das Ergebnis auf Meereis und Grönlandeis.",
+      ["**A:** Der Wasserstand bleibt gleich. Das schwimmende Eis verdrängt schon vorher so viel Wasser, wie beim Schmelzen entsteht.", "**B:** Der Wasserstand steigt, denn das Schmelzwasser kommt neu hinzu.", "**Übertragung:** Schmelzendes Meereis (A) ändert den Meeresspiegel kaum, schmelzendes Landeis wie auf Grönland (B) lässt ihn steigen."], ph10KlEis()],
+    ["II–III", "Begründe", "Fachwissen", 4, "Eis und Meer", "Auf 1 m² in der Arktis treffen 300 W Sonnenlicht. Schneebedecktes Eis reflektiert rund 80 %, offenes Meer rund 10 %.<br><br>**Berechne** jeweils die absorbierte Leistung. **Begründe** damit, warum das Schmelzen die Erwärmung verstärkt.",
+      ["Eis: 20 % von 300 W sind **60 W**.", "Meer: 90 % von 300 W sind **270 W**, also 4,5-mal so viel.", "Schmilzt Eis, nimmt die Fläche mehr Energie auf und wird wärmer. Dadurch schmilzt noch mehr Eis.", "Die Folge verstärkt ihre eigene Ursache: eine **verstärkende Rückkopplung**."]],
+    ["III", "Prüfe", "Erkenntnisgewinnung", 5, "Ist es die Sonne?", "Hypothese: „Die Erwärmung seit 1980 kommt von einer stärkeren Sonne.“<br><br>**Prüfe** sie mit diesen Messungen:<br>1. Die Strahlungsleistung der Sonne ist seit 1980 im Mittel nicht gestiegen.<br>2. Die untere Atmosphäre wird wärmer, die obere Stratosphäre kälter.",
+      ["**Messung 1** widerspricht direkt: Ohne stärkere Sonne kann sie nicht die Ursache sein.", "**Messung 2:** Bei einer stärkeren Sonne müssten sich **beide** Schichten erwärmen.", "Zusätzliches CO₂ erklärt beides: Es hält unten mehr Infrarotstrahlung zurück und strahlt in der Stratosphäre mehr Energie ins All ab.", "**Ergebnis:** Die Hypothese passt nicht zu den Messungen, die Erklärung mit Treibhausgasen schon."]]
+  ]),
+  jK("Klimaschutz", [
+    ["I", "Gib an", "Fachwissen", 1, "Pariser Abkommen", "2015 einigten sich fast alle Staaten auf das Pariser Klimaabkommen.<br><br>**Gib an**, auf welche Werte die Erwärmung begrenzt werden soll und womit man dabei vergleicht.",
+      ["deutlich unter **2 °C**, möglichst **1,5 °C**", "verglichen mit der Zeit **vor der Industrialisierung**"]],
+    ["I–II", "Ordne zu", "Fachwissen", 2, "Schutz oder Anpassung", "**Ordne** die Maßnahmen **zu**: Klimaschutz oder Anpassung an den Klimawandel?<br>a) Deiche an der Nordsee erhöhen<br>b) Kohlekraftwerke durch Windräder ersetzen<br>c) Häuser mit Wärmepumpen statt mit Gas heizen<br>d) Trinkbrunnen in der Stadt aufstellen",
+      ["a) Anpassung", "b) Klimaschutz", "c) Klimaschutz: Es wird weniger Gas verbrannt.", "d) Anpassung", "**Klimaschutz** verringert Treibhausgase in der Luft, **Anpassung** mildert die Folgen."]],
+    ["II", "Vergleiche", "Bewertung", 3, "CO₂ je Kilowattstunde", "Das Diagramm zeigt Treibhausgase je kWh Strom, mit Bau und Brennstoff (mittlere Werte, Weltklimarat 2014).<br><br>**Vergleiche** Kohle und Wind für 3000 kWh. **Erkläre**, warum der Wert bei Wind und Kernkraft nicht null ist.",
+      ["Kohle: $3000·820 [g] = 2 460 000 [g] ≈ 2,5 [t]$", "Wind: $3000·11 [g] = 33 000 [g] = 33 [kg]$", "Kohle verursacht rund **75-mal** so viel.", "Im Betrieb entsteht dort kaum CO₂. **Bau** und Transport verursachen aber Emissionen, z. B. durch Stahl und Beton, bei Kernkraft auch der Uranabbau."],
+      ph10KlSaeulen(820, [["Kohle", 820, "820"], ["Erdgas", 490, "490"], ["Solar", 45, "45"], ["Kern", 12, "12"], ["Wind", 11, "11"]], "CO₂-Äquivalente in g je kWh")],
+    ["II–III", "Vergleiche", "Bewertung", 4, "Bahn oder Auto", "Ein durchschnittliches Auto verursacht rund 230 g CO₂-Äquivalente je km, die Bahn im Fernverkehr 26 g je Person und km (Umweltbundesamt, 2024).<br><br>**Vergleiche** beide auf 600 km für eine Person und für vier Personen.",
+      ["Auto: $600·230 [g] = 138 [kg]$, egal wie viele mitfahren", "Bahn, eine Person: $600·26 [g] ≈ 16 [kg]$", "Bahn, vier Personen: $4·600·26 [g] ≈ 62 [kg]$", "Allein verursacht das Auto fast 9-mal so viel, zu viert noch gut doppelt so viel wie die Bahn.", "Volle Autos sind also deutlich besser als leere, die Bahn bleibt vorn."]],
+    ["III", "Erörtere", "Bewertung", 5, "Zwei Prozent", "„Deutschland verursacht weniger als 2 % der weltweiten Treibhausgase. Klimaschutz bei uns ändert also nichts.“<br><br>**Erörtere** die Aussage mit je zwei Argumenten dafür und dagegen. Trenne Fakten und Wertungen.",
+      ["**Dafür:** Die direkte Wirkung auf die Welttemperatur ist klein. Wandert Industrie in Länder mit schwächeren Regeln ab, sinkt der weltweite Ausstoß kaum.", "**Dagegen:** Viele Länder mit kleinem Anteil ergeben zusammen einen großen. Pro Kopf liegt Deutschland über dem Weltdurchschnitt. Neue Technik kann auch anderswo genutzt werden.", "**Fakten:** Anteile, Ausstoß pro Kopf, Wirkung einer Maßnahme", "**Wertung:** wie viel Verantwortung ein Land trägt und welche Kosten angemessen sind", "Verschiedene Urteile sind möglich. Es zählt die nachvollziehbare Begründung."]]
+  ])
+]});
+/* ENDE PAKET ph10_klima */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -22248,6 +22394,51 @@ Q_SAETZE.push({ fach:"Physik", stufe:"10", titel:"Kernenergie und Energieversorg
   ])
 });
 /* ENDE PAKET ph10_versorgung */
+
+/* PAKET QUIZ ph10_klima */
+Q_SAETZE.push({ fach:"Physik", stufe:"10", titel:"Klima",
+  unter:"Klasse 10, Training: Wetter und Klima, Treibhauseffekt, Treibhausgase, Belege, Folgen, Klimaschutz. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Wetter und Klima", "Strahlung und Treibhauseffekt", "Treibhausgase", "Belege", "Folgen und Rückkopplung", "Klimaschutz"],
+  fragen:jQ([
+    [0, "Welche Aussage über Schleswig-Holstein beschreibt das Klima?", ["Der Januar hat im Mittel rund 2 °C.", "Morgen regnet es fast überall.", "Der letzte Sonntag war sehr windig.", "Gerade sind es rund 2 °C mit Nebel."], "Klima beschreibt Mittelwerte über viele Jahre."],
+    [0, "Über welchen Zeitraum mittelt man üblicherweise, um das Klima eines Ortes zu beschreiben?", ["30 Jahre", "1 Jahr", "5 Jahre", "1000 Jahre"], "Kurze Zeiträume schwanken zu stark, sehr lange zeigen Änderungen zu spät."],
+    [0, "„Der letzte Winter war eisig, also erwärmt sich die Erde nicht.“ Was ist der Denkfehler?", ["Ein einzelner Winter ist Wetter.", "Winter zählen beim Klima nicht mit.", "Kälte kann man nicht genau messen.", "Eisige Winter gibt es gar nicht mehr."], "Kalte Winter kommen weiterhin vor. Entscheidend ist das Mittel über viele Jahre und Orte."],
+    [0, "Warum sind die Winter an der Nordsee milder als weit im Binnenland?", ["Das Meer gibt gespeicherte Wärme ab.", "Das Meer reflektiert mehr Sonnenlicht.", "Salz in der Luft erzeugt Wärme.", "Am Meer ist die Luft viel dünner."], "Wasser speichert im Sommer viel Energie und kühlt im Winter langsam ab."],
+    [1, "Welche Strahlung absorbieren Treibhausgase vor allem?", ["Infrarotstrahlung", "sichtbares Licht", "Röntgenstrahlung", "Radiowellen"], "Sichtbares Licht der Sonne lassen sie fast ungehindert durch."],
+    [1, "Wie hoch wäre die mittlere Temperatur am Erdboden ohne natürlichen Treibhauseffekt etwa?", ["−18 °C", "0 °C", "+5 °C", "−80 °C"], "Mit Treibhauseffekt sind es rund 15 °C. Der Unterschied beträgt also rund 33 °C."],
+    [1, "Die Erde ist im Strahlungsgleichgewicht (Werte je m²). Wie viel Infrarot geht ins All?", ["240 W", "340 W", "100 W", "440 W"], "$340 - 100 = 240$: Abgegeben wird so viel, wie absorbiert wird.", ph10KlBilanz("340 W", "100 W", "?")],
+    [1, "Angenommen, die Erde wäre stärker mit hellen Wolken und Eis bedeckt und würde mehr Licht reflektieren. Was folgt allein daraus?", ["Sie würde kälter.", "Sie würde wärmer.", "Sie bliebe gleich warm.", "Sie würde mehr absorbieren."], "Sie absorbiert dann weniger Sonnenlicht."],
+    [1, "Warum kühlt es in klaren Nächten stärker ab als in bewölkten?", ["Wolken strahlen Infrarot zum Boden.", "Wolken reflektieren nachts Sonnenlicht.", "Wolken halten kalte Luft oben fest.", "Wolken leiten Wärme aus dem All her."], "Ohne Wolken gelangt mehr Infrarotstrahlung direkt ins All."],
+    [1, "Es kommen Treibhausgase hinzu. Was passiert zuerst mit der Energiebilanz der Erde?", ["Es geht weniger Energie ins All.", "Es kommt mehr Energie von der Sonne.", "Es geht gar keine Energie mehr ins All.", "Es wird mehr Sonnenlicht reflektiert."], "Dadurch erwärmt sich die Erde, bis sie wieder so viel abstrahlt, wie sie aufnimmt."],
+    [2, "Die Luft enthielt 2023 rund 420 ppm CO₂. Wie viel Prozent sind das?", ["0,042 %", "0,42 %", "4,2 %", "42 %"], "1 % sind 10 000 ppm."],
+    [2, "Welches Gas ist kein Treibhausgas?", ["Sauerstoff", "Methan", "Lachgas", "Wasserdampf"], "Sauerstoff und Stickstoff lassen Infrarotstrahlung fast ungehindert durch."],
+    [2, "Bei welchem Vorgang entsteht besonders viel Methan?", ["Verdauung bei Rindern", "Verbrennen von Benzin", "Wachsen eines Waldes", "Schmelzen von Stahl"], "Mikroorganismen im Pansen bilden Methan, wenn sie Futter ohne Sauerstoff abbauen."],
+    [2, "1 kg Methan wirkt in 100 Jahren etwa wie 28 kg CO₂. Wie viel CO₂ entsprechen 5 kg Methan?", ["140 kg", "33 kg", "100 kg", "5,6 kg"], "$5·28 [kg] = 140 [kg]$"],
+    [2, "Der CO₂-Gehalt auf der Nordhalbkugel schwankt im Jahreslauf (vereinfacht). Warum sinkt er jeden Sommer?", ["Pflanzen nehmen CO₂ auf.", "Warme Luft enthält kein CO₂.", "Regen wäscht das CO₂ weg.", "Kraftwerke stehen im Sommer still."], "Wachsende Pflanzen binden CO₂ durch Fotosynthese. Im Winter wird mehr frei. Der langfristige Anstieg kommt vom Menschen.",
+      ph10KlDia({x:[2018, 2022], y:[404, 424], gx:1, gy:4, xn:"Jahr", yn:"CO₂ in ppm", p:(function(){ var p = [], i, t, d; for(i = 0; i <= 96; i++){ t = i/24; d = (t + 0.63) % 1; p.push([2018 + t, 408 + 2.5*t + 3*(d < 0.38 ? Math.cos(Math.PI*d/0.38) : -Math.cos(Math.PI*(d - 0.38)/0.62))]); } return p; })()})],
+    [2, "Warum erhöht das Verbrennen von Kohle den CO₂-Gehalt der Luft auf Dauer?", ["Ihr Kohlenstoff war lange gebunden.", "Ihr CO₂ ist schwerer als anderes.", "Sie verbrennt heißer als Holz.", "Sie nimmt der Luft Stickstoff weg."], "Er war Millionen Jahre unter der Erde und kommt jetzt neu in den Kreislauf."],
+    [3, "Woran erkennt man in Eisbohrkernen, wie viel CO₂ die Luft vor langer Zeit enthielt?", ["an eingeschlossenen Luftbläschen", "an der Farbe des Schmelzwassers", "an der Dicke des ganzen Eises", "an der Temperatur im Bohrloch"], "Die ältesten Kerne reichen rund 800 000 Jahre und weiter zurück."],
+    [3, "Um wie viel war es 2011 bis 2020 im weltweiten Mittel wärmer als 1850 bis 1900?", ["um rund 1,1 °C", "um rund 0,1 °C", "um rund 4 °C", "um rund 11 °C"], "Über Land waren es rund 1,6 °C, über dem Meer rund 0,9 °C."],
+    [3, "Welche Beobachtung spricht gegen eine stärkere Sonne als Ursache der Erwärmung?", ["Die obere Stratosphäre kühlt ab.", "Die Meere erwärmen sich.", "Die Gletscher schrumpfen.", "Die Winter werden milder."], "Eine stärkere Sonne würde auch die obere Stratosphäre erwärmen. Zusätzliches CO₂ kühlt sie."],
+    [3, "CO₂-Gehalt und Temperatur steigen beide. Warum ist das allein noch kein Beweis?", ["Gemeinsam heißt nicht ursächlich.", "Zwei Größen steigen nie zugleich.", "Temperaturen sind nicht messbar.", "CO₂ hat nichts mit Wärme zu tun."], "Erst weitere Belege zeigen die Ursache, z. B. dass CO₂ im Labor Infrarot absorbiert und weniger davon ins All gelangt."],
+    [3, "Das radioaktive Kohlenstoff-14 zerfällt mit rund 5700 Jahren Halbwertszeit. Was gilt für CO₂ aus Kohle?", ["Es enthält fast kein Kohlenstoff-14.", "Es enthält sehr viel Kohlenstoff-14.", "Es enthält nur Kohlenstoff-14.", "Es enthält überhaupt keinen Kohlenstoff."], "Kohle ist viele Millionen Jahre alt. So erkennt man in der Luft CO₂ aus fossilen Brennstoffen."],
+    [4, "Schwimmendes Meereis schmilzt. Was passiert dadurch mit dem Meeresspiegel?", ["Er bleibt fast gleich.", "Er steigt stark an.", "Er sinkt deutlich.", "Er steigt erst und sinkt dann."], "Das Eis verdrängt schon beim Schwimmen so viel Wasser, wie es beim Schmelzen ergibt."],
+    [4, "Der Meeresspiegel steigt 25 Jahre lang um 4 mm pro Jahr. Wie viel ist das insgesamt?", ["10 cm", "1 cm", "29 cm", "100 cm"], "$25·4 [mm] = 100 [mm] = 10 [cm]$"],
+    [4, "Was gehört in das Feld mit dem Fragezeichen?", ["Meer absorbiert mehr Licht", "Meer reflektiert mehr Licht", "Meer absorbiert weniger Licht", "Meer strahlt kein Infrarot ab"], "Dunkles Wasser absorbiert mehr als helles Eis. Die Rückkopplung verstärkt die Erwärmung.",
+      ph10KlKreis([["Es wird wärmer"], ["Eis schmilzt,", "Meer wird frei"], ["?"], ["Das Meer", "erwärmt sich"]])],
+    [4, "Welche Rückkopplung schwächt die Erwärmung ab?", ["Eine wärmere Erde strahlt mehr ab.", "Wärmere Luft enthält mehr Dampf.", "Auftauende Böden geben Methan ab.", "Weniger Schnee reflektiert weniger."], "Mehr Abstrahlung kühlt. Die drei anderen verstärken die Erwärmung."],
+    [4, "Was ist typisch für ein Kippelement im Klimasystem?", ["Ab einer Schwelle ändert es sich stark.", "Es schwankt mit den Jahreszeiten.", "Es kühlt die Erde nach jedem Sommer.", "Es ändert sich nur durch Vulkane."], "Beispiel: das Grönlandeis. Die Änderung lässt sich oft kaum rückgängig machen."],
+    [4, "Der Meeresspiegel steigt auch ohne Schmelzwasser. Warum?", ["Wärmeres Wasser dehnt sich aus.", "Wärmeres Wasser wird schwerer.", "Wärmere Luft drückt das Wasser hoch.", "Wärmeres Wasser löst mehr Salz."], "Wärmeausdehnung ist eine der beiden Hauptursachen, schmelzendes Landeis die andere."],
+    [5, "Was bedeutet „klimaneutral“?", ["Ausstoß und Bindung gleichen sich aus.", "Es wird keine Energie mehr genutzt.", "Die Temperatur sinkt auf alte Werte.", "Es gibt kein CO₂ mehr in der Luft."], "Es gelangen nicht mehr Treibhausgase in die Luft, als wieder gebunden werden."],
+    [5, "Die Balken gehören zu Strom aus Wind, Steinkohle, Erdgas und Solaranlagen. Welcher gehört zu Erdgas?", ["Balken A", "Balken B", "Balken C", "Balken D"], "B ist Steinkohle (820 g), D Erdgas (490 g), A Solar (45 g), C Wind (11 g). Mittlere Werte mit Bau, Weltklimarat 2014.",
+      ph10KlSaeulen(820, [["A", 45], ["B", 820], ["C", 11], ["D", 490]], "Treibhausgase je kWh Strom"), {fest:1, r:3}],
+    [5, "Eine Wärmepumpe nimmt 2 kWh elektrische Energie auf und liefert 7 kWh Wärme. Wie viel stammt aus der Umgebung?", ["5 kWh", "3,5 kWh", "9 kWh", "14 kWh"], "Die Energie bleibt erhalten: $7 - 2 = 5$"],
+    [5, "Welche Maßnahme ist eine Anpassung an den Klimawandel?", ["Bäume, die Hitze gut vertragen, pflanzen", "Heizungen auf Wärmepumpen umstellen", "Weniger heizen und Strom sparen", "Güter mit der Bahn statt mit Lkw fahren"], "Anpassung mildert die Folgen. Die anderen drei verringern vor allem den Ausstoß."],
+    [5, "Ein E-Auto lädt 16 kWh für 100 km. Beim Strommix fallen 350 g CO₂ je kWh an (Deutschland 2025, gerundet). Wie viel CO₂ ist das?", ["5,6 kg", "0,56 kg", "56 kg", "22 kg"], "$16·350 [g] = 5600 [g]$. Mit mehr erneuerbarem Strom sinkt der Wert. Die Herstellung ist nicht enthalten."],
+    [5, "2015 beschlossen fast alle Staaten ein Ziel für die Erwärmung. Wie lautet es?", ["deutlich unter 2 °C bleiben", "genau bei 0 °C bleiben", "höchstens 5 °C erreichen", "jedes Jahr 1 °C abkühlen"], "Pariser Abkommen: möglichst nur 1,5 °C, verglichen mit der Zeit vor der Industrialisierung."]
+  ])
+});
+/* ENDE PAKET ph10_klima */
 
 /* == ENDE QUIZ-PAKETE == */
 
