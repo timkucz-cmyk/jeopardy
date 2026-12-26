@@ -9177,6 +9177,146 @@ KATALOGE.push({ id:"phq1_wellen",
 ]});
 /* ENDE PAKET phq1_wellen */
 
+/* PAKET JEOPARDY phq2_roentgen */
+/* Rahmen, Text, Punkt fuer eigene Zeichnungen */
+function phq2RoSvg(w, h, inhalt){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h +
+    '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' + inhalt + '</svg></div>';
+}
+function phq2RoTxt(x, y, t, anker, farbe){
+  return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anker || "middle") + '" style="fill:var(' + (farbe || "--fg-1") + '); font-weight:600; paint-order:stroke; stroke:var(--surface-page); stroke-width:4px">' + t + '</text>';
+}
+function phq2RoPkt(x, y){ return '<circle cx="' + x + '" cy="' + y + '" r="6" style="fill:var(--fg-1)"/>'; }
+/* Diagramm: fn [[Funktion, farbig?, gestrichelt?]], t [[x, y, Text, farbig?]] */
+function phq2RoDia(o){
+  var W = 480, H = o.h || 300, L = o.ly ? 50 : 26, R = 26, T = 34, B = 58, s = "", x, y;
+  function X(v){ return +(L + (v - o.xmin)*(W - L - R)/(o.xmax - o.xmin)).toFixed(1); }
+  function Y(v){ return +(T + (o.ymax - v)*(H - T - B)/(o.ymax - o.ymin)).toFixed(1); }
+  function de(n){ return String(+n.toFixed(2)).replace(".", ",").replace("-", "−"); }
+  var xa = o.xmin < 0 ? X(0) : L, y0 = Y(0), g = "", z = "";
+  for(x = o.xmin; x <= o.xmax + 1e-9; x += o.gx){
+    g += "M" + X(x) + " " + T + "V" + (H - B);
+    if(Math.abs(x/o.lx - Math.round(x/o.lx)) < 1e-6 && (x > 1e-9 || o.xmin < 0)) z += phq2RoTxt(X(x), H - B + 22, de(x), "middle", "--fg-3");
+  }
+  for(y = o.ymin; y <= o.ymax + 1e-9; y += o.gy){
+    g += "M" + L + " " + Y(y) + "H" + (W - R);
+    if(o.ly && Math.abs(y) > 1e-9) z += phq2RoTxt(xa - 8, Y(y) + 6, de(y), "end", "--fg-3");
+  }
+  s += '<path d="' + g + '" style="stroke:var(--line-2); stroke-width:1; fill:none"/>';
+  s += '<path d="M' + L + ' ' + y0 + 'H' + (W - 8) + 'l-8 -5m8 5l-8 5M' + xa + ' ' + (H - B) + 'V8l-5 8m5 -8l5 8" style="stroke:var(--fg-3); stroke-width:1.6; fill:none"/>';
+  o.fn.forEach(function(f){
+    var p = [], i, v;
+    for(i = 0; i <= 1200; i++){ v = o.xmin + (o.xmax - o.xmin)*i/1200; p.push(X(v) + "," + Y(f[0](v))); }
+    s += '<polyline points="' + p.join(" ") + '" style="fill:none; stroke:var(' + (f[1] ? "--mathe" : "--fg-1") + '); stroke-width:3.5; stroke-linejoin:round' + (f[2] ? "; stroke-dasharray:9 6" : "") + '"/>';
+  });
+  s += z + phq2RoTxt(W - 10, H - 8, o.xname, "end") + phq2RoTxt(xa + 12, 20, o.yname, "start");
+  (o.t || []).forEach(function(t){ s += phq2RoTxt(X(t[0]), Y(t[1]), t[2], "middle", t[3] ? "--mathe" : "--fg-1"); });
+  return phq2RoSvg(W, H, s);
+}
+/* Roentgenspektrum ueber der Wellenlaenge in pm: Grenze g, Hoehe h, Linien [[Lage, Hoehe]] */
+function phq2RoSpek(g, h, linien){
+  return function(x){
+    var y = x <= g ? 0 : h*(x - g)/32*Math.exp(1 - (x - g)/32);
+    (linien || []).forEach(function(l){ y += l[1]*Math.exp(-Math.pow((x - l[0])/2, 2)); });
+    return y;
+  };
+}
+/* Netzebenen (Abstand 80) mit Atomen; Strahlen unter dem Winkel w an Punkt x, y */
+function phq2RoEbene(y){
+  var s = '<path d="M30 ' + y + 'H450" style="stroke:var(--fg-2); stroke-width:2"/>', x;
+  for(x = 40; x <= 440; x += 50) s += '<circle cx="' + x + '" cy="' + y + '" r="5" style="fill:var(--fg-2)"/>';
+  return s;
+}
+function phq2RoStrahl(x, y, w, len){
+  var c = Math.cos(w), n = Math.sin(w), d = "M" + (x - len*c).toFixed(1) + " " + (y - len*n).toFixed(1) + "L" + x + " " + y + "L" + (x + len*c).toFixed(1) + " " + (y - len*n).toFixed(1);
+  function spitze(px, py, r){ [2.6, -2.6].forEach(function(a){ d += "M" + px.toFixed(1) + " " + py.toFixed(1) + "l" + (12*Math.cos(r + a)).toFixed(1) + " " + (12*Math.sin(r + a)).toFixed(1); }); }
+  spitze(x - 0.62*len*c, y - 0.62*len*n, w); spitze(x + 0.92*len*c, y - 0.92*len*n, -w);
+  return '<path d="' + d + '" style="stroke:var(--fg-1); stroke-width:2.5; fill:none; stroke-linejoin:round"/>';
+}
+function phq2RoBogen(x, y, r, a, b){ /* Winkel in rad, mathematisch, a < b */
+  return '<path d="M' + (x + r*Math.cos(a)).toFixed(1) + " " + (y - r*Math.sin(a)).toFixed(1) + "A" + r + " " + r + " 0 0 0 " + (x + r*Math.cos(b)).toFixed(1) + " " + (y - r*Math.sin(b)).toFixed(1) + '" style="stroke:var(--mathe); stroke-width:2.5; fill:none"/>';
+}
+function phq2RoBragg(){
+  var w = Math.PI/6, ax = 240 - 40*Math.cos(w), ay = 185 - 40*Math.sin(w);
+  return phq2RoSvg(480, 235, phq2RoEbene(105) + phq2RoEbene(185) + phq2RoStrahl(240, 105, w, 190) + phq2RoStrahl(240, 185, w, 230) +
+    '<path d="M' + ax + ' ' + ay + 'L240 105L' + (480 - ax) + ' ' + ay + '" style="stroke:var(--mathe); stroke-width:2.5; stroke-dasharray:6 5; fill:none"/>' +
+    phq2RoBogen(240, 105, 62, Math.PI - w, Math.PI) + phq2RoTxt(163, 98, "α", "middle", "--mathe") +
+    phq2RoTxt(240, 88, "O") + phq2RoTxt(ax - 8, ay - 10, "A") + phq2RoTxt(488 - ax, ay - 10, "B") + phq2RoTxt(240, 212, "P") +
+    '<path d="M420 111V179m-5 -8l5 8l5 -8M415 119l5 -8l5 8" style="stroke:var(--mathe); stroke-width:2; fill:none"/>' + phq2RoTxt(406, 151, "d", "middle", "--mathe"));
+}
+KATALOGE.push({ id:"phq2_roentgen",
+  titel:"Physik — Röntgenstrahlung", fach:"Physik", stufe:"Q2", inhalt:"Röntgenstrahlung",
+  unter:"Q2, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner nötig", bezug:"Checkliste Q2",
+  kategorien:[
+  jK("Röntgenröhre", [
+    ["I", "Beschreibe", "Fachwissen", 1, "Aufbau und Funktion", "**Beschreiben** Sie, wie in einer Röntgenröhre Röntgenstrahlung entsteht. Verwenden Sie: Heizspannung, Kathode, Anodenspannung, Anode.",
+      ["Die **Heizspannung** erhitzt die **Kathode**, dort treten Elektronen aus.", "Die **Anodenspannung** beschleunigt sie im Vakuum zur **Anode**.", "In der Anode werden sie abgebremst, dabei entsteht Röntgenstrahlung."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Energie und Leistung", "Eine Röhre arbeitet mit 75 kV Anodenspannung und 4,0 mA Anodenstrom.<br>$e = 1,60·10^{-19} [C]$<br><br>**Berechnen** Sie die kinetische Energie eines Elektrons an der Anode (in keV und J) und die elektrische Leistung.",
+      ["$E_{kin} = e·U = 75 [keV]$", "$E_{kin} = 1,60·10^{-19}·75·10^{3} [J] = 1,2·10^{-14} [J]$", "$P = U·I = 75·10^{3}·4,0·10^{-3} [W] = 300 [W]$"]],
+    ["II", "Erkläre", "Fachwissen", 3, "Zwei Regler", "An einer Röntgenröhre kann man Heizspannung und Anodenspannung getrennt einstellen.<br><br>**Erklären** Sie, wie sich die Strahlung ändert, wenn man nur die eine oder nur die andere erhöht.",
+      ["**Heizspannung höher:** Mehr Elektronen je Sekunde treffen auf. Die Strahlung wird intensiver, die größte Photonenenergie bleibt gleich.", "**Anodenspannung höher:** Jedes Elektron hat mehr Energie. Die Strahlung wird intensiver und **energiereicher** (kleinere Grenzwellenlänge), sie durchdringt mehr."]],
+    ["II–III", "Berechne", "Fachwissen", 4, "Erwärmung der Anode", "Eine Röhre läuft mit 60 kV und 25 mA. 99 % der Energie erwärmen die Wolframanode (0,30 kg).<br>$c = 0,13 [kJ/(kg·K)]$<br><br>**Berechnen** Sie die Temperaturzunahme je Sekunde ohne Kühlung. **Erläutern** Sie zwei technische Maßnahmen.",
+      ["$P = 60·10^{3}·25·10^{-3} [W] = 1500 [W]$, davon rund 1,49 kW Wärme", "$ΔT = ~{Q|m·c} = ~{1,49 [kJ]|0,30·0,13 [kJ/K]} ≈ 38 [K]$ je Sekunde", "**Kühlung** mit Öl oder Wasser führt die Wärme ab.", "**Drehanode:** Der Brennfleck trifft ständig andere Stellen, die Wärme verteilt sich."]],
+    ["III", "Beurteile", "Bewertung", 5, "Klassisch gerechnet", "Mit $~{1|2}·m·v^{2} = e·U$ erhält man für $U = 100 [kV]$ die Geschwindigkeit $v ≈ 1,9·10^{8} [m/s]$.<br><br>**Beurteilen** Sie, ob diese Rechnung zulässig ist und ob ein Fehler bei $v$ auch die berechnete Grenzwellenlänge der Röhre verfälscht.",
+      ["$v$ wären etwa 63 % der Lichtgeschwindigkeit. Klassisch rechnet man nur bis etwa 10 %.", "**Nicht zulässig:** Man muss relativistisch rechnen, der wahre Wert ist kleiner (etwa 55 %).", "**Grenzwellenlänge:** $λ_{min} = ~{h·c|e·U}$ folgt aus der Energie $e·U$. Diese gilt auch relativistisch, $v$ kommt nicht vor: **kein Fehler**."]]
+  ]),
+  jK("Bremsspektrum", [
+    ["I", "Gib an", "Fachwissen", 1, "Größte Photonenenergie", "Eine Röntgenröhre arbeitet mit 35 kV Anodenspannung.<br><br>**Geben** Sie die größte Photonenenergie **an** und nennen Sie die Energieumwandlung, die dazu gehört.",
+      ["35 keV", "Ein Elektron gibt seine **ganze** kinetische Energie an **ein einziges** Photon ab."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Grenzwellenlänge", "**Berechnen** Sie die Grenzwellenlänge einer Röntgenröhre mit 50 kV Anodenspannung.<br>$h·c = 1240 [keV·pm]$",
+      ["$λ_{min} = ~{h·c|e·U} = ~{1240 [keV·pm]|50 [keV]}$", "$λ_{min} ≈ 25 [pm]$"]],
+    ["II", "Bestimme", "Kommunikation", 3, "Spektrum auswerten", "Das Bild zeigt das Spektrum einer Röntgenröhre.<br>$h·c = 1240 [keV·pm]$<br><br>**Bestimmen** Sie die Anodenspannung und **beschreiben** Sie die beiden Anteile des Spektrums mit ihrer Ursache.",
+      ["Ablesen: $λ_{min} = 40 [pm]$", "$e·U = ~{1240|40} [keV] = 31 [keV]$, also $U = 31 [kV]$", "**Breiter Untergrund:** Bremsstrahlung, Elektronen verlieren beliebige Teile ihrer Energie.", "**Zwei scharfe Linien:** charakteristische Strahlung, Übergänge in den Atomen der Anode."],
+      phq2RoDia({xmin:0, xmax:200, ymin:0, ymax:5, gx:20, gy:1, lx:40, h:290, xname:"Wellenlänge in pm", yname:"Intensität", fn:[[phq2RoSpek(40, 2.4, [[139, 1.4], [154, 3]])]]})],
+    ["II–III", "Bestimme", "Erkenntnisgewinnung", 4, "Planck-Konstante bestimmen", "Für verschiedene Anodenspannungen $U$ wurde die größte Photonenfrequenz $f_{max}$ gemessen.<br>$e = 1,60·10^{-19} [C]$<br><br>**Deuten** Sie den Verlauf und **bestimmen** Sie daraus die Planck-Konstante.",
+      ["Ursprungsgerade: $f_{max}$ ist proportional zu $U$. Das passt zu $h·f_{max} = e·U$.", "Steigung: $~{e|h} = ~{9,7·10^{18} [Hz]|40·10^{3} [V]} ≈ 2,4·10^{14} [Hz/V]$", "$h = ~{1,60·10^{-19}|2,425·10^{14}} [J·s] ≈ 6,6·10^{-34} [J·s]$"],
+      kDia({xmax:40, ymax:10, gx:10, gy:2, xname:"U in kV", yname:"größte Frequenz in 10¹⁸ Hz", linien:[{p:[[0, 0], [40, 9.7]]}]})],
+    ["III", "Begründe", "Erkenntnisgewinnung", 5, "Umkehrung des Photoeffekts", "Das Entstehen des Photons mit der Grenzwellenlänge heißt auch „umgekehrter Photoeffekt“.<br><br>**Begründen** Sie den Namen, warum man die Austrittsarbeit (wenige eV) weglassen darf und warum die scharfe Grenze für Photonen spricht.",
+      ["**Photoeffekt:** Photon gibt seine ganze Energie an ein Elektron. **Hier:** Elektron gibt seine ganze Energie an ein Photon.", "**Austrittsarbeit:** wenige eV gegenüber einigen 10 000 eV, also etwa 0,01 %.", "**Grenze:** Licht wird in Portionen $h·f$ abgegeben. Mehr als $e·U$ hat kein Elektron, also gibt es keine größere Frequenz.", "In einem reinen Wellenmodell wäre auch bei höheren Frequenzen etwas Strahlung zu erwarten."]]
+  ]),
+  jK("Linien und Schalen", [
+    ["I", "Beschreibe", "Fachwissen", 2, "Entstehung der Linien", "**Beschreiben** Sie in Schritten, wie in der Anode ein Photon der $K_{α}$-Linie entsteht.",
+      ["Ein schnelles Elektron schlägt ein Elektron aus der **K-Schale** heraus.", "Ein Elektron aus der **L-Schale** füllt die Lücke.", "Die Energiedifferenz wird als **Röntgenphoton** abgegeben."]],
+    ["I–II", "Bestimme", "Fachwissen", 2, "Energieschema", "Das Bild zeigt gerundete Energieniveaus der inneren Schalen von Molybdän (nicht maßstäblich).<br>$h·c = 1240 [keV·pm]$<br><br>**Bestimmen** Sie Photonenenergie und Wellenlänge der $K_{α}$-Linie.",
+      ["$K_{α}$: Übergang von L nach K", "$E = -2,5 [keV] - (-20,0 [keV]) = 17,5 [keV]$", "$λ = ~{1240|17,5} [pm] ≈ 71 [pm]$"],
+      phq2RoSvg(480, 210, [[180, "K", "−20,0 keV"], [90, "L", "−2,5 keV"], [40, "M", "−0,4 keV"]].map(function(n){ return '<path d="M100 ' + n[0] + 'H320" style="stroke:var(--fg-1); stroke-width:3.5"/>' + phq2RoTxt(75, n[0] + 7, n[1]) + phq2RoTxt(335, n[0] + 7, n[2], "start"); }).join(""))],
+    ["II", "Bestimme", "Fachwissen", 3, "Moseley-Gesetz", "Für $K_{α}$-Linien gilt näherungsweise $E = 10,2 [eV]·(Z - 1)^{2}$. Eine unbekannte Anode sendet $K_{α}$-Photonen mit 6,40 keV aus.<br><br>**Bestimmen** Sie das Element und **erklären** Sie, warum $Z - 1$ statt $Z$ steht.",
+      ["$(Z - 1)^{2} = ~{6400|10,2} ≈ 627$", "$Z - 1 ≈ 25$, also $Z = 26$: **Eisen**", "In der K-Schale ist noch ein Elektron übrig. Es **schirmt** etwa eine Kernladung ab."]],
+    ["II–III", "Erkläre", "Fachwissen", 4, "Linie fehlt", "Die $K_{α}$-Photonen von Kupfer haben 8,0 keV. Eine Röhre mit Kupferanode läuft mit 8,5 kV. Im Spektrum fehlt die $K_{α}$-Linie trotzdem.<br><br>**Erklären** Sie das (Bindungsenergie in der K-Schale: 9,0 keV) und **geben** Sie **an**, ab welcher Spannung sie auftritt.",
+      ["Die Linie entsteht nur, wenn in der K-Schale eine **Lücke** ist.", "Dafür muss ein Elektron ganz aus dem Atom geschlagen werden: mindestens 9,0 keV. Die äußeren Schalen sind besetzt, bis L reicht es nicht.", "Die Elektronen haben nur 8,5 keV: keine Lücke, keine Linie.", "Sie tritt auf, sobald $U$ größer als **9,0 kV** ist. Dann erscheinen alle K-Linien."]],
+    ["III", "Beurteile", "Bewertung", 5, "Goldring im Röntgenlicht", "Ein „Goldring“ wird mit Röntgenstrahlung angeregt. Er sendet Linien bei 8,0; 8,6; 8,9 und 9,6 keV aus. Die Anregung reicht für alle genannten Linien, der Detektor trennt sie ab etwa 0,2 keV Abstand.<br>Cu: 8,0 und 8,9 keV; Zn: 8,6 und 9,6 keV; Au: 9,7 und 11,4 keV<br><br>**Beurteilen** Sie, woraus der Ring besteht.",
+      ["8,0 und 8,9 keV gehören zu **Kupfer**.", "9,6 keV könnte Zink **oder** Gold sein, der Detektor trennt 9,6 und 9,7 keV nicht.", "Die Linie bei 8,6 keV spricht für **Zink**. Die Goldlinie bei 11,4 keV **fehlt**.", "Ergebnis: vermutlich **Messing** (Kupfer und Zink), kein Gold nachweisbar.", "Einschränkung: Untersucht wird nur eine dünne Schicht an der Oberfläche."]]
+  ]),
+  jK("Bragg-Reflexion", [
+    ["I", "Gib an", "Fachwissen", 1, "Bragg-Bedingung", "**Geben** Sie die Bragg-Bedingung für Maxima **an** und nennen Sie die Bedeutung der Größen.",
+      ["$2·d·sin(α) = k·λ$ mit $k = 1, 2, 3, …$", "$d$: Abstand der Netzebenen, $α$: Glanzwinkel zwischen Strahl und Netzebene, $k$: Ordnung, $λ$: Wellenlänge"]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Glanzwinkel", "Röntgenstrahlung mit $λ = 154 [pm]$ trifft auf einen Kochsalzkristall mit dem Netzebenenabstand 282 pm.<br><br>**Berechnen** Sie den Glanzwinkel für das Maximum 1. Ordnung.",
+      ["$sin(α) = ~{λ|2·d} = ~{154|2·282} ≈ 0,273$", "$α ≈ 15,8°$"]],
+    ["II", "Leite her", "Fachwissen", 4, "Gangunterschied", "Zwei parallele Strahlen werden in O und P an benachbarten Netzebenen reflektiert. Die gestrichelten Linien stehen senkrecht auf dem unteren Strahl.<br><br>**Leiten** Sie die Bragg-Bedingung anhand des Bildes **her**.",
+      ["Der untere Strahl hat den zusätzlichen Weg $!{AP} + !{PB}$.", "Im rechtwinkligen Dreieck OAP liegt bei O der Winkel $α$, die Hypotenuse ist $d$: $!{AP} = d·sin(α)$", "Ebenso $!{PB} = d·sin(α)$, zusammen $Δs = 2·d·sin(α)$", "Verstärkung bei $Δs = k·λ$, also $2·d·sin(α) = k·λ$"],
+      phq2RoBragg()],
+    ["II–III", "Deute", "Erkenntnisgewinnung", 5, "Drehkristallmethode", "Strahlung einer Kupferanode wird an einem Kristall mit $d = 201 [pm]$ reflektiert. Bei 22,5° und 50,0° liegen die hohen Maxima.<br><br>**Deuten** Sie alle vier Maxima und **bestimmen** Sie die Wellenlänge der $K_{α}$-Linie.",
+      ["Zwei Paare: $K_{β}$ und $K_{α}$ in **1. Ordnung** (20° und 22,5°), dieselben in **2. Ordnung** (44° und 50°).", "$K_{β}$ hat die kleinere Wellenlänge, also den kleineren Winkel.", "$λ = 2·201 [pm]·sin(22,5°) ≈ 154 [pm]$", "Kontrolle 2. Ordnung: $sin(50,0°) ≈ 0,766 ≈ 2·sin(22,5°)$. Es ist dieselbe Wellenlänge."],
+      phq2RoDia({xmin:0, xmax:60, ymin:0, ymax:5, gx:5, gy:1, lx:10, h:280, xname:"Glanzwinkel in Grad", yname:"Zählrate", fn:[[function(x){ var y = x < 5 ? 0.02 : 0.5*Math.exp(-Math.pow((x - 11)/7, 2)) + 0.1; [[20.2, 1.5], [22.5, 4], [43.8, 0.5], [50, 1.4]].forEach(function(l){ y += l[1]*Math.exp(-Math.pow((x - l[0])/0.45, 2)); }); return y; }]]})],
+    ["III", "Begründe", "Erkenntnisgewinnung", 5, "Kristall oder Gitter", "Ein optisches Gitter hat $g = 1,7 [µm]$, ein Kristall $d = 282 [pm]$. Verfügbar sind Röntgenstrahlung (154 pm) und sichtbares Licht (500 nm).<br><br>**Begründen** Sie rechnerisch, warum das Gitter für die eine und der Kristall für die andere Strahlung ungeeignet ist.",
+      ["**Gitter, Röntgen:** $sin(α) = ~{λ|g} = ~{154·10^{-12}|1,7·10^{-6}} ≈ 9·10^{-5}$, also $α ≈ 0,005°$", "Die Maxima liegen praktisch aufeinander, nicht trennbar.", "**Kristall, Licht:** $sin(α) = ~{λ|2·d} = ~{500·10^{-9}|2·282·10^{-12}} ≈ 890$", "Das ist größer als 1: Es gibt **kein** Maximum.", "Fazit: Der Abstand der Streuzentren muss zur Wellenlänge **passen**."]]
+  ]),
+  jK("Medizin und Schutz", [
+    ["I", "Erkläre", "Fachwissen", 1, "Röntgenbild", "**Erklären** Sie, warum Knochen auf einem klassischen Röntgenbild (Film-Negativ) hell und Weichteile dunkel erscheinen.",
+      ["Knochen enthalten Calcium (größere Ordnungszahl) und sind dichter. Sie **absorbieren** mehr Strahlung.", "Dahinter wird der Film weniger belichtet und bleibt **hell**."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Bleischürze", "0,12 mm Blei halbieren die Intensität eines schmalen Bündels von Röntgenstrahlung mit 60 keV.<br><br>**Berechnen** Sie, welcher Anteil durch eine Schürze mit 0,50 mm Blei gelangt.",
+      ["Anzahl der Halbwertsdicken: $~{0,50|0,12} ≈ 4,2$", "Anteil: $(~{1|2})^{0,50/0,12} ≈ 0,056$, also knapp **6 %**"]],
+    ["II", "Berechne", "Bewertung", 3, "Abstand halten", "In 1,0 m Abstand von einer nahezu punktförmigen Röntgenquelle misst man 90 µSv/h.<br><br>**Berechnen** Sie den Wert in 3,0 m Abstand und **nennen** Sie zwei weitere Möglichkeiten, die Dosis zu verringern.",
+      ["Die Strahlung verteilt sich auf eine Fläche, die mit $r^{2}$ wächst.", "Dreifacher Abstand: ein Neuntel, also $90 [µSv/h] : 9 = 10 [µSv/h]$", "Außerdem: **Abschirmung** (z. B. Blei) und **kürzere Aufenthaltszeit**."]],
+    ["II–III", "Begründe", "Bewertung", 4, "Aluminiumfilter", "Vor dem Austrittsfenster medizinischer Röntgenröhren sitzt ein Aluminiumfilter.<br><br>**Begründen** Sie, dass er die Dosis für die Patienten senkt, ohne dem Bild zu schaden, und **geben** Sie **an**, wie er die Grenzwellenlänge ändert.",
+      ["Aluminium absorbiert vor allem **energiearme** (langwellige) Strahlung.", "Diese bliebe fast ganz im Körper stecken. Sie erhöht die Dosis, trägt aber **nichts zum Bild** bei.", "Die energiereichen Photonen kommen großenteils durch.", "Die Grenzwellenlänge **bleibt gleich**, sie hängt nur von der Anodenspannung ab."]],
+    ["III", "Beurteile", "Bewertung", 5, "CT zur Sicherheit?", "Effektive Dosis (typische Werte): Lungenaufnahme 0,04 mSv, CT des Brustkorbs 5 mSv. Natürliche Strahlung in Deutschland: im Mittel 2,1 mSv pro Jahr.<br><br>Jona hat leichten Husten und wünscht „zur Sicherheit“ ein CT. **Beurteilen** Sie das mithilfe der Werte.",
+      ["$~{5|0,04} = 125$: Ein CT entspricht etwa 125 Lungenaufnahmen.", "$~{5|2,1} ≈ 2,4$: so viel wie die natürliche Strahlung in etwa 2,4 Jahren.", "Das Risiko eines einzelnen CT ist klein, aber nicht null. Es braucht einen **Nutzen**, der überwiegt.", "Bei leichtem Husten **fehlt** dieser Nutzen meist: erst Untersuchung, wenn nötig eine Lungenaufnahme. Bei begründetem Verdacht kann ein CT richtig sein."]]
+  ])
+]});
+/* ENDE PAKET phq2_roentgen */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -21250,6 +21390,52 @@ Q_SAETZE.push({ fach:"Physik", stufe:"Q1", titel:"Wellen, Interferenz, Licht",
   ])
 });
 /* ENDE PAKET phq1_wellen */
+
+/* PAKET QUIZ phq2_roentgen */
+Q_SAETZE.push({ fach:"Physik", stufe:"Q2", titel:"Röntgenstrahlung",
+  unter:"Q2, Training: Röntgenröhre, Bremsspektrum, charakteristische Linien, Bragg-Reflexion, Anwendung und Strahlenschutz. Compton-Effekt nur für eN, sonst abwählen. Ohne Taschenrechner.",
+  sekunden:50, bereiche:["Röntgenröhre", "Bremsspektrum", "Charakteristische Linien", "Bragg-Reflexion", "Anwendung und Schutz", "Compton-Effekt (nur eN)"],
+  fragen:jQ([
+    [0, "Wodurch entsteht in einer Röntgenröhre Röntgenstrahlung?", ["Elektronen werden in der Anode abgebremst.", "Die heiße Kathode sendet sie direkt aus.", "Elektronen stoßen mit Gasteilchen in der Röhre.", "Atomkerne der Anode zerfallen radioaktiv."], "Beim Auftreffen verlieren die schnellen Elektronen Energie, ein kleiner Teil wird zu Röntgenphotonen."],
+    [0, "Nur die Heizspannung einer Röntgenröhre wird erhöht. Was ändert sich an der Strahlung?", ["nur die Intensität", "nur die größte Photonenenergie", "Intensität und größte Photonenenergie", "nur die Lage der Linien"], "Mehr Elektronen treffen auf die Anode, aber jedes hat dieselbe Energie wie vorher."],
+    [0, "Elektronen durchlaufen 40 kV. Welche kinetische Energie hat jedes an der Anode?", ["40 keV", "40 eV", "40 MeV", "40 J"], "$E_{kin} = e·U = 40 [keV]$"],
+    [0, "Was geschieht mit etwa 99 % der Energie, die die Elektronen auf die Anode übertragen?", ["Sie erwärmt die Anode.", "Sie wird zu Röntgenstrahlung.", "Sie wird zu sichtbarem Licht.", "Sie fließt zur Kathode zurück."], "Nur etwa 1 % wird zu Röntgenstrahlung. Deshalb muss die Anode gekühlt werden."],
+    [0, "Eine Röntgenröhre läuft mit 50 kV und 20 mA. Wie groß ist ihre elektrische Leistung?", ["1 kW", "2,5 kW", "100 W", "10 kW"], "$P = U·I = 50·10^{3}·20·10^{-3} [W] = 1000 [W]$"],
+    [0, "Eine Röntgenröhre wird abgeschaltet. Was gilt für die Strahlung im Raum?", ["Sie ist sofort weg.", "Sie klingt mit einer Halbwertszeit ab.", "Die Anode strahlt noch Minuten nach.", "Die Raumluft bleibt radioaktiv."], "Ohne beschleunigte Elektronen entsteht keine Röntgenstrahlung. Radioaktiv wird dabei nichts."],
+    [1, "Wie groß ist die Grenzwellenlänge in diesem Röntgenspektrum?", ["30 pm", "60 pm", "100 pm", "200 pm"], "Am kurzwelligen Ende beginnt das Spektrum bei 30 pm. Bei etwa 60 pm liegt nur das Maximum.",
+      phq2RoDia({xmin:0, xmax:200, ymin:0, ymax:5, gx:10, gy:1, lx:20, h:280, xname:"Wellenlänge in pm", yname:"Intensität", fn:[[phq2RoSpek(30, 4)]]})],
+    [1, "Die Anodenspannung wird verdoppelt. Wie ändert sich die Grenzwellenlänge?", ["Sie halbiert sich.", "Sie verdoppelt sich.", "Sie bleibt gleich.", "Sie sinkt auf ein Viertel."], "$λ_{min} = ~{h·c|e·U}$ ist umgekehrt proportional zu $U$."],
+    [1, "Wie groß ist die Grenzwellenlänge bei 62 kV? ($h·c = 1240 [keV·pm]$)", ["20 pm", "50 pm", "2 pm", "200 pm"], "$λ_{min} = ~{1240|62} [pm] = 20 [pm]$"],
+    [1, "Wie entsteht ein Photon mit genau der Grenzwellenlänge?", ["Ein Elektron gibt ihm seine ganze Energie.", "Zwei Elektronen geben ihm ihre Energie.", "Ein Elektron fällt in die K-Schale.", "Ein Elektron verlässt gerade die Kathode."], "Mehr Energie als $e·U$ kann ein einzelnes Elektron nicht abgeben."],
+    [1, "Warum ist das Bremsspektrum kontinuierlich?", ["Die Elektronen verlieren beliebige Energien.", "Die Anode besteht aus vielen Elementen.", "Die Atome haben beliebige Energieniveaus.", "Die Anodenspannung ändert sich ständig."], "Je nach Abstand zum Atomkern wird ein Elektron verschieden stark abgebremst."],
+    [1, "Dieselbe Röntgenröhre liefert nacheinander die Spektren A und B. Was wurde für B geändert?", ["Anodenspannung erhöht", "Anodenspannung gesenkt", "nur Heizspannung erhöht", "nur Heizspannung gesenkt"], "B hat die kleinere Grenzwellenlänge, also Photonen mit mehr Energie. Das geht nur mit höherer Anodenspannung.",
+      phq2RoDia({xmin:0, xmax:200, ymin:0, ymax:5, gx:20, gy:1, lx:40, h:280, xname:"Wellenlänge in pm", yname:"Intensität", fn:[[phq2RoSpek(60, 1.8)], [phq2RoSpek(30, 4), 1, 1]], t:[[92, 0.9, "A"], [82, 3.7, "B", 1]]})],
+    [2, "Wovon hängt die Lage der charakteristischen Linien ab?", ["vom Material der Anode", "von der Anodenspannung", "von der Heizspannung", "von der Stromstärke"], "Die Linien gehören zu den Energieniveaus der inneren Schalen des Anodenmaterials."],
+    [2, "Zwischen welchen Schalen wechselt ein Elektron bei der $K_{α}$-Linie?", ["von L nach K", "von K nach L", "von M nach K", "von M nach L"], "K gibt die Schale an, in der die Lücke ist. α bedeutet: aus der nächsthöheren Schale."],
+    [2, "Vergleichen Sie die $K_{β}$-Linie mit der $K_{α}$-Linie desselben Elements. Was gilt für $K_{β}$?", ["größere Energie, kleinere Wellenlänge", "größere Energie, größere Wellenlänge", "kleinere Energie, größere Wellenlänge", "kleinere Energie, kleinere Wellenlänge"], "Von M nach K ist die Energiedifferenz größer als von L nach K. $λ = ~{h·c|E}$ wird kleiner."],
+    [2, "Eine Röhre zeigt $K$-Linien. Man erhöht die Anodenspannung weiter. Wohin wandern die Linien?", ["Sie bleiben an ihrer Stelle.", "zu kleineren Wellenlängen", "zu größeren Wellenlängen", "zur Grenzwellenlänge hin"], "Ihre Lage hängt nur vom Anodenmaterial ab. Sie werden nur intensiver."],
+    [2, "In Kupfer liegt das K-Niveau bei $-9 [keV]$, das L-Niveau bei $-1 [keV]$. Welche Energie hat ein $K_{α}$-Photon?", ["8 keV", "9 keV", "10 keV", "1 keV"], "$-1 [keV] - (-9 [keV]) = 8 [keV]$"],
+    [2, "Moseley: $E ≈ 10 [eV]·(Z - 1)^{2}$. Welche Energie hat die $K_{α}$-Linie von Calcium ($Z = 20$) ungefähr?", ["3,6 keV", "4,0 keV", "0,2 keV", "36 keV"], "$19^{2} = 361$, also $E ≈ 3610 [eV] ≈ 3,6 [keV]$. 4,0 keV erhält man, wenn man $-1$ vergisst."],
+    [2, "Was muss geschehen, bevor ein Atom ein $K_{α}$-Photon aussenden kann?", ["In der K-Schale entsteht eine Lücke.", "In der L-Schale entsteht eine Lücke.", "Die K-Schale nimmt ein drittes Elektron auf.", "Der Atomkern gibt ein Elektron ab."], "Erst dann kann ein Elektron aus der L-Schale nachrücken."],
+    [3, "Welcher Winkel ist der Glanzwinkel in der Bragg-Bedingung?", ["Winkel 1", "Winkel 2", "Winkel 3"], "Er wird zwischen Strahl und Netzebene gemessen, nicht zum Lot.",
+      phq2RoSvg(480, 235, phq2RoEbene(200) + phq2RoStrahl(240, 200, 0.62, 215) + '<path d="M240 200V25" style="stroke:var(--fg-2); stroke-width:2; stroke-dasharray:7 5"/>' + phq2RoTxt(262, 34, "Lot") +
+        phq2RoBogen(240, 200, 75, Math.PI - 0.62, Math.PI) + phq2RoTxt(181, 187, "1", "middle", "--mathe") + phq2RoBogen(240, 200, 55, Math.PI/2, Math.PI - 0.62) + phq2RoTxt(221, 169, "2", "middle", "--mathe") +
+        phq2RoBogen(240, 200, 105, 0.62, Math.PI - 0.62) + phq2RoTxt(262, 118, "3", "middle", "--mathe")), {fest:1, r:0}],
+    [3, "Netzebenenabstand 200 pm, Maximum 1. Ordnung bei $α = 30°$. Wie groß ist die Wellenlänge? ($sin(30°) = 0,5$)", ["200 pm", "100 pm", "400 pm", "50 pm"], "$λ = 2·d·sin(α) = 2·200·0,5 [pm] = 200 [pm]$"],
+    [3, "Woher kommt der Faktor 2 in $2·d·sin(α) = k·λ$?", ["Hin- und Rückweg zur tieferen Ebene", "zwei Netzebenen reflektieren", "zwei Ordnungen überlagern sich", "Glanzwinkel links und rechts addiert"], "Der Strahl zur tieferen Ebene hat auf dem Hinweg und auf dem Rückweg je $d·sin(α)$ mehr."],
+    [3, "Ein Kristall wird mit kürzerer Wellenlänge bestrahlt. Wie ändert sich der Glanzwinkel 1. Ordnung?", ["Er wird kleiner.", "Er wird größer.", "Er bleibt gleich.", "Er wird 90°."], "$sin(α) = ~{λ|2·d}$: kleineres $λ$, kleinerer Winkel."],
+    [3, "In 1. Ordnung ist $sin(α) = 0,4$. Wie viele Ordnungen gibt es bei dieser Wellenlänge insgesamt?", ["2", "1", "3", "4"], "$sin(α) = k·0,4$ darf nicht größer als 1 sein: 0,4 und 0,8 sind möglich, 1,2 nicht."],
+    [3, "Warum nutzt man für Interferenz mit Röntgenstrahlung Kristalle statt optischer Gitter?", ["Ihr Ebenenabstand passt zur Wellenlänge.", "Sie absorbieren keine Röntgenstrahlung.", "Sie sind härter als optische Gitter.", "Sie machen Röntgenstrahlung sichtbar."], "Netzebenen haben einige 100 pm Abstand, optische Gitter das Mehrtausendfache."],
+    [4, "Warum sieht man Knochen auf dem Röntgenbild deutlich?", ["Sie absorbieren mehr als Weichteile.", "Sie absorbieren weniger als Weichteile.", "Sie senden selbst Röntgenstrahlung aus.", "Sie reflektieren die Strahlung zurück."], "Calcium hat eine größere Ordnungszahl als die Elemente im Weichgewebe, außerdem sind Knochen dichter."],
+    [4, "Welches Material schirmt Röntgenstrahlung bei gleicher Dicke am besten ab?", ["Blei", "Aluminium", "Wasser", "Holz"], "Große Ordnungszahl und große Dichte bedeuten starke Absorption."],
+    [4, "Man verdoppelt den Abstand zu einer punktförmigen Röntgenquelle. Wie ändert sich die Dosisleistung?", ["Sie sinkt auf ein Viertel.", "Sie halbiert sich.", "Sie sinkt auf ein Achtel.", "Sie bleibt gleich."], "Die Strahlung verteilt sich auf die vierfache Fläche ($r^{2}$)."],
+    [4, "Eine Abschirmung ist drei Halbwertsdicken dick. Welcher Anteil der Strahlung kommt hindurch?", ["$~{1|8}$", "$~{1|3}$", "$~{1|6}$", "0"], "$~{1|2}·~{1|2}·~{1|2} = ~{1|8}$. Ganz auf null sinkt die Intensität nie."],
+    [5, "Ein Röntgenphoton wird an einem fast freien Elektron gestreut (Compton-Effekt). Wie ändert sich seine Wellenlänge?", ["Sie wird größer.", "Sie wird kleiner.", "Sie bleibt gleich.", "Sie wird null."], "Das Photon gibt Energie an das Elektron ab. Weniger Energie bedeutet größere Wellenlänge."],
+    [5, "Compton-Effekt: $Δλ = λ_{C}·(1 - cos(ϑ))$. Bei welchem Streuwinkel $ϑ$ ist $Δλ$ am größten?", ["180°", "90°", "45°", "0°"], "$cos(180°) = -1$, also $Δλ = 2·λ_{C}$. Das Photon wird zurückgestreut."],
+    [5, "Welche Eigenschaft von Photonen belegt der Compton-Effekt?", ["Sie haben einen Impuls.", "Sie haben eine Ladung.", "Sie haben eine Ruhemasse.", "Sie sind langsamer als Licht."], "Die Messwerte passen zu einem Stoß mit Energie- und Impulserhaltung."]
+  ])
+});
+/* ENDE PAKET phq2_roentgen */
 
 /* == ENDE QUIZ-PAKETE == */
 
