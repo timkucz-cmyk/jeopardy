@@ -52683,6 +52683,197 @@ klPaket({ k:"pheefeld", fach:"Physik", stufe:"E", titel:"Elektrisches Feld",
 });
 /* ENDE PAKET phe_efeld_klein */
 
+/* PAKET SPIELE phq1_wellen_klein */
+/* kleine Kartenbilder 300 x 200, nutzt phq1WeSvg und phq1WeTxt (phq1_wellen) */
+function phq1WkBild(s){ return phq1WeSvg(300, 200, '<g style="font-size:22px">' + s + '</g>'); }
+function phq1WkWeg(d, f, b, st){ return '<path d="' + d + '" style="stroke:var(' + f + '); stroke-width:' + b + '; fill:none' + (st ? "; stroke-dasharray:8 5" : "") + '"/>'; }
+/* Momentbild, Wellenlaenge 3 m */
+function phq1WkWelle(){
+  var g = "", t = "", d = "", i;
+  for(i = 0; i <= 6; i++){ g += "M" + (30 + 40*i) + " 35V145"; if(i) t += phq1WeTxt(30 + 40*i, 168, i, "middle", "--fg-3"); }
+  for(i = 0; i <= 120; i++) d += (i ? "L" : "M") + (30 + 2*i) + " " + (90 - 42*Math.sin(2*Math.PI*i/60)).toFixed(1);
+  return phq1WkBild(phq1WkWeg(g, "--line-2", 1) + phq1WkWeg("M30 90H290m-8 -5l8 5l-8 5M30 145V12m-5 8l5 -8l5 8", "--fg-3", 1.8) + phq1WkWeg(d, "--mathe", 4) + t + phq1WeTxt(44, 24, "y", "start") + phq1WeTxt(292, 192, "x in m", "end"));
+}
+/* stehende Welle zwischen festen Enden, n Baeuche */
+function phq1WkSeil(n, l){
+  var s = "";
+  [1, -1].forEach(function(v){
+    for(var i = 0, d = ""; i <= 120; i++) d += (i ? "L" : "M") + (30 + 2*i) + " " + (75 - v*42*Math.sin(n*Math.PI*i/120)).toFixed(1);
+    s += phq1WkWeg(d, v > 0 ? "--fg-1" : "--mathe", 3.5, v < 0);
+  });
+  return phq1WkBild(s + phq1WkWeg("M30 25V125M270 25V125", "--fg-1", 6) + phq1WkWeg("M30 160H270M30 152V168M270 152V168", "--fg-2", 2) + phq1WeTxt(150, 190, l));
+}
+/* gerade Wellenfronten treffen auf einen Spalt der halben Breite h */
+function phq1WkSpalt(h){
+  var d = "", i, r, w, y = 82;
+  for(i = 0; i < 5; i++) d += "M" + (18 + 24*i) + " 12V152";
+  for(i = 1; i <= 5; i++){
+    r = 24*i; w = Math.min(1.2, Math.asin(Math.min(1, 72/r)));
+    d += h < 20 ? "M" + (138 + r*Math.cos(w)).toFixed(1) + " " + (y - r*Math.sin(w)).toFixed(1) + "A" + r + " " + r + " 0 0 1 " + (138 + r*Math.cos(w)).toFixed(1) + " " + (y + r*Math.sin(w)).toFixed(1) : "M" + (138 + r) + " " + (y - h) + "V" + (y + h);
+  }
+  return phq1WkBild(phq1WkWeg(d, "--mathe", 3) + phq1WkWeg("M138 6V" + (y - h) + "M138 " + (y + h) + "V158", "--fg-1", 8) + phq1WkWeg("M42 158V172M66 158V172M42 165H66", "--fg-2", 2) + phq1WeTxt(54, 193, "λ") + phq1WeTxt(138, 184, "Spalt"));
+}
+klPaket({ k:"phq1wellen", fach:"Physik", stufe:"Q1", titel:"Wellen, Interferenz, Licht",
+  fehler:{ unter:"Wellenlänge, Medien, stehende Wellen, Interferenz, Doppelspalt, Gitter, Farben, Michelson", a:[
+    ["Das Momentbild zeigt eine Welle. Sie läuft mit 6,0 m/s. Bestimmen Sie Frequenz und Periodendauer.", "", ["Amplitude: 2 cm", "Wellenlänge: $λ = 3 [m]$", "Frequenz: $f = ~{6,0|3} [Hz] = 2,0 [Hz]$", "Periodendauer: $T = 0,50 [s]$"], 2, "Halbe Wellenlänge abgelesen", "Wellenlänge: $λ = 6 [m]$",
+      "Bei 3 m ist die Auslenkung wieder null, die Welle geht dort aber nach unten. Erst ab 6 m wiederholt sie sich: $f = 1,0 [Hz]$ und $T = 1,0 [s]$.",
+      phq1WeDia({xmin:0, xmax:12, ymin:-3, ymax:3, gx:1, gy:1, lx:3, ly:1, xname:"x in m", yname:"y in cm", fn:[[phq1WeSin(2, 6, 0)]]})],
+    ["Eine 17 cm lange Pfeife ist an einem Ende geschlossen ($c = 340 [m/s]$). Bestimmen Sie die Frequenz des Grundtons.", "", ["Die Luft hat am geschlossenen Ende einen Bewegungsknoten.", "Am offenen Ende ist ebenfalls ein Bewegungsknoten.", "Die Pfeife ist $~{λ|2}$ lang, also $λ = 0,34 [m]$.", "$f = ~{340|0,34} [Hz] = 1\u202f000 [Hz]$"], 2, "Offenes Ende wie ein festes Saitenende behandelt", "Am offenen Ende ist ein Bewegungsbauch.",
+      "Die Luft kann dort frei schwingen. Die Pfeife ist $~{λ|4}$ lang, also $λ = 0,68 [m]$ und $f = 500 [Hz]$."],
+    ["Ein Ton mit 500 Hz geht von Luft (340 m/s) in Wasser (1\u202f480 m/s) über. Bestimmen Sie die Wellenlänge im Wasser.", "", ["In Luft: $λ = ~{340|500} [m] = 0,68 [m]$", "Im Wasser ist der Schall etwa 4,35-mal so schnell.", "Die Frequenz steigt deshalb auf etwa 2\u202f175 Hz.", "Im Wasser: $λ = ~{1480|2175} [m] ≈ 0,68 [m]$"], 3, "Frequenz statt Wellenlänge geändert", "Die Frequenz bleibt bei 500 Hz.",
+      "Die Quelle gibt die Frequenz vor. Im Wasser ist $λ = ~{1480|500} [m] = 2,96 [m]$, also etwa 4,35-mal so groß wie in Luft."],
+    ["Zwei Lautsprecher schwingen genau gegenphasig, $λ = 0,50 [m]$. Punkt P ist 2,0 m und 3,0 m von ihnen entfernt. Maximum oder Minimum?", "", ["Gangunterschied: $Δs = 3,0 [m] - 2,0 [m] = 1,0 [m]$", "Das sind genau $2·λ$.", "In P trifft Berg auf Berg.", "In P liegt ein Maximum."], 3, "Gegenphasige Quellen wie gleichphasige behandelt", "In P trifft Berg auf Tal.",
+      "Ein Weg von $2·λ$ mehr ändert nichts daran, dass die Quellen gegenphasig schwingen. In P liegt ein Minimum."],
+    ["Intensität hinter einem Doppelspalt: $d = 0,25 [mm]$, Schirmabstand $e = 2,0 [m]$, kleine Winkel. Bestimmen Sie die Wellenlänge.", "", ["Äußere Maxima: $-10 [mm]$ und $10 [mm]$", "$Δa = ~{20 [mm]|5} = 4 [mm]$", "$λ = ~{Δa·d|e}$", "$λ = ~{4·0,25|2000} [mm]$", "$λ = 0,0005 [mm]$, also 500 nm"], 2, "Maxima statt Abstände gezählt", "$Δa = ~{20 [mm]|4} = 5 [mm]$",
+      "Zwischen fünf Maxima liegen vier Abstände. Damit ist $λ = 0,000625 [mm]$, also 625 nm.",
+      phq1WeDia({xmin:-12, xmax:12, ymin:0, ymax:1.2, gx:1, gy:0.2, lx:5, xname:"x in mm", yname:"Intensität", fn:[[function(x){ var c = Math.cos(Math.PI*x/5); return c*c; }]]})],
+    ["Licht mit 500 nm fällt senkrecht auf ein Gitter mit $g = 2,0 [µm]$. Wie weit ist das Maximum 2. Ordnung von der Mitte entfernt (Schirmabstand 1,00 m)?", "", ["1. Ordnung: $sin(α_{1}) = ~{500|2000} = 0,25$", "$α_{1} ≈ 14,5°$", "2. Ordnung: $α_{2} = 2·α_{1} ≈ 29,0°$", "$a = 1,00 [m]·tan(29,0°) ≈ 0,55 [m]$"], 3, "Winkel statt Sinus verdoppelt", "2. Ordnung: $sin(α_{2}) = 2·0,25$, also $α_{2} = 30,0°$",
+      "Es gilt $g·sin(α) = k·λ$. Proportional zur Ordnung ist der Sinus, nicht der Winkel. Damit ist $a ≈ 0,58 [m]$."],
+    ["Im Michelson-Interferometer ($λ = 600 [nm]$) wird ein Spiegel um 1,8 µm verschoben. Wie viele Maxima ziehen vorbei? (eA)", "", ["$1,8 [µm] = 1\u202f800 [nm]$", "Der Gangunterschied ändert sich um 1\u202f800 nm.", "Das sind $1\u202f800 : 600 = 3$ Wellenlängen.", "Es ziehen 3 Maxima vorbei."], 2, "Hinweg und Rückweg des Lichts nicht beachtet", "Der Gangunterschied ändert sich um 3\u202f600 nm.",
+      "Das Licht läuft den zusätzlichen Weg hin und zurück. Es sind 6 Wellenlängen, also 6 Maxima."],
+    ["Weißes Licht fällt senkrecht auf ein Gitter. Wo liegt Rot im Spektrum 1. Ordnung?", "", ["Sichtbares Licht: Rot hat die kleinste Wellenlänge.", "Für die 1. Ordnung gilt $sin(α) = ~{λ|g}$.", "Zu Rot gehört also der kleinste Winkel.", "Rot liegt innen, Violett außen."], 1, "Wellenlänge und Frequenz verwechselt", "Sichtbares Licht: Rot hat die größte Wellenlänge.",
+      "Rot hat die kleinste Frequenz und wegen $λ = ~{c|f}$ die größte Wellenlänge. Es liegt außen, Violett innen."]
+  ] },
+  memory:{ unter:"Fachwörter, kleine Bilder, Gründe, Rechnungen und typische Fehler", a:[
+    ["begriff", "Begriff # Wellen&shy;front", "Bedeutung # verbindet benachbarte Punkte gleicher Phase", "Zum Beispiel ein langer Wellenberg. Die Welle läuft senkrecht zu ihr."],
+    ["begriff", "Begriff # kohärente Quellen", "Bedeutung # Ihre Phasen&shy;differenz bleibt konstant.", "Nur dann bleibt das Interferenzmuster an seinem Ort."],
+    ["begriff", "Begriff # Brechung", "Bedeutung # neue Richtung nach schrägem Übergang in ein anderes Medium", "Ursache ist die andere Ausbreitungsgeschwindigkeit."],
+    ["begriff", "Begriff # Gitter&shy;konstante", "Bedeutung # Abstand benachbarter Spalte", "Bei 100 Strichen pro mm sind es 0,01 mm."],
+    ["begriff", "Begriff (eA) # Michelson-Inter&shy;ferometer", "Bedeutung # Gerät, das winzige Spiegel&shy;wege misst", "Schon $~{λ|4}$ Spiegelweg macht aus einem Maximum ein Minimum."],
+    ["darst", "Momentbild # Welle, wiederholt sich nach 3 m", "Wellenlänge # 3 m", "Nach 3 m beginnt die Welle von vorn. Nach 1,5 m ist es erst die Hälfte.", phq1WkWelle()],
+    ["darst", "Stehende Welle # zwei Bäuche auf 0,8 m", "Wellenlänge # 0,8 m", "Zwei Bäuche sind zusammen eine Wellenlänge.", phq1WkSeil(2, "0,8 m")],
+    ["darst", "Stehende Welle # drei Bäuche auf 0,9 m", "Wellenlänge # 0,6 m", "Ein Bauch ist 0,3 m lang, das ist $~{λ|2}$.", phq1WkSeil(3, "0,9 m")],
+    ["darst", "Wellen am Spalt # Fronten hinter dem Spalt fast halbkreisförmig", "Spaltbreite # etwa so groß wie $λ$", "Am engen Spalt ist die Beugung stark.", phq1WkSpalt(13)],
+    ["darst", "Wellen am Spalt # Fronten hinter dem Spalt fast gerade", "Spaltbreite # viel größer als $λ$", "Die Welle läuft fast geradeaus weiter, nur am Rand wird sie etwas gebeugt.", phq1WkSpalt(55)],
+    ["erkl", "Frage # Warum treibt eine Boje nicht mit den Wellen zum Strand?", "Antwort # Wellen trans&shy;portieren Energie, aber keine Materie.", "Das Wasser unter der Boje schwingt nur um seine Ruhelage."],
+    ["erkl", "Frage # Warum ergeben zwei Taschen&shy;lampen kein Interferenz&shy;muster?", "Antwort # Ihre Phasen&shy;differenz ändert sich ständig.", "Das Licht der beiden Lampen ist nicht kohärent, das Muster verwischt."],
+    ["erkl", "Frage # Warum macht ein gedrehter Polfilter einen LCD-Bildschirm dunkel?", "Antwort # Das Licht vom Bildschirm schwingt nur in einer Richtung.", "Steht der Filter senkrecht dazu, lässt er nichts durch."],
+    ["erkl", "Frage # Warum zerlegt ein Gitter weißes Licht in Farben?", "Antwort # Zu jeder Wellenlänge gehört ein eigener Winkel.", "In der 1. Ordnung gilt $sin(α) = ~{λ|g}$."],
+    ["verf", "Aufgabe # Gitter mit 400 Strichen pro mm: Gitter&shy;konstante", "Ergebnis # 2,5 µm", "$1\u202f000 [µm] : 400 = 2,5 [µm]$"],
+    ["verf", "Aufgabe # Licht mit 532 nm geht von Luft in Wasser ($n = 1,33$): $λ$", "Ergebnis # 400 nm", "$532 [nm] : 1,33 = 400 [nm]$, die Frequenz bleibt gleich."],
+    ["verf", "Aufgabe # Saite 0,65 m, Grundton 200 Hz: $c$ auf der Saite", "Ergebnis # 260 m/s", "$λ = 2·0,65 [m] = 1,30 [m]$ und $c = 1,30·200 [m/s]$"],
+    ["verf", "Aufgabe (kleine Winkel) # $λ = 600 [nm]$, $d = 0,3 [mm]$, $e = 2 [m]$: Streifen&shy;abstand", "Ergebnis # 4 mm", "$Δa = ~{λ·e|d} = ~{6·10^{-7}·2|3·10^{-4}} [m] = 4·10^{-3} [m]$"],
+    ["verf", "Aufgabe (eA) # Einzelspalt mit $b = 4·λ$: $sin(α)$ im 1. Minimum", "Ergebnis # 0,25", "$b·sin(α) = λ$, also $sin(α) = ~{1|4}$"],
+    ["fehler", "Falsche Aussage # Stehende Welle, zwei Bäuche auf 1 m: $λ = 0,5 [m]$", "Fehler # Knoten&shy;abstand mit $λ$ ver&shy;wechselt", "Von Knoten zu Knoten ist es $~{λ|2}$. Richtig ist $λ = 1 [m]$."],
+    ["fehler", "Falsche Aussage # In Glas hat Licht eine kleinere Frequenz als in Luft.", "Fehler # falsche Größe beim Medien&shy;wechsel geändert", "Kleiner werden Geschwindigkeit und Wellenlänge. Die Frequenz gibt die Quelle vor."],
+    ["fehler", "Falsche Aussage # Rückt man die zwei Spalte zusammen, rücken auch die Streifen zusammen.", "Fehler # Spalt&shy;abstand und Streifen&shy;abstand für pro&shy;portional gehalten", "Der Streifenabstand ist antiproportional zu $d$, sie rücken auseinander."],
+    ["fehler", "Falsche Aussage # Am Gitter wird Blau stärker abgelenkt als Rot.", "Fehler # kleinerer Wellenlänge den größeren Winkel gegeben", "Rot hat die größere Wellenlänge und liegt weiter außen."],
+    ["fehler", "Falsche Aussage # Doppelte Amplitude heißt doppelte Intensität.", "Fehler # Amplitude nicht quadriert", "Die Intensität ist proportional zum Quadrat der Amplitude, sie wird viermal so groß."]
+  ] },
+  domino:{ unter:"Ein Versuchstag mit Lautsprechern, Laser, Doppelspalt und Gitter", kopf:"Ein Kurs experimentiert erst mit Schall ($c = 340 [m/s]$), dann mit Laserlicht ($c = 3,0·10^{8} [m/s]$).", start:"Der Lautsprecher ist an.", a:[
+    ["Der Lautsprecher sendet einen Ton mit 850 Hz. Wie groß ist die Wellenlänge?", "Schall mit<br>850 Hz:<br>$λ$?", "40 cm", "$λ = ~{340|850} [m] = 0,40 [m]$", "Geschwindigkeit durch Frequenz",
+      "2,5 m # Das ist 850 : 340. Teilen Sie umgekehrt.", "0,4 cm # 340 : 850 ist 0,4, aber in Metern."],
+    ["Eine Wand reflektiert den Ton ($λ = 40 [cm]$), eine stehende Welle entsteht. Welchen Abstand haben benachbarte Knoten?", "$λ = 40 [cm]$:<br>Abstand der<br>Knoten?", "20 cm", "$~{λ|2} = 20 [cm]$", "Zwischen zwei Knoten liegt genau ein Bauch.",
+      "80 cm # Halbieren Sie, statt zu verdoppeln.", "10 cm # So weit ist es vom Knoten zum nächsten Bauch."],
+    ["Zwei Lautsprecher senden gleichphasig. P ist 1,5 m und 2,1 m von ihnen entfernt. Wie groß ist der Gangunterschied?", "Wege 1,5 m<br>und 2,1 m:<br>$Δs$?", "60 cm", "$Δs = 2,1 [m] - 1,5 [m] = 0,6 [m]$", "Um wie viel ist ein Weg länger als der andere?",
+      "3,6 m # Das ist die Summe. Gefragt ist der Unterschied.", "1,8 m # Das ist der Mittelwert der beiden Wege."],
+    ["Welches Vielfache der Wellenlänge 40 cm ist $Δs = 60 [cm]$?", "60 cm bei<br>$λ = 40 [cm]$:<br>$Δs$ in $λ$?", "$1,5·λ$", "60 : 40 = 1,5", "Wie oft passt $λ$ in den Gangunterschied?",
+      "$0,67·λ$ # Das ist 40 : 60. Teilen Sie umgekehrt.", "$3·λ$ # Das ist die Zahl der halben Wellenlängen."],
+    ["Beide Quellen schwingen gleichphasig. Was liegt an einem Ort mit $Δs = 1,5·λ$?", "$Δs = 1,5·λ$:<br>was liegt<br>dort?", "Minimum", "Berg trifft auf Tal, die Wellen kommen gegenphasig an.", "Was trifft dort auf einen Wellenberg?",
+      "Maximum # Dafür muss $Δs$ ein ganzes Vielfaches von $λ$ sein.", "0. Ordnung # Dort ist der Gangunterschied null."],
+    ["Der Kurs wechselt zum Laser mit $f = 5,0·10^{14} [Hz]$. Wie groß ist die Wellenlänge des Lichts?", "Licht mit<br>$5·10^{14} [Hz]$:<br>$λ$?", "600 nm", "$λ = ~{3,0·10^{8}|5,0·10^{14}} [m] = 6,0·10^{-7} [m]$", "Rechnen Sie zuerst 3 : 5 und 8 − 14.",
+      "6 nm # $6·10^{-7} [m]$: 1 nm ist $10^{-9} [m]$, nicht $10^{-7} [m]$.", "6\u202f000 nm # $6·10^{-7} [m]$: 1 nm ist $10^{-9} [m]$, nicht $10^{-10} [m]$."],
+    ["Licht mit 600 nm trifft auf einen Doppelspalt: $d = 0,20 [mm]$, $e = 2,5 [m]$. Wie groß ist der Streifenabstand (kleine Winkel)?", "600 nm,<br>0,2 mm,<br>2,5 m: $Δa$?", "7,5 mm", "$Δa = ~{λ·e|d} = ~{6,0·10^{-7}·2,5|2,0·10^{-4}} [m] = 7,5·10^{-3} [m]$", "Wellenlänge mal Schirmabstand, durch den Spaltabstand",
+      "15 mm # So weit liegen die beiden Maxima 1. Ordnung auseinander.", "3,75 mm # So weit ist es vom Maximum zum nächsten Minimum."],
+    ["Der Laserstrahl (600 nm in Luft) läuft durch ein Wasserbecken ($n = 1,33$). Wie groß ist seine Wellenlänge im Wasser?", "600 nm in<br>Wasser<br>(1,33): $λ$?", "451 nm", "$600 [nm] : 1,33 ≈ 451 [nm]$", "Im Wasser ist Licht langsamer, die Frequenz bleibt gleich.",
+      "798 nm # Im Wasser wird $λ$ kleiner. Teilen, nicht multiplizieren.", "599 nm # Teilen Sie durch $n$, statt $n$ abzuziehen."],
+    ["Statt des Doppelspalts kommt ein Gitter mit 625 Strichen pro mm in den Strahl. Wie groß ist die Gitterkonstante?", "625 Striche<br>pro mm:<br>$g$?", "1,6 µm", "$1\u202f000 [µm] : 625 = 1,6 [µm]$", "Wie viel Platz hat ein Strich auf 1 mm?",
+      "0,625 µm # Das ist 625 : 1\u202f000. Teilen Sie umgekehrt.", "16 µm # 1 mm sind 1\u202f000 µm, nicht 10\u202f000 µm."],
+    ["Licht mit 600 nm fällt senkrecht auf dieses Gitter ($g = 1,6 [µm]$). Wie groß ist $sin(α)$ in der 1. Ordnung?", "600 nm, $g$<br>1,6 µm:<br>$sin(α_{1})$?", "0,375", "$sin(α) = ~{λ|g} = ~{0,6|1,6} = 0,375$", "Beide Längen in derselben Einheit einsetzen",
+      "2,67 # Umgekehrt teilen. Ein Sinus ist nie größer als 1.", "0,96 # Das ist 0,6 · 1,6. Sie müssen teilen."],
+    ["In der 1. Ordnung ist $sin(α) = 0,375$. Welche ist die höchste Ordnung $k$, die auftritt?", "$sin(α_{1})$<br>= 0,375:<br>größtes $k$?", "$k = 2$", "$2·0,375 = 0,75$ geht, $3·0,375 = 1,125$ ist größer als 1.", "$sin(α)$ darf höchstens 1 sein.",
+      "$k = 3$ # Dann wäre $sin(α) = 1,125$, das gibt es nicht.", "$k = 1$ # Auch bei $k = 2$ ist $sin(α)$ noch kleiner als 1."],
+    ["Wie viele Maxima entstehen insgesamt, wenn die höchste Ordnung $k = 2$ ist?", "bis $k = 2$:<br>wie viele<br>Maxima?", "5 Maxima", "Eines in der Mitte und je zwei auf beiden Seiten: 1 + 2 · 2 = 5", "Das Muster ist symmetrisch zur Mitte.",
+      "4 Maxima # Das Maximum in der Mitte fehlt.", "3 Maxima # Die Ordnungen gibt es auf beiden Seiten."]
+  ] },
+  speed:{ unter:"Wellengrößen, Medien, stehende Wellen, Interferenz, Doppelspalt, Gitter, Licht, Einzelspalt und Michelson", a:[
+    ["Wellen und Medien",
+      [1, "$λ = 2 [m]$ und $f = 5 [Hz]$", "Geschwindigkeit?", ["10 m/s", "2,5 m/s", "0,4 m/s", "7 m/s"], "2 · 5 = 10", ["Multiplizieren, nicht teilen.", "Multiplizieren, nicht teilen.", "Multiplizieren, nicht addieren."]],
+      [1, "$c = 12 [m/s]$ und $f = 4 [Hz]$", "Wellenlänge?", ["3 m", "48 m", "0,33 m", "8 m"], "12 : 4 = 3", ["Teilen, nicht multiplizieren.", "$c$ durch $f$, nicht umgekehrt.", "Teilen, nicht subtrahieren."]],
+      [1, "Schall mit 340 m/s und $λ = 2 [m]$", "Frequenz?", ["170 Hz", "680 Hz", "342 Hz", "85 Hz"], "340 : 2 = 170", ["Teilen, nicht multiplizieren.", "Teilen, nicht addieren.", ""]],
+      [1, "Schall in Luft", "Schwingung und Ausbreitung sind …", ["parallel", "senkrecht", "unter 45°", "ohne Zusammenhang"], "Schall in Luft ist eine Longitudinalwelle.", ["Das gilt bei Transversalwellen.", "", ""]],
+      [1, "Transversale Seilwelle, läuft nach rechts.", "Ein Seilstück bewegt sich …", ["quer zum Seil", "mit nach rechts", "nach links", "gar nicht"], "Es schwingt um seine Ruhelage.", ["Nach rechts läuft Energie, keine Materie.", "", "Es schwingt, sobald die Welle da ist."]],
+      [2, "Welle geht in ein anderes Medium über.", "Was bleibt immer gleich?", ["Frequenz", "Wellenlänge", "Geschwindigkeit", "Richtung"], "Die Quelle gibt die Frequenz vor.", ["Mit $c$ ändert sich auch $λ$.", "$c$ hängt vom Medium ab.", "Bei schrägem Einfall wird die Welle gebrochen."]],
+      [2, "Schall in Luft, doppelte Frequenz", "Wellenlänge?", ["halb so groß", "doppelt so groß", "gleich groß", "ein Viertel so groß"], "$λ = c : f$ mit gleichem $c$", ["$λ$ ist antiproportional zu $f$.", "Gleich bleibt $c$, nicht $λ$.", "$f$ wird nicht quadriert."]],
+      [2, "Wasserwellen werden im flachen Wasser langsamer.", "Wellenlänge?", ["kleiner", "größer", "unverändert", "null"], "Gleiche Frequenz, kleineres $c$", ["$λ$ ist proportional zu $c$.", "Unverändert bleibt nur die Frequenz.", ""]],
+      [2, "Welle läuft schräg in ein langsameres Medium.", "Sie wird …", ["zum Lot hin gebrochen", "vom Lot weg gebrochen", "nicht gebrochen", "ganz verschluckt"], "Kleineres $c$, kleinerer Winkel zum Lot", ["Das gilt beim Übergang ins schnellere Medium.", "Das gilt bei senkrechtem Einfall.", ""]],
+      [2, "$c = 30 [m/s]$ und $T = 0,2 [s]$", "Wellenlänge?", ["6 m", "150 m", "60 m", "3 m"], "In einer Periode läuft sie 30 · 0,2 = 6.", ["$c$ mal $T$, nicht $c$ durch $T$", "Das ist 30 · 2. $T$ ist aber 0,2 s.", ""]],
+      [2, "Wasserwellen mit $λ = 3 [cm]$", "Stärkste Beugung bei Spaltbreite …", ["2 cm", "20 cm", "50 cm", "2 m"], "Je kleiner der Spalt gegenüber $λ$, desto stärker", ["Dieser Spalt ist viel breiter als $λ$.", "Dieser Spalt ist viel breiter als $λ$.", "Dieser Spalt ist viel breiter als $λ$."]],
+      [3, "Welle läuft 12 m in 3 s, $λ = 2 [m]$.", "Frequenz?", ["2 Hz", "8 Hz", "4 Hz", "6 Hz"], "$c = 4 [m/s]$, dann 4 : 2 = 2", ["$c$ durch $λ$, nicht mal $λ$", "4 m/s ist die Geschwindigkeit.", "6 Wellenlängen in 3 s: noch durch 3 teilen."]]],
+    ["Überlagerung, stehende Wellen, Doppler",
+      [1, "Wellenberg trifft auf Wellenberg.", "Was geschieht?", ["Verstärkung", "Abschwächung", "Brechung", "Reflexion"], "Die Auslenkungen addieren sich.", ["Dafür muss Berg auf Tal treffen.", "", ""]],
+      [1, "Zwei Wellen, je 3 cm Amplitude, gleichphasig", "Amplitude zusammen?", ["6 cm", "3 cm", "0 cm", "9 cm"], "3 + 3 = 6", ["Die Auslenkungen addieren sich.", "Das gilt, wenn sie gegenphasig sind.", "Addieren, nicht multiplizieren."]],
+      [1, "Stehende Welle mit $λ = 60 [cm]$", "Abstand benachbarter Bäuche?", ["30 cm", "60 cm", "15 cm", "120 cm"], "Von Bauch zu Bauch ist es $λ : 2$.", ["Von Bauch zu Bauch ist es nur $λ : 2$.", "So weit ist es vom Bauch zum Knoten.", "Halbieren, nicht verdoppeln."]],
+      [1, "Stehende Welle, Knoten alle 4 cm", "Wellenlänge?", ["8 cm", "4 cm", "2 cm", "16 cm"], "Der Knotenabstand ist $λ : 2$.", ["Der Knotenabstand ist erst $λ : 2$.", "Verdoppeln, nicht halbieren.", "Nur einmal verdoppeln."]],
+      [2, "Wege 20 cm und 35 cm, $λ = 5 [cm]$", "Gangunterschied?", ["$3·λ$", "$11·λ$", "$7·λ$", "$4·λ$"], "35 − 20 = 15 und 15 : 5 = 3", ["Die Wege subtrahieren, nicht addieren.", "Das ist nur der längere Weg.", "Das ist nur der kürzere Weg."]],
+      [2, "Zwei gleichphasige Quellen", "Welches $Δs$ gibt ein Minimum?", ["$2,5·λ$", "$2·λ$", "$3·λ$", "$0$"], "Minimum: $0,5·λ$; $1,5·λ$; $2,5·λ$; …", ["Ganze Vielfache geben ein Maximum.", "Ganze Vielfache geben ein Maximum.", "Dort liegt das Maximum 0. Ordnung."]],
+      [2, "Saite, 50 cm lang, feste Enden", "Wellenlänge im Grundton?", ["100 cm", "50 cm", "25 cm", "200 cm"], "Ein Bauch ist $λ : 2$ lang.", ["Auf die Saite passt nur $λ : 2$.", "Verdoppeln, nicht halbieren.", "Das gilt für eine einseitig geschlossene Pfeife."]],
+      [2, "Saite: Grundton 110 Hz", "Frequenz bei zwei Bäuchen?", ["220 Hz", "110 Hz", "55 Hz", "330 Hz"], "Halbe Wellenlänge, doppelte Frequenz", ["Das ist der Grundton mit einem Bauch.", "Kürzere Wellenlänge heißt höhere Frequenz.", "Das gilt bei drei Bäuchen."]],
+      [2, "Ein hupendes Auto fährt von Ihnen weg.", "Der Ton klingt …", ["tiefer als im Stand", "höher als im Stand", "wie im Stand", "immer höher"], "Die Wellenfronten kommen in größerem Abstand an.", ["Das gilt beim Heranfahren.", "Das gilt, wenn das Auto steht.", ""]],
+      [2, "Amplituden 7 cm und 4 cm, gegenphasig", "Amplitude zusammen?", ["3 cm", "11 cm", "0 cm", "5,5 cm"], "7 − 4 = 3", ["Das gilt, wenn sie gleichphasig sind.", "Null wird es nur bei gleichen Amplituden.", "Subtrahieren, nicht den Mittelwert bilden."]],
+      [3, "Zwei gleiche Wellen verstärken sich maximal.", "Intensität gegenüber einer?", ["4-fach", "2-fach", "8-fach", "gleich"], "Doppelte Amplitude, 2² = 4", ["2-fach ist die Amplitude, sie wird quadriert.", "2² ist 4, nicht 8.", ""]]],
+    ["Doppelspalt und Gitter",
+      [1, "Doppelspalt mit rotem Laserlicht", "Mitte des Schirms?", ["heller Streifen", "dunkler Streifen", "kein Licht", "weißer Streifen"], "Dort ist $Δs = 0$, das Licht verstärkt sich.", ["In der Mitte ist $Δs = 0$: Verstärkung.", "In der Mitte ist $Δs = 0$: Verstärkung.", "Das gilt für weißes Licht."]],
+      [1, "Gitter mit 100 Strichen pro mm", "Gitterkonstante?", ["10 µm", "100 µm", "1 µm", "0,1 µm"], "1 mm = 1\u202f000 µm, 1\u202f000 : 100 = 10", ["100 ist die Zahl der Striche.", "", "Das ist 100 : 1\u202f000. Umgekehrt teilen."]],
+      [1, "Doppelspalt, Schirm doppelt so weit weg", "Streifenabstand?", ["doppelt so groß", "halb so groß", "gleich groß", "viermal so groß"], "$Δa$ ist proportional zu $e$.", ["$Δa$ ist proportional zu $e$.", "Gleich bleiben die Winkel.", "$e$ wird nicht quadriert."]],
+      [2, "Doppelspalt, doppelter Spaltabstand (kleine Winkel)", "Streifenabstand?", ["halb so groß", "doppelt so groß", "gleich groß", "ein Viertel so groß"], "$Δa$ ist antiproportional zu $d$.", ["$d$ steht im Nenner.", "$Δa = λ·e : d$ hängt von $d$ ab.", "$d$ wird nicht quadriert."]],
+      [2, "Maxima bei 0 mm, 4 mm, 8 mm, 12 mm", "Streifenabstand?", ["4 mm", "12 mm", "3 mm", "6 mm"], "Von einem Maximum zum nächsten sind es 4 mm.", ["Das sind drei Abstände.", "Vier Maxima, aber nur drei Abstände.", ""]],
+      [2, "Doppelspalt: 1. Minimum neben der Mitte", "Gangunterschied?", ["$λ : 2$", "$λ$", "$λ : 4$", "$0$"], "Berg trifft dort auf Tal.", ["Dort liegt das Maximum 1. Ordnung.", "", "Das gilt genau in der Mitte."]],
+      [2, "Maximum 3. Ordnung: 9 mm neben der Mitte", "$Δa$ (kleine Winkel)?", ["3 mm", "9 mm", "4,5 mm", "2,25 mm"], "Drei Abstände: 9 : 3 = 3", ["Bis dahin sind es drei Abstände.", "Es sind drei Abstände, nicht zwei.", "Es sind drei Abstände, nicht vier."]],
+      [2, "Gitter: $λ = 600 [nm]$ und $g = 3 [µm]$", "$sin(α)$ in der 1. Ordnung?", ["0,2", "5", "0,4", "0,02"], "600 : 3\u202f000 = 0,2", ["$λ$ durch $g$, nicht umgekehrt.", "Das gilt in der 2. Ordnung.", "3 µm sind 3\u202f000 nm, nicht 30\u202f000 nm."]],
+      [2, "Gitter: $sin(α) = 0,4$ in der 1. Ordnung", "Höchste Ordnung?", ["2", "1", "3", "4"], "0,8 geht, 1,2 ist größer als 1.", ["2 · 0,4 = 0,8 geht auch noch.", "3 · 0,4 = 1,2 ist größer als 1.", "4 · 0,4 = 1,6 ist größer als 1."]],
+      [2, "Mehr Spalte beleuchtet, gleicher Abstand", "Die Maxima werden …", ["schmaler", "breiter", "dunkler", "verschoben"], "Neben den Maxima löscht sich mehr Licht aus.", ["Je mehr Spalte, desto schärfer die Maxima.", "Mehr Spalte lassen mehr Licht durch.", "Die Lage hängt nur vom Spaltabstand ab."]],
+      [3, "Gitter statt mit 400 nm mit 600 nm beleuchtet", "$sin(α)$ (1. Ordnung) wird …", ["1,5-mal so groß", "0,67-mal so groß", "2-mal so groß", "nicht verändert"], "$sin(α)$ ist proportional zu $λ$: 600 : 400", ["Größeres $λ$ heißt größerer Winkel.", "Der Faktor ist 600 : 400.", "$sin(α) = λ : g$ hängt von $λ$ ab."]]],
+    ["Licht und Spektren",
+      [1, "Kleinste Wellenlänge", "Welche Strahlung?", ["Röntgenstrahlung", "Ultraviolett", "Infrarot", "Mikrowellen"], "Sie hat zugleich die größte Frequenz.", ["Röntgenstrahlung ist noch kurzwelliger.", "Infrarot ist langwelliger als sichtbares Licht.", "Mikrowellen sind noch langwelliger als Infrarot."]],
+      [1, "Sichtbares Licht", "Mögliche Wellenlänge?", ["500 nm", "50 nm", "5\u202f000 nm", "5 mm"], "Sichtbar: etwa 400 nm bis 750 nm", ["Das ist Ultraviolett.", "Das ist Infrarot.", "Das sind Mikrowellen."]],
+      [1, "Größte Frequenz im sichtbaren Licht", "Welche Farbe?", ["Violett", "Rot", "Grün", "Gelb"], "Violett hat die kleinste Wellenlänge.", ["Rot hat die größte Wellenlänge.", "", ""]],
+      [1, "Licht im Vakuum", "Geschwindigkeit etwa?", ["$3·10^{8} [m/s]$", "$3·10^{6} [m/s]$", "$3·10^{5} [m/s]$", "$3·10^{2} [m/s]$"], "Das sind 300\u202f000 km/s.", ["", "Das ist der Wert in km/s.", "Das ist etwa die Schallgeschwindigkeit."]],
+      [1, "Von Infrarot zu Ultraviolett", "Die Frequenz …", ["steigt", "sinkt", "bleibt gleich", "wird null"], "Die Wellenlänge sinkt, $c$ bleibt gleich.", ["Es sinkt die Wellenlänge.", "Gleich bleibt $c$ im Vakuum.", ""]],
+      [2, "Funkwelle mit 1 GHz, $c = 3·10^{8} [m/s]$", "Wellenlänge?", ["30 cm", "3 cm", "3 m", "30 m"], "$3·10^{8} : 10^{9} = 0,3$", ["Das gilt bei 10 GHz.", "Das gilt bei 100 MHz.", "Das gilt bei 10 MHz."]],
+      [2, "Weißes Licht am Gitter, Maximum 0. Ordnung", "Welche Farbe?", ["Weiß", "Rot", "Violett", "Grün"], "Dort ist $Δs = 0$ für alle Farben.", ["Rot liegt ab der 1. Ordnung ganz außen.", "Violett liegt in der 1. Ordnung innen.", ""]],
+      [2, "Licht in Glas mit $n = 1,5$", "Geschwindigkeit?", ["$2,0·10^{8} [m/s]$", "$3,0·10^{8} [m/s]$", "$4,5·10^{8} [m/s]$", "$1,5·10^{8} [m/s]$"], "$3,0·10^{8} : 1,5 = 2,0·10^{8}$", ["So schnell ist Licht im Vakuum.", "Durch $n$ teilen, nicht multiplizieren.", "Durch 1,5 teilen, nicht durch 2."]],
+      [2, "Lichtwelle im Vakuum", "Winkel zwischen $>{E}$ und $>{B}$?", ["90°", "0°", "45°", "180°"], "Beide stehen auch senkrecht zur Ausbreitung.", ["Parallel sind sie nicht.", "", ""]],
+      [2, "Zwei Polarisationsfilter, um 90° gekreuzt", "Dahinter ist es …", ["dunkel", "heller als vorher", "so hell wie vorher", "farbig"], "Unter 90° bleibt keine Komponente übrig.", ["Ein Filter macht Licht nie heller.", "", ""]],
+      [3, "Dunkle Linien im Sonnenspektrum", "Welcher Vorgang?", ["Absorption", "Beugung", "Brechung", "Reflexion"], "Atome in der Hülle nehmen passende Photonen auf.", ["", "", ""]]],
+    ["Einzelspalt und Michelson (eA)",
+      [1, "Muster hinter einem Einzelspalt", "Am hellsten ist es …", ["in der Mitte", "ganz außen", "im 1. Minimum", "überall gleich"], "Dort liegt das breite Hauptmaximum.", ["Nach außen wird es dunkler.", "Dort ist es dunkel.", ""]],
+      [1, "Einzelspalt, Mitte des Schirms", "$Δs$ der Randstrahlen?", ["$0$", "$λ$", "$λ : 2$", "$2·λ$"], "Beide Wege sind gleich lang.", ["Das gilt im 1. Minimum.", "", ""]],
+      [1, "Der Einzelspalt wird breiter gemacht.", "Das Hauptmaximum wird …", ["schmaler", "breiter", "dunkler", "verdoppelt"], "$sin(α) = λ : b$ wird kleiner.", ["Breiter wird es bei schmalerem Spalt.", "Mehr Licht kommt durch.", ""]],
+      [2, "Einzelspalt: Licht mit größerer Wellenlänge", "Das Hauptmaximum wird …", ["breiter", "schmaler", "verschoben", "nicht verändert"], "$sin(α) = λ : b$ wird größer.", ["$sin(α)$ ist proportional zu $λ$.", "Es bleibt in der Mitte.", "$sin(α) = λ : b$ hängt von $λ$ ab."]],
+      [2, "Einzelspalt: $λ = 500 [nm]$ und $b = 5 [µm]$", "$sin(α)$, 1. Minimum?", ["0,1", "10", "0,05", "1"], "500 : 5\u202f000 = 0,1", ["$λ$ durch $b$, nicht umgekehrt.", "Es gilt $b·sin(α) = λ$, nicht $λ : 2$.", "5 µm sind 5\u202f000 nm, nicht 500 nm."]],
+      [2, "Einzelspalt: 1. Minimum bei $sin(α) = 0,5$", "Spaltbreite?", ["$2·λ$", "$0,5·λ$", "$λ$", "$4·λ$"], "$b = λ : 0,5 = 2·λ$", ["Durch 0,5 teilen, nicht multiplizieren.", "Dann wäre $sin(α) = 1$.", "Dann wäre $sin(α) = 0,25$."]],
+      [2, "Einzelspalt halb so breit (kleine Winkel)", "Breite des Hauptmaximums?", ["doppelt so groß", "halb so groß", "gleich groß", "viermal so groß"], "Die Breite ist antiproportional zu $b$.", ["Schmaler Spalt, breites Maximum", "$sin(α) = λ : b$ hängt von $b$ ab.", "$b$ wird nicht quadriert."]],
+      [1, "Michelson: Ein Spiegel wird um 100 nm verschoben.", "$Δs$ ändert sich um …", ["200 nm", "100 nm", "50 nm", "400 nm"], "Das Licht läuft hin und zurück.", ["Das Licht läuft hin und zurück.", "Verdoppeln, nicht halbieren.", "Nur einmal verdoppeln."]],
+      [2, "Michelson: von einem Maximum zum nächsten", "Spiegelweg?", ["$λ : 2$", "$λ$", "$λ : 4$", "$2·λ$"], "$Δs$ ändert sich dann um $λ$.", ["Um $λ$ ändert sich $Δs$.", "Dann ist man erst im Minimum.", "Halbieren, nicht verdoppeln."]],
+      [3, "Michelson: 10 Maxima ziehen vorbei, $λ = 600 [nm]$", "Spiegelweg?", ["3 µm", "6 µm", "12 µm", "0,3 µm"], "$Δs$: 6 µm, der Spiegel: halb so viel", ["Um 6 µm ändert sich $Δs$.", "Halbieren, nicht verdoppeln.", "Das gilt für ein einziges Maximum."]],
+      [3, "Michelson: Spiegelweg 1 µm, $λ = 500 [nm]$", "Maxima, die vorbeiziehen?", ["4", "2", "1", "8"], "$Δs$ ändert sich um 2 µm = $4·λ$.", ["Das Licht läuft hin und zurück.", "Erst verdoppeln, dann durch $λ$ teilen.", ""]]]
+  ] },
+  kreuz:{ unter:"Fachwörter zu Wellen, Interferenz, stehenden Wellen und Licht", a:[
+    "Huygens # Nach ihm ist das Prinzip der Elementarwellen benannt.",
+    "Wellenfront # Linie aus Punkten gleicher Phase, zum Beispiel ein langer gerader Berg auf dem Wasser",
+    "Gangunterschied # Zwei Wellen legen 41 cm und 50 cm zurück. 9 cm ist ihr …",
+    "Knoten # Hier bleibt ein Seil in Ruhe, obwohl es links und rechts davon schwingt.",
+    "Bauch # Hier schwingt ein Seil bei einer stehenden Welle am stärksten.",
+    "Beugung # Hinter einem engen Hafentor laufen Wasserwellen auch zur Seite. Das ist …",
+    "Brechung # Ein Lichtstrahl knickt ab, wenn er schräg von Luft in Glas läuft. Das ist …",
+    "Polarisation # Bei Licht gelingt sie mit einem Filter, bei Schall in Luft gar nicht.",
+    "kohärent # Quellen, deren Phasendifferenz sich nicht ändert, nennt man …",
+    "gegenphasig # Berg trifft immer auf Tal: So kommen zwei Wellen im Minimum an.",
+    "longitudinal # So schwingt die Luft bei Schall: parallel zur Ausbreitung, also …",
+    "Dopplereffekt # Seinetwegen klingt ein hupendes Auto vor uns anders als hinter uns.",
+    "Grundton # Tiefster Ton, den eine gespannte Saite von sich gibt",
+    "Gitter # Dieses Bauteil hat zum Beispiel 300 feine Striche auf jedem Millimeter.",
+    "Ordnung # Bei $Δs = 2·λ$ liegt das Maximum zweiter …",
+    "Spektrum # Weißes Licht wird in Farben zerlegt. Das ganze Farbband ist sein …",
+    "Infrarot # Unsichtbar, die Wellenlänge ist etwas größer als bei sichtbarem Licht",
+    "Violett # Diese Farbe hat im sichtbaren Licht die größte Photonenenergie.",
+    "Einzelspalt # Nur eine schmale Öffnung, trotzdem dunkle Streifen neben einem breiten Maximum (eA)",
+    "Interferometer # Das Gerät von Michelson: Es zeigt Spiegelwege unter 1 µm an. (eA)"
+  ] }
+});
+/* ENDE PAKET phq1_wellen_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
