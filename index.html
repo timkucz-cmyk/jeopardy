@@ -7539,6 +7539,103 @@ KATALOGE.push({ id:"ma10_trigo",
 ]});
 /* ENDE PAKET ma10_trigo */
 
+/* PAKET JEOPARDY ph10_energie */
+/* Einheiten in Bildtexten aufrecht (aeDia setzt Einzelbuchstaben kursiv) */
+function ph10Ein(h){ return h.replace(/<tspan style="font-style:italic">([Jm])<\/tspan>/g, function(alt, e){ return e; }); }
+/* Kugelbahn: glatte Boegen zwischen den Punkten A bis D */
+function ph10Bahn(){
+  var p = [[0, 4], [3, 1], [5.5, 3], [8.5, 0]], li = [], i, k, n = 16, a, b, x1, y1, x2, y2;
+  function y(a, b, t){ return b[1] + (a[1] - b[1])*(1 + Math.cos(Math.PI*t))/2; }
+  for(i = 0; i < 3; i++){
+    a = p[i]; b = p[i + 1];
+    for(k = 0; k < n; k++){
+      x1 = a[0] + (b[0] - a[0])*k/n; x2 = a[0] + (b[0] - a[0])*(k + 1)/n;
+      y1 = y(a, b, k/n); y2 = y(a, b, (k + 1)/n);
+      li.push([x1, y1, x2, y2]);
+    }
+  }
+  return aeDia({b:9, h:4.8, ak:li, st:[[0, 0, 9, 0]], pk:p, t:[[0.1, 4.55, "A"], [3, 1.6, "B"], [5.5, 3.55, "C"], [8.5, 0.6, "D"]]});
+}
+/* kinetische Energie in kJ ueber v in m/s fuer 80 kg */
+function ph10Kin(){
+  var p = [], v;
+  for(v = 0; v <= 7.75; v += 0.25) p.push([v, 0.04*v*v]);
+  return kDia({xmax:8, ymax:2.5, gx:1, gy:0.5, xname:"v in m/s", yname:"E in kJ", linien:[{p:p}]});
+}
+KATALOGE.push({ id:"ph10_energie",
+  titel:"Physik — Energie, Arbeit, Leistung", fach:"Physik", stufe:"10", inhalt:"Energie, Arbeit, Leistung",
+  unter:"Klasse 10, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Checkliste 10",
+  kategorien:[
+  jK("Energieformen und Umwandlung", [
+    ["I", "Nenne", "Fachwissen", 1, "Energieformen", "**Nenne** die Energieform, die gespeichert ist<br>a) in einem gespannten Gummiband,<br>b) in einem Schokoriegel,<br>c) in einem rollenden Ball,<br>d) in einem Buch, das oben im Regal liegt.",
+      ["a) Spannenergie", "b) chemische Energie", "c) kinetische Energie", "d) potenzielle Energie (Höhenenergie)"]],
+    ["I–II", "Stelle dar", "Kommunikation", 2, "Umwandlungskette", "Eine Taschenlampe mit Akku leuchtet.<br><br>**Stelle** die Energieumwandlungen als Kette mit Pfeilen **dar**.",
+      ["chemische Energie (Akku) → elektrische Energie → Strahlungsenergie (Licht)", "Bei jedem Schritt entsteht auch thermische Energie: Akku und Lampe werden warm."]],
+    ["II", "Erkläre", "Kommunikation", 2, "Energieflussdiagramm", "Das Energieflussdiagramm gehört zu einer LED-Lampe.<br><br>**Bestimme** die fehlende Angabe und **erkläre**, was mit diesem Teil der Energie geschieht.",
+      ["100 J − 40 J = **60 J**, denn die Energie bleibt insgesamt erhalten.", "Diese 60 J werden zu thermischer Energie. Die Lampe und die Luft um sie herum werden wärmer."],
+      ph10Ein(aeDia({b:9, h:5.2, fl:[[[0, 1.2], [4, 1.2], [4, 5.2], [0, 5.2]], [[4, 3.6], [8, 3.6], [8.8, 4.4], [8, 5.2], [4, 5.2]], [[4, 1.2], [8, 0], [8.8, 1.2], [8, 2.4], [4, 3.6]]],
+        t:[[2, 3.6, "elektrisch"], [2, 2.8, "100 J"], [6.2, 4.4, "Licht: 40 J"], [6.4, 1.8, "?"]]}))],
+    ["II", "Korrigiere", "Erkenntnisgewinnung", 3, "Bremsen", "Samira sagt: „Wenn ein Fahrrad bremst, verschwindet seine kinetische Energie.“<br><br>**Korrigiere** die Aussage und nenne eine Beobachtung, die zeigt, wo die Energie geblieben ist.",
+      ["Energie verschwindet nicht. Durch Reibung wird die kinetische Energie in **thermische Energie** umgewandelt.", "Beobachtung: Bremsbeläge und Felge oder Bremsscheibe sind nach dem Bremsen warm."]],
+    ["III", "Beurteile", "Bewertung", 5, "Energiebilanz Kühlschrank", "Im Sommer lässt Jan bei geschlossenen Fenstern die Kühlschranktür offen, um die Küche zu kühlen.<br><br>**Beurteile** die Idee mit der Energieerhaltung.",
+      ["Der Kühlschrank bringt thermische Energie von innen nach außen. Er gibt sie an der Rückseite an die Küche ab.", "Zusätzlich fließt **elektrische Energie** aus der Steckdose hinein. Auch sie wird zu thermischer Energie.", "Insgesamt nimmt die Energie in der Küche zu: Sie wird **wärmer**. Kühl ist es nur direkt vor der offenen Tür."]]
+  ]),
+  jK("Arbeit und Höhenenergie", [
+    ["I", "Berechne", "Fachwissen", 1, "Arbeit berechnen", "Du schiebst eine Kiste 5 m weit und drückst dabei mit 60 N in Bewegungsrichtung.<br><br>**Berechne** die Arbeit.",
+      ["$W = F·s$", "$W = 60 [N]·5 [m] = 300 [J]$"]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Höhenenergie berechnen", "Ein Koffer mit 8 kg wird vom Boden auf eine 1,5 m hohe Gepäckablage gehoben.<br><br>**Berechne**, um wie viel seine potenzielle Energie zunimmt ($g = 10 [N/kg]$).",
+      ["$E = m·g·h$", "$E = 8 [kg]·10 [N/kg]·1,5 [m] = 120 [J]$"]],
+    ["II", "Bestimme", "Erkenntnisgewinnung", 3, "Arbeit im Diagramm", "Ein Schlitten wird erst durch Schnee, dann über Eis gezogen. Die Kraft wirkt in Wegrichtung.<br><br>**Bestimme** mit dem Diagramm die gesamte Arbeit.",
+      ["Schnee: $40 [N]·3 [m] = 120 [J]$", "Eis: von 3 m bis 8 m sind es 5 m, also $20 [N]·5 [m] = 100 [J]$", "Zusammen **220 J**. Das ist die Fläche unter dem Graphen."],
+      kDia({xmax:9, ymax:50, gx:1, gy:10, xname:"s in m", yname:"F in N", linien:[{p:[[0, 40], [3, 40], [3, 20], [8, 20], [8, 0]]}]})],
+    ["II", "Vergleiche", "Fachwissen", 4, "Rampe", "Ein Fass mit 50 kg soll auf eine 1 m hohe Ladefläche: senkrecht gehoben oder über die 4 m lange Rampe gerollt (ohne Reibungsverluste, $g = 10 [N/kg]$).<br><br>**Vergleiche** Arbeit und Kraft.",
+      ["Arbeit in beiden Fällen: $E = 50 [kg]·10 [N/kg]·1 [m] = 500 [J]$", "Senkrecht: $F = 500 [J] : 1 [m] = 500 [N]$", "Rampe: $F = 500 [J] : 4 [m] = 125 [N]$", "Vierfacher Weg, ein Viertel der Kraft. Arbeit spart die Rampe nicht."],
+      ph10Ein(aeDia({b:4, h:1.15, s:90, fl:[[[0, 0], [3.87, 0], [3.87, 1]]], li:[[0, 0, 3.87, 0], [3.87, 0, 3.87, 1]], ak:[[0, 0, 3.87, 1]], t:[[1.75, 0.68, "4 m"], [3.8, 0.45, "1 m", "end"]]}))],
+    ["III", "Beurteile", "Bewertung", 5, "Bezugshöhe", "Eine Vase (2 kg) steht 1,5 m über dem Zimmerboden. Der Boden liegt 10 m über der Straße ($g = 10 [N/kg]$).<br><br>Ayla gibt für die Höhenenergie 30 J an, Tom 230 J. **Beurteile** beide Angaben.",
+      ["Ayla misst ab dem Zimmerboden: $2 [kg]·10 [N/kg]·1,5 [m] = 30 [J]$", "Tom misst ab der Straße: $2 [kg]·10 [N/kg]·11,5 [m] = 230 [J]$", "**Beide haben recht**, aber die Angabe ist erst mit der Bezugshöhe vollständig.", "Fällt die Vase auf den Zimmerboden, zählt der Unterschied der Höhen, also 30 J."]]
+  ]),
+  jK("Kinetische und Spannenergie", [
+    ["I", "Berechne", "Fachwissen", 1, "Kinetische Energie", "Ein Ball mit 0,5 kg fliegt mit $4 [m/s]$.<br><br>**Berechne** seine kinetische Energie.",
+      ["$E = ~{1|2}·m·v^{2}$", "$E = ~{1|2}·0,5·4^{2} [J] = 4 [J]$"]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Spannenergie", "Eine Feder mit $D = 200 [N/m]$ wird um 0,1 m gedehnt.<br><br>**Berechne** die Spannenergie und **gib an**, wie sie sich bei doppelter Dehnung ändert.",
+      ["$E = ~{1|2}·D·s^{2} = ~{1|2}·200·0,1^{2} [J] = 1 [J]$", "Doppelte Dehnung: vierfache Energie (4 J), denn $s$ wird quadriert."]],
+    ["II", "Korrigiere", "Erkenntnisgewinnung", 3, "Einheiten beachten", "Eine Feder mit $D = 500 [N/m]$ wird um 20 cm gedehnt. Noah rechnet:<br>$E = ~{1|2}·500·20^{2} [J] = 100 000 [J]$<br><br>**Erkläre** den Fehler und **korrigiere**.",
+      ["$D$ ist in N/m angegeben, also muss $s$ in Metern eingesetzt werden: 20 cm = 0,2 m.", "$E = ~{1|2}·500·0,2^{2} [J] = 250·0,04 [J] = 10 [J]$", "Kontrolle: Mit 100 000 J könnte man 1000 kg um 10 m heben, das schafft keine kleine Feder."]],
+    ["II", "Bestimme", "Erkenntnisgewinnung", 4, "Diagramm auswerten", "Das Diagramm zeigt die kinetische Energie eines Fahrrads mit Fahrerin.<br><br>**Bestimme** die Gesamtmasse und **begründe**, warum der Graph keine Gerade ist.",
+      ["Ablesen: Bei $5 [m/s]$ sind es 1 kJ = 1000 J.", "$1000 = ~{1|2}·m·5^{2} = 12,5·m$, also $m = 80 [kg]$", "$E$ wächst mit $v^{2}$. Bei doppelter Geschwindigkeit ist die Energie viermal so groß, deshalb wird der Graph immer steiler."],
+      ph10Kin()],
+    ["III", "Beurteile", "Bewertung", 5, "Tempo 30 oder 50", "Emil meint: „50 statt 30 km/h sind nur 20 km/h mehr. Der Unterschied beim Bremsen ist also klein.“<br><br>**Beurteile** die Aussage mit der kinetischen Energie und dem Bremsweg bei gleicher Bremskraft.",
+      ["$E$ wächst mit $v^{2}$. Verhältnis: $~{50^{2}|30^{2}} = ~{2500|900} ≈ 2,8$", "Bei 50 km/h ist die kinetische Energie also fast **dreimal** so groß.", "Beim Bremsen gilt $W = F·s$. Bei gleicher Kraft ist auch der Bremsweg fast dreimal so lang.", "Die Aussage ist **falsch**. Der Unterschied ist groß und kann über einen Unfall entscheiden."]]
+  ]),
+  jK("Leistung und Wirkungsgrad", [
+    ["I", "Gib an", "Fachwissen", 1, "Leistung deuten", "Auf einem Ladegerät steht „60 W“.<br><br>**Gib an**, was diese Höchstleistung über die Energie aussagt.",
+      ["60 W = 60 Joule **pro Sekunde**", "Das Ladegerät kann in jeder Sekunde bis zu 60 J Energie übertragen."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Leistung berechnen", "Eine Seilwinde hebt 50 kg in 10 s um 4 m an ($g = 10 [N/kg]$).<br><br>**Berechne** ihre Leistung beim Heben.",
+      ["Arbeit: $W = 50 [kg]·10 [N/kg]·4 [m] = 2000 [J]$", "Leistung: $P = W : t = 2000 [J] : 10 [s] = 200 [W]$"]],
+    ["II", "Berechne", "Fachwissen", 3, "Wirkungsgrad berechnen", "Ein Elektromotor hebt eine Last von 30 kg um 2 m ($g = 10 [N/kg]$). Dabei werden ihm 750 J elektrische Energie zugeführt.<br><br>**Berechne** den Wirkungsgrad.",
+      ["Nutzbar: $E = 30 [kg]·10 [N/kg]·2 [m] = 600 [J]$", "Wirkungsgrad: $~{600 [J]|750 [J]} = 0,8$, also **80 %**", "Die übrigen 150 J werden vor allem zu thermischer Energie."]],
+    ["II", "Vergleiche", "Fachwissen", 4, "Arbeit und Leistung", "Lea (50 kg) läuft in 20 s auf einen 12 m hohen Turm, Can (75 kg) braucht 40 s ($g = 10 [N/kg]$).<br><br>**Vergleiche** Hubarbeit und Leistung der beiden.",
+      ["Lea: $W = 50·10·12 [J] = 6000 [J]$, $P = 6000 [J] : 20 [s] = 300 [W]$", "Can: $W = 75·10·12 [J] = 9000 [J]$, $P = 9000 [J] : 40 [s] = 225 [W]$", "Can verrichtet mehr Arbeit, Lea hat die größere Leistung. Mehr Arbeit heißt also nicht mehr Leistung."]],
+    ["III", "Beurteile", "Bewertung", 5, "Wirkungsgrade in Reihe", "„Ein Heizlüfter heizt mit fast 100 % Wirkungsgrad, eine Gasheizung nur mit 90 %. Also spart der Heizlüfter Gas.“<br><br>**Beurteile** die Aussage. Der Strom kommt hier aus einem Gaskraftwerk mit 50 % Wirkungsgrad.",
+      ["Man muss den **ganzen Weg** ab dem Gas betrachten, zum Beispiel für 100 J chemische Energie.", "Heizlüfter: 100 J → 50 J elektrische Energie → etwa 50 J Wärme", "Gasheizung: 100 J → 90 J Wärme", "Die Aussage ist **falsch**. Für dieselbe Wärme braucht der Heizlüfter hier fast doppelt so viel Gas."]]
+  ]),
+  jK("Energie bleibt erhalten", [
+    ["I", "Gib wieder", "Fachwissen", 1, "Energieerhaltungssatz", "**Gib** den Satz von der Erhaltung der Energie in eigenen Worten **wieder**.",
+      ["Energie kann nicht erzeugt und nicht vernichtet werden. Sie wird nur umgewandelt oder übertragen.", "In einem abgeschlossenen System bleibt die gesamte Energie gleich."]],
+    ["I–II", "Ordne", "Erkenntnisgewinnung", 2, "Kugelbahn", "Eine Kugel startet in A aus der Ruhe und rollt ohne Reibungsverluste bis D.<br><br>**Ordne** die Punkte A, B, C und D nach der Geschwindigkeit, beginnend mit der kleinsten. Begründe.",
+      ["**A, C, B, D**", "Je tiefer der Punkt, desto mehr potenzielle Energie ist in kinetische Energie umgewandelt.", "In C wird die Kugel wieder langsamer, bleibt aber nicht stehen, denn C liegt tiefer als A."],
+      ph10Bahn()],
+    ["II", "Berechne", "Fachwissen", 3, "Achterbahn", "Eine Achterbahn startet aus der Ruhe und verliert bis unten 20 m an Höhe.<br><br>**Berechne** die Geschwindigkeit unten ohne Reibung ($g = 10 [N/kg]$). Warum brauchst du die Masse nicht?",
+      ["Ansatz: $~{1|2}·m·v^{2} = m·g·h$", "$m$ steht auf beiden Seiten und fällt weg.", "$v^{2} = 2·g·h = 2·10·20 = 400$, also $v = 20 [m/s]$ (72 km/h)"]],
+    ["II–III", "Berechne", "Fachwissen", 4, "Federkanone", "Eine Feder ($D = 400 [N/m]$) wird um 0,05 m gespannt. Sie schießt eine Kugel mit 0,05 kg senkrecht nach oben ($g = 10 [N/kg]$).<br><br>**Berechne**, wie hoch die Kugel über ihren Startpunkt steigt (ohne Reibung).",
+      ["Spannenergie: $~{1|2}·400·0,05^{2} [J] = 200·0,0025 [J] = 0,5 [J]$", "Ganz oben ist alles potenzielle Energie: $m·g·h = 0,5 [J]$", "$h = 0,5 : (0,05·10) [m] = 1 [m]$"]],
+    ["III", "Beurteile", "Bewertung", 5, "Springender Ball", "Ein Ball fällt aus 1 m Höhe und erreicht nach jedem Aufprall noch 80 % der vorigen Höhe.<br><br>Finja meint: „Hier gilt die Energieerhaltung nicht.“ **Beurteile** und **bestimme**, ab welchem Aufprall er unter 0,5 m bleibt.",
+      ["Finja hat **nicht recht**. Bei jedem Aufprall werden 20 % der Energie vor allem in thermische Energie von Ball und Boden umgewandelt.", "Die **gesamte** Energie bleibt gleich, nur die mechanische Energie des Balls nimmt ab.", "Höhen: 0,8 m; 0,64 m; 0,512 m; 0,41 m. Er bleibt ab dem **4. Aufprall** unter 0,5 m."]]
+  ])
+]});
+/* ENDE PAKET ph10_energie */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
