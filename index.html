@@ -13559,6 +13559,109 @@ KATALOGE.push({ id:"ma6_teilbarkeit",
 ]});
 /* ENDE PAKET ma6_teilbarkeit */
 
+/* PAKET JEOPARDY ma6_brueche */
+/* Rechteck aus sp × ze gleichen Kaestchen (b breit, h hoch), f(Spalte, Zeile von oben) = gefaerbt */
+function ma6bRaster(sp, ze, b, h, f){
+  var fl = [], li = [], i, k, x0 = Math.max(0, (13 - sp*b)/2), x1 = x0 + sp*b;
+  for(i = 0; i < sp; i++) for(k = 0; k < ze; k++) if(f(i, k)){
+    var x = x0 + i*b, y = (ze - 1 - k)*h;
+    fl.push([[x, y], [x + b, y], [x + b, y + h], [x, y + h]]);
+  }
+  for(i = 0; i <= sp; i++) li.push([x0 + i*b, 0, x0 + i*b, ze*h]);
+  for(k = 0; k <= ze; k++) li.push([x0, k*h, x1, k*h]);
+  return aeDia({b:13, h:ze*h, fl:fl, li:li});
+}
+/* Zahlengerade: n Schritte der Breite e, z = [[Strich, Zahl]], m = [[Strich, Name]] */
+function ma6bGerade(n, e, z, m){
+  var b = n*e + 1.2, li = [[0.4, 0.8, b, 0.8], [b - 0.2, 0.92, b, 0.8], [b - 0.2, 0.68, b, 0.8]], ak = [], t = [], i;
+  for(i = 0; i <= n; i++) li.push([0.4 + i*e, 0.68, 0.4 + i*e, 0.92]);
+  z.forEach(function(q){ li.push([0.4 + q[0]*e, 0.55, 0.4 + q[0]*e, 1.05]); t.push([0.4 + q[0]*e, 0.15, q[1]]); });
+  m.forEach(function(q){ ak.push([0.4 + q[0]*e, 0.8, 0.4 + q[0]*e, 1.4]); t.push([0.4 + q[0]*e, 1.75, q[1]]); });
+  return aeDia({b:b, h:1.9, li:li, ak:ak, t:t});
+}
+/* Kreis mit n gleichen Teilen, die ersten g gefaerbt */
+function ma6bKreis(n, g){
+  var r = 2.1, x = 6.5, y = 2.1, fl = [], li = [], i, p = [[x, y]], N = 72;
+  function P(w){ return [x + r*Math.sin(w*2*Math.PI), y + r*Math.cos(w*2*Math.PI)]; }
+  for(i = 0; i <= N*g/n; i++) p.push(P(i/N));
+  fl.push(p);
+  for(i = 0; i < N; i++) li.push(P(i/N).concat(P((i + 1)/N)));
+  for(i = 0; i < n; i++) li.push([x, y].concat(P(i/n)));
+  return aeDia({b:13, h:4.2, fl:fl, li:li});
+}
+KATALOGE.push({ id:"ma6_brueche",
+  titel:"Mathematik — Brüche", fach:"Mathematik", stufe:"6", inhalt:"Brüche",
+  unter:"Klasse 6, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Fachcurriculum 6",
+  kategorien:[
+  jK("Anteile und Bruchteile", [
+    ["I", "Gib an", "K5", 1, "Anteile ablesen", "Alle Kästchen sind gleich groß.<br><br>**Gib** an, welcher Anteil des Rechtecks gefärbt ist und welcher Anteil weiß ist.",
+      ["Das ganze Rechteck hat 12 gleich große Kästchen. Das ist der **Nenner**.", "Gefärbt sind 7 Kästchen: $~{7|12}$", "Weiß sind 5 Kästchen: $~{5|12}$"],
+      ma6bRaster(6, 2, 1.4, 1.4, function(i, k){ return k === 0 || i === 0; })],
+    ["I–II", "Berechne", "K6, K2", 2, "Bruchteile von Größen", "**Berechne** und **erkläre** deinen Rechenweg:<br>a) $~{3|5}$ von 40 €<br>b) $~{5|6}$ von einer Stunde, in Minuten",
+      ["Erst durch den Nenner teilen, dann mal den Zähler nehmen.", "a) 40 € : 5 = 8 € und 3 · 8 € = **24 €**", "b) 60 min : 6 = 10 min und 5 · 10 min = **50 min**"]],
+    ["II", "Korrigiere", "K1, K5", 3, "Vier Teile, ein Viertel?", "Jede Linie halbiert das Stück, das sie teilt.<br><br>Leo sagt: „Das Rechteck hat 4 Teile. Ein Teil ist gefärbt, also $~{1|4}$.“<br><br>**Erkläre** seinen Fehler und **bestimme** den gefärbten Anteil.",
+      ["Die vier Teile sind **nicht gleich groß**. Leo darf sie nicht einfach zählen.", "Die Hälfte rechts ist $~{1|2}$ des Rechtecks. Davon die Hälfte ist $~{1|4}$, davon wieder die Hälfte ist $~{1|8}$.", "Kontrolle: Das gefärbte Stück passt genau 8-mal in das Rechteck. Gefärbt ist $~{1|8}$."],
+      aeDia({b:13, h:3.2, fl:[[[8.7, 0], [10.9, 0], [10.9, 1.6], [8.7, 1.6]]], li:[[2.1, 0, 10.9, 0], [10.9, 0, 10.9, 3.2], [10.9, 3.2, 2.1, 3.2], [2.1, 3.2, 2.1, 0], [6.5, 0, 6.5, 3.2], [6.5, 1.6, 10.9, 1.6], [8.7, 0, 8.7, 1.6]]})],
+    ["II–III", "Bestimme", "K3, K4", 4, "Vom Teil zum Ganzen", "Samira hat am Samstag $~{3|8}$ ihres Buches gelesen. Das sind 90 Seiten. Am Sonntag liest sie die Hälfte vom **Rest**.<br><br>**Bestimme**, wie viele Seiten das Buch hat und welcher Anteil des ganzen Buches nach dem Sonntag noch fehlt.",
+      ["$~{1|8}$ sind 90 : 3 = 30 Seiten. Das ganze Buch hat 8 · 30 = **240 Seiten**.", "Nach dem Samstag fehlen $~{5|8}$, das sind 150 Seiten.", "Die Hälfte davon sind 75 Seiten. So viel fehlt nach dem Sonntag noch.", "Die Hälfte von $~{5|8}$ ist $~{5|16}$. Probe: 240 : 16 = 15 und 5 · 15 = 75"]],
+    ["III", "Beurteile", "K1, K3", 5, "Zwei Klassen, zwei Anteile", "In der 6a kommen $~{2|5}$ der Kinder mit dem Rad, in der 6b $~{1|2}$ der Kinder.<br>Emma: „Dann kommen aus der 6b mehr Kinder mit dem Rad.“<br><br>**Beurteile** das. Gib Klassengrößen an, bei denen Emma recht hat, und andere, bei denen es gleich viele Kinder sind.",
+      ["Emma hat **nicht immer** recht. $~{1|2}$ ist der größere Anteil, aber die Klassen können verschieden groß sein.", "Recht hat sie zum Beispiel bei 25 und 24 Kindern: $~{2|5}$ von 25 sind 10, $~{1|2}$ von 24 sind 12.", "Gleich viele sind es bei 30 und 24 Kindern: $~{2|5}$ von 30 sind 12, $~{1|2}$ von 24 sind auch 12.", "Um Anzahlen zu vergleichen, muss man wissen, wie groß das Ganze ist."]]
+  ]),
+  jK("Erweitern und Kürzen", [
+    ["I", "Berechne", "K6", 1, "Erweitern und Kürzen", "a) **Erweitere** $~{3|8}$ mit 4.<br>b) **Kürze** $~{18|30}$ vollständig.",
+      ["a) $~{3 · 4|8 · 4} = ~{12|32}$", "b) Durch 6 teilen: $~{18 : 6|30 : 6} = ~{3|5}$", "Auch in Schritten möglich: erst durch 2, dann durch 3."]],
+    ["I–II", "Gib an", "K5, K2", 2, "Ein Anteil, zwei Brüche", "Alle Kästchen sind gleich groß.<br><br>**Gib** zwei verschiedene Brüche für den gefärbten Anteil des Rechtecks **an**. **Erkläre** am Bild, warum beide gleich groß sind.",
+      ["Kästchen zählen: 9 von 12, also $~{9|12}$", "Spalten zählen: 3 von 4, also $~{3|4}$", "Die gefärbte Fläche ist dieselbe. Nur die Einteilung ist gröber oder feiner."],
+      ma6bRaster(4, 3, 2, 1.1, function(i){ return i < 3; })],
+    ["II", "Korrigiere", "K1, K6", 3, "Falsch gekürzt, falsch erweitert", "Noah rechnet:<br>a) $~{14|24} = ~{1|2}$, „Ich streiche oben und unten die 4.“<br>b) $~{5|8} = ~{8|11}$, „Ich erweitere mit 3.“<br><br>**Erkläre** beide Fehler und **korrigiere**.",
+      ["a) Kürzen heißt: Zähler und Nenner durch dieselbe Zahl **teilen**. Ziffern streichen ist nicht erlaubt.", "Richtig: $~{14 : 2|24 : 2} = ~{7|12}$", "b) Noah hat 3 addiert. Beim Erweitern muss man **malnehmen**.", "Richtig: $~{5 · 3|8 · 3} = ~{15|24}$"]],
+    ["II–III", "Bestimme", "K3, K6", 4, "Erst kürzen, dann erweitern", "**Bestimme** die fehlenden Zahlen:<br>a) $~{10|15} = ~{6|?}$<br>b) $~{15|20} = ~{?|28}$<br><br>**Erkläre**, warum du hier zuerst kürzen solltest.",
+      ["10 mal eine natürliche Zahl ist nie 6, und 20 mal eine natürliche Zahl ist nie 28. Mit einem Schritt geht es also nicht.", "a) $~{10|15} = ~{2|3}$, dann mit 3 erweitern: $~{6|9}$", "b) $~{15|20} = ~{3|4}$, dann mit 7 erweitern: $~{21|28}$"]],
+    ["III", "Beurteile", "K1", 5, "Verdoppeln", "Amir behauptet:<br>1) „Ich verdopple Zähler und Nenner. Dann ist der Bruch doppelt so groß.“<br>2) „Ich verdopple nur den Nenner. Dann ist der Bruch doppelt so groß.“<br><br>**Beurteile** beide Sätze. **Erkläre**, wie der Bruch wirklich doppelt so groß wird.",
+      ["1) **Falsch.** Das ist Erweitern mit 2. Der Bruch bleibt gleich groß: $~{3|10} = ~{6|20}$", "2) **Falsch.** Es gibt doppelt so viele Teile, jedes ist nur halb so groß. Der Bruch wird halb so groß: $~{3|20}$ statt $~{3|10}$", "Richtig: Nur den **Zähler** verdoppeln. Dann hat man doppelt so viele gleich große Teile: $~{6|10}$ statt $~{3|10}$", "Auch möglich: den Nenner halbieren, hier $~{3|5}$"]]
+  ]),
+  jK("Vergleichen und Zahlengerade", [
+    ["I", "Vergleiche", "K6", 1, "Größer, kleiner oder gleich", "**Vergleiche**. Setze &lt;, &gt; oder = ein:<br>a) $~{5|9}$ und $~{7|9}$<br>b) $~{9|7}$ und 1<br>c) $~{4|6}$ und $~{2|3}$",
+      ["a) $~{5|9} < ~{7|9}$, denn es sind gleich große Teile.", "b) $~{9|7} > 1$, denn $~{7|7}$ sind schon ein Ganzes.", "c) $~{4|6} = ~{2|3}$, mit 2 gekürzt"]],
+    ["I–II", "Lies ab", "K5", 2, "Brüche auf der Zahlengeraden", "**Lies** die Brüche $A$, $B$ und $C$ **ab**. Schreibe $C$ auch als gemischte Zahl.",
+      ["Von 0 bis 1 sind es 6 Schritte. Ein Schritt ist $~{1|6}$.", "$A = ~{2|6} = ~{1|3}$ und $B = ~{5|6}$", "$C = ~{10|6} = ~{5|3} = 1~{2|3}$"],
+      ma6bGerade(12, 1, [[0, "0"], [6, "1"], [12, "2"]], [[2, "A"], [5, "B"], [10, "C"]])],
+    ["II", "Begründe", "K1", 3, "Vergleichen ohne Rechnen", "Welcher Bruch ist größer?<br>a) $~{5|11}$ oder $~{4|7}$<br>b) $~{6|7}$ oder $~{8|9}$<br><br>**Begründe**, ohne die Brüche auf denselben Nenner zu bringen.",
+      ["a) Mit der Hälfte vergleichen: $~{5|11}$ ist kleiner als $~{1|2}$, $~{4|7}$ ist größer als $~{1|2}$.", "Also ist $~{4|7}$ größer.", "b) Mit dem Ganzen vergleichen: Bei $~{6|7}$ fehlt $~{1|7}$, bei $~{8|9}$ fehlt nur $~{1|9}$.", "Ein Neuntel ist kleiner als ein Siebtel. Also ist $~{8|9}$ größer."]],
+    ["II–III", "Widerlege", "K1, K3", 4, "Kein Platz dazwischen?", "Lina sagt: „Zwischen $~{3|5}$ und $~{4|5}$ liegt kein Bruch, denn nach 3 kommt gleich 4.“<br><br>**Widerlege** das mit **zwei** Brüchen. **Erkläre**, wie du noch mehr Brüche dazwischen findest.",
+      ["Mit 2 erweitern: $~{6|10}$ und $~{8|10}$. Dazwischen liegt $~{7|10}$.", "Mit 3 erweitern: $~{9|15}$ und $~{12|15}$. Dazwischen liegen $~{10|15}$ und $~{11|15}$.", "Je größer die Zahl ist, mit der man erweitert, desto mehr Brüche findet man dazwischen.", "Das hört nie auf: Es gibt **unendlich viele**."]],
+    ["III", "Beurteile", "K1", 5, "Große Zahlen, großer Bruch?", "Jannis hat zwei Regeln:<br>1) „Gleicher Zähler: Der Bruch mit dem größeren Nenner ist kleiner.“<br>2) „Sind Zähler **und** Nenner größer, dann ist auch der Bruch größer.“<br><br>**Beurteile** beide Regeln. Der Zähler ist dabei nie 0.",
+      ["1) **Richtig.** Ein größerer Nenner heißt: Das Ganze wird in mehr Teile geteilt. Jedes Teil ist kleiner.", "Man nimmt gleich viele, aber kleinere Teile. Beispiel: $~{2|9} < ~{2|5}$", "2) **Falsch.** Gegenbeispiel: 3 > 1 und 8 > 2, aber $~{3|8} < ~{1|2} = ~{4|8}$", "Manchmal passt es: $~{3|4} > ~{1|2}$. Ein Gegenbeispiel genügt aber, damit die Regel nicht gilt."]]
+  ]),
+  jK("Plus und Minus", [
+    ["I", "Berechne", "K6", 1, "Gleiche Nenner", "**Berechne**:<br>a) $~{2|9} + ~{5|9}$<br>b) $1 - ~{3|10}$",
+      ["a) $~{7|9}$, der Nenner bleibt gleich.", "b) $1 = ~{10|10}$, also $~{10|10} - ~{3|10} = ~{7|10}$"]],
+    ["I–II", "Berechne", "K6", 2, "Verschiedene Nenner", "**Berechne** und kürze vollständig, wenn es geht:<br>a) $~{1|4} + ~{2|5}$<br>b) $~{7|10} - ~{1|2}$",
+      ["a) $~{5|20} + ~{8|20} = ~{13|20}$", "b) $~{7|10} - ~{5|10} = ~{2|10} = ~{1|5}$"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Das kann nicht stimmen", "Jule rechnet:<br>$~{3|4} + ~{1|2} = ~{4|6}$<br><br>**Zeige** ohne genaue Rechnung, dass das nicht stimmen kann. **Erkläre** den Fehler und **korrigiere**.",
+      ["$~{3|4}$ ist mehr als die Hälfte. Mit noch einer Hälfte muss **mehr als 1** herauskommen. $~{4|6}$ ist aber kleiner als 1.", "Jule addiert Zähler und Nenner einzeln. Viertel und Halbe sind aber verschieden große Teile.", "Erst gleiche Nenner: $~{3|4} + ~{2|4} = ~{5|4} = 1~{1|4}$"]],
+    ["II–III", "Bestimme", "K4, K3", 4, "Die volle Kanne", "In eine Kanne passen genau 2 l. Mehmet gießt erst $~{3|4}$ l Saft und dann $~{5|8}$ l Wasser hinein.<br><br>**Bestimme**, wie viel noch hineinpasst. **Prüfe**, ob noch $~{2|3}$ l Wasser Platz haben.",
+      ["$~{3|4} + ~{5|8} = ~{6|8} + ~{5|8} = ~{11|8}$", "$2 - ~{11|8} = ~{16|8} - ~{11|8} = ~{5|8}$, also noch $~{5|8}$ l", "Vergleich: $~{5|8} = ~{15|24}$ und $~{2|3} = ~{16|24}$", "Der Platz reicht **nicht**. Es fehlt $~{1|24}$ l."]],
+    ["III", "Beurteile", "K1, K3", 5, "Immer die Hälfte vom Rest", "Ole isst am Montag die Hälfte eines Kuchens. Danach isst er jeden Tag die Hälfte vom Rest.<br>Er sagt: „Am Sonntagabend ist der Kuchen ganz weg.“<br><br>**Berechne**, welchen Anteil des Kuchens er bis Mittwochabend gegessen hat. **Beurteile** seinen Satz.",
+      ["Montag $~{1|2}$, Dienstag $~{1|4}$, Mittwoch $~{1|8}$", "$~{1|2} + ~{1|4} + ~{1|8} = ~{4|8} + ~{2|8} + ~{1|8} = ~{7|8}$. Es bleibt $~{1|8}$ übrig.", "Der Satz ist **falsch**. Von jedem Rest bleibt die Hälfte liegen. Der Rest wird immer kleiner, aber nie 0.", "Reste bis Sonntag: $~{1|16}$, $~{1|32}$, $~{1|64}$, $~{1|128}$ des Kuchens"]]
+  ]),
+  jK("Mal und Geteilt", [
+    ["I", "Berechne", "K6", 1, "Brüche multiplizieren", "**Berechne**:<br>a) $~{2|7} · ~{3|5}$<br>b) $5 · ~{2|11}$",
+      ["a) Zähler mal Zähler, Nenner mal Nenner: $~{6|35}$", "b) 5-mal 2 Elftel sind 10 Elftel: $~{10|11}$"]],
+    ["I–II", "Gib an", "K5, K6", 2, "Malaufgabe im Bild", "Das ganze Rechteck ist 1. Alle Kästchen sind gleich groß. Die gefärbte Fläche zeigt einen Bruch **von** einem Bruch.<br><br>**Gib** eine passende Malaufgabe mit zwei Brüchen und das Ergebnis **an**.",
+      ["Gefärbt sind 5 von 7 Spalten, davon aber nur 2 von 3 Zeilen.", "Das sind $~{2|3}$ von $~{5|7}$, also $~{2|3} · ~{5|7} = ~{10|21}$", "Kontrolle: 10 von 21 Kästchen sind gefärbt."],
+      ma6bRaster(7, 3, 1.4, 1.1, function(i, k){ return i < 5 && k < 2; })],
+    ["II", "Korrigiere", "K1, K6", 3, "Der falsche Kehrwert", "Paul rechnet:<br>$~{5|6} : ~{3|4} = ~{6|5} · ~{3|4} = ~{18|20} = ~{9|10}$<br><br>**Begründe** ohne genaue Rechnung, dass das Ergebnis größer als 1 sein muss. **Erkläre** Pauls Fehler und **korrigiere**.",
+      ["$~{5|6}$ ist größer als $~{3|4}$, denn es fehlt weniger bis zum Ganzen. Also passt $~{3|4}$ mehr als einmal hinein.", "Paul bildet den Kehrwert vom **ersten** Bruch. Man braucht ihn vom **zweiten**, durch den man teilt.", "$~{5|6} · ~{4|3} = ~{20|18} = ~{10|9} = 1~{1|9}$"]],
+    ["II–III", "Bestimme", "K4, K3", 4, "Saft abfüllen", "Ein Kanister enthält $4~{1|2}$ l Apfelsaft.<br>a) Wie viele Flaschen zu $~{3|4}$ l werden voll?<br>b) Sami nimmt lieber Flaschen zu $~{2|3}$ l. **Bestimme**, wie viele ganz voll werden und wie viel Liter Saft übrig bleiben.",
+      ["a) $~{9|2} : ~{3|4} = ~{9|2} · ~{4|3} = ~{36|6} = 6$, also **6 Flaschen**", "b) $~{9|2} : ~{2|3} = ~{9|2} · ~{3|2} = ~{27|4} = 6~{3|4}$, also **6 volle Flaschen**", "6 Flaschen enthalten $6 · ~{2|3} = 4$ l. Übrig bleibt $~{1|2}$ l.", "Achtung: $~{3|4}$ ist der Anteil einer Flasche, nicht die Literzahl. $~{3|4}$ von $~{2|3}$ l sind $~{1|2}$ l."]],
+    ["III", "Widerlege", "K1, K2", 5, "Immer größer, immer kleiner?", "Klara sagt: „Malnehmen macht eine Zahl größer, Teilen macht sie kleiner.“<br><br>**Widerlege** beide Teile mit je einem Beispiel, das mit 10 beginnt. **Erkläre** beide Beispiele mit einer Situation aus dem Alltag.",
+      ["Mal: $10 · ~{1|2} = 5$. Das Ergebnis ist kleiner als 10.", "Alltag: Eine **halbe** Packung mit 10 Keksen sind nur 5 Kekse.", "Geteilt: $10 : ~{1|2} = 20$. Das Ergebnis ist größer als 10.", "Alltag: 10 Pizzen werden in **halbe** Pizzen geteilt. Das sind 20 Portionen.", "Klaras Satz stimmt nur, wenn man mit einer Zahl über 1 malnimmt oder teilt."]]
+  ])
+]});
+/* ENDE PAKET ma6_brueche */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -27066,6 +27169,60 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"6", titel:"Teilbarkeit",
   ])
 });
 /* ENDE PAKET ma6_teilbarkeit */
+
+/* PAKET QUIZ ma6_brueche */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"6", titel:"Brüche",
+  unter:"Klasse 6, Training: Anteile, Erweitern und Kürzen, Vergleichen, Plus und Minus, Mal und Geteilt, gemischte Zahlen und Bruchteile. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Anteile", "Erweitern und Kürzen", "Vergleichen und Zahlengerade", "Plus und Minus", "Mal und Geteilt", "Gemischte Zahlen und Bruchteile"],
+  fragen:jQ([
+    [0, "Alle Teile sind gleich groß. Welcher Anteil des Kreises ist **weiß**?", ["$~{1|6}$", "$~{5|6}$", "$~{1|5}$", "$~{6|5}$"], "Der ganze Kreis hat 6 Teile, 1 Teil ist weiß. Bei $~{1|5}$ wurde Weiß mit Gefärbt verglichen.", ma6bKreis(6, 5)],
+    [0, "In welchem Bild ist genau $~{1|4}$ des Rechtecks gefärbt?", ["Bild A", "Bild B", "Bild C", "Bild D"], "In Bild C sind 2 von 8 gleich großen Teilen gefärbt, das ist ein Viertel. In Bild A sind die Teile verschieden groß, in Bild B ist es ein Fünftel, in Bild D sind es drei Viertel.",
+      (function(){
+        var fl = [], li = [], t = [];
+        function rahmen(x, s, f, n){ s.forEach(function(q){ li.push([x + q, 0.8, x + q, 2.6]); }); li.push([x, 0.8, x + 3, 0.8], [x, 2.6, x + 3, 2.6]);
+          f.forEach(function(q){ fl.push([[x + q[0], q[2]], [x + q[1], q[2]], [x + q[1], q[3]], [x + q[0], q[3]]]); }); t.push([x + 1.5, 0.2, n]); }
+        rahmen(0, [0, 0.4, 1.2, 1.8, 3], [[1.8, 3, 0.8, 2.6]], "A");
+        rahmen(3.6, [0, 0.6, 1.2, 1.8, 2.4, 3], [[0, 0.6, 0.8, 2.6]], "B");
+        rahmen(7.2, [0, 0.75, 1.5, 2.25, 3], [[0, 0.75, 1.7, 2.6], [1.5, 2.25, 0.8, 1.7]], "C");
+        li.push([7.2, 1.7, 10.2, 1.7]);
+        rahmen(10.8, [0, 0.75, 1.5, 2.25, 3], [[0, 2.25, 0.8, 2.6]], "D");
+        return aeDia({b:13.8, h:2.6, fl:fl, li:li, t:t});
+      })(), {fest:1, r:2}],
+    [0, "In einer Gruppe sind 4 Mädchen und 5 Jungen. Welcher Anteil der Gruppe sind Mädchen?", ["$~{4|9}$", "$~{4|5}$", "$~{5|9}$", "$~{5|4}$"], "Das Ganze ist die Gruppe mit 4 + 5 = 9 Kindern."],
+    [0, "Was sagt dir die 3 im Bruch $~{3|7}$?", ["Man nimmt 3 der 7 gleichen Teile.", "Das Ganze hat 3 gleiche Teile.", "Es fehlen 3 Teile bis zum Ganzen.", "Jedes Teil ist 3 cm groß."], "Der Zähler zählt die Teile. Der Nenner 7 sagt, in wie viele gleiche Teile das Ganze geteilt ist."],
+    [0, "Vier Kinder teilen sich drei gleich große Pizzen gerecht. Wie viel bekommt jedes Kind?", ["$~{3|4}$ Pizza", "$~{4|3}$ Pizza", "$~{1|4}$ Pizza", "$~{1|3}$ Pizza"], "Jedes Kind bekommt von jeder der 3 Pizzen ein Viertel: 3 : 4 = $~{3|4}$"],
+    [0, "Ein Band wird in 10 gleich lange Stücke geschnitten. Du nimmst 3 Stücke weg. Welcher Anteil des ganzen Bandes bleibt?", ["$~{7|10}$", "$~{3|10}$", "$~{3|7}$", "$~{7|3}$"], "Es bleiben 10 − 3 = 7 von 10 Stücken."],
+    [1, "Erweitere $~{4|9}$ mit 3.", ["$~{12|27}$", "$~{12|9}$", "$~{4|27}$", "$~{7|12}$"], "Zähler **und** Nenner mal 3. Bei $~{7|12}$ wurde 3 addiert."],
+    [1, "Kürze $~{28|42}$ vollständig.", ["$~{2|3}$", "$~{4|7}$", "$~{3|4}$", "$~{1|2}$"], "Durch 14 teilen, oder erst durch 2 und dann durch 7: $~{28|42} = ~{14|21} = ~{2|3}$"],
+    [1, "Welche Zahl fehlt? $~{5|8} = ~{?|40}$", ["25", "37", "13", "20"], "8 · 5 = 40, also auch 5 · 5 = 25. Bei 37 wurde 32 addiert."],
+    [1, "Welcher Bruch ist schon vollständig gekürzt?", ["$~{9|16}$", "$~{9|15}$", "$~{12|16}$", "$~{14|21}$"], "$~{9|15}$ kann man durch 3 kürzen, $~{12|16}$ durch 4 und $~{14|21}$ durch 7."],
+    [1, "Welcher Bruch ist genauso groß wie $~{3|5}$?", ["$~{18|30}$", "$~{5|7}$", "$~{13|15}$", "$~{6|5}$"], "Mit 6 erweitert: $~{3 · 6|5 · 6} = ~{18|30}$. Addieren ist kein Erweitern."],
+    [1, "Ein Kuchen hat 4 gleich große Stücke. Du teilst jedes Stück in 3 gleiche kleine Stücke. Wie viele **kleine** Stücke sind $~{3|4}$ des Kuchens?", ["9", "3", "12", "6"], "Der Kuchen hat jetzt 12 kleine Stücke. $~{3|4} = ~{9|12}$"],
+    [2, "Welcher Bruch ist am größten?", ["$~{3|4}$", "$~{3|5}$", "$~{3|8}$", "$~{3|10}$"], "Alle Zähler sind gleich. Viertel sind die größten Teile."],
+    [2, "Welcher Bruch gehört zu $M$?", ["$~{7|5}$", "$~{7|10}$", "$~{5|7}$", "$~{2|5}$"], "Von 0 bis 1 sind es 5 Schritte, also Fünftel. $M$ liegt beim 7. Strich nach der 0.", ma6bGerade(10, 1.2, [[0, "0"], [5, "1"], [10, "2"]], [[7, "M"]])],
+    [2, "Welcher Bruch liegt zwischen $~{1|2}$ und 1?", ["$~{5|8}$", "$~{3|8}$", "$~{9|8}$", "$~{4|9}$"], "$~{1|2} = ~{4|8}$ und $1 = ~{8|8}$. Dazwischen liegt $~{5|8}$. $~{4|9}$ ist etwas kleiner als die Hälfte."],
+    [2, "Welcher Bruch liegt am nächsten an 1?", ["$~{9|10}$", "$~{6|7}$", "$~{3|4}$", "$~{5|4}$"], "Abstände zu 1: $~{1|10}$, $~{1|7}$, $~{1|4}$ und $~{1|4}$. Ein Zehntel ist am kleinsten."],
+    [2, "Welcher Vergleich stimmt?", ["$~{2|3} < ~{7|9}$", "$~{4|5} < ~{3|4}$", "$~{5|6} < ~{5|8}$", "$~{1|2} < ~{4|9}$"], "$~{2|3} = ~{6|9}$, und das ist kleiner als $~{7|9}$."],
+    [2, "Lea isst $~{2|5}$ einer Pizza, Tim isst $~{3|8}$ einer gleich großen Pizza. Wer isst mehr?", ["Lea", "Tim", "beide gleich viel", "Das kann man nicht wissen."], "Gleicher Nenner: Lea $~{16|40}$, Tim $~{15|40}$"],
+    [3, "Berechne $~{5|12} + ~{1|12}$ und kürze.", ["$~{1|2}$", "$~{1|4}$", "$~{5|12}$", "$~{2|3}$"], "$~{6|12} = ~{1|2}$. Bei $~{1|4}$ wurden auch die Nenner addiert: $~{6|24}$"],
+    [3, "Wie viel ist $~{1|3} + ~{2|5}$?", ["$~{11|15}$", "$~{3|8}$", "$~{3|15}$", "$~{2|15}$"], "$~{5|15} + ~{6|15} = ~{11|15}$. Bei $~{3|8}$ wurden Zähler und Nenner einzeln addiert."],
+    [3, "Wie viel ist $~{5|6} - ~{1|4}$?", ["$~{7|12}$", "$~{4|2}$", "$~{4|12}$", "$~{5|24}$"], "$~{10|12} - ~{3|12} = ~{7|12}$"],
+    [3, "Auf welchen gemeinsamen Nenner kannst du $~{3|8}$ und $~{1|6}$ erweitern?", ["24", "16", "14", "12"], "24 ist ein Vielfaches von 8 und von 6. 16 passt nicht zu 6, 12 nicht zu 8 und 14 zu keinem."],
+    [3, "Wie viel ist $3 - ~{2|7}$?", ["$2~{5|7}$", "$~{1|7}$", "$3~{5|7}$", "$2~{2|7}$"], "Von 3 Ganzen wird eines in $~{7|7}$ zerlegt: $2~{7|7} - ~{2|7} = 2~{5|7}$"],
+    [3, "Welche Summe ist größer als 1? Überschlage.", ["$~{5|8} + ~{4|7}$", "$~{1|2} + ~{3|8}$", "$~{4|9} + ~{1|2}$", "$~{1|3} + ~{2|5}$"], "$~{5|8}$ und $~{4|7}$ sind beide größer als $~{1|2}$. Bei den anderen Summen ist kein Bruch größer als $~{1|2}$."],
+    [4, "Wie viel ist $~{3|4} · ~{5|7}$?", ["$~{15|28}$", "$~{8|11}$", "$~{21|20}$", "$~{15|11}$"], "Zähler mal Zähler, Nenner mal Nenner: 3 · 5 = 15 und 4 · 7 = 28"],
+    [4, "Wie viel ist $4 · ~{2|13}$?", ["$~{8|13}$", "$~{8|52}$", "$~{6|13}$", "$~{2|52}$"], "4-mal 2 Dreizehntel sind 8 Dreizehntel. Der Nenner bleibt gleich."],
+    [4, "Wie viel ist $3 : ~{1|6}$?", ["18", "2", "$~{1|2}$", "$~{1|18}$"], "Frage: Wie oft passt ein Sechstel in 3? In jedes Ganze 6-mal, also 3 · 6 = 18-mal."],
+    [4, "Mit welcher Rechnung löst man $~{4|9} : ~{2|5}$?", ["$~{4|9} · ~{5|2}$", "$~{9|4} · ~{2|5}$", "$~{9|4} · ~{5|2}$", "$~{4|9} · ~{2|5}$"], "Der erste Bruch bleibt. Man nimmt ihn mal den Kehrwert des **zweiten** Bruchs."],
+    [4, "Wie viel ist $~{8|9} : 4$?", ["$~{2|9}$", "$~{32|9}$", "$~{4|9}$", "$~{9|2}$"], "8 Neuntel auf 4 verteilt sind je 2 Neuntel."],
+    [4, "Welches Ergebnis ist größer als 7?", ["$7 : ~{1|3}$", "$7 · ~{1|3}$", "$7 · ~{2|3}$", "7 : 3"], "Ein Drittel passt 21-mal in 7. Teilen durch eine Zahl unter 1 macht größer."],
+    [5, "Wie heißt $3~{2|5}$ als Bruch?", ["$~{17|5}$", "$~{6|5}$", "$~{32|5}$", "$~{10|5}$"], "3 Ganze sind $~{15|5}$, dazu $~{2|5}$. $3~{2|5}$ heißt 3 **plus** $~{2|5}$."],
+    [5, "Wie viel sind $~{3|7}$ von 42 km?", ["18 km", "14 km", "98 km", "6 km"], "42 km : 7 = 6 km und 3 · 6 km = 18 km"],
+    [5, "Wie viele Minuten sind $1~{2|3}$ Stunden?", ["100 min", "123 min", "90 min", "83 min"], "60 min und $~{2|3}$ von 60 min: 60 min + 40 min = 100 min"],
+    [5, "Mia gibt $~{2|5}$ ihres Taschengelds aus. Das sind 8 €. Wie viel Taschengeld bekommt sie insgesamt?", ["20 €", "16 €", "12 €", "40 €"], "$~{1|5}$ sind 4 €, also sind $~{5|5}$ zusammen 5 · 4 € = 20 €."]
+  ])
+});
+/* ENDE PAKET ma6_brueche */
 
 /* == ENDE QUIZ-PAKETE == */
 
