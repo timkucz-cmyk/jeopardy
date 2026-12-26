@@ -20649,7 +20649,7 @@ var Q7_BASAL = {
     "<span class=\"m\">54</span>"
    ],
    "r": 0,
-   "s": "Richtig ist „<span class=\"m\">30</span>“. Erst die Klammer: <span class=\"m\">8</span>, dann <span class=\"m\">8 · 3 = 24</span>, dann <span class=\"m\">24 + 6 = 30</span>. „18“: Klammer nicht beachtet, <span class=\"m\">4 · 3 + 6</span>. „42“ und „54“: Rechenfehler."
+   "s": "Richtig ist „<span class=\"m\">30</span>“. Erst die Klammer: <span class=\"m\">8</span>, dann <span class=\"m\">8 · 3 = 24</span>, dann <span class=\"m\">24 + 6 = 30</span>. „18“: Nur <span class=\"m\">4 · 3 + 6</span> gerechnet, die <span class=\"m\">12</span> vergessen. „42“ und „54“: Rechenfehler."
   },
   {
    "b": 0,
@@ -20884,12 +20884,12 @@ var Q7_BASAL = {
    "q": "Eine Schachtel hat die Form eines Würfels mit der Kantenlänge <span class=\"m\"><i>a</i> = 6 <span class=\"mt\">cm</span></span>. Welche Aussage über das Volumen ist richtig?",
    "a": [
     "Das Volumen beträgt <span class=\"m\">18 <span class=\"mt\">cm</span><sup>3</sup></span>, denn <span class=\"m\"><i>V</i> = 3 · <i>a</i></span>.",
-    "Das Volumen beträgt <span class=\"m\">36 <span class=\"mt\">cm</span><sup>3</sup></span>, denn <span class=\"m\"><i>V</i> = <i>a</i><sup>2</sup> · 6</span>.",
-    "Das Volumen beträgt <span class=\"m\">96 <span class=\"mt\">cm</span><sup>3</sup></span>, denn <span class=\"m\"><i>V</i> = 4 · <i>a</i><sup>2</sup></span>.",
+    "Das Volumen beträgt <span class=\"m\">36 <span class=\"mt\">cm</span><sup>3</sup></span>, denn <span class=\"m\"><i>V</i> = <i>a</i><sup>2</sup></span>.",
+    "Das Volumen beträgt <span class=\"m\">144 <span class=\"mt\">cm</span><sup>3</sup></span>, denn <span class=\"m\"><i>V</i> = 4 · <i>a</i><sup>2</sup></span>.",
     "Das Volumen beträgt <span class=\"m\">216 <span class=\"mt\">cm</span><sup>3</sup></span>, denn <span class=\"m\"><i>V</i> = <i>a</i><sup>3</sup></span>."
    ],
    "r": 3,
-   "s": "Richtig ist „Das Volumen beträgt <span class=\"m\">216 <span class=\"mt\">cm</span><sup>3</sup></span>, denn <span class=\"m\"><i>V</i> = <i>a</i><sup>3</sup></span>.“. <span class=\"m\"><i>V</i> = <i>a</i><sup>3</sup> = 6 · 6 · 6 = 216 <span class=\"mt\">cm</span><sup>3</sup></span>. „36 cm³“: Nur <span class=\"m\"><i>a</i><sup>2</sup></span> berechnet, das ist eine Seitenfläche. „96 cm³“ und „18 cm³“: Formeln für Flächen oder Kanten mit dem Volumen verwechselt."
+   "s": "Richtig ist „Das Volumen beträgt <span class=\"m\">216 <span class=\"mt\">cm</span><sup>3</sup></span>, denn <span class=\"m\"><i>V</i> = <i>a</i><sup>3</sup></span>.“. <span class=\"m\"><i>V</i> = <i>a</i><sup>3</sup> = 6 · 6 · 6 = 216 <span class=\"mt\">cm</span><sup>3</sup></span>. „36 cm³“: Nur <span class=\"m\"><i>a</i><sup>2</sup></span> berechnet, das ist eine Seitenfläche. „144 cm³“ und „18 cm³“: Formeln für Flächen oder Kanten mit dem Volumen verwechselt."
   },
   {
    "b": 0,
@@ -37118,7 +37118,7 @@ var DM_Q2_ATOM = {
       h:"Passt 11,0 eV genau zu einer Energiedifferenz?",
       b:[["Absorption bis "+dmU(phM("n = 2")), "Ein Photon wird ganz oder gar nicht absorbiert. Hier blieben 0,8 eV übrig."],
          ["Ionisation", "Dafür wären mindestens 13,6 eV nötig."]] },
-    { q:"Ein Elektron mit 11,0 eV Bewegungsenergie stößt ein Wasserstoffatom im Grundzustand. Welcher Zustand wird erreicht und wie viel Energie behält das Elektron?", k:"Elektron 11,0 eV auf "+dmU(phM("n = 1"))+":<br>Zustand und Rest?",
+    { q:"Ein Elektron mit 11,0 eV Bewegungsenergie stößt ein Wasserstoffatom im Grundzustand. Welcher Zustand wird erreicht und wie viel Energie behält das Elektron?", k:"Elektron<br>11,0 eV:<br>Zustand,<br>Rest?",
       e:dmU(phM("n = 2"))+"<br>Rest 0,8 eV", s:"Ein stoßendes Elektron kann einen Teil seiner Energie abgeben: 11,0 eV − 10,2 eV = 0,8 eV.",
       h:"Anders als ein Photon kann ein Elektron nur einen Teil seiner Energie abgeben.",
       b:[[dmU(phM("n = 2"))+"<br>Rest 10,2 eV", "Abgegeben werden die 10,2 eV für den Übergang, übrig bleiben 0,8 eV."],
@@ -39097,7 +39097,7 @@ var SRT_ARBEIT = [
   {t:2, auftrag:"Welche Energie ändert sich?", q:"Du schiebst einen stehenden Einkaufswagen an, bis er rollt. System: Wagen.", a:["kinetische Energie nimmt zu", "kinetische Energie nimmt ab", "Höhenenergie nimmt zu", "Spannenergie nimmt zu"], s:"Der Wagen wird schneller: Ihm wird kinetische Energie zugeführt."},
   {t:2, auftrag:"Zugeführt oder entzogen?", q:"Ein Bagger hebt Erde vom Boden auf die Ladefläche eines LKW. System: Erde.", a:["Ihr wird Energie zugeführt", "Ihr wird Energie entzogen", "Ihre Energie bleibt gleich", "Sie verliert Spannenergie"], s:"Die Erde liegt danach höher, sie hat mehr Höhenenergie."},
   {t:2, auftrag:"Welche Energie ändert sich?", q:"Ein Fahrstuhl bringt dich ruhig vom 5. Stock ins Erdgeschoss. Was nimmt bei dir ab?", a:["Höhenenergie", "kinetische Energie", "Spannenergie", "Strahlungsenergie"], w:["", "Du ruhst vorher und nachher, die kinetische Energie ist am Ende nicht kleiner.", "Du bist nicht verformt.", "Du sendest kein Licht aus."], s:"Du bist danach tiefer, deine Höhenenergie ist kleiner."},
-  {t:3, auftrag:"Welche Energie ändert sich?", q:"Ein Fallschirmspringer sinkt mit gleichbleibendem Tempo. Was nimmt bei ihm ab?", a:["Höhenenergie", "kinetische Energie", "Spannenergie", "Strahlungsenergie"], w:["", "Sein Tempo bleibt gleich, also auch seine kinetische Energie.", "Er ist nicht verformt.", "Er sendet kein Licht aus."], s:"Er kommt tiefer, aber nicht schneller."},
+  {t:3, auftrag:"Welche Energie ändert sich?", q:"Ein Fallschirmspringer sinkt mit gleichbleibendem Tempo. Was nimmt bei ihm ab?", a:["Höhenenergie", "kinetische Energie", "Spannenergie", "Strahlungsenergie"], w:["", "Sein Tempo bleibt gleich, also auch seine kinetische Energie.", "Er ist nicht verformt.", "Er sendet kein Licht aus."], s:"Er kommt tiefer, wird aber nicht schneller."},
   {t:3, auftrag:"Zugeführt oder entzogen?", q:"Ein Hammer trifft einen Nagel und bleibt darauf liegen. System: Hammer.", a:["Ihm wird Energie entzogen", "Ihm wird Energie zugeführt", "Seine Energie bleibt gleich", "Er erzeugt dabei Energie"], w:["", "Der Hammer wird gebremst, er gibt Energie an Nagel und Holz ab.", "Der Hammer kommt zur Ruhe, seine kinetische Energie ist weg.", "Energie wird nie erzeugt."], s:"Der Hammer kommt zur Ruhe: Seine kinetische Energie wird ihm entzogen."},
   {t:2, auftrag:"Zugeführt oder entzogen?", q:"Ein Kind wirft einen Ball. Wem wird beim Wurf Energie zugeführt?", a:["dem Ball", "dem Kind", "dem Boden", "der Turnhalle"], s:"Der Ball wird schnell: Das Kind verrichtet Arbeit am Ball."},
   {t:3, auftrag:"Welche Energie ändert sich?", q:"Ein Kind wirft einen Ball. Was passiert dabei mit der chemischen Energie des Kindes?", a:["Sie nimmt ab", "Sie nimmt zu", "Sie bleibt gleich", "Sie verdoppelt sich"], s:"Das Kind gibt Energie ab: Seine chemische Energie nimmt ab."},
@@ -39118,7 +39118,7 @@ var SRT_ARBEIT = [
 
 var SRT_LEISTUNG = [
   {t:2, auftrag:"Wer hat die größere Leistung?", q:"Gleich schwer, gleiche Treppe, Anna ist schneller oben als Ben. Wer hat mehr Leistung?", a:["Anna", "Ben", "beide gleich", "keiner"], w:["", "Ben braucht für dieselbe Energie länger.", "Gleiche Energie, aber Anna braucht weniger Zeit.", "Beide wandeln Energie um, also haben beide eine Leistung."], s:"Gleiche Energie in kürzerer Zeit: größere Leistung."},
-  {t:3, auftrag:"Leistung oder Energie?", q:"Gleich schwer, gleiche Treppe, Anna schneller: Wessen Höhenenergie steigt mehr?", a:["bei beiden gleich", "bei Anna", "bei Ben", "bei keinem"], w:["", "Schneller heißt größere Leistung, nicht mehr Energie.", "Langsamer heißt nicht mehr Energie.", "Beide kommen höher, also steigt die Höhenenergie."], s:"Gleiche Masse, gleiche Höhe: gleiche Energie. Nur die Leistung ist verschieden."},
+  {t:3, auftrag:"Leistung oder Energie?", q:"Anna und Ben: gleich schwer, gleiche Treppe, Anna ist schneller. Wessen Höhenenergie steigt mehr?", a:["bei beiden gleich", "bei Anna", "bei Ben", "bei keinem"], w:["", "Schneller heißt größere Leistung, nicht mehr Energie.", "Langsamer heißt nicht mehr Energie.", "Beide kommen höher, also steigt die Höhenenergie."], s:"Gleiche Masse, gleiche Höhe: gleiche Energie. Nur die Leistung ist verschieden."},
   {t:2, auftrag:"Doppelte Leistung", q:"Ein Gerät hat die doppelte Leistung. Für dieselbe Energie braucht es …", a:["die halbe Zeit", "die doppelte Zeit", "dieselbe Zeit", "ein Viertel der Zeit"], s:"Doppelt so viel Energie pro Sekunde: halb so lange."},
   {t:2, auftrag:"Doppelte Leistung", q:"Doppelte Leistung, gleiche Zeit: Die umgewandelte Energie ist …", a:["doppelt so groß", "halb so groß", "gleich groß", "viermal so groß"], s:"In jeder Sekunde doppelt so viel, also insgesamt doppelt so viel."},
   {t:3, auftrag:"Doppelte Leistung", q:"Halbe Leistung, aber doppelt so lange: Die umgewandelte Energie ist …", a:["gleich groß", "doppelt so groß", "halb so groß", "viermal so groß"], s:"Pro Sekunde halb so viel, dafür doppelt so viele Sekunden."},
@@ -44685,7 +44685,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Der Körper steht still # Bedeutung # Was bedeutet eine waagerechte Linie im Zeit-Weg-Diagramm?",
     "steilere Gerade # Diagramm # Woran erkennt man im Zeit-Weg-Diagramm den schnelleren Körper?",
     "1 km # Entfernung # Zwischen Blitz und Donner vergehen 3 Sekunden. Wie weit ist das Gewitter etwa weg?",
-    "Rückwärts­bewegung # Bedeutung # Eine Gerade im Zeit-Weg-Diagramm fällt. Wie bewegt sich der Körper zum Startpunkt?",
+    "zurück zum Startpunkt # Bedeutung # Eine Gerade im Zeit-Weg-Diagramm fällt. Wohin bewegt sich der Körper?",
     "Treffpunkt # Bedeutung # Zwei Geraden im Zeit-Weg-Diagramm schneiden sich. Was bedeutet das?",
     "60 km/h # Durchschnittsgeschwindigkeit # Du fährst 30 km in einer halben Stunde. Wie groß ist die Durchschnittsgeschwindigkeit?",
     "5 km/h # Geschwindigkeit # Wie schnell geht ein Mensch ungefähr?"
@@ -44900,7 +44900,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Achterbahn # Der Wagen fährt ohne Motor durch Täler und über Hügel",
     "Pendel # Schwingt am Faden hin und her, höchstens bis zur Ausgangshöhe"
   ], [
-    "$E_{pot} = m · g · H$ # Formel # Wie berechnet man die Höhenenergie?",
+    "$E_{Pot} = m · g · H$ # Formel # Wie berechnet man die Höhenenergie?",
     "$E_{kin} = {1/2} · m · v²$ # Formel # Wie berechnet man die Bewegungsenergie?",
     "$P = {E/t}$ # Formel # Wie berechnet man die Leistung?",
     "200 J # Höhenenergie # Ein 10-kg-Sack wird 2 m gehoben, rechne mit 10 N/kg. Wie groß ist die Höhenenergie?",
