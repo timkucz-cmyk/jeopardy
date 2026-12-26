@@ -12012,6 +12012,111 @@ KATALOGE.push({ id:"ph9_emag",
 ]});
 /* ENDE PAKET ph9_emag */
 
+/* PAKET JEOPARDY ph9_kraefte */
+/* nutzt ph10InSvg, ph10InPf, ph10InLin aus dem Paket ph10_induktion */
+/* Text, wahlweise mit Index: ph9KrT(x, y, "F", "1") */
+function ph9KrT(x, y, t, i, anker){
+  return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anker || "middle") + '" style="fill:var(--fg-1); font-weight:600; paint-order:stroke; stroke:var(--surface-page); stroke-width:4px">' +
+    (i ? '<tspan style="font-style:italic">' + t + '</tspan><tspan dy="5" style="font-size:14px">' + i + '</tspan>' : t) + '</text>';
+}
+/* Kästchengitter mit nx mal ny Kästchen der Breite k */
+function ph9KrG(x, y, nx, ny, k){
+  var i, d = "";
+  for(i = 0; i <= nx; i++) d += "M" + (x + i*k) + " " + y + "v" + ny*k;
+  for(i = 0; i <= ny; i++) d += "M" + x + " " + (y + i*k) + "h" + nx*k;
+  return ph10InLin(d, "--line-2", 1.5);
+}
+function ph9KrP(x, y){ return '<circle cx="' + x + '" cy="' + y + '" r="5" style="fill:var(--fg-1)"/>'; }
+/* zweiseitiger Hebel: Arme l, r und Kräfte fl, fr in Bildpunkten, darüber Maße, daneben Namen */
+function ph9KrH(l, r, fl, fr, ml, mr, nl, nr){
+  var m = 240 + (l - r)/2, a = m - l, b = m + r;
+  return ph10InSvg(480, 62 + Math.max(fl, fr), 
+    ph10InLin("M" + a + " 24V42M" + m + " 24V42M" + b + " 24V42M" + a + " 33H" + b, "--fg-3", 1.8) +
+    ph9KrT((a + m)/2, 24, ml) + ph9KrT((m + b)/2, 24, mr) +
+    '<path d="M' + m + ' 52L' + (m - 18) + ' 86H' + (m + 18) + 'Z" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/>' +
+    ph10InLin("M" + (a - 8) + " 50H" + (b + 8), "--fg-1", 7) +
+    ph10InPf(a, 50, a, 50 + fl) + ph10InPf(b, 50, b, 50 + fr) + ph9KrT(a - 12, 90, nl[0], nl[1], "end") + ph9KrT(b + 12, 90, nr[0], nr[1], "start"));
+}
+/* Schraubenfeder senkrecht ab (x, y), 56 Bildpunkte lang */
+function ph9KrS(x, y){
+  var i, d = "M" + x + " " + y + "v6";
+  for(i = 0; i < 6; i++) d += i % 2 ? "l-20 7" : "l" + (i ? 20 : 10) + " 7";
+  return ph10InLin(d + "l10 2v6", "--mathe", 3);
+}
+KATALOGE.push({ id:"ph9_kraefte",
+  titel:"Physik — Kräfte und Hebel", fach:"Physik", stufe:"9", inhalt:"Kräfte und Hebel",
+  unter:"Klasse 9, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier, Stift und Lineal genügen. Ortsfaktor auf der Erde gerundet: 10 N/kg", bezug:"Checkliste 9",
+  kategorien:[
+  jK("Kräfte erkennen", [
+    ["I", "Nenne", "Fachwissen", 1, "Wirkungen von Kräften", "Kräfte erkennt man an ihren Wirkungen.<br><br>**Nenne** drei Wirkungen mit je einem Beispiel aus dem Sport.",
+      ["**Verformung:** Ein Bogen wird gespannt.", "**Schneller oder langsamer:** Ein Ball wird abgeworfen oder gefangen.", "**Richtungsänderung:** Ein Ball wird mit dem Kopf abgelenkt."]],
+    ["I–II", "Zeichne", "Kommunikation", 2, "Kraftpfeil", "Kira zieht einen Schlitten mit 150 N waagerecht nach rechts.<br><br>**Zeichne** den Schlitten als Kasten und den Kraftpfeil im Maßstab 1 cm für 50 N. **Nenne** die drei Angaben, die im Pfeil stecken.",
+      ["Pfeillänge: $150 : 50 = 3$, also **3 cm**, waagerecht nach rechts", "Der Pfeil beginnt am Schlitten, dort wo die Schnur befestigt ist.", "Angaben: **Betrag** (Länge), **Richtung** und **Angriffspunkt** (Anfang des Pfeils)"]],
+    ["II", "Entscheide", "Fachwissen", 3, "Kraft oder keine Kraft?", "Ist die Gesamtkraft auf den Körper null? **Entscheide** und begründe.<br>a) Ein Rad fährt mit gleichem Tempo durch eine Kurve.<br>b) Ein Zug fährt geradeaus mit gleichem Tempo.<br>c) Eine Straßenbahn bremst.",
+      ["a) **Nicht null:** Die Richtung der Bewegung ändert sich.", "b) **Null:** Weder Tempo noch Richtung ändern sich. Antrieb und Reibung sind gleich groß.", "c) **Nicht null:** Das Tempo ändert sich, die Kraft wirkt gegen die Fahrtrichtung."]],
+    ["II–III", "Korrigiere", "Erkenntnisgewinnung", 4, "Ein Ball im Flug", "Ein Ball wurde senkrecht hochgeworfen und **steigt** gerade. Jonas hat die Kräfte auf den Ball eingezeichnet. Die Luft bremst kaum, man lässt sie weg.<br><br>**Korrigiere** die Zeichnung und **erkläre**, warum der Ball trotzdem steigt.",
+      ["Die „Wurfkraft“ gibt es im Flug **nicht mehr**. Die Hand wirkt nur, solange sie den Ball berührt.", "Es bleibt nur die **Gewichtskraft** nach unten.", "Der Ball steigt, weil er beim Loslassen schon schnell war. Zum Weiterfliegen braucht er keine Kraft.", "Die Gewichtskraft macht ihn langsamer, bis er umkehrt."],
+      ph10InSvg(480, 190, '<circle cx="240" cy="105" r="24" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/>' + ph10InPf(240, 105, 240, 15) + ph10InPf(240, 105, 240, 165) + ph9KrP(240, 105) + ph9KrT(256, 42, "Wurfkraft", "", "start") + ph9KrT(256, 164, "Gewichtskraft", "", "start"))],
+    ["III", "Entwickle", "Erkenntnisgewinnung", 5, "Braucht Bewegung eine Kraft?", "Lea: „Wenn ich beim Radfahren nicht mehr trete, bleibe ich stehen. Also braucht jede Bewegung ständig eine Kraft.“<br><br>**Beurteile** die Aussage und **entwickle** einen Versuch, mit dem man sie prüfen kann.",
+      ["Die Beobachtung stimmt, der Schluss ist **falsch**. Das Rad wird langsamer, weil **Reibung** und Luft es bremsen.", "Versuch: Einen Wagen immer aus gleicher Höhe eine Rampe herunterrollen lassen, dann auf Teppich, Holz und Glas ausrollen lassen und die Strecken messen.", "Erwartung: Je **kleiner die Reibung**, desto weiter rollt er.", "Folgerung: Ganz ohne Reibung würde er mit gleichem Tempo geradeaus weiterrollen, **ohne Kraft**.", "Treten muss man nur, um Reibung und Luftwiderstand auszugleichen."]]
+  ]),
+  jK("Masse und Gewichtskraft", [
+    ["I", "Vergleiche", "Fachwissen", 1, "Zwei Größen", "**Vergleiche** Masse und Gewichtskraft: Formelzeichen, Einheit, Messgerät und Abhängigkeit vom Ort.",
+      ["**Masse** $m$ in kg, gemessen mit der Balkenwaage, überall gleich", "**Gewichtskraft** $F_{G}$ in N, gemessen mit dem Kraftmesser, hängt vom Ort ab"]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Reisegepäck", "Ortsfaktor: $g = 10 [N/kg]$<br><br>**Berechne**<br>a) die Gewichtskraft auf einen Rucksack mit 6,5 kg,<br>b) die Masse eines Koffers, an dem ein Kraftmesser 230 N anzeigt.",
+      ["a) $F_{G} = m · g = 6,5 [kg] · 10 [N/kg] = 65 [N]$", "b) $m = ~{F_{G}|g} = ~{230 [N]|10 [N/kg]} = 23 [kg]$"]],
+    ["II", "Erkläre", "Fachwissen", 3, "Zucker auf dem Mond", "Eine Küchenwaage mit Feder zeigt für eine Packung Zucker auf der Erde 1000 g an, auf dem Mond nur 160 g.<br>Ortsfaktoren: Erde $10 [N/kg]$, Mond $1,6 [N/kg]$<br><br>**Erkläre** die Anzeige. Wie viel Zucker ist in der Packung?",
+      ["In der Packung ist weiter **1 kg** Zucker. Die Masse ist überall gleich.", "Die Waage misst die Gewichtskraft: auf der Erde 10 N, auf dem Mond nur $1 [kg] · 1,6 [N/kg] = 1,6 [N]$.", "Ihre Skala ist für die Erde gemacht: 1,6 N bedeuten dort 0,16 kg, also zeigt sie **160 g** an.", "Eine Balkenwaage würde auch auf dem Mond 1 kg anzeigen."]],
+    ["II–III", "Werte aus", "Erkenntnisgewinnung", 4, "Unbekannter Himmelskörper", "Eine Sonde misst Gewichtskräfte:<br>0,5 kg: 1,9 N<br>1,0 kg: 3,7 N<br>2,0 kg: 7,4 N<br>Ortsfaktoren in N/kg: Mond 1,6; Mars 3,7; Venus 8,9; Erde 9,8<br><br>**Werte** die Messung **aus**: Wo ist die Sonde? Wie liegt der Graph (Masse nach rechts, Kraft nach oben) im Vergleich zu dem der Erde?",
+      ["$F_{G} : m$ ergibt 3,8; 3,7; 3,7 in N/kg, also (fast) immer dasselbe: Die Größen sind **proportional**.", "Der Ortsfaktor ist etwa $3,7 [N/kg]$. Die Sonde ist auf dem **Mars**.", "Der Graph ist eine **Gerade durch den Ursprung**.", "Sie ist **flacher** als die Gerade für die Erde, denn dort gehört zu jedem Kilogramm eine größere Kraft."]],
+    ["III", "Beurteile", "Bewertung", 5, "Goldhandel", "Ein Händler kauft am Äquator Gold ($g = 9,78 [N/kg]$) und verkauft es nahe am Nordpol ($g = 9,83 [N/kg]$). Er benutzt beide Male dieselbe Federwaage, die am Äquator eingestellt wurde.<br><br>**Beurteile**, ob er so mehr Geld bekommt, als ihm zusteht. Wie verhindert man das?",
+      ["Die Federwaage misst die **Gewichtskraft**. Sie ist am Pol etwas größer.", "1 kg Gold: am Äquator 9,78 N, am Pol 9,83 N, also 0,05 N mehr", "$0,05 : 9,78 ≈ 0,005$: Die Waage zeigt etwa **0,5 % zu viel** an, rund 5 g je Kilogramm.", "Er bekommt also **zu viel Geld**, die Goldmenge ist gleich geblieben.", "Abhilfe: eine **Balkenwaage** benutzen (auf beiden Seiten wirkt derselbe Ortsfaktor) oder die Waage am Verkaufsort neu einstellen."]]
+  ]),
+  jK("Federn", [
+    ["I", "Gib an", "Fachwissen", 1, "Das Hooke’sche Gesetz", "**Gib** das Hooke’sche Gesetz als Formel **an** und **erkläre** die Formelzeichen. Für welche Verformungen gilt es?",
+      ["$F = D · s$", "$F$: Kraft auf die Feder, $D$: Federkonstante, $s$: **Verlängerung** der Feder", "Es gilt nur, solange die Verformung **elastisch** ist: Die Feder geht danach wieder in ihre alte Form zurück."]],
+    ["I–II", "Bestimme", "Kommunikation", 2, "Federkonstante ablesen", "**Bestimme** die Federkonstante aus dem Diagramm. Wie weit dehnt sich die Feder bei 9 N?",
+      ["Ablesen: Bei $s = 8 [cm]$ ist $F = 12 [N]$.", "$D = ~{F|s} = ~{12 [N]|8 [cm]} = 1,5 [N/cm]$", "$s = ~{F|D} = ~{9 [N]|1,5 [N/cm]} = 6 [cm]$, das passt zum Graphen."],
+      kDia({xmax:10, ymax:15, gx:1, gy:3, lx:2, xname:"s in cm", yname:"F in N", linien:[{p:[[0, 0], [8, 12]]}]})],
+    ["II", "Korrigiere", "Fachwissen", 3, "Hannas Vorhersage", "Eine Feder ist ohne Last 12 cm lang. Zieht man mit 4 N, ist sie 20 cm lang.<br>Hanna: „Doppelte Kraft, doppelte Länge. Bei 8 N ist sie 40 cm lang.“<br><br>**Korrigiere** und **berechne** die richtige Länge.",
+      ["Proportional zur Kraft ist die **Verlängerung**, nicht die Länge.", "4 N: $s = 20 [cm] - 12 [cm] = 8 [cm]$", "8 N: doppelte Verlängerung, $s = 16 [cm]$", "Länge: $12 [cm] + 16 [cm] = 28 [cm]$, falls die Feder dabei elastisch bleibt"]],
+    ["II–III", "Werte aus", "Erkenntnisgewinnung", 4, "Feder am Limit", "Messreihe an einer Feder:<br>2 N: 1,6 cm<br>4 N: 3,2 cm<br>6 N: 4,8 cm<br>8 N: 7,0 cm<br>10 N: 10,1 cm<br>Nach dem Entlasten bleibt sie 2 cm länger als vorher.<br><br>**Werte** die Messung **aus**. Bis zu welcher Kraft taugt eine solche Feder für einen Kraftmesser?",
+      ["Bis 6 N ist $F : s$ immer $1,25 [N/cm]$, das Hooke’sche Gesetz gilt.", "Für 8 N wären 6,4 cm zu erwarten, gemessen sind 7,0 cm. Bei 10 N ist die Abweichung noch größer.", "Die Feder ist **plastisch** verformt, sie geht nicht mehr ganz zurück.", "Als Kraftmesser taugt sie **bis 6 N**. Zwischen 6 N und 8 N müsste man genauer messen."]],
+    ["III", "Begründe", "Erkenntnisgewinnung", 5, "Zwei Federn", "Alle Federn sind gleich: $D = 2 [N/cm]$. Unten zieht man bei A und bei B jeweils mit 6 N. Die Massen der Federn und der Stange sind vernachlässigbar.<br><br>**Bestimme** für A und B, wie weit der Haken nach unten wandert, und **begründe**.",
+      ["Eine Feder allein: $s = 6 [N] : 2 [N/cm] = 3 [cm]$", "**A:** Auf **jede** Feder wirkt die ganze Kraft von 6 N. Jede wird 3 cm länger, zusammen **6 cm**.", "**B:** Die Kraft **teilt sich auf**, auf jede Feder wirken 3 N. Beide werden 1,5 cm länger, der Haken sinkt um **1,5 cm**.", "Hintereinander sind zwei Federn zusammen weicher ($1 [N/cm]$), nebeneinander härter ($4 [N/cm]$)."],
+      ph10InSvg(480, 160, ph10InLin("M60 12H420", "--fg-1", 6) + ph9KrS(140, 14) + ph9KrS(140, 70) + ph9KrS(310, 14) + ph9KrS(370, 14) + ph10InLin("M300 70H380", "--fg-1", 5) + ph10InLin("M340 72v14a7 7 0 1 1 -7 7M140 126v4a7 7 0 1 1 -7 7", "--fg-1", 3) + ph9KrT(90, 76, "A") + ph9KrT(420, 76, "B"))]
+  ]),
+  jK("Mehrere Kräfte", [
+    ["I", "Bestimme", "Fachwissen", 1, "Zwei Kräfte, eine Linie", "Zwei Kinder ziehen waagerecht an einem Schlitten, mit 120 N und mit 90 N.<br><br>**Bestimme** Betrag und Richtung der Gesamtkraft ihrer Zugkräfte, wenn sie<br>a) in dieselbe Richtung ziehen,<br>b) in entgegengesetzte Richtungen ziehen.",
+      ["a) $120 [N] + 90 [N] = 210 [N]$ in die gemeinsame Richtung", "b) $120 [N] - 90 [N] = 30 [N]$ in Richtung der größeren Kraft"]],
+    ["I–II", "Zeichne", "Kommunikation", 2, "Hängelampe", "Eine Lampe mit 2,5 kg hängt ruhig an einem Kabel ($g = 10 [N/kg]$).<br><br>**Zeichne** alle Kräfte auf die Lampe im Maßstab 1 cm für 10 N.",
+      ["Gewichtskraft: $F_{G} = 2,5 [kg] · 10 [N/kg] = 25 [N]$, Pfeil **2,5 cm nach unten**", "Kraft des Kabels: ebenfalls 25 N, Pfeil **2,5 cm nach oben**", "**Kräftegleichgewicht:** Die Lampe ruht, die Gesamtkraft ist null."]],
+    ["II", "Bestimme", "Kommunikation", 3, "Zwei Schlepper", "Zwei Schlepper ziehen ein Schiff. Ein Kästchen steht für 100 kN.<br><br>**Bestimme** mit dem Kräfteparallelogramm die Gesamtkraft. **Begründe**, warum sie kleiner ist als die Summe der beiden Beträge.",
+      ["Beide Pfeile zum **Parallelogramm** ergänzen, die Diagonale vom Schiff aus ist die Gesamtkraft.", "Sie ist 7 Kästchen lang und zeigt waagerecht nach rechts: **700 kN**.", "Die Schlepper ziehen auch etwas nach oben und nach unten im Bild. Diese Anteile **heben sich auf** und fehlen beim Ziehen nach rechts.", "Die Beträge zu addieren ist nur bei gleicher Richtung richtig."],
+      ph10InSvg(480, 180, ph9KrG(60, 10, 9, 4, 40) + ph10InPf(100, 90, 260, 10) + ph10InPf(100, 90, 220, 170) + ph9KrP(100, 90) + ph9KrT(284, 34, "F", "1") + ph9KrT(246, 164, "F", "2") + ph9KrT(88, 97, "Schiff", "", "end"))],
+    ["II–III", "Erkläre", "Fachwissen", 4, "Buch auf dem Tisch", "Ein Buch liegt ruhig auf einem Tisch. Es wirken:<br>1) Erde zieht am Buch<br>2) Tisch drückt auf das Buch<br>3) Buch drückt auf den Tisch<br><br>**Erkläre**, welches Paar ein Kräftegleichgewicht ist und welches ein Paar aus Kraft und Gegenkraft. **Nenne** die Gegenkraft zu 1).",
+      ["**Gleichgewicht: 1 und 2.** Beide greifen am **selben Körper** an, am Buch. Deshalb ruht es.", "**Kraft und Gegenkraft: 2 und 3.** Sie greifen an **verschiedenen Körpern** an, am Buch und am Tisch. Sie können sich deshalb nicht aufheben.", "Gegenkraft zu 1: Das **Buch zieht an der Erde**, genauso stark und nach oben.", "Unterschied: Kraft und Gegenkraft sind immer gleich groß. Ein Gleichgewicht kann gestört werden, zum Beispiel wenn der Tisch zusammenbricht."]],
+    ["III", "Begründe", "Erkenntnisgewinnung", 5, "Die Lampe über der Straße", "Eine Straßenlampe hängt in der Mitte eines Seils zwischen zwei Häusern. Nina möchte das Seil so straff spannen, dass es genau waagerecht ist.<br><br>**Begründe** mit Kräfteparallelogrammen, was mit den Kräften im Seil geschieht und warum Ninas Plan nicht gelingt.",
+      ["Die beiden Seilkräfte müssen zusammen die Gewichtskraft **ausgleichen**: Ihre Gesamtkraft zeigt senkrecht nach oben und ist immer gleich groß.", "Im Parallelogramm ist diese Gesamtkraft die Diagonale. Je **flacher** das Seil, desto **länger** werden die Seiten: Die Seilkräfte wachsen.", "Bei einem fast waagerechten Seil sind sie viel größer als die Gewichtskraft. Seil oder Haken können reißen.", "Genau waagerecht: Beide Kräfte liegen auf einer Linie, nach oben zieht **nichts mehr**. Es gibt kein Gleichgewicht, die Lampe sinkt etwas."],
+      ph10InSvg(480, 130, ph10InLin("M50 5V125M430 5V125", "--fg-1", 7) + ph10InLin("M50 25L240 60L430 25", "--fg-1", 3) + '<path d="M240 60l-20 26h40Z" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/>' + ph10InTxt(300, 84, "Lampe"))]
+  ]),
+  jK("Hebel", [
+    ["I", "Gib an", "Fachwissen", 1, "Das Hebelgesetz", "**Gib** das Hebelgesetz als Formel **an** und **erkläre** die Begriffe Drehachse und Hebelarm.",
+      ["$F_{1} · a_{1} = F_{2} · a_{2}$ im Gleichgewicht", "**Drehachse** (Drehpunkt): Um sie dreht sich der Hebel, sie bleibt an ihrem Ort.", "**Hebelarm** $a$: Abstand von der Drehachse zur Kraft, senkrecht zur Kraft gemessen"]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Hebel im Gleichgewicht", "Der Hebel ist im Gleichgewicht.<br><br>**Berechne** die Kraft $F_{2}$ und das Drehmoment auf der linken Seite in N·m.",
+      ["$F_{2} = ~{F_{1} · a_{1}|a_{2}} = ~{24 [N] · 30 [cm]|40 [cm]} = 18 [N]$", "Drehmoment links: $24 [N] · 0,3 [m] = 7,2 [N·m]$", "Kontrolle rechts: $18 [N] · 0,4 [m] = 7,2 [N·m]$"],
+      ph9KrH(120, 160, 72, 54, "30 cm", "40 cm", ["24 N"], ["F", "2"])],
+    ["II", "Erkläre", "Fachwissen", 3, "Schubkarre", "Auf eine beladene Schubkarre wirkt die Gewichtskraft 400 N, und zwar 50 cm von der Radachse entfernt. Die Griffe sind 1,25 m von der Radachse entfernt.<br><br>**Erkläre**, was für ein Hebel das ist, und **berechne** die Kraft, mit der man die Griffe hochhält.",
+      ["Drehachse ist die **Radachse**. Last und Hand liegen auf derselben Seite: **einseitiger Hebel**.", "$F · 1,25 [m] = 400 [N] · 0,5 [m]$", "$F = 200 [N·m] : 1,25 [m] = 160 [N]$ nach oben (an beiden Griffen zusammen)", "Den Rest der Last trägt das Rad."]],
+    ["II–III", "Untersuche", "Erkenntnisgewinnung", 4, "Drei auf der Wippe", "Eine Wippe ist auf jeder Seite 2,2 m lang. Links sitzt Amir (35 kg) 2 m von der Achse entfernt. Rechts sitzt Bo (20 kg) im Abstand 1 m.<br><br>**Untersuche**, wo Chiara (25 kg) sitzen muss, damit die Wippe im Gleichgewicht ist. Was passiert, wenn Amir danach 50 cm nach innen rutscht? ($g = 10 [N/kg]$)",
+      ["Links: $350 [N] · 2 [m] = 700 [N·m]$. Bo: $200 [N] · 1 [m] = 200 [N·m]$", "Chiara muss rechts sitzen und 500 N·m beitragen.", "$a = 500 [N·m] : 250 [N] = 2 [m]$, das passt auf die Wippe.", "Amir bei 1,5 m: links nur noch $350 [N] · 1,5 [m] = 525 [N·m]$, weniger als 700 N·m. Die **rechte Seite sinkt**."]],
+    ["III", "Beurteile", "Bewertung", 5, "Radwechsel", "Eine Radmutter muss mit dem Drehmoment 120 N·m angezogen werden. Dilara drückt mit höchstens 400 N senkrecht auf das Ende eines 25 cm langen Schlüssels. Dann verlängert sie ihn mit einem Rohr auf 50 cm.<br>Sie sagt: „So verdopple ich meine Kraft.“<br><br>**Beurteile** beide Versuche und die Aussage. Welche Gefahr hat das Rohr?",
+      ["Ohne Rohr: $400 [N] · 0,25 [m] = 100 [N·m]$. Das **reicht nicht**.", "Mit Rohr: $120 [N·m] : 0,5 [m] = 240 [N]$ genügen.", "Die Aussage ist **falsch**. Ihre Kraft bleibt gleich, der doppelte **Hebelarm** verdoppelt das **Drehmoment**.", "Dafür bewegt sich ihre Hand auf einem doppelt so langen Weg.", "Gefahr: Mit 400 N wären es 200 N·m. Das ist zu fest, der Bolzen kann reißen. Besser ist ein Drehmomentschlüssel."]]
+  ])
+]});
+/* ENDE PAKET ph9_kraefte */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -24819,6 +24924,58 @@ Q_SAETZE.push({ fach:"Physik", stufe:"9", titel:"Elektromagnetismus",
   ])
 });
 /* ENDE PAKET ph9_emag */
+
+/* PAKET QUIZ ph9_kraefte */
+Q_SAETZE.push({ fach:"Physik", stufe:"9", titel:"Kräfte und Hebel",
+  unter:"Klasse 9, Training: Kräfte erkennen und zeichnen, Masse und Gewichtskraft, Federn, Kräfte addieren, Gleichgewicht, Hebel. Ortsfaktor auf der Erde gerundet: 10 N/kg.",
+  sekunden:45, bereiche:["Kräfte erkennen", "Kraftpfeile", "Masse und Gewichtskraft", "Federn", "Kräfte addieren", "Kraft und Gegenkraft", "Hebel"],
+  fragen:jQ([
+    [0, "In welcher Einheit gibt man Kräfte an?", ["Newton", "Kilogramm", "Joule", "Watt"], "1 N ist etwa die Gewichtskraft auf eine Tafel Schokolade mit 100 g."],
+    [0, "Ein Puck gleitet geradeaus und ohne Reibung über das Eis. Was gilt?", ["Er gleitet auch ohne Antrieb weiter.", "Er braucht ständig eine Kraft nach vorn.", "Er trägt die Kraft des Schlägers in sich.", "Er wird ohne Antrieb sofort langsamer."], "Ohne Kraft in Bewegungsrichtung oder dagegen bleibt das Tempo gleich."],
+    [0, "Welche Verformung ist **plastisch**?", ["Eine Dose wird zerdrückt.", "Ein Gummiband wird gedehnt.", "Ein Trampolin gibt nach.", "Ein Tennisball prallt ab."], "Plastisch heißt: Der Körper geht nicht in seine alte Form zurück."],
+    [0, "Ein Auto fährt mit gleichem Tempo durch eine Kurve. Was gilt für die Gesamtkraft auf das Auto?", ["Sie ist nicht null, die Richtung ändert sich.", "Sie ist null, denn das Tempo bleibt gleich.", "Sie ist null, denn der Motor gleicht sie aus.", "Sie zeigt immer genau in Fahrtrichtung."], "Auch eine Richtungsänderung ist eine Änderung der Bewegung."],
+
+    [1, "Ein Kästchen steht für 5 N. Wie groß ist die Kraft?", ["30 N", "6 N", "11 N", "25 N"], "Der Pfeil ist 6 Kästchen lang: $6 · 5 [N] = 30 [N]$.",
+      ph10InSvg(480, 140, ph9KrG(60, 10, 9, 3, 40) + '<rect x="60" y="50" width="80" height="80" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/>' + ph10InPf(140, 90, 380, 90) + ph9KrP(140, 90))],
+    [1, "Was gibt die Länge eines Kraftpfeils an?", ["den Betrag der Kraft", "die Dauer der Kraft", "den Weg des Körpers", "die Masse des Körpers"], "Dazu gehört immer ein Maßstab, zum Beispiel 1 cm für 10 N."],
+    [1, "Maßstab: 1 cm steht für 20 N. Wie lang ist der Pfeil für 70 N?", ["3,5 cm", "7 cm", "14 cm", "5 cm"], "$70 : 20 = 3,5$"],
+    [1, "Ein Ball fliegt schräg nach oben. Wohin zeigt der Pfeil der Gewichtskraft?", ["senkrecht nach unten", "schräg nach oben", "schräg nach unten", "waagerecht nach vorn"], "Die Gewichtskraft zeigt immer zum Erdmittelpunkt, egal wohin der Ball fliegt."],
+
+    [2, "Ein Hund hat die Masse 12 kg. Wie groß ist die Gewichtskraft auf ihn ($g = 10 [N/kg]$)?", ["120 N", "12 N", "1,2 N", "22 N"], "$F_{G} = m · g = 12 [kg] · 10 [N/kg]$"],
+    [2, "Was ändert sich für eine Astronautin auf dem Mond im Vergleich zur Erde?", ["nur die Gewichtskraft auf sie", "nur ihre Masse", "ihre Masse und die Gewichtskraft", "weder Masse noch Gewichtskraft"], "Der Ortsfaktor ist auf dem Mond kleiner. Die Masse ist überall gleich."],
+    [2, "Auf eine Kiste wirkt die Gewichtskraft 80 N. Welche Masse hat sie ($g = 10 [N/kg]$)?", ["8 kg", "80 kg", "800 kg", "0,8 kg"], "$m = F_{G} : g = 80 [N] : 10 [N/kg]$"],
+    [2, "Auf der Venus wirkt auf 2 kg die Gewichtskraft 18 N. Wie groß ist dort etwa der Ortsfaktor?", ["$9 [N/kg]$", "$36 [N/kg]$", "$16 [N/kg]$", "$20 [N/kg]$"], "$g = F_{G} : m = 18 [N] : 2 [kg]$"],
+    [2, "Welches Gerät zeigt auf Erde und Mond für denselben Stein dasselbe an?", ["Balkenwaage", "Kraftmesser", "Federwaage", "Personenwaage"], "Bei der Balkenwaage ändern sich die Gewichtskräfte auf beiden Seiten im gleichen Verhältnis."],
+
+    [3, "Eine Feder hat $D = 4 [N/cm]$. Welche Kraft dehnt sie um 3 cm?", ["12 N", "7 N", "0,75 N", "1,3 N"], "$F = D · s = 4 [N/cm] · 3 [cm]$"],
+    [3, "Welche Feder ist härter?", ["Feder A", "Feder B", "Beide sind gleich hart.", "Das kann man nicht ablesen."], "Für dieselbe Verlängerung braucht A mehr Kraft. $D$ ist die Steigung: A hat $3 [N/cm]$, B hat $1 [N/cm]$.",
+      ph10InSvg(480, 196, ph9KrG(110, 26, 9, 5, 28) + ph10InLin("M110 8V166H385", "--fg-3", 2) + ph10InLin("M110 166L222 54M110 166L278 110", "--fg-1", 3.5) +
+        ph9KrT(238, 54, "A") + ph9KrT(294, 112, "B") + ph9KrT(118, 20, "F in N", "", "start") + ph9KrT(392, 172, "s in cm", "", "start") +
+        [2, 4, 6, 8].map(function(n){ return ph9KrT(110 + 28*n, 188, n); }).join("") + [3, 6, 9, 12].map(function(n){ return ph9KrT(102, 172 - 28*n/3, n, "", "end"); }).join("")), {fest:1, r:0}],
+    [3, "Eine Feder ist ohne Last 10 cm lang, mit Last 15 cm. Welchen Wert setzt du für $s$ ein?", ["5 cm", "10 cm", "15 cm", "25 cm"], "$s$ ist die Verlängerung: $15 [cm] - 10 [cm]$."],
+    [3, "Eine Feder dehnt sich bei 5 N um 2 cm. Wie weit dehnt sie sich bei 15 N?", ["6 cm", "12 cm", "3 cm", "10 cm"], "Dreifache Kraft, dreifache Verlängerung, solange die Feder elastisch bleibt."],
+    [3, "Wann gilt das Hooke’sche Gesetz für eine Stahlfeder **nicht** mehr?", ["wenn sie überdehnt ist", "wenn sie waagerecht liegt", "wenn sie sehr hart ist", "wenn sie auf dem Mond ist"], "Nach dem Überdehnen bleibt sie länger, sie ist plastisch verformt."],
+
+    [4, "Zwei Kräfte wirken in dieselbe Richtung: 40 N und 25 N. Wie groß ist die Gesamtkraft?", ["65 N", "15 N", "40 N", "1000 N"], "Bei gleicher Richtung addiert man die Beträge."],
+    [4, "Zwei Gruppen ziehen an einem schweren Schlitten: nach links mit 800 N, nach rechts mit 740 N. Wie groß ist die Gesamtkraft beider Gruppen?", ["60 N nach links", "60 N nach rechts", "1540 N nach links", "800 N nach links"], "Bei entgegengesetzter Richtung subtrahiert man. Die größere Kraft gibt die Richtung vor."],
+    [4, "3 N und 4 N wirken im rechten Winkel zueinander. Wie groß ist die Gesamtkraft?", ["5 N", "7 N", "1 N", "12 N"], "Sie ist die Diagonale im Rechteck mit den Seiten 3 und 4. 7 N gäbe es nur bei gleicher Richtung."],
+    [4, "Zwei Seile ziehen gleich stark an einem Boot. Wann ist die Gesamtkraft am größten?", ["wenn sie in dieselbe Richtung ziehen", "wenn sie im rechten Winkel ziehen", "wenn sie weit auseinander ziehen", "Der Winkel spielt keine Rolle."], "Je größer der Winkel zwischen den Seilen, desto kürzer ist die Diagonale im Kräfteparallelogramm."],
+
+    [5, "Eine Tasse steht ruhig auf dem Tisch. Was gilt?", ["Die Gesamtkraft auf sie ist null.", "Es wirkt keine Kraft auf sie.", "Nur die Gewichtskraft wirkt auf sie.", "Der Tisch drückt stärker als die Erde zieht."], "Gewichtskraft und Kraft des Tisches sind gleich groß und entgegengesetzt."],
+    [5, "Ein Lkw stößt mit einem Kleinwagen zusammen. Welche Kraft ist während des Stoßes größer?", ["Beide Kräfte sind gleich groß.", "die Kraft auf den Kleinwagen", "die Kraft auf den Lkw", "die Kraft auf das schnellere Auto"], "Kraft und Gegenkraft sind immer gleich groß. Den Kleinwagen trifft es härter, weil er weniger Masse hat."],
+    [5, "Kraft und Gegenkraft sind gleich groß. Warum heben sie sich **nicht** auf?", ["Sie wirken auf verschiedene Körper.", "Sie wirken nacheinander.", "Sie haben dieselbe Richtung.", "Eine davon ist nur gedacht."], "Aufheben können sich nur Kräfte, die am selben Körper angreifen."],
+    [5, "Mia steht auf Inlinern und drückt sich von der Wand ab. Welche Kraft bewegt sie weg?", ["die Kraft der Wand auf Mia", "die Kraft von Mia auf die Wand", "die Gewichtskraft auf Mia", "die Reibung der Rollen am Boden"], "Mia drückt auf die Wand, die Wand drückt gleich stark zurück."],
+    [5, "Du schiebst eine Kiste mit gleichem Tempo über ebenen Boden, waagerecht mit 90 N. Wie groß ist die Reibungskraft?", ["90 N", "etwas weniger als 90 N", "0 N", "180 N"], "Gleiches Tempo geradeaus heißt: Gesamtkraft null, also Kräftegleichgewicht."],
+
+    [6, "Wie groß ist $F_{2}$ im Gleichgewicht?", ["20 N", "40 N", "80 N", "10 N"], "$40 [N] · 20 [cm] = F_{2} · 40 [cm]$. Doppelter Hebelarm, halbe Kraft.",
+      ph9KrH(90, 180, 80, 40, "20 cm", "40 cm", ["40 N"], ["F", "2"])],
+    [6, "Wo fasst du eine Zange an, damit du möglichst wenig Kraft brauchst?", ["weit weg von der Drehachse", "nah an der Drehachse", "genau an der Drehachse", "Das spielt keine Rolle."], "Langer Hebelarm, kleine Kraft"],
+    [6, "Ein Kind mit 20 kg sitzt 3 m von der Achse einer Wippe. Wo sitzt ein Kind mit 30 kg im Gleichgewicht?", ["2 m von der Achse", "3 m von der Achse", "4,5 m von der Achse", "1 m von der Achse"], "$20 · 3 = 60$ und $30 · 2 = 60$"],
+    [6, "Du ziehst mit 30 N senkrecht an einem 0,5 m langen Hebelarm. Wie groß ist das Drehmoment?", ["15 N·m", "60 N·m", "30,5 N·m", "3 N·m"], "Drehmoment = Kraft · Hebelarm $= 30 [N] · 0,5 [m]$"],
+    [6, "Mit einem Brecheisen halbierst du die nötige Kraft. Was gilt für den Weg deiner Hand?", ["Er ist doppelt so lang.", "Er ist halb so lang.", "Er bleibt gleich lang.", "Er ist viermal so lang."], "Verglichen mit dem direkten Anheben: Was man an Kraft spart, legt man an Weg zu."]
+  ])
+});
+/* ENDE PAKET ph9_kraefte */
 
 /* == ENDE QUIZ-PAKETE == */
 
