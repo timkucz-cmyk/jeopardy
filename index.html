@@ -51633,6 +51633,85 @@ klPaket({ k:"ph10bewegung", fach:"Physik", stufe:"10", titel:"Bewegungen",
 });
 /* ENDE PAKET ph10_bewegung_klein */
 
+/* PAKET SPIELE ph10_elektr_klein */
+/* kleiner Schaltplan für eine Karte, nutzt ph10El… aus ph10_elektr */
+function ph10EkS(c){ return ph10ElSvg(260, 168, c); }
+klPaket({ k:"ph10elektr", fach:"Physik", stufe:"10", titel:"Elektrizität",
+  fehler:{ unter:"Ladung, Messgeräte, Widerstand, Reihe und parallel, Knoten und Maschen", a:[
+    ["30 Ω und 60 Ω liegen parallel an 18 V. Wie groß ist die Stromstärke in der Zuleitung?", "", ["Gesamtwiderstand: $30 [Ω] + 60 [Ω] = 90 [Ω]$", "$I = 18 [V] : 90 [Ω] = 0,2 [A]$", "In der Zuleitung fließen 0,2 A."], 1, "Regel der Reihenschaltung benutzt", "Gesamtwiderstand: 20 Ω, also kleiner als 30 Ω",
+      "Zwei Wege lassen mehr Strom durch: $0,6 [A] + 0,3 [A] = 0,9 [A]$. Dazu passt $18 [V] : 0,9 [A] = 20 [Ω]$."],
+    ["10 Ω und 20 Ω liegen in Reihe an 6 V. Welche Spannung liegt an jedem Widerstand?", "", ["Gesamtwiderstand: $10 [Ω] + 20 [Ω] = 30 [Ω]$", "$I = 6 [V] : 30 [Ω] = 0,2 [A]$", "Die Spannung teilt sich auf beide auf.", "Jeder bekommt die Hälfte, also 3 V.", "Probe: $3 [V] + 3 [V] = 6 [V]$"], 4, "Spannung zu gleichen Teilen verteilt", "$U_{1} = 10·0,2 [V] = 2 [V]$ und $U_{2} = 20·0,2 [V] = 4 [V]$",
+      "Beide werden vom selben Strom durchflossen. Am doppelten Widerstand liegt die doppelte Spannung. Halbiert wird nur bei gleichen Widerständen."],
+    ["Ein Lautsprecher läuft 15 min an 5 V, es fließen 0,4 A. Wie viel Energie wird übertragen?", "", ["Zuerst die Ladung: $Q = I·t$", "$Q = 0,4·15 [C] = 6 [C]$", "$E = U·Q = 5·6 [J] = 30 [J]$"], 2, "Minuten nicht in Sekunden umgerechnet", "$Q = 0,4·900 [C] = 360 [C]$",
+      "Ein Coulomb ist eine Amperesekunde, also muss $t$ in s eingesetzt werden. Richtig sind $5·360 [J] = 1\u202f800 [J]$."],
+    ["Das Diagramm zeigt die Kennlinie einer Glühlampe. Welche Stromstärke fließt bei 12 V?", "", ["Bei 3 V fließen 0,3 A.", "Dort ist $R = 3 : 0,3 [Ω] = 10 [Ω]$.", "Bei 12 V hat die Lampe auch 10 Ω.", "Es fließen $12 : 10 [A] = 1,2 [A]$."], 3, "Festen Widerstand angenommen", "Bei 12 V ist der Widerstand größer: 20 Ω.",
+      "Der Draht ist bei 12 V viel heißer. Die Kennlinie ist keine Gerade. Bei 12 V liest man 0,6 A ab.",
+      kDia({xmax:14, ymax:0.8, gx:1, gy:0.1, lx:3, xname:"U in V", yname:"I in A", linien:[{p:(function(){ var p = [], u; for(u = 0; u <= 13; u += 0.25) p.push([u, u/(20/3 + 10*u/9)]); return p; })()}]})],
+    ["Wie misst man die Stromstärke in einer Lampe an einer 4,5-V-Batterie?", "", ["Dafür braucht man ein Amperemeter.", "Es kommt parallel zur Lampe.", "Es liegt dann direkt an beiden Polen der Batterie.", "Fast der ganze Strom fließt durch das Amperemeter."], 2, "Amperemeter wie ein Voltmeter eingebaut", "Es kommt in Reihe mit der Lampe.",
+      "Es soll derselbe Strom hindurchfließen wie durch die Lampe. Parallel wäre es fast ein Kurzschluss, denn sein Innenwiderstand ist sehr klein."],
+    ["Die Pfeile zeigen die technische Stromrichtung. Wie groß ist $I_{4}$?", "", ["Am Knoten geht keine Ladung verloren.", "$I_{1}$ fließt zum Knoten hin.", "$I_{2}$ und $I_{3}$ fließen vom Knoten weg.", "$I_{4}$ ist also $1,5 [A] - 0,4 [A] - 0,6 [A]$.", "Vom Knoten weg fließen $I_{4} = 0,5 [A]$."], 3, "Pfeilrichtung nicht beachtet", "Auch $I_{2}$ fließt zum Knoten hin, nur $I_{3}$ fließt weg.",
+      "Hinein fließen 1,9 A, davon gehen 0,6 A nach rechts. Es bleiben $I_{4} = 1,3 [A]$.",
+      ph10ElSvg(480, 230, ph10ElW("M50 115H430M240 25V205") + ph10ElK([[240, 115]]) + ph10ElP(150, 115, 0) + ph10ElP(330, 115, 0) + ph10ElP(240, 65, 90) + ph10ElT(130, 99, "I_1 = 1,5 A") + ph10ElT(350, 99, "I_3 = 0,6 A") + ph10ElT(255, 45, "I_2 = 0,4 A", "start") + ph10ElT(255, 190, "I_4 = ?", "start"))],
+    ["Ein 1 m langer Draht hat 4 Ω. Ein Draht aus demselben Stoff ist 3 m lang und hat die doppelte Querschnittsfläche. Welcher Strom fließt darin bei 12 V?", "", ["Dreifache Länge: $3·4 [Ω] = 12 [Ω]$", "Doppelter Querschnitt: $2·12 [Ω] = 24 [Ω]$", "$I = 12 [V] : 24 [Ω] = 0,5 [A]$"], 2, "Dicken Draht für ein größeres Hindernis gehalten", "Doppelter Querschnitt: $12 [Ω] : 2 = 6 [Ω]$",
+      "Im dicken Draht ist mehr Platz, das wirkt wie zwei Drähte parallel. Richtig sind $I = 12 [V] : 6 [Ω] = 2 [A]$."],
+    ["Eine LED braucht 2 V und 20 mA. Sie soll an 6 V leuchten. Wie groß muss der Vorwiderstand sein?", "", ["Vorwiderstand und LED liegen in Reihe.", "Durch beide fließen 0,02 A.", "Am Vorwiderstand liegen 6 V.", "$R = 6 [V] : 0,02 [A] = 300 [Ω]$"], 3, "Spannung an der LED nicht abgezogen", "Am Vorwiderstand liegen $6 [V] - 2 [V] = 4 [V]$.",
+      "Maschenregel: Beide Teilspannungen ergeben zusammen 6 V. Richtig ist $R = 4 [V] : 0,02 [A] = 200 [Ω]$."]
+  ] },
+  memory:{ unter:"Ladung, Messgeräte, Knoten und Maschen: Fachwörter, Schaltpläne, Gründe, Rechnungen, Fehler", a:[
+    ["begriff", "Begriff # Ladung", "Bedeutung # Größe mit dem Zeichen $Q$, gemessen in Coulomb", "Fließt 1 A eine Sekunde lang, ist das 1 C."],
+    ["begriff", "Begriff # Elementar&shy;ladung", "Bedeutung # Betrag der Ladung eines einzelnen Elektrons", "Jede Ladung ist ein ganzzahliges Vielfaches davon."],
+    ["begriff", "Begriff # Innen&shy;widerstand", "Bedeutung # Widerstand, den ein Messgerät oder eine Batterie selbst hat", "Beim Voltmeter soll er sehr groß sein, beim Amperemeter sehr klein."],
+    ["begriff", "Begriff # Glüh&shy;elektrischer Effekt", "Bedeutung # Aus sehr heißem Metall treten Elektronen aus.", "Das nutzt man in Röhren ohne Luft."],
+    ["begriff", "Begriff # Technische Strom&shy;richtung", "Bedeutung # Außerhalb der Quelle vom Pluspol zum Minuspol", "Die Elektronen bewegen sich genau umgekehrt."],
+    ["darst", "Schaltplan # Messgerät in einem eigenen Zweig neben der Lampe", "Bedeutung # Das Gerät misst die Spannung an der Lampe.", "Ein Voltmeter liegt parallel zur Lampe.",
+      ph10EkS(ph10ElW("M30 28H230V84H30ZM75 84V140H185V84") + ph10ElQ(130, 28) + ph10ElL(130, 84) + ph10ElM(130, 140, "?") + ph10ElK([[75, 84], [185, 84]]))],
+    ["darst", "Schaltplan # Messgerät im selben Weg wie die Lampe", "Bedeutung # Das Gerät misst die Strom&shy;stärke in der Lampe.", "Ein Amperemeter liegt in Reihe mit der Lampe.",
+      ph10EkS(ph10ElW("M30 40H230V130H30Z") + ph10ElQ(130, 40) + ph10ElM(80, 130, "?") + ph10ElL(180, 130))],
+    ["darst", "Knoten # hinein 0,9 A, nach oben 0,3 A, nach rechts?", "Gesuchte Größe # 0,6 A", "Knotenregel: 0,9 − 0,3 = 0,6",
+      ph10EkS(ph10ElW("M20 110H240M130 110V20") + ph10ElK([[130, 110]]) + ph10ElP(75, 110, 0) + ph10ElP(190, 110, 0) + ph10ElP(130, 60, 270) + ph10ElT(65, 145, "0,9 A") + ph10ElT(146, 40, "0,3 A", "start") + ph10ElT(190, 145, "?"))],
+    ["darst", "Masche # Quelle 12 V, zwei Widerstände in Reihe, an einem 5 V", "Gesuchte Größe # 7 V", "Maschenregel: 12 − 5 = 7",
+      ph10EkS(ph10ElW("M30 58H230V120H30Z") + ph10ElQ(130, 58, "12 V") + ph10ElR(80, 120) + ph10ElR(180, 120) + ph10ElT(80, 156, "5 V") + ph10ElT(180, 156, "?"))],
+    ["darst", "Messreihe an einem Widerstand # 2 V: 0,1 A<br>4 V: 0,2 A<br>6 V: 0,3 A", "Gesuchte Größe # 20 Ω", "2 : 0,1 = 20, ebenso bei den anderen Werten"],
+    ["erkl", "Frage # Warum knistert ein Pullover beim Ausziehen?", "Antwort # Beim Reiben sind Elektronen über&shy;gegangen.", "Haare und Pullover sind danach verschieden geladen. Kleine Funken gleichen das aus."],
+    ["erkl", "Frage # Warum misst man zuerst im größten Mess&shy;bereich?", "Antwort # Sonst kann die Sicherung im Gerät durchbrennen.", "Danach schaltet man herunter, bis möglichst viele Stellen angezeigt werden."],
+    ["erkl", "Frage # Warum darf durch ein Voltmeter kaum Strom fließen?", "Antwort # Es soll die Schaltung nicht verändern.", "Deshalb ist sein Innenwiderstand sehr groß."],
+    ["erkl", "Frage # Warum schützt eine 16-A-Sicherung keinen Menschen?", "Antwort # Schon viel kleinere Ströme sind lebens&shy;gefährlich.", "Lebensgefahr besteht ab etwa 30 mA. Die Sicherung schützt nur die Leitung."],
+    ["erkl", "Frage # Warum erwärmt sich ein Draht, wenn Strom fließt?", "Antwort # Die Elektronen stoßen gegen Atom&shy;rümpfe.", "Die Atomrümpfe schwingen dann stärker."],
+    ["verf", "Aufgabe # 3 A fließen 20 s lang. Welche Ladung ist das?", "Ergebnis # 60 C", "$Q = I·t$, also 3 · 20"],
+    ["verf", "Aufgabe # Akku mit 3\u202f000 mAh, Gerät mit 250 mA: Laufzeit?", "Ergebnis # 12 h", "3\u202f000 : 250 = 12"],
+    ["verf", "Aufgabe # 4 C fließen bei 9 V. Welche Energie wird übertragen?", "Ergebnis # 36 J", "$E = U·Q$, also 9 · 4"],
+    ["verf", "Aufgabe # Welcher Strom fließt bei 230 V durch 46 Ω?", "Ergebnis # 5 A", "$I = U : R$, also 230 : 46"],
+    ["fehler", "Falsche Aussage # Das Voltmeter gehört in Reihe zur Lampe.", "Fehler # Einbau der beiden Messgeräte vertauscht", "In Reihe gehört das Amperemeter, parallel das Voltmeter."],
+    ["fehler", "Falsche Aussage # Der Schalter ist offen, also hat die Batterie 0 V.", "Fehler # Spannung nur mit fließendem Strom gedacht", "Die Spannung ist da, auch wenn kein Strom fließt."],
+    ["fehler", "Falsche Aussage # Im Kabel wandern die Elektronen von Plus nach Minus.", "Fehler # Pfeile im Schaltplan auf die Teilchen übertragen", "Elektronen sind negativ. Der Pluspol zieht sie an."],
+    ["fehler", "Falsche Aussage # Zwei Geräte an einer Steckdosen&shy;leiste teilen sich die 230 V.", "Fehler # Parallel&shy;schaltung für eine Reihen&shy;schaltung gehalten", "An beiden Geräten liegen 230 V, nur die Ströme addieren sich."],
+    ["fehler", "Falsche Aussage # In einem neutralen Körper gibt es keine Ladungen.", "Fehler # Ausge&shy;glichen mit leer verwechselt", "Er enthält gleich viel positive und negative Ladung."]
+  ] },
+  kreuz:{ unter:"Fachwörter, Einheiten und Geräte rund um Strom und Spannung", a:[
+    "Coulomb # Fließt 3 s lang ein Strom von 1 A, ist die Ladung 3 …",
+    "Ohm # Nach diesem Physiker ist die Einheit von $R$ benannt.",
+    "Milliampere # Eine LED braucht meist etwa 20 davon. 1\u202f000 davon sind 1 A.",
+    "Elektroskop # Sein Zeiger schlägt aus, wenn du es mit einem geladenen Stab berührst.",
+    "Elektron # Dieses Teilchen geht beim Reiben von einem Körper zum anderen über.",
+    "Atomrumpf # Er bleibt im Metall an seinem Platz. Bei Wärme schwingt er stärker.",
+    "Multimeter # Ein Gerät für viele Größen: Am Drehschalter wählt man, was gemessen wird.",
+    "Messbereich # Die Stellung „200 mA“ am Drehschalter ist der gewählte …",
+    "Innenwiderstand # Ein Voltmeter braucht einen sehr großen, damit kaum Strom hindurchfließt.",
+    "Vorwiderstand # Er liegt in Reihe mit einer LED und schützt sie vor zu großem Strom.",
+    "Amperemeter # Es misst $I$. Im Schaltplan steht sein Anfangsbuchstabe in einem Kreis.",
+    "Knotenregel # Aus der Erhaltung der Ladung folgt für jede Verzweigung die …",
+    "Maschenregel # Quelle 9 V, LED 3 V: Mit ihr findest du die fehlenden 6 V.",
+    "Sicherung # Sie unterbricht den Stromkreis, bevor eine Leitung zu heiß wird.",
+    "Pluspol # Bei ihm beginnt außerhalb der Batterie die technische Stromrichtung.",
+    "Vakuum # Raum ohne Luft, zum Beispiel in einer Glasröhre mit Glühdraht",
+    "Querschnitt # Bei dicken Kabeln ist er groß. Man gibt ihn in mm² an.",
+    "negativ # Zwei Stäbe stoßen sich ab, einer ist minus geladen. Der andere ist auch …",
+    "Kennlinie # Bei konstantem Widerstand ist sie eine Gerade durch den Ursprung.",
+    "parallel # So sind alle Geräte an einer Steckdosenleiste geschaltet."
+  ] }
+});
+/* ENDE PAKET ph10_elektr_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
