@@ -11537,6 +11537,153 @@ KATALOGE.push({ id:"ph7_strom",
 ]});
 /* ENDE PAKET ph7_strom */
 
+/* PAKET JEOPARDY ph7_optik */
+/* Zeichenhilfen Optik, Angaben in Bildpunkten */
+function ph7OpSvg(w, h, c){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h +
+    '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' + c + '</svg></div>';
+}
+function ph7OpT(x, y, t, anker){
+  return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anker || "middle") + '" style="fill:var(--fg-1); font-weight:600; paint-order:stroke; stroke:var(--surface-page); stroke-width:4px; stroke-linejoin:round">' + t + '</text>';
+}
+function ph7OpW(d, farbe, dicke, art){ return '<path d="' + d + '" style="stroke:var(' + (farbe || "--fg-1") + '); stroke-width:' + (dicke || 2.5) + '; fill:none; stroke-linecap:round; stroke-linejoin:round' + (art ? "; stroke-dasharray:" + art : "") + '"/>'; }
+/* Lichtstrahl mit Pfeilspitze bei Anteil f der Strecke */
+function ph7OpP(x1, y1, x2, y2, farbe, f){
+  var g = f || 0.55, w = Math.atan2(y2 - y1, x2 - x1)*180/Math.PI;
+  return ph7OpW("M" + x1 + " " + y1 + "L" + x2 + " " + y2, farbe || "--mathe") +
+    '<path d="M9 0L-7 -7V7Z" transform="translate(' + (x1 + g*(x2 - x1)).toFixed(1) + ' ' + (y1 + g*(y2 - y1)).toFixed(1) + ') rotate(' + w.toFixed(1) + ')" style="fill:var(' + (farbe || "--mathe") + ')"/>';
+}
+function ph7OpF(p, farbe){ return '<polygon points="' + p.map(function(q){ return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ") + '" style="fill:var(' + farbe + '); stroke:none"/>'; }
+/* Kaestchen der Weite s, b mal h Stueck */
+function ph7OpG(b, h, s){
+  var d = "", i;
+  for(i = 0; i <= b; i++) d += "M" + (4 + i*s) + " 4V" + (4 + h*s);
+  for(i = 0; i <= h; i++) d += "M4 " + (4 + i*s) + "H" + (4 + b*s);
+  return ph7OpW(d, "--line-2", 1);
+}
+function ph7OpLampe(x, y){
+  var d = "", i;
+  for(i = 0; i < 8; i++) d += "M" + (x + 13*Math.cos(i*Math.PI/4)).toFixed(1) + " " + (y + 13*Math.sin(i*Math.PI/4)).toFixed(1) + "L" + (x + 20*Math.cos(i*Math.PI/4)).toFixed(1) + " " + (y + 20*Math.sin(i*Math.PI/4)).toFixed(1);
+  return ph7OpW(d, "--warn", 2.5) + '<circle cx="' + x + '" cy="' + y + '" r="8" style="fill:var(--warn)"/>';
+}
+/* Auge, Blick nach rechts */
+function ph7OpAuge(x, y){
+  return '<circle cx="' + x + '" cy="' + y + '" r="16" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2.5"/><circle cx="' + (x + 11) + '" cy="' + y + '" r="6" style="fill:var(--fg-1)"/>';
+}
+function ph7OpBlume(x, y){
+  var s = ph7OpW("M" + x + " " + y + "v44m0 -14q14 -2 16 -14m-16 20q-14 -2 -16 -14"), i;
+  for(i = 0; i < 6; i++) s += '<circle cx="' + (x + 10*Math.cos(i*Math.PI/3)).toFixed(1) + '" cy="' + (y + 10*Math.sin(i*Math.PI/3)).toFixed(1) + '" r="7" style="fill:var(--mathe-line); stroke:var(--fg-1); stroke-width:1.5"/>';
+  return s + '<circle cx="' + x + '" cy="' + y + '" r="6" style="fill:var(--fg-1)"/>';
+}
+/* Himmelskoerper, Licht von rechts: linke Haelfte dunkel */
+function ph7OpKugel(x, y, r){
+  return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2"/><path d="M' + x + ' ' + (y - r) + 'A' + r + ' ' + r + ' 0 0 0 ' + x + ' ' + (y + r) + 'Z" style="fill:var(--fg-1)"/>';
+}
+/* Mondbahn von oben auf den Nordpol gesehen; st = Stellungen [Winkel in Grad, Name] */
+function ph7OpBahn(st){
+  var s = '<circle cx="185" cy="145" r="100" style="fill:none; stroke:var(--fg-3); stroke-width:1.6; stroke-dasharray:6 5"/>' + ph7OpKugel(185, 145, 24) + ph7OpT(185, 195, "Erde");
+  /* Umlauf gegen den Uhrzeigersinn, Pfeil links oben */
+  s += '<path d="M9 0L-7 -7V7Z" transform="translate(114.3 74.3) rotate(135)" style="fill:var(--fg-3)"/>';
+  st.forEach(function(m){
+    var a = m[0]*Math.PI/180, x = 185 + 100*Math.cos(a), y = 145 - 100*Math.sin(a);
+    s += ph7OpKugel(+x.toFixed(1), +y.toFixed(1), 14) + ph7OpT((x + (Math.abs(Math.cos(a)) > 0.5 ? 27*Math.cos(a) : 27)).toFixed(1), (y + 7 - 12*Math.sin(a)).toFixed(1), m[1]);
+  });
+  [70, 145, 220].forEach(function(y){ s += ph7OpP(465, y, 375, y, "--warn", 0.95); });
+  return ph7OpSvg(480, 290, s + ph7OpT(420, 40, "Sonnenlicht"));
+}
+KATALOGE.push({ id:"ph7_optik",
+  titel:"Physik — Licht und Schatten", fach:"Physik", stufe:"7", inhalt:"Licht und Schatten",
+  unter:"Klasse 7, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier, Stift und Geodreieck. Nie direkt in die Sonne oder in einen Laser schauen!", bezug:"Fachcurriculum 7",
+  kategorien:[
+  jK("Licht und Sehen", [
+    ["I", "Ordne", "Fachwissen", 1, "Lichtquellen", "**Ordne:** Was erzeugt selbst Licht, was wird nur beleuchtet?<br><br>Blitz, Mond, Glühwürmchen, Reflektor am Schulranzen, eingeschaltetes Handydisplay, Schnee",
+      ["**Erzeugt selbst Licht:** Blitz, Glühwürmchen, eingeschaltetes Handydisplay", "**Wird nur beleuchtet:** Mond, Reflektor, Schnee"]],
+    ["I–II", "Beschreibe", "Fachwissen", 2, "Weg des Lichts", "Samira sucht abends unter der Schreibtischlampe ihren roten Stift und sieht ihn.<br><br>**Beschreibe** den Weg des Lichts. Benutze die Wörter Sender und Empfänger.",
+      ["Die Lampe ist der **Sender**, sie erzeugt das Licht.", "Das Licht trifft auf den Stift. Er wirft einen Teil davon in viele Richtungen zurück (Streuung).", "Ein Teil gelangt in Samiras Auge, den **Empfänger**. Erst dann sieht sie den Stift.", "Auch richtig: Der beleuchtete Stift ist selbst ein Sender, denn er schickt Licht ins Auge."]],
+    ["II", "Erkläre", "Erkenntnisgewinnung", 3, "Fehler in der Zeichnung", "Jona hat gezeichnet, wie er die Blume sieht.<br><br>**Nenne** seinen Fehler. **Erkläre** mit einem völlig dunklen Raum, dass seine Idee nicht stimmen kann.",
+      ["Der Pfeil zwischen Auge und Blume ist **falsch herum**. Richtig ist: von der Blume zum Auge.", "Das Auge sendet nichts aus, es ist ein **Empfänger**.", "Kämen Sehstrahlen aus dem Auge, könnte Jona die Blume auch ohne Lampe sehen.", "Im völlig dunklen Raum sieht man aber nichts."],
+      ph7OpSvg(480, 215, ph7OpP(250, 42, 372, 98, "--warn") + ph7OpP(100, 130, 368, 112) + ph7OpLampe(235, 35) + ph7OpAuge(80, 131) + ph7OpBlume(390, 110) + ph7OpT(205, 42, "Lampe", "end") + ph7OpT(80, 175, "Auge") + ph7OpT(390, 185, "Blume"))],
+    ["II–III", "Erkläre", "Fachwissen", 4, "Licht im Nebel", "In der Show siehst du die Lichtbündel der Scheinwerfer von der Seite, denn auf der Bühne ist künstlicher Nebel. Bei der Probe ohne Nebel siehst du nur helle Flecken auf dem Boden.<br><br>**Erkläre** beide Beobachtungen.",
+      ["Du siehst nur Licht, das in dein Auge gelangt.", "**Ohne Nebel:** Das Licht läuft geradlinig an dir vorbei zum Boden. Saubere Luft lenkt fast nichts zu dir.", "Der Boden streut das Licht, ein Teil kommt zu dir: Du siehst helle Flecken.", "**Mit Nebel:** Winzige Tröpfchen streuen unterwegs Licht in alle Richtungen, auch in dein Auge. So wird der Weg sichtbar."]],
+    ["III", "Beurteile", "Bewertung", 5, "Sicher im Dunkeln", "Drei Kinder gehen nachts an einer Straße ohne Laternen, ein Auto kommt. Ada trägt eine weiße Jacke, Ben eine schwarze mit Reflektoren, Can eine schwarze ohne.<br><br>**Beurteile**, wer früh gesehen wird. Begründe mit dem Weg des Lichts.",
+      ["Das Licht kommt vom Scheinwerfer und muss von der Kleidung **zurück zum Auto** gelangen.", "**Can** wird spät gesehen: Schwarzer Stoff verschluckt das meiste Licht.", "**Ada:** Weißer Stoff streut viel Licht, aber in alle Richtungen. Nur ein kleiner Teil kommt beim Auto an.", "**Ben** wird am frühesten gesehen: Reflektoren werfen das Licht vor allem dorthin zurück, wo es herkommt.", "Reflektoren erzeugen selbst kein Licht. Am Fahrrad brauchst du deshalb zusätzlich eine Lampe."]]
+  ]),
+  jK("Schatten", [
+    ["I", "Nenne", "Fachwissen", 1, "Schattenbild", "Du willst ein Schattenbild an die Wand werfen.<br><br>**Nenne** zwei Dinge, die du außer der Wand brauchst. **Gib an**, wie sich Licht ausbreitet.",
+      ["eine **Lichtquelle** und einen **undurchsichtigen Gegenstand** dazwischen", "Licht breitet sich **geradlinig** aus, von der Quelle in alle Richtungen."]],
+    ["I–II", "Zeichne", "Erkenntnisgewinnung", 3, "Schatten zeichnen", "Die Lampe L leuchtet in alle Richtungen.<br><br>**Übertrage** das Bild ins Heft. **Zeichne** die beiden Randstrahlen und den Schatten auf dem Schirm. **Gib** seine Länge in Kästchen **an**.",
+      ["Zeichne von L eine Gerade durch das **obere** Ende des Gegenstands bis zum Schirm und eine durch das **untere** Ende.", "Zwischen den Randstrahlen liegt hinter dem Gegenstand der Schattenraum.", "Der Schatten ist **4 Kästchen** lang.", "Kontrolle: doppelte Entfernung von L, doppelte Länge ($2·2 = 4$)"],
+      ph7OpSvg(368, 214, '<g transform="translate(0 3)">' + ph7OpG(9, 5, 40) + ph7OpW("M164 84V164", "--fg-1", 7) + ph7OpW("M284 4V204", "--fg-3", 5) + '<circle cx="44" cy="124" r="6" style="fill:var(--warn); stroke:var(--fg-1); stroke-width:1.5"/>' + ph7OpT(28, 117, "L") + ph7OpT(164, 70, "Gegenstand") + ph7OpT(296, 30, "Schirm", "start") + '</g>')],
+    ["II", "Begründe", "Fachwissen", 3, "Schattentheater", "Beim Schattentheater steht eine Figur zwischen einer kleinen Lampe und der Leinwand. Der Schatten soll größer werden, die Leinwand bleibt stehen.<br><br>**Gib** zwei Möglichkeiten **an** und **begründe** mit Randstrahlen.",
+      ["**1.** Die Figur näher an die Lampe rücken.", "**2.** Die Lampe näher an die Figur rücken.", "In beiden Fällen laufen die Randstrahlen an der Figur vorbei **weiter auseinander**.", "Bis zur Leinwand ist der Abstand zwischen ihnen dann größer, also auch der Schatten."]],
+    ["II–III", "Erkläre", "Erkenntnisgewinnung", 4, "Zwei Lampen", "Zwei Lampen beleuchten eine Kugel. Eingezeichnet sind die Randstrahlen.<br><br>**Gib** für A, B und C **an**, welche Lampen dorthin leuchten und wie der Bereich heißt. **Erkläre**, was sich ändert, wenn L2 ausgeht.",
+      ["**A:** nur L1, Halbschatten", "**B:** keine Lampe, Kernschatten", "**C:** nur L2, Halbschatten", "Ohne L2 bekommen **B und C** kein Licht und sind gleich dunkel. A wird weiter von L1 beleuchtet: Es gibt nur noch einen Schatten."],
+      ph7OpSvg(480, 272, (function(){
+        /* L1 (50|85), L2 (50|165), Kugel r = 34 bei (230|125), Schirm x = 420; Randstrahlen als Tangenten */
+        function tang(ly, vz){ var dx = 180, dy = 125 - ly, d = Math.sqrt(dx*dx + dy*dy), w = Math.atan2(dy, dx) + vz*Math.asin(34/d); return ly + 370*Math.tan(w); }
+        var o1 = tang(85, -1), u1 = tang(85, 1), o2 = tang(165, -1), u2 = tang(165, 1), s = "";
+        s += ph7OpW("M50 85L420 " + o1.toFixed(1) + "M50 85L420 " + u1.toFixed(1), "--mathe", 2) + ph7OpW("M50 165L420 " + o2.toFixed(1) + "M50 165L420 " + u2.toFixed(1), "--fg-2", 2, "8 5");
+        s += '<circle cx="230" cy="125" r="34" style="fill:var(--line-2); stroke:var(--fg-1); stroke-width:2.5"/>' + ph7OpW("M420 8V242", "--fg-1", 4);
+        s += ph7OpLampe(50, 85) + ph7OpLampe(50, 165) + ph7OpT(50, 56, "L1") + ph7OpT(50, 206, "L2");
+        return s + ph7OpT(445, ((o2 + o1)/2 + 7).toFixed(1), "A") + ph7OpT(445, 132, "B") + ph7OpT(445, ((u1 + u2)/2 + 7).toFixed(1), "C") + ph7OpT(420, 264, "Schirm");
+      })())],
+    ["III", "Bestimme", "Erkenntnisgewinnung", 5, "Höhe eines Mastes", "Ein 1 m hoher Stock wirft in der Sonne einen 1,5 m langen Schatten. Zur gleichen Zeit ist der Schatten eines Fahnenmastes 9 m lang.<br><br>**Bestimme** die Höhe des Mastes. **Begründe**, warum das neben einer Straßenlaterne nicht klappt.",
+      ["Der Schatten ist 1,5-mal so lang wie der Gegenstand: $9 : 1,5 = 6$", "Der Mast ist **6 m** hoch.", "Die Sonne ist sehr weit weg. Ihr Licht kommt bei Stock und Mast fast **parallel** an, also unter dem gleichen Winkel.", "Bei der nahen Laterne laufen die Strahlen auseinander. Die Schattenlänge hängt dann auch vom **Abstand zur Laterne** ab."]]
+  ]),
+  jK("Mond und Finsternisse", [
+    ["I", "Gib an", "Fachwissen", 1, "Reihenfolge", "Sonne, Erde und Mond stehen in einer Linie.<br><br>**Gib an**, wer bei einer Sonnenfinsternis in der Mitte steht und wer bei einer Mondfinsternis.",
+      ["**Sonnenfinsternis:** Der Mond steht in der Mitte. Sein Schatten fällt auf die Erde.", "**Mondfinsternis:** Die Erde steht in der Mitte. Ihr Schatten fällt auf den Mond."]],
+    ["I–II", "Korrigiere", "Fachwissen", 2, "Neumond", "Lien sagt: „Bei Neumond ist der Mond verschwunden. Er wird dann nicht beleuchtet.“<br><br>**Korrigiere** beide Sätze.",
+      ["Der Mond ist noch da. Er steht von uns aus ungefähr in **Richtung Sonne**.", "Auch bei Neumond beleuchtet die Sonne die **Hälfte** der Mondkugel.", "Diese helle Hälfte zeigt aber **von der Erde weg**. Wir schauen auf die dunkle Hälfte."]],
+    ["II", "Ordne", "Kommunikation", 3, "Mondphasen", "Das Bild ist nicht maßstäblich, wir schauen von oben auf den Nordpol.<br><br>**Ordne** den Stellungen 1 bis 4 die Mondphasen zu. **Begründe** bei Stellung 3.",
+      ["**1:** Neumond, **2:** zunehmender Halbmond", "**3:** Vollmond, **4:** abnehmender Halbmond", "Bei 3 schauen wir von der Erde aus genau auf die beleuchtete Hälfte. Wir sehen sie **ganz**.", "Der Mond läuft meist etwas ober- oder unterhalb des Erdschattens vorbei, deshalb wird er bei 3 beleuchtet."],
+      ph7OpBahn([[0, "1"], [90, "2"], [180, "3"], [270, "4"]])],
+    ["II–III", "Widerlege", "Erkenntnisgewinnung", 4, "Halbmond", "Ole behauptet: „Bei Halbmond liegt die dunkle Hälfte des Mondes im Schatten der Erde.“<br><br>**Widerlege** das mit zwei Argumenten. **Erkläre**, warum die Hälfte wirklich dunkel ist.",
+      ["**Argument 1:** Der Erdschatten zeigt von der Sonne weg. Bei Halbmond steht der Mond aber **seitlich** und nicht hinter der Erde.", "**Argument 2:** Der Rand des Erdschattens ist immer gebogen. Die Grenze beim Halbmond ist gerade.", "Auch möglich: Eine Mondfinsternis dauert nur einige Stunden, die Mondphasen wechseln über Wochen.", "**Richtig:** Die dunkle Hälfte ist von der Sonne abgewandt, wie die Nachtseite der Erde."]],
+    ["III", "Begründe", "Fachwissen", 5, "Seltene Finsternisse", "Der Mond umrundet die Erde etwa einmal im Monat.<br><br>**Begründe**, warum es nicht jeden Monat eine Finsternis gibt. **Erkläre**, warum an einem Ort eine totale Mondfinsternis viel häufiger zu sehen ist als eine totale Sonnenfinsternis.",
+      ["Die Mondbahn ist gegen die Bahn der Erde etwas **geneigt**. Meist stehen Sonne, Erde und Mond nicht genau in einer Linie, der Schatten geht vorbei.", "**Mondfinsternis:** Der ganze Mond liegt im Schatten. Das sehen alle, bei denen gerade Nacht ist und der Mond am Himmel steht.", "**Sonnenfinsternis:** Der Mond ist klein, sein Kernschatten trifft nur einen **schmalen Streifen** der Erde. Nur dort ist sie total."]]
+  ]),
+  jK("Lochkamera", [
+    ["I", "Beschreibe", "Fachwissen", 1, "Bild der Lochkamera", "Eine brennende Kerze steht vor einer Lochkamera.<br><br>**Beschreibe** mit zwei Eigenschaften, wie das Bild auf dem Schirm liegt.",
+      ["Es steht **auf dem Kopf**.", "Es ist **seitenverkehrt**, links und rechts sind vertauscht."]],
+    ["I–II", "Zeichne", "Erkenntnisgewinnung", 3, "Bild zeichnen", "**Übertrage** das Bild ins Heft. **Zeichne** mit zwei Lichtstrahlen das Bild des Pfeils auf dem Schirm. **Gib** Bildgröße, Gegenstandsweite und Bildweite in Kästchen **an**.",
+      ["Zeichne je eine Gerade von der **Spitze** und vom **Fuß** des Pfeils durch das Loch bis zum Schirm.", "Die Strahlen kreuzen sich im Loch: Das Bild steht auf dem Kopf.", "Bildgröße $B = 2$, Gegenstandsweite $g = 6$, Bildweite $b = 3$", "Kontrolle: $b$ ist halb so groß wie $g$, also ist $B$ halb so groß wie $G = 4$."],
+      ph7OpSvg(448, 252, ph7OpG(11, 6, 40) + ph7OpW("M44 204V48M34 62L44 46L54 62", "--fg-1", 5) + ph7OpW("M284 24V118M284 130V224", "--fg-1", 5) + ph7OpW("M284 24H404M284 224H404", "--fg-1", 3) + ph7OpW("M404 24V224", "--fg-3", 5) + ph7OpT(272, 131, "Loch", "end") + ph7OpT(392, 50, "Schirm", "end"))],
+    ["II", "Berechne", "Fachwissen", 3, "Bildgröße", "Eine Haustür ist 2 m hoch. Die Lochkamera steht 8 m vor ihr, die Bildweite beträgt 20 cm.<br><br>**Berechne** die Bildgröße.",
+      ["Es gilt $B : G = b : g$.", "Gleiche Einheiten: $g = 8 [m] = 800 [cm]$ und $G = 2 [m] = 200 [cm]$", "$b : g = 20 : 800 = 1 : 40$", "$B = 200 [cm] : 40 = 5 [cm]$"]],
+    ["II–III", "Erkläre", "Erkenntnisgewinnung", 4, "Das Loch verändern", "Ari vergrößert das Loch einer Lochkamera von 1 mm auf 5 mm.<br><br>**Erkläre**, wie sich Helligkeit und Schärfe des Bildes ändern. **Sage voraus**, was man auf dem Schirm sieht, wenn die Kamera zwei kleine Löcher nebeneinander hat.",
+      ["**Heller:** Durch das größere Loch fällt mehr Licht.", "**Unschärfer:** Jeder Punkt des Gegenstands erzeugt auf dem Schirm einen Lichtfleck. Bei einem großen Loch sind die Flecken größer und überdecken sich.", "**Zwei Löcher:** Jedes Loch erzeugt ein eigenes Bild. Man sieht **zwei Bilder** nebeneinander, die sich auch überlappen können."]],
+    ["III", "Erkläre", "Erkenntnisgewinnung", 5, "Runde Flecken im Wald", "Unter einem dichten Baum liegen an sonnigen Tagen runde Lichtflecken auf dem Boden. Die Lücken zwischen den Blättern sind aber klein und eckig.<br><br>**Erkläre** das. **Sage voraus**, wie die Flecken aussehen, wenn der Mond die Sonne zum Teil verdeckt.",
+      ["Jede kleine Lücke wirkt wie das **Loch einer Lochkamera**, der Boden ist der Schirm.", "Auf dem Boden entstehen **Bilder der Sonne**. Die Sonne ist rund, also sind es auch die Flecken.", "Die Form einer kleinen Lücke spielt bei großem Abstand zum Boden kaum eine Rolle.", "Ist die Sonne teilweise verdeckt, werden die Flecken zu **Sicheln**. So kann man die Finsternis sicher beobachten, ohne in die Sonne zu schauen.", "Nie ohne Finsternisbrille in die Sonne schauen, auch nicht bei einer Finsternis!"]]
+  ]),
+  jK("Spiegel und Reflexion", [
+    ["I", "Nenne", "Fachwissen", 1, "Reflexionsgesetz", "Ein Lichtstrahl trifft auf einen Spiegel.<br><br>**Nenne** das Reflexionsgesetz. **Gib an**, von welcher Linie aus die Winkel gemessen werden.",
+      ["Der Einfallswinkel ist genauso groß wie der **Reflexionswinkel**.", "Gemessen wird vom **Lot** aus. Es steht im Auftreffpunkt senkrecht auf dem Spiegel."]],
+    ["I–II", "Bestimme", "Fachwissen", 2, "Winkel am Spiegel", "**Bestimme** den Einfallswinkel, den Reflexionswinkel und den Winkel zwischen den beiden Lichtstrahlen.",
+      ["35° ist der Winkel zum Spiegel, nicht zum Lot.", "Einfallswinkel: $90° - 35° = 55°$", "Reflexionswinkel: auch 55°", "Zwischen den Strahlen: $55° + 55° = 110°$"],
+      (function(){
+        var a = 35*Math.PI/180, r = 210, x = r*Math.cos(a), y = r*Math.sin(a), s = "", i;
+        for(i = 0; i < 15; i++) s += "M" + (40 + i*28) + " 190l-12 12";
+        return ph7OpSvg(480, 212, ph7OpW(s, "--fg-3", 1.6) + ph7OpW("M30 190H450", "--fg-1", 4) + ph7OpW("M240 186V30", "--fg-2", 2, "7 5") +
+          ph7OpP(+(240 - x).toFixed(1), +(190 - y).toFixed(1), 240, 190) + ph7OpP(240, 190, +(240 + x).toFixed(1), +(190 - y).toFixed(1)) +
+          ph7OpW("M" + 170 + " 188A70 70 0 0 1 " + (240 - 70*Math.cos(a)).toFixed(1) + " " + (190 - 70*Math.sin(a)).toFixed(1), "--fg-1", 2) + ph7OpT(145, 178, "35°") + ph7OpT(240, 22, "Lot") + ph7OpT(446, 178, "Spiegel", "end"));
+      })()],
+    ["II", "Zeichne", "Erkenntnisgewinnung", 3, "Um die Ecke sehen", "Ein Lichtstrahl trifft auf den ersten von zwei parallelen Spiegeln.<br><br>**Übertrage** das Bild ins Heft und **zeichne** den weiteren Weg des Lichts. **Gib** die Einfallswinkel **an** und **nenne** ein Gerät, das so gebaut ist.",
+      ["Der Strahl trifft schräg auf den oberen Spiegel: Einfallswinkel **45°**, Reflexionswinkel 45°. Er läuft senkrecht nach **unten**.", "Am unteren Spiegel ist der Einfallswinkel wieder **45°**. Der Strahl läuft waagerecht nach **rechts** weiter.", "Gerät: **Periskop** (Sehrohr), damit schaut man über eine Mauer."],
+      ph7OpSvg(368, 214, '<g transform="translate(0 3)">' + ph7OpG(9, 5, 40) + ph7OpP(4, 44, 164, 44) + ph7OpW("M134 14L194 74M134 134L194 194", "--fg-1", 6) + ph7OpT(208, 60, "Spiegel 1", "start") + ph7OpT(124, 152, "Spiegel 2", "end") + '</g>')],
+    ["II–III", "Erkläre", "Fachwissen", 4, "Spiegel oder Papier?", "Im dunklen Raum liegen ein Spiegel und ein weißes Blatt auf dem Tisch. Emre leuchtet mit einer Taschenlampe schräg von links darauf. Mira steht seitlich daneben: Das Blatt ist für sie hell, der Spiegel dunkel.<br><br>**Erkläre** das.",
+      ["**Blatt:** Seine Oberfläche ist rau. Es streut das Licht in **alle Richtungen**, ein Teil gelangt in Miras Auge.", "**Spiegel:** Er ist ganz glatt und wirft das Licht nur in **eine Richtung** zurück, wie es das Reflexionsgesetz sagt.", "Dieses Licht läuft nach rechts weg und trifft Mira nicht. Ohne Licht im Auge wirkt der Spiegel dunkel.", "Stünde Mira genau im reflektierten Licht, würde der Spiegel sie blenden."]],
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Der zu kurze Spiegel", "Ida sieht ihre Füße nicht. „Dann gehe ich eben weiter zurück“, sagt sie.<br><br>**Bestimme** mit dem Reflexionsgesetz, wie hoch die Unterkante des Spiegels höchstens hängen darf. **Beurteile** Idas Idee.",
+      ["Licht vom Fuß muss am Spiegel so reflektiert werden, dass es ins Auge fällt.", "Einfallswinkel und Reflexionswinkel sind gleich. Der Auftreffpunkt liegt deshalb **genau in der Mitte** zwischen Fußhöhe und Augenhöhe.", "$1,50 [m] : 2 = 0,75 [m]$. Die Unterkante darf höchstens **0,75 m** hoch sein, sie hängt aber bei 1 m.", "Der Abstand zum Spiegel kommt dabei nicht vor. Zurückgehen **hilft nicht**, sie muss den Spiegel tiefer hängen."],
+      ph7OpSvg(480, 250, ph7OpW("M20 225H460", "--fg-3", 2.5) + ph7OpW("M400 20V225", "--line-2", 6) + ph7OpW("M396 85V25", "--mathe", 7) +
+        '<circle cx="130" cy="22" r="17" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2.5"/><circle cx="140" cy="15" r="3" style="fill:var(--fg-1)"/>' + ph7OpW("M130 39V135L115 225M130 135L145 225M130 65L110 115M130 65L152 112") +
+        ph7OpW("M150 15H250M405 85H440", "--fg-3", 1.6, "5 4") + ph7OpW("M225 19V222M219 29L225 18L231 29M219 212L225 223L231 212M425 89V222M419 99L425 88L431 99M419 212L425 223L431 212", "--fg-2", 1.8) +
+        ph7OpT(236, 128, "1,50 m", "start") + ph7OpT(425, 160, "1 m") + ph7OpT(384, 60, "Spiegel", "end"))]
+  ])
+]});
+/* ENDE PAKET ph7_optik */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -24113,6 +24260,87 @@ Q_SAETZE.push({ fach:"Physik", stufe:"7", titel:"Stromkreis",
   ])
 });
 /* ENDE PAKET ph7_strom */
+
+/* PAKET QUIZ ph7_optik */
+/* vier Bilder A bis D in zwei Reihen, Feld 240 mal h */
+function ph7OpVier(c, h){
+  return ph7OpSvg(480, 2*h, c.map(function(x, i){ return '<g transform="translate(' + (i % 2)*240 + ' ' + (i > 1 ? h : 0) + ')">' + ph7OpT(16, 26, "ABCD".charAt(i)) + x + '</g>'; }).join(""));
+}
+/* Auge links unten, Lampe oben, Blume rechts; lb Lampe-Blume, ba Blume-Auge, ab Auge-Blume, la Lampe-Auge */
+function ph7OpSeh(lb, ba, ab, la){
+  return (lb ? ph7OpP(132, 30, 190, 72, "--warn") : "") + (ba ? ph7OpP(190, 86, 80, 100) : "") + (ab ? ph7OpP(80, 100, 190, 86) : "") + (la ? ph7OpP(108, 32, 72, 86, "--warn") : "") + ph7OpLampe(120, 22) + ph7OpAuge(60, 102) + ph7OpBlume(208, 84);
+}
+/* Lampe (30|75), Gegenstand x = 100 von 55 bis 95, Schirm x = 210; Schatten von o bis u */
+function ph7OpSch(o, u){
+  return ph7OpLampe(30, 75) + ph7OpW("M100 55V95", "--fg-1", 6) + ph7OpW("M210 8V142", "--line-2", 8) + '<path d="M210 ' + o + 'V' + u + '" style="stroke:var(--fg-1); stroke-width:8; fill:none"/>';
+}
+/* Buchstabe L in vier Lagen */
+function ph7OpL(d){ return '<rect x="70" y="10" width="110" height="100" style="fill:var(--surface-page); stroke:var(--fg-3); stroke-width:2"/>' + ph7OpW(d, "--fg-1", 9); }
+Q_SAETZE.push({ fach:"Physik", stufe:"7", titel:"Licht und Schatten",
+  unter:"Klasse 7, Training: Sehen, Lichtausbreitung, Schatten, Mondphasen, Finsternisse, Lochkamera, Reflexion. Nie direkt in die Sonne oder in einen Laser schauen!",
+  sekunden:40, bereiche:["Licht und Sehen", "Lichtausbreitung", "Schatten", "Mondphasen", "Finsternisse", "Lochkamera", "Reflexion"],
+  fragen:jQ([
+    [0, "Wann siehst du einen Apfel?", ["Licht vom Apfel fällt in dein Auge.", "Licht aus deinem Auge trifft den Apfel.", "Der Apfel erzeugt genug eigenes Licht.", "Zwischen dir und dem Apfel ist es hell."], "Der Apfel streut das Licht einer Lampe oder der Sonne. Das Auge ist ein Empfänger."],
+    [0, "Welches Bild zeigt, wie du die Blume siehst?", ["Bild A", "Bild B", "Bild C", "Bild D"], "Das Licht geht von der Lampe zur Blume und von dort ins Auge. In C käme es aus dem Auge.",
+      ph7OpVier([ph7OpSeh(0, 0, 1, 1), ph7OpSeh(1, 1, 0, 0), ph7OpSeh(1, 0, 1, 0), ph7OpSeh(1, 0, 0, 1)], 140), {fest:1, r:1}],
+    [0, "Was erzeugt selbst Licht?", ["ein Blitz", "der Vollmond", "ein Rückstrahler", "ein Schneefeld"], "Mond, Rückstrahler und Schnee werfen nur Licht zurück, das auf sie fällt."],
+    [0, "Du sitzt seit einer Stunde in einem völlig dunklen Raum. Vor dir sitzt eine weiße Katze. Was siehst du?", ["gar nichts", "die Augen der Katze", "schwache Umrisse der Katze", "die ganze Katze, aber grau"], "Ohne Licht kann nichts ins Auge fallen. Auch Katzenaugen werfen nur Licht zurück, das auf sie fällt."],
+    [0, "Was macht ein schwarzer Pullover mit dem Licht, das auf ihn fällt?", ["Er verschluckt das meiste.", "Er wirft das meiste zurück.", "Er lässt das meiste durch.", "Er macht daraus dunkles Licht."], "Nur wenig Licht gelangt von ihm ins Auge, deshalb wirkt er dunkel. „Dunkles Licht“ gibt es nicht."],
+
+    [1, "Warum kannst du nicht um eine Hausecke sehen?", ["Licht breitet sich geradlinig aus.", "Licht wird an der Ecke verschluckt.", "Dein Blick reicht nicht weit genug.", "Die Luft an der Ecke hält Licht auf."], "Das Licht von hinter der Ecke läuft geradeaus an dir vorbei."],
+    [1, "Drei Pappen mit je einem Loch stehen hintereinander. Wann siehst du hindurch die Kerze?", ["Alle Löcher liegen auf einer Geraden.", "Alle Löcher sind genau gleich groß.", "Alle Pappen sind gleich weit entfernt.", "Alle Pappen sind innen weiß."], "Das Licht läuft geradlinig. Ist nur ein Loch verschoben, trifft es auf Pappe."],
+    [1, "Licht legt in 1 s etwa 300 000 km zurück. Der Mond ist etwa 384 000 km entfernt. Wie lange ist sein Licht zu uns unterwegs?", ["etwas mehr als 1 s", "etwas weniger als 1 s", "etwa 8 min", "gar nicht, es ist sofort da"], "384 000 km ist etwas mehr als der Weg in 1 s. Etwa 8 min braucht das Licht von der Sonne."],
+    [1, "Was ist mit „Lichtstrahl“ in einer Zeichnung gemeint?", ["ein Modell für den Weg des Lichts", "ein einzelner dünner Lichtfaden", "der helle Rand eines Schattens", "die Farbe, die das Licht hat"], "Die gerade Linie mit Pfeil zeigt, wohin das Licht läuft. Einzelne Fäden gibt es im Licht nicht."],
+    [1, "Warum darfst du nie in einen Laser schauen?", ["Er kann das Auge dauerhaft schädigen.", "Er macht das Auge für Stunden rot.", "Das Auge wirft ihn auf andere zurück.", "Man sieht danach nur noch im Dunkeln."], "Das Licht ist auf eine winzige Stelle gebündelt und kann die Netzhaut verletzen. Schäden heilen oft nicht."],
+
+    [2, "Was ist ein Schatten?", ["ein Bereich, in den weniger Licht fällt", "dunkles Licht hinter einem Gegenstand", "ein Spiegelbild auf dem Boden", "eine Farbe, die ein Gegenstand abgibt"], "Der Gegenstand hält das Licht ab. Ein Schatten ist kein Stoff und kein eigenes Licht."],
+    [2, "Welcher Schatten des Stabs auf dem Schirm stimmt?", ["Bild A", "Bild B", "Bild C", "Bild D"], "Die Randstrahlen laufen von der Lampe an den Enden des Stabs vorbei auseinander. Der Schatten ist größer als der Stab.",
+      ph7OpVier([ph7OpSch(55, 95), ph7OpSch(65, 85), ph7OpSch(12, 63), ph7OpSch(23.6, 126.4)], 150), {fest:1, r:3}],
+    [2, "Eine Figur steht zwischen Lampe und Wand. Sie wird näher an die Wand gerückt. Was macht ihr Schatten?", ["Er wird kleiner.", "Er wird größer.", "Er bleibt gleich groß.", "Er steht auf dem Kopf."], "Weiter weg von der Lampe hält die Figur einen schmaleren Teil des Lichts ab."],
+    [2, "Zwei Lampen werfen Schatten eines Balls. Was gilt im Kernschatten?", ["Von keiner Lampe kommt Licht an.", "Von genau einer Lampe kommt Licht an.", "Von beiden Lampen kommt Licht an.", "Beide Lampen leuchten dort halb so hell."], "Nur Licht von einer Lampe bekommt der Halbschatten."],
+    [2, "Früh am Morgen steht die Sonne im Osten. Wohin zeigt dein Schatten?", ["nach Westen", "nach Osten", "nach Norden", "nach Süden"], "Der Schatten liegt immer auf der Seite, die von der Lichtquelle weg zeigt."],
+
+    [3, "Warum sehen wir den Mond leuchten?", ["Er wirft Sonnenlicht zurück.", "Er glüht in seinem Inneren.", "Er speichert am Tag Licht.", "Er wird von Sternen beleuchtet."], "Der Mond ist keine Lichtquelle, er besteht aus Gestein."],
+    [3, "Wodurch entstehen die Mondphasen?", ["Wir sehen verschieden viel vom hellen Teil.", "Der Schatten der Erde fällt auf den Mond.", "Wolken der Erde verdecken einen Teil.", "Die Sonne leuchtet verschieden stark."], "Die Sonne beleuchtet eine Hälfte des Mondes. Beim Umlauf schauen wir aus verschiedenen Richtungen darauf."],
+    [3, "Welche Mondphase ist das (nicht maßstäblich)?", ["Neumond", "Vollmond", "zunehmender Halbmond", "abnehmender Halbmond"], "Der Mond steht in Richtung Sonne. Zur Erde zeigt seine dunkle Hälfte.",
+      ph7OpBahn([[0, "Mond"]]).replace(/x="312\.0"/, 'x="332"')],
+    [3, "Heute ist Vollmond. Wann ist ungefähr der nächste Neumond?", ["in 2 Wochen", "in 1 Woche", "in 4 Wochen", "in 12 Stunden"], "Von Vollmond zu Vollmond dauert es etwa 4 Wochen. Neumond liegt in der Mitte."],
+
+    [4, "Was zeigt das Bild (nicht maßstäblich)?", ["eine Sonnenfinsternis", "eine Mondfinsternis", "einen Vollmond", "einen Halbmond"], "Der Mond steht zwischen Sonne und Erde. Sein Schatten trifft die Erde.",
+      ph7OpSvg(480, 170, (function(){
+        /* Sonne r = 55 bei x = 80, Mond r = 15 bei x = 290, Kernschatten als Tangentenkegel mit Spitze x = 290 + 15/k */
+        var k = 40/210, c = Math.sqrt(1 - k*k), ys = 80, xm = 290 + 15*k, h = 15*c, xs = 80 + 55*k, H = 55*c, xe = 290 + 15/k;
+        var ex = 352, he = h*(xe - ex)/(xe - xm);
+        return ph7OpW("M" + xs.toFixed(1) + " " + (ys - H).toFixed(1) + "L" + xm.toFixed(1) + " " + (ys - h).toFixed(1) + "M" + xs.toFixed(1) + " " + (ys + H).toFixed(1) + "L" + xm.toFixed(1) + " " + (ys + h).toFixed(1), "--warn", 1.8) +
+          ph7OpF([[xm, ys - h], [ex, ys - he], [ex, ys + he], [xm, ys + h]], "--fg-3") +
+          '<circle cx="80" cy="80" r="55" style="fill:var(--warn-soft); stroke:var(--warn); stroke-width:2.5"/><circle cx="290" cy="80" r="15" style="fill:var(--line-2); stroke:var(--fg-1); stroke-width:2"/><circle cx="386" cy="80" r="36" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2"/>' +
+          ph7OpT(80, 158, "Sonne") + ph7OpT(290, 158, "Mond") + ph7OpT(386, 158, "Erde");
+      })())],
+    [4, "Bei welcher Mondphase kann es eine Mondfinsternis geben?", ["nur bei Vollmond", "nur bei Neumond", "nur bei Halbmond", "bei jeder Mondphase"], "Der Mond muss von der Sonne aus hinter der Erde stehen."],
+    [4, "Womit darfst du eine Sonnenfinsternis direkt beobachten?", ["mit geprüfter Finsternisbrille", "mit dunkler Sonnenbrille", "mit einem Fernglas", "mit einer berußten Glasscherbe"], "Alles andere lässt zu viel Strahlung ins Auge. Das Auge kann ohne Schmerzen dauerhaft geschädigt werden."],
+    [4, "Warum gibt es nicht bei jedem Neumond eine Sonnenfinsternis?", ["Die Mondbahn ist etwas geneigt.", "Der Mond steht dann hinter der Erde.", "Die Sonne ist viel größer als der Mond.", "Der Mond hat dann keinen Schatten."], "Der Schatten des Mondes geht meist über oder unter der Erde vorbei."],
+
+    [5, "Warum steht das Bild in der Lochkamera auf dem Kopf?", ["Die Lichtstrahlen kreuzen sich im Loch.", "Das Loch wirkt wie ein Spiegel.", "Der Schirm ist falsch herum eingebaut.", "Das Licht wird im Kasten langsamer."], "Licht von oben läuft geradlinig durch das Loch nach unten und umgekehrt."],
+    [5, "Vor einer Lochkamera leuchtet der Buchstabe L. Vom Loch aus liest man ihn richtig herum. Du schaust von hinten auf den durchscheinenden Schirm. Was siehst du?", ["Bild A", "Bild B", "Bild C", "Bild D"], "Oben und unten sind vertauscht und auch links und rechts. Das L ist um 180° gedreht.",
+      ph7OpVier([ph7OpL("M105 30V90H145"), ph7OpL("M145 30V90H105"), ph7OpL("M145 90V30H105"), ph7OpL("M105 90V30H145")], 120), {fest:1, r:2}],
+    [5, "Lochkamera: Gegenstand 40 cm hoch, Gegenstandsweite 80 cm, Bildweite 20 cm. Wie hoch ist das Bild?", ["10 cm", "20 cm", "5 cm", "160 cm"], "$b : g = 20 : 80 = 1 : 4$, also $B = 40 [cm] : 4$"],
+    [5, "Du gehst mit der Lochkamera weiter von einem Baum weg. Was passiert mit seinem Bild?", ["Es wird kleiner.", "Es wird größer.", "Es bleibt gleich groß.", "Es dreht sich um."], "Die Gegenstandsweite $g$ wächst. Wegen $B : G = b : g$ wird $B$ kleiner."],
+    [5, "Das kleine Loch einer Lochkamera wird vergrößert. Wie wird das Bild?", ["heller und unschärfer", "heller und schärfer", "dunkler und unschärfer", "dunkler und schärfer"], "Es kommt mehr Licht hinein, aber die Lichtflecken auf dem Schirm überdecken sich."],
+
+    [6, "Welcher Winkel ist der Einfallswinkel?", ["Winkel 1", "Winkel 2", "Winkel 3", "Winkel 4"], "Der Einfallswinkel liegt zwischen dem ankommenden Strahl und dem Lot. Winkel 3 ist der Reflexionswinkel.",
+      (function(){
+        var a = 42*Math.PI/180, x = 220*Math.cos(a), y = 220*Math.sin(a);
+        function T(w, t){ var b = w*Math.PI/180; return ph7OpT((240 + 62*Math.cos(b)).toFixed(1), (187 - 62*Math.sin(b) + 6).toFixed(1), t); }
+        return ph7OpSvg(480, 205, ph7OpW("M40 190H440", "--fg-1", 4) + ph7OpW("M240 186V30", "--fg-2", 2, "7 5") + ph7OpP(+(240 - x).toFixed(1), +(190 - y).toFixed(1), 240, 190, "--mathe", 0.4) + ph7OpP(240, 190, +(240 + x).toFixed(1), +(190 - y).toFixed(1), "--mathe", 0.65) +
+          T(159, "1") + T(114, "2") + T(66, "3") + T(21, "4") + ph7OpT(240, 22, "Lot") + ph7OpT(436, 178, "Spiegel", "end"));
+      })(), {fest:1, r:1}],
+    [6, "Der Einfallswinkel beträgt 20°. Wie groß ist der Winkel zwischen einfallendem und reflektiertem Strahl?", ["40°", "20°", "70°", "140°"], "Einfallswinkel und Reflexionswinkel zusammen: $20° + 20°$"],
+    [6, "Zwischen Lichtstrahl und Spiegelfläche liegen 65°. Wie groß ist der Reflexionswinkel?", ["25°", "65°", "115°", "130°"], "Zum Lot sind es $90° - 65° = 25°$. Der Reflexionswinkel ist gleich groß."],
+    [6, "Du stehst 1,5 m vor einem ebenen Spiegel. Wo scheint dein Spiegelbild zu sein?", ["1,5 m hinter dem Spiegel", "direkt auf dem Spiegel", "3 m hinter dem Spiegel", "0,75 m hinter dem Spiegel"], "Das Bild scheint so weit hinter dem Spiegel zu sein, wie du davor stehst."],
+    [6, "Warum siehst du dich in einer weißen Wand nicht wie in einem Spiegel?", ["Sie streut das Licht in alle Richtungen.", "Sie verschluckt fast das ganze Licht.", "Sie ist nicht hell genug beleuchtet.", "Sie lässt das Licht nach hinten durch."], "Die Wand ist rau. Sie wirft viel Licht zurück, aber nicht geordnet in eine Richtung."]
+  ])
+});
+/* ENDE PAKET ph7_optik */
 
 /* == ENDE QUIZ-PAKETE == */
 
