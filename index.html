@@ -52327,6 +52327,187 @@ klPaket({ k:"phekreis", fach:"Physik", stufe:"E", titel:"Kreisbewegung",
 });
 /* ENDE PAKET phe_kreis_klein */
 
+/* PAKET SPIELE phe_gravitation_klein */
+/* Bilder für Memory-Karten, 300 x 200, Schrift 21; nutzt die Helfer aus phe_gravitation */
+function pheGravKarte(inhalt){ return pheGravSvg(300, 200, inhalt).replace("19px", "21px"); }
+/* Diagramm: Achsennamen, n Teilstriche mit Schrittweite, Endpunkt der Ursprungsgeraden und Messpunkte in Teilstrichen */
+function pheGravKl(xn, yn, xs, ys, ende, pkt){
+  var g = "", t = "", i;
+  function X(x){ return +(50 + x*54).toFixed(1); }
+  function Y(y){ return +(146 - y*28).toFixed(1); }
+  for(i = 0; i <= 4; i++){
+    g += "M" + X(i) + " 34V146M50 " + Y(i) + "H266"; t += '<text x="' + X(i) + '" y="168" text-anchor="middle">' + i*xs + '</text>';
+    if(i) t += '<text x="42" y="' + (Y(i) + 7) + '" text-anchor="end">' + i*ys + '</text>';
+  }
+  return pheGravKarte('<path d="' + g + '" style="stroke:var(--line-2); stroke-width:1; fill:none"/>' + pheGravPf(50, 146, 288, 146, "--fg-3") + pheGravPf(50, 146, 50, 10, "--fg-3") +
+    '<g style="fill:var(--fg-2)">' + t + '</g><g style="fill:var(--fg-1); font-weight:600"><text x="290" y="192" text-anchor="end">' + xn + '</text><text x="62" y="22">' + yn + '</text></g>' +
+    '<path d="M50,146L' + X(ende[0]) + ' ' + Y(ende[1]) + '" style="stroke:var(--mathe); stroke-width:3.5"/>' +
+    pkt.map(function(p){ return '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="6" style="fill:var(--fg-1)"/>'; }).join(""));
+}
+/* Ellipse mit zwei gleich großen Flächen */
+function pheGravFl(){
+  function P(m){ var p = pheGravOrt(m); return (146 + (p[0] - 240)*0.6).toFixed(1) + " " + (100 + (p[1] - 175)*0.6).toFixed(1); }
+  var s = "";
+  [[-25, 25], [155, 205]].forEach(function(k){
+    var d = "M214.4,100", m;
+    for(m = k[0]; m <= k[1]; m += 2) d += "L" + P(m);
+    s += '<path d="' + d + 'Z" style="fill:var(--mathe-soft); stroke:var(--mathe); stroke-width:2"/>';
+  });
+  return pheGravKarte(s + '<ellipse cx="146" cy="100" rx="114" ry="91.2" style="fill:none; stroke:var(--fg-1); stroke-width:2.5"/><circle cx="214.4" cy="100" r="9" style="fill:var(--fg-1)"/>' +
+    pheGravTxt(168, 144, "Sonne") + pheGravTxt(64, 107, "Δt", 1) + pheGravTxt(240, 107, "Δt", 1));
+}
+klPaket({ k:"phegravitation", fach:"Physik", stufe:"E", titel:"Gravitation",
+  fehler:{ unter:"Gravitationsgesetz, Feldstärke, Kepler’sche Gesetze, Satelliten und potenzielle Energie", a:[
+    ["Eine Raumsonde ist in der Höhe $4R$ über dem Erdboden ($R$: Erdradius). Am Boden ist $g = 9,8 [N/kg]$. Bestimmen Sie $g$ am Ort der Sonde.", "", ["Abstand der Sonde zum Erdmittelpunkt: $4R$", "Das ist viermal so weit wie am Boden.", "$g$ sinkt deshalb auf ein Sechzehntel.", "$g = ~{9,8|16} [N/kg] ≈ 0,61 [N/kg]$"], 1, "Höhe statt Abstand zum Mittelpunkt genommen", "Abstand der Sonde zum Erdmittelpunkt: $5R$",
+      "Zur Höhe $4R$ kommt der Erdradius $R$ dazu. $g$ sinkt auf ein Fünfundzwanzigstel: $~{9,8|25} [N/kg] ≈ 0,39 [N/kg]$"],
+    ["Zwei Felsbrocken im All ziehen sich an, sonst wirkt nichts. A hat 4\u202f000 kg, B hat 1\u202f000 kg. Vergleichen Sie ihre Beschleunigungen.", "", ["Auf B wirkt die vierfache Kraft wie auf A.", "B hat nur ein Viertel der Masse von A.", "Mit $a = ~{F|m}$: B wird 16-mal so stark beschleunigt wie A."], 1, "Wechselwirkungsprinzip nicht beachtet", "Auf A und B wirken gleich große Kräfte.",
+      "In $F = G·~{m_{1}·m_{2}|r^{2}}$ stehen beide Massen. Die Kraft ist für beide gleich groß. B wird nur wegen der kleineren Masse viermal so stark beschleunigt."],
+    ["Im Abstand $r$ vom Erdmittelpunkt hat eine Sonde $E_{pot} = -90 [MJ]$ (Nullpunkt im Unendlichen). Wie viel Energie braucht man, um sie auf den Abstand $3r$ zu heben?", "", ["$E_{pot}$ steigt nach außen und bleibt negativ.", "Bei $3r$: $E_{pot} = ~{-90|9} [MJ] = -10 [MJ]$", "$ΔE = -10 [MJ] - (-90 [MJ]) = 80 [MJ]$"], 2, "Mit dem Quadrat des Abstands gerechnet wie bei der Kraft", "Bei $3r$: $E_{pot} = ~{-90|3} [MJ] = -30 [MJ]$",
+      "$E_{pot} = -G·~{m·M|r}$ enthält $r$, nicht $r^{2}$. Nötig sind $-30 [MJ] - (-90 [MJ]) = 60 [MJ]$."],
+    ["Zwei Planeten umlaufen denselben Stern auf Kreisbahnen. Der innere braucht 10 Tage. Der äußere hat den vierfachen Bahnradius. Bestimmen Sie seine Umlaufdauer.", "", ["Gleicher Stern: $~{T^{2}|r^{3}}$ ist bei beiden gleich.", "$r^{3}$ ist beim äußeren $4^{3} = 64$-mal so groß.", "$T^{2}$ ist also auch 64-mal so groß.", "$T$ ist damit 64 : 2 = 32-mal so groß.", "Er braucht 320 Tage."], 4, "Halbiert statt die Wurzel gezogen", "$T$ ist damit $√{64} = 8$-mal so groß.",
+      "Aus $T^{2}$ wird $T$ durch Wurzelziehen. Der äußere Planet braucht 8 · 10 Tage = 80 Tage."],
+    ["Der kleinste Abstand eines Kometen zur Sonne ist 1 AE, der größte 4 AE. Bestimmen Sie seine Umlaufdauer (Erde: 1 AE, 1 Jahr).", "", ["In AE und Jahren gilt $T^{2} = a^{3}$.", "Die große Halbachse ist $a = 1 + 4 = 5$ (in AE).", "$T^{2} = 5^{3} = 125$", "$T = √{125} ≈ 11,2$, also gut 11 Jahre."], 2, "Ganze große Achse statt der Halbachse genommen", "Die große Halbachse ist $a = ~{1 + 4|2} = 2,5$ (in AE).",
+      "1 AE und 4 AE ergeben zusammen die ganze Achse. Mit $a = 2,5$ ist $T = √{15,6} ≈ 4,0$, also etwa 4 Jahre."],
+    ["Der Graph zeigt die Gravitationskraft auf eine 1-kg-Probe. Bestimmen Sie die Arbeit, um sie von der Oberfläche ($r = 6000 [km]$) bis $r = 18\u202f000 [km]$ zu heben.", "", ["An der Oberfläche wirken 9 N, am Ziel 1 N.", "Der Weg ist $1,2·10^{7} [m]$ lang.", "Mittlere Kraft auf dem Weg: 5 N", "$W = 5·1,2·10^{7} [J]$, das sind 60 MJ."], 3, "Gleichmäßige Abnahme der Kraft angenommen", "Mittlere Kraft auf dem Weg: 3 N",
+      "Die Kraft fällt erst steil und dann flach. Die Fläche unter dem Graphen entspricht nur 3 N auf dem ganzen Weg, also 36 MJ.",
+      kDia({xmax:27, ymax:10, gx:3, gy:1, xname:"r in 1000 km", yname:"F in N", linien:[{p:(function(){ var p = [], r; for(r = 6; r <= 18.01; r += 0.25) p.push([r, 324/(r*r)]); return p; })()}]})],
+    ["Eine Astronautin lässt im Außeneinsatz an der ISS (Höhe 400 km) einen Schraubenschlüssel los. Beschreiben Sie, wie er sich weiter bewegt.", "", ["Sie und der Schlüssel sind gleich schnell.", "Beim Loslassen stößt sie ihn nicht an.", "In dieser Höhe wirkt auf beide keine Gravitationskraft.", "Der Schlüssel fliegt also geradeaus weiter ins All."], 3, "Schweben mit fehlender Gravitation erklärt", "In dieser Höhe wirken noch fast 90 % der Kraft am Boden.",
+      "Die Gravitationskraft hält beide auf der Kreisbahn. Der Schlüssel fällt mit ihr um die Erde und schwebt deshalb neben ihr."],
+    ["Ein Planet hat die 16-fache Masse und den vierfachen Radius der Erde. Bestimmen Sie $g$ an seiner Oberfläche (Erde: $9,8 [N/kg]$).", "", ["Ansatz: $g = G·~{M|r^{2}}$", "16-fache Masse: Faktor 16", "Vierfacher Radius: Faktor $~{1|4}$", "Zusammen Faktor 4: $g = 39,2 [N/kg]$"], 3, "Radius nicht quadriert", "Vierfacher Radius: Faktor $~{1|16}$",
+      "$r$ steht im Quadrat unter dem Bruchstrich. Zusammen ist es der Faktor 1: $g$ ist genauso groß wie auf der Erde."]
+  ] },
+  memory:{ unter:"Fachwörter, Bilder und Gesetze, Gründe, Rechnungen und typische Fehler", a:[
+    ["begriff", "Begriff # Gravitations&shy;feld&shy;stärke", "Bedeutung # Kraft auf einen Probe&shy;körper, geteilt durch dessen Masse", "$g = ~{F_{G}|m}$, Einheit N/kg"],
+    ["begriff", "Begriff # Gravitations&shy;potenzial", "Bedeutung # potenzielle Energie, geteilt durch die Masse des Körpers", "$V = ~{E_{pot}|m}$, Einheit J/kg"],
+    ["begriff", "Begriff # Zentral&shy;körper", "Bedeutung # Er steht im Brennpunkt der Bahnen, die andere um ihn ziehen.", "Für die Planeten ist es die Sonne, für den Mond die Erde."],
+    ["begriff", "Begriff # große Halbachse", "Bedeutung # halber Durch&shy;messer der Ellipse, an der längsten Stelle", "Sie steht als $a$ im 3. Kepler’schen Gesetz."],
+    ["begriff", "Begriff # Astronomische Einheit", "Bedeutung # mittlerer Abstand von Erde und Sonne", "1 AE sind rund 150 Millionen Kilometer."],
+    ["darst", "Feldlinienbild # Pfeile von allen Seiten zur Kugel", "Ort # im Weltraum rund um einen Planeten", "Radiales Feld: Überall zeigt die Kraft zum Mittelpunkt.", pheGravKarte(pheGravRadial(150, 100, 24, 92, 10))],
+    ["darst", "Feldlinienbild # gleich lange, parallele Pfeile zum Boden", "Ort # in einem Zimmer auf der Erde", "Homogenes Feld: In einem so kleinen Bereich sind Betrag und Richtung praktisch gleich.",
+      pheGravKarte([60, 105, 150, 195, 240].map(function(x){ return pheGravPf(x, 20, x, 145); }).join("") + '<path d="M30 152H270" style="stroke:var(--fg-1); stroke-width:4"/>' + pheGravTxt(150, 180, "Boden"))],
+    ["darst", "Bild # zwei gleich große Flächen in einer Ellipse", "Gesetz # 2. Kepler’sches Gesetz", "In gleichen Zeiten überstreicht die Strecke Sonne–Planet gleiche Flächen.", pheGravFl()],
+    ["darst", "Diagramm # Venus, Erde und Mars auf einer Ursprungsgeraden", "Gesetz # 3. Kepler’sches Gesetz", "$T^{2}$ ist proportional zu $a^{3}$. Die Punkte gehören zu Venus, Erde und Mars.", pheGravKl("a³ in AE³", "T² in Jahre²", 1, 1, [4, 4], [[0.378, 0.378], [1, 1], [3.54, 3.54]])],
+    ["darst", "Diagramm # Kraft zweier Bleikugeln, Ursprungsgerade", "Gesetz # Gravitations&shy;gesetz", "$F$ ist proportional zu $~{1|r^{2}}$.", pheGravKl("1/r² in 1/m²", "F in nN", 10, 20, [4, 4], [[1, 1], [2, 2], [3, 3]])],
+    ["erkl", "Frage # Warum spürt man die Anziehung zwischen zwei Personen nicht?", "Antwort # Ihre Massen sind winzig gegen die der Erde.", "Die Kraft liegt weit unter einem Millionstel Newton."],
+    ["erkl", "Frage # Warum stürzt ein Satellit nicht ab?", "Antwort # Er fällt zwar, fliegt aber schnell genug seitlich weiter.", "Er fällt ständig um die Erde herum, die Gravitationskraft krümmt nur seine Bahn."],
+    ["erkl", "Frage # Warum fallen Hammer und Feder auf dem Mond gleich schnell?", "Antwort # Bei doppelter Masse sind Kraft und Trägheit doppelt so groß.", "$a = ~{F|m}$ ist deshalb für alle Körper gleich. Luft, die bremst, gibt es dort nicht."],
+    ["erkl", "Frage # Warum wird ein Komet auf dem Weg zur Sonne schneller?", "Antwort # Potenzielle Energie wird in kinetische um&shy;gewandelt.", "Die Summe beider Energien bleibt gleich."],
+    ["erkl", "Frage # Warum kann kein Satellit immer genau über Berlin stehen?", "Antwort # Jede Kreisbahn um die Erde hat den Erd&shy;mittelpunkt als Mitte.", "Das gilt ohne Antrieb. Berlin dreht sich auf einem Kreis, dessen Mittelpunkt woanders liegt."],
+    ["verf", "Aufgabe # Auf 3 kg wirken 36 N: Feldstärke", "Ergebnis # 12 N/kg", "36 : 3 = 12"],
+    ["verf", "Aufgabe # Kraft 90 nN, dann dreifacher Abstand", "Ergebnis # 10 nN", "$F$ sinkt auf ein Neuntel: 90 : 9 = 10"],
+    ["verf", "Aufgabe # Körper im Sonnen&shy;system mit $a = 16 [AE]$: Umlaufdauer", "Ergebnis # 64 Jahre", "$T^{2} = 16^{3} = 4096$, also $T = 64$"],
+    ["verf", "Aufgabe # $E_{pot} = -30 [MJ]$ bei $r$, gesucht bei $~{r|2}$", "Ergebnis # $-60 [MJ]$", "$E_{pot}$ ist proportional zu $~{1|r}$. Halber Abstand heißt doppelter Betrag."],
+    ["fehler", "Falsche Aussage # In 400 km Höhe setzt man $r = 400 [km]$ ein.", "Fehler # Erdradius nicht dazu&shy;gezählt", "$r$ ist der Abstand zum Erdmittelpunkt, hier rund 6\u202f800 km."],
+    ["fehler", "Falsche Aussage # Ein Apfel zieht die Erde schwächer an als sie ihn.", "Fehler # Wechsel&shy;wirkungs&shy;prinzip nicht beachtet", "Beide Kräfte sind gleich groß und entgegengesetzt gerichtet."],
+    ["fehler", "Falsche Aussage # Bei fünffachem Abstand wirkt ein Fünftel der Kraft.", "Fehler # Abstand nicht quadriert", "Es ist ein Fünfundzwanzigstel."],
+    ["fehler", "Falsche Aussage # Die Sonne steht genau in der Mitte einer Planetenbahn.", "Fehler # Mittelpunkt und Brennpunkt verwechselt", "Nur beim Kreis fallen beide zusammen."],
+    ["fehler", "Falsche Aussage # Zwischen zwei Feldlinien wirkt keine Kraft.", "Fehler # gezeichnete Auswahl für das ganze Feld gehalten", "Das Feld füllt den ganzen Raum. Gezeichnet wird nur ein Teil der Linien."]
+  ] },
+  domino:{ unter:"Eine Raumsonde erkundet einen fremden Planeten", kopf:"Eine Raumsonde und ihr Landegerät erkunden einen Planeten, der um die Sonne läuft. Der Planet hat den Radius $R = 3\u202f000 [km]$ und keine Atmosphäre.", start:"Die Sonde ist unterwegs.", a:[
+    ["Der Planet ist der Sonne mindestens 2 AE und höchstens 5 AE entfernt. Wie lang ist die große Halbachse seiner Bahn?", "2 AE bis<br>5 AE:<br>$a$?", "3,5 AE", "(2 + 5) : 2 = 3,5", "Beide Abstände ergeben zusammen die ganze Achse.",
+      "7 AE # Das ist die ganze Achse. Gefragt ist die Halbachse.", "1,5 AE # Addieren Sie die Abstände, bevor Sie halbieren."],
+    ["In welchem Teil seiner Bahn ist der Planet am schnellsten?", "schnellster<br>Teil der<br>Bahn?", "sonnennah", "2. Kepler’sches Gesetz: In gleichen Zeiten werden gleiche Flächen überstrichen. Nahe der Sonne ist der Weg dafür länger.", "Denken Sie an die gleich großen Flächen.",
+      "sonnenfern # Dort ist die Fläche lang und schmal, der Weg also kurz.", "überall # Das gilt nur auf einer Kreisbahn."],
+    ["Die Sonde kreist jetzt in 3\u202f000 km Höhe über dem Boden. Wie groß ist ihr Abstand zum Mittelpunkt des Planeten?", "3\u202f000 km<br>hoch: Bahn-<br>radius?", "6\u202f000 km", "$R$ + Höhe = 3\u202f000 km + 3\u202f000 km", "Der Radius des Planeten ist 3\u202f000 km.",
+      "3\u202f000 km # Das ist nur die Höhe über dem Boden.", "9\u202f000 km # Zählen Sie den Radius nur einmal dazu, nicht den Durchmesser."],
+    ["Das Landegerät misst am Boden: Auf 5 kg wirken 20 N. Wie groß ist $g$ dort?", "20 N auf<br>5 kg: $g$?", "4 N/kg", "$g = ~{F|m} = ~{20|5} [N/kg] = 4 [N/kg]$", "Kraft pro Kilogramm",
+      "100 N/kg # Teilen Sie, statt zu multiplizieren.", "0,25 N/kg # Teilen Sie die Kraft durch die Masse, nicht umgekehrt."],
+    ["Sein Greifarm hebt am Boden einen 3-kg-Stein um 1,5 m an. Wie groß ist die Hubarbeit?", "3-kg-Stein,<br>1,5 m hoch:<br>$W$?", "18 J", "$W = m·g·h = 3·4·1,5 [J] = 18 [J]$", "Das Feld ist hier homogen, $g$ haben Sie schon.",
+      "45 J # Hier gilt nicht der Wert der Erde, $g = 10 [N/kg]$.", "4,5 J # Die Feldstärke fehlt."],
+    ["Die Sonde ist doppelt so weit vom Mittelpunkt entfernt wie das Landegerät am Boden. Wie groß ist $g$ bei der Sonde?", "$g$ bei<br>doppeltem<br>Abstand?", "1 N/kg", "Doppelter Abstand heißt ein Viertel der Feldstärke: 4 : 4 = 1", "Der Abstand geht quadriert ein.",
+      "2 N/kg # Der Abstand geht quadriert ein.", "16 N/kg # Nach außen wird das Feld schwächer."],
+    ["Die Sonde hat 800 kg. Welche Gravitationskraft wirkt auf sie in der Umlaufbahn?", "Kraft auf<br>die Sonde<br>(800 kg)?", "800 N", "$F = m·g = 800·1 [N] = 800 [N]$", "Nehmen Sie $g$ am Ort der Sonde.",
+      "3\u202f200 N # Das wäre die Kraft am Boden.", "0 N # Auch in der Umlaufbahn wirkt die Gravitation."],
+    ["Diese Kraft beschleunigt die Sonde mit $1 [m/s²]$ zum Mittelpunkt. Wie schnell ist sie auf ihrer Kreisbahn?", "Tempo auf<br>der Kreis-<br>bahn?", "2,45 km/s", "$v = √{a·r} = √{1·6·10^{6}} [m/s] ≈ 2450 [m/s]$", "Kreisbahn: $a = ~{v^{2}|r}$, mit $r$ in Metern",
+      "77 m/s # Rechnen Sie den Bahnradius in Meter um.", "1,73 km/s # Nehmen Sie den Abstand zum Mittelpunkt, nicht die Höhe."],
+    ["Ein Umlauf ist rund $37\u202f700 [km]$ lang. Wie lange braucht die Sonde dafür?", "$37\u202f700 [km]$<br>mit diesem<br>Tempo?", "4,3 h", "37\u202f700 : 2,45 ≈ 15\u202f400, also 15\u202f400 s ≈ 4,3 h", "Weg durch Tempo, danach Sekunden in Stunden umrechnen",
+      "15,4 h # Eine Stunde hat 3\u202f600 s, nicht 1\u202f000 s.", "256 h # So viele Minuten sind es."],
+    ["Ein Mond umläuft den Planeten im 9-fachen Bahnradius der Sonde. Wie groß ist seine Umlaufdauer im Vergleich zur Sonde?", "9-facher<br>Radius:<br>$T$?", "27-fach", "$T^{2}$ wird $9^{3} = 729$-mal so groß, $T$ also $√{729} = 27$-mal.", "3. Kepler’sches Gesetz, der Zentralkörper ist derselbe.",
+      "9-fach # $T$ ist nicht proportional zum Radius.", "729-fach # Das gilt für $T^{2}$. Ziehen Sie noch die Wurzel."],
+    ["Für 1 kg am Boden ist $E_{pot} = -12 [MJ]$ (Nullpunkt im Unendlichen). Wie groß ist $E_{pot}$ für 1 kg bei der Sonde?", "Boden:<br>−12 MJ,<br>Sonde: ?", "−6 MJ", "$E_{pot}$ ist proportional zu $~{1|r}$: −12 : 2 = −6", "Doppelter Abstand vom Mittelpunkt, hier ohne Quadrat",
+      "−3 MJ # Bei der Energie steht $r$ nicht im Quadrat.", "−24 MJ # Nach außen steigt $E_{pot}$ in Richtung null."],
+    ["Wie viel Energie braucht man, um 5 kg Gestein vom Boden bis auf die Höhe der Sonde zu heben (ohne Bahntempo)?", "5 kg bis<br>zur Sonde:<br>Energie?", "30 MJ", "Je Kilogramm $-6 [MJ] - (-12 [MJ]) = 6 [MJ]$, mal 5 sind es 30 MJ.", "Wie stark ändert sich $E_{pot}$ für jedes Kilogramm?",
+      "90 MJ # Bilden Sie die Differenz und achten Sie auf die Minuszeichen.", "60 MJ # So viel bräuchte man bis ins Unendliche."]
+  ] },
+  speed:{ unter:"Gravitationskraft, Feld, Kepler’sche Gesetze, Satelliten und Energie", a:[
+    ["Gravitationskraft",
+      [1, "Eine der beiden Massen wird 5-mal so groß.", "Kraft?", ["5-fach", "25-fach", "gleich groß", "ein Fünftel"], "$F$ ist proportional zu jeder Masse.", ["Nur der Abstand geht quadriert ein.", "$F$ hängt von beiden Massen ab.", "Mehr Masse heißt mehr Kraft."]],
+      [1, "Der Abstand wird 10-mal so groß.", "Kraft?", ["ein Hundertstel", "ein Zehntel", "100-fach", "ein Tausendstel"], "$F$ ist proportional zu $~{1|r^{2}}$: 10² = 100", ["Der Abstand geht quadriert ein.", "Größerer Abstand heißt kleinere Kraft.", "Hoch 2, nicht hoch 3"]],
+      [1, "Die Gravitationskraft zwischen zwei Massen ist …", "", ["anziehend", "abstoßend", "null im Vakuum", "mal beides"], "Es gibt nur positive Massen, sie ziehen sich an.", ["Das gibt es bei elektrischen Ladungen.", "Sie wirkt auch durch leeren Raum.", "Abstoßung gibt es bei Massen nicht."]],
+      [1, "Zwei Planeten im Gravitationsgesetz:", "$r$ ist der Abstand der …", ["Mittelpunkte", "Oberflächen", "Bahnen", "Brennpunkte"], "Kugeln wirken wie Massepunkte im Mittelpunkt.", ["Die Radien der Planeten fehlen dann.", "", ""]],
+      [1, "Sonne und Erde ziehen sich an.", "Größere Kraft wirkt …", ["auf keine von beiden", "auf die Erde", "auf die Sonne", "auf die schnellere"], "Wechselwirkungsprinzip: Die Kräfte sind gleich groß.", ["Die Erde wird nur stärker beschleunigt.", "Beide Kräfte sind immer gleich groß.", ""]],
+      [2, "Der Abstand sinkt auf ein Drittel.", "Kraft?", ["9-fach", "3-fach", "ein Neuntel", "6-fach"], "3² = 9", ["Der Abstand geht quadriert ein.", "Kleinerer Abstand heißt größere Kraft.", "3² ist 9, nicht 6."]],
+      [2, "Beide Massen werden 4-mal so groß.", "Kraft?", ["16-fach", "4-fach", "8-fach", "gleich groß"], "4 · 4 = 16", ["Beide Massen zählen.", "Faktoren multiplizieren, nicht addieren.", ""]],
+      [2, "Zwei Kugeln: 48 nN. Der Abstand wird verdoppelt.", "Kraft?", ["12 nN", "24 nN", "96 nN", "192 nN"], "48 : 4 = 12", ["Der Abstand geht quadriert ein.", "Größerer Abstand heißt kleinere Kraft.", "Teilen durch 4, nicht mal 4"]],
+      [2, "Rakete in der Höhe $R$ ($R$: Erdradius)", "Kraft gegenüber dem Boden?", ["ein Viertel", "die Hälfte", "gleich groß", "ein Achtel"], "Abstand zum Mittelpunkt: $2R$ statt $R$", ["Der Abstand geht quadriert ein.", "Am Boden ist der Abstand $R$, oben $2R$.", "Hoch 2, nicht hoch 3"]],
+      [2, "Einheit der Gravitationskonstante $G$:", "", ["$[N·m²/kg²]$", "$[N/kg]$", "$[N·kg²/m²]$", "$[N·m/kg]$"], "$G = ~{F·r^{2}|m_{1}·m_{2}}$", ["Das ist die Einheit der Feldstärke.", "Meter und Kilogramm sind vertauscht.", "Abstand und Masse gehen quadriert ein."]],
+      [3, "Eine Masse und der Abstand werden verdoppelt.", "Kraft?", ["halb so groß", "gleich groß", "doppelt so groß", "ein Viertel"], "2 : 4 = ½", ["Der Abstand geht quadriert ein.", "Der größere Abstand fehlt.", "Die größere Masse fehlt."]],
+      [3, "Die Kraft sinkt von 36 nN auf 4 nN.", "Der Abstand wurde …", ["3-mal so groß", "9-mal so groß", "ein Drittel so groß", "81-mal so groß"], "Kraft ein Neuntel, Abstand $√{9} = 3$-fach", ["Noch die Wurzel ziehen.", "Kleinere Kraft heißt größerer Abstand.", "Wurzel ziehen, nicht quadrieren."]]],
+    ["Feld und Feldstärke",
+      [1, "Einheit der Gravitationsfeldstärke:", "", ["N/kg", "N·kg", "kg/N", "J/kg"], "$g$ ist Kraft pro Masse.", ["Kraft durch Masse, nicht mal Masse.", "Kraft durch Masse, nicht umgekehrt.", "Das ist die Einheit des Potenzials."]],
+      [1, "Auf 2 kg wirken 18 N.", "Feldstärke?", ["9 N/kg", "36 N/kg", "16 N/kg", "0,11 N/kg"], "18 : 2 = 9", ["Teilen, nicht multiplizieren.", "Teilen, nicht subtrahieren.", "Kraft durch Masse, nicht umgekehrt."]],
+      [1, "Mond: $g = 1,6 [N/kg]$", "Gewichtskraft auf 10 kg?", ["16 N", "100 N", "6,25 N", "11,6 N"], "10 · 1,6 = 16", ["Das gilt etwa auf der Erde.", "Multiplizieren, nicht teilen.", "Multiplizieren, nicht addieren."]],
+      [1, "Feldlinien der Erde zeigen …", "", ["zum Erdmittelpunkt", "von der Erde weg", "zum Nordpol", "um die Erde herum"], "Sie zeigen die Richtung der Kraft auf einen Körper.", ["Die Gravitation zieht an.", "", "So verläuft eine Bahn, nicht die Kraft."]],
+      [1, "Die Feldlinien liegen sehr dicht.", "Das Feld ist dort …", ["stark", "schwach", "null", "abstoßend"], "Je dichter die Linien, desto größer die Feldstärke", ["Schwach ist es bei großen Abständen der Linien.", "", "Die Richtung zeigen die Pfeile. Gravitation zieht an."]],
+      [1, "Alle Feldlinien zeigen auf einen Punkt.", "Das Feld heißt …", ["radial", "homogen", "parallel", "elliptisch"], "Vom Mittelpunkt aus verlaufen sie wie Radien.", ["Homogen heißt: überall gleiche Richtung.", "Parallele Linien treffen sich nicht.", ""]],
+      [2, "Planet am Boden: $g = 18 [N/kg]$", "$g$ im 3-fachen Abstand?", ["2 N/kg", "6 N/kg", "162 N/kg", "0,67 N/kg"], "18 : 9 = 2", ["Der Abstand geht quadriert ein.", "Nach außen wird das Feld schwächer.", "Hoch 2, nicht hoch 3"]],
+      [2, "Planet mit 3 Erdmassen, Radius wie Erde", "$g$ am Boden?", ["3-fach", "9-fach", "gleich groß", "ein Drittel"], "$g$ ist proportional zu $M$.", ["Nur der Radius geht quadriert ein.", "Mehr Masse heißt stärkeres Feld.", "$g$ wächst mit der Masse des Planeten."]],
+      [2, "Ein Stern schrumpft bei gleicher Masse auf $~{R|2}$.", "$g$ an der Oberfläche?", ["4-fach", "2-fach", "ein Viertel", "gleich groß"], "$g$ ist proportional zu $~{1|r^{2}}$.", ["Der Radius geht quadriert ein.", "Kleinerer Radius heißt größeres $g$.", "Auch der Radius zählt, nicht nur die Masse."]],
+      [2, "ISS, 400 km über dem Boden:", "$g$ im Vergleich zum Boden?", ["etwa 90 %", "0 %", "etwa 10 %", "etwa 50 %"], "Der Abstand zum Mittelpunkt wächst nur um 6 %.", ["Auch dort wirkt die Gravitation.", "", "Dazu müsste sie über 2\u202f600 km hoch sein."]],
+      [2, "Hier heben sich Erd- und Mondanziehung auf:", "Der Ort liegt …", ["näher am Mond", "näher an der Erde", "genau in der Mitte", "hinter dem Mond"], "Die Erde hat viel mehr Masse.", ["Dort zieht die Erde stärker als der Mond.", "Dazu müssten die Massen gleich sein.", "Dort ziehen beide in dieselbe Richtung."]],
+      [3, "Planet mit 4 Erdmassen, $g$ am Boden wie Erde", "Radius?", ["2-fach", "4-fach", "gleich groß", "16-fach"], "$r^{2}$ muss 4-mal so groß sein.", ["Der Radius geht quadriert ein.", "Dann wäre $g$ 4-mal so groß.", "Wurzel ziehen, nicht quadrieren."]]],
+    ["Kepler und Bahnen",
+      [1, "Anzahl der Brennpunkte einer Ellipse:", "", ["2", "1", "3", "4"], "Bei Planetenbahnen ist einer davon leer.", ["Einer ist leer, er zählt trotzdem.", "", ""]],
+      [1, "1 AE ist der mittlere Abstand …", "", ["Erde–Sonne", "Erde–Mond", "Mars–Sonne", "Erde–Mars"], "Rund 150 Millionen Kilometer", ["Das sind nur 0,0026 AE.", "Das sind etwa 1,5 AE.", ""]],
+      [1, "Lichtjahr ist eine Einheit für …", "", ["Längen", "Zeiten", "Tempo", "Helligkeit"], "So weit kommt das Licht in einem Jahr.", ["Ein Lichtjahr ist ein Weg, keine Dauer.", "", ""]],
+      [1, "2. Kepler’sches Gesetz: gleiche Flächen in …", "", ["gleichen Zeiten", "gleichen Wegen", "gleichen Winkeln", "gleichen Abständen"], "Darum ist der Planet nahe der Sonne schneller.", ["Die Wege sind verschieden lang.", "", ""]],
+      [1, "Ein Planet nähert sich der Sonne.", "Sein Tempo …", ["steigt", "sinkt", "bleibt gleich", "wird null"], "2. Kepler’sches Gesetz", ["Das gilt auf dem Weg von der Sonne weg.", "Das gilt nur auf einer Kreisbahn.", ""]],
+      [1, "Die Venus ist näher an der Sonne als die Erde.", "Umlaufdauer?", ["unter 1 Jahr", "über 1 Jahr", "genau 1 Jahr", "genau 2 Jahre"], "Kleinere Halbachse, kürzere Umlaufdauer", ["Das gilt für Planeten weiter außen.", "1 Jahr braucht die Erde.", ""]],
+      [2, "Kleinster Abstand 3 AE, größter 7 AE", "Große Halbachse?", ["5 AE", "10 AE", "2 AE", "4 AE"], "(3 + 7) : 2 = 5", ["Das ist die ganze Achse.", "Addieren, dann halbieren", "Das ist der Unterschied der Abstände."]],
+      [2, "Zwei Umlaufdauern mit Kepler vergleichen:", "Gleich sein muss …", ["der Zentralkörper", "die Masse", "der Bahnradius", "das Tempo"], "$~{T^{2}|a^{3}}$ hängt von der Masse des Zentralkörpers ab.", ["Die umlaufende Masse spielt fast keine Rolle.", "Gerade verschiedene Radien vergleicht man.", ""]],
+      [2, "Exzentrizität 0,9 statt 0,1:", "Die Ellipse ist …", ["flacher", "runder", "gleich geformt", "ein Kreis"], "Exzentrizität 0 ist der Kreis, nahe 1 ist sie flach.", ["Rund ist sie bei kleiner Exzentrizität.", "", "Beim Kreis ist die Exzentrizität 0."]],
+      [3, "Um die Sonne: $a = 100 [AE]$", "$T$ in Jahren?", ["1\u202f000", "100", "1\u202f000\u202f000", "150"], "$T^{2} = 100^{3} = 10^{6}$, also $T = 10^{3}$", ["$T$ ist nicht proportional zu $a$.", "Das ist $T^{2}$. Noch die Wurzel ziehen.", "Hoch 1,5, nicht mal 1,5"]],
+      [3, "Um die Sonne: $T = 8 [Jahre]$", "$a$?", ["4 AE", "2 AE", "8 AE", "64 AE"], "$a^{3} = 8^{2} = 64$, also $a = 4$", ["2³ ist 8, aber es gilt $a^{3} = T^{2}$.", "$a$ ist nicht proportional zu $T$.", "Das ist $T^{2}$. Noch die dritte Wurzel ziehen."]],
+      [3, "Gleiches $a$, gleicher Stern: Kreis und flache Ellipse", "Längeres $T$?", ["beide gleich", "die Ellipse", "der Kreis", "je nach Masse"], "3. Kepler’sches Gesetz: Nur $a$ zählt.", ["", "", "Die Planetenmasse spielt fast keine Rolle."]]],
+    ["Satelliten und Energie",
+      [1, "Erdradius 6\u202f400 km, Satellit 600 km hoch", "Bahnradius?", ["7\u202f000 km", "600 km", "5\u202f800 km", "6\u202f400 km"], "6\u202f400 + 600 = 7\u202f000", ["Gemessen wird ab dem Erdmittelpunkt.", "Addieren, nicht subtrahieren.", "Die Höhe fehlt."]],
+      [1, "In der ISS schwebt man, weil alle …", "", ["gemeinsam fallen", "keine Masse haben", "zu weit weg sind", "im Vakuum sind"], "Station und Personen haben dieselbe Beschleunigung.", ["Die Masse bleibt gleich.", "$g$ ist dort noch fast so groß wie am Boden.", "In der ISS ist Luft."]],
+      [1, "Geostationäre Satelliten kreisen über …", "", ["dem Äquator", "dem Nordpol", "Europa", "den Polarkreisen"], "Nur dort bleibt der Satellit über demselben Ort.", ["", "Der Bahnmittelpunkt ist immer der Erdmittelpunkt.", ""]],
+      [1, "5 kg um 2 m heben, $g = 10 [N/kg]$", "Hubarbeit?", ["100 J", "50 J", "10 J", "25 J"], "5 · 10 · 2 = 100", ["Die Höhe fehlt.", "$g$ fehlt.", "Mit der Höhe multiplizieren, nicht teilen."]],
+      [1, "Einheit des Gravitationspotenzials:", "", ["J/kg", "N/kg", "J·kg", "J/m"], "Potenzielle Energie pro Masse", ["Das ist die Einheit der Feldstärke.", "Durch die Masse, nicht mal die Masse", "Geteilt wird durch die Masse, nicht durch den Weg."]],
+      [2, "Zwei Satelliten auf Kreisbahnen um die Erde:", "Der höhere ist …", ["langsamer", "schneller", "gleich schnell", "immer leichter"], "$v = √{~{G·M|r}}$: größeres $r$, kleineres $v$", ["Weiter außen ist die Gravitationskraft kleiner.", "$v$ hängt vom Bahnradius ab.", ""]],
+      [2, "Gleiche Kreisbahn, doppelte Satellitenmasse", "Tempo?", ["gleich groß", "doppelt so groß", "halb so groß", "4-fach"], "Die Satellitenmasse kürzt sich heraus.", ["Doppelte Kraft, aber auch doppelte Trägheit", "Doppelte Trägheit, aber auch doppelte Kraft", ""]],
+      [2, "Kreisbahn mit 9-fachem Radius", "Tempo?", ["ein Drittel", "ein Neuntel", "3-fach", "gleich groß"], "$v = √{~{G·M|r}}$: Faktor $~{1|√{9}}$", ["Der Radius steht unter der Wurzel.", "Größerer Radius heißt kleineres Tempo.", "Das Tempo hängt vom Bahnradius ab."]],
+      [2, "$E_{pot} = -40 [MJ]$ bei $r$ (null im Unendlichen)", "Bei $2r$?", ["$-20 [MJ]$", "$-10 [MJ]$", "$-80 [MJ]$", "$20 [MJ]$"], "$E_{pot}$ ist proportional zu $~{1|r}$: −40 : 2 = −20", ["Bei der Energie steht $r$ ohne Quadrat.", "Nach außen steigt $E_{pot}$.", "$E_{pot}$ bleibt hier überall negativ."]],
+      [2, "$E_{pot}$ steigt von −30 MJ auf −12 MJ.", "Änderung?", ["18 MJ", "42 MJ", "$-18 [MJ]$", "$-42 [MJ]$"], "−12 − (−30) = 18", ["Nachher minus vorher: −12 − (−30)", "$E_{pot}$ steigt, die Änderung ist positiv.", "$E_{pot}$ steigt, die Änderung ist positiv."]],
+      [2, "Ein Komet entfernt sich von der Sonne.", "Seine kinetische Energie …", ["sinkt", "steigt", "bleibt gleich", "wird negativ"], "Sie wird in potenzielle Energie umgewandelt.", ["Das gilt auf dem Weg zur Sonne hin.", "Gleich bleibt die Summe mit $E_{pot}$.", "$~{1|2}·m·v^{2}$ ist nie negativ."]],
+      [3, "Sonde fliegt hinaus, $E_{kin} + E_{pot} = 5 [MJ]$ ($E_{pot}$ null im Unendlichen).", "Dann …", ["entkommt sie", "fällt sie zurück", "bleibt sie stehen", "kreist sie"], "$E_{pot}$ wird höchstens 0, es bleibt $E_{kin}$ übrig.", ["Dazu müsste die Summe negativ sein.", "", "Dazu müsste die Summe negativ sein."]]]
+  ] },
+  kreuz:{ unter:"Fachwörter zu Gravitation, Feld, Planetenbahnen und Satelliten", a:[
+    "Gravitation # Fremdwort für die Massenanziehung, vom lateinischen Wort für „schwer“",
+    "Ellipse # Halleys Komet kommt immer wieder. Seine Bahn ist kein Kreis, sondern eine flache …",
+    "Brennpunkt # Die Sonne steht nicht im Mittelpunkt einer Planetenbahn, sondern in einem …",
+    "Halbachse # Im 3. Kepler’schen Gesetz steht $a$ für die große …",
+    "Umlaufdauer # Im 3. Kepler’schen Gesetz heißt sie $T$. Beim Mars sind es 687 Tage.",
+    "Flächensatz # Kurzer Name für das 2. Kepler’sche Gesetz",
+    "Exzentrizität # Sie gibt an, wie flach eine Planetenbahn ist. Beim Kreis ist sie null.",
+    "Zentralkörper # Für Io und Europa ist Jupiter der gemeinsame …",
+    "Lichtjahr # Rund 9,5 Billionen Kilometer sind ein …",
+    "Satellit # Er wird mit einer Rakete ins All gebracht und hilft bei Wetterbericht und Navigation.",
+    "geostationär # So heißt eine Bahn rund $36\u202f000 [km]$ über dem Boden mit genau einem Umlauf pro Tag.",
+    "Äquator # Er teilt die Erde in Nordhalbkugel und Südhalbkugel.",
+    "Kreisbahn # Auf ihr bleibt die Raumstation immer gleich weit vom Erdmittelpunkt entfernt.",
+    "Feldlinien # Im Bild eines Planeten zeigen diese Pfeile alle zu seinem Mittelpunkt.",
+    "Feldstärke # Auf dem Mars beträgt sie 3,7 N/kg, auf dem Mond 1,6 N/kg.",
+    "Probekörper # Mit ihm misst man die Kraft pro Kilogramm an einem Ort. Er hat nur wenig Masse.",
+    "homogen # So ist das Schwerefeld in einem Klassenraum: Betrag und Richtung sind überall gleich.",
+    "radial # So ist das Feld eines Planeten von weitem: Alles zeigt zu einem Punkt.",
+    "Potenzial # (mit z) Es hat die Einheit J/kg und ist im Unendlichen null.",
+    "Hubarbeit # $m·g·h$ gibt sie an, wenn ein Kran eine Last nach oben zieht."
+  ] }
+});
+/* ENDE PAKET phe_gravitation_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
