@@ -1235,6 +1235,10 @@
   .mm-inhalt .agv, .mm-mini .agv{white-space:nowrap;}
   .mm-wz{border-top:.07em solid currentColor; padding-top:.04em;}
   .mm-strich{margin-right:.16em;}
+  /* Wurzel ueber einem Bruch: Strich und Haken wachsen mit der Hoehe. */
+  .wzb{display:inline-block; vertical-align:middle; position:relative; margin-left:.58em; padding:.1em .06em 0; border-top:.07em solid currentColor;}
+  .wzb::before{content:""; position:absolute; right:100%; top:-.07em; bottom:.05em; width:.52em; background:currentColor;
+    clip-path:polygon(0 62%, 24% 56%, 56% 86%, 90% 0, 101% 0, 101% 4%, 97% 4%, 62% 100%, 52% 100%, 20% 63%, 3% 67%);}
   .agm .mm-wz sup{font-size:.6em; line-height:0; vertical-align:baseline; position:relative; top:-.42em;}
   .mm-tab{border-collapse:collapse; margin:0 auto; font-family:var(--math);}
   .mm-tab td{border:1px solid var(--line-3); padding:.22em .5em; text-align:center; font-weight:500;}
@@ -7202,7 +7206,7 @@ function jM(s){
         k = t[i]; j = bis(t, i + 1); innen = t.substring(i + 2, j - 1); i = j;
         if(k === "^") o += "<sup>" + teil(innen) + "</sup>";
         if(k === "_") o += "<sub>" + teil(innen) + "</sub>";
-        if(k === "√") o += '√<span class="mm-wz">' + teil(innen) + "</span>";
+        if(k === "√") o += (innen.indexOf("~{") >= 0 ? '<span class="wzb">' : '√<span class="mm-wz">') + teil(innen) + "</span>";
         if(k === ">") o += agP(innen);
         if(k === "!") o += '<span class="ol">' + teil(innen) + "</span>";
         if(k === "~"){ w = felder(innen); o += f(teil(w[0]), teil(w[1])); }
