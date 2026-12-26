@@ -8329,6 +8329,138 @@ KATALOGE.push({ id:"maq1_integral",
 ]});
 /* ENDE PAKET maq1_integral */
 
+/* PAKET JEOPARDY phe_gravitation */
+/* Rahmen, Pfeil und Text fuer eigene Zeichnungen */
+function pheGravSvg(w, h, inhalt){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h +
+    '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' + inhalt + '</svg></div>';
+}
+function pheGravPf(x1, y1, x2, y2, farbe){
+  var w = Math.atan2(y2 - y1, x2 - x1), d = "M" + x1.toFixed(1) + " " + y1.toFixed(1) + "L" + x2.toFixed(1) + " " + y2.toFixed(1);
+  [2.6, -2.6].forEach(function(a){ d += "M" + x2.toFixed(1) + " " + y2.toFixed(1) + "l" + (11*Math.cos(w + a)).toFixed(1) + " " + (11*Math.sin(w + a)).toFixed(1); });
+  return '<path d="' + d + '" style="stroke:var(' + (farbe || "--mathe") + '); stroke-width:2.5; fill:none; stroke-linecap:round"/>';
+}
+function pheGravTxt(x, y, t, kursiv){
+  return '<text x="' + x + '" y="' + y + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:600; paint-order:stroke; stroke:var(--surface-page); stroke-width:4px' + (kursiv ? "; font-style:italic" : "") + '">' + t + '</text>';
+}
+function pheGravKugel(x, y, r){ return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/>'; }
+/* radiales Feld: n Feldlinien, Pfeil nach innen oder aussen */
+function pheGravRadial(x, y, r1, r2, n, aussen){
+  var s = pheGravKugel(x, y, r1), i, w, a = aussen ? r1 + 3 : r2, b = aussen ? r2 : r1 + 4;
+  for(i = 0; i < n; i++){ w = 2*Math.PI*i/n; s += pheGravPf(x + a*Math.cos(w), y + a*Math.sin(w), x + b*Math.cos(w), y + b*Math.sin(w)); }
+  return s;
+}
+/* Kepler-Ellipse, Exzentrizitaet 0,6; Punkt zur mittleren Anomalie m in Grad */
+function pheGravOrt(m){
+  var M = m*Math.PI/180, E = M, i;
+  for(i = 0; i < 60; i++) E = M + 0.6*Math.sin(E);
+  return [240 + 190*Math.cos(E), 175 - 152*Math.sin(E)];
+}
+function pheGravBahn(sektoren, punkte){
+  var s = "", so = '<circle cx="354" cy="175" r="10" style="fill:var(--fg-1)"/>' + pheGravTxt(354, 208, "Sonne");
+  sektoren.forEach(function(k){
+    var d = "M354 175", m, p;
+    for(m = k[0]; m <= k[1]; m += 2){ p = pheGravOrt(m); d += "L" + p[0].toFixed(1) + " " + p[1].toFixed(1); }
+    s += '<path d="' + d + 'Z" style="fill:var(--mathe-soft); stroke:var(--mathe); stroke-width:2"/>';
+  });
+  s += '<ellipse cx="240" cy="175" rx="190" ry="152" style="fill:none; stroke:var(--fg-1); stroke-width:2.5"/>' + so;
+  punkte.forEach(function(p){
+    var q = pheGravOrt(p[0]);
+    s += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="5.5" style="fill:var(--fg-1)"/>' + pheGravTxt((q[0] + p[2]).toFixed(1), (q[1] + p[3]).toFixed(1), p[1]);
+  });
+  return pheGravSvg(480, 350, s);
+}
+/* vier Teilbilder A bis D, je 240 x 170 */
+function pheGravVier(b){
+  return pheGravSvg(480, 350, b.map(function(t, i){
+    return '<g transform="translate(' + (i % 2)*240 + ' ' + (i > 1 ? 178 : 0) + ')">' + t + pheGravTxt(14, 22, "ABCD".charAt(i)) + '</g>';
+  }).join(""));
+}
+function pheGravMini(f){
+  var d = "", x;
+  for(x = 0; x <= 150; x += 3) if(f(x) <= 110) d += (d ? "L" : "M") + (50 + x) + " " + (140 - f(x)).toFixed(1);
+  return pheGravPf(50, 140, 222, 140, "--fg-3") + pheGravPf(50, 140, 50, 14, "--fg-3") + '<path d="' + d + '" style="stroke:var(--mathe); stroke-width:3.5; fill:none"/>' +
+    pheGravTxt(216, 162, "r", 1) + pheGravTxt(70, 26, "F", 1);
+}
+/* g(r) ausserhalb eines Planeten mit R = 4000 km und g = 8 N/kg */
+function pheGravG(){
+  var p = [], r;
+  for(r = 4; r <= 20.01; r += 0.25) p.push([r, 128/(r*r)]);
+  return kDia({xmax:20, ymax:9, gx:2, gy:1, xname:"r in 1000 km", yname:"g in N/kg", linien:[{p:p}]}).replace('y="228"', 'y="210"');
+}
+KATALOGE.push({ id:"phe_gravitation",
+  titel:"Physik — Gravitation", fach:"Physik", stufe:"E-Phase", inhalt:"Gravitation",
+  unter:"E-Phase eN, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner nötig", bezug:"Checkliste E",
+  kategorien:[
+  jK("Kraft zwischen Massen", [
+    ["I", "Gib an", "Fachwissen", 1, "Gravitationsgesetz", "**Geben** Sie **an**, wie sich die Gravitationskraft zwischen zwei Körpern ändert, wenn<br>a) eine der beiden Massen verdreifacht wird,<br>b) ihr Abstand verdreifacht wird.",
+      ["a) Dreimal so groß, denn $F$ ist proportional zu $m_{1}$ und $m_{2}$.", "b) Ein Neuntel, denn $F$ ist proportional zu $~{1|r^{2}}$."]],
+    ["I–II", "Erkläre", "Kommunikation", 2, "Wechselwirkungsprinzip", "Die Erde hat etwa die 81-fache Masse des Mondes. Jonte folgert: „Also zieht der Mond die Erde 81-mal schwächer an als die Erde den Mond.“<br><br>**Erklären** Sie den Fehler.",
+      ["Beide Kräfte sind **gleich groß** und entgegengesetzt gerichtet (Wechselwirkungsprinzip).", "Im Gravitationsgesetz steht das Produkt beider Massen.", "Verschieden ist die Beschleunigung: Die der Erde ist 81-mal kleiner."]],
+    ["II", "Berechne", "Fachwissen", 3, "Gravitationskraft berechnen", "Zwei Öltanker mit je $3,0·10^{8} [kg]$ haben 500 m Abstand.<br>$G = 6,67·10^{-11} [N·m²/kg²]$<br><br>**Berechnen** Sie die Gravitationskraft (Tanker als Massepunkte) und **vergleichen** Sie sie mit der Gewichtskraft eines Alltagsgegenstands.",
+      ["$F = G·~{m_{1}·m_{2}|r^{2}} = 6,67·10^{-11}·~{(3,0·10^{8})^{2}|500^{2}} [N]$", "$F ≈ 24 [N]$", "Das entspricht der Gewichtskraft von etwa 2,4 kg, zum Beispiel einem vollen Rucksack. Für Tanker ist das unmerklich."]],
+    ["II", "Prüfe", "Erkenntnisgewinnung", 4, "Messreihe auswerten", "Messwerte für zwei Bleikugeln:<br>$r = 0,10 [m]$: $F = 90 [nN]$<br>$r = 0,20 [m]$: $F = 22 [nN]$<br>$r = 0,30 [m]$: $F = 10 [nN]$<br><br>**Prüfen** Sie, ob $F$ proportional zu $~{1|r^{2}}$ ist, und sagen Sie $F$ für 0,15 m voraus.",
+      ["Dann muss $F·r^{2}$ konstant sein.", "Produkte in $[nN·m²]$: 0,90; 0,88; 0,90. Im Rahmen der Messgenauigkeit ist das **erfüllt**.", "$F = ~{0,90|0,15^{2}} [nN] = 40 [nN]$"]],
+    ["III", "Bestimme", "Erkenntnisgewinnung", 5, "Kräftegleichgewicht", "Die Erde hat die 81-fache Masse des Mondes, ihr Abstand ist $d$. Auf der Strecke zwischen beiden heben sich ihre Gravitationskräfte auf eine Sonde in einem Punkt auf.<br><br>**Bestimmen** Sie seinen Abstand zur Erde als Bruchteil von $d$.",
+      ["Abstand zur Erde $x$, zum Mond $d - x$", "$G·~{81·M·m|x^{2}} = G·~{M·m|(d - x)^{2}}$, die Sondenmasse kürzt sich.", "$~{x^{2}|(d - x)^{2}} = 81$, also $~{x|d - x} = 9$", "$x = 9d - 9x$, also $x = 0,9·d$. Der Punkt liegt nahe am Mond."]]
+  ]),
+  jK("Feld und Feldstärke", [
+    ["I", "Gib an", "Fachwissen", 1, "Feldstärke", "**Geben** Sie **an**, wie die Gravitationsfeldstärke $g$ festgelegt ist, und nennen Sie ihre Einheit.",
+      ["$g = ~{F_{G}|m}$: Kraft auf einen Probekörper, geteilt durch dessen Masse", "Einheit: $[N/kg]$, gleichwertig zu $[m/s²]$"]],
+    ["I–II", "Vergleiche", "Kommunikation", 2, "Feldlinienbilder lesen", "Beide Bilder zeigen das Gravitationsfeld der Erde: A aus großer Entfernung, B in einem Zimmer.<br><br>**Vergleichen** Sie Betrag und Richtung der Feldstärke in beiden Bildern.",
+      ["**A, radial:** Alle Feldlinien zeigen zum Erdmittelpunkt. Nach außen liegen sie weiter auseinander, die Feldstärke nimmt ab.", "**B, homogen:** Die Feldlinien sind parallel und gleich dicht. Betrag und Richtung sind überall gleich.", "B ist ein winziger Ausschnitt von A."],
+      pheGravSvg(480, 250, pheGravRadial(125, 130, 28, 112, 12) + [290, 330, 370, 410, 450].map(function(x){ return pheGravPf(x, 40, x, 215); }).join("") +
+        '<path d="M272 220H468" style="stroke:var(--fg-1); stroke-width:3"/>' + pheGravTxt(16, 26, "A") + pheGravTxt(262, 26, "B"))],
+    ["II", "Bestimme", "Erkenntnisgewinnung", 3, "g-r-Diagramm auswerten", "Der Graph zeigt die Feldstärke außerhalb eines Planeten. $r$ ist der Abstand vom Mittelpunkt, der Graph beginnt an der Oberfläche.<br><br>**Bestimmen** Sie die **Höhe**, in der $g$ ein Viertel des Wertes an der Oberfläche beträgt, und $g$ bei $r = 40\u202f000 [km]$.",
+      ["Oberfläche: $r = 4000 [km]$ und $g = 8 [N/kg]$", "$g = 2 [N/kg]$ bei $r = 8000 [km]$, also in **4000 km Höhe**", "$r = 40\u202f000 [km]$ ist der zehnfache Radius: $g = ~{8|10^{2}} [N/kg] = 0,08 [N/kg]$"],
+      pheGravG()],
+    ["II", "Berechne", "Fachwissen", 3, "Masse aus Feldstärke", "An der Mondoberfläche ist $g = 1,62 [N/kg]$, der Mondradius beträgt $1,74·10^{6} [m]$.<br>$G = 6,67·10^{-11} [N·m²/kg²]$<br><br>**Berechnen** Sie die Masse des Mondes.",
+      ["$g = G·~{M|r^{2}}$, also $M = ~{g·r^{2}|G}$", "$M = ~{1,62·(1,74·10^{6})^{2}|6,67·10^{-11}} [kg] ≈ 7,35·10^{22} [kg]$"]],
+    ["III", "Beurteile", "Bewertung", 4, "Feldstärke anderer Planeten", "Ein Gesteinsplanet hat den doppelten Erdradius und dieselbe mittlere Dichte wie die Erde.<br><br>Samira meint: „Doppelter Radius, also ist $g$ an der Oberfläche nur ein Viertel so groß.“ **Beurteilen** Sie die Aussage.",
+      ["Samira beachtet nur $~{1|r^{2}}$. Das gilt bei **gleicher Masse**.", "Hier wächst das Volumen auf das $2^{3} = 8$-Fache, bei gleicher Dichte auch die Masse.", "$g = G·~{M|r^{2}}$ ändert sich um den Faktor $~{8|4} = 2$.", "Die Aussage ist falsch: $g$ ist **doppelt** so groß."]]
+  ]),
+  jK("Kepler und Planeten", [
+    ["I", "Beschreibe", "Fachwissen", 1, "1. Kepler’sches Gesetz", "**Beschreiben** Sie mit dem 1. Kepler’schen Gesetz die Bahn der Erde und die Lage der Sonne.",
+      ["Die Bahn ist eine **Ellipse**, bei der Erde fast ein Kreis.", "Die Sonne steht in einem der beiden **Brennpunkte**, nicht im Mittelpunkt."]],
+    ["I–II", "Vergleiche", "Fachwissen", 2, "2. Kepler’sches Gesetz", "Ein Komet läuft von A nach B und später von C nach D. Beide markierten Flächen sind gleich groß.<br><br>**Vergleichen** Sie Dauer und mittlere Geschwindigkeit auf den beiden Bahnstücken.",
+      ["Gleiche Flächen gehören zu gleichen Zeiten: Beide Stücke **dauern gleich lang**.", "Der Weg von A nach B ist länger. Der Komet ist dort, nahe der Sonne, **schneller**."],
+      pheGravBahn([[-25, 25], [155, 205]], [[-25, "A", 14, 22], [25, "B", 14, -10], [155, "C", -12, -12], [205, "D", -12, 24]])],
+    ["II", "Berechne", "Fachwissen", 3, "3. Kepler’sches Gesetz", "Die große Halbachse der Jupiterbahn beträgt 5,20 AE. Die Erde hat 1 AE und braucht 1 Jahr.<br><br>**Berechnen** Sie die Umlaufdauer des Jupiters.",
+      ["$~{T_{J}^{2}|a_{J}^{3}} = ~{T_{E}^{2}|a_{E}^{3}}$", "$T_{J}^{2} = 5,20^{3}·(1 [Jahr])^{2} ≈ 140,6 [Jahre²]$", "$T_{J} ≈ 11,9 [Jahre]$"]],
+    ["II–III", "Bestimme", "Erkenntnisgewinnung", 4, "Halleyscher Komet", "Der Halleysche Komet umläuft die Sonne in etwa 76 Jahren. Sein kleinster Abstand zur Sonne ist 0,59 AE.<br><br>**Bestimmen** Sie seinen größten Abstand zur Sonne. Nutzen Sie die Erde als Vergleich (1 AE, 1 Jahr).",
+      ["Große Halbachse in AE, Zeit in Jahren: $a^{3} = 76^{2} = 5776$, also $a ≈ 17,9 [AE]$", "Kleinster und größter Abstand ergeben zusammen die große Achse $2a ≈ 35,9 [AE]$.", "$35,9 [AE] - 0,59 [AE] ≈ 35,3 [AE]$, das ist jenseits der Neptunbahn."]],
+    ["III", "Begründe", "Erkenntnisgewinnung", 5, "Gültigkeit des 3. Gesetzes", "Der Mond ist 0,00257 AE von der Erde entfernt. Emil vergleicht mit der Erdbahn (1 AE, 1 Jahr) und erhält für den Mond etwa 1 Stunde Umlaufdauer.<br><br>**Begründen** Sie mit einer Herleitung für Kreisbahnen, warum dieser Vergleich unzulässig ist.",
+      ["Ansatz: $m·~{4π^{2}·r|T^{2}} = G·~{m·M|r^{2}}$", "Umgestellt: $~{T^{2}|r^{3}} = ~{4π^{2}|G·M}$", "Der Quotient hängt von der Masse $M$ des **Zentralkörpers** ab. Die Erde kreist um die Sonne, der Mond um die Erde.", "Vergleichen darf man nur Körper mit demselben Zentralkörper, hier etwa Mond und Erdsatelliten."]]
+  ]),
+  jK("Satelliten auf Kreisbahn", [
+    ["I", "Gib an", "Fachwissen", 1, "Ansatz Kreisbahn", "Ein Satellit ($m$) kreist im Abstand $r$ um den Mittelpunkt der Erde ($M$).<br><br>**Geben** Sie den Kraftansatz **an**, aus dem man seine Bahngeschwindigkeit berechnet.",
+      ["Die Gravitationskraft ist die Zentripetalkraft: $F_{Z} = F_{G}$", "$~{m·v^{2}|r} = G·~{m·M|r^{2}}$"]],
+    ["I–II", "Vergleiche", "Fachwissen", 2, "Einfluss der Satellitenmasse", "Zwei Satelliten mit 500 kg und 2000 kg kreisen in gleicher Höhe um die Erde.<br><br>**Vergleichen** Sie ihre Bahngeschwindigkeiten und die Gravitationskräfte auf sie.",
+      ["**Geschwindigkeit gleich:** In $v = √{~{G·M|r}}$ kommt die Satellitenmasse nicht vor.", "**Kraft vierfach** beim schweren Satelliten. Er braucht für dieselbe Bahn auch die vierfache Zentripetalkraft."]],
+    ["II", "Berechne", "Fachwissen", 4, "Bahn der ISS", "Die Raumstation ISS kreist 410 km über dem Boden.<br>Erde: $M = 5,97·10^{24} [kg]$, $R = 6,37·10^{6} [m]$<br>$G = 6,67·10^{-11} [N·m²/kg²]$<br><br>**Berechnen** Sie Bahngeschwindigkeit und Umlaufdauer.",
+      ["$r = 6,37·10^{6} [m] + 0,41·10^{6} [m] = 6,78·10^{6} [m]$", "$v = √{~{G·M|r}} ≈ 7,66·10^{3} [m/s]$", "$T = ~{2π·r|v} ≈ 5,56·10^{3} [s]$, etwa **93 min**", "Häufiger Fehler: nur die Höhe 410 km einsetzen."]],
+    ["II", "Widerlege", "Kommunikation", 4, "Schwerelosigkeit", "„In der ISS schwebt man, weil dort oben keine Gravitation mehr wirkt.“<br><br>**Widerlegen** Sie die Aussage mit einer Rechnung ($g = 9,81 [N/kg]$ am Boden, $R = 6370 [km]$, Höhe 410 km) und erklären Sie das Schweben.",
+      ["$g = 9,81 [N/kg]·(~{6370|6780})^{2} ≈ 8,66 [N/kg]$", "Das sind noch etwa **88 %** des Wertes am Boden.", "Station und Personen **fallen gemeinsam** frei um die Erde. Sie haben dieselbe Beschleunigung, deshalb drückt niemand auf den Boden der Station."]],
+    ["III", "Begründe", "Erkenntnisgewinnung", 5, "Geostationäre Satelliten", "Ein Wettersatellit soll dauerhaft senkrecht über Hamburg stehen.<br><br>**Begründen** Sie, dass das ohne ständigen Antrieb unmöglich ist und dass geostationäre Satelliten alle dieselbe Höhe haben.",
+      ["Die Gravitationskraft zeigt zum Erdmittelpunkt. Er ist deshalb der **Mittelpunkt jeder Kreisbahn**.", "Hamburg läuft auf einem Kreis um die Erdachse, dessen Mittelpunkt nicht der Erdmittelpunkt ist. Beides passt nur über dem **Äquator** zusammen.", "Höhe: $T$ muss gleich der Dauer einer Erddrehung sein. Aus $r^{3} = ~{G·M·T^{2}|4π^{2}}$ folgt genau **ein** Radius."]]
+  ]),
+  jK("Energie und Potenzial", [
+    ["I", "Berechne", "Fachwissen", 1, "Hubarbeit im homogenen Feld", "Ein Kran hebt 800 kg um 25 m an.<br><br>**Berechnen** Sie die nötige Arbeit mit $g = 9,81 [N/kg]$.",
+      ["$W = m·g·Δh = 800·9,81·25 [J]$", "$W ≈ 1,96·10^{5} [J] = 196 [kJ]$"]],
+    ["I–II", "Erkläre", "Fachwissen", 2, "Negative potenzielle Energie", "Im radialen Feld gilt $E_{pot} = -G·~{m·M|r}$.<br><br>**Erklären** Sie, wo der Nullpunkt liegt und warum die Werte negativ sind.",
+      ["Nullpunkt im **Unendlichen**: Für sehr große $r$ geht $E_{pot}$ gegen 0.", "Um einen Körper dorthin zu bringen, muss man Energie **zuführen**. Am Ende sind es 0 J, also war der Wert vorher kleiner als 0."]],
+    ["II", "Bestimme", "Erkenntnisgewinnung", 3, "Energie am Graphen ablesen", "Der Graph zeigt $E_{pot}$ in MJ für 1 kg im Feld der Erde, $r$ in Erdradien $R$ (gerundet).<br><br>**Bestimmen** Sie die nötige Energie, um 1 kg<br>a) von $2R$ nach $4R$ und<br>b) von $4R$ ins Unendliche zu bringen.",
+      ["a) $-15 [MJ] - (-30 [MJ]) = 15 [MJ]$", "b) $0 - (-15 [MJ]) = 15 [MJ]$", "Beides kostet gleich viel, obwohl der Weg in b) unendlich lang ist: Das Feld wird nach außen immer schwächer."],
+      eDia({xmin:-0.6, xmax:6.4, ymin:-66, ymax:8, gx:1, gy:15, vorn:1, xname:"r in R", yname:"E in MJ", fn:[function(x){ return x < 0.999 ? -1000 : -60/x; }], pkt:[[1, -60]]})],
+    ["II–III", "Vergleiche", "Erkenntnisgewinnung", 4, "Grenze von m·g·h", "Eine Sonde (1000 kg) wird vom Boden bis in die Höhe $h = R$ gehoben.<br>$G·M = 3,98·10^{14} [N·m²/kg]$, $R = 6,37·10^{6} [m]$, $g = 9,81 [N/kg]$<br><br>**Berechnen** Sie die Hubarbeit und **vergleichen** Sie mit $m·g·h$.",
+      ["$W = G·M·m·(~{1|R} - ~{1|2R}) = ~{G·M·m|2R}$", "$W = ~{3,98·10^{14}·1000|2·6,37·10^{6}} [J] ≈ 3,12·10^{10} [J]$", "$m·g·h ≈ 6,25·10^{10} [J]$ ist **doppelt** so groß.", "Die einfache Formel setzt $g$ als konstant voraus. Tatsächlich sinkt $g$ auf dem Weg auf ein Viertel."]],
+    ["III", "Untersuche", "Erkenntnisgewinnung", 5, "Potenzial und Energieerhaltung", "Vom Mond wird ein Stein mit 2,0 km/s senkrecht nach oben geschossen. An der Oberfläche ist das Potenzial $V = ~{E_{pot}|m} = -2,8 [MJ/kg]$ (Nullpunkt im Unendlichen).<br><br>**Untersuchen** Sie, ob er zurückfällt und ob seine Masse dafür wichtig ist.",
+      ["Kinetische Energie pro Kilogramm: $~{1|2}·v^{2} = ~{1|2}·(2000 [m/s])^{2} = 2,0 [MJ/kg]$", "Summe: $2,0 - 2,8 = -0,8$ in $[MJ/kg]$. Zum Entkommen bräuchte er mindestens 0.", "Er **fällt zurück**.", "Die Masse ist **unwichtig:** Beide Energien sind proportional zu $m$, das Vorzeichen der Summe bleibt."]]
+  ])
+]});
+/* ENDE PAKET phe_gravitation */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -20072,6 +20204,59 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"Q1", titel:"Integralrechnung",
   ])
 });
 /* ENDE PAKET maq1_integral */
+
+/* PAKET QUIZ phe_gravitation */
+Q_SAETZE.push({ fach:"Physik", stufe:"E", titel:"Gravitation",
+  unter:"E-Phase eN, Training: Gravitationsgesetz, Feldlinien, Feldstärke, Kepler’sche Gesetze, Kreisbahnen, Energie und Potenzial. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Kraft zwischen Massen", "Feld und Feldlinien", "Feldstärke", "Kepler’sche Gesetze", "Kreisbahnen", "Energie und Potenzial"],
+  fragen:jQ([
+    [0, "Der Abstand zweier Körper wird halbiert. Wie ändert sich die Gravitationskraft?", ["Sie wird viermal so groß.", "Sie wird doppelt so groß.", "Sie wird halb so groß.", "Sie sinkt auf ein Viertel."], "$F$ ist proportional zu $~{1|r^{2}}$. Halber Abstand ergibt den Faktor 4."],
+    [0, "Beide Massen und der Abstand werden verdoppelt. Wie ändert sich die Gravitationskraft?", ["Sie bleibt gleich.", "Sie wird doppelt so groß.", "Sie wird viermal so groß.", "Sie wird halb so groß."], "Massen: Faktor $2·2 = 4$, Abstand: Faktor $~{1|4}$. Zusammen 1."],
+    [0, "Die Erde zieht einen Ball mit 5 N an. Mit welcher Kraft zieht der Ball die Erde an?", ["mit 5 N", "mit 0 N", "mit etwas mehr als 0 N", "mit etwas mehr als 5 N"], "Wechselwirkungsprinzip: Beide Kräfte sind gleich groß und entgegengesetzt gerichtet."],
+    [0, "Welcher Graph passt zur Gravitationskraft $F$ zwischen zwei Körpern im Abstand $r$?", ["Graph A", "Graph B", "Graph C", "Graph D"], "$F$ ist proportional zu $~{1|r^{2}}$: erst steil fallend, dann immer flacher, aber nie 0.", pheGravVier([
+      pheGravMini(function(x){ return 100 - 0.66*x; }), pheGravMini(function(x){ return 0.0042*x*x; }), pheGravMini(function(x){ return x ? 90000/(x*x) : 999; }), pheGravMini(function(){ return 65; })]), {fest:1, r:2}],
+    [0, "Eine Sonde fliegt in der Höhe $3R$ über dem Boden ($R$: Planetenradius). Welcher Anteil der Gravitationskraft am Boden wirkt auf sie?", ["$~{1|16}$", "$~{1|9}$", "$~{1|4}$", "$~{1|3}$"], "Der Abstand zum Mittelpunkt ist $4R$, also $~{1|4^{2}} = ~{1|16}$."],
+    [0, "Zwei Personen (je 70 kg) stehen 1 m voneinander entfernt. Wie groß ist etwa ihre Gravitationskraft? ($G ≈ 7·10^{-11} [N·m²/kg²]$)", ["$3·10^{-7} [N]$", "$3·10^{-3} [N]$", "$3·10^{-11} [N]$", "$3·10^{2} [N]$"], "$70·70 ≈ 5·10^{3}$, also etwa $7·10^{-11}·5·10^{3} [N] ≈ 3·10^{-7} [N]$"],
+    [1, "In welchem der Punkte ist die Feldstärke am größten?", ["in A", "in B", "in C", "überall gleich groß"], "Wo die Feldlinien am dichtesten liegen, ist das Feld am stärksten. Es zählt nur der Abstand zum Mittelpunkt, nicht, ob der Punkt auf einer Linie liegt.",
+      pheGravSvg(480, 340, pheGravRadial(240, 170, 34, 160, 12) + [[127, 105, "A", 0, -12], [282, 130, "B", 14, -8], [335, 195, "C", 16, 20]].map(function(p){
+        return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" style="fill:var(--fg-1)"/>' + pheGravTxt(p[0] + p[3], p[1] + p[4], p[2]); }).join("")), {fest:1, r:1}],
+    [1, "Welches Bild zeigt das Gravitationsfeld eines Planeten aus großer Entfernung?", ["Bild A", "Bild B", "Bild C", "Bild D"], "Die Kraft auf einen Probekörper zeigt überall zum Mittelpunkt des Planeten.", pheGravVier([
+      pheGravRadial(125, 85, 18, 74, 8, 1),
+      pheGravKugel(125, 85, 18) + [35, 70, 180, 215].map(function(x){ return pheGravPf(x, 12, x, 158); }).join("") + pheGravPf(125, 12, 125, 63) + pheGravPf(125, 107, 125, 158),
+      pheGravKugel(125, 85, 18) + [38, 56, 74].map(function(r){ return '<circle cx="125" cy="85" r="' + r + '" style="fill:none; stroke:var(--mathe); stroke-width:2.5"/>' + pheGravPf(125 + r, 86, 125 + r, 82); }).join(""),
+      pheGravRadial(125, 85, 18, 74, 8)]), {fest:1, r:3}],
+    [1, "Was gilt in einem homogenen Gravitationsfeld für die Feldstärke?", ["Betrag und Richtung sind überall gleich.", "Nur der Betrag ist überall gleich.", "Nur die Richtung ist überall gleich.", "Der Betrag wächst mit der Höhe."], "Im Feldlinienbild sind die Linien parallel und haben gleichen Abstand."],
+    [1, "Warum schneiden sich Feldlinien nicht?", ["Die Feldstärke hat in jedem Punkt eine Richtung.", "Die Feldlinien stoßen sich gegenseitig ab.", "Im Schnittpunkt wäre die Feldstärke null.", "Feldlinien verlaufen immer parallel."], "An einem Schnittpunkt müsste die Kraft in zwei Richtungen zugleich zeigen."],
+    [1, "Ein Probekörper befindet sich genau zwischen zwei gezeichneten Feldlinien. Was gilt?", ["Auch dort wirkt eine Kraft auf ihn.", "Dort wirkt keine Kraft auf ihn.", "Er wird zur nächsten Feldlinie gezogen.", "Die Kraft auf ihn zeigt nach außen."], "Feldlinien sind ein Modell. Das Feld füllt den ganzen Raum, gezeichnet wird nur eine Auswahl."],
+    [2, "Auf dem Mars wirkt auf einen Rover-Greifer mit 4,0 kg die Gewichtskraft 14,8 N. Wie groß ist $g$ dort?", ["$3,7 [N/kg]$", "$59,2 [N/kg]$", "$10,8 [N/kg]$", "$9,8 [N/kg]$"], "$g = ~{F_{G}|m} = ~{14,8|4,0} [N/kg] = 3,7 [N/kg]$"],
+    [2, "Im Abstand $r$ vom Planetenmittelpunkt ist $g = 4 [N/kg]$. Wie groß ist $g$ im Abstand $2r$?", ["$1 [N/kg]$", "$2 [N/kg]$", "$8 [N/kg]$", "$0,5 [N/kg]$"], "Doppelter Abstand ergibt ein Viertel der Feldstärke."],
+    [2, "Ein Planet hat die doppelte Erdmasse und den doppelten Erdradius. Wie groß ist $g$ an seiner Oberfläche?", ["halb so groß wie auf der Erde", "genauso groß wie auf der Erde", "doppelt so groß wie auf der Erde", "viermal so groß wie auf der Erde"], "$g = G·~{M|r^{2}}$ ändert sich um den Faktor $~{2|4} = ~{1|2}$."],
+    [2, "Ein Probekörper wird durch einen mit dreifacher Masse ersetzt. Wie ändert sich die Feldstärke $g$ des Planeten an diesem Ort?", ["Sie bleibt gleich.", "Sie wird dreimal so groß.", "Sie sinkt auf ein Drittel.", "Sie wird neunmal so groß."], "Die Kraft verdreifacht sich, der Quotient $~{F_{G}|m}$ bleibt gleich. $g$ beschreibt den Ort, nicht den Probekörper."],
+    [2, "In welcher Höhe über dem Boden ist $g$ nur noch ein Neuntel so groß wie am Boden ($R$: Planetenradius)?", ["$2R$", "$3R$", "$8R$", "$9R$"], "Der Abstand zum Mittelpunkt muss $3R$ sein. Davon liegt $R$ im Planeten."],
+    [3, "In welchem Punkt der Bahn ist der Planet am langsamsten?", ["in A", "in B", "in C", "überall gleich schnell"], "2. Kepler’sches Gesetz: Weit weg von der Sonne ist der Planet am langsamsten.", pheGravBahn([], [[55.6, "A", 0, -12], [180, "B", -20, 7], [0, "C", 20, 7]]), {fest:1, r:1}],
+    [3, "Ein Zwergplanet hat eine große Halbachse von 9 AE. Wie lange braucht er für einen Umlauf um die Sonne (Erde: 1 AE, 1 Jahr)?", ["27 Jahre", "9 Jahre", "18 Jahre", "81 Jahre"], "In AE und Jahren: $T^{2} = 9^{3} = 729$, also $T = 27$."],
+    [3, "Welcher Quotient ist für alle Planeten der Sonne gleich ($a$: große Halbachse)?", ["$~{T^{2}|a^{3}}$", "$~{T|a}$", "$~{T^{3}|a^{2}}$", "$~{T^{2}|a^{2}}$"], "3. Kepler’sches Gesetz"],
+    [3, "Wo steht die Sonne nach dem 1. Kepler’schen Gesetz?", ["in einem Brennpunkt der Ellipse", "im Mittelpunkt der Ellipse", "am Rand der Ellipse", "mal im einen, mal im anderen Brennpunkt"], "Der zweite Brennpunkt ist leer."],
+    [3, "Welche Bahnform hat die Exzentrizität 0?", ["ein Kreis", "eine flache Ellipse", "eine Parabel", "eine Gerade"], "Beide Brennpunkte fallen im Mittelpunkt zusammen. Je größer die Exzentrizität, desto flacher die Ellipse."],
+    [3, "Was ist ein Lichtjahr?", ["der Weg des Lichts in einem Jahr", "die Zeit des Lichts von der Sonne zur Erde", "der Abstand zwischen Erde und Sonne", "die Zeit für einen Umlauf um die Sonne"], "Ein Lichtjahr ist eine Länge, etwa $9,5·10^{15} [m]$. Der mittlere Abstand Erde–Sonne ist 1 AE."],
+    [4, "Welche Kraft hält einen Satelliten ohne Antrieb auf seiner Kreisbahn?", ["die Gravitationskraft der Erde", "die Schubkraft des Satelliten", "die Reibungskraft der Luft", "die Trägheitskraft nach außen"], "Sie zeigt zum Erdmittelpunkt und ist die Zentripetalkraft."],
+    [4, "Der Bahnradius eines Satelliten wird viermal so groß. Wie ändert sich seine Bahngeschwindigkeit?", ["Sie halbiert sich.", "Sie verdoppelt sich.", "Sie sinkt auf ein Viertel.", "Sie bleibt gleich."], "$v = √{~{G·M|r}}$, also Faktor $~{1|√{4}} = ~{1|2}$"],
+    [4, "Der Satellit kreist mit konstantem Tempo und ohne Antrieb. Welcher Pfeil zeigt die Richtung seiner Beschleunigung?", ["Pfeil A", "Pfeil B", "Pfeil C", "Pfeil D"], "Die einzige Kraft ist die Gravitationskraft zum Mittelpunkt. Pfeil A zeigt die Geschwindigkeit.",
+      pheGravSvg(480, 340, '<circle cx="240" cy="215" r="110" style="fill:none; stroke:var(--fg-2); stroke-width:2; stroke-dasharray:7 5"/>' + pheGravKugel(240, 215, 40) +
+        pheGravPf(240, 105, 330, 105) + pheGravPf(240, 105, 240, 165) + pheGravPf(240, 105, 240, 30) + pheGravPf(240, 105, 298, 155) + '<circle cx="240" cy="105" r="7" style="fill:var(--fg-1)"/>' +
+        pheGravTxt(346, 111, "A") + pheGravTxt(222, 160, "C") + pheGravTxt(222, 38, "B") + pheGravTxt(312, 172, "D")), {fest:1, r:2}],
+    [4, "Angenommen, die Gravitation der Erde fällt plötzlich weg. Wie bewegt sich ein Satellit weiter?", ["geradlinig in seiner momentanen Richtung", "geradlinig direkt von der Erde weg", "weiter auf der bisherigen Kreisbahn", "auf einer Spirale nach außen"], "Ohne Kraft gilt das Trägheitsprinzip: geradlinig, gleichförmig, tangential zur Bahn."],
+    [4, "Welche Umlaufdauer hat ein geostationärer Satellit etwa?", ["24 Stunden", "90 Minuten", "12 Stunden", "28 Tage"], "Er dreht sich mit der Erde mit und steht immer über demselben Ort am Äquator."],
+    [4, "$G$ ist bekannt. Welche Daten eines Mondes reichen, um die Masse seines Planeten zu berechnen?", ["Bahnradius und Umlaufdauer", "Bahnradius und Masse des Mondes", "Umlaufdauer und Masse des Mondes", "Masse und Durchmesser des Mondes"], "Aus $F_{Z} = F_{G}$ folgt $M = ~{4π^{2}·r^{3}|G·T^{2}}$. Die Mondmasse kürzt sich."],
+    [5, "Eine Kiste mit 20 kg wird um 3 m angehoben. Wie viel Arbeit ist nötig ($g = 10 [N/kg]$)?", ["600 J", "60 J", "200 J", "6000 J"], "$W = m·g·Δh = 20·10·3 [J] = 600 [J]$"],
+    [5, "Im Abstand $r$ hat eine Sonde $E_{pot} = -80 [MJ]$ (Nullpunkt im Unendlichen). Wie groß ist $E_{pot}$ im Abstand $4r$?", ["$-20 [MJ]$", "$-5 [MJ]$", "$-320 [MJ]$", "$20 [MJ]$"], "$E_{pot}$ ist proportional zu $~{1|r}$, nicht zu $~{1|r^{2}}$: $-80 [MJ] : 4 = -20 [MJ]$"],
+    [5, "$E_{pot}$ einer Sonde im Feld der Erde ändert sich von $-50 [MJ]$ auf $-35 [MJ]$. Was ist passiert?", ["Sie ist weiter weg, $E_{pot}$ stieg um 15 MJ.", "Sie ist näher dran, $E_{pot}$ sank um 15 MJ.", "Sie ist weiter weg, $E_{pot}$ stieg um 85 MJ.", "Sie ist näher dran, $E_{pot}$ sank um 85 MJ."], "$-35 - (-50) = 15$. Nach außen wächst $E_{pot}$ bis 0."],
+    [5, "Was gibt das Gravitationspotenzial in einem Punkt an?", ["potenzielle Energie pro Masse", "Gravitationskraft pro Masse", "potenzielle Energie pro Höhe", "Gravitationskraft pro Abstand"], "$V = ~{E_{pot}|m}$. Kraft pro Masse ist die Feldstärke."],
+    [5, "Was gibt die Fläche unter dem $F$-$r$-Graphen zwischen $r_{1}$ und $r_{2}$ an?", ["die Arbeit zum Anheben von $r_{1}$ auf $r_{2}$", "die mittlere Kraft zwischen $r_{1}$ und $r_{2}$", "die Feldstärke im Abstand $r_{2}$", "die Geschwindigkeit im Abstand $r_{2}$"], "Kraft mal Weg ist Arbeit. Weil $F$ nicht konstant ist, braucht man die Fläche."],
+    [5, "Ein Komet nähert sich der Sonne ohne Antrieb. Was gilt für seine Energie?", ["$E_{kin}$ steigt, $E_{pot}$ sinkt.", "$E_{kin}$ sinkt, $E_{pot}$ steigt.", "$E_{kin}$ und $E_{pot}$ steigen.", "$E_{kin}$ steigt, $E_{pot}$ bleibt gleich."], "Potenzielle Energie wird in kinetische umgewandelt, die Summe bleibt gleich."]
+  ])
+});
+/* ENDE PAKET phe_gravitation */
 
 /* == ENDE QUIZ-PAKETE == */
 
