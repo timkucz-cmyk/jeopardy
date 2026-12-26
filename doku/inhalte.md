@@ -38,6 +38,13 @@ die Kategorien in Jeopardy und die Bereiche im Quiz. Die Marke darf nichts verra
 | Speedrechnen, Quiz | im Namen eines eigenen, abwählbaren Bereichs |
 | Bingo | am Ende des Auftrags, nicht am Ergebnis |
 
+Zuordnung Physik nach Fachanforderungen und Checklisten: eA sind Hall-Effekt,
+Flussdichte einer Spule berechnen, Wirbelströme, Selbstinduktion, harmonische
+Bedingung, Dämpfung, Resonanz, Schwingkreis, Einzelspalt, Interferometer,
+Wellenfunktion und |ψ|², Koinzidenz, Potenzialtopf, Pauli-Prinzip und
+Periodensystem. Röntgenstrahlung ist ganz eA: ein „Nur eA“ im Untertitel statt
+einzelner Marken. Sätze mit „gN“ im Untertitel bleiben ohne Marke.
+
 In `klPaket` genügt „ (eA)“ am Textende, beim Memory hinter der Art der ersten
 Karte (`"Begriff (eA) # …"`). Zuordnung Mathematik nach den Fachanforderungen:
 Scharen, Ortskurven, Integralfunktion und Sigma-Regeln sind gA. eA sind ln- und
