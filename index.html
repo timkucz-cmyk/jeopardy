@@ -13324,6 +13324,130 @@ KATALOGE.push({ id:"ma5_flaechen",
 ]});
 /* ENDE PAKET ma5_flaechen */
 
+/* PAKET JEOPARDY ma5_koerper */
+/* Zeichenhilfen in Pixeln, y nach unten: Weg (art: 0 Kante, 1 gestrichelt, 2 Masslinie, 3 Flaeche mit Rand, 4 leere Flaeche mit Rand, 5 dunkle Flaeche mit Rand), Text, Rahmen */
+function ma5kW(d, art){
+  return '<path d="' + d + '" style="stroke-linecap:round; stroke-linejoin:round; ' + ['fill:none; stroke:var(--fg-1); stroke-width:2.5', 'fill:none; stroke:var(--fg-2); stroke-width:2; stroke-dasharray:7 6', 'fill:none; stroke:var(--fg-2); stroke-width:1.5',
+    'fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5', 'fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2.5', 'fill:var(--line-2); stroke:var(--fg-1); stroke-width:2.5'][art || 0] + '"/>';
+}
+function ma5kT(x, y, t, anker){ return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anker || "middle") + '" style="fill:var(--fg-1)">' + t + '</text>'; }
+function ma5kSvg(b, h, inhalt){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + b + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:20px">' + inhalt + '</svg></div>';
+}
+/* Netz aus Quadraten: Felder [Spalte, Zeile, Text, 1 = gestrichelter Platz], linke obere Ecke x0 y0, Feldgroesse s */
+function ma5kNetz(felder, x0, y0, s){
+  return felder.slice().sort(function(a, b){ return (b[3] || 0) - (a[3] || 0); }).map(function(f){
+    var x = x0 + f[0]*s, y = y0 + f[1]*s;
+    return ma5kW("M" + x + " " + y + "h" + s + "v" + s + "h" + -s + "Z", f[3] ? 1 : 3) + (f[2] ? ma5kT(x + s/2, y + s/2 + 7, f[2]) : "");
+  }).join("");
+}
+/* Einheitswuerfel [x, y nach hinten, z nach oben] im Schraegbild, vordere untere linke Ecke x0 y0, Kante s */
+function ma5kWuerfel(w, x0, y0, s){
+  var d = +(s*0.354).toFixed(1);
+  return w.slice().sort(function(a, b){ return b[1] - a[1] || a[0] - b[0] || a[2] - b[2]; }).map(function(c){
+    var x = (x0 + c[0]*s + c[1]*d).toFixed(1), o = (y0 - c[2]*s - c[1]*d - s).toFixed(1);
+    return ma5kW("M" + x + " " + o + "h" + s + "v" + s + "h" + -s + "Z", 3) + ma5kW("M" + x + " " + o + "l" + d + " " + -d + "h" + s + "l" + -d + " " + d + "Z", 4) +
+      ma5kW("M" + (+x + s).toFixed(1) + " " + o + "l" + d + " " + -d + "v" + s + "l" + -d + " " + d + "Z", 5);
+  }).join("");
+}
+/* Schachtel 5 cm x 4 cm x 3 cm, nur an drei Kanten Zentimeterwuerfel */
+function ma5kSchachtel(){
+  var s = 36, x = 190, y = 164, d = 4*12.7, w = [[0, 0, 1], [0, 0, 2]], i;
+  for(i = 0; i < 5; i++) w.push([i, 0, 0]);
+  for(i = 1; i < 4; i++) w.push([4, i, 0]);
+  return ma5kSvg(600, 172, ma5kW("M" + (x + d) + " " + (y - d) + "h" + 5*s + "M" + (x + d) + " " + (y - d) + "v" + -3*s + "M" + x + " " + y + "l" + d + " " + -d, 1) + ma5kWuerfel(w, x, y, s) +
+    ma5kW("M" + (x + s) + " " + (y - 3*s) + "H" + (x + 5*s) + "v" + 2*s + "M" + (x + 5*s) + " " + (y - 3*s) + "l" + d + " " + -d + "v" + 2*s + "M" + (x + 5*s + d) + " " + (y - 3*s - d) + "H" + (x + d) + "l" + (12.7 - d) + " " + (d - 12.7), 1));
+}
+/* fehlerhaftes Schraegbild eines Wuerfels: Kanten nach hinten in voller Laenge, nichts gestrichelt */
+function ma5kFalsch(){
+  var a = 104, d = 73.5, x = 210, y = 182;
+  return ma5kSvg(600, 212, ma5kW("M" + x + " " + y + "h" + a + "v" + -a + "h" + -a + "ZM" + (x + d) + " " + (y - d) + "h" + a + "v" + -a + "h" + -a + "ZM" + x + " " + y + "l" + d + " " + -d + "M" + (x + a) + " " + y + "l" + d + " " + -d + "M" + (x + a) + " " + (y - a) + "l" + d + " " + -d + "M" + x + " " + (y - a) + "l" + d + " " + -d) +
+    ma5kT(x + a/2, y + 24, "4 cm") + ma5kT(x - 10, y - a/2 + 7, "4 cm", "end") + ma5kT(x + a + d/2 + 12, y - d/2 + 16, "4 cm", "start"));
+}
+/* Treppe: zwei Stufen, je 3 dm tief und 2 dm hoch, 10 dm breit (nach hinten halb so lang) */
+function ma5kTreppe(){
+  var k = 21, x = 200, y = 160, d = 74.2, a = 3*k, h = 2*k;
+  return ma5kSvg(600, 192, ma5kW("M" + x + " " + y + "h" + 2*a + "v" + -h + "h" + -a + "v" + -h + "h" + -a + "Z", 3) +
+    ma5kW("M" + x + " " + (y - 2*h) + "l" + d + " " + -d + "h" + a + "l" + -d + " " + d + "Z", 4) + ma5kW("M" + (x + a) + " " + (y - h) + "v" + -h + "l" + d + " " + -d + "v" + h + "Z", 5) +
+    ma5kW("M" + (x + a) + " " + (y - h) + "l" + d + " " + -d + "h" + a + "l" + -d + " " + d + "Z", 4) + ma5kW("M" + (x + 2*a) + " " + y + "v" + -h + "l" + d + " " + -d + "v" + h + "Z", 5) +
+    ma5kT(x + a/2, y + 25, "3 dm") + ma5kT(x + 1.5*a, y + 25, "3 dm") + ma5kW("M" + x + " " + (y + 4) + "v6M" + (x + a) + " " + (y + 4) + "v6M" + (x + 2*a) + " " + (y + 4) + "v6", 2) +
+    ma5kT(x - 14, y - h/2 + 7, "2 dm", "end") + ma5kT(x - 14, y - 1.5*h + 7, "2 dm", "end") + ma5kW("M" + (x - 10) + " " + y + "h6M" + (x - 10) + " " + (y - h) + "h6M" + (x - 10) + " " + (y - 2*h) + "h6", 2) +
+    ma5kT(x + 2*a + d/2 + 12, y - d/2 + 16, "10 dm", "start"));
+}
+KATALOGE.push({ id:"ma5_koerper",
+  titel:"Mathematik — Quader und Würfel", fach:"Mathematik", stufe:"5", inhalt:"Quader und Würfel",
+  unter:"Klasse 5, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Fachcurriculum 5",
+  kategorien:[
+  jK("Quader und Würfel", [
+    ["I", "Gib an", "K5", 1, "Ein Schuhkarton", "Ein Schuhkarton mit Deckel ist ein Quader. **Gib an**:<br>a) die Zahl der Ecken<br>b) die Zahl der Kanten<br>c) die Zahl der Flächen<br>d) die Form der Flächen",
+      ["a) **8** Ecken", "b) **12** Kanten: 4 oben, 4 unten und 4 dazwischen", "c) **6** Flächen", "d) **Rechtecke**"]],
+    ["I–II", "Entscheide", "K1, K4", 2, "Körper im Alltag", "Quader, Würfel oder keins von beidem? **Entscheide** dich für den genauesten Namen und begründe kurz:<br>a) Konservendose<br>b) Kiste, 30 cm lang, 30 cm breit und 30 cm hoch<br>c) Tischtennisball<br>d) Ziegelstein, 24 cm lang, 12 cm breit und 7 cm hoch",
+      ["a) **Keins**: Oben und unten sind Kreise.", "b) **Würfel**, also ein besonderer Quader: Alle Kanten sind gleich lang.", "c) **Keins**: Der Ball hat keine Ecken und Kanten.", "d) **Quader**, aber kein Würfel: Die Kanten sind verschieden lang."]],
+    ["II", "Prüfe", "K3, K6", 3, "Modell aus Draht", "Zara baut die Kanten eines Quaders aus Draht nach. Der Quader ist 8 cm lang, 5 cm breit und 3 cm hoch. Sie hat 60 cm Draht.<br><br>**Prüfe**, ob der Draht reicht.",
+      ["Jede Kantenlänge kommt **viermal** vor.", "$4 · 8 + 4 · 5 + 4 · 3 = 32 + 20 + 12 = 64$", "Sie braucht 64 cm. Der Draht reicht **nicht**, es fehlen **4 cm**."]],
+    ["II–III", "Bestimme", "K4, K3", 4, "Geschenkband", "Ein Paket ist 30 cm lang, 20 cm breit und 10 cm hoch. Ein Band läuft einmal der Länge nach und einmal der Breite nach ganz um das Paket. Für die Schleife kommen 40 cm dazu.<br><br>**Bestimme** die Länge des Bandes. Eine Skizze hilft.",
+      ["Der Länge nach läuft das Band oben, unten und an zwei Seiten: $2 · 30 + 2 · 10 = 80$", "Der Breite nach: $2 · 20 + 2 · 10 = 60$", "Mit Schleife: $80 + 60 + 40 = 180$, also **180 cm**"]],
+    ["III", "Beurteile", "K1, K2", 5, "Wie viele Quadrate?", "**Beurteile** beide Aussagen. Begründe oder nenne ein Gegenbeispiel.<br>A: „Hat ein Quader zwei quadratische Flächen, dann ist er ein Würfel.“<br>B: „Es gibt einen Quader, bei dem genau vier Flächen Quadrate sind.“",
+      ["A ist **falsch**. Gegenbeispiel: 2 cm lang, 2 cm breit und 5 cm hoch. Nur oben und unten sind Quadrate.", "Zu B: Gegenüberliegende Flächen sind gleich. Vier Quadrate sind also zwei Paare.", "Zwei Quadrate aus verschiedenen Paaren stoßen an einer Kante zusammen. Dann sind Länge, Breite und Höhe gleich.", "Also sind alle **sechs** Flächen Quadrate. B ist auch **falsch**."]]
+  ]),
+  jK("Netze und Schrägbilder", [
+    ["I", "Gib an", "K5", 1, "Teile eines Netzes", "Ein Quader ist 7 cm lang, 4 cm breit und 2 cm hoch.<br><br>**Gib an**, welche Rechtecke in seinem Netz vorkommen und wie oft.",
+      ["zweimal 7 cm lang und 4 cm breit (oben und unten)", "zweimal 7 cm lang und 2 cm breit (vorn und hinten)", "zweimal 4 cm lang und 2 cm breit (links und rechts)"]],
+    ["I–II", "Bestimme", "K5", 2, "Falten im Kopf", "Das Netz wird zu einem Würfel gefaltet. **Bestimme**, welche Flächen sich dann gegenüberliegen.",
+      ["In der mittleren Reihe liegt eine Fläche dazwischen: **2** und **4**", "Unten schließt 5 an 4 an, danach kommt 6: **3** und **6**", "Übrig bleiben **1** und **5**."],
+      ma5kSvg(600, 158, ma5kNetz([[0, 0, "1"], [0, 1, "2"], [1, 1, "3"], [2, 1, "4"], [2, 2, "5"], [3, 2, "6"]], 200, 4, 50))],
+    ["II", "Entscheide", "K5, K1", 3, "Echte Würfelnetze", "**Entscheide** bei A, B und C, ob man die Figur zu einem Würfel falten kann. Begründe, wenn es nicht geht.",
+      ["**A geht**: Jede Seite des Würfels wird genau einmal bedeckt.", "**B geht nicht**: Vier Quadrate bilden links einen Block. Um seine Mitte liegen vier Quadrate, am Würfel treffen sich an einer Ecke aber nur drei.", "**C geht**: Auch zwei versetzte Dreierreihen ergeben einen Würfel."],
+      ma5kSvg(600, 142, ma5kNetz([[0, 0], [1, 0], [1, 1], [2, 1], [2, 2], [3, 2]], 14, 4, 36) + ma5kNetz([[0, 0], [1, 0], [0, 1], [1, 1], [2, 1], [3, 1]], 214, 22, 36) + ma5kNetz([[0, 0], [1, 0], [2, 0], [2, 1], [3, 1], [4, 1]], 406, 22, 36) + ma5kT(50, 100, "A") + ma5kT(286, 126, "B") + ma5kT(496, 126, "C"))],
+    ["II–III", "Erkläre", "K5, K2", 4, "Ein Würfel, der keiner ist", "Kian zeichnet einen Würfel mit 4 cm langen Kanten als Schrägbild. Neben die Kanten schreibt er, wie lang er sie gezeichnet hat.<br><br>**Erkläre**, welche zwei Fehler er macht, und zeichne das Bild richtig.",
+      ["Fehler 1: Die Kanten nach hinten sind zu lang. Man zeichnet sie **verkürzt**, meist halb so lang, also **2 cm**.", "Fehler 2: Die drei verdeckten Kanten müssen **gestrichelt** sein. Sie treffen sich hinten unten links.", "Richtig: vorn ein Quadrat mit 4 cm langen Seiten, die Kanten nach hinten schräg und 2 cm lang"],
+      ma5kFalsch()],
+    ["III", "Untersuche", "K5, K1", 5, "Das sechste Quadrat", "Fünf Quadrate eines Würfelnetzes sind fertig. Das sechste soll an eine der Stellen A, B, C oder D.<br><br>**Untersuche** jede Stelle. Begründe, warum sie passt oder nicht.",
+      ["Die Viererreihe läuft einmal um den Würfel herum. Das fünfte Quadrat schließt ihn oben. Es fehlt nur die Fläche **unten**.", "**A passt nicht**: Es klappt auch nach oben und liegt auf dem fünften Quadrat.", "**B passt nicht**: Fünf in einer Reihe sind zu viele. B liegt auf dem ersten Quadrat der Reihe.", "**C und D passen**: Beide klappen nach unten und schließen den Würfel."],
+      ma5kSvg(600, 152, ma5kNetz([[0, 0], [0, 1], [1, 1], [2, 1], [3, 1], [2, 0, "A", 1], [4, 1, "B", 1], [1, 2, "C", 1], [3, 2, "D", 1]], 180, 4, 48))]
+  ]),
+  jK("Oberfläche", [
+    ["I", "Berechne", "K6", 1, "Würfel bekleben", "Ein Würfel hat 3 cm lange Kanten.<br><br>**Berechne** seinen Oberflächeninhalt.",
+      ["Eine Fläche: $3 · 3 = 9$, also 9 cm²", "Sechs gleiche Flächen: $6 · 9 = 54$, also **54 cm²**"]],
+    ["I–II", "Berechne", "K6, K4", 2, "Ein Buch einpacken", "Ein dickes Buch ist 20 cm lang, 15 cm breit und 4 cm hoch.<br><br>**Berechne**, wie viel Papier man mindestens braucht, um es ganz einzupacken.",
+      ["Oben und unten: $2 · 20 · 15 = 600$", "Vorn und hinten: $2 · 20 · 4 = 160$", "Links und rechts: $2 · 15 · 4 = 120$", "$600 + 160 + 120 = 880$, also **880 cm²**"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fünf mal fünf mal fünf", "Mia soll den Oberflächeninhalt eines Würfels mit 5 cm langen Kanten berechnen. Sie schreibt: $5 · 5 · 5 = 125$, also 125 cm².<br><br>**Erkläre**, was sie berechnet hat, und **korrigiere**.",
+      ["Mia hat das **Volumen** berechnet. Es ist 125 cm³ groß.", "Der Oberflächeninhalt gibt an, wie groß alle Flächen zusammen sind.", "Eine Fläche: $5 · 5 = 25$. Sechs Flächen: $6 · 25 = 150$", "Der Oberflächeninhalt ist **150 cm²**."]],
+    ["II–III", "Bestimme", "K4, K3", 4, "Kiste ohne Deckel", "Eine Holzkiste ist 8 dm lang, 5 dm breit und 4 dm hoch. Sie hat keinen Deckel. Sie wird nur außen gestrichen, auch am Boden. Eine Dose Farbe reicht für 150 dm².<br><br>**Bestimme**, ob eine Dose reicht.",
+      ["Boden (nur einmal): $8 · 5 = 40$", "Lange Seiten: $2 · 8 · 4 = 64$", "Kurze Seiten: $2 · 5 · 4 = 40$", "$40 + 64 + 40 = 144$, also 144 dm². Eine Dose **reicht**."]],
+    ["III", "Widerlege", "K1, K3", 5, "Acht kleine Würfel", "Aus acht Würfeln mit 1 cm langen Kanten baut man einen Quader. Alina sagt: „Der Oberflächeninhalt ist immer gleich, denn es sind immer acht Würfel.“<br><br>**Widerlege** das. Welcher Quader hat den kleinsten Oberflächeninhalt? **Begründe**, woran das liegt.",
+      ["Alle acht in einer Reihe: $4 · 8 + 2 · 1 = 34$, also 34 cm²", "4 cm lang, 2 cm breit, 1 cm hoch: $2 · 8 + 2 · 4 + 2 · 2 = 28$, also 28 cm²", "Großer Würfel mit 2 cm langen Kanten: $6 · 4 = 24$, also **24 cm²**, am kleinsten", "Alina hat **nicht recht**. Wo sich zwei Würfel berühren, liegen Flächen innen. Beim großen Würfel berühren sich am meisten."]]
+  ]),
+  jK("Volumen", [
+    ["I", "Berechne", "K6", 1, "Quader und Würfel", "**Berechne** das Volumen:<br>a) Quader, 7 cm lang, 3 cm breit und 2 cm hoch<br>b) Würfel mit 4 cm langen Kanten",
+      ["a) Länge mal Breite mal Höhe: $7 · 3 · 2 = 42$, also 42 cm³", "b) $4 · 4 · 4 = 64$, also 64 cm³"]],
+    ["I–II", "Bestimme", "K5, K2", 2, "Schachtel füllen", "In einer Schachtel liegen erst einige Würfel mit 1 cm langen Kanten.<br><br>**Bestimme**, wie viele Würfel insgesamt hineinpassen. Erkläre deinen Weg mit Schichten.",
+      ["Unten passen 4 Reihen mit je 5 Würfeln: $4 · 5 = 20$", "Links vorn sieht man die Höhe: **3 Schichten**", "$3 · 20 = 60$. Es passen **60 Würfel** hinein, das Volumen ist 60 cm³."],
+      ma5kSchachtel()],
+    ["II", "Bestimme", "K3, K4", 3, "Passt der Ball?", "Eine Schachtel ist 8 cm lang und 7 cm breit. Ihr Volumen ist 336 cm³. Yusuf will einen Ball hineinlegen, der 7 cm dick ist, und den Deckel schließen.<br><br>**Bestimme** die Höhe der Schachtel. Passt der Ball?",
+      ["Eine Schicht, 1 cm hoch: $8 · 7 = 56$, also 56 cm³", "$336 : 56 = 6$. Die Schachtel ist **6 cm** hoch.", "Der Ball ist 7 cm dick. Er passt **nicht** hinein."]],
+    ["II–III", "Berechne", "K3, K5", 4, "Eine Treppe aus Beton", "**Berechne** das Volumen der Treppe auf zwei verschiedenen Wegen. Beide Stufen sind gleich hoch und gleich tief.",
+      ["Weg 1, zerlegen: Links steht ein Quader mit 3 dm, 10 dm und 4 dm: $3 · 10 · 4 = 120$", "Rechts steht einer mit 3 dm, 10 dm und 2 dm: $3 · 10 · 2 = 60$. Zusammen $120 + 60 = 180$", "Weg 2, ergänzen: Der große Quader hat $6 · 10 · 4 = 240$. Oben rechts fehlen $3 · 10 · 2 = 60$.", "$240 - 60 = 180$. Beide Wege ergeben **180 dm³**."],
+      ma5kTreppe()],
+    ["III", "Widerlege", "K1, K3", 5, "Doppelte Kanten", "Ben sagt: „Bei einem Umzugskarton mit doppelter Länge, Breite und Höhe passt doppelt so viel hinein.“<br><br>**Widerlege** das mit einem Beispiel. **Erkläre** mit einer Skizze, was wirklich passiert. Wann hätte Ben recht?",
+      ["Beispiel: 3 dm, 2 dm und 1 dm ergeben 6 dm³. Verdoppelt sind es 6 dm, 4 dm und 2 dm, also 48 dm³.", "Das Volumen wird **achtmal** so groß.", "Skizze: Zwei kleine Kartons passen nebeneinander, zwei hintereinander und zwei übereinander: $2 · 2 · 2 = 8$", "Ben hätte recht, wenn nur **eine** der drei Längen verdoppelt wird."]]
+  ]),
+  jK("Einheiten und Liter", [
+    ["I", "Gib an", "K4", 1, "Passende Einheiten", "**Gib** die passende Einheit **an** (m³, l, ml oder cm³). Jede Einheit kommt genau einmal vor:<br>a) In ein Trinkglas passen etwa 200 …<br>b) In einen Putzeimer passen etwa 10 …<br>c) In ein großes Schwimmbecken passen etwa 600 …<br>d) Ein Spielwürfel hat ein Volumen von etwa 4 …",
+      ["a) 200 **ml**, das sind genauso viele cm³", "b) 10 **l**", "c) 600 **m³**", "d) 4 **cm³**, das sind genauso viele ml"]],
+    ["I–II", "Wandle um", "K6", 2, "Volumen umwandeln", "**Wandle um**:<br>a) 3 l in ml<br>b) 7 dm³ in l<br>c) 5000 ml in l<br>d) 2 l 50 ml in ml",
+      ["a) $1 [l] = 1000 [ml]$, also **3000 ml**", "b) $1 [dm³] = 1 [l]$, also **7 l**", "c) $5000 : 1000 = 5$, also **5 l**", "d) $2000 + 50 = 2050$, also **2050 ml**"]],
+    ["II", "Korrigiere", "K1, K5", 3, "Zehn oder nicht zehn?", "Tarek sagt: „1 m = 10 dm, also ist 1 m³ = 10 dm³. In eine Kiste mit 1 m³ passen 10 l.“<br><br>**Erkläre** seinen Fehler mit einer Skizze und **korrigiere** beide Angaben.",
+      ["1 m³ ist ein Würfel mit 10 dm langen Kanten. Tarek zählt nur **eine Reihe**.", "In eine Schicht passen 10 Reihen mit je 10 Würfeln: $10 · 10 = 100$", "Es sind 10 Schichten: $10 · 100 = 1000$", "Richtig: **1 m³ = 1000 dm³**, und in die Kiste passen **1000 l**."]],
+    ["II–III", "Bestimme", "K4, K6", 4, "Aquarium füllen", "Ein Aquarium ist innen 60 cm lang, 30 cm breit und 40 cm hoch. Das Wasser soll 5 cm unter dem Rand stehen. Ayla füllt es mit einem 10-l-Eimer.<br><br>**Bestimme**, wie viel Liter Wasser sie braucht und wie oft sie den Eimer holen muss.",
+      ["Das Wasser steht $40 - 5 = 35$, also 35 cm hoch.", "$60 · 30 · 35 = 1800 · 35 = 63 000$, also 63 000 cm³", "1000 cm³ sind 1 l, also braucht sie **63 l**.", "Sechs Eimer sind nur 60 l. Sie muss den Eimer **siebenmal** holen."]],
+    ["III", "Beurteile", "K1, K4", 5, "Starkregen", "Im Wetterbericht heißt es: „Es fallen 20 l Regen auf jeden Quadratmeter.“ Jana meint: „Dann steht das Wasser auf dem Schulhof 20 cm hoch.“<br><br>**Beurteile** Janas Aussage mit einer Rechnung. Das Wasser läuft nicht ab und versickert nicht.",
+      ["20 l sind 20 000 cm³.", "1 m² ist ein Quadrat mit 100 cm langen Seiten: $100 · 100 = 10 000$, also 10 000 cm²", "Wasser, das 1 cm hoch steht, hat dort 10 000 cm³. $20 000 : 10 000 = 2$", "Das Wasser steht nur **2 cm** hoch. Jana hat **nicht recht**."]]
+  ])
+]});
+/* ENDE PAKET ma5_koerper */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -26739,6 +26863,53 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"5", titel:"Größen, Umfang, Flächeni
   ])
 });
 /* ENDE PAKET ma5_flaechen */
+
+/* PAKET QUIZ ma5_koerper */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"5", titel:"Quader und Würfel",
+  unter:"Klasse 5, Training: Eigenschaften, Netze, Schrägbilder, Oberflächeninhalt, Volumen, Volumeneinheiten und Liter. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Eigenschaften", "Netze", "Schrägbilder", "Oberflächeninhalt", "Volumen", "Volumeneinheiten und Liter"],
+  fragen:jQ([
+    [0, "Welche Zahlen passen zu einem Quader?", ["8 Ecken, 12 Kanten, 6 Flächen", "12 Ecken, 8 Kanten, 6 Flächen", "6 Ecken, 12 Kanten, 8 Flächen", "8 Ecken, 6 Kanten, 12 Flächen"], "Oben und unten liegen je 4 Ecken und 4 Kanten, dazwischen noch 4 Kanten."],
+    [0, "Wie viele Kanten treffen sich an einer Ecke eines Quaders?", ["3", "2", "4", "6"], "Von jeder Ecke geht eine Kante in die Länge, eine in die Breite und eine in die Höhe."],
+    [0, "Alle Kanten eines Würfels sind zusammen 48 cm lang. Wie lang ist eine Kante?", ["4 cm", "8 cm", "6 cm", "12 cm"], "Ein Würfel hat 12 gleich lange Kanten: $48 : 12 = 4$"],
+    [0, "Welche Aussage stimmt?", ["Jeder Würfel ist ein Quader.", "Jeder Quader ist ein Würfel.", "Kein Würfel ist ein Quader.", "Kein Quader hat Quadrate als Flächen."], "Ein Würfel ist ein besonderer Quader: Alle Kanten sind gleich lang."],
+    [0, "Du baust die Kanten eines Quaders aus Draht nach: 6 cm lang, 3 cm breit, 1 cm hoch. Wie viel Draht brauchst du?", ["40 cm", "10 cm", "20 cm", "18 cm"], "Jede Länge kommt viermal vor: $4 · (6 + 3 + 1) = 40$"],
+    [1, "Eine Schachtel hat die Form eines Würfels, aber keinen Deckel. Aus wie vielen Quadraten besteht ihr Netz?", ["5", "6", "4", "3"], "Vier Seiten und der Boden. Mit Deckel wären es sechs."],
+    [1, "Welche Figur ist ein Würfelnetz?", ["A", "B", "C", "D"], "Bei A und D liegen Flächen übereinander. B enthält einen Block aus vier Quadraten, der lässt sich nicht falten.",
+      ma5kSvg(600, 132, ma5kNetz([[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [2, 0]], 6, 4, 29) + ma5kNetz([[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]], 184, 4, 29) + ma5kNetz([[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [2, 2]], 306, 4, 29) + ma5kNetz([[0, 0], [2, 0], [0, 1], [1, 1], [2, 1], [3, 1]], 462, 4, 29) +
+        ma5kT(78, 122, "A") + ma5kT(227, 122, "B") + ma5kT(364, 122, "C") + ma5kT(520, 122, "D")), {fest:1, r:2}],
+    [1, "Das Netz wird zu einem Würfel gefaltet. Welche Fläche liegt gegenüber von Fläche 1?", ["Fläche 4", "Fläche 2", "Fläche 3", "Fläche 6"], "Gegenüberliegende Flächen berühren sich nicht. 2, 3, 5 und 6 stoßen an Fläche 1.",
+      ma5kSvg(600, 134, ma5kNetz([[0, 0, "1"], [0, 1, "2"], [1, 1, "3"], [2, 1, "5"], [3, 1, "6"], [1, 2, "4"]], 216, 4, 42))],
+    [1, "Ein Quader ist 6 cm lang, 4 cm breit und 2 cm hoch. Welches Rechteck kommt in seinem Netz vor?", ["4 cm lang, 2 cm breit", "4 cm lang, 4 cm breit", "6 cm lang, 6 cm breit", "2 cm lang, 2 cm breit"], "Eine Fläche hat immer zwei verschiedene der drei Längen. So sehen die linke und die rechte Seite aus."],
+    [1, "Wie viele Quadrate können in einem Würfelnetz höchstens in einer geraden Reihe liegen?", ["4", "3", "5", "6"], "Vier Quadrate laufen einmal um den Würfel herum. Ein fünftes läge auf dem ersten."],
+    [2, "Woran erkennt man im Schrägbild die verdeckten Kanten?", ["Sie sind gestrichelt.", "Sie sind dicker.", "Sie sind alle schräg.", "Sie sind alle verkürzt."], "Eine verdeckte Kante läuft waagerecht, eine senkrecht und eine schräg."],
+    [2, "Eine Kante nach hinten ist in echt 6 cm lang. Im Schrägbild wird sie halb so lang gezeichnet. Wie lang ist sie dort?", ["3 cm", "6 cm", "12 cm", "4 cm"], "$6 : 2 = 3$. Die Kanten vorn bleiben so lang wie in echt."],
+    [2, "Wie viele Kanten eines Quaders sind im üblichen Schrägbild verdeckt?", ["3", "4", "2", "6"], "Es sind die drei Kanten, die sich in der verdeckten Ecke treffen."],
+    [2, "Welche Fläche behält im Schrägbild ihre echte Form?", ["die vordere Fläche", "die obere Fläche", "die rechte Fläche", "die untere Fläche"], "Vorn sieht man ein echtes Rechteck. Oben, unten, links und rechts wird es schräg verzerrt."],
+    [2, "Im Schrägbild sieht man vorn ein Quadrat mit 4 cm langen Seiten. Die Kanten nach hinten sind 2 cm lang, halb so lang wie in echt. Welcher Körper ist das?", ["Würfel, Kanten 4 cm", "Würfel, Kanten 2 cm", "Quader, 2 cm tief", "Quader, 8 cm tief"], "In echt sind die Kanten nach hinten $2 · 2 = 4$, also 4 cm lang."],
+    [3, "Ein Würfel hat 2 cm lange Kanten. Wie groß ist sein Oberflächeninhalt?", ["24 cm²", "8 cm²", "16 cm²", "4 cm²"], "Sechs Flächen mit je 4 cm². 8 ist die Zahl für das Volumen."],
+    [3, "Ein Quader ist 5 cm lang, 3 cm breit und 2 cm hoch. Welche Rechnung liefert den Oberflächeninhalt?", ["$2 · (5 · 3 + 5 · 2 + 3 · 2)$", "$5 · 3 + 5 · 2 + 3 · 2$", "$4 · (5 + 3 + 2)$", "$2 · (5 · 3 · 2)$"], "Es gibt drei verschiedene Flächen, und jede kommt zweimal vor."],
+    [3, "Eine Fläche eines Würfels ist 8 cm² groß. Wie groß ist sein Oberflächeninhalt?", ["48 cm²", "32 cm²", "64 cm²", "24 cm²"], "Ein Würfel hat sechs gleiche Flächen: $6 · 8 = 48$"],
+    [3, "Wobei geht es um den Oberflächeninhalt?", ["Papier für ein Geschenk", "Sand für einen Sandkasten", "Wasser für ein Aquarium", "Zaun für einen Garten"], "Das Papier bedeckt alle Flächen. Bei Sand und Wasser geht es um das Volumen, beim Zaun um den Umfang."],
+    [3, "Zwei Würfel mit 1 cm langen Kanten werden aneinandergeklebt. Wie groß ist der Oberflächeninhalt des neuen Quaders?", ["10 cm²", "12 cm²", "11 cm²", "8 cm²"], "Zusammen haben sie 12 Flächen. Zwei davon verschwinden an der Klebestelle."],
+    [3, "Der Oberflächeninhalt eines Würfels ist 150 cm². Wie lang ist eine Kante?", ["5 cm", "25 cm", "15 cm", "50 cm"], "Eine Fläche: $150 : 6 = 25$, also 25 cm². Und $5 · 5 = 25$"],
+    [4, "Ein Quader ist 5 cm lang, 4 cm breit und 3 cm hoch. Wie groß ist sein Volumen?", ["60 cm³", "12 cm³", "94 cm³", "48 cm³"], "$5 · 4 · 3 = 60$. 94 ist die Zahl für den Oberflächeninhalt."],
+    [4, "Wie viele Würfel mit 1 cm langen Kanten passen in einen Würfel mit 3 cm langen Kanten?", ["27", "9", "18", "54"], "In einer Schicht liegen 9 Würfel, und es gibt 3 Schichten."],
+    [4, "Aus wie vielen kleinen Würfeln besteht der Körper? Er hat keine Lücken.", ["9", "6", "12", "8"], "Vorn stehen 3 Würfel, hinten 2 Schichten mit je 3. Drei Würfel hinten unten sind verdeckt.",
+      ma5kSvg(600, 134, ma5kWuerfel([[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 1, 0], [1, 1, 0], [2, 1, 0], [0, 1, 1], [1, 1, 1], [2, 1, 1]], 225, 130, 45))],
+    [4, "Alle Kanten eines Würfels werden doppelt so lang. Was passiert mit dem Volumen?", ["Es wird 8-mal so groß.", "Es wird 2-mal so groß.", "Es wird 4-mal so groß.", "Es wird 6-mal so groß."], "Der kleine Würfel passt $2 · 2 · 2$-mal in den großen."],
+    [4, "Ein Quader hat das Volumen 48 cm³. Er ist 6 cm lang und 2 cm hoch. Wie breit ist er?", ["4 cm", "40 cm", "6 cm", "36 cm"], "$6 · 2 = 12$ und $48 : 12 = 4$"],
+    [4, "Welcher Quader hat das gleiche Volumen wie ein Würfel mit 4 cm langen Kanten?", ["8 cm, 4 cm, 2 cm", "6 cm, 4 cm, 2 cm", "8 cm, 4 cm, 4 cm", "5 cm, 4 cm, 3 cm"], "$4 · 4 · 4 = 64$ und $8 · 4 · 2 = 64$"],
+    [5, "Wie viele Kubikzentimeter sind 1 dm³?", ["1000", "100", "10", "10 000"], "10 Schichten mit je 10 Reihen zu 10 Würfeln: $10 · 10 · 10 = 1000$"],
+    [5, "Wie viel Wasser passt ungefähr in eine Badewanne?", ["150 l", "15 l", "150 ml", "15 m³"], "15 l sind nur etwa anderthalb Eimer. 15 m³ passen in ein kleines Schwimmbecken."],
+    [5, "Welches Volumen ist genauso groß wie 1 l?", ["1 dm³", "1 cm³", "1 m³", "100 cm³"], "Ein Würfel mit 10 cm langen Kanten fasst genau 1 l."],
+    [5, "Wie viele Liter passen in einen Tank mit 4 m³?", ["4000 l", "400 l", "40 l", "40 000 l"], "In 1 m³ passen 1000 l."],
+    [5, "In einem Kanister sind 5 l Saft. Wie viele Becher mit 250 ml kann man füllen?", ["20", "2", "50", "200"], "1 l füllt 4 Becher, denn $4 · 250 = 1000$. Und $5 · 4 = 20$"],
+    [5, "Welches Volumen ist am größten?", ["2 dm³", "300 cm³", "1500 ml", "20 000 mm³"], "In cm³: 2000, 300, 1500 und 20. Die größte Zahl gehört nicht zum größten Volumen."],
+    [5, "Ein Aquarium ist innen 5 dm lang, 2 dm breit und 3 dm hoch. Wie viel Wasser passt hinein?", ["30 l", "10 l", "300 l", "62 l"], "$5 · 2 · 3 = 30$, und 1 dm³ ist 1 l."]
+  ])
+});
+/* ENDE PAKET ma5_koerper */
 
 /* == ENDE QUIZ-PAKETE == */
 
