@@ -7391,6 +7391,78 @@ KATALOGE.push({ id:"ma8_linear",
 ]});
 /* ENDE PAKET ma8_linear */
 
+/* PAKET JEOPARDY ma8_lgs */
+KATALOGE.push({ id:"ma8_lgs",
+  titel:"Mathematik — Lineare Gleichungssysteme", fach:"Mathematik", stufe:"8", inhalt:"Lineare Gleichungssysteme",
+  unter:"Klasse 8, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Checkliste 8",
+  kategorien:[
+  jK("Zahlenpaare als Lösung", [
+    ["I", "Prüfe", "K6", 1, "Punktprobe", "**Prüfe**, ob das Zahlenpaar $(3|-2)$ eine Lösung der Gleichung $4x + 5y = 2$ ist.",
+      ["Einsetzen: $4·3 + 5·(-2) = 12 - 10 = 2$", "Die Gleichung stimmt, also **ja**."]],
+    ["I–II", "Stelle um", "K6", 2, "Gleichung nach y umstellen", "**Stelle** $6x - 2y = 10$ nach $y$ **um** und gib zwei Lösungen an.",
+      ["$-2y = -6x + 10$", "Durch $-2$ teilen: $y = 3x - 5$", "Zum Beispiel $x = 0$: $(0|-5)$ und $x = 1$: $(1|-2)$"]],
+    ["II", "Bestimme", "K3, K6", 3, "Lösungen mit natürlichen Zahlen", "**Bestimme** alle Lösungen von $2x + 3y = 18$, bei denen $x$ und $y$ natürliche Zahlen sind. Die 0 zählt mit.",
+      ["$2x$ und 18 sind gerade, also muss auch $3y$ gerade sein: $y$ ist 0, 2, 4 oder 6.", "$(9|0)$, $(6|2)$, $(3|4)$ und $(0|6)$"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Lösung eines Gleichungssystems", "(I) $x + y = 3$<br>(II) $3x - y = 9$<br><br>Timur sagt: „$(2|1)$ ist die Lösung, denn $2 + 1 = 3$.“ **Erkläre** den Fehler und **korrigiere**.",
+      ["Timur hat nur (I) geprüft. In (II) ergibt sich $3·2 - 1 = 5$ und nicht 9.", "Die Lösung muss **beide** Gleichungen erfüllen.", "Addieren: $4x = 12$, also $x = 3$ und $y = 0$", "Richtige Lösung: $(3|0)$"]],
+    ["III", "Entwickle", "K3, K1", 4, "System zu einer Lösung", "**Entwickle** ein Gleichungssystem mit der einzigen Lösung $(2|-1)$. In beiden Gleichungen sollen $x$ und $y$ vorkommen.<br><br>**Begründe**, warum es unendlich viele solche Systeme gibt.",
+      ["Linke Seiten frei wählen, $x = 2$ und $y = -1$ einsetzen, rechte Seite ausrechnen.", "Zum Beispiel $x + y = 1$ und $3x + 2y = 4$", "Grafisch: Durch den Punkt $(2|-1)$ gehen unendlich viele Geraden. Je zwei verschiedene davon bilden ein passendes System."]]
+  ]),
+  jK("Grafisch lösen", [
+    ["I", "Lies ab", "K5", 1, "Lösung ablesen", "Jede Gerade gehört zu einer Gleichung eines Gleichungssystems.<br><br>**Lies** die Lösung des Systems **ab**.",
+      ["Die Lösung ist der Schnittpunkt der Geraden: $(4|1)$", "Also $x = 4$ und $y = 1$"],
+      eDia({xmin:-3, xmax:6, ymin:-2, ymax:3.4, gx:1, gy:1, vorn:1, fn:[function(x){ return 0.5*x - 1; }, function(x){ return 5 - x; }]})],
+    ["I–II", "Beschreibe", "K2, K5", 3, "Grafisches Verfahren", "(I) $2x + y = 5$<br>(II) $x - y = 1$<br><br>**Beschreibe** Schritt für Schritt, wie du das System zeichnerisch löst. Gib die Lösung an.",
+      ["Nach $y$ umstellen: $y = -2x + 5$ und $y = x - 1$", "Beide Geraden in ein Koordinatensystem zeichnen.", "Schnittpunkt ablesen: $(2|1)$", "Probe: $2·2 + 1 = 5$ ✓ und $2 - 1 = 1$ ✓"]],
+    ["II", "Stelle auf", "K5, K6", 3, "Vom Bild zum System", "**Stelle** das Gleichungssystem **auf**, das zu den beiden Geraden gehört. Gib auch die Lösung an.",
+      ["Steigende Gerade: $b = 2$, 2 nach rechts und 1 nach oben, also $y = 0,5x + 2$", "Fallende Gerade: $b = -1$, 1 nach rechts und 1 nach unten, also $y = -x - 1$", "Lösung: $(-2|1)$"],
+      eDia({xmin:-5, xmax:4, ymin:-2.4, ymax:3.4, gx:1, gy:1, vorn:1, fn:[function(x){ return 0.5*x + 2; }, function(x){ return -x - 1; }]})],
+    ["II–III", "Beurteile", "K1, K5", 4, "Genauigkeit beim Ablesen", "Das Bild zeigt $y = 2x - 1$ und $y = -x + 3$. Nele liest $(1,3|1,7)$ ab.<br><br>**Beurteile** durch eine Rechnung, ob das die genaue Lösung ist.",
+      ["Probe in $y = 2x - 1$: $2·1,3 - 1 = 1,6$ und nicht 1,7", "Neles Paar ist nur eine **Näherung**.", "Genau: $2x - 1 = -x + 3$, also $3x = 4$ und $x = ~{4|3}$", "$y = -~{4|3} + 3 = ~{5|3}$. Solche Brüche kann man nicht genau ablesen."],
+      eDia({xmin:-3, xmax:6, ymin:-2, ymax:3.4, gx:1, gy:1, vorn:1, fn:[function(x){ return 2*x - 1; }, function(x){ return 3 - x; }]})],
+    ["III", "Untersuche", "K3, K1", 5, "Drei Geraden", "Die Geraden $y = x + 1$, $y = -x + 5$ und $y = m·x - 1$ schließen meistens ein Dreieck ein.<br><br>**Untersuche**, für welche Werte von $m$ **kein** Dreieck entsteht.",
+      ["Parallel zur ersten Geraden: $m = 1$", "Parallel zur zweiten Geraden: $m = -1$", "Alle drei durch einen Punkt: Die ersten beiden schneiden sich in $(2|3)$.", "Einsetzen: $3 = 2m - 1$, also $m = 2$", "Kein Dreieck für $m = 1$, $m = -1$ und $m = 2$"]]
+  ]),
+  jK("Rechnerisch lösen", [
+    ["I", "Löse", "K6", 1, "Einsetzungsverfahren", "**Löse** das Gleichungssystem.<br>(I) $y = 3x$<br>(II) $x + y = 12$",
+      ["(I) in (II): $x + 3x = 12$, also $x = 3$", "$y = 3·3 = 9$, Lösung $(3|9)$"]],
+    ["I–II", "Löse", "K6", 2, "Gleichsetzungsverfahren", "**Löse** das Gleichungssystem.<br>(I) $y = 4x - 7$<br>(II) $y = -x + 8$",
+      ["Gleichsetzen: $4x - 7 = -x + 8$", "$5x = 15$, also $x = 3$", "$y = -3 + 8 = 5$, Lösung $(3|5)$"]],
+    ["II", "Löse", "K6", 3, "Additionsverfahren", "**Löse** das Gleichungssystem mit dem Additionsverfahren.<br>(I) $3x + 2y = 4$<br>(II) $5x - 4y = 14$",
+      ["(I) mit 2 multiplizieren: $6x + 4y = 8$", "Zu (II) addieren: $11x = 22$, also $x = 2$", "In (I): $6 + 2y = 4$, also $y = -1$", "Lösung $(2|-1)$, Probe in (II): $10 + 4 = 14$ ✓"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler beim Einsetzen", "(I) $y = 2x - 3$<br>(II) $4x - y = 9$<br><br>Aylin setzt ein: $4x - 2x - 3 = 9$. **Erkläre** den Fehler und **korrigiere** bis zur Lösung.",
+      ["Die Klammer fehlt. Das Minus gilt für den ganzen Term.", "$4x - (2x - 3) = 9$, also $4x - 2x + 3 = 9$", "$2x = 6$, also $x = 3$ und $y = 2·3 - 3 = 3$", "Lösung $(3|3)$"]],
+    ["III", "Löse", "K3, K6", 5, "Geschickt rechnen", "(I) $63x + 37y = 226$<br>(II) $37x + 63y = 174$<br><br>**Löse** das System, ohne eine Gleichung mit 37 oder 63 zu multiplizieren. Begründe deinen Weg.",
+      ["Die Zahlen vor $x$ und $y$ sind vertauscht. Addieren und Subtrahieren ergibt deshalb einfache Gleichungen.", "(I) + (II): $100x + 100y = 400$, also $x + y = 4$", "(I) − (II): $26x - 26y = 52$, also $x - y = 2$", "Addieren: $2x = 6$, also $x = 3$ und $y = 1$"]]
+  ]),
+  jK("Wie viele Lösungen?", [
+    ["I", "Nenne", "K2, K5", 2, "Lage der Geraden", "Ein Gleichungssystem besteht aus zwei Geradengleichungen.<br><br>**Nenne** die drei möglichen Lagen der Geraden und jeweils die Anzahl der Lösungen.",
+      ["Geraden schneiden sich: **genau eine** Lösung", "Geraden sind parallel und verschieden: **keine** Lösung", "Geraden liegen aufeinander: **unendlich viele** Lösungen"]],
+    ["I–II", "Gib an", "K1, K6", 2, "Anzahl ohne Rechnung", "**Gib** ohne Rechnung die Anzahl der Lösungen **an** und begründe.<br>a) $y = -3x + 2$ und $y = -3x - 4$<br>b) $y = -3x + 2$ und $y = 3x + 2$",
+      ["a) **Keine:** gleiche Steigung, verschiedene Achsenabschnitte, also parallel.", "b) **Genau eine:** verschiedene Steigungen. Wegen $b = 2$ schneiden sie sich in $(0|2)$."]],
+    ["II", "Deute", "K2, K1", 3, "Rechenergebnis deuten", "Drei Gleichungssysteme mit $x$ und $y$ werden gelöst. Nach dem Umformen bleibt jeweils eine Zeile übrig:<br>a) $0 = 0$<br>b) $0 = 7$<br>c) $5x = 0$<br><br>**Deute** jedes Ergebnis.",
+      ["a) Immer wahr: **unendlich viele** Lösungen, die Geraden liegen aufeinander.", "b) Immer falsch: **keine** Lösung, die Geraden sind parallel.", "c) $x = 0$ ist ein normaler Wert: **genau eine** Lösung. $y$ wird noch berechnet."]],
+    ["II–III", "Ergänze", "K3, K6", 4, "Zweite Gleichung finden", "Gegeben ist $2x - 3y = 6$. **Ergänze** jeweils eine zweite Gleichung, sodass das System<br>a) keine Lösung,<br>b) unendlich viele Lösungen,<br>c) genau eine Lösung hat.",
+      ["a) Gleiche linke Seite, andere rechte Seite: zum Beispiel $2x - 3y = 1$", "b) Vielfaches der Gleichung: zum Beispiel $4x - 6y = 12$", "c) Andere Steigung: zum Beispiel $x + y = 3$ mit der Lösung $(3|0)$"]],
+    ["III", "Untersuche", "K3, K1", 5, "Lösbarkeit mit Parametern", "(I) $3x - y = 2$<br>(II) $a·x - 2y = c$<br><br>**Untersuche**, für welche Zahlen $a$ und $c$ das System keine, genau eine oder unendlich viele Lösungen hat.",
+      ["Umstellen: $y = 3x - 2$ und $y = ~{a|2}x - ~{c|2}$", "Gleiche Steigung für $~{a|2} = 3$, also $a = 6$. Gleicher Achsenabschnitt für $c = 4$.", "$a ≠ 6$: **genau eine** Lösung, $c$ ist beliebig", "$a = 6$ und $c = 4$: **unendlich viele** Lösungen", "$a = 6$ und $c ≠ 4$: **keine** Lösung"]]
+  ]),
+  jK("Zwei Größen gesucht", [
+    ["I", "Stelle auf", "K4", 2, "System aufstellen", "Eine Jugendherberge hat 18 Zimmer, nur 4-Bett- und 6-Bett-Zimmer. Zusammen sind es 84 Betten.<br><br>**Stelle** ein Gleichungssystem **auf**. Lege die Variablen fest.",
+      ["$x$: Anzahl der 4-Bett-Zimmer, $y$: Anzahl der 6-Bett-Zimmer", "Zimmer: $x + y = 18$", "Betten: $4x + 6y = 84$"]],
+    ["I–II", "Deute", "K4, K2", 2, "Gleichung und Lösung deuten", "Eintritt im Tierpark: Ein Erwachsener zahlt $x$ €, ein Kind $y$ €.<br>(I) $2x + 3y = 40$<br>(II) $x + 4y = 35$<br><br>**Deute** Gleichung (II) und die Lösung $(11|6)$.",
+      ["(II): Ein Erwachsener und 4 Kinder zahlen zusammen 35 €.", "Lösung: Erwachsene zahlen 11 €, Kinder 6 €.", "Probe: $11 + 4·6 = 35$ ✓"]],
+    ["II", "Berechne", "K4, K6", 4, "Preise berechnen", "2 Smoothies und 3 Müsliriegel kosten 10,50 €. 1 Smoothie und 2 Müsliriegel kosten 5,75 €.<br><br>**Berechne** die Einzelpreise.",
+      ["(I) $2s + 3r = 10,5$ und (II) $s + 2r = 5,75$", "(II) mit 2 multiplizieren: $2s + 4r = 11,5$", "(I) abziehen: $r = 1$", "In (II): $s = 5,75 - 2 = 3,75$", "Ein Smoothie kostet **3,75 €**, ein Riegel **1 €**."]],
+    ["II–III", "Bestimme", "K4, K5", 4, "Zwei Wassertanks", "Tank A enthält 240 Liter, je Minute laufen 15 Liter ab. Tank B enthält 60 Liter, je Minute kommen 5 Liter dazu.<br><br>**Bestimme**, wann beide gleich viel enthalten. Erkläre, was das für die beiden Graphen bedeutet.",
+      ["$x$: Zeit in Minuten, $y$: Wassermenge in Litern", "$y = 240 - 15x$ und $y = 60 + 5x$", "Gleichsetzen: $180 = 20x$, also $x = 9$ und $y = 105$", "Nach **9 Minuten** sind in beiden Tanks **105 Liter**.", "Die Graphen schneiden sich im Punkt $(9|105)$."]],
+    ["III", "Beurteile", "K4, K1", 5, "Lösung im Sachzusammenhang", "Ole zählt auf einem Parkplatz 20 Fahrzeuge, alles Autos oder Motorräder (ohne Beiwagen), mit zusammen 65 Rädern.<br><br>**Beurteile**, ob das stimmen kann. Gib alle möglichen Räderzahlen bei 20 Fahrzeugen an, auch wenn eine Sorte fehlt.",
+      ["$x$ Autos, $y$ Motorräder: $x + y = 20$ und $4x + 2y = 65$", "$y = 20 - x$ einsetzen: $2x + 40 = 65$, also $x = 12,5$", "Halbe Autos gibt es nicht, Ole hat sich **verzählt**.", "Allgemein sind es $2x + 40$ Räder mit $x$ von 0 bis 20: alle **geraden** Zahlen von 40 bis 80."]]
+  ])
+]});
+/* ENDE PAKET ma8_lgs */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -18957,6 +19029,49 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"8", titel:"Lineare Funktionen",
   ])
 });
 /* ENDE PAKET ma8_linear */
+
+/* PAKET QUIZ ma8_lgs */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"8", titel:"Lineare Gleichungssysteme",
+  unter:"Klasse 8, Training: Gleichungen mit zwei Variablen, grafisch lösen, Einsetzen und Gleichsetzen, Additionsverfahren, Anzahl der Lösungen, Sachaufgaben. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Gleichungen mit zwei Variablen", "Grafisch lösen", "Einsetzen und Gleichsetzen", "Additionsverfahren", "Anzahl der Lösungen", "Sachaufgaben"],
+  fragen:jQ([
+    [0, "Welches Zahlenpaar ist eine Lösung von $3x - y = 5$?", ["$(2|1)$", "$(1|2)$", "$(2|-1)$", "$(3|-4)$"], "$3·2 - 1 = 5$. Zuerst steht immer der $x$-Wert."],
+    [0, "$x + 2y = 10$ und $y = 3$. Wie groß ist $x$?", ["$4$", "$7$", "$16$", "$2$"], "$x + 6 = 10$, also $x = 4$"],
+    [0, "Stelle $2x - y = 6$ nach $y$ um.", ["$y = 2x - 6$", "$y = -2x + 6$", "$y = 2x + 6$", "$y = -2x - 6$"], "$-y = -2x + 6$, dann alle Vorzeichen umkehren."],
+    [0, "Wie viele Lösungen hat die einzelne Gleichung $x + y = 8$, wenn alle Zahlen erlaubt sind?", ["unendlich viele", "genau eine", "genau acht", "genau neun"], "Zu jedem $x$ gibt es ein passendes $y$, auch bei negativen Zahlen und Brüchen."],
+    [0, "Wann ist ein Zahlenpaar Lösung eines Gleichungssystems?", ["Es erfüllt beide Gleichungen.", "Es erfüllt mindestens eine Gleichung.", "Es erfüllt genau eine Gleichung.", "Es enthält zwei gleiche Zahlen."], "Dieselben Werte für $x$ und $y$ müssen in jeder Gleichung stimmen."],
+    [0, "$a·x + y = 7$ hat die Lösung $(2|-3)$. Wie groß ist $a$?", ["$5$", "$2$", "$-5$", "$10$"], "$2a - 3 = 7$, also $2a = 10$ und $a = 5$"],
+    [1, "Welche Lösung hat das Gleichungssystem zu den beiden Geraden?", ["$(-1|3)$", "$(3|-1)$", "$(1|3)$", "$(2|4)$"], "Der Schnittpunkt liegt bei $x = -1$ und $y = 3$.", eDia({xmin:-5, xmax:4, ymin:-1, ymax:4.6, gx:1, gy:1, vorn:1, fn:[function(x){ return x + 4; }, function(x){ return 2 - x; }]})],
+    [1, "Welches Gleichungssystem ist dargestellt?", ["$y = x + 1$ und $y = -x + 3$", "$y = x + 3$ und $y = -x + 1$", "$y = x - 1$ und $y = -x + 3$", "$y = 3x + 1$ und $y = x + 3$"], "Die steigende Gerade schneidet die $y$-Achse bei 1, die fallende bei 3.", eDia({xmin:-3, xmax:6, ymin:-1, ymax:4.4, gx:1, gy:1, vorn:1, fn:[function(x){ return x + 1; }, function(x){ return 3 - x; }]})],
+    [1, "Wo schneiden sich die Geraden zu $y = x + 2$ und $y = 4$?", ["$(2|4)$", "$(4|2)$", "$(0|2)$", "$(6|4)$"], "$y = 4$ ist waagerecht. $x + 2 = 4$, also $x = 2$."],
+    [1, "Die Graphen zweier linearer Funktionen schneiden sich in $(0|5)$. Was gilt?", ["Beide haben $b = 5$.", "Beide haben $m = 5$.", "Beide haben die Nullstelle 5.", "Beide sind waagerecht."], "$(0|5)$ liegt auf der $y$-Achse. Dort liest man den Achsenabschnitt $b$ ab."],
+    [1, "Zwei Verleihpreise für ein Kanu: $x$ in Stunden, $y$ in Euro. Was bedeutet der Schnittpunkt?", ["Für 3 Stunden kosten beide 12 €.", "Für 12 Stunden kosten beide 3 €.", "Beide kosten 12 € je Stunde.", "Beide dauern höchstens 3 Stunden."], "Der $x$-Wert ist die Zeit, der $y$-Wert der Preis: 3 Stunden, 12 €.", eDia({xmin:0, xmax:6, ymin:0, ymax:20, gx:1, gy:4, fn:[function(x){ return 2*x + 6; }, function(x){ return 4*x; }]})],
+    [2, "Welche Lösung hat das System $y = 2x$ und $x + y = 12$?", ["$(4|8)$", "$(8|4)$", "$(6|6)$", "$(3|6)$"], "$x + 2x = 12$, also $x = 4$ und $y = 8$"],
+    [2, "$y = x - 2$ wird in $3x + y = 10$ eingesetzt. Was entsteht?", ["$3x + x - 2 = 10$", "$3x + y - 2 = 10$", "$3(x - 2) + y = 10$", "$3x - x - 2 = 10$"], "Der Term $x - 2$ kommt an die Stelle von $y$."],
+    [2, "$y = x - 4$ wird in $5x - y = 12$ eingesetzt. Was entsteht?", ["$5x - x + 4 = 12$", "$5x - x - 4 = 12$", "$5x + x - 4 = 12$", "$5x + x + 4 = 12$"], "$5x - (x - 4) = 12$: Das Minus vor der Klammer kehrt beide Vorzeichen um."],
+    [2, "Für welches $x$ sind $y = 3x - 1$ und $y = x + 5$ beide erfüllt?", ["$3$", "$1$", "$6$", "$8$"], "$3x - 1 = x + 5$, also $2x = 6$ und $x = 3$. 8 ist der $y$-Wert."],
+    [2, "Aus einem System mit $y = 2x + 1$ hast du $x = 3$ berechnet. Welche Lösung hat es?", ["$(3|7)$", "$(7|3)$", "$(3|6)$", "$(3|1)$"], "$y = 2·3 + 1 = 7$. Zur Lösung gehören beide Werte."],
+    [2, "Bei welchem System kannst du sofort gleichsetzen, ohne umzuformen?", ["$y = 4x - 3$ und $y = -2x + 9$", "$y = 4x - 3$ und $x = 2y + 1$", "$4x + y = 3$ und $2x - y = 9$", "$y = 4x$ und $2x + 3y = 9$"], "Beide Gleichungen sind nach derselben Variablen aufgelöst."],
+    [3, "Addiere die Gleichungen $2x + 3y = 7$ und $4x - 3y = 5$.", ["$6x = 12$", "$6x + 6y = 12$", "$6x = 2$", "$-2x = 2$"], "$3y - 3y = 0$, deshalb fällt $y$ weg."],
+    [3, "$5x + 2y = 16$ und $3x + 2y = 12$. Wie groß ist $x$?", ["$2$", "$4$", "$3$", "$3,5$"], "Subtrahieren: $2x = 4$, also $x = 2$. 3 ist der $y$-Wert."],
+    [3, "(I) $3x + y = 5$, (II) $2x - 4y = 8$. Womit multiplizierst du (I), damit $y$ beim Addieren wegfällt?", ["mit $4$", "mit $-4$", "mit $2$", "mit $3$"], "Aus $y$ wird $4y$ und $4y - 4y = 0$. Mit $-4$ entsteht $-8y$."],
+    [3, "Welche Lösung hat das System $x + y = 9$ und $x - y = 5$?", ["$(7|2)$", "$(2|7)$", "$(5|4)$", "$(6|1)$"], "Addieren: $2x = 14$, also $x = 7$ und $y = 2$"],
+    [3, "Rechne $4x + 3y = 10$ minus $4x - 2y = 5$. Was bleibt?", ["$5y = 5$", "$y = 5$", "$5y = 15$", "$8x = 5$"], "$3y - (-2y) = 5y$ und $10 - 5 = 5$"],
+    [4, "Beim Lösen eines Systems entsteht $0 = 4$. Was folgt?", ["Es gibt keine Lösung.", "Es gibt unendlich viele Lösungen.", "Die Lösung ist $(0|4)$.", "Es gilt $x = 4$."], "Die Aussage ist falsch, egal was man für $x$ und $y$ einsetzt."],
+    [4, "Wie viele Lösungen hat das System $x + y = 4$ und $2x + 2y = 8$?", ["keine", "genau eine", "genau zwei", "unendlich viele"], "Die zweite Gleichung ist das Doppelte der ersten. Beide beschreiben dieselbe Gerade.", null, {fest:1, r:3}],
+    [4, "Wie viele Lösungen hat das System $y = x$ und $x + y = 0$?", ["keine", "genau eine", "genau zwei", "unendlich viele"], "Einsetzen: $2x = 0$. Die Lösung ist $(0|0)$, auch das ist ein Zahlenpaar.", null, {fest:1, r:1}],
+    [4, "Welches System hat **keine** Lösung?", ["$y = 5x + 2$ und $y = 5x - 2$", "$y = 5x + 2$ und $y = -5x + 2$", "$y = 5x + 2$ und $y = 2x + 5$", "$y = 5x + 2$ und $y = x + 2$"], "Gleiche Steigung, verschiedene Achsenabschnitte: Die Geraden sind parallel."],
+    [4, "Für welches $a$ hat das System $y = a·x + 3$ und $y = -2x + 1$ keine Lösung?", ["$-2$", "$2$", "$1$", "$0$"], "Die Geraden müssen parallel sein, also die gleiche Steigung haben."],
+    [4, "Warum kann ein System aus zwei Geradengleichungen nicht genau zwei Lösungen haben?", ["Zwei Geraden schneiden sich nie genau zweimal.", "Zwei Gleichungen haben immer eine Lösung.", "Jede Gerade hat nur eine Nullstelle.", "Parallele Geraden schneiden sich zweimal."], "Durch zwei Punkte geht nur eine Gerade. Bei zwei gemeinsamen Punkten liegen die Geraden aufeinander."],
+    [5, "$x$ ist um 6 größer als $y$, zusammen ergeben sie 20. Welches System passt?", ["$x = y + 6$ und $x + y = 20$", "$y = x + 6$ und $x + y = 20$", "$x = 6y$ und $x + y = 20$", "$x + y = 6$ und $x - y = 20$"], "Die größere Zahl ist $x$: $y$ plus 6. Lösung: $(13|7)$"],
+    [5, "Auf jeden Betreuer kommen 8 Kinder ($b$ Betreuer, $k$ Kinder). Welche Gleichung passt?", ["$k = 8b$", "$b = 8k$", "$k + b = 8$", "$k = b + 8$"], "Probe: Bei 2 Betreuern sind es 16 Kinder, $16 = 8·2$."],
+    [5, "15 Münzen, nur 1 € und 2 €, ergeben 22 €. Wie viele 2-€-Münzen sind es?", ["7", "8", "11", "6"], "Nur 1-€-Münzen wären 15 €. Es fehlen 7 €, also 7 Münzen zu 2 €."],
+    [5, "3 Hefte und 1 Stift kosten 5,50 €. 1 Heft und 1 Stift kosten 2,50 €. Was kostet ein Heft?", ["1,50 €", "1,00 €", "3,00 €", "2,00 €"], "Der Unterschied sind 2 Hefte für 3 €. Der Stift kostet 1 €."],
+    [5, "Ein Rechteck hat 28 cm Umfang. Eine Seite ist 4 cm länger als die andere. Wie lang ist die längere?", ["9 cm", "16 cm", "11 cm", "5 cm"], "$a + b = 14$ und $a = b + 4$, also $2b = 10$, $b = 5$ und $a = 9$"],
+    [5, "$x$ Erwachsene und $y$ Kinder: Das System hat die Lösung $(-4|10)$. Was folgt?", ["So eine Gruppe gibt es nicht.", "Es sind 4 Erwachsene und 10 Kinder.", "Das System hat keine Lösung.", "Es sind 10 Erwachsene und 4 Kinder."], "Rechnerisch gibt es eine Lösung, aber eine negative Anzahl passt nicht zur Situation."]
+  ])
+});
+/* ENDE PAKET ma8_lgs */
 
 /* == ENDE QUIZ-PAKETE == */
 
