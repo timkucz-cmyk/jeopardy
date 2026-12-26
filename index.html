@@ -51185,6 +51185,126 @@ klPaket({ k:"ph9emag", fach:"Physik", stufe:"9", titel:"Elektromagnetismus",
 });
 /* ENDE PAKET ph9_emag_klein */
 
+/* PAKET SPIELE ph9_optik_klein */
+/* kleine Bilder für Karten, nutzt ph7Op… und ph9Op… aus ph7_optik und ph9_optik */
+function ph9KlO(c){ return ph7OpSvg(260, 168, c); }
+/* Grenzfläche mit Lot, Stoff oben und unten */
+function ph9KlG(o, u, c){
+  return ph9KlO(ph9OpRe(6, 84, 248, 78) + ph7OpW("M6 84H254", "--fg-1", 2.5) + ph7OpW("M130 6V162", "--fg-2", 1.8, "6 5") + c + ph7OpT(148, 20, "Lot", "start") + ph7OpT(250, 74, o, "end") + ph7OpT(12, 156, u, "start"));
+}
+/* Strahl unter dem Winkel a zum Lot in den Auftreffpunkt, unter b hinaus; vu, vo: -1 unten, 1 oben */
+function ph9KlS(a, va, b, vb){
+  var r = 76;
+  return ph7OpP(ph9OpR(130 - r*ph9OpS(a)), ph9OpR(84 - va*r*ph9OpC(a)), 130, 84) + ph7OpP(130, 84, ph9OpR(130 + r*ph9OpS(b)), ph9OpR(84 - vb*r*ph9OpC(b)));
+}
+/* drei parallele Strahlen durch eine Linse; e = Endhöhe des Randstrahls bei x = 250 */
+function ph9KlL(linse, e){
+  return ph9KlO(linse + [-30, 0, 30].map(function(d){ return ph7OpP(8, 72 + d, 90, 72 + d) + ph7OpP(90, 72 + d, 250, 72 + e*d/30, "--mathe", 0.35); }).join("") + ph7OpT(90, 160, "Linse"));
+}
+klPaket({ k:"ph9optik", fach:"Physik", stufe:"9", titel:"Brechung und Linsen",
+  memory:{ unter:"Fachwörter, Strahlengänge, Gründe, Aufgaben und typische Fehler", a:[
+    ["begriff", "Begriff # Lot", "Bedeutung # Senkrechte auf der Grenz&shy;fläche", "Zum Lot misst man Einfallswinkel und Brechungswinkel."],
+    ["begriff", "Begriff # Grenz&shy;winkel", "Bedeutung # Größter Einfalls&shy;winkel, bei dem noch Licht austreten kann", "Darüber gibt es Totalreflexion, zum Beispiel von Glas zu Luft über 42°."],
+    ["begriff", "Begriff # Brennweite", "Bedeutung # Abstand zwischen Linse und Brennpunkt", "Formelzeichen $f$"],
+    ["begriff", "Begriff # reelles Bild", "Bedeutung # Bild, das man auf einem Schirm auffangen kann", "Dort trifft sich das Licht wirklich."],
+    ["begriff", "Begriff # Akkommo&shy;dation", "Bedeutung # Die Augenlinse ändert ihre Wölbung.", "So sieht das Auge Nahes und Fernes scharf."],
+    ["darst", "Bild # Lichtstrahl schräg von Luft in Wasser", "Bedeutung # Das Licht wird zum Lot hin gebrochen.", "Wasser ist optisch dichter als Luft.", ph9KlG("Luft", "Wasser", ph9KlS(50, 1, ph9OpB(50, 1/1.333), -1))],
+    ["darst", "Bild # Lichtstrahl schräg von Wasser in Luft", "Bedeutung # Das Licht wird vom Lot weg gebrochen.", "Luft ist optisch dünner als Wasser.", ph9KlG("Luft", "Wasser", ph9KlS(35, -1, ph9OpB(35, 1.333), 1))],
+    ["darst", "Bild # Lichtstrahl im Glas trifft flach auf die Grenze zu Luft", "Bedeutung # Das Licht wird total reflektiert.", "Der Einfallswinkel ist größer als der Grenzwinkel.", ph9KlG("Luft", "Glas", ph9KlS(58, -1, 58, -1))],
+    ["darst", "Bild # Linse, in der Mitte dicker als am Rand", "Bedeutung # Paralleles Licht wird in einem Punkt gebündelt.", "Eine Sammellinse. Der Punkt ist der Brennpunkt.", ph9KlL(ph9OpL(90, 72, 62, 12), -20)],
+    ["darst", "Bild # Linse, in der Mitte dünner als am Rand", "Bedeutung # Paralleles Licht läuft danach auseinander.", "Eine Zerstreuungslinse", ph9KlL('<path d="M74 10H106Q90 72 106 134H74Q90 72 74 10Z" style="fill:var(--physik-soft, #e8eef5); stroke:var(--physik, #2C5282); stroke-width:2"/>', 64)],
+    ["erkl", "Frage # Warum sieht ein Strohhalm im Wasserglas geknickt aus?", "Antwort # Licht vom unteren Teil ändert beim Austritt die Richtung.", "Das Gehirn nimmt an, dass Licht geradeaus läuft."],
+    ["erkl", "Frage # Warum tritt das Licht in einer Glasfaser nicht seitlich aus?", "Antwort # Es trifft sehr flach auf die Wand.", "Der Einfallswinkel ist größer als der Grenzwinkel."],
+    ["erkl", "Frage # Die Linse ist halb zugeklebt. Warum fehlt vom Bild nichts?", "Antwort # Auch der freie Teil lenkt Licht zu jedem Bildpunkt.", "Das Bild wird nur dunkler."],
+    ["erkl", "Frage # Warum sieht eine grüne Gurke in rein rotem Licht fast schwarz aus?", "Antwort # Sie absorbiert das Licht der Lampe.", "Sie streut vor allem Grün, und Grün ist nicht dabei."],
+    ["erkl", "Frage # Warum entsteht hinter einem Prisma ein buntes Band?", "Antwort # Die Farben werden verschieden stark gebrochen.", "Rot am schwächsten, Violett am stärksten"],
+    ["verf", "Aufgabe # Zwischen Strahl und Glasfläche liegen 65°. Einfalls&shy;winkel?", "Ergebnis # 25°", "90 − 65 = 25"],
+    ["verf", "Aufgabe # Totalreflexion, Einfalls&shy;winkel 55°. Reflexions&shy;winkel?", "Ergebnis # 55°", "Beide Winkel sind gleich groß."],
+    ["verf", "Aufgabe # $f = 8 [cm]$, Kerze 16 cm vor der Sammel&shy;linse. Abstand Linse und Bild?", "Ergebnis # 16 cm", "Die Kerze steht in der doppelten Brennweite, das Bild auch."],
+    ["verf", "Aufgabe # Das Bild ist halb so groß wie die 14 cm hohe Kerze. Bildgröße?", "Ergebnis # 7 cm", "14 : 2 = 7"],
+    ["fehler", "Falsche Aussage # Der Stein im Teich liegt genau dort, wo ich ihn schräg von oben sehe.", "Fehler # Brechung an der Oberfläche vergessen", "Er liegt tiefer, als er scheint."],
+    ["fehler", "Falsche Aussage # Senkrecht auf die Scheibe heißt: Einfalls&shy;winkel 90°.", "Fehler # Winkel zur Fläche gemessen", "Zum Lot gemessen sind es 0°."],
+    ["fehler", "Falsche Aussage # Ein roter Filter macht aus blauem Licht rotes.", "Fehler # Durchlassen mit Färben verwechselt", "Der Filter absorbiert das blaue Licht, es kommt fast nichts durch."],
+    ["fehler", "Falsche Aussage # Durch eine Lupe sieht man in jeder Entfernung ein aufrechtes Bild.", "Fehler # Brennweite nicht beachtet", "Aufrecht und vergrößert ist es nur, wenn der Gegenstand innerhalb der Brennweite liegt."],
+    ["fehler", "Falsche Aussage # Kurz&shy;sichtige brauchen eine Sammel&shy;linse.", "Fehler # An Weitsich&shy;tige gedacht", "Bei Kurzsichtigkeit hilft eine Zerstreuungslinse."]
+  ] },
+  speed:{ unter:"Brechung, Totalreflexion, Linsen, Bilder, Auge, Geräte und Farben. Nie in einen Laser oder die Sonne schauen!", a:[
+    ["Brechung, Totalreflexion",
+      [1, "Einfallswinkel:", "Zwischen Strahl und …", ["Lot", "Grenzfläche", "Brennpunkt", "Auge"], "Das Lot steht senkrecht auf der Grenzfläche.", ["So misst du den falschen Winkel.", "", ""]],
+      [1, "Licht geht schräg von Luft in Glas.", "Es wird gebrochen …", ["zum Lot hin", "vom Lot weg", "gar nicht", "am Lot entlang"], "Glas ist optisch dichter als Luft.", ["So ist es von Glas in Luft.", "Das gilt nur bei senkrechtem Einfall.", ""]],
+      [1, "Optisch am dichtesten:", "Welcher Stoff?", ["Glas", "Wasser", "Luft", "alle gleich"], "Danach kommt Wasser, dann Luft.", ["Wasser ist dichter als Luft, aber dünner als Glas.", "Luft ist am dünnsten.", ""]],
+      [2, "Licht ist am schnellsten", "in …", ["Luft", "Wasser", "Glas", "allen gleich"], "Je optisch dichter der Stoff, desto langsamer", ["Wasser ist optisch dichter als Luft.", "Glas ist optisch dichter als Luft.", "Dann gäbe es keine Brechung."]],
+      [2, "Zwischen Strahl und Glasfläche sind 40°.", "Einfallswinkel?", ["50°", "40°", "140°", "90°"], "90 − 40 = 50", ["Miss zum Lot, nicht zur Glasfläche.", "Ergänze zu 90°, nicht zu 180°.", ""]],
+      [2, "Luft in Wasser, Einfallswinkel 0°.", "Brechungswinkel?", ["0°", "90°", "45°", "180°"], "Senkrecht einfallendes Licht läuft geradeaus.", ["Zum Lot gemessen sind es 0°.", "", ""]],
+      [2, "Luft in Glas, Einfallswinkel 60°.", "Brechungswinkel?", ["35°", "60°", "75°", "90°"], "Zum Lot hin: Der Winkel wird kleiner.", ["Dann wäre das Licht nicht gebrochen.", "Größer wird er beim Austritt aus dem Glas.", "Größer wird er beim Austritt aus dem Glas."]],
+      [2, "Ein Reiher sieht schräg einen Fisch im See.", "Der Fisch ist wirklich …", ["tiefer", "höher", "genau dort", "über Wasser"], "Das Licht wird beim Austritt vom Lot weg gebrochen.", ["Umgekehrt: Er scheint höher zu sein.", "Das Licht wird an der Oberfläche gebrochen.", ""]],
+      [2, "Glasfaser aus Kern und Hülle:", "Der Kern ist optisch …", ["dichter", "dünner", "gleich dicht", "undurchsichtig"], "Nur so bleibt das Licht durch Totalreflexion im Kern.", ["Dann gäbe es keine Totalreflexion.", "Dann gäbe es keine Totalreflexion.", "Dann käme kein Licht hindurch."]],
+      [3, "Von Wasser in Luft, Grenzwinkel 49°, Einfall 70°.", "Das Licht …", ["bleibt im Wasser", "tritt in die Luft", "läuft am Lot entlang", "wird verschluckt"], "70° ist größer als 49°: Totalreflexion", ["Dafür müsste der Winkel kleiner als 49° sein.", "Das passiert nur bei 0°.", ""]],
+      [3, "Totalreflexion ist möglich", "von …", ["Glas in Wasser", "Wasser in Glas", "Luft in Glas", "Luft in Wasser"], "Nur vom optisch dichteren in den dünneren Stoff", ["Vertauscht: Glas ist optisch dichter.", "Luft ist optisch dünner als Glas.", "Luft ist optisch dünner als Wasser."]],
+      [3, "Licht fällt schräg durch eine ebene Scheibe.", "Danach ist es …", ["seitlich verschoben", "zum Lot geknickt", "gebündelt", "umgekehrt"], "Die Richtung ist dieselbe wie vorher.", ["Beim Austritt wird es zurückgebrochen.", "Das macht eine Sammellinse.", ""]]],
+    ["Linsen und Bilder",
+      [1, "Glaslinse, in der Mitte dicker als am Rand:", "Es ist eine …", ["Sammellinse", "Zerstreuungslinse", "Fensterscheibe", "Glasfaser"], "Sie bündelt paralleles Licht.", ["Die ist in der Mitte dünner.", "", ""]],
+      [1, "Formelzeichen", "der Brennweite?", ["$f$", "$F$", "$B$", "$G$"], "F ist der Brennpunkt, $f$ sein Abstand zur Linse.", ["F ist der Brennpunkt selbst.", "B steht für das Bild.", "G steht für den Gegenstand."]],
+      [1, "Der Mittelpunktstrahl läuft hinter der Linse", "…", ["geradeaus", "durch F", "parallel zur Achse", "zurück"], "Er wird nicht geknickt.", ["Das macht der Parallelstrahl.", "Das macht der Brennpunktstrahl.", ""]],
+      [1, "Der Parallelstrahl läuft hinter der Sammellinse", "…", ["durch F", "geradeaus", "parallel zur Achse", "zurück"], "F ist der Brennpunkt hinter der Linse.", ["Das macht der Mittelpunktstrahl.", "Das macht der Brennpunktstrahl.", ""]],
+      [1, "Reelles Bild einer Sammellinse:", "Es steht …", ["umgekehrt", "aufrecht", "schräg", "in der Linse"], "Oben und unten, links und rechts sind vertauscht.", ["Aufrecht ist das virtuelle Bild der Lupe.", "", ""]],
+      [2, "Stärker gewölbte Linse, gleiches Glas:", "Ihre Brennweite ist …", ["kleiner", "größer", "gleich groß", "null"], "Sie bricht das Licht stärker.", ["Größer ist sie bei einer flacheren Linse.", "Die Wölbung ändert die Brechung.", ""]],
+      [2, "Kästchen: 5 cm. F liegt 3 Kästchen hinter der Linse.", "Brennweite?", ["15 cm", "5 cm", "8 cm", "3 cm"], "3 · 5 = 15", ["Das ist nur ein Kästchen.", "Malnehmen, nicht addieren.", "Das ist die Zahl der Kästchen."]],
+      [2, "Strahlen von der Pfeilspitze schneiden sich hinter der Linse.", "Dort ist …", ["der Bildpunkt", "der Brennpunkt", "der Gegenstand", "die Netzhaut"], "Dort entsteht das Bild der Spitze.", ["Dort treffen sich parallele Strahlen.", "Der steht vor der Linse.", ""]],
+      [2, "Eine Kerze rückt von der Linse weit weg.", "Ihr reelles Bild wird …", ["kleiner", "größer", "aufrecht", "virtuell"], "Weit entfernte Dinge werden klein abgebildet.", ["Größer wird es beim Näherrücken.", "Reelle Bilder stehen umgekehrt.", ""]],
+      [3, "Sammellinse, $f = 10 [cm]$, Kerze 30 cm davor.", "Das Bild ist …", ["kleiner", "größer", "gleich groß", "virtuell"], "30 cm ist mehr als die doppelte Brennweite.", ["Dafür muss sie näher als 20 cm stehen.", "So ist es genau bei 20 cm.", "So ist es nur unter 10 cm."]],
+      [3, "$f = 6 [cm]$, Bild so groß wie der Gegenstand.", "Abstand zur Linse?", ["12 cm", "6 cm", "3 cm", "18 cm"], "Doppelte Brennweite: 2 · 6 = 12", ["Das ist die einfache Brennweite.", "Verdoppeln, nicht halbieren.", "Doppelte, nicht dreifache Brennweite"]],
+      [3, "Wo bricht eine Glaslinse das Licht?", "An …", ["beiden Außenflächen", "der Mittelebene", "der Achse", "nur einer Fläche"], "Beim Eintritt und beim Austritt", ["So zeichnet man es nur vereinfacht.", "", "Auch beim Austritt wird Licht gebrochen."]]],
+    ["Auge und Geräte",
+      [1, "Der Chip der Kamera entspricht im Auge", "der …", ["Netzhaut", "Pupille", "Hornhaut", "Iris"], "Beide fangen das Bild auf.", ["Sie ist die Öffnung für das Licht.", "Sie bündelt das Licht.", "Sie regelt die Lichtmenge."]],
+      [1, "Es wird dunkel.", "Die Pupille wird …", ["größer", "kleiner", "flacher", "trüb"], "So kommt mehr Licht ins Auge.", ["Kleiner wird sie bei viel Licht.", "Flacher werden kann nur die Augenlinse.", ""]],
+      [1, "Das Mikroskop hat vorn am Objekt", "das …", ["Objektiv", "Okular", "Endoskop", "Prisma"], "Das Okular sitzt am Auge.", ["Durch das Okular schaust du hinein.", "", ""]],
+      [1, "Eine Ärztin schaut in einen Magen.", "Womit?", ["Endoskop", "Mikroskop", "Lupe", "Fernrohr"], "Glasfasern leiten das Licht hinein und zurück."],
+      [1, "Ein Laserpointer liegt auf dem Tisch.", "Verboten ist: damit …", ["in Augen leuchten", "auf Papier zeigen", "auf Pappe zeigen", "auf eine Wand zeigen"], "Laserlicht kann die Netzhaut verletzen."],
+      [2, "Du schaust vom Handy in die Ferne.", "Deine Augenlinse wird …", ["flacher", "stärker gewölbt", "verschoben", "undurchsichtig"], "Ihre Brennweite wird größer.", ["Das passiert beim Blick in die Nähe.", "Verschoben werden Linsen in der Kamera.", ""]],
+      [2, "Nahes scharf, Fernes unscharf:", "Was ist das?", ["Kurzsichtigkeit", "Weitsichtigkeit", "Farbenblindheit", "gesundes Auge"], "In die kurze Entfernung sieht man gut.", ["Dabei ist Nahes unscharf.", "", "Ein gesundes Auge sieht beides scharf."]],
+      [2, "Weitsichtig, nahes Buch: Das scharfe Bild läge", "… der Netzhaut.", ["hinter", "vor", "genau auf", "neben"], "Eine Sammellinse holt es nach vorn.", ["So ist es bei Kurzsichtigen in der Ferne.", "So ist es im gesunden Auge.", ""]],
+      [2, "Brille gegen Kurzsichtigkeit:", "Welche Linse?", ["Zerstreuungslinse", "Sammellinse", "ebenes Glas", "Lupe"], "Das Licht soll sich erst auf der Netzhaut treffen.", ["Die hilft bei Weitsichtigkeit.", "Ebenes Glas verschiebt Licht nur seitlich.", "Die Lupe ist eine Sammellinse."]],
+      [2, "Das Bild in einer Lupe", "ist …", ["virtuell", "reell", "verkleinert", "umgekehrt"], "Es ist aufrecht und vergrößert.", ["Dann könnte man es auf Papier auffangen.", "", "Umgekehrt sind reelle Bilder."]],
+      [3, "Lupe, $f = 5 [cm]$, das Bild soll aufrecht sein.", "Abstand zur Briefmarke?", ["3 cm", "8 cm", "10 cm", "15 cm"], "Sie muss innerhalb der Brennweite liegen.", ["Außerhalb der Brennweite steht es kopf.", "Außerhalb der Brennweite steht es kopf.", "Außerhalb der Brennweite steht es kopf."]],
+      [3, "Paralleles Licht trifft sich vor der Netzhaut.", "Das Auge bündelt …", ["zu stark", "zu schwach", "genau richtig", "gar nicht"], "Das ist Kurzsichtigkeit.", ["Dann läge der Punkt hinter der Netzhaut.", "Dann läge der Punkt auf der Netzhaut.", "Ohne Bündeln träfe es sich nirgends."]]],
+    ["Farben",
+      [1, "Weißes Licht", "ist …", ["ein Farbgemisch", "eine einzelne Farbe", "Licht ohne Farben", "immer Laserlicht"], "Ein Prisma trennt die Farben.", ["Es enthält alle Spektralfarben.", "Es enthält alle Spektralfarben.", ""]],
+      [1, "Im Regenbogen zwischen Gelb und Blau:", "Welche Farbe?", ["Grün", "Rot", "Violett", "Orange"], "Rot, Orange, Gelb, Grün, Blau, Violett", ["Rot liegt am Rand.", "Violett liegt am Rand.", "Orange liegt zwischen Rot und Gelb."]],
+      [1, "Weißes Papier in rein grünem Licht:", "Es sieht … aus.", ["grün", "weiß", "schwarz", "rot"], "Weißes Papier streut jede Farbe, die ankommt.", ["Es kommt nur grünes Licht an.", "Schwarz wäre es ohne gestreutes Licht.", ""]],
+      [1, "Weißes Licht auf einem roten Filter:", "Hindurch kommt …", ["rotes Licht", "blaues Licht", "grünes Licht", "weißes Licht"], "Die anderen Farben absorbiert der Filter.", ["Blau absorbiert der rote Filter.", "Grün absorbiert der rote Filter.", "Ein Teil der Farben wird absorbiert."]],
+      [1, "Regenbogen: Was trennt die Farben", "des Sonnenlichts?", ["Wassertropfen", "Staubkörner", "warme Luft", "der Erdboden"], "In den Tropfen wird das Licht gebrochen."],
+      [2, "Ein blaues T-Shirt streut", "vor allem …", ["blaues Licht", "rotes Licht", "gelbes Licht", "alles Licht"], "Die anderen Farben absorbiert es.", ["Rotes Licht absorbiert es.", "Gelbes Licht absorbiert es.", "Dann wäre es weiß."]],
+      [2, "Eine Zitrone in rein blauem Licht:", "Sie sieht … aus.", ["fast schwarz", "leuchtend gelb", "kräftig blau", "ganz weiß"], "Sie absorbiert das blaue Licht.", ["Gelbes Licht ist hier nicht vorhanden.", "Dafür müsste sie Blau gut streuen.", ""]],
+      [2, "Rein grünes Licht fällt auf ein Prisma.", "Dahinter ist es …", ["grün", "weiß", "bunt", "schwarz"], "Glas färbt das Licht nicht.", ["Weiß ist ein Gemisch vieler Farben.", "Bunt wird es nur bei einem Farbgemisch.", ""]],
+      [2, "Am schwächsten bricht ein Prisma", "…", ["Rot", "Violett", "Blau", "Grün"], "Am stärksten bricht es Violett.", ["Violett wird am stärksten gebrochen.", "", ""]],
+      [3, "Roter Filter, dahinter ein blauer Filter:", "Was kommt durch?", ["fast nichts", "violettes Licht", "weißes Licht", "rotes Licht"], "Der blaue Filter absorbiert das rote Licht.", ["Filter mischen nicht, sie nehmen Licht weg.", "Schon der erste Filter nimmt Farben weg.", "Rot absorbiert der blaue Filter."]]]
+  ] },
+  kreuz:{ unter:"Licht, Glas, Auge und optische Geräte", a:[
+    "Lot # Es steht senkrecht auf der Grenzfläche.",
+    "Linse # Sie besteht aus gewölbtem Glas und bündelt oder zerstreut das Licht.",
+    "Brennpunkt # Hier trifft sich Licht, das vorher parallel zur Achse lief.",
+    "Brechung # So nennt man den Knick des Lichts an der Grenze von Luft und Wasser.",
+    "Prisma # Dieser Glaskörper fächert weißes Licht in Farben auf.",
+    "Netzhaut # Auf ihr sitzen die Sinneszellen des Auges.",
+    "Iris # Dieser Ring gibt dem Auge seine Farbe.",
+    "Pupille # Durch diese schwarze Öffnung gelangt Licht ins Auge.",
+    "Hornhaut # Sie ist die durchsichtige Schicht ganz vorn am Auge.",
+    "kurzsichtig # So nennt man jemanden, der Fernes ohne Brille unscharf sieht.",
+    "Lupe # Mit ihr liest man winzige Schrift. Nie damit in die Sonne schauen!",
+    "Endoskop # Mit diesem dünnen Schlauch schaut die Ärztin in den Magen.",
+    "Glasfaser # In ihr läuft Licht viele Kilometer weit, etwa für das Internet.",
+    "Okular # Hier hältst du dein Auge an das Mikroskop.",
+    "Schirm # Auf dieser weißen Fläche macht man reelle Bilder sichtbar.",
+    "virtuell # So heißt ein Bild, das man nicht auffangen kann.",
+    "Regenbogen # Er steht am Himmel, wenn die Sonne hinter dir ist und vor dir Tropfen fallen.",
+    "Filter # Vor einem Scheinwerfer lässt er nur eine Farbe durch.",
+    "Violett # Diese Farbe liegt im Spektrum ganz am Rand, neben Blau.",
+    "Kamera # Sie steckt in jedem Handy und macht Fotos."
+  ] }
+});
+/* ENDE PAKET ph9_optik_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
