@@ -34056,7 +34056,7 @@ var MME_KURVE = {
     {art:"begriff", a:{t:"Begriff", h:"Extremwert"}, b:{t:"Bedeutung", h:M("y") + "-Wert eines Hoch- oder Tiefpunkts"},
       w:"Man erhält ihn, wenn man die Extremstelle in " + M("f(x)") + " einsetzt."},
     {art:"begriff", a:{t:"Begriff", h:"links&shy;gekrümmt"}, b:{t:"Bedeutung", h:"Die Steigung nimmt zu: " + mmStrich(eM("f″(x) > 0"))},
-      w:"Fährt man auf dem Graphen von links nach rechts, lenkt man nach links. So ist es in jedem Tiefpunkt."},
+      w:"Fährt man auf dem Graphen von links nach rechts, lenkt man nach links. So ist es zum Beispiel im Tiefpunkt einer nach oben geöffneten Parabel."},
 
     /* Darstellungswechsel */
     {art:"darst", a:{t:"Graph von f", bild:1, h:mmEGraph(function(x){ return x * x / 2 - 1; })},
@@ -37196,7 +37196,7 @@ var DM_E_VEKTOREN = {
       e:dmU(DM_E_AB+" + "+DM_E_BC), s:"Erst von A nach B, dann von B nach C: "+agV(2, 4, 4)+" + "+agV(4, "−2", 0)+" = "+agV(6, 2, 4)+".",
       h:"Der Weg von A nach C führt auch über B.",
       b:[[dmU(DM_E_AB+" − "+DM_E_BC), "Der zweite Teilweg wird addiert, nicht abgezogen."],
-         [dmU(DM_E_BC+" − "+DM_E_AB), "Damit kommt man von der Spitze von "+DM_E_AB+" nicht nach C."]] },
+         [dmU(DM_E_BC+" − "+DM_E_AB), DM_E_AB+" muss addiert werden, nicht abgezogen."]] },
     { q:"Wie lang ist "+DM_E_AC+"?", k:"Betrag von "+dmU(DM_E_AC+"?"),
       e:dmN("√56"), s:dmN("√(6² + 2² + 4²) = √(36 + 4 + 16) = √56"),
       h:"Quadrieren, addieren, Wurzel ziehen.",
@@ -40617,7 +40617,7 @@ function srEProbe(t, p){
   });
   function T(x){ return "ja, für " + eM("t = " + srD(x)); }
   return srVier("Liegt der Punkt auf der Geraden?", eM("g: ") + agP("x") + " = " + srV(P) + " + " + eM("t") + " · " + srV(u) + srGes(srPunkt("Q", Q)), ja ? [T(w), "nein", T(-w), T(w + 1)] : ["nein", T(w), T(-w), T(w + 1)],
-    [ja ? "Alle drei Zeilen liefern denselben Wert." : "Die drei Zeilen liefern nicht denselben Wert.", "Prüfe das Vorzeichen.", "Setze den Wert zur Probe ein."], "Werte für " + eM("t") + " aus den drei Zeilen: " + z.join(", "));
+    [ja ? "Alle drei Zeilen liefern denselben Wert." : "Die drei Zeilen liefern nicht denselben Wert.", ja ? "Prüfe das Vorzeichen." : "Setze den Wert zur Probe in alle drei Zeilen ein.", "Setze den Wert zur Probe ein."], "Werte für " + eM("t") + " aus den drei Zeilen: " + z.join(", "));
 }
 /* [t, P, u, Q, v]: Lage der Geraden g: x = P + t · u und h: x = Q + s · v */
 var SRE_LAGEN = ["parallel und identisch", "parallel und verschieden", "schneiden sich", "windschief"];
@@ -44123,7 +44123,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "drei Nullstellen # Anzahl # Wie viele Nullstellen kann eine Funktion dritten Grades höchstens haben?"
   ]),
   snSatzAus("ableitunge", "Mathematik", "E", "Differentialrechnung", "Änderungsrate, Ableitung, Tangente", [
-    "Ableitung # gibt die Steigung an jeder Stelle an",
+    "Ableitung # Steigung des Graphen an einer bestimmten Stelle",
     "Differenzen­quotient # Steigung der Sekante",
     "Differential­quotient # Grenzwert des Differenzenquotienten",
     "Sekante # Gerade durch zwei Punkte des Graphen",
@@ -44139,7 +44139,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Normale # steht senkrecht auf der Tangente",
     "Steigungs­winkel # Sein Tangens ist die Steigung",
     "grafisches Ableiten # Aus dem Graphen von $f$ den von $f′$ skizzieren",
-    "differenzier­bar # Der Graph hat dort keinen Knick",
+    "differenzier­bar # Der Graph hat dort keinen Knick und keinen Sprung",
     "Blitzer # misst fast eine Momentangeschwindigkeit",
     "Streckenradar # misst eine Durchschnittsgeschwindigkeit"
   ], [
@@ -44172,7 +44172,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Krümmung # Linkskurve oder Rechtskurve",
     "Linkskurve # Die zweite Ableitung ist positiv",
     "Rechtskurve # Die zweite Ableitung ist negativ",
-    "Nullstelle # Schnitt mit der $x$-Achse",
+    "Nullstelle # $x$-Wert, bei dem der Graph die $x$-Achse trifft",
     "Symmetrie # Achsen- oder Punktsymmetrie des Graphen",
     "Globalverlauf # Verhalten für $x$ gegen plus oder minus unendlich",
     "globales Maximum # größter Funktionswert überhaupt",
@@ -44189,13 +44189,13 @@ var SN_SAETZE = [SN_QUADRAT9,
     "$W(0 | 0)$ # Wendepunkt # Bestimme den Wendepunkt von $f(x) = x³ − 3x$.",
     "$x = 1, x = −1$ # Extremstellen # Bestimme die Extremstellen von $f(x) = x³ − 3x$.",
     "Sattelpunkt # Art des Punktes # Was liegt bei $f(x) = x³$ an der Stelle 0 vor?",
-    "monoton fallend # Verlauf # $f′(x)$ ist auf einem Intervall negativ. Was gilt dort für $f$?",
+    "streng monoton fallend # Verlauf # $f′(x)$ ist auf einem Intervall negativ. Was gilt dort für $f$?",
     "Quadrat mit 5 m Seitenlänge # Rechteck # Mit 20 m Zaun soll ein möglichst großes Rechteck eingezäunt werden. Welches ist es?",
     "$x = 0, x = 2$ # Nullstellen # Bestimme die Nullstellen von $f(x) = x² − 2x$.",
     "kein Extrempunkt # Anzahl # Wie viele Extrempunkte hat $f(x) = x³ + x$?",
     "höchstens 2 # Anzahl der Extremstellen # Wie viele Extremstellen kann eine Funktion dritten Grades haben?",
     "gegen plus unendlich # Globalverlauf # Wie verhält sich $f(x) = x^{4}$ für sehr große $x$?",
-    "Wendestelle # Bedeutung # Wo ist die Steigung einer Funktion lokal am größten oder kleinsten?"
+    "Wendestelle # Bedeutung # Wo ist die Steigung eines Graphen lokal am größten oder kleinsten?"
   ]),
   snSatzAus("vektorene", "Mathematik", "E", "Vektoren und Geraden", "Punkte im Raum, Parameterform, Lagebeziehungen", [
     "Vektor # Pfeil mit Länge und Richtung",
@@ -44242,7 +44242,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "stochastisch unabhängig # Ein Ereignis beeinflusst die Wahrscheinlichkeit des anderen nicht",
     "Zufallsgröße # ordnet jedem Ergebnis eine Zahl zu",
     "Erwartungswert # Durchschnitt auf lange Sicht",
-    "Standard­abweichung # Maß für die Streuung",
+    "Standard­abweichung # Maß für die Streuung, Wurzel aus der Varianz",
     "Varianz # Quadrat der Standardabweichung",
     "Wahrscheinlichkeits­verteilung # Tabelle mit allen Werten und ihren Wahrscheinlichkeiten",
     "faires Spiel # Der erwartete Gewinn ist null",
@@ -44256,7 +44256,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "falsch positiv # Test schlägt an, obwohl man gesund ist",
     "arithmetisches Mittel # Summe durch Anzahl",
     "Median # Wert in der Mitte der geordneten Liste",
-    "Histogramm # Säulendiagramm für Verteilungen"
+    "Histogramm # Diagramm für Verteilungen, Rechtecke ohne Lücken"
   ], [
     "3,5 # Erwartungswert # Welche Augenzahl erwartet man im Mittel beim Würfeln?",
     "0,12 # Wahrscheinlichkeit # A und B sind unabhängig mit 0,3 und 0,4. Wie wahrscheinlich treten beide ein?",
