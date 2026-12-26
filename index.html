@@ -48752,7 +48752,7 @@ klPaket({ k:"ma10aehnlich", fach:"Mathematik", stufe:"10", titel:"Ähnlichkeit u
     "Flächeninhalt # Bei $k = 3$ wird er neunmal so groß.",
     "Geodreieck # Zeichengerät mit Gradskala: Damit kann man eine Baumspitze unter 45° anpeilen.",
     "Kopierer # Gerät, das mit der Einstellung 141 % aus einem A4-Blatt ein A3-Blatt macht",
-    "Daumen # Dicker Finger: Peilt man mit gestrecktem Arm über ihn, scheint er zu springen.",
+    "Daumen # Dicker Finger: Peilt man über ihn und wechselt das Auge, scheint er zu springen.",
     "negativ # Das Bild liegt auf der anderen Seite von $S$ und steht auf dem Kopf: Dann ist $k$ …",
     "halbieren # Mit $k = 0,5$ strecken heißt: alle Längen …"
   ] }
@@ -49034,6 +49034,81 @@ klPaket({ k:"ma10gleichungen", fach:"Mathematik", stufe:"10", titel:"Gleichungen
   ] }
 });
 /* ENDE PAKET ma10_gleichungen_klein */
+
+/* PAKET SPIELE mae_ableitung_klein */
+/* maeaDia flach: Rand links und rechts, damit das Bild niedrig bleibt */
+function maeaKlein(m, fn){
+  return maeaDia({vorn:1, xmin:m[0], xmax:m[1], ymin:m[2], ymax:m[3], gx:1, gy:1, fn:[fn]}).replace('viewBox="0 0 480 300"', 'viewBox="-68 0 616 292"');
+}
+klPaket({ k:"maeableitung", fach:"Mathematik", stufe:"E", titel:"Ableitung",
+  fehler:{ unter:"Änderungsraten, Grenzwert, Ableitungsregeln, Graph der Ableitung, Tangente und Sachaufgaben", a:[
+    ["Berechnen Sie die mittlere Änderungsrate von $f$ auf $[-1;3]$.", "$f(x) = x^{2} - 4x$", ["$f(3) = -3$ und $f(-1) = 5$", "Änderung der Funktionswerte: $-3 - 5 = -8$", "Breite des Intervalls: $3 - 1 = 2$", "Mittlere Änderungsrate: $~{-8|2} = -4$"], 3, "Vorzeichen der linken Grenze übersehen", "Breite des Intervalls: $3 - (-1) = 4$",
+      "Von $-1$ bis 3 sind es 4 Einheiten. Die mittlere Änderungsrate ist $~{-8|4} = -2$."],
+    ["Berechnen Sie $f′(2)$ als Grenzwert des Differenzenquotienten.", "$f(x) = x^{2} + 5x$ mit $f(2) = 14$", ["$f(2 + h) = (2 + h)^{2} + 5·(2 + h)$", "$f(2 + h) = 4 + h^{2} + 10 + 5h$", "$~{f(2 + h) - f(2)|h} = ~{5h + h^{2}|h} = 5 + h$", "Für $h → 0$ ergibt sich $f′(2) = 5$."], 2, "Gemischtes Glied der binomischen Formel vergessen", "$f(2 + h) = 4 + 4h + h^{2} + 10 + 5h$",
+      "$(2 + h)^{2} = 4 + 4h + h^{2}$. Der Differenzenquotient ist $9 + h$, also $f′(2) = 9$."],
+    ["Bestimmen Sie die Gleichung der Tangente an den Graphen von $f$ an der Stelle 1.", "$f(x) = x^{2} + 2x$", ["Steigung der Tangente: $m = f(1) = 3$", "Gemeinsamer Punkt: $P(1|3)$", "$3 = 3·1 + b$, also $b = 0$", "Tangente: $y = 3x$"], 1, "Funktionswert als Steigung genommen", "Steigung der Tangente: $m = f′(1) = 4$",
+      "$f(1)$ ist die Höhe, $f′(1)$ die Steigung. Mit $f′(x) = 2x + 2$ folgt $y = 4x - 1$."],
+    ["Bestimmen Sie $f′(2)$.", "$f(x) = (x^{2} + 1)·(x - 2)$", ["$x^{2} + 1$ hat die Ableitung $2x$.", "$x - 2$ hat die Ableitung 1.", "Also ist $f′(x) = 2x·1 = 2x$.", "$f′(2) = 4$"], 3, "Faktoren einzeln abgeleitet", "$f(x) = x^{3} - 2x^{2} + x - 2$, also $f′(x) = 3x^{2} - 4x + 1$",
+      "Gliedweise ableiten darf man nur Summen. Ein Produkt wird zuerst ausmultipliziert. Richtig ist $f′(2) = 12 - 8 + 1 = 5$."],
+    ["Gezeigt ist der Graph von $f$. Geben Sie an, für welche $x$ gilt: $f′(x) > 0$.", "", ["Nullstellen von $f$ sind $-1$ und 3.", "$f′(x) > 0$ gilt, wo der Graph über der $x$-Achse liegt.", "Das ist für $-1 < x < 3$ der Fall."], 2, "Höhe und Steigung verwechselt", "$f′(x) > 0$ gilt, wo der Graph steigt.",
+      "$f′$ gibt die Steigung an. Der Graph steigt bis zum Scheitelpunkt, also für $x < 1$.", maeaKlein([-4, 6, -2, 3], function(x){ return -0.5*(x + 1)*(x - 3); })],
+    ["Ein Zug fährt an. Für den Weg gilt $s(t) = 0,4t^{2}$ ($t$ in s, $s$ in m). Wie schnell ist er genau nach 10 s?", "", ["Weg nach 10 s: $s(10) = 40$, also 40 m", "Geschwindigkeit nach 10 s: 40 m : 10 s = 4 m/s", "4 · 3,6 = 14,4", "Er fährt nach 10 s mit 14,4 km/h."], 2, "Mittlere statt momentane Geschwindigkeit", "Geschwindigkeit nach 10 s: $s′(10) = 0,8·10 = 8$, also 8 m/s",
+      "4 m/s ist nur der Mittelwert der ersten 10 s. Der Zug wird immer schneller und fährt dann 28,8 km/h."],
+    ["Bestimmen Sie alle Stellen, an denen der Graph von $f$ die Steigung 7 hat.", "$f(x) = x^{3} - 5x$", ["$f′(x) = 3x^{2} - 5$", "$3x^{2} - 5 = 7$", "$x^{2} = 4$", "Die einzige Stelle ist $x = 2$."], 4, "Negative Lösung vergessen", "Die Stellen sind $x_{1} = 2$ und $x_{2} = -2$.",
+      "Auch $(-2)^{2} = 4$. Der Graph hat an zwei Stellen dieselbe Steigung, die Tangenten sind dort parallel."],
+    ["$T(t)$ ist die Temperatur in °C, $t$ die Zeit in Stunden nach 8 Uhr. Deuten Sie $T′(3) = -2$.", "", ["$t = 3$ steht für 11 Uhr.", "Das Minus zeigt: Die Temperatur sinkt um 11 Uhr.", "Von 8 bis 11 Uhr ist sie also um 2 °C gesunken.", "Waren es um 8 Uhr 9 °C, sind es um 11 Uhr 7 °C."], 3, "Momentane Änderungsrate als Gesamtänderung gedeutet", "Sie sinkt um 11 Uhr momentan um 2 °C pro Stunde.",
+      "$T′(3)$ gilt nur für den Zeitpunkt 11 Uhr. Wie stark sich die Temperatur seit 8 Uhr geändert hat, weiß man damit nicht."]
+  ] },
+  memory:{ unter:"Fachwörter, Graphen, Gründe, Lösungswege und typische Fehler beim Ableiten", a:[
+    ["begriff", "Begriff # Sekante", "Bedeutung # Gerade, deren Steigung eine mittlere Änderungs&shy;rate ist", "Sie geht durch zwei Punkte des Graphen."],
+    ["begriff", "Begriff # Tangente", "Bedeutung # Gerade durch $(a|f(a))$ mit der Steigung $f′(a)$", "Sie hat mit dem Graphen dort Punkt und Steigung gemeinsam."],
+    ["begriff", "Begriff # Differenzen&shy;quotient", "Bedeutung # Änderung der $y$-Werte geteilt durch Änderung der $x$-Werte", "Zum Beispiel $~{f(5) - f(2)|5 - 2}$"],
+    ["begriff", "Begriff # Grenzwert", "Bedeutung # die 5, auf die $5 + h$ für $h → 0$ zustrebt", "Der Wert wird beliebig genau angenähert."],
+    ["begriff", "Begriff # lokale Änderungs&shy;rate", "Bedeutung # zum Beispiel die Tacho&shy;anzeige in genau einem Moment", "Sie ist die Ableitung an einer Stelle."],
+    ["darst", "Bild # Graph 1", "Ableitung # $f′(x) = 2$", "Der Graph ist eine Gerade mit der Steigung 2.", maeaKlein([-5, 5, -3, 3], function(x){ return 2*x - 1; })],
+    ["darst", "Bild # Graph 2", "Ableitung # $f′(x) = 2x - 2$", "Waagerechte Tangente bei $x = 1$, danach steigt der Graph.", maeaKlein([-5, 5, -3, 3], function(x){ return (x - 1)*(x - 1) - 2; })],
+    ["darst", "Bild # Graph 3", "Ableitung # $f′(x) = 2x + 2$", "Waagerechte Tangente bei $x = -1$, danach steigt der Graph.", maeaKlein([-5, 5, -3, 3], function(x){ return (x + 1)*(x + 1) - 2; })],
+    ["darst", "Bild # Graph 4", "Ableitung # $f′(x) = -2x$", "Waagerechte Tangente bei $x = 0$, danach fällt der Graph.", maeaKlein([-5, 5, -3, 3], function(x){ return 2 - x*x; })],
+    ["darst", "Situation # Ein Zug legt gleichmäßig 30 m pro Sekunde zurück.", "Ableitung # $s′(t) = 30$", "Die Geschwindigkeit ist die Ableitung des Wegs, hier konstant 30 m/s."],
+    ["erkl", "Aussage # $f(x)$ und $f(x) + 7$ haben dieselbe Ableitung.", "Grund # Beim Verschieben nach oben bleibt jede Steigung gleich.", "Die Konstante 7 fällt beim Ableiten weg."],
+    ["erkl", "Aussage # Bei $f(x) = 4x - 1$ ist $f′$ konstant.", "Grund # Der Graph ist eine Gerade.", "Eine Gerade ist überall gleich steil, hier mit der Steigung 4."],
+    ["erkl", "Aussage # Im Differenzen&shy;quotienten setzt man nicht sofort $h = 0$.", "Grund # Durch 0 kann man nicht teilen.", "Erst umformen und durch $h$ kürzen, dann $h → 0$ betrachten."],
+    ["erkl", "Aussage # Im Scheitelpunkt einer Parabel ist $f′(x) = 0$.", "Grund # Die Tangente verläuft dort waagerecht.", "Waagerecht heißt Steigung 0."],
+    ["erkl", "Aussage # Aus $f′(x) < 0$ folgt nicht $f(x) < 0$.", "Grund # Ein Graph kann auch über der $x$-Achse fallen.", "$f′$ gibt die Steigung an, nicht die Höhe."],
+    ["verf", "Gesucht # Steigung der Tangente an der Stelle 5", "Rechnung # $f′(5)$ berechnen", "Erst ableiten, dann 5 einsetzen."],
+    ["verf", "Gesucht # Steigung der Sekante von $x = 1$ bis $x = 5$", "Rechnung # $f(5) - f(1)$ durch 4 teilen", "Das ist die mittlere Änderungsrate auf $[1;5]$."],
+    ["verf", "Gesucht # $y$-Wert des Punkts an der Stelle 5", "Rechnung # $f(5)$ berechnen", "Den $y$-Wert liefert die Funktion selbst, nicht die Ableitung."],
+    ["verf", "Gesucht # Stellen mit waagerechter Tangente", "Rechnung # $f′(x) = 0$ lösen", "Eine waagerechte Gerade hat die Steigung 0."],
+    ["verf", "Gesucht # Stellen, an denen die Tangente parallel zu $y = 5x$ ist", "Rechnung # $f′(x) = 5$ lösen", "Parallele Geraden haben dieselbe Steigung."],
+    ["fehler", "Falsch # $f(x) = 6x$, also $f′(x) = 6x$", "Fehler # lineares Glied nicht abgeleitet", "Richtig ist $f′(x) = 6$."],
+    ["fehler", "Falsch # $f(x) = (x + 3)^{2}$, also $f′(x) = 2x$", "Fehler # Glied $6x$ beim Auflösen der Klammer vergessen", "$f(x) = x^{2} + 6x + 9$, also $f′(x) = 2x + 6$"],
+    ["fehler", "Falsch # $f(x) = 2x^{3}$, also $f′(x) = 3x^{2}$", "Fehler # Vorfaktor weggelassen", "Der Vorfaktor 2 bleibt stehen: $f′(x) = 2·3x^{2} = 6x^{2}$"],
+    ["fehler", "Falsch # $f(x) = x^{4}$, also $f′(x) = x^{3}$", "Fehler # alten Exponenten nicht als Faktor davorgesetzt", "Richtig ist $f′(x) = 4x^{3}$."]
+  ] },
+  kreuz:{ unter:"Wichtige Wörter rund um Änderungsraten, Ableitungsregeln und Tangenten", a:[
+    "Sekante # $y = 4x - 3$ trifft den Graphen von $x^{2}$ in $(1|1)$ und $(3|9)$: eine …",
+    "Tangente # $y = 4x - 4$ berührt den Graphen von $x^{2}$ im Punkt $(2|4)$: eine …",
+    "Steigung # In $y = -3x + 2$ gibt die Zahl $-3$ die … an.",
+    "Grenzwert # Für $h → 0$ kommt $6 + h$ der 6 beliebig nahe. Die 6 ist der …",
+    "Ableitung # $3x^{2}$ ist die … von $x^{3}$.",
+    "Potenzregel # Dass aus $x^{7}$ der Term $7x^{6}$ wird, sagt die …",
+    "Faktorregel # Aus $5·x^{2}$ wird $5·2x$. Dass die 5 stehen bleibt, sagt die …",
+    "Summenregel # Aus $x^{2} + x^{3}$ wird $2x + 3x^{2}$: Jedes Glied einzeln, das sagt die …",
+    "Exponent # In $x^{9}$ ist die 9 der …",
+    "Konstante # Die 8 in $x^{2} + 8$ hängt nicht von $x$ ab. Sie ist eine …",
+    "Intervall # $[2;5]$ enthält alle Zahlen von 2 bis 5. Das ist ein …",
+    "Parabel # Ist $f$ ganzrational vom Grad 3, so ist der Graph von $f′$ eine …",
+    "Gerade # Zu $f(x) = x^{2} + 5$ ist der Graph von $f′$ eine …",
+    "Quotient # $~{f(5) - f(2)|5 - 2}$ ist kein Produkt, sondern ein …",
+    "Geschwindigkeit # $s(t)$ ist der Weg eines Autos nach der Zeit $t$. Dann ist $s′(t)$ seine …",
+    "Änderungsrate # Von 10 °C auf 16 °C in 3 Stunden: 2 °C pro Stunde ist die mittlere …",
+    "Nullstelle # Der Graph von $f$ hat bei $x = 3$ seinen Scheitelpunkt. Dort hat $f′$ eine …",
+    "Ursprung # Der Graph von $f(x) = x^{3}$ ist punktsymmetrisch zum …",
+    "Tachometer # Gerät im Auto: Es zeigt an, wie viele km/h man gerade fährt.",
+    "skizzieren # Einen Graphen von Hand und nur ungefähr zeichnen"
+  ] }
+});
+/* ENDE PAKET mae_ableitung_klein */
 
 /* == ENDE SPIELE-PAKETE == */
 
