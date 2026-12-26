@@ -47622,6 +47622,81 @@ klPaket({ k:"ma8linear", fach:"Mathematik", stufe:"8", titel:"Lineare Funktionen
 });
 /* ENDE PAKET ma8_linear_klein */
 
+/* PAKET SPIELE ma8_lgs_klein */
+klPaket({ k:"ma8lgs", fach:"Mathematik", stufe:"8", titel:"Lineare Gleichungssysteme",
+  fehler:{ unter:"Probe, drei Rechenverfahren, zeichnerisch lösen, Anzahl der Lösungen, Sachaufgaben", a:[
+    ["Löse das Gleichungssystem mit dem Additionsverfahren.", "(I) $2x + 4y = 18$<br>(II) $2x - 3y = 4$", ["(I) − (II): $y = 14$", "In (II): $2x - 42 = 4$", "$2x = 46$, also $x = 23$", "Lösung: $(23|14)$"], 1, "Minus vor einer negativen Zahl übersehen", "(I) − (II): $7y = 14$",
+      "$4y - (-3y) = 7y$, also $y = 2$. In (II): $2x - 6 = 4$, also $x = 5$. Lösung: $(5|2)$"],
+    ["Löse das Gleichungssystem mit dem Additionsverfahren.", "(I) $x + 2y = 7$<br>(II) $3x - y = 7$", ["$y$ soll wegfallen, also rechne ich (II) mal 2.", "(II) mal 2: $6x - 2y = 7$", "Zu (I) addieren: $7x = 14$, also $x = 2$", "In (I): $2 + 2y = 7$, also $y = 2,5$"], 2, "rechte Seite nicht multipliziert", "(II) mal 2: $6x - 2y = 14$",
+      "Beide Seiten werden multipliziert. Dann ist $7x = 21$, also $x = 3$ und $y = 2$. Lösung: $(3|2)$"],
+    ["Löse das Gleichungssystem mit dem Gleichsetzungsverfahren.", "(I) $y = 3x - 2$<br>(II) $y = x + 8$", ["Gleichsetzen: $3x - 2 = x + 8$", "Auf beiden Seiten 2 addieren: $3x = x + 10$", "$x$ nach links bringen: $4x = 10$", "$x = 2,5$ und $y = 2,5 + 8 = 10,5$"], 3, "addiert statt subtrahiert", "$x$ nach links bringen: $2x = 10$",
+      "Auf beiden Seiten wird $x$ subtrahiert: $3x - x = 2x$. Also $x = 5$ und $y = 13$."],
+    ["Löse das Gleichungssystem zeichnerisch.", "(I) $y = -2x + 8$<br>(II) $2x - y = 4$", ["(I): $y$-Achsenabschnitt 8 und Steigung $-2$", "(II) umformen: $-y = -2x + 4$", "(II) nach $y$ aufgelöst: $y = 2x + 4$", "Ablesen: Die Geraden schneiden sich in $(1|6)$."], 3, "nicht alle Vorzeichen umgekehrt", "(II) nach $y$ aufgelöst: $y = 2x - 4$",
+      "Mal $-1$ gilt für **jeden** Summanden. Die richtigen Geraden schneiden sich in $(3|2)$. Probe in (II): $6 - 2 = 4$ ✓"],
+    ["Bestimme die Anzahl der Lösungen.", "(I) $y = 3x + 2$<br>(II) $2y = 6x + 4$", ["(I) in (II): $2·(3x + 2) = 6x + 4$", "$6x + 4 = 6x + 4$", "$0 = 0$", "Das Gleichungssystem hat keine Lösung."], 4, "wahre Aussage falsch gedeutet", "Das Gleichungssystem hat unendlich viele Lösungen.",
+      "$0 = 0$ ist immer wahr. (II) ist das Doppelte von (I), die beiden Geraden liegen aufeinander."],
+    ["Prüfe, ob $(2|5)$ eine Lösung ist.", "(I) $y = 2x + 1$<br>(II) $x + y = 7$", ["Einsetzen in (I): $2 = 2 · 5 + 1$", "$2 = 11$ ist falsch.", "$(2|5)$ ist keine Lösung."], 1, "$x$ und $y$ vertauscht", "Einsetzen in (I): $5 = 2 · 2 + 1$",
+      "Zuerst steht der $x$-Wert: $x = 2$ und $y = 5$. (I) stimmt und (II) auch: $2 + 5 = 7$. $(2|5)$ ist die Lösung."],
+    ["In einer Kita stehen 12 Fahrzeuge: $x$ Dreiräder und $y$ Fahrräder, zusammen 29 Räder. Wie viele sind es jeweils?", "", ["Anzahl der Fahrzeuge: $x + y = 12$", "Anzahl der Räder: $2x + 3y = 29$", "$x = 12 - y$ einsetzen: $24 + y = 29$", "$y = 5$ und $x = 7$", "Es sind 7 Dreiräder und 5 Fahrräder."], 2, "Räder den falschen Fahrzeugen zugeordnet", "Anzahl der Räder: $3x + 2y = 29$",
+      "Dreiräder ($x$) haben 3 Räder. Es sind 5 Dreiräder und 7 Fahrräder: $15 + 14 = 29$ ✓"],
+    ["Eine Karte für Erwachsene ($x$ €) kostet 3 € mehr als eine für Kinder ($y$ €). 2 Erwachsene und 3 Kinder zahlen 41 €. Wie teuer ist jede Karte?", "", ["Preisunterschied: $y = x + 3$", "Zusammen: $2x + 3·(x + 3) = 41$", "$5x + 9 = 41$, also $x = 6,4$", "Erwachsene 6,40 €, Kinder 9,40 €"], 1, "„mehr als“ falsch herum übersetzt", "Preisunterschied: $x = y + 3$",
+      "Zum kleineren Preis $y$ kommen 3 € dazu. Aus $2·(y + 3) + 3y = 41$ folgt $y = 7$: Kinder 7 €, Erwachsene 10 €."]
+  ] },
+  memory:{ unter:"Verfahren, Geraden und Texte, Gründe, erste Schritte und typische Fehler", a:[
+    ["begriff", "Begriff # Einsetzungs&shy;verfahren", "Bedeutung # In einer Gleichung wird eine Variable durch einen Term ersetzt.", "Zum Beispiel $y = 2x$ in $x + y = 9$: $x + 2x = 9$"],
+    ["begriff", "Begriff # Gleichsetzungs&shy;verfahren", "Bedeutung # Aus zwei Termen für $y$ wird eine Gleichung nur mit $x$.", "Zum Beispiel $y = 2x$ und $y = x + 4$: $2x = x + 4$"],
+    ["begriff", "Begriff # Additions&shy;verfahren", "Bedeutung # Beim Addieren der Gleichungen fällt eine Variable weg.", "Zum Beispiel $x + y = 9$ und $x - y = 1$: $2x = 10$"],
+    ["begriff", "Begriff # Zahlenpaar", "Bedeutung # gibt $x$ und $y$ in fester Reihenfolge an", "$(3|5)$ bedeutet $x = 3$ und $y = 5$."],
+    ["begriff", "Begriff # Probe", "Bedeutung # prüft eine Lösung in beiden Gleichungen", "Nur eine Gleichung zu prüfen reicht nicht."],
+    ["darst", "Bild # zwei Geraden", "Lösung # $(3|1)$", "Schnittpunkt: 3 nach rechts, 1 nach oben", eDia({xmin:-4, xmax:5, ymin:-1.4, ymax:4.4, gx:1, gy:1, vorn:1, fn:[function(x){ return x - 2; }, function(x){ return 4 - x; }]})],
+    ["darst", "Bild # zwei Geraden", "Lösung # $(1|3)$", "Schnittpunkt: 1 nach rechts, 3 nach oben", eDia({xmin:-4, xmax:5, ymin:-1.4, ymax:4.4, gx:1, gy:1, vorn:1, fn:[function(x){ return x + 2; }, function(x){ return 4 - x; }]})],
+    ["darst", "Bild # zwei Geraden", "Lösung # keine", "Die Geraden sind parallel und haben keinen gemeinsamen Punkt.", eDia({xmin:-4, xmax:5, ymin:-1.4, ymax:4.4, gx:1, gy:1, vorn:1, fn:[function(x){ return x + 2; }, function(x){ return x - 1; }]})],
+    ["darst", "Text # $x$ ist dreimal so groß wie $y$.", "Gleichung # $x = 3y$", "Probe: Für $y = 2$ ist $x = 6$."],
+    ["darst", "Text # $x$ ist um 3 größer als $y$.", "Gleichung # $x = y + 3$", "Probe: Für $y = 2$ ist $x = 5$."],
+    ["erkl", "Aussage # $y = 2x + 1$ und $y = 2x - 5$ haben keine gemeinsame Lösung.", "Grund # gleiche Steigung, aber verschiedene $y$-Achsen&shy;abschnitte", "Die Geraden sind parallel und verschieden."],
+    ["erkl", "Aussage # $y = x + 4$ und $2y = 2x + 8$ haben unendlich viele gemeinsame Lösungen.", "Grund # Eine Gleichung ist ein Vielfaches der anderen.", "Beide beschreiben dieselbe Gerade."],
+    ["erkl", "Aussage # $y = 4x + 3$ und $y = -x + 9$ haben genau eine gemeinsame Lösung.", "Grund # Die Geraden haben verschiedene Steigungen.", "Sie schneiden sich in genau einem Punkt."],
+    ["erkl", "Aussage # Kein System aus zwei Geraden hat genau zwei Lösungen.", "Grund # Durch zwei Punkte geht nur eine Gerade.", "Bei zwei gemeinsamen Punkten liegen die Geraden aufeinander."],
+    ["erkl", "Aussage # Die einzelne Gleichung $x + y = 6$ hat unendlich viele Lösungen.", "Grund # Zu jedem $x$ passt $y = 6 - x$.", "Man darf $x$ frei wählen, zum Beispiel $(1|5)$, $(8|-2)$ und $(0,5|5,5)$"],
+    ["verf", "System # $y = 5x$<br>$3x + y = 24$", "Guter erster Schritt # $y$ durch $5x$ ersetzen", "$3x + 5x = 24$, also $x = 3$ und $y = 15$"],
+    ["verf", "System # $y = 2x + 3$<br>$y = 6x - 5$", "Guter erster Schritt # beide Terme für $y$ gleichsetzen", "$2x + 3 = 6x - 5$, also $x = 2$ und $y = 7$"],
+    ["verf", "System # $4x + y = 9$<br>$3x - y = 5$", "Guter erster Schritt # beide Gleichungen addieren", "$7x = 14$, also $x = 2$ und $y = 1$"],
+    ["verf", "System # $4x + y = 9$<br>$x + y = 0$", "Guter erster Schritt # eine Gleichung von der anderen subtrahieren", "$3x = 9$, also $x = 3$ und $y = -3$"],
+    ["verf", "System # $5x + y = 13$<br>$2x - 3y = -5$", "Guter erster Schritt # erste Gleichung mit 3 multiplizieren", "$15x + 3y = 39$, dann addieren: $17x = 34$, also $x = 2$ und $y = 3$"],
+    ["fehler", "Falsch # $y = x - 3$ in $2x - y = 8$:<br>$2x - x - 3 = 8$", "Fehler # Klammer um den Term vergessen", "Richtig: $2x - (x - 3) = 8$, also $x + 3 = 8$"],
+    ["fehler", "Falsch # $x + y = 5$ mal 4:<br>$4x + 4y = 5$", "Fehler # rechte Seite nicht mit multipliziert", "Richtig: $4x + 4y = 20$"],
+    ["fehler", "Falsch # $5x + y = 9$ minus $2x + y = 3$:<br>$3x + y = 6$", "Fehler # $y$ behalten, obwohl es wegfällt", "$y - y = 0$. Richtig: $3x = 6$, also $x = 2$ und $y = -1$"],
+    ["fehler", "Falsch # $x = 4$ und $y = 1$:<br>Lösung $(1|4)$", "Fehler # Reihenfolge der beiden Werte vertauscht", "Zuerst steht der $x$-Wert: $(4|1)$"]
+  ] },
+  domino:{ unter:"Gleichungssysteme lösen, mit allen drei Verfahren und in Sachaufgaben", kopf:"Jede Lösung heißt $a$. Setze sie in der nächsten Aufgabe für $a$ ein.", start:"$a = 2$", traegt:true, a:[
+    ["$y = a·x$ und $x + y = 12$. Wie groß ist $y$?", "$y = a·x$<br>$x + y = 12$<br>$y$?", "$a = 8$", "$x + 2x = 12$, also $x = 4$ und $y = 2 · 4 = 8$", "Ersetze $y$ in der zweiten Gleichung.",
+      "$a = 4$ # Das ist $x$. Gefragt ist $y$.", "$a = 24$ # Du hast 12 verdoppelt. 12 ist aber die Summe, nicht $x$."],
+    ["$x + y = a$ und $x - y = 2$. Wie groß ist $x$?", "$x + y = a$<br>$x - y = 2$<br>$x$?", "$a = 5$", "Addieren: $2x = 10$, also $x = 5$", "Was passiert mit $y$, wenn du beide Gleichungen addierst?",
+      "$a = 3$ # Das ist $y$. Gefragt ist $x$.", "$a = 10$ # Das ist erst $2x$. Teile noch durch 2."],
+    ["$y = 3x - a$ und $y = x + 7$. Wie groß ist $x$?", "$y = 3x - a$<br>$y = x + 7$<br>$x$?", "$a = 6$", "$3x - 5 = x + 7$, also $2x = 12$ und $x = 6$", "Beide Terme sind gleich $y$. Setze sie gleich.",
+      "$a = 13$ # Das ist $y$. Gefragt ist $x$.", "$a = 1$ # Du hast rechts 5 subtrahiert. Addiere 5 auf beiden Seiten."],
+    ["Das Zahlenpaar $(2|y)$ ist eine Lösung von $a·x - y = 3$. Wie groß ist $y$?", "$(2|y)$ in<br>$a·x - y = 3$", "$a = 9$", "$6 · 2 - y = 3$, also $12 - y = 3$ und $y = 9$", "Der erste Wert im Zahlenpaar gehört zu $x$.",
+      "$a = -9$ # Vor dem $y$ steht noch ein Minus.", "$a = 15$ # Du hast 3 addiert. Von 12 bis 3 geht es abwärts."],
+    ["$4x + y = a$ und $2x - y = 33$. Wie groß ist $x$?", "$4x + y = a$<br>addieren<br>$x$?", "$a = 7$", "Addieren: $6x = 42$, also $x = 7$", "Eine Variable fällt weg, wenn du addierst.",
+      "$a = 42$ # Das ist erst $6x$. Teile noch durch 6.", "$a = -19$ # Das ist $y$. Gefragt ist $x$."],
+    ["2 Hefte und 3 Stifte kosten $a$ €, 2 Hefte und 1 Stift kosten 4 €. Wie viel Euro kostet ein Stift?", "Hefte und<br>Stifte: $a$ €<br>Stift?", "$a = 1,5$", "Unterschied: 2 Stifte kosten 7 € − 4 € = 3 €, ein Stift also 1,50 €.", "Wodurch unterscheiden sich die beiden Einkäufe?",
+      "$a = 1,25$ # So viel kostet ein Heft.", "$a = 11$ # Du hast die Preise addiert. Der Unterschied hilft weiter."],
+    ["Die Geraden zu $y = a·x - 4$ und $y = -0,5x + 24$ schneiden sich. An welcher Stelle $x$?", "zwei<br>Geraden<br>$x$ von $S$?", "$a = 14$", "$1,5x - 4 = -0,5x + 24$, also $2x = 28$ und $x = 14$", "Am Schnittpunkt sind beide $y$-Werte gleich.",
+      "$a = 17$ # Das ist der $y$-Wert des Schnittpunkts.", "$a = 28$ # Das ist erst $2x$. Teile noch durch 2."],
+    ["Im Ferienlager stehen $a$ Zelte für 2 oder 5 Personen, zusammen 64 Plätze. Wie viele Fünferzelte sind es?", "$a$ Zelte<br>für 2 oder 5<br>64 Plätze", "$a = 12$", "$x + y = 14$ und $2x + 5y = 64$. Mit $x = 14 - y$: $28 + 3y = 64$, also $y = 12$", "Eine Gleichung zählt die Zelte, die andere die Plätze.",
+      "$a = 2$ # So viele Zweierzelte sind es.", "$a = 36$ # Das ist erst $3y$. Teile noch durch 3."],
+    ["$3x - y = 5$ und $a·x - 4y = c$ sollen unendlich viele Lösungen haben. Wie groß ist $c$?", "unendlich<br>viele<br>$c$?", "$a = 20$", "Die zweite Gleichung muss das Vierfache der ersten sein: $12x - 4y = 20$", "Mit welcher Zahl wurde die erste Gleichung multipliziert?",
+      "$a = 60$ # Aus $3x$ wird $12x$. Der Faktor ist 4, nicht 12.", "$a = -20$ # Auch aus $-y$ wird $-4y$ durch mal 4. Der Faktor ist positiv."],
+    ["Emil hat $a$ € und spart 4 € je Woche. Ylva hat 38 € und spart 3 €. Nach wie vielen Wochen haben beide gleich viel?", "Emil: $a$ €<br>Ylva: 38 €<br>Wochen?", "$a = 18$", "$y = 4x + 20$ und $y = 3x + 38$. Gleichsetzen: $x = 18$", "Wie viel holt Emil jede Woche auf?",
+      "$a = 92$ # So viel Euro haben dann beide. Gefragt sind die Wochen.", "$a = 58$ # Du hast die Beträge addiert. Es kommt auf den Unterschied an."],
+    ["Zwei Zahlen haben die Summe $a$ und den Unterschied 1. Wie heißt die größere?", "Summe $a$<br>Abstand 1<br>größere?", "$a = 9,5$", "$x + y = 18$ und $x - y = 1$. Addieren: $2x = 19$, also $x = 9,5$", "Stelle zwei Gleichungen auf und addiere sie.",
+      "$a = 8,5$ # Das ist die kleinere Zahl.", "$a = 19$ # Das ist erst das Doppelte der größeren Zahl."],
+    ["1 Pizza und 1 Saft kosten $a$ €, 2 Pizzen und 1 Saft kosten 17 €. Wie viel Euro kostet eine Pizza?", "Pizza und<br>Saft: $a$ €<br>Pizza?", "$a = 7,5$", "Der Unterschied ist genau eine Pizza: 17 € − 9,50 € = 7,50 €", "Was kommt beim zweiten Einkauf dazu?",
+      "$a = 26,5$ # Du hast die Preise addiert. Der Unterschied hilft weiter.", "$a = 3,75$ # Der Unterschied ist nur eine Pizza. Nicht mehr halbieren."]
+  ] }
+});
+/* ENDE PAKET ma8_lgs_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
