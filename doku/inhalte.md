@@ -42,7 +42,10 @@ In `klPaket` genügt „ (eA)“ am Textende, beim Memory hinter der Art der ers
 Karte (`"Begriff (eA) # …"`). Zuordnung Mathematik nach den Fachanforderungen:
 Scharen, Ortskurven, Integralfunktion und Sigma-Regeln sind gA. eA sind ln- und
 Umkehrfunktion, uneigentliche Integrale, Rotationsvolumen, Abstände, Lotfußpunkt,
-Spiegelpunkt, Spatvolumen, Normalverteilung, Schätzen und Testen. Allgemeine
+Spiegelpunkt, Schnittgerade zweier Ebenen, Spatvolumen, stetige Verteilung,
+Normalverteilung, Schätzen und Testen. Dazu in Q1 und Q2 (nicht in Klasse 10)
+Exponentialgleichungen, Logarithmengesetze und die Stammfunktion von e^(kx), auch
+als nötiger Schritt einer Aufgabe, etwa bei der Halbwertszeit. Allgemeine
 Wörter (Abstand, Stichprobe, Varianz) bleiben ohne Marke. Begriffe der
 Buchstabenrunde, die schon in der Mittelstufe vorkommen, ebenfalls.
 
