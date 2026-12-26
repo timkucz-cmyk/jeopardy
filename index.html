@@ -36876,7 +36876,7 @@ var DM_Q1_EBENEN = {
       h:"Welche beiden Koordinaten dürfen jeden Wert haben?",
       b:[["zur "+dmU(agM("x1x3")+"-Ebene"), "Die dritte Koordinate ist festgelegt, sie ist nicht beliebig."],
          ["zur "+dmU(agM("x2x3")+"-Ebene"), "Auch die erste Koordinate ist beliebig."]] },
-    { q:"Welchen Punkt enthält die Ebene "+agM("G: 2x1 + x2 + 2x3 = 0")+" sicher?", k:agM("2x1 + x2")+" "+agM("+ 2x3 = 0")+"<br>enthält?",
+    { q:"Welcher Punkt liegt in jeder Ebene mit rechter Seite 0, zum Beispiel in "+agM("G: 2x1 + x2 + 2x3 = 0")+"?", k:"rechte Seite 0:<br>immer dabei?",
       e:"den Ursprung", s:"(0|0|0) eingesetzt ergibt 0 = 0.",
       h:"Für welchen Punkt wird die linke Seite 0?",
       b:[["den Punkt "+dmU("(2|1|2)"), "Das sind die Koordinaten des Normalenvektors. Setze sie ein."],
@@ -39817,7 +39817,7 @@ function srNormal(){
   var n = srNv(Math.random() < 0.5, 5), d = srZufall(2, 9), m = n.indexOf(0), i = m < 0 ? srZufall(0, 2) : m, j = (i + srZufall(1, 2)) % 3, k = srAus([1, 1, 1, 2, -1]), r = n.map(function(x){ return x && k * x; });
   var vz = "Koordinate " + (j + 1) + " ist der Faktor " + srD(n[j]) + " vor " + SRQ1_X[j] + (k === 1 ? "." : ", mal " + srKlammer(k) + ".");
   return srTripel("Welcher Vektor ist ein Normalenvektor der Ebene?", srEb(n, d, "E"), r, i, m < 0 ? k * d : srAus([1, d]) * k, j, -r[j],
-    [m < 0 ? "Die rechte Seite " + d + " gehört nicht zum Normalenvektor." : SRQ1_X[i] + " fehlt, also ist Koordinate " + (i + 1) + " gleich 0.", vz],
+    [m < 0 ? (Math.abs(n[i]) === d ? "Koordinate " + (i + 1) + " ist der Faktor " + srD(n[i]) + " vor " + SRQ1_X[i] + (k === 1 ? "." : ", mal " + srKlammer(k) + ".") : "Die rechte Seite " + d + " gehört nicht zum Normalenvektor.") : SRQ1_X[i] + " fehlt, also ist Koordinate " + (i + 1) + " gleich 0.", vz],
     k === 1 ? "Die Faktoren vor " + AG_X1 + ", " + AG_X2 + " und " + AG_X3 + " sind die Koordinaten." : "Faktoren ablesen, hier mal " + srKlammer(k) + ": Auch Vielfache sind Normalenvektoren.", srV);
 }
 var srRechts = srAusgewogen(function(){
@@ -44332,7 +44332,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Verdopplungs­zeit # Zeit bis zum Zweifachen",
     "Leonhard Euler # Schweizer Mathematiker, nach dem die Zahl $e$ benannt ist",
     "Definitions­lücke # Stelle, die man nicht einsetzen darf",
-    "Exponent # Er entscheidet, ob $e^{kx}$ steigt oder fällt"
+    "Exponent # Hochzahl einer Potenz, bei $e^{2x}$ ist das $2x$"
   ], [
     "$f′(x) = e^{x}$ # Ableitung # Leite $f(x) = e^{x}$ ab.",
     "$f′(x) = 2e^{2x}$ # Ableitung # Leite $f(x) = e^{2x}$ ab.",
@@ -44355,7 +44355,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Skalarprodukt # Ergebnis ist eine Zahl, null bei rechtem Winkel",
     "orthogonal # senkrecht zueinander",
     "Ebene # flache, unbegrenzte Fläche im Raum",
-    "Normalenvektor # steht senkrecht auf der Ebene",
+    "Normalenvektor # Vektor, der senkrecht auf der Ebene steht",
     "Parameterform # Stützvektor und zwei Spannvektoren",
     "Koordinaten­form # $ax_{1} + bx_{2} + cx_{3} = d$",
     "Normalenform # mit Stützpunkt und Normalenvektor",
@@ -44365,7 +44365,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Durchstoßpunkt # Dort trifft eine Gerade die Ebene",
     "Schnittgerade # alle gemeinsamen Punkte zweier Ebenen, die nicht parallel sind (eA)",
     "Lotfußpunkt # Dort trifft die senkrechte Gerade auf die Ebene (eA)",
-    "Lotgerade # steht senkrecht auf der Ebene (eA)",
+    "Lotgerade # Gerade durch einen Punkt, senkrecht zur Ebene (eA)",
     "Abstand # kürzeste Entfernung",
     "Schnittwinkel # Winkel zwischen zwei Geraden oder Ebenen",
     "Hessesche Normalform # Damit berechnet man Abstände zur Ebene (eA)",
@@ -44373,14 +44373,14 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Spiegelpunkt # gleicher Abstand auf der anderen Seite (eA)",
     "drei Punkte # legen eine Ebene fest, wenn sie nicht auf einer Geraden liegen"
   ], [
-    "0 # Skalarprodukt # Berechne [1;2;0] · [−2;1;5].",
-    "11 # Skalarprodukt # Berechne [1;2;0] · [3;4;7].",
+    "0 # Skalarprodukt # Berechne [1;2;0] ∘ [−2;1;5].",
+    "11 # Skalarprodukt # Berechne [1;2;0] ∘ [3;4;7].",
     "[2;−1;4] # Normalenvektor # Lies einen Normalenvektor ab: $2x_{1} − x_{2} + 4x_{3} = 8$",
     "orthogonal # Beziehung # Das Skalarprodukt zweier Vektoren ist null, keiner ist der Nullvektor. Wie stehen sie zueinander?",
     "(4 | 0 | 0) # Spurpunkt # Wo schneidet $x_{1} + 2x_{2} + 4x_{3} = 4$ die $x_{1}$-Achse?",
     "$x_{3} = 0$ # Ebenengleichung # Welche Gleichung hat die $x_{1}x_{2}$-Ebene?",
     "Gerade # Schnittmenge # Zwei Ebenen sind nicht parallel. Was ist ihre Schnittmenge?",
-    "parallel # Lage der Ebenen # Zwei Ebenen haben dieselben Normalenvektoren, aber verschiedene Punkte. Wie liegen sie?",
+    "echt parallel # Lage der Ebenen # Zwei Ebenen haben denselben Normalenvektor, aber keinen gemeinsamen Punkt. Wie liegen sie?",
     "3 # Länge # Wie lang ist der Normalenvektor [2;2;1]?",
     "Punkt liegt in der Ebene # Punktprobe # Prüfe, ob (1 | 1 | 1) in $x_{1} + x_{2} + x_{3} = 3$ liegt.",
     "5 # Abstand # Wie weit ist der Punkt (2 | 3 | 5) von der $x_{1}x_{2}$-Ebene entfernt? (eA)",
@@ -44388,7 +44388,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "$x_{1} + x_{2} + x_{3} = 1$ # Ebenengleichung # Eine Ebene schneidet alle drei Achsen bei 1. Wie heißt die Koordinatenform?",
     "Gerade parallel zur Ebene oder in ihr # Lage # Der Richtungsvektor einer Geraden steht senkrecht auf dem Normalenvektor der Ebene. Was folgt?",
     "[0;0;1] # Kreuzprodukt # Berechne das Kreuzprodukt von [1;0;0] und [0;1;0].",
-    "$cos(α) = {a⃗ · b⃗/|a⃗| · |b⃗|}$ # Formel # Wie berechnet man den Winkel zwischen zwei Vektoren?"
+    "$cos(α) = {a⃗ ∘ b⃗/|a⃗| · |b⃗|}$ # Formel # Wie berechnet man den Winkel zwischen zwei Vektoren?"
   ]),
   snSatzAus("binomialq1", "Mathematik", "Q1", "Binomial- und Normalverteilung", "Bernoulli-Kette, Erwartungswert, Sigma-Regeln", [
     "Bernoulli-Experiment # nur zwei Ausgänge: Treffer oder Niete",
