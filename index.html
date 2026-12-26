@@ -28100,6 +28100,103 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"Q2", titel:"Normalverteilung, Schätze
 });
 /* ENDE PAKET maq2_stochastik */
 
+/* PAKET QUIZ phe_kreis */
+/* vier kleine Bilder A bis D nebeneinander, je 140 x 124, breiter als die uebrigen Bilder */
+function phkrVier(b){
+  return phdySvg(560, 124, b.map(function(t, i){
+    return '<g transform="translate(' + i*140 + ' 0)">' + t + phdyTxt(10, 20, "ABCD".charAt(i)) + '</g>';
+  }).join("")).replace('font-size:19px"', 'font-size:19px; max-width:min(100%, 640px)"');
+}
+/* Drehscheibe mit zwei Punkten; a, b Pfeillaengen innen und aussen, rad: Pfeile nach aussen */
+function phkrScheibe(a, b, rad){
+  return phkrKreis(66, 66, 46, 1) + phdyWeg("M60 66h12M66 60v12") + [[rad ? 84 : 86, a], [112, b]].map(function(p){
+    return phdyPf(p[0], 66, p[0] + (rad ? p[1] : 0), 66 - (rad ? 0 : p[1])) + phkrPkt(p[0], 66);
+  }).join("");
+}
+/* Wagen im hoechsten Punkt; k = [[x-Versatz, Laenge nach unten, Index]] */
+function phkrOben(k){
+  return phdyWeg("M10 52A108 108 0 0 1 130 52") + '<rect x="38" y="41" width="64" height="18" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/>' + k.map(function(p){
+    return phdyPf(70 + p[0], 50, 70 + p[0], 50 + p[1]) + phdyTxt(70 + p[0] + (p[1] < 0 ? 20 : 0), p[1] < 0 ? 20 : 68 + p[1], '<tspan style="font-style:italic">F</tspan><tspan dy="4" style="font-size:14px">' + p[2] + '</tspan>');
+  }).join("");
+}
+/* Kugel am Faden von oben, Faden reisst in P */
+function phkrFaden(){
+  return phdySvg(480, 176, phkrKreis(200, 115, 55) + phdyWeg("M200 115V60", 1) + phkrPkt(200, 115) + phdyPf(136, 96, 150, 72, "--fg-1") +
+    '<path d="M200 60C250 61 290 92 290 142" style="stroke:var(--mathe); stroke-width:3.5; fill:none"/>' + phdyPf(290, 140, 290, 150) +
+    phdyPf(200, 60, 330, 60) + phdyPf(200, 60, 290, 14) + phdyPf(200, 60, 200, 10) +
+    '<circle cx="200" cy="60" r="8" style="fill:var(--fg-1)"/>' + phdyTxt(182, 54, "P") +
+    phdyTxt(308, 154, "A") + phdyTxt(347, 67, "B") + phdyTxt(307, 20, "C") + phdyTxt(181, 20, "D"));
+}
+/* Kettenkarussell mit einem Sitz, Drehachse links */
+function phkrKette(){
+  var x = 300, y = 97;
+  return phdySvg(480, 172, phdyWeg("M130 8V162M90 162H170M130 20H249") + phdyWeg("M249 20L" + x + " " + y) +
+    phdyPf(x, y, x - 78, y) + phdyPf(x, y, x - 35, +(y - 53).toFixed(1)) + phdyPf(x, y, x + 78, y) + phdyPf(x, y, x, y + 62) +
+    '<circle cx="' + x + '" cy="' + y + '" r="10" style="fill:var(--fg-1)"/>' +
+    phdyTxt(x - 92, y + 7, "A") + phdyTxt(x - 14, y - 47, "B") + phdyTxt(x + 92, y + 7, "C") + phdyTxt(x + 17, y + 64, "D") + phdyTxt(66, 90, "Drehachse"));
+}
+/* Hoehe eines Randpunkts, T = 0,4 s */
+function phkrHoehe(){
+  var d = "", g = "", t = "", i;
+  function X(z){ return 55 + 49*z; }          /* z in 0,1 s */
+  function Y(h){ return +(140 - 1.4*h).toFixed(1); }
+  for(i = 0; i <= 80; i++) d += (i ? "L" : "M") + X(i/10).toFixed(1) + " " + Y(40 - 30*Math.cos(2*Math.PI*i/40));
+  for(i = 0; i <= 8; i++){ g += "M" + X(i) + " 28V140"; t += '<text x="' + X(i) + '" y="160" text-anchor="middle">' + (i ? "0," + i : "0") + '</text>'; }
+  for(i = 0; i <= 80; i += 40){ g += "M55 " + Y(i) + "H447"; t += '<text x="47" y="' + (Y(i) + 6) + '" text-anchor="end">' + i + '</text>'; }
+  return phdySvg(480, 184, '<path d="' + g + '" style="stroke:var(--line-2); stroke-width:1; fill:none"/><g style="fill:var(--fg-3)">' + t + '</g>' +
+    '<path d="M55 140H468m-8 -5l8 5l-8 5M55 140V8m-5 8l5 -8l5 8" style="stroke:var(--fg-3); stroke-width:1.8; fill:none"/>' +
+    '<g style="fill:var(--fg-1); font-weight:600"><text x="447" y="181" text-anchor="end">t in s</text><text x="67" y="18">Höhe in cm</text></g>' +
+    '<path d="' + d + '" style="fill:none; stroke:var(--mathe); stroke-width:3.5"/>');
+}
+Q_SAETZE.push({ fach:"Physik", stufe:"E", titel:"Kreisbewegung",
+  unter:"E-Phase, Training: Umlaufdauer und Frequenz, Bahn- und Winkelgeschwindigkeit, Zentripetalkraft, Kurvenfahrt, Looping und Kuppe, Drehimpuls. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Umlaufdauer und Frequenz", "Bahn- und Winkelgeschwindigkeit", "Zentripetalkraft", "Kurve und Karussell", "Looping, Mulde, Kuppe", "Drehimpuls"],
+  fragen:jQ([
+    [0, "Der Rotor einer Windkraftanlage dreht sich mit der Frequenz 0,25 Hz. Was bedeutet das?", ["Eine Umdrehung dauert 4 s.", "Eine Umdrehung dauert 0,25 s.", "Er dreht sich 4-mal pro Sekunde.", "Er dreht sich 25-mal pro Minute."], "$T = ~{1|f} = ~{1|0,25 [Hz]} = 4 [s]$. In einer Minute sind das 15 Umdrehungen."],
+    [0, "Welche Frequenz hat der Sekundenzeiger einer Uhr?", ["$~{1|60} [Hz]$", "$60 [Hz]$", "$1 [Hz]$", "$~{1|3600} [Hz]$"], "Ein Umlauf dauert 60 s, also $f = ~{1|60 [s]}$. 60 s ist die Umlaufdauer."],
+    [0, "Eine Festplatte dreht sich mit 7200 Umdrehungen pro Minute. Wie groß ist die Frequenz?", ["120 Hz", "7200 Hz", "720 Hz", "12 Hz"], "Frequenz heißt Umdrehungen pro Sekunde: $7200 : 60 = 120$"],
+    [0, "Ein Rad dreht sich um 270°. Wie groß ist der Drehwinkel im Bogenmaß?", ["$~{3|2}π$", "$~{3|4}π$", "$~{2|3}π$", "$3π$"], "270° sind drei Viertel einer vollen Drehung: $~{3|4}·2π = ~{3|2}π$"],
+    [0, "Das Diagramm zeigt die Höhe eines Punkts am rotierenden Rad. Wie groß ist die Frequenz?", ["2,5 Hz", "0,4 Hz", "5 Hz", "2 Hz"], "Von Tiefpunkt zu Tiefpunkt vergehen $T = 0,4 [s]$, also $f = ~{1|0,4 [s]} = 2,5 [Hz]$. 0,4 ist der Wert der Umlaufdauer.", phkrHoehe()],
+
+    [1, "Eine Töpferscheibe dreht sich in 2 s um 90°. Wie groß ist die Winkelgeschwindigkeit?", ["$~{π|4} [s]^{-1}$", "$~{π|2} [s]^{-1}$", "$π [s]^{-1}$", "$45 [s]^{-1}$"], "90° sind im Bogenmaß $~{π|2}$. Geteilt durch 2 s ergibt das $~{π|4} [s]^{-1}$."],
+    [1, "Welches Bild zeigt die Geschwindigkeiten zweier Punkte auf einer Drehscheibe?", ["Bild A", "Bild B", "Bild C", "Bild D"], "Die Geschwindigkeit ist tangential gerichtet. Wegen $v = ω·r$ ist sie außen größer.",
+      phkrVier([phkrScheibe(34, 34), phkrScheibe(52, 23), phkrScheibe(23, 53), phkrScheibe(18, 22, 1)]), {fest:1, r:2}],
+    [1, "Auf einem Karussell sitzt Amal 2 m und Juna 6 m von der Achse entfernt. Juna bewegt sich mit 3 m/s. Wie schnell ist Amal?", ["1 m/s", "3 m/s", "9 m/s", "1,5 m/s"], "Gleiche Winkelgeschwindigkeit, ein Drittel des Radius: also auch ein Drittel der Bahngeschwindigkeit."],
+    [1, "Zwei Räder rollen gleich schnell nebeneinander her. Rad 2 hat den doppelten Radius. Wie groß ist seine Winkelgeschwindigkeit?", ["halb so groß wie bei Rad 1", "doppelt so groß wie bei Rad 1", "genauso groß wie bei Rad 1", "viermal so groß wie bei Rad 1"], "$ω = ~{v|r}$: gleiches $v$, doppeltes $r$"],
+    [1, "Ein Zahnrad mit 40 Zähnen treibt direkt eines mit 10 Zähnen an. Es dreht sich einmal im Uhrzeigersinn. Was macht das kleine Rad?", ["4 Drehungen gegen den Uhrzeigersinn", "4 Drehungen im Uhrzeigersinn", "$~{1|4}$ Drehung gegen den Uhrzeigersinn", "$~{1|4}$ Drehung im Uhrzeigersinn"], "40 Zähne greifen ineinander, das sind 4 Runden für das kleine Rad. An der Berührstelle laufen beide in dieselbe Richtung, also ist der Drehsinn entgegengesetzt."],
+    [1, "Der Äquator ist etwa 40 000 km lang. Wie schnell bewegt sich dort ein Haus durch die Drehung der Erde um ihre Achse?", ["etwa 1700 km/h", "etwa 170 km/h", "etwa 17 000 km/h", "etwa 40 000 km/h"], "Ein Umlauf dauert 24 h: $40 000 : 24 ≈ 1700$"],
+
+    [2, "Eine Kugel kreist am Faden (von oben gesehen). In P reißt er. Welchen Weg nimmt sie?", ["Weg A", "Weg B", "Weg C", "Weg D"], "Ohne Fadenkraft gilt der Trägheitssatz: Sie fliegt geradeaus in Richtung ihrer momentanen Geschwindigkeit, also tangential.", phkrFaden(), {fest:1, r:1}],
+    [2, "Die resultierende Kraft auf einen bewegten Körper steht immer senkrecht zur Bewegungsrichtung. Was ändert sie?", ["nur die Richtung der Geschwindigkeit", "nur den Betrag der Geschwindigkeit", "Betrag und Richtung der Geschwindigkeit", "weder Betrag noch Richtung"], "Die Kraft hat keinen Anteil in Bewegungsrichtung. Der Betrag bleibt gleich, die Bewegung ist trotzdem beschleunigt."],
+    [2, "Was gilt für die Zentripetalkraft bei einer gleichförmigen Kreisbewegung? (Sicht von außen)", ["Sie ist die Resultierende aller Kräfte.", "Sie wirkt zusätzlich zu den anderen Kräften.", "Sie gleicht die Zentrifugalkraft aus.", "Sie zeigt in Bewegungsrichtung."], "Gewichts-, Faden- oder Reibungskraft ergeben zusammen die Zentripetalkraft. Sie ist keine weitere Kraft."],
+    [2, "Für eine Kugel auf einer Kreisbahn sind 4 N Zentripetalkraft nötig. Nun kreist eine halb so schwere Kugel doppelt so schnell auf derselben Bahn. Welche Kraft ist nötig?", ["8 N", "4 N", "16 N", "2 N"], "$F_{Z} = ~{m·v^{2}|r}$: Faktor $~{1|2}·2^{2} = 2$"],
+    [2, "Eine Läuferin läuft mit 6 m/s durch eine Stadionkurve mit $r = 36 [m]$. Wie groß ist ihre Zentripetalbeschleunigung?", ["$1 [m/s²]$", "$0 [m/s²]$", "$6 [m/s²]$", "$36 [m/s²]$"], "$a_{Z} = ~{v^{2}|r} = ~{36|36} [m/s²]$. Sie ist nicht null, obwohl das Tempo konstant ist."],
+    [2, "Messreihe, $m$ und $v$ fest:<br>$r = 0,2 [m]$, $F_{Z} = 6,0 [N]$<br>$r = 0,4 [m]$, $F_{Z} = 3,0 [N]$<br>$r = 0,8 [m]$, $F_{Z} = 1,5 [N]$<br>Welche Auftragung ergibt eine Ursprungsgerade?", ["$F_{Z}$ über $~{1|r}$", "$F_{Z}$ über $r$", "$F_{Z}$ über $r^{2}$", "$F_{Z}$ über $~{1|r^{2}}$"], "Doppelter Radius, halbe Kraft: Das Produkt $F_{Z}·r$ ist immer 1,2 N·m. Also ist $F_{Z}$ proportional zu $~{1|r}$."],
+    [2, "Eine Münze liegt auf einem rotierenden Drehteller und rutscht nicht. Welche Kraft führt nur ein mitdrehender Beobachter ein?", ["die Zentrifugalkraft", "die Haftreibungskraft", "die Gewichtskraft", "die Normalkraft"], "Für ihn ruht die Münze. Er braucht eine Scheinkraft nach außen. Von außen gesehen genügt die Haftreibungskraft als Zentripetalkraft."],
+
+    [3, "Ein Kleinbus fährt durch eine ebene Kurve, einmal leer, einmal voll besetzt. Die Haftreibungszahl ist gleich. Ab welchem Tempo rutscht er?", ["beide Male ab demselben Tempo", "voll besetzt schon bei kleinerem Tempo", "leer schon bei kleinerem Tempo", "voll besetzt erst bei doppeltem Tempo"], "Nötige Zentripetalkraft und größte Haftreibungskraft wachsen beide mit der Masse. Sie kürzt sich."],
+    [3, "Bei 15 m/s braucht ein Auto in einer Kurve 3 kN Zentripetalkraft. Die Haftreibung schafft höchstens 7 kN. Bleibt es bei 30 m/s in der Spur?", ["Nein, es braucht 12 kN.", "Ja, es braucht nur 6 kN.", "Ja, es braucht weiter 3 kN.", "Nein, es braucht 9 kN."], "Doppeltes Tempo heißt vierfache Zentripetalkraft: $4·3 [kN] = 12 [kN]$"],
+    [3, "Eine ebene Kurve hat den vierfachen Radius einer anderen, die Haftreibungszahl ist gleich. Wie groß ist die Höchstgeschwindigkeit?", ["doppelt so groß", "viermal so groß", "16-mal so groß", "genauso groß"], "$v_{max} = √{μ_{H}·g·r}$, also Faktor $√{4} = 2$"],
+    [3, "Eine Steilkurve ($r = 90 [m]$) ist um 45° geneigt. Bei welchem Tempo braucht man keine seitliche Reibung? ($tan(α) = ~{v^{2}|g·r}$, $g = 10 [m/s²]$)", ["30 m/s", "9 m/s", "45 m/s", "900 m/s"], "$tan(45°) = 1$, also $v^{2} = g·r = 900 [m²/s²]$ und $v = 30 [m/s]$"],
+    [3, "Welcher Pfeil zeigt die resultierende Kraft auf die Person im Kettenkarussell? (Sicht von außen)", ["Pfeil A", "Pfeil B", "Pfeil C", "Pfeil D"], "Gewichtskraft (D) und Kettenkraft (B) ergeben zusammen eine waagerechte Kraft zur Drehachse. Das ist die Zentripetalkraft.", phkrKette(), {fest:1, r:0}],
+    [3, "Am Kettenkarussell ist ein Sitz leer, der daneben besetzt. Welcher schwingt weiter nach außen? (gleich lange Ketten, ohne Luftwiderstand)", ["Beide schwingen gleich weit.", "Der besetzte schwingt weiter.", "Der leere schwingt weiter.", "Der leere hängt senkrecht."], "$tan(α) = ~{v^{2}|g·r}$ enthält keine Masse. Gewichtskraft und nötige Zentripetalkraft wachsen gleich stark."],
+
+    [4, "Ein Wagen fährt durch eine Mulde. Im tiefsten Punkt braucht Karim (60 kg) 300 N Zentripetalkraft. Wie stark drückt der Sitz auf ihn? ($g = 10 [N/kg]$)", ["mit 900 N", "mit 600 N", "mit 300 N", "mit 0 N"], "Die Resultierende zeigt nach oben: $F_{N} - F_{G} = F_{Z}$, also $F_{N} = 600 [N] + 300 [N]$"],
+    [4, "Welche Kräfte wirken auf einen schnellen Wagen oben im Looping? (Sicht von außen)", ["Bild A", "Bild B", "Bild C", "Bild D"], "Die Schiene liegt über dem Wagen und drückt nach unten. $F_{G}$ und $F_{N}$ ergeben zusammen die Zentripetalkraft. Sie ist keine dritte Kraft.",
+      phkrVier([phkrOben([[-14, 42, "G"], [14, -28, "N"]]), phkrOben([[-24, 42, "G"], [0, 26, "N"], [24, 56, "Z"]]), phkrOben([[0, 42, "G"]]), phkrOben([[-14, 42, "G"], [14, 26, "N"]])]), {fest:1, r:3}],
+    [4, "Im höchsten Punkt eines Loopings beträgt die Zentripetalkraft $3·F_{G}$. Welche Kraft übt die Schiene auf den Wagen aus?", ["$2·F_{G}$", "$3·F_{G}$", "$4·F_{G}$", "$1·F_{G}$"], "Gewichtskraft und Normalkraft zeigen beide zum Mittelpunkt: $F_{G} + F_{N} = 3·F_{G}$"],
+    [4, "Auf der Erde hebt ein Fahrzeug auf einer runden Kuppe ab 20 m/s ab. Was gilt auf einer gleich geformten Kuppe auf dem Mond?", ["Es hebt schon bei kleinerem Tempo ab.", "Es hebt erst bei größerem Tempo ab.", "Es hebt beim gleichen Tempo ab.", "Es kann ohne Luft nicht abheben."], "Grenzfall $F_{G} = F_{Z}$, also $v = √{g·r}$. Auf dem Mond ist $g$ kleiner."],
+    [4, "Im Auto fühlt man sich auf einer Kuppe kurz leichter. Warum? (Sicht von außen)", ["Der Sitz drückt schwächer nach oben.", "Die Gewichtskraft wird kleiner.", "Eine Zentrifugalkraft zieht nach oben.", "Die Masse nimmt kurz ab."], "Die Resultierende zeigt nach unten zum Kreismittelpunkt. Also ist die Normalkraft kleiner als die unveränderte Gewichtskraft."],
+    [4, "Ein Riesenrad dreht sich gleichmäßig. Wo drückt der Sitz am stärksten auf die Fahrgäste?", ["im tiefsten Punkt", "im höchsten Punkt", "auf halber Höhe", "überall gleich stark"], "Unten muss der Sitz die Gewichtskraft ausgleichen und zusätzlich die Kraft zum Mittelpunkt nach oben liefern."],
+
+    [5, "Emre sitzt mit angezogenen Armen auf einem rotierenden Drehstuhl. Nun streckt er zwei Hanteln zur Seite. Was passiert? (ohne Reibung)", ["Er dreht sich langsamer.", "Er dreht sich schneller.", "Er dreht sich gleich schnell weiter.", "Er bleibt sofort stehen."], "Die Masse ist weiter außen, das Trägheitsmoment $J$ steigt. $L = J·ω$ bleibt erhalten, also sinkt $ω$."],
+    [5, "Warum macht sich eine Turmspringerin beim Salto klein?", ["Ihr Trägheitsmoment sinkt.", "Ihr Drehimpuls steigt.", "Ihre Gewichtskraft sinkt.", "Ihre Masse sinkt."], "Der Drehimpuls bleibt in der Luft fast gleich. Bei kleinerem $J$ dreht sie sich schneller."],
+    [5, "Ein Reifen und eine massive Scheibe haben gleiche Masse und gleichen Radius. Welches Trägheitsmoment ist größer (Drehung um die Mittelachse)?", ["das des Reifens", "das der Scheibe", "Beide sind gleich groß.", "Das hängt von der Drehzahl ab."], "Beim Reifen liegt die Masse weiter außen. Es zählt der Abstand der Masse von der Drehachse."],
+    [5, "Ein Stern schrumpft, sein Trägheitsmoment sinkt auf ein Viertel. Sein Drehimpuls bleibt gleich. Wie ändert sich die Dauer einer Drehung?", ["Sie sinkt auf ein Viertel.", "Sie wird viermal so groß.", "Sie sinkt auf die Hälfte.", "Sie bleibt gleich."], "$ω$ wird viermal so groß. Wegen $T = ~{2π|ω}$ sinkt die Umlaufdauer auf ein Viertel."]
+  ])
+});
+/* ENDE PAKET phe_kreis */
+
 /* == ENDE QUIZ-PAKETE == */
 
 /* -----------------------------------------------------------------------
