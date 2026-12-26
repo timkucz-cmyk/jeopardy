@@ -7455,7 +7455,7 @@ KATALOGE.push({ id:"ma8_lgs",
       ["Geraden schneiden sich: **genau eine** Lösung", "Geraden sind parallel und verschieden: **keine** Lösung", "Geraden liegen aufeinander: **unendlich viele** Lösungen"]],
     ["I–II", "Gib an", "K1, K6", 2, "Anzahl ohne Rechnung", "**Gib** ohne Rechnung die Anzahl der Lösungen **an** und begründe.<br>a) $y = -3x + 2$ und $y = -3x - 4$<br>b) $y = -3x + 2$ und $y = 3x + 2$",
       ["a) **Keine:** gleiche Steigung, verschiedene Achsenabschnitte, also parallel.", "b) **Genau eine:** verschiedene Steigungen. Wegen $b = 2$ schneiden sie sich in $(0|2)$."]],
-    ["II", "Deute", "K2, K1", 3, "Rechenergebnis deuten", "Drei Gleichungssysteme mit $x$ und $y$ werden gelöst. Nach dem Umformen bleibt jeweils eine Zeile übrig:<br>a) $0 = 0$<br>b) $0 = 7$<br>c) $5x = 0$<br><br>**Deute** jedes Ergebnis.",
+    ["II", "Deute", "K2, K1", 3, "Rechenergebnis deuten", "Drei Gleichungssysteme mit $x$ und $y$ werden mit dem Additionsverfahren gelöst. Dabei entsteht jeweils diese Gleichung:<br>a) $0 = 0$<br>b) $0 = 7$<br>c) $5x = 0$ (die andere Gleichung enthält noch $y$)<br><br>**Deute** jedes Ergebnis.",
       ["a) Immer wahr: **unendlich viele** Lösungen, die Geraden liegen aufeinander.", "b) Immer falsch: **keine** Lösung, die Geraden sind parallel.", "c) $x = 0$ ist ein normaler Wert: **genau eine** Lösung. $y$ wird noch berechnet."]],
     ["II–III", "Ergänze", "K3, K6", 4, "Zweite Gleichung finden", "Gegeben ist $2x - 3y = 6$. **Ergänze** jeweils eine zweite Gleichung, sodass das System<br>a) keine Lösung,<br>b) unendlich viele Lösungen,<br>c) genau eine Lösung hat.",
       ["a) Gleiche linke Seite, andere rechte Seite: zum Beispiel $2x - 3y = 1$", "b) Vielfaches der Gleichung: zum Beispiel $4x - 6y = 12$", "c) Andere Steigung: zum Beispiel $x + y = 3$ mit der Lösung $(3|0)$"]],
@@ -8286,11 +8286,8 @@ KATALOGE.push({ id:"maq1_integral",
       ["Die Stammfunktion stimmt. Falsch ist $F(-1)$, denn $(-1)^{3} = -1$.", "$F(-1) = -1 - 1 = -2$", "$F(2) - F(-1) = 4 - (-2) = 6$"]],
     ["II", "Bestimme", "K6, K3", 4, "Obere Grenze gesucht", "**Bestimmen** Sie die Zahl $b > 0$, für die $∫_{0}^{b} (2x - 2) dx = 8$ gilt.",
       ["$F(x) = x^{2} - 2x$, also $F(b) - F(0) = b^{2} - 2b$", "$b^{2} - 2b - 8 = 0$", "$b_{1} = 4$ und $b_{2} = -2$", "Wegen $b > 0$ ist $b = 4$. Probe: $16 - 8 = 8$ ✓"]],
-    ["III", "Begründe", "K1, K5", 5, "Idee des Hauptsatzes", "$A(x)$ ist der Flächeninhalt unter dem Graphen von $f$ von 0 bis $x$. Rechts kommt ein schmaler Streifen der Breite $h$ dazu.<br><br>**Begründen** Sie mit dem Streifen, dass $A'(x) = f(x)$ gilt.",
-      ["Der Streifen hat den Inhalt $A(x + h) - A(x)$.", "Er ist fast ein Rechteck: $A(x + h) - A(x) ≈ f(x)·h$", "Teilen durch $h$: $~{A(x + h) - A(x)|h} ≈ f(x)$", "Für $h → 0$ wird links die Ableitung $A'(x)$ und die Näherung exakt. $A$ ist also eine Stammfunktion von $f$."],
-      maq1iFl({xmin:-0.5, xmax:6, ymin:-0.7, ymax:4, gx:1, gy:1, lx:20, ly:20, fn:[function(x){ return 1 + 0.6*x - 0.05*x*x; }],
-        fl:[[0, 3, function(x){ return 1 + 0.6*x - 0.05*x*x; }], [3, 3.6, function(x){ return 1 + 0.6*x - 0.05*x*x; }]],
-        tx:[[1.6, 0.8, "A(x)"], [2.95, -0.35, "x"], [3.8, -0.35, "x + h"], [5.2, 3.2, "f"]]})]
+    ["III", "Beurteile", "K1, K6", 5, "Integral eines Produkts", "Can sagt: „Das Integral eines Produkts ist das Produkt der beiden Integrale.“<br><br>**Beurteilen** Sie die Aussage für $f(x) = x$ und $g(x) = x$ auf $[0;1]$. **Bestimmen** Sie dann alle $b > 0$, für die Cans Weg auf $[0;b]$ zufällig den richtigen Wert liefert.",
+      ["Richtig: $∫_{0}^{1} x^{2} dx = ~{1|3}$. Cans Weg: $~{1|2}·~{1|2} = ~{1|4}$. Die Aussage ist **falsch**.", "Auf $[0;b]$: richtig $~{b^{3}|3}$, Cans Weg $~{b^{2}|2}·~{b^{2}|2} = ~{b^{4}|4}$", "Gleichsetzen: $~{b^{3}|3} = ~{b^{4}|4}$. Wegen $b > 0$ darf man durch $b^{3}$ teilen: $~{1|3} = ~{b|4}$", "Nur für $b = ~{4|3}$ passt es zufällig."]]
   ]),
   jK("Integral als Bilanz", [
     ["I", "Gib an", "K5", 1, "Integral und Flächeninhalt", "Die linke Fläche ist 8 FE groß, die rechte 2 FE.<br><br>**Geben** Sie $∫_{0}^{6} f(x) dx$ und den gesamten Flächeninhalt **an**.",
@@ -8584,7 +8581,7 @@ KATALOGE.push({ id:"phe_efeld",
     ["II–III", "Begründe", "Fachwissen", 4, "Dielektrikum", "Ein Plattenkondensator wird geladen und von der Quelle getrennt. Dann füllt man den Raum zwischen den Platten mit Kunststoff ($ε_{r} = 3$).<br><br>**Begründen** Sie, wie sich Ladung, Kapazität und Spannung ändern.",
       ["**Ladung gleich:** Sie kann nicht abfließen.", "**Kapazität dreifach:** $C = ε_{0}·ε_{r}·~{A|d}$", "**Spannung ein Drittel:** $U = ~{Q|C}$", "Ursache: Der Kunststoff wird polarisiert. Sein Gegenfeld schwächt das Feld zwischen den Platten."]],
     ["III", "Untersuche", "Erkenntnisgewinnung", 5, "Entladen des Kondensators", "Bei Stromausfall versorgt ein Kondensator ($470 [µF]$, $U_{0} = 12 [V]$) eine Schaltung mit $R = 10 [kΩ]$. Sie braucht mindestens 6,0 V. Es gilt $U(t) = U_{0}·e^{-t/(R·C)}$.<br><br>**Untersuchen** Sie, ob er 3,0 s überbrückt, und begründen Sie, wie sich die längste mögliche Überbrückungszeit verdoppeln lässt.",
-      ["$R·C = 10·10^{3}·470·10^{-6} [s] = 4,7 [s]$", "$U(3,0 [s]) = 12 [V]·e^{-3,0/4,7} ≈ 6,3 [V]$", "Das ist mehr als 6,0 V: **Ja**, er reicht, aber knapp ($t = 4,7 [s]·ln(2) ≈ 3,3 [s]$).", "Der Verlauf hängt nur von $~{t|R·C}$ ab. **Doppelte Kapazität** (oder doppelter Widerstand) verdoppelt die Zeit auf 6,5 s."]]
+      ["$R·C = 10·10^{3}·470·10^{-6} [s] = 4,7 [s]$", "$U(3,0 [s]) = 12 [V]·e^{-3,0/4,7} ≈ 6,3 [V]$", "Das ist mehr als 6,0 V: **Ja**, er reicht, aber knapp ($t = 4,7 [s]·ln(2) ≈ 3,3 [s]$).", "Der Verlauf hängt nur von $~{t|R·C}$ ab. **Doppelte Kapazität** (oder doppelter Widerstand) verdoppelt die Zeit auf 6,5 s. Auch $U_{0} = 24 [V]$ würde passen."]]
   ]),
   jK("Ladungen im Feld", [
     ["I", "Gib an", "Fachwissen", 1, "Elektronenvolt", "Ein Elektron wird aus der Ruhe mit 250 V beschleunigt.<br>$e = 1,60·10^{-19} [C]$<br><br>**Geben** Sie seine kinetische Energie in eV und in J **an**.",
@@ -8596,8 +8593,8 @@ KATALOGE.push({ id:"phe_efeld",
     ["II–III", "Begründe", "Fachwissen", 4, "Ablenkung im Querfeld", "Ein Elektron fliegt waagerecht zwischen die Platten.<br><br>**Begründen** Sie Form und Richtung seiner Bahn und **vergleichen** Sie mit einem Proton, das mit derselben Geschwindigkeit einfliegt.",
       ["Waagerecht wirkt keine Kraft: konstante Geschwindigkeit. Senkrecht wirkt die konstante Kraft $e·E$: gleichmäßig beschleunigt.", "Wie beim waagerechten Wurf entsteht eine **Parabel**, hier nach **unten** zur positiven Platte.", "**Proton:** gleich große Kraft nach **oben**. Wegen der etwa 1800-fachen Masse ist die Ablenkung viel kleiner."],
       pheElSvg(480, 240, pheElPlatten(150, 450, 50, 185, "−", "+") + pheElPunkt(45, 117) + pheElPf(45, 117, 125, 117) + pheElTxt(45, 100, "e⁻") + pheElTxt(98, 104, "v", 1))],
-    ["III", "Beurteile", "Bewertung", 5, "Millikan-Versuch", "Für die Ladung geladener Öltröpfchen ergibt sich in $10^{-19} [C]$:<br>3,2; 4,8; 8,0; 9,6; 4,8; 11,2<br><br>Mira: „Die Elementarladung beträgt $1,6·10^{-19} [C]$.“<br>Taro: „Es könnten auch $0,8·10^{-19} [C]$ sein.“<br>**Beurteilen** Sie beide Aussagen.",
-      ["Alle Werte sind Vielfache von 1,6: das 2-, 3-, 5-, 6-, 3- und 7-Fache. Miras Wert **passt**.", "Rechnerisch passt auch 0,8. Dann wären es aber **nur gerade** Vielfache. Werte wie 2,4 oder 4,0 fehlen.", "Sechs Messungen schließen Taros Wert nicht streng aus. Je mehr Messungen ohne solche Werte, desto **unwahrscheinlicher** wird er. Bis heute fand man sie bei freien Ladungen nie."]]
+    ["III", "Beurteile", "Bewertung", 5, "Schneller am Ziel?", "Ein Elektron startet aus der Ruhe an der negativen Platte und fliegt im Vakuum zur positiven. Es soll dort doppelt so schnell ankommen wie bisher (nicht relativistisch).<br><br>Mira: „Dazu muss man die Spannung verdoppeln.“<br>Taro: „Man kann auch den Plattenabstand halbieren, bei gleicher Spannung.“<br>**Beurteilen** Sie beide Vorschläge. **Geben** Sie auch **an**, wie sich bei Taros Vorschlag die Flugzeit ändert.",
+      ["$~{1|2}·m·v^{2} = e·U$, also $v = √{~{2·e·U|m}}$", "Mira: **falsch.** Doppelte Spannung ergibt nur die $√{2}$-fache Geschwindigkeit. Nötig ist die **vierfache** Spannung.", "Taro: **falsch.** Feldstärke und Kraft verdoppeln sich zwar, der Weg ist aber nur halb so lang. Die Arbeit $e·U$ bleibt gleich, also auch $v$.", "Mittlere Geschwindigkeit gleich, halber Weg: Die Flugzeit **halbiert** sich. Das Elektron kommt früher an, aber nicht schneller."]]
   ])
 ]});
 /* ENDE PAKET phe_efeld */
@@ -9380,8 +9377,8 @@ KATALOGE.push({ id:"mae_ableitung",
       ["$~{2·(3 + h)^{2} - 18|h} = ~{18 + 12h + 2h^{2} - 18|h}$", "$h$ ausklammern und kürzen: $12 + 2h$", "Für $h → 0$ ergibt sich $f′(3) = 12$."]],
     ["II–III", "Bestimme", "K4, K6", 4, "Mittlere und momentane Rate", "Eine Kugel rollt eine Rampe hinab. Für den Weg gilt $s(t) = 0,5t^{2}$ ($t$ in s, $s$ in m).<br><br>**Bestimmen** Sie die mittlere Geschwindigkeit auf $[2;6]$ und den Zeitpunkt, zu dem die Kugel genau diese Geschwindigkeit hat.",
       ["Mittlere Geschwindigkeit: $~{s(6) - s(2)|6 - 2} = ~{18 - 2|4} = 4$, also **4 m/s**", "Momentane Geschwindigkeit: $s′(t) = t$", "$s′(t) = 4$ gilt für $t = 4$, also **nach 4 s**.", "Am Graphen: Die Tangente bei 4 ist parallel zur Sekante."]],
-    ["III", "Begründe", "K1, K5", 5, "Stelle ohne Ableitung", "Es sei $f(x) = x$ für $x ≥ 0$ und $f(x) = -x$ für $x < 0$.<br><br>**Begründen** Sie mit dem Differenzenquotienten, dass $f$ an der Stelle 0 keine Ableitung hat. **Deuten** Sie das am Graphen.",
-      ["Differenzenquotient an der Stelle 0: $~{f(h) - f(0)|h} = ~{f(h)|h}$", "Für $h > 0$: $~{h|h} = 1$. Für $h < 0$: $~{-h|h} = -1$", "Von rechts und links ergeben sich verschiedene Werte. Es gibt keinen gemeinsamen Grenzwert.", "Der Graph hat bei 0 einen **Knick**, dort gibt es keine eindeutige Tangente."]]
+    ["III", "Beurteile", "K1, K6", 5, "Tangente und gemeinsame Punkte", "**Beurteilen** Sie beide Aussagen mit $f(x) = x^{3} - 3x$:<br>a) „Eine Tangente hat mit dem Graphen nur einen Punkt gemeinsam.“ Nutzen Sie die Tangente an der Stelle $-1$.<br>b) „Hat eine Gerade nur einen Punkt mit dem Graphen gemeinsam, ist sie dort Tangente.“ Nutzen Sie die Gerade $y = -4x$.",
+      ["a) $f(-1) = 2$ und $f′(x) = 3x^{2} - 3$, also $f′(-1) = 0$. Die Tangente ist $y = 2$.", "Auch $f(2) = 8 - 6 = 2$. Die Tangente trifft den Graphen noch in $(2|2)$: **falsch**.", "b) $x^{3} - 3x = -4x$ heißt $x^{3} + x = x·(x^{2} + 1) = 0$, also nur $x = 0$.", "Dort ist $f′(0) = -3$, die Gerade hat aber die Steigung $-4$: **falsch**. Entscheidend ist die gleiche Steigung im gemeinsamen Punkt."]]
   ]),
   jK("Ableiten nach Regeln", [
     ["I", "Leite ab", "K6", 1, "Potenz-, Faktor- und Summenregel", "**Leiten** Sie $f(x) = 2x^{4} - 5x^{2} + 3x - 8$ **ab**.",
@@ -9607,17 +9604,6 @@ function ma10kPyrMass(a, dx, dy, h, tb, tt, th, seitenhoehe){
   if(seitenhoehe) s += p.l(p.M, N, 1) + p.l(p.S, N, 2) + ma10kT(p.S[0] + (N[0] - p.S[0])*0.62 + 24, p.S[1] + (N[1] - p.S[1])*0.62 + 7, seitenhoehe);
   return ma10kSvg(X + 80, p.A[1] + 38, s + ma10kM(X, p.S[1], p.M[1], th) + ma10kT(p.A[0] + a/2, p.A[1] + 26, tb) + ma10kT(N[0] + 17, N[1] + 26, tt, "start"));
 }
-/* Achsenschnitte: Halbkugel und Zylinder mit Kegelbohrung, Schnitt in Hoehe x */
-function ma10kCav(){
-  var r = 100, b = 125, u = 112, v = 348, y = 60, w = Math.sqrt(r*r - y*y), s = "", g = "fill:var(--mathe-soft)";
-  s += '<path d="M' + (u - r) + ' ' + b + 'A' + r + ' ' + r + ' 0 0 1 ' + (u + r) + ' ' + b + 'Z" style="' + g + '; stroke:var(--fg-1); stroke-width:2.5"/>';
-  s += ma10kF([[v - r, b], [v, b], [v - r, b - r]]) + ma10kF([[v + r, b], [v, b], [v + r, b - r]]);
-  s += ma10kL(v - r, b, v + r, b) + ma10kL(v - r, b, v - r, b - r) + ma10kL(v + r, b, v + r, b - r) + ma10kL(v - r, b - r, v, b) + ma10kL(v + r, b - r, v, b) + ma10kL(v - r, b - r, v + r, b - r, 1);
-  s += ma10kL(u - w, b - y, u + w, b - y, 2) + ma10kL(v - r, b - y, v - y, b - y, 2) + ma10kL(v + y, b - y, v + r, b - y, 2);
-  s += ma10kL(u, b, u, b - y, 1) + ma10kL(v, b, v, b - y, 1) + ma10kT(u + 13, b - 22, "*x*") + ma10kT(v + 13, b - 36, "*x*");
-  s += ma10kT(u - r/2, b + 26, "*r*") + ma10kT(v - r/2, b + 26, "*r*") + ma10kT(v + r + 14, b - r/2 + 6, "*r*") + ma10kL(u, b - 5, u, b + 5) + ma10kL(v, b - 5, v, b + 5);
-  return ma10kSvg(475, 190, s + ma10kT(u, 181, "Halbkugel") + ma10kT(v, 181, "Zylinder ohne Kegel"));
-}
 /* Zylinder mit kegelfoermiger Bohrung von oben */
 function ma10kBohrung(){
   var x = 140, r = 90, o = 50, u = 255, e = 24;
@@ -9677,9 +9663,8 @@ KATALOGE.push({ id:"ma10_koerper",
       ["$4·π·r^{2} = 196π$, also $r^{2} = 49$ und $r = 7 [cm]$", "Die Schnittfläche ist ein Kreis mit demselben Radius.", "$u = 2·π·7$, also $14π [cm]$ (etwa 44 cm)"]],
     ["II–III", "Berechne", "K3, K4", 4, "Große und kleine Kugeln", "Eine Knetkugel mit 6 cm Radius wird vollständig zu kleinen Kugeln mit 2 cm Radius umgeformt.<br><br>**Berechne**, wie viele es werden und auf das Wievielfache die gesamte Oberfläche wächst.",
       ["Der Radius ist ein Drittel, das Volumen $(~{1|3})^{3} = ~{1|27}$.", "Es werden **27** kleine Kugeln.", "Oberfläche je Kugel: $(~{1|3})^{2} = ~{1|9}$ der großen", "Zusammen: $27·~{1|9} = 3$, also auf das **3-Fache**"]],
-    ["III", "Zeige", "K1, K3", 5, "Volumen der Halbkugel mit Cavalieri", "Die Bilder zeigen Achsenschnitte. Aus dem Zylinder ist ein Kegel herausgebohrt.<br><br>**Zeige**, dass die Schnittflächen in jeder Höhe $x$ gleich groß sind. **Leite** daraus das Volumen der Halbkugel **her**.",
-      ["Halbkugel: Der Schnittkreis hat das Radiusquadrat $r^{2} - x^{2}$ (Pythagoras). Fläche: $π·(r^{2} - x^{2})$", "Zylinder: Kreis mit Loch. Das Loch hat den Radius $x$. Fläche: $π·r^{2} - π·x^{2}$", "Beide Flächen sind gleich. Nach Cavalieri sind es auch die Volumen.", "$V = π·r^{2}·r - ~{1|3}·π·r^{2}·r = ~{2|3}·π·r^{3}$"],
-      ma10kCav()]
+    ["III", "Beurteile", "K1, K3", 5, "Kugel im Wasserglas", "Ein zylinderförmiges Glas hat innen 4 cm Radius. Eine Stahlkugel mit 3 cm Radius soll auf dem Boden liegen und ganz mit Wasser bedeckt sein.<br><br>Bella sagt: „Die Kugel ist 6 cm hoch. Also muss das Wasser schon vorher mindestens 6 cm hoch stehen.“ **Beurteile** das und **ermittle** die kleinste nötige Wasserhöhe vor dem Einlegen.",
+      ["**Falsch.** Die Kugel verdrängt Wasser, der Wasserspiegel steigt.", "Mit Kugel muss das Wasser 6 cm hoch stehen. Volumen bis dahin: $π·4^{2}·6 = 96π [cm³]$", "Kugel: $~{4|3}·π·3^{3} = 36π [cm³]$. Wasser: $96π - 36π = 60π [cm³]$", "Höhe ohne Kugel: $60π : (16π) = 3,75$, also **3,75 cm**"]]
   ]),
   jK("Kombinierte Körper", [
     ["I", "Nenne", "K5, K2", 1, "Oberfläche beschreiben", "Ein Silo besteht aus einem Zylinder und einem passend aufgesetzten Kegel mit demselben Radius. **Nenne** alle Flächen, die zur Oberfläche gehören.",
@@ -9988,7 +9973,7 @@ KATALOGE.push({ id:"ph10_klima",
       ["**Richtig:** Das Wetter an einem bestimmten Tag ist so weit voraus nicht vorhersagbar.", "**Falsch:** Beim Klima geht es um **Mittelwerte und Häufigkeiten**.", "Vergleich: Niemand kennt den nächsten Wurf. Trotzdem ist der Mittelwert von 1000 Würfen gut vorhersagbar, und ein veränderter Würfel verschiebt ihn.", "**Grenze:** Klimarechnungen hängen davon ab, wie viel Treibhausgas der Mensch ausstößt. Man rechnet deshalb mehrere Szenarien und gibt Bereiche an.", "**Urteil:** Unsicher heißt nicht wertlos."]]
   ]),
   jK("Erde im Gleichgewicht", [
-    ["I", "Nenne", "Fachwissen", 1, "Zwei Arten Strahlung", "**Nenne** die Strahlung, die<br>a) die Sonne am stärksten aussendet,<br>b) der Erdboden selbst abgibt.<br>**Gib an**, welche von beiden du sehen kannst.",
+    ["I", "Nenne", "Fachwissen", 1, "Zwei Arten Strahlung", "**Nenne** die Art der Strahlung,<br>a) in der das Strahlungsmaximum der Sonne liegt,<br>b) die der Erdboden selbst abgibt.<br>**Gib an**, welche von beiden du sehen kannst.",
       ["a) **sichtbares Licht** (dazu viel nahes Infrarot und etwas UV)", "b) **Infrarotstrahlung** (Wärmestrahlung)", "Sehen kann man nur das sichtbare Licht."]],
     ["I–II", "Berechne", "Fachwissen", 2, "Strahlungsbilanz", "Die Skizze zeigt die mittlere Strahlungsleistung je m² (gerundet).<br><br>**Berechne**, wie viel absorbiert wird und wie viel Prozent reflektiert werden. **Gib an**, wie viel Infrarotstrahlung im Gleichgewicht ins All geht.",
       ["absorbiert: $340 [W] - 100 [W] = 240 [W]$ je m²", "reflektiert: $~{100|340} ≈ 0,29$, also rund **30 %**", "Im Gleichgewicht wird so viel abgegeben wie aufgenommen: **240 W** je m²"], ph10KlBilanz("340 W", "100 W", "?")],
@@ -10329,7 +10314,7 @@ KATALOGE.push({ id:"phe_kinematik",
     ["II–III", "Ermittle", "Erkenntnisgewinnung", 5, "Vom t-a-Diagramm zum Weg", "Ein Fahrzeug startet bei $t = 0$ aus der Ruhe. Gezeigt ist seine Beschleunigung.<br><br>**Skizzieren** Sie das $t$-$v$-Diagramm und **ermitteln** Sie den Weg in 7 s.",
       ["Die Flächen im $t$-$a$-Diagramm geben $Δv$ an: $+6 [m/s]$, dann 0, dann $-6 [m/s]$", "**$t$-$v$-Graph:** von 0 auf 6 m/s bei 3 s, waagerecht bis 5 s, geradlinig auf 0 bei 7 s", "Weg als Fläche: $9 [m] + 12 [m] + 6 [m] = 27 [m]$"],
       phkiDia({x:[0, 8], y:[-4, 3], gx:1, gy:1, xn:"t in s", yn:"a in m/s²", li:[{p:[[0, 2], [3, 2], [3, 0], [5, 0], [5, -3], [7, -3], [7, 0]]}]})],
-    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Schnittpunkt im t-v-Diagramm", "Zur Zeit $t = 0$ fährt Auto A am stehenden Auto B vorbei, B fährt sofort los und beschleunigt auch nach 10 s gleichmäßig weiter. Mats sagt: „Nach 6 s holt B das Auto A ein.“<br><br>**Beurteilen** Sie die Aussage. **Ermitteln** Sie, wann B das Auto A wirklich einholt.",
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Schnittpunkt im t-v-Diagramm", "Zur Zeit $t = 0$ fährt Auto A am stehenden Auto B vorbei, B fährt sofort los. Auch nach 10 s fährt A gleich schnell weiter, und B beschleunigt gleichmäßig weiter. Mats sagt: „Nach 6 s holt B das Auto A ein.“<br><br>**Beurteilen** Sie die Aussage. **Ermitteln** Sie, wann B das Auto A wirklich einholt.",
       ["**Falsch.** Der Schnittpunkt zeigt gleiche **Geschwindigkeit**, nicht gleichen Ort.", "Bis dahin war A immer schneller. Nach 6 s ist der Vorsprung sogar am größten: $72 [m] - 36 [m] = 36 [m]$", "Eingeholt heißt gleiche Wege, also gleiche Flächen: $12·t = ~{1|2}·2·t^{2}$ (in m)", "$t = 12 [s]$. Danach sind beide 144 m weit gefahren."],
       phkiDia({x:[0, 10], y:[0, 20], gx:2, gy:4, xn:"t in s", yn:"v in m/s", li:[{p:[[0, 12], [10, 12]]}, {p:[[0, 0], [10, 20]], f:"--mathe"}], tx:[[1, 13.6, "A"], [2, 6.8, "B", "--mathe"]]})]
   ]),
@@ -11094,7 +11079,7 @@ KATALOGE.push({ id:"phq1_schwingung",
       phdyDia({x:[0, 3], y:[-6, 6], gx:0.5, gy:2, xn:"t in s", yn:"y in cm", li:[{p:[[0, 0], [3, 0]], f:"--fg-3", st:1}, {p:phsgKurve(function(t){ return 5*Math.exp(-0.7*t)*(Math.cos(6*t) + 0.7/6*Math.sin(6*t)); }, 0, 3)}, {p:phsgKurve(function(t){ return 5*(1 + 6*t)*Math.exp(-6*t); }, 0, 3), f:"--mathe"}, {p:phsgKurve(function(t){ return 5*(21.29*Math.exp(-1.71*t) - 1.71*Math.exp(-21.29*t))/19.58; }, 0, 3), f:"--fg-2", st:1}],
         tx:[[1.1, 3.4, "A"], [0.42, -1.1, "B", "--mathe"], [1.55, 1.3, "C", "--fg-2"]]})]
   ]),
-  jK("Mitschwingen und Resonanz", [
+  jK("Mitschwingen und Resonanz (eA)", [
     ["I", "Erkläre", "Fachwissen", 1, "Begriffe", "**Erklären** Sie kurz die Begriffe Eigenfrequenz, Erregerfrequenz und Resonanz.",
       ["**Eigenfrequenz:** So schwingt ein Körper frei, nachdem er einmal angestoßen wurde.", "**Erregerfrequenz:** Mit ihr wird er von außen immer wieder angetrieben.", "**Resonanz:** Liegt die Erregerfrequenz nahe der Eigenfrequenz, wird die Amplitude besonders groß."]],
     ["I–II", "Berechne", "Fachwissen", 2, "Rüttelpiste", "Auf einer Schotterpiste liegen Querrillen im Abstand 0,80 m. Räder mit Aufhängung haben die Eigenfrequenz 12 Hz.<br><br>**Berechnen** Sie, bei welcher Geschwindigkeit die Räder besonders stark schwingen.",
@@ -11316,7 +11301,7 @@ KATALOGE.push({ id:"ma8_flaechen",
       aeDia({b:7.8, h:6.8, s:31, li:ma8flZug([[0.4, 0.6], [7.4, 0.6], [2.9, 6.6]]), st:[[2.9, 6.6, 2.9, 0.6]], rw:[[2.9, 0.6, 1, 0, 0, 1]], t:[[3.9, 0, "14"], [1.1, 3.8, "13"], [5.8, 3.8, "15"], [3.45, 2.7, "12"]]})],
     ["II–III", "Beurteile", "K1, K4", 4, "Grundstück teilen", "Ein dreieckiges Grundstück $ABC$ soll durch einen geraden Zaun, der in $C$ beginnt, in zwei gleich große Teile geteilt werden. Emre schlägt vor: „Der Zaun muss den Winkel bei $C$ halbieren.“<br><br>**Beurteile** das. **Beschreibe** und begründe eine Lösung, die immer passt.",
       ["Lösung: Der Zaun endet in der **Mitte von** $!{AB}$.", "Dann haben beide Teile gleich lange Grundseiten auf $AB$ und dieselbe Höhe von $C$ aus, also den gleichen Flächeninhalt.", "Emres Zaun trifft die Mitte nur, wenn $!{AC}$ und $!{BC}$ gleich lang sind. Im Allgemeinen ist sein Vorschlag **falsch**."]],
-    ["III", "Untersuche", "K1, K3", 5, "Genau ein Dreieck?", "Ein Dreieck $ABC$ hat die Seite $c = 6 [cm]$ und den Flächeninhalt 12 cm².<br><br>**Untersuche**, ob es genau ein solches Dreieck gibt, wenn zusätzlich gilt:<br>a) $α = 90°$ &nbsp; b) $b = 5 [cm]$<br>Gespiegelte und gedrehte Dreiecke zählen nicht als neu.",
+    ["III", "Untersuche", "K1, K3", 5, "Genau ein Dreieck?", "Ein Dreieck $ABC$ hat die Seite $c = 6 [cm]$ und den Flächeninhalt 12 cm².<br><br>**Untersuche**, ob es genau ein solches Dreieck gibt, wenn zusätzlich gilt:<br>a) $α = 90°$<br>b) $b = 5 [cm]$<br>Gespiegelte und gedrehte Dreiecke zählen nicht als neu.",
       ["Höhe auf $c$: $~{1|2}·6·h = 12$, also $h = 4 [cm]$. $C$ liegt auf einer Parallelen zu $AB$ im Abstand 4 cm.", "a) **Ja:** $!{AC}$ ist selbst die Höhe, also $b = 4 [cm]$. Mit $c$ und $α$ ist das Dreieck nach SWS festgelegt.", "b) **Nein:** Der Kreis um $A$ mit Radius 5 cm schneidet die Parallele in **zwei** Punkten.", "In einem Dreieck ist $α$ spitz, im anderen stumpf. Sie sind nicht kongruent."]]
   ]),
   jK("Parallele Seiten", [
@@ -11747,7 +11732,7 @@ KATALOGE.push({ id:"ph7_waerme",
       kDia({xmax:60, ymax:100, gx:10, gy:20, xname:"Zeit in min", yname:"Temperatur in °C", linien:[{p:ph7WaKalt(80, 10, 55)}]})],
     ["II–III", "Bestimme", "Erkenntnisgewinnung", 4, "Thermometer eichen", "Ein Thermometer hat keine Skala. In Eiswasser steht die Flüssigkeit 3 cm hoch, in siedendem Wasser 23 cm.<br><br>**Beschreibe**, wie du eine Celsius-Skala bekommst. **Bestimme** die Temperatur bei 11 cm.",
       ["Bei 3 cm markierst du **0 °C**, bei 23 cm **100 °C**.", "Den Abstand dazwischen teilst du in 100 gleiche Teile.", "20 cm gehören zu 100 °C, also 1 cm zu 5 °C.", "11 cm liegen 8 cm über der Marke 0 °C: $8·5 = 40$, also **40 °C**", "Siedendes Wasser ist gefährlich heiß: nur mit Lehrkraft!"]],
-    ["III", "Untersuche", "Erkenntnisgewinnung", 5, "Messprotokoll prüfen", "Wasser wird gleichmäßig erhitzt. Messwerte in °C, jede Minute einer:<br>20, 35, 50, 56, 80, 95, 100, 100, 100.<br><br>**Untersuche**, welcher Wert falsch ist. Jill meint: „Am Ende war das Thermometer kaputt.“ **Beurteile** das. **Sage voraus**, was bei doppelt so viel Wasser anders wäre.",
+    ["III", "Untersuche", "Erkenntnisgewinnung", 5, "Messprotokoll prüfen", "Wasser wird gleichmäßig erhitzt. Messwerte in °C, jede Minute einer:<br>20, 35, 50, 56, 80, 95, 100, 100, 100.<br><br>**Untersuche**, welcher Wert falsch ist. Jill meint: „Am Ende war das Thermometer kaputt.“ **Beurteile** das. **Sage voraus**, was bei doppelt so viel Wasser und gleicher Heizung anders wäre.",
       ["Die Temperatur steigt um 15 °C je Minute. Nach 50 °C muss **65 °C** kommen: 56 ist ein **Zahlendreher**.", "Jill hat **nicht recht**: Bei 100 °C siedet das Wasser. Die Temperatur bleibt dann gleich.", "Die zugeführte Energie wird zum Verdampfen gebraucht.", "Doppelt so viel Wasser: Die Temperatur steigt **langsamer**, das Wasser siedet aber auch bei 100 °C."]]
   ]),
   jK("Fest, flüssig, gasförmig", [
@@ -24346,7 +24331,7 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"Q1", titel:"e-Funktion und Ableitungsr
       eDia({vorn:1, xmin:-3, xmax:5, ymin:-3, ymax:4, gx:1, gy:1, fn:[function(x){ return Math.exp(-x) - 2; }]})],
     [1, "Welche Ableitung hat $f(x) = e^{5x}$?", ["$5e^{5x}$", "$e^{5x}$", "$5x·e^{5x - 1}$", "$5e^{x}$"], "Äußere Ableitung $e^{5x}$ mal innere Ableitung 5"],
     [1, "Welche Ableitung hat $f(x) = (4x + 1)^{3}$?", ["$12·(4x + 1)^{2}$", "$3·(4x + 1)^{2}$", "$12x·(4x + 1)^{2}$", "$4·(4x + 1)^{2}$"], "$3·(4x + 1)^{2}$ mal innere Ableitung 4"],
-    [1, "Welches ist die innere Funktion von $f(x) = e^{x^{2} + 1}$?", ["$x^{2} + 1$", "$e^{x}$", "$2x$", "$x^{2}$"], "Zuerst wird $x^{2} + 1$ berechnet, dann die e-Funktion angewendet. $2x$ ist die innere Ableitung."],
+    [1, "Welches ist die innere Funktion von $f(x) = e^{x^{2} + 1}$?", ["$x^{2} + 1$", "$e^{x}$", "$2x$", "$x + 1$"], "Zuerst wird $x^{2} + 1$ berechnet, dann die e-Funktion angewendet. $2x$ ist die innere Ableitung."],
     [1, "Welche Steigung hat der Graph von $f(x) = e^{-x}$ an der Stelle 0?", ["$-1$", "$1$", "$0$", "$-e$"], "$f′(x) = -e^{-x}$, also $f′(0) = -1$"],
     [1, "Welche Ableitung hat $f(x) = (6 - x)^{2}$?", ["$-2·(6 - x)$", "$2·(6 - x)$", "$-(6 - x)^{2}$", "$-2x$"], "Die innere Ableitung ist $-1$. Sie wird oft vergessen."],
     [1, "Welche Funktion ist eine Stammfunktion von $f(x) = e^{4x}$?", ["$~{1|4}e^{4x}$", "$4e^{4x}$", "$e^{4x}$", "$~{1|4x}e^{4x}$"], "Probe durch Ableiten: $~{1|4}·4e^{4x} = e^{4x}$"],
@@ -24865,7 +24850,7 @@ Q_SAETZE.push({ fach:"Physik", stufe:"10", titel:"Bewegungen",
     [1, "Eine Gerade im t-s-Diagramm geht durch (2 s | 5 m) und (6 s | 25 m). Wie groß ist die Geschwindigkeit?", ["$5 [m/s]$", "$2,5 [m/s]$", "$4 [m/s]$", "$20 [m/s]$"], "In 4 s kommen 20 m dazu."],
     [1, "Die t-s-Graphen von zwei Läuferinnen schneiden sich. Was gilt in diesem Moment auf jeden Fall?", ["Sie sind am selben Ort.", "Sie sind gleich schnell.", "Sie laufen in dieselbe Richtung.", "Sie sind gleich weit gelaufen."], "Gleiche Zeit und gleicher Ort. Startorte, Tempo und Richtung können verschieden sein."],
     [1, "Ein t-s-Graph steigt, wird aber immer flacher. Was macht der Körper?", ["Er wird langsamer.", "Er fährt bergab.", "Er kommt zurück.", "Er fährt gleichförmig."], "Die Steigung ist die Geschwindigkeit. Sie nimmt ab."],
-    [1, "Der t-s-Graph eines Körpers ist eine fallende Gerade. Was macht der Körper?", ["Er kommt gleichmäßig schnell näher.", "Er wird gleichmäßig langsamer.", "Er rollt einen Hang hinunter.", "Er entfernt sich immer langsamer."], "Der Abstand $s$ zum Bezugspunkt nimmt in jeder Sekunde um gleich viel ab."],
+    [1, "Der t-s-Graph eines Körpers ist eine fallende Gerade. Was macht der Körper?", ["Er nähert sich gleichmäßig schnell dem Ort $s = 0$.", "Er wird gleichmäßig langsamer.", "Er rollt einen Hang hinunter.", "Er entfernt sich immer langsamer vom Ort $s = 0$."], "Der Abstand $s$ zum Bezugspunkt nimmt in jeder Sekunde um gleich viel ab."],
 
     [2, "Welches Gesetz passt? Start 5 m vom Bezugspunkt entfernt, danach entfernt sich der Körper weiter mit $3 [m/s]$.", ["$s = 3 [m/s]·t + 5 [m]$", "$s = 5 [m/s]·t + 3 [m]$", "$s = 3 [m/s]·t - 5 [m]$", "$s = -3 [m/s]·t + 5 [m]$"], "Die Geschwindigkeit steht vor $t$, der Startort wird addiert."],
     [2, "Welches Gesetz gehört zum Graphen ($t$ in s, $s$ in m)?", ["$s = -2·t + 12$", "$s = 2·t + 12$", "$s = -12·t + 6$", "$s = -2·t + 6$"], "Start bei 12 m, in 6 s geht es 12 m zurück.",
@@ -25383,7 +25368,7 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"9", titel:"Wahrscheinlichkeit",
     [3, "Zu einem Ereignis gehören zwei Pfade mit den Wahrscheinlichkeiten 0,2 und 0,3. Wie wahrscheinlich ist es?", ["$0,5$", "$0,06$", "$0,25$", "$0,6$"], "Summenregel: $0,2 + 0,3 = 0,5$. Verschiedene Pfade werden addiert."],
     [3, "Kaan trifft jeden Freiwurf mit der Wahrscheinlichkeit 0,7. Er wirft zweimal. Wie wahrscheinlich ist genau ein Treffer?", ["$0,42$", "$0,21$", "$0,49$", "$0,91$"], "Zwei Pfade: $0,7·0,3 + 0,3·0,7 = 0,42$. $0,91$ gehört zu „mindestens ein Treffer“."],
     [3, "Eine Münze wird fünfmal geworfen. Wie viele Pfade hat das vollständige Baumdiagramm?", ["32", "10", "25", "16"], "Jede Stufe verdoppelt die Zahl der Pfade: $2^{5} = 32$"],
-    [4, "In einer Urne sind 5 rote und 3 blaue Kugeln. Rot wird blind gezogen und **nicht** zurückgelegt. Wie wahrscheinlich ist Rot im 2. Zug?", ["$~{4|7}$", "$~{5|8}$", "$~{4|8}$", "$~{5|7}$"], "Es fehlt eine rote Kugel: noch 4 rote von insgesamt 7."],
+    [4, "In einer Urne sind 5 rote und 3 blaue Kugeln. Es wird zweimal blind **ohne** Zurücklegen gezogen. Die erste Kugel ist rot. Wie wahrscheinlich ist Rot im 2. Zug?", ["$~{4|7}$", "$~{5|8}$", "$~{4|8}$", "$~{5|7}$"], "Es fehlt eine rote Kugel: noch 4 rote von insgesamt 7."],
     [4, "Welcher Versuch passt zum Ziehen **ohne** Zurücklegen?", ["zwei Karten vom Stapel nehmen", "zweimal denselben Würfel werfen", "ein Glücksrad zweimal drehen", "eine Münze zweimal werfen"], "Die erste Karte kann nicht noch einmal gezogen werden. Bei den anderen ist jedes Ergebnis erneut möglich."],
     [4, "In einer Urne sind 1 rote und 2 blaue Kugeln. Es wird zweimal blind **ohne** Zurücklegen gezogen. Wie wahrscheinlich ist zweimal Blau?", ["$~{1|3}$", "$~{4|9}$", "$~{2|3}$", "$~{1|6}$"], "$~{2|3}·~{1|2} = ~{1|3}$. $~{4|9}$ gilt mit Zurücklegen."],
     [4, "Welcher Urnenversuch passt zum Baum?", ["3 rote, 4 blaue, mit Zurücklegen", "3 rote, 4 blaue, ohne Zurücklegen", "3 rote, 7 blaue, mit Zurücklegen", "4 rote, 3 blaue, ohne Zurücklegen"], "$~{3|7}$ heißt 3 rote von 7 Kugeln. Im 2. Zug sind alle Werte gleich geblieben, also wurde zurückgelegt.",
