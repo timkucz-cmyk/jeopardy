@@ -11798,6 +11798,122 @@ KATALOGE.push({ id:"ph7_waerme",
 ]});
 /* ENDE PAKET ph7_waerme */
 
+/* PAKET JEOPARDY ph7_magnet */
+/* nutzt ph10InSvg, ph10InPf, ph10InTxt, ph10InLin aus dem Paket ph10_induktion */
+/* halber Stabmagnet: Nordpol rot, Südpol grün, sonst weiß */
+function ph7MgH(x, y, b, h, t){
+  var n = t === "N", s = t === "S";
+  return '<rect x="' + x + '" y="' + y + '" width="' + b + '" height="' + h + '" style="fill:' + (n ? "var(--mathe)" : s ? "var(--ok)" : "var(--surface-page)") + '; stroke:var(--fg-1); stroke-width:2"/>' +
+    '<text x="' + (x + b/2) + '" y="' + (y + h/2 + 7) + '" text-anchor="middle" style="fill:' + (n || s ? "#fff" : "var(--fg-1)") + '; font-weight:700">' + t + '</text>';
+}
+/* waagerechter Stabmagnet, x y = linke obere Ecke, l r = Beschriftung der Enden */
+function ph7MgM(x, y, b, h, l, r){ return ph7MgH(x, y, b/2, h, l) + ph7MgH(x + b/2, y, b/2, h, r); }
+/* Pfeilspitze auf einer Feldlinie, Winkel in Grad (0 rechts, 90 unten) */
+function ph7MgS(x, y, w){ return '<path d="M8 0L-7 -6V6Z" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + w.toFixed(0) + ')" style="fill:var(--fg-1)"/>'; }
+/* berechnete Feldlinien: p = Pole [x, y, +1 Nord | -1 Süd], st = [Polnummer, [Startwinkel]], b h = Bildfeld */
+function ph7MgF(p, st, b, h, ohne){
+  var aus = "";
+  st.forEach(function(s){ s[1].forEach(function(w){
+    var q = p[s[0]], v = q[2], x = q[0] + 6*Math.cos(w*Math.PI/180), y = q[1] + 6*Math.sin(w*Math.PI/180), L = [], i, n, d = "", ziel = false;
+    for(i = 0; i < 900 && !ziel && x > 3 && x < b - 3 && y > 3 && y < h - 3; i++){
+      L.push([x, y]);
+      var ex = 0, ey = 0;
+      p.forEach(function(c){ var r = Math.sqrt((x - c[0])*(x - c[0]) + (y - c[1])*(y - c[1])); if(r < 5 && c !== q) ziel = true; ex += c[2]*(x - c[0])/(r*r*r); ey += c[2]*(y - c[1])/(r*r*r); });
+      n = Math.sqrt(ex*ex + ey*ey); x += 2.5*v*ex/n; y += 2.5*v*ey/n;
+    }
+    L.forEach(function(k, j){ if(j % 4 === 0 || j === L.length - 1) d += (d ? "L" : "M") + k[0].toFixed(1) + " " + k[1].toFixed(1); });
+    aus += ph10InLin(d, "--fg-1", 1.8);
+    i = Math.floor(L.length/2);
+    if(!ohne && i > 6) aus += ph7MgS(L[i][0], L[i][1], Math.atan2(L[i + 2][1] - L[i - 2][1], L[i + 2][0] - L[i - 2][0])*180/Math.PI + (v < 0 ? 180 : 0));
+  }); });
+  return aus;
+}
+/* Kompass, rote Spitze (Nordpol) in Richtung w; ohne w leer */
+function ph7MgK(x, y, w){
+  return '<circle cx="' + x + '" cy="' + y + '" r="22" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2.5"/>' +
+    (w === undefined ? "" : '<g transform="translate(' + x + ' ' + y + ') rotate(' + w + ')"><path d="M0 -6L18 0L0 6Z" style="fill:var(--mathe); stroke:var(--fg-1); stroke-width:1.2"/><path d="M0 -6L-18 0L0 6Z" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:1.2"/></g>');
+}
+/* Eisenstab mit 4 x 3 Elementarmagneten, w = Winkel der roten Spitzen */
+function ph7MgE(x, y, w){
+  return '<rect x="' + x + '" y="' + y + '" width="176" height="84" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2.5"/>' + w.map(function(a, i){
+    return '<g transform="translate(' + (x + 25 + (i % 4)*42) + ' ' + (y + 16 + Math.floor(i/4)*26) + ') rotate(' + a + ')"><rect x="-14" y="-4" width="14" height="8" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:1.2"/><rect x="0" y="-4" width="14" height="8" style="fill:var(--mathe); stroke:var(--fg-1); stroke-width:1.2"/></g>'; }).join("");
+}
+var ph7MgWirr = [20, 140, 255, 80, 200, 310, 45, 170, 100, 235, 345, 285];
+KATALOGE.push({ id:"ph7_magnet",
+  titel:"Physik — Magnetismus", fach:"Physik", stufe:"7", inhalt:"Magnetismus",
+  unter:"Klasse 7, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen. In den Bildern: Nordpol rot, Südpol grün.", bezug:"Fachcurriculum 7",
+  kategorien:[
+  jK("Pole und Kräfte", [
+    ["I", "Gib an", "Fachwissen", 1, "Anziehen oder abstoßen", "**Gib** jeweils **an**, ob Anziehung oder Abstoßung auftritt:<br>a) Nordpol und Nordpol<br>b) Südpol und Nordpol<br>c) Südpol und unmagnetischer Eisennagel",
+      ["a) **Abstoßung**, gleiche Pole", "b) **Anziehung**, ungleiche Pole", "c) **Anziehung**. Eisen wird von beiden Polen angezogen."]],
+    ["I–II", "Bestimme", "Fachwissen", 2, "Verdeckte Pole", "Drei Stabmagnete liegen in einer Reihe. Zwischen ihnen wurde beobachtet, was im Bild steht.<br><br>**Bestimme** die Pole A, B, C und D.",
+      ["**A ist ein Südpol:** Er wird vom Südpol links abgestoßen.", "**B ist ein Nordpol:** Jeder Magnet hat zwei verschiedene Pole.", "**C ist ein Südpol**, denn er wird von B angezogen. **D ist ein Nordpol**."],
+      ph10InSvg(600, 110, ph7MgM(10, 50, 120, 40, "N", "S") + ph7MgM(240, 50, 120, 40, "A", "B") + ph7MgM(470, 50, 120, 40, "C", "D") + ph10InTxt(185, 32, "Abstoßung") + ph10InTxt(415, 32, "Anziehung"))],
+    ["II", "Plane", "Erkenntnisgewinnung", 3, "Größer gleich stärker?", "Ben behauptet: „Je größer ein Magnet ist, desto stärker ist er.“<br><br>**Plane** einen Versuch mit Büroklammern, der das prüft. **Gib an**, was gleich bleiben muss, und **nenne** ein Ergebnis, das Ben widerlegt.",
+      ["Verschiedene Magnete nehmen und zählen, wie viele Büroklammern **an einem Pol** hängen bleiben.", "Gleich bleiben: Sorte der Klammern, Stelle am Magneten, Art des Aufhängens. Mehrmals messen.", "Widerlegt ist Ben, sobald ein **kleinerer** Magnet mehr Klammern hält als ein größerer.", "Das kommt vor: Auch das **Material** zählt. Kleine Neodym-Magnete sind oft stärker als große Magnete aus Eisen."]],
+    ["II–III", "Beurteile", "Bewertung", 4, "Lampe am Magneten", "Can hält die Anschlüsse einer Lampe an die beiden Enden eines Stabmagneten: „Eine Batterie hat zwei Pole, ein Magnet auch. Also muss die Lampe leuchten.“<br><br>**Beurteile** Cans Idee. Was haben die Pole gemeinsam, was nicht?",
+      ["Die Lampe bleibt **dunkel**.", "Gemeinsam: Es gibt zwei verschiedene Pole.", "Unterschied: Die Batterie treibt **Elektronen** durch den Stromkreis. Magnetpole sind **nicht elektrisch geladen** und treiben keinen Strom an.", "Nordpol und Südpol sind also etwas anderes als Pluspol und Minuspol."]],
+    ["III", "Entwickle", "Erkenntnisgewinnung", 5, "Drei gleiche Stäbe", "Vor dir liegen drei gleich angemalte Stäbe: ein Stabmagnet, ein unmagnetischer Eisenstab und ein Messingstab.<br><br>**Entwickle** ein Verfahren, mit dem du ohne weitere Hilfsmittel jeden Stab erkennst.",
+      ["Die Stäbe paarweise aneinanderhalten. Nur Magnet und Eisen ziehen sich an. Der übrige Stab ist aus **Messing**.", "Stab 1 von diesem Paar mit dem **Ende** an die **Mitte** von Stab 2 halten.", "Deutliche Anziehung: **Stab 1 ist der Magnet**, seine Kraft ist am Ende groß.", "Kaum Anziehung: **Stab 2 ist der Magnet**, denn in seiner Mitte wirkt er kaum."]]
+  ]),
+  jK("Stoffe und Abschirmung", [
+    ["I", "Ordne zu", "Fachwissen", 1, "Was haftet?", "**Ordne zu:** Wird es vom Magneten angezogen oder nicht?<br>Stahlschraube, Alufolie, Goldkette, Nickelblech, Kupferrohr, Glasperle",
+      ["**Angezogen:** Stahlschraube (enthält vor allem Eisen), Nickelblech", "**Nicht angezogen:** Alufolie, Goldkette, Kupferrohr, Glasperle"]],
+    ["I–II", "Beurteile", "Bewertung", 2, "Die Getränkedose", "Nele hält einen Magneten an eine Getränkedose. Er haftet nicht. Sie sagt: „Dann ist die Dose nicht aus Metall.“<br><br>**Beurteile** Neles Schluss und **nenne** drei Metalle, bei denen er haften würde.",
+      ["Der Schluss ist **falsch**. Die meisten Metalle werden nicht angezogen, zum Beispiel Aluminium. Daraus sind viele Dosen.", "Der Magnet haftet an **Eisen, Nickel und Cobalt**.", "Sicher ist nur: Die Dose ist aus keinem dieser drei Metalle."]],
+    ["II", "Erkläre", "Erkenntnisgewinnung", 3, "Schwebende Klammer", "Eine Büroklammer hängt an einem Faden und schwebt unter einem Magneten. Nun schiebt man nacheinander dünne Platten in die Lücke: Holz, Aluminium, Glas, Eisen.<br><br>**Gib an**, was jeweils passiert, und **erkläre** es.",
+      ["Holz, Aluminium, Glas: Die Klammer **schwebt weiter**. Diese Stoffe lassen das Magnetfeld hindurch.", "Eisen: Die Klammer **fällt herunter**. Die Platte schirmt das Magnetfeld ab.", "Ohne Magnetfeld wird die Klammer nicht mehr angezogen."],
+      ph10InSvg(480, 210, '<path d="M60 195H420" style="stroke:var(--fg-1); stroke-width:4"/>' + ph7MgM(180, 12, 120, 34, "S", "N") + ph10InLin("M283 195V122", "--fg-3", 2) + ph10InLin("M283 122c-9 -4 -9 -10 -9 -16v-18c0 -12 18 -12 18 0v24c0 8 -12 8 -12 0v-20", "--fg-1", 2.5) + '<rect x="330" y="57" width="120" height="10" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2"/>' + ph10InPf(322, 62, 302, 62, "--fg-1") + ph10InTxt(390, 90, "Platte") + ph10InTxt(245, 165, "Faden"))],
+    ["II–III", "Deute", "Erkenntnisgewinnung", 4, "Magnet und Münzen", "Ergebnisse mit Euromünzen:<br>1, 2 und 5 Cent: stark angezogen<br>10, 20 und 50 Cent: nicht angezogen<br>1 und 2 Euro: nur schwach und nur in der Mitte<br><br>**Deute** die Ergebnisse. Was kann man aus der Farbe einer Münze schließen?",
+      ["**1, 2, 5 Cent:** Kupfer wird nicht angezogen. Unter der kupferfarbenen Oberfläche muss ein anderes Metall stecken, es ist Stahl.", "**10, 20, 50 Cent:** Sie enthalten kein magnetisches Metall wie Eisen oder Nickel.", "**1 und 2 Euro:** Nur im Mittelteil steckt ein magnetisches Metall, es ist etwas Nickel.", "Die Farbe zeigt nur die **Oberfläche**, nicht das Innere."]],
+    ["III", "Beurteile", "Bewertung", 5, "Kompass in der Kiste", "Ein Kompass wird durch einen Magneten in der Nähe gestört. Zum Schutz soll er in eine geschlossene Kiste mit dicken Wänden, zur Wahl stehen Kunststoff, Aluminium und Eisen.<br><br>**Begründe**, welche Kiste gegen die Störung hilft. **Beurteile**, ob der Kompass darin nach Norden zeigt.",
+      ["Nur die Kiste aus **Eisen** schirmt das Feld des störenden Magneten ab.", "Kunststoff und Aluminium lassen das Magnetfeld hindurch.", "Eisen schirmt aber **jedes** Magnetfeld ab, auch das der Erde.", "Der Kompass zeigt darin **nicht mehr zuverlässig** nach Norden. Besser ist es, den Magneten weit wegzulegen."]]
+  ]),
+  jK("Magnete im Modell", [
+    ["I", "Gib an", "Fachwissen", 1, "Zwei Eisenstäbe", "Das Bild zeigt zwei Eisenstäbe im Modell der Elementarmagnete, rot ist jeweils der Nordpol.<br><br>**Gib an**, welcher Stab magnetisiert ist und an welchem Ende sein Nordpol liegt.",
+      ["**Stab B** ist magnetisiert, seine Elementarmagnete sind gleich ausgerichtet.", "Der Nordpol liegt **links**, dorthin zeigen alle roten Enden.", "In Stab A liegen sie ungeordnet, die Wirkungen heben sich auf."],
+      ph10InSvg(480, 110, ph10InTxt(20, 60, "A") + ph7MgE(40, 14, ph7MgWirr) + ph10InTxt(262, 60, "B") + ph7MgE(282, 14, [180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180]))],
+    ["I–II", "Zeichne", "Kommunikation", 2, "Zersägter Magnet", "Ein Stabmagnet hat links seinen Nordpol. Er wird in drei gleiche Stücke zersägt.<br><br>**Zeichne** die drei Stücke mit allen Polen. **Begründe** mit den Elementarmagneten.",
+      ["Jedes Stück hat **links einen Nordpol und rechts einen Südpol**: N S | N S | N S", "Beim Sägen bleiben die Elementarmagnete ausgerichtet.", "Schon jeder Elementarmagnet hat zwei Pole. Einen einzelnen Pol bekommt man nie."]],
+    ["II", "Beschreibe", "Erkenntnisgewinnung", 3, "Nagel wird Magnet", "**Beschreibe**, wie du einen Eisennagel mit einem Stabmagneten magnetisierst und wie du den Erfolg prüfst. **Erkläre** mit den Elementarmagneten, was dabei im Nagel passiert.",
+      ["Mit **einem** Pol mehrmals in **dieselbe Richtung** über den Nagel streichen, zurück in weitem Bogen durch die Luft.", "Prüfen: Der Nagel zieht nun kleine Büroklammern an. Vorher testen, dass er es noch nicht tat.", "Im Nagel richten sich die **Elementarmagnete** nach und nach gleich aus."]],
+    ["II–III", "Erkläre", "Fachwissen", 4, "Die Nagelkette", "An einem Magneten hängt ein Eisennagel, an diesem ein zweiter. Hält man den oberen Nagel fest und nimmt den Magneten weg, fällt der untere bald ab. Bei zwei Nadeln aus hartem Stahl bleibt er oft hängen.<br><br>**Erkläre** beide Beobachtungen.",
+      ["Der Magnet richtet die Elementarmagnete im oberen Nagel aus. Der Nagel wird **selbst zum Magneten** und zieht den zweiten an.", "**Eisennagel:** Ohne Magnet geraten sie schnell wieder in Unordnung, der untere Nagel fällt.", "**Harter Stahl:** Die Elementarmagnete lassen sich schwerer drehen. Sie bleiben ausgerichtet, die Nadel bleibt magnetisch."]],
+    ["III", "Erkläre", "Fachwissen", 5, "Glühendes Eisen", "Die Lehrkraft erhitzt einen Eisennagel, bis er hell glüht. Ein Magnet zieht ihn nicht mehr an, nach dem Abkühlen aber wieder. Ein ebenso erhitzter Stabmagnet aus Stahl ist nach dem Abkühlen kein Magnet mehr.<br><br>**Erkläre** alle drei Beobachtungen.",
+      ["**Heißer Nagel:** Die Teilchen bewegen sich so heftig, dass der Magnet die Elementarmagnete nicht ausrichten kann (bei Eisen ab etwa 770 °C).", "**Kalter Nagel:** Das Ausrichten gelingt wieder, der Nagel wird angezogen.", "**Stabmagnet:** Seine Ordnung ging beim Erhitzen verloren. Beim Abkühlen entsteht sie nicht von selbst neu.", "Er wird aber wie jeder Stahl von anderen Magneten **angezogen** und lässt sich neu magnetisieren."]]
+  ]),
+  jK("Feldlinien", [
+    ["I", "Gib an", "Fachwissen", 1, "Regeln für Feldlinien", "**Gib an:**<br>a) die Richtung der Feldlinien außerhalb eines Magneten<br>b) was es bedeutet, wenn sie an einer Stelle dicht liegen",
+      ["a) vom **Nordpol zum Südpol**", "b) Das Magnetfeld ist dort **stark**. Das ist nahe an den Polen so."]],
+    ["I–II", "Zeichne", "Kommunikation", 2, "Feld des Stabmagneten", "**Zeichne** einen Stabmagneten mit dem Nordpol links und dazu mindestens sechs Feldlinien mit Richtung.",
+      ["Bögen vom Nordpol (links) zum Südpol (rechts), oben und unten gleich", "An den Polen liegen die Linien dicht, neben der Mitte weiter auseinander.", "Die Pfeile zeigen außen von **links nach rechts**. Keine Linie kreuzt eine andere."]],
+    ["II", "Bestimme", "Kommunikation", 3, "Zwei Magnete", "Das Bild zeigt die Feldlinien von zwei Stabmagneten.<br><br>**Bestimme** die Pole A bis D und **entscheide**, ob sich die Magnete anziehen oder abstoßen. **Begründe** mit den Feldlinien.",
+      ["Bei **B und C** treten die Feldlinien aus: Das sind **Nordpole**.", "Bei **A und D** treten sie ein: Das sind **Südpole**.", "Gleiche Pole liegen sich gegenüber, die Magnete **stoßen sich ab**.", "Man sieht es auch so: Keine Feldlinie führt direkt von einem Magneten zum anderen."],
+      ph10InSvg(480, 210, ph7MgF([[95, 105, -1], [185, 105, 1], [295, 105, 1], [385, 105, -1]], [[1, [-115, -80, -45, 45, 80, 115]], [2, [-65, -100, -135, 135, 100, 65]], [0, [145, 180, -145]], [3, [35, 0, -35]]], 480, 210) + ph7MgM(80, 88, 120, 34, "A", "B") + ph7MgM(280, 88, 120, 34, "C", "D"))],
+    ["II–III", "Untersuche", "Kommunikation", 4, "Fehler im Bild", "Jemand hat das Feldlinienbild eines Stabmagneten falsch gezeichnet.<br><br>**Untersuche** das Bild. **Nenne** zwei Fehler und **erkläre** jeweils die Regel dazu.",
+      ["**Falsche Richtung:** Unten zeigt ein Pfeil von Süd nach Nord. Außen laufen Feldlinien immer von Nord nach Süd.", "**Kreuzung:** Oben schneiden sich zwei Linien. Das geht nicht, denn das Feld hat an jedem Ort nur **eine** Richtung."],
+      ph10InSvg(480, 230, ph10InLin("M325 95C345 10 200 0 155 95M345 95C290 20 125 10 135 95", "--fg-1", 2) + ph7MgS(300, 36, -152) + ph7MgS(162, 45, 153) + ph10InLin("M330 125C335 215 145 215 150 125", "--fg-1", 2) + ph7MgS(240, 192, 0) + ph7MgM(120, 92, 240, 38, "S", "N"))],
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Zwischen den Linien", "Eisenspäne auf einer Glasplatte über einem Magneten bilden Ketten. Aylin sagt: „Das sind die Feldlinien. Dazwischen ist kein Magnetfeld.“<br><br>**Erkläre**, wie die Ketten entstehen, und **beurteile** Aylins Aussage.",
+      ["Jeder Span wird im Magnetfeld **selbst zu einem kleinen Magneten** und dreht sich in Feldrichtung.", "Nachbarn ziehen sich mit ungleichen Polen an, so entstehen Ketten.", "Die Aussage ist **falsch**. Eine Kompassnadel wird auch **zwischen** den Ketten ausgerichtet, das Feld ist überall.", "Feldlinien sind ein **Modell**. Man könnte beliebig viele zeichnen, sie zeigen Richtung und Stärke des Feldes."]]
+  ]),
+  jK("Kompass und Erde", [
+    ["I", "Beschreibe", "Fachwissen", 1, "Mit dem Kompass", "**Beschreibe**, woraus eine Kompassnadel besteht und wie du mit ihr herausfindest, wo Osten ist.",
+      ["Die Nadel ist ein kleiner, leicht drehbarer **Magnet**.", "Ihr Nordpol zeigt nach **Norden**. Schaust du dorthin, liegt Osten **rechts**."]],
+    ["I–II", "Bestimme", "Kommunikation", 2, "Drei Kompasse", "Neben einem starken Stabmagneten stehen drei Kompasse.<br><br>**Bestimme** für 1, 2 und 3, ob der Nordpol der Nadel nach links oder nach rechts zeigt.",
+      ["Der Nordpol der Nadel zeigt in **Richtung der Feldlinien**.", "1: nach **rechts**, zum Südpol des Magneten hin", "2: nach **links**, denn außen läuft das Feld vom Nordpol zum Südpol", "3: nach **rechts**, vom Nordpol des Magneten weg"],
+      ph10InSvg(480, 170, ph7MgM(150, 105, 180, 40, "S", "N") + ph7MgK(85, 125) + ph7MgK(240, 55) + ph7MgK(395, 125) + ph10InTxt(85, 131, "1") + ph10InTxt(240, 61, "2") + ph10InTxt(395, 131, "3"))],
+    ["II", "Erkläre", "Fachwissen", 3, "Die Erde als Magnet", "Das Magnetfeld der Erde ist außen ähnlich wie das eines Stabmagneten im Erdinneren.<br><br>**Bestimme** die Pole A und B und **erkläre** deine Entscheidung mit einer Kompassnadel.",
+      ["Der **Nordpol** der Kompassnadel zeigt nach Norden, er wird dort angezogen.", "Ungleiche Pole ziehen sich an. Also ist **A ein magnetischer Südpol**.", "**B ist ein magnetischer Nordpol**, er liegt in der Nähe des geografischen Südpols.", "Im Erdinneren steckt kein echter Stabmagnet, er ist nur ein Modell."],
+      ph10InSvg(480, 230, '<circle cx="240" cy="115" r="82" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/><path d="M240 12V218" style="stroke:var(--fg-3); stroke-width:2; stroke-dasharray:7 5; fill:none"/><g transform="rotate(10 240 115)"><rect x="225" y="65" width="30" height="100" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2"/><path d="M225 115h30" style="stroke:var(--fg-1); stroke-width:2"/></g>' + ph10InTxt(246, 93, "A") + ph10InTxt(233, 150, "B") + '<text x="252" y="24" style="fill:var(--fg-1); font-weight:600">geografischer Nordpol</text><text x="252" y="216" style="fill:var(--fg-1); font-weight:600">geografischer Südpol</text>')],
+    ["II–III", "Entwickle", "Erkenntnisgewinnung", 4, "Kompass selbst gebaut", "Du hast eine Stahlnadel, einen Stabmagneten, eine Korkscheibe und eine Schale mit Wasser.<br><br>**Entwickle** eine Bauanleitung für einen Kompass. **Erkläre**, warum die Schale nicht aus Stahl sein darf und wie du mithilfe der Sonne erkennst, welches Ende nach Norden zeigt.",
+      ["Nadel **magnetisieren:** mit einem Pol mehrmals in dieselbe Richtung darüberstreichen", "Nadel auf den Kork legen, schwimmen lassen und den Stabmagneten **weit weglegen**", "Eine Stahlschale würde die Nadel anziehen und das Erdmagnetfeld verändern.", "Mittags steht die Sonne bei uns im **Süden**. Das andere Ende zeigt nach Norden, man kann es markieren."]],
+    ["III", "Beurteile", "Bewertung", 5, "Kompass in der Arktis", "Eine Expedition in der Arktis erreicht die Stelle, an der die Feldlinien der Erde senkrecht in den Boden laufen. Tarik sagt: „Hier ist der geografische Nordpol, und der Kompass funktioniert hier am besten.“<br><br>**Beurteile** beide Teile der Aussage.",
+      ["**Teil 1 ist falsch:** Hier liegt der **magnetische** Pol (ein Südpol). Der geografische Nordpol liegt auf der Drehachse der Erde, an einer anderen Stelle.", "**Teil 2 ist falsch:** Eine Kompassnadel dreht sich nur waagerecht, das Feld zeigt hier aber senkrecht nach unten.", "Es gibt keine waagerechte Richtung, in die sie gedreht wird. Sie bleibt irgendwo stehen.", "Eine Nadel, die auch nach unten kippen kann, würde mit dem Nordpol zum Boden zeigen."]]
+  ])
+]});
+/* ENDE PAKET ph7_magnet */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -24505,6 +24621,57 @@ Q_SAETZE.push({ fach:"Physik", stufe:"7", titel:"Wärme und Teilchen",
   ])
 });
 /* ENDE PAKET ph7_waerme */
+
+/* PAKET QUIZ ph7_magnet */
+Q_SAETZE.push({ fach:"Physik", stufe:"7", titel:"Magnetismus",
+  unter:"Klasse 7, Training: Pole, magnetische Stoffe, Abschirmung, sicherer Umgang, Elementarmagnete, Feldlinien, Kompass und Erde. In den Bildern: Nordpol rot, Südpol grün.",
+  sekunden:40, bereiche:["Pole und Kräfte", "Magnetische Stoffe", "Abschirmung und Umgang", "Elementarmagnete", "Feldlinien", "Kompass und Erde"],
+  fragen:jQ([
+    [0, "Zwei Magnete stoßen sich ab. Welche Pole liegen sich gegenüber?", ["zwei gleiche Pole", "zwei ungleiche Pole", "auf jeden Fall zwei Nordpole", "auf jeden Fall zwei Südpole"], "Es können zwei Nordpole oder zwei Südpole sein."],
+    [0, "Woran erkennst du sicher, dass ein Eisenstab ein Magnet ist?", ["Ein anderer Magnet stößt ihn ab.", "Ein anderer Magnet zieht ihn an.", "Er ist rot und grün angemalt.", "Er leitet den elektrischen Strom."], "Angezogen wird auch ein unmagnetischer Eisenstab. Abstoßung gibt es nur zwischen zwei Magneten."],
+    [0, "Zwei Magnete liegen auf leichten Wagen und werden losgelassen. Was passiert?", ["Sie rollen voneinander weg.", "Sie rollen aufeinander zu.", "Beide rollen nach rechts.", "Beide bleiben stehen."], "Zwei Südpole liegen sich gegenüber, sie stoßen sich ab.",
+      ph10InSvg(480, 115, ph7MgM(60, 25, 140, 38, "N", "S") + ph7MgM(280, 25, 140, 38, "S", "N") + [55, 275].map(function(x){ return '<rect x="' + x + '" y="64" width="150" height="10" style="fill:var(--fg-3)"/><circle cx="' + (x + 30) + '" cy="84" r="11" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:3"/><circle cx="' + (x + 120) + '" cy="84" r="11" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:3"/>'; }).join("") + '<path d="M20 97H460" style="stroke:var(--fg-1); stroke-width:3"/>')],
+    [0, "Ein großer Stabmagnet hält 6 Büroklammern, ein viel kleinerer Neodym-Magnet 40. Was zeigt das?", ["Die Stärke hängt auch vom Material ab.", "Kleinere Magnete sind immer stärker.", "Große Magnete haben schwächere Nordpole.", "Büroklammern sind selbst Dauermagnete."], "Aus der Größe allein kann man nicht auf die Stärke schließen."],
+    [0, "Juna sagt: „Der Nordpol ist der Pluspol des Magneten.“ Warum stimmt das nicht?", ["Magnetpole sind nicht elektrisch geladen.", "Der Südpol ist der Pluspol des Magneten.", "Ein Magnet hat gar keine zwei Pole.", "Der Pluspol liegt in der Magnetmitte."], "Plus und Minus gehören zur Batterie. Nordpol und Südpol sind etwas anderes."],
+    [0, "Zwei Ringmagnete stecken auf einem Holzstab, der obere schwebt. Du drehst den oberen um. Was passiert?", ["Er wird nach unten gezogen und haftet.", "Er schwebt genauso hoch wie vorher.", "Er schwebt doppelt so hoch wie vorher.", "Er ist nun kein Magnet mehr."], "Vorher lagen gleiche Pole gegenüber, nun ungleiche."],
+
+    [1, "Welcher Gegenstand haftet an einem Magneten?", ["Stahlschraube", "Kupferrohr", "Goldring", "Alufolie"], "Stahl besteht vor allem aus Eisen."],
+    [1, "In welcher Reihe werden alle Stoffe vom Magneten stark angezogen?", ["Eisen, Nickel, Cobalt", "Eisen, Kupfer, Nickel", "Eisen, Aluminium, Stahl", "Silber, Nickel, Cobalt"], "Kupfer, Aluminium und Silber sind Metalle, aber nicht magnetisch."],
+    [1, "Eine 5-Cent-Münze wird vom Magneten angezogen, eine 10-Cent-Münze nicht. Was folgt daraus?", ["Sie enthalten verschiedene Metalle.", "Die 10-Cent-Münze ist nicht aus Metall.", "Die 5-Cent-Münze ist ein Dauermagnet.", "Die 10-Cent-Münze ist viel zu schwer."], "Die 5-Cent-Münze hat einen Kern aus Stahl, die 10-Cent-Münze enthält kein Eisen."],
+    [1, "Der Nordpol eines Magneten zieht einen Eisennagel an. Was macht der Südpol?", ["Er zieht den Nagel auch an.", "Er stößt den Nagel ab.", "Er wirkt nicht auf den Nagel.", "Er zieht nur die Nagelspitze an."], "Unmagnetisches Eisen wird von beiden Polen angezogen."],
+    [1, "In einem Haufen liegen Dosen aus Stahl und aus Aluminium. Was kann ein Magnet daraus holen?", ["nur die Stahldosen", "nur die Aludosen", "beide Sorten", "keine der beiden"], "So sortieren auch Müllanlagen."],
+
+    [2, "Welche Platte schirmt ein Magnetfeld am besten ab?", ["eine Platte aus Eisen", "eine Platte aus Holz", "eine Platte aus Glas", "eine Platte aus Kupfer"], "Magnetfelder gehen fast ungehindert durch Holz, Glas und Kupfer."],
+    [2, "Ein Magnet hält 5 Blatt Papier an der Stahltafel. Bei 50 Blatt rutscht er ab. Warum?", ["Der Abstand zur Tafel ist größer.", "Papier schirmt so gut ab wie Eisen.", "Papier nimmt dem Magneten die Pole.", "Die Tafel stößt den Magneten ab."], "Die magnetische Kraft wird mit wachsendem Abstand schnell kleiner."],
+    [2, "Warum ist es lebensgefährlich, zwei kleine starke Magnete zu verschlucken?", ["Sie ziehen sich durch die Darmwand an.", "Sie ziehen das Eisen aus dem Blut.", "Sie machen die Knochen magnetisch.", "Sie geben elektrischen Strom ab."], "Sie klemmen den Darm ein und können ihn verletzen. Sofort in die Notaufnahme oder 112 rufen!"],
+    [2, "Wovon muss man starke Magnete unbedingt fernhalten?", ["von Herzschrittmachern", "von Glasflaschen", "von Kupferrohren", "von Holzmöbeln"], "Das Magnetfeld kann den Herzschrittmacher stören."],
+    [2, "Warum lässt man zwei starke Neodym-Magnete nie aufeinander zuspringen?", ["Sie können splittern und quetschen.", "Sie können zusammen Strom liefern.", "Sie haben danach nur noch einen Pol.", "Sie ziehen danach auch Kupfer an."], "Neodym-Magnete sind spröde. Splitter können ins Auge gehen, Finger werden eingeklemmt."],
+
+    [3, "Rot ist der Nordpol. Welcher Eisenstab ist ein Magnet mit dem Nordpol rechts?", ["Stab A", "Stab B", "Stab C", "Stab D"], "Alle roten Enden zeigen nach rechts. Bei B liegt der Nordpol links, bei A und D heben sich die Wirkungen auf.",
+      ph10InSvg(480, 187, [ph7MgWirr, [180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 180, 0, 180, 180, 0, 180, 0, 0, 180, 0, 180]].map(function(w, i){ var x = (i % 2)*240, y = i > 1 ? 97 : 4; return ph10InTxt(x + 20, y + 48, "ABCD".charAt(i)) + ph7MgE(x + 40, y, w); }).join("")), {fest:1, r:2}],
+    [3, "Ein Stabmagnet zerbricht in der Mitte. Was hast du danach?", ["zwei Magnete mit je zwei Polen", "einen Nordpol und einen Südpol", "zwei Stücke ohne Magnetismus", "einen Magneten und ein Eisenstück"], "Pole lassen sich nicht trennen. An der Bruchstelle entstehen zwei neue Pole."],
+    [3, "Warum wird ein Magnet schwächer, wenn er oft auf den Boden fällt?", ["Elementarmagnete geraten in Unordnung.", "Elementarmagnete fallen aus ihm heraus.", "Elementarmagnete verlieren einen Pol.", "Elementarmagnete werden dabei kleiner."], "Je mehr sie durcheinander liegen, desto mehr heben sich ihre Wirkungen auf."],
+    [3, "Du magnetisierst eine Stahlnadel mit einem Magneten. Wie streichst du?", ["mit einem Pol, immer in eine Richtung", "mit einem Pol, schnell hin und her", "mit beiden Polen abwechselnd", "mit der Mitte des Magneten"], "So richten sich die Elementarmagnete gleich aus."],
+    [3, "Warum kann man Kupfer nicht magnetisieren?", ["Es hat keine ordenbaren Elementarmagnete.", "Seine Elementarmagnete sind schon geordnet.", "Es leitet den elektrischen Strom zu gut.", "Es hat nur Nordpole und keine Südpole."], "Im Modell kommen Elementarmagnete, die sich ordnen lassen, nur in Stoffen wie Eisen, Nickel und Cobalt vor."],
+    [3, "Ein Eisennagel hängt mit dem Kopf am Nordpol eines Magneten. Welcher Pol entsteht am Nagelkopf?", ["ein Südpol", "ein Nordpol", "beide Pole zugleich", "gar kein Pol"], "Der Nordpol des Magneten zieht die Südpole der Elementarmagnete zu sich."],
+
+    [4, "An welchem Punkt ist das Magnetfeld am stärksten?", ["bei A", "bei B", "bei C", "bei D"], "Bei D, nahe am Pol, liegen die Feldlinien am dichtesten.",
+      ph10InSvg(480, 190, ph7MgF([[165, 95, -1], [315, 95, 1]], [[1, [-165, -140, -115, -90, -65, -40, -15, 15, 40, 65, 90, 115, 140, 165]], [0, [165, 140, 115, 90, -90, -115, -140, -165]]], 480, 190) + ph7MgM(150, 77, 180, 36, "S", "N") + [[240, 20, "A"], [70, 25, "B"], [440, 168, "C"], [345, 84, "D"]].map(function(k){ return '<circle cx="' + k[0] + '" cy="' + k[1] + '" r="13" style="fill:var(--surface-page); stroke:var(--mathe); stroke-width:3"/><text x="' + k[0] + '" y="' + (k[1] + 6) + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:700; font-size:17px">' + k[2] + '</text>'; }).join("")), {fest:1, r:3}],
+    [4, "Welcher Pol liegt am linken Ende des Magneten?", ["ein Nordpol", "ein Südpol", "ein Pluspol", "gar kein Pol"], "Links treten die Feldlinien aus. Außen laufen sie vom Nordpol zum Südpol.",
+      ph10InSvg(480, 200, ph7MgF([[165, 100, 1], [315, 100, -1]], [[0, [-140, -105, -70, -35, 35, 70, 105, 140, 180]], [1, [0, 40, 75, -40, -75]]], 480, 200) + ph7MgM(150, 82, 180, 36, "?", "?"))],
+    [4, "Was gibt der Pfeil an einer Feldlinie an?", ["wohin der Nordpol einer Kompassnadel zeigt", "wohin der Südpol einer Kompassnadel zeigt", "wohin die Elektronen im Magneten fließen", "wohin sich ein Magnet von selbst bewegt"], "Deshalb laufen die Pfeile außen vom Nordpol weg und zum Südpol hin."],
+    [4, "Wie verlaufen die Feldlinien zwischen den beiden Schenkeln eines Hufeisenmagneten?", ["fast parallel von Nord nach Süd", "fast parallel von Süd nach Nord", "in Kreisen um jeden Pol", "kreuz und quer durcheinander"], "Dort ist das Feld fast überall gleich stark und gleich gerichtet."],
+    [4, "Warum können sich zwei Feldlinien nicht kreuzen?", ["Das Feld hat überall nur eine Richtung.", "Die Linien sind elektrisch geladen.", "Die Linien bestehen aus festem Eisen.", "Das Feld endet zwischen den Linien."], "An einer Kreuzung müsste eine Kompassnadel in zwei Richtungen zugleich zeigen."],
+
+    [5, "Ein Stabmagnet hängt waagerecht an einem Faden und dreht sich, bis er still hängt. Wohin zeigt sein Nordpol?", ["ungefähr nach Norden", "ungefähr nach Süden", "immer zur Sonne", "jedes Mal woandershin"], "Er richtet sich im Magnetfeld der Erde aus, wie eine große Kompassnadel. So erhielt der Nordpol seinen Namen."],
+    [5, "Rot ist der Nordpol der Nadel. Welcher Kompass zeigt richtig an?", ["Kompass A", "Kompass B", "Kompass C", "Kompass D"], "Die rote Spitze zeigt vom Nordpol des Magneten weg. Bei A und D müsste sie nach links zeigen, bei C nach rechts zum Südpol.",
+      ph10InSvg(480, 188, ph7MgM(150, 76, 180, 36, "S", "N") + ph7MgK(240, 26, 0) + ph7MgK(395, 94, 0) + ph7MgK(85, 94, 180) + ph7MgK(240, 162, 0) + ph10InTxt(202, 32, "A") + ph10InTxt(432, 100, "B") + ph10InTxt(48, 100, "C") + ph10InTxt(202, 168, "D")), {fest:1, r:1}],
+    [5, "Du gehst genau nach Westen. Wohin zeigt der Nordpol der Kompassnadel, von dir aus gesehen?", ["nach rechts", "nach links", "nach vorn", "nach hinten"], "Schaust du nach Westen, liegt Norden rechts von dir."],
+    [5, "Warum zeigt ein Kompass im Auto oft falsch an?", ["Der Stahl verändert das Magnetfeld.", "Das Fensterglas schirmt das Feld ab.", "Die Reifen isolieren gegen das Feld.", "Das Auto fährt schneller als das Feld."], "Teile aus Stahl und Magnete im Auto, etwa in Lautsprechern, stören die Nadel."],
+    [5, "Der Nordpol einer Kompassnadel zeigt nach Norden. Welcher Pol der Erde zieht ihn an?", ["ein magnetischer Südpol", "ein magnetischer Nordpol", "ein elektrischer Pluspol", "ein elektrischer Minuspol"], "Ungleiche Pole ziehen sich an. Nahe dem geografischen Nordpol liegt also ein magnetischer Südpol."]
+  ])
+});
+/* ENDE PAKET ph7_magnet */
 
 /* == ENDE QUIZ-PAKETE == */
 
