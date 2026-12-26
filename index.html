@@ -53209,6 +53209,52 @@ klPaket({ k:"phq2quanten", fach:"Physik", stufe:"Q2", titel:"Quantenphysik",
 });
 /* ENDE PAKET phq2_quanten_klein */
 
+/* PAKET SPIELE phq2_atom_klein */
+klPaket({ k:"phq2atom", fach:"Physik", stufe:"Q2", titel:"Atommodell und Spektren",
+  fehler:{ unter:"Energieniveaus, Emission und Absorption, Orbitale, Potenzialtopf und Pauli-Prinzip", a:[
+    ["Bestimmen Sie für Wasserstoff die Wellenlänge zum Übergang von $n = 5$ nach $n = 2$.", "$E_{n} = -13,6 [eV]·~{1|n^{2}}$, $h·c = 1240 [eV·nm]$", ["$E_{5} = -13,6 [eV] : 5 = -2,72 [eV]$", "$E_{2} = -13,6 [eV] : 4 = -3,40 [eV]$", "$E_{Ph} = -2,72 [eV] - (-3,40 [eV]) = 0,68 [eV]$", "$λ = ~{1240|0,68} [nm] ≈ 1\u202f820 [nm]$, also infrarot"], 1, "Durch $n$ statt durch $n^{2}$ geteilt", "$E_{5} = -13,6 [eV] : 25 ≈ -0,54 [eV]$",
+      "Damit ist $E_{Ph} = 2,86 [eV]$ und $λ ≈ 434 [nm]$. Das ist die sichtbare blauviolette Linie."],
+    ["Ein Photon mit 12,5 eV trifft ein Wasserstoffatom im Grundzustand. Beschreiben Sie, was geschieht.", "$E_{1} = -13,6 [eV]$, $E_{2} = -3,40 [eV]$, $E_{3} = -1,51 [eV]$, $E_{4} = -0,85 [eV]$", ["Für $n = 3$ braucht das Atom 12,09 eV.", "Für $n = 4$ braucht es 12,75 eV.", "Das Photon regt das Atom auf $n = 3$ an.", "Es fliegt mit den restlichen 0,41 eV weiter."], 3, "Photon nur teilweise absorbiert", "Das Photon wird nicht absorbiert.",
+      "Ein Photon wird ganz oder gar nicht absorbiert. 12,5 eV passen zu keinem Übergang, das Atom bleibt im Grundzustand."],
+    ["Ein Wasserstoffatom im Zustand $n = 2$ ($E_{2} = -3,40 [eV]$) wird von einem Photon mit 5,0 eV getroffen. Untersuchen Sie, ob es ionisiert werden kann.", "", ["Ionisiert heißt: Das Elektron ist ganz abgelöst.", "Dafür sind hier 13,6 eV nötig.", "Dem Photon fehlen 8,6 eV.", "Das Atom kann nicht ionisiert werden."], 2, "Ionisierungsenergie des Grundzustands benutzt", "Dafür sind hier 3,40 eV nötig.",
+      "Das Atom ist schon angeregt. Von −3,40 eV bis 0 fehlen nur 3,40 eV. Das Elektron löst sich und behält 1,6 eV als kinetische Energie."],
+    ["Das Diagramm zeigt für Wasserstoff im Grundzustand, wie wahrscheinlich das Elektron im Abstand $r$ vom Kern nachgewiesen wird. Deuten Sie es.", "", ["Das Maximum liegt bei etwa 50 pm.", "Das Elektron kreist in diesem Abstand um den Kern.", "In 100 pm Abstand ist es deshalb nie."], 2, "Wahrscheinlichkeit als Bahn gedeutet", "In diesem Abstand weist man das Elektron am ehesten nach.",
+      "Eine Bahn gibt es nicht, nur Wahrscheinlichkeiten. Auch bei 100 pm ist die Kurve deutlich über null, dort wird das Elektron ebenfalls nachgewiesen.",
+      phq2Radial()],
+    ["Wasserstoffatome sind bis $n = 4$ angeregt. Bestimmen Sie die Linie mit der kleinsten Wellenlänge.", "$E_{n}$ in eV: $-13,6$; $-3,40$; $-1,51$; $-0,85$; $h·c = 1240 [eV·nm]$", ["Kleinste Wellenlänge heißt kleinste Photonenenergie.", "Am kleinsten ist der Abstand von $n = 4$ zu $n = 3$.", "$E_{Ph} = -0,85 [eV] - (-1,51 [eV]) = 0,66 [eV]$", "$λ = ~{1240|0,66} [nm] ≈ 1\u202f880 [nm]$"], 1, "Wellenlänge und Energie für proportional gehalten", "Kleinste Wellenlänge heißt größte Photonenenergie.",
+      "Am größten ist der Abstand von $n = 4$ zu $n = 1$ mit 12,75 eV. Die Wellenlänge ist $~{1240|12,75} [nm] ≈ 97 [nm]$."],
+    ["Ein Elektron mit 11,5 eV kinetischer Energie stößt gegen ein Wasserstoffatom im Grundzustand. Untersuchen Sie, ob es das Atom anregen kann.", "$E_{1} = -13,6 [eV]$, $E_{2} = -3,40 [eV]$, $E_{3} = -1,51 [eV]$", ["Für $n = 2$ braucht das Atom 10,2 eV.", "Für $n = 3$ braucht es 12,09 eV.", "Das Elektron kann nur seine ganze Energie abgeben.", "11,5 eV passen nicht, es gibt keine Anregung."], 3, "Stoßendes Elektron wie ein Photon behandelt", "Das Elektron kann auch einen Teil seiner Energie abgeben.",
+      "Es kann das Atom auf $n = 2$ anregen und behält dann 1,3 eV. Nur Photonen werden ganz oder gar nicht absorbiert."],
+    ["Ein Elektron in einem unendlich hohen Potenzialtopf hat im Grundzustand 1,5 eV. Es wechselt von $n = 3$ in den Grundzustand. Bestimmen Sie die Photonenenergie. (eA)", "", ["Für $n = 1$ passt eine halbe Welle in den Topf.", "Für $n = 3$ passen drei halbe Wellen hinein.", "Die Wellenlänge ist bei $n = 3$ ein Drittel so groß.", "Die Energie ist deshalb dreimal so groß: 4,5 eV", "$E_{Ph} = 4,5 [eV] - 1,5 [eV] = 3,0 [eV]$"], 4, "Energie proportional zu $n$ statt zu $n^{2}$", "Die Energie ist deshalb neunmal so groß: 13,5 eV",
+      "Nach $E_{n} = ~{h^{2}·n^{2}|8·m·L^{2}}$ wächst die Energie mit $n^{2}$. Das Photon hat $13,5 [eV] - 1,5 [eV] = 12 [eV]$."],
+    ["Bestimmen Sie die Elektronenkonfiguration von Sauerstoff ($Z = 8$) im Grundzustand. (eA)", "", ["Zwei Elektronen sind im 1s-Orbital: 1s²", "Zwei weitere sind im 2s-Orbital: 2s²", "Für $n = 2$ gibt es ein 2p-Orbital mit zwei Plätzen: 2p²", "Die letzten zwei kommen in das 3s-Orbital: 3s²"], 3, "Nur ein 2p-Orbital statt drei gezählt", "Für $n = 2$ gibt es drei 2p-Orbitale mit sechs Plätzen: 2p⁴",
+      "Nach dem Pauli-Prinzip passen in jedes Orbital zwei Elektronen, in die drei 2p-Orbitale also sechs. Richtig ist 1s² 2s² 2p⁴."]
+  ] },
+  kreuz:{ unter:"Fachwörter und Personen zu Atommodellen, Orbitalen, Emission und Absorption", a:[
+    "Rutherford # Er schoss α-Teilchen auf eine Goldfolie und fand den winzigen Kern.",
+    "Thomson # In seinem Modell stecken Elektronen in einer positiven Kugel.",
+    "Bohr # In seinem Modell kreist das Elektron auf Bahnen mit bestimmten Energien.",
+    "Orbital # Es zeigt, wo man ein Elektron im Atom mit großer Wahrscheinlichkeit nachweist.",
+    "Hantel # An dieses Sportgerät erinnert die Form von 2p.",
+    "Knotenebene # Sie trennt die beiden Bereiche von 2p, in ihr wird kein Elektron nachgewiesen.",
+    "Grundzustand # Zu ihm gehört beim Wasserstoffatom $n = 1$.",
+    "Photon # Es trägt die Energie fort, wenn ein angeregtes Atom leuchtet.",
+    "Emission # Ein angeregtes Atom gibt Licht ab. So heißt dieser Vorgang.",
+    "Absorption # Durch diesen Vorgang in Gasen fehlen im Sonnenlicht einzelne Farben.",
+    "Ionisierung # Ein Elektron wird ganz vom Atom abgelöst. So heißt dieser Vorgang.",
+    "Linienspektrum # Das Licht von leuchtendem Gas zerlegt man am Gitter. Man sieht dieses Muster.",
+    "Energieniveau # So heißt jeder der erlaubten Werte $E_{1}$, $E_{2}$, $E_{3}$ … im Atom.",
+    "Balmer # Nach ihm ist die Serie benannt, deren Übergänge bei $n = 2$ enden.",
+    "Lyman # Nach ihm ist die Serie benannt, deren Übergänge bei $n = 1$ enden.",
+    "ultraviolett # Licht mit 122 nm Wellenlänge ist nicht sichtbar, sondern …",
+    "Natrium # Das Gas dieses Elements leuchtet gelb, bei 589 nm.",
+    "Wellenfunktion # $ψ$ heißt … (eA)",
+    "Pauli # Nach ihm stimmen keine zwei Elektronen im Atom in allen Quantenzahlen überein. (eA)",
+    "Spin # Nur in ihm unterscheiden sich die beiden 1s-Elektronen eines Atoms. (eA)"
+  ] }
+});
+/* ENDE PAKET phq2_atom_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
