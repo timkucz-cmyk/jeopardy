@@ -7767,6 +7767,83 @@ KATALOGE.push({ id:"phq2_atom",
 ]});
 /* ENDE PAKET phq2_atom */
 
+/* PAKET JEOPARDY ma7_winkel */
+KATALOGE.push({ id:"ma7_winkel",
+  titel:"Mathematik — Winkel und Dreiecke", fach:"Mathematik", stufe:"7", inhalt:"Winkel und Dreiecke",
+  unter:"Klasse 7, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Checkliste 7",
+  kategorien:[
+  jK("Winkel an Geraden", [
+    ["I", "Bestimme", "K6, K2", 1, "Neben- und Scheitelwinkel", "**Bestimme** $α$ und $β$. Nenne jeweils die Winkelart zum Winkel 40°.",
+      ["$α = 180° - 40° = 140°$, Nebenwinkel", "$β = 40°$, Scheitelwinkel"],
+      aeDia({b:7, h:3.6, li:[[0.2, 1.8, 6.8, 1.8], [1.432, 0.064, 5.568, 3.536]], bo:[[3.5, 1.8, 0, 40], [3.5, 1.8, 40, 180], [3.5, 1.8, 180, 220]], t:[[4.72, 2.22, "40°"], [3.08, 2.92, "α"], [2.38, 1.39, "β"]]})],
+    ["I–II", "Gib an", "K6, K1", 2, "Winkel an Parallelen", "Eine Gerade schneidet zwei parallele Geraden. Einer der Schnittwinkel ist 65° groß.<br><br>**Gib** die Größen aller acht Schnittwinkel **an**. Begründe kurz.",
+      ["Am ersten Schnittpunkt: 65°, 115°, 65°, 115° (Scheitel- und Nebenwinkel)", "Am zweiten Schnittpunkt dieselben vier Größen, denn Stufenwinkel an Parallelen sind gleich groß.", "Also viermal **65°** und viermal **115°**"]],
+    ["II", "Beurteile", "K1", 2, "Umkehrung des Stufenwinkelsatzes", "An zwei Geraden misst Mila die Stufenwinkel 74° und 79°. Sie meint: „Einen habe ich falsch gemessen, Stufenwinkel sind immer gleich groß.“<br><br>**Beurteile** Milas Aussage.",
+      ["Mila hat **nicht recht**.", "Stufenwinkel sind nur dann gleich groß, wenn die geschnittenen Geraden parallel sind.", "Stimmen die Messwerte, dann sind die beiden Geraden **nicht parallel**."]],
+    ["II–III", "Berechne", "K6, K1", 3, "Winkel mit Begründung", "$g$ und $h$ sind parallel. **Berechne** $α$, $β$ und $γ$. Begründe jeden Schritt.",
+      ["$α = 48°$, Wechselwinkel an Parallelen", "$β = 57°$, Wechselwinkel an Parallelen", "$γ = 180° - 48° - 57° = 75°$, denn die drei Winkel bei $C$ bilden einen gestreckten Winkel."],
+      aeDia({b:6.8, h:4.3, li:[[0.2, 0.8, 6.6, 0.8], [0.2, 3.6, 6.6, 3.6]], ak:[[1, 0.8, 3.521, 3.6], [5.339, 0.8, 3.521, 3.6]], bo:[[1, 0.8, 0, 48], [5.339, 0.8, 123, 180], [3.521, 3.6, 180, 228], [3.521, 3.6, 228, 303], [3.521, 3.6, 303, 360]], t:[[2.15, 1.3, "α"], [4.25, 1.38, "β"], [3.43, 2.42, "γ"], [2.3, 3.08, "48°"], [4.7, 3, "57°"], [1, 0.35, "A"], [5.34, 0.35, "B"], [3.52, 4.02, "C"], [6.4, 0.4, "g"], [6.4, 4, "h"]]})],
+    ["III", "Bestimme", "K3, K1", 5, "Hilfslinie finden", "$g$ und $h$ sind parallel. **Bestimme** $x$ und begründe.",
+      ["Idee: Zeichne durch $S$ eine Hilfslinie parallel zu $g$ und $h$. Sie teilt $x$ in zwei Winkel.", "Oberer Teil: 35°, Wechselwinkel zum Winkel an $h$", "Unterer Teil: 50°, Wechselwinkel zum Winkel an $g$", "$x = 35° + 50° = 85°$"],
+      aeDia({b:6.2, h:4.6, li:[[0.2, 0.6, 6, 0.6], [0.2, 4, 6, 4]], ak:[[2.2, 0.6, 3.626, 2.3], [1.198, 4, 3.626, 2.3]], bo:[[2.2, 0.6, 0, 50], [1.198, 4, 325, 360], [3.626, 2.3, 145, 230]], pk:[[3.626, 2.3]], t:[[3.4, 1.12, "50°"], [2.55, 3.6, "35°"], [2.45, 2.14, "x"], [4, 2.3, "S"], [5.8, 1, "g"], [5.8, 4.4, "h"]]})]
+  ]),
+  jK("Winkelsummen", [
+    ["I", "Berechne", "K6", 1, "Winkelsumme im Dreieck", "Ein Dreieck hat die Winkel $α = 48°$ und $β = 67°$.<br><br>**Berechne** $γ$.",
+      ["Winkelsumme im Dreieck: 180°", "$γ = 180° - 48° - 67° = 65°$"]],
+    ["I–II", "Erkläre", "K1, K2", 2, "Winkelsumme im Viereck", "**Erkläre** mit einer Skizze, warum die Winkel in jedem Viereck zusammen 360° ergeben.",
+      ["Eine Diagonale im Inneren zerlegt das Viereck in zwei Dreiecke.", "Die Winkel beider Dreiecke zusammen sind genau die Winkel des Vierecks.", "$2 · 180° = 360°$"]],
+    ["II", "Berechne", "K6, K1", 3, "Außenwinkel", "**Berechne** $α$. Gib an, welche Sätze du verwendest.",
+      ["Innenwinkel bei $B$: $180° - 130° = 50°$ (Nebenwinkel)", "$α = 180° - 50° - 70° = 60°$ (Winkelsumme im Dreieck)"],
+      aeDia({b:7, h:4.2, fl:[[[0.6, 0.6], [5, 0.6], [2.394, 3.706]]], li:[[0.6, 0.6, 6.8, 0.6], [5, 0.6, 2.394, 3.706], [0.6, 0.6, 2.394, 3.706]], bo:[[0.6, 0.6, 0, 60], [5, 0.6, 0, 130], [2.394, 3.706, 240, 310]], t:[[1.65, 1.2, "α"], [5.55, 1.72, "130°"], [2.52, 2.5, "70°"], [0.6, 0.18, "A"], [5, 0.18, "B"], [2.39, 4.1, "C"]]})],
+    ["II", "Korrigiere", "K1, K3", 3, "Winkelsumme im Sechseck", "Sofia zerlegt ein Sechseck vom Punkt $M$ aus in sechs Dreiecke und rechnet: Winkelsumme $6 · 180° = 1080°$.<br><br>**Erkläre** ihren Fehler und **korrigiere**.",
+      ["Die sechs Winkel bei $M$ zählen mit, gehören aber nicht zu den Winkeln des Sechsecks.", "Um $M$ herum sind es zusammen 360°.", "$1080° - 360° = 720°$", "Kontrolle: Von einer Ecke aus entstehen vier Dreiecke, $4 · 180° = 720°$."],
+      aeDia({b:4.6, h:4, fl:[[[4.3, 2], [3.3, 3.732], [1.3, 3.732], [0.3, 2], [1.3, 0.268], [3.3, 0.268]]], li:[[4.3, 2, 3.3, 3.732], [3.3, 3.732, 1.3, 3.732], [1.3, 3.732, 0.3, 2], [0.3, 2, 1.3, 0.268], [1.3, 0.268, 3.3, 0.268], [3.3, 0.268, 4.3, 2]], st:[[2.3, 2, 4.3, 2], [2.3, 2, 3.3, 3.732], [2.3, 2, 1.3, 3.732], [2.3, 2, 0.3, 2], [2.3, 2, 1.3, 0.268], [2.3, 2, 3.3, 0.268]], pk:[[2.3, 2]], t:[[3.05, 2.4, "M"]]})],
+    ["III", "Begründe", "K1, K4", 5, "Vielecke im Pflaster", "Ein Platz wird mit gleichen regelmäßigen Vielecken gepflastert, Ecke an Ecke und ohne Lücken.<br><br>**Begründe** rechnerisch, warum das mit Sechsecken geht, mit Fünfecken aber nicht.",
+      ["Rund um jede Ecke müssen die Winkel zusammen 360° ergeben.", "Sechseck: $4 · 180° = 720°$, je Ecke $720° : 6 = 120°$. Drei Steine passen: $3 · 120° = 360°$.", "Fünfeck: $3 · 180° = 540°$, je Ecke $540° : 5 = 108°$", "$3 · 108° = 324°$ lässt eine Lücke, $4 · 108° = 432°$ ist zu viel."]]
+  ]),
+  jK("Basiswinkel und Thales", [
+    ["I", "Formuliere", "K2", 1, "Basiswinkelsatz", "**Formuliere** den Basiswinkelsatz in der Form „Wenn …, dann …“.",
+      ["**Wenn** ein Dreieck gleichschenklig ist, **dann** sind seine Basiswinkel gleich groß."]],
+    ["I–II", "Berechne", "K6", 2, "Basiswinkel berechnen", "Ein gleichschenkliges Dreieck hat an der Spitze einen Winkel von 38°.<br><br>**Berechne** die Basiswinkel.",
+      ["Für beide Basiswinkel bleiben $180° - 38° = 142°$.", "Sie sind gleich groß: $142° : 2 = 71°$"]],
+    ["II", "Berechne", "K6, K1", 3, "Winkel im Thaleskreis", "$M$ ist der Mittelpunkt des Halbkreises. **Berechne** $β$ und $ε$ und begründe.",
+      ["Winkel bei $C$: 90° (Satz des Thales), also $β = 90° - 35° = 55°$", "$!{MA}$ und $!{MC}$ sind Radien, das Dreieck $AMC$ ist gleichschenklig.", "Basiswinkel je 35°, also $ε = 180° - 2 · 35° = 110°$"],
+      aeDia({b:6.6, h:3.8, fl:[[[0.6, 0.6], [6, 0.6], [4.223, 3.137]]], li:[[0.6, 0.6, 6, 0.6], [6, 0.6, 4.223, 3.137], [0.6, 0.6, 4.223, 3.137], [3.3, 0.6, 4.223, 3.137]], bo:[[0.6, 0.6, 0, 35], [6, 0.6, 125, 180], [3.3, 0.6, 70, 180]], pk:[[3.3, 0.6]], t:[[1.9, 1.03, "35°"], [4.95, 1.12, "β"], [2.68, 1.55, "ε"], [0.6, 0.18, "A"], [6, 0.18, "B"], [3.3, 0.18, "M"], [4.4, 3.52, "C"]]}).replace("</svg>", '<path d="M46 150A108 108 0 0 1 262 150" style="fill:none; stroke:var(--fg-2); stroke-width:2"/></svg>')],
+    ["II–III", "Untersuche", "K3, K1", 4, "Zwei Fälle unterscheiden", "Ein gleichschenkliges Dreieck hat einen Winkel von 50°.<br><br>**Untersuche**, wie groß die beiden anderen Winkel sein können.",
+      ["Fall 1: 50° ist ein Basiswinkel. Der zweite ist auch 50° groß, an der Spitze liegen $180° - 100° = 80°$.", "Fall 2: 50° liegt an der Spitze. Die Basiswinkel sind je $(180° - 50°) : 2 = 65°$ groß.", "Also **50° und 80°** oder **65° und 65°**"]],
+    ["III", "Entwickle", "K3, K1", 5, "Thales im Alltag", "Bei einem runden Tablett ist der Mittelpunkt gesucht. Du hast nur ein Geodreieck und einen Stift und darfst nicht messen.<br><br>**Entwickle** mit dem Satz des Thales ein Verfahren und begründe es.",
+      ["Lege die Ecke mit dem rechten Winkel auf den Rand. Markiere, wo die beiden Schenkel den Rand schneiden.", "Verbinde die zwei Markierungen. Nach der Umkehrung des Satzes von Thales ist die Strecke ein **Durchmesser**.", "Wiederhole das von einer anderen Stelle des Randes aus.", "Jeder Durchmesser geht durch den Mittelpunkt, also liegt er im **Schnittpunkt**."]]
+  ]),
+  jK("Besondere Linien", [
+    ["I", "Nenne", "K2", 1, "Umkreis und Inkreis", "**Nenne** die besonderen Linien im Dreieck, die sich<br>a) im Mittelpunkt des Umkreises,<br>b) im Mittelpunkt des Inkreises schneiden.",
+      ["a) die drei **Mittelsenkrechten**", "b) die drei **Winkelhalbierenden**"]],
+    ["I–II", "Beschreibe", "K2, K5", 2, "Mittelsenkrechte konstruieren", "**Beschreibe**, wie du die Mittelsenkrechte einer Strecke $!{AB}$ mit Zirkel und Lineal konstruierst.",
+      ["Kreisbogen um $A$, Radius größer als die Hälfte von $!{AB}$", "Kreisbogen um $B$ mit **demselben** Radius", "Gerade durch die beiden Schnittpunkte der Bögen zeichnen"]],
+    ["II", "Ordne zu", "K5, K1", 3, "Linien im Dreieck erkennen", "Die Linien 1, 2 und 3 sind eine Höhe, eine Seitenhalbierende und eine Winkelhalbierende.<br><br>**Ordne** zu und begründe.",
+      ["Linie 1: **Höhe**, sie steht senkrecht auf $!{AB}$.", "Linie 2: **Winkelhalbierende**, sie teilt den Winkel bei $C$ in zwei gleich große Winkel.", "Linie 3: **Seitenhalbierende**, sie trifft die Mitte von $!{AB}$."],
+      aeDia({b:7.4, h:4.8, li:[[0.5, 0.7, 6.9, 0.7], [6.9, 0.7, 1.9, 4.3], [0.5, 0.7, 1.9, 4.3]], ak:[[1.9, 4.3, 1.9, 0.7], [1.9, 4.3, 2.966, 0.7], [1.9, 4.3, 3.7, 0.7]], t:[[1.9, 0.27, "1"], [2.97, 0.27, "2"], [3.7, 0.27, "3"], [0.4, 0.27, "A"], [7, 0.27, "B"], [1.9, 4.7, "C"]]})],
+    ["II–III", "Entscheide", "K4, K1", 4, "Umkreis oder Inkreis", "a) Ein Brunnen soll von drei Dörfern gleich weit entfernt sein.<br>b) Eine Laterne soll in einem dreieckigen Park von allen drei Rändern gleich weit entfernt sein.<br><br>**Entscheide**, welche Linien du jeweils konstruierst. Begründe.",
+      ["a) **Mittelsenkrechte** zwischen den Dörfern: Ihre Punkte sind von zwei Ecken gleich weit entfernt. Der Schnittpunkt ist der Mittelpunkt des Umkreises.", "b) **Winkelhalbierende**: Ihre Punkte haben zu zwei Seiten denselben Abstand. Der Schnittpunkt ist der Mittelpunkt des Inkreises.", "Zwei der drei Linien genügen jeweils."]],
+    ["III", "Untersuche", "K1, K3", 5, "Lage des Umkreismittelpunkts", "Jamal meint: „Der Mittelpunkt des Umkreises liegt immer im Inneren des Dreiecks.“<br><br>**Untersuche** das für spitzwinklige, rechtwinklige und stumpfwinklige Dreiecke. Skizzen helfen.",
+      ["Spitzwinklig: Der Mittelpunkt liegt **im Inneren**.", "Rechtwinklig: Er liegt **auf der längsten Seite**, in ihrer Mitte. Diese Seite ist der Durchmesser des Thaleskreises.", "Stumpfwinklig: Er liegt **außerhalb**, jenseits der längsten Seite.", "Jamals Aussage gilt also nur für spitzwinklige Dreiecke."]]
+  ]),
+  jK("Dreiecke und Kongruenz", [
+    ["I", "Gib an", "K2", 1, "Dreiecksarten", "Ein Dreieck hat die Winkel 45°, 45° und 90°.<br><br>**Gib** die Dreiecksart nach Winkeln und nach Seiten **an**.",
+      ["Nach Winkeln: **rechtwinklig**", "Nach Seiten: **gleichschenklig**, denn zwei Winkel sind gleich groß."]],
+    ["I–II", "Nenne", "K2", 2, "Kongruenzsätze", "**Nenne** die vier Kongruenzsätze für Dreiecke. Gib jeweils an, was übereinstimmen muss.",
+      ["**sss:** alle drei Seiten", "**sws:** zwei Seiten und der eingeschlossene Winkel", "**wsw:** eine Seite und die beiden anliegenden Winkel", "**SsW:** zwei Seiten und der Winkel, der der längeren Seite gegenüberliegt"]],
+    ["II", "Untersuche", "K3, K1", 3, "Dreiecksungleichung", "Es gibt vier Holzstäbe mit 4 cm, 5 cm, 10 cm und 12 cm Länge.<br><br>**Untersuche**, aus welchen drei Stäben sich ein Dreieck legen lässt.",
+      ["Regel: Die beiden kürzeren Seiten müssen zusammen länger sein als die längste.", "4, 5, 10: $4 + 5 < 10$, geht nicht. 4, 5, 12: geht auch nicht.", "**4, 10, 12:** $4 + 10 > 12$, geht.", "**5, 10, 12:** $5 + 10 > 12$, geht."]],
+    ["II", "Beurteile", "K1", 3, "Gleiche Winkel", "Zwei Dreiecke haben beide die Winkel 40°, 60° und 80°. Lena sagt: „Dann sind sie kongruent.“<br><br>**Beurteile** Lenas Aussage.",
+      ["Lena hat **nicht recht**.", "Gleiche Winkel legen nur die Form fest, nicht die Größe.", "Gegenbeispiel: Verdoppelt man alle Seiten, bleiben die Winkel gleich, das Dreieck ist aber größer.", "Es muss mindestens eine Seite bekannt sein, zum Beispiel für wsw."]],
+    ["III", "Begründe", "K4, K1", 5, "Kongruenz im Gelände", "Am anderen Ufer steht ein Baum $T$. Hanna steckt $A$, $M$ und $B$ ab und geht von $B$ aus im rechten Winkel, bis $M$ und $T$ von $C$ aus genau hintereinander liegen.<br><br>**Begründe**, dass $!{BC}$ so lang ist wie der Fluss breit.",
+      ["$!{MA}$ und $!{MB}$ sind gleich lang, je 10 m.", "Bei $A$ und bei $B$ sind rechte Winkel.", "Die beiden Winkel bei $M$ sind Scheitelwinkel, also gleich groß.", "Nach **wsw** sind die Dreiecke $AMT$ und $BMC$ kongruent. Also sind $!{AT}$ und $!{BC}$ gleich lang."],
+      aeDia({b:7.4, h:5, fl:[[[0.2, 2.5], [7.2, 2.5], [7.2, 4.5], [0.2, 4.5]]], li:[[0.2, 2.5, 7.2, 2.5], [0.2, 4.5, 7.2, 4.5]], ak:[[6.2, 2.5, 6.2, 0.5]], st:[[1.2, 4.5, 6.2, 0.5], [1.2, 4.5, 1.2, 2.5]], rw:[[1.2, 2.5, 1, 0, 0, 1], [6.2, 2.5, -1, 0, 0, -1]], pk:[[1.2, 4.5], [1.2, 2.5], [3.7, 2.5], [6.2, 2.5], [6.2, 0.5]], t:[[1.2, 4.85, "T"], [1.2, 2.08, "A"], [3.7, 2.9, "M"], [6.2, 2.9, "B"], [6.6, 0.5, "C"], [2.45, 2.88, "10 m"], [4.95, 2.88, "10 m"], [5.4, 3.6, "Fluss"]]}).replace(/<tspan style="font-style:italic">m<\/tspan>/g, "m")]
+  ])
+]});
+/* ENDE PAKET ma7_winkel */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -19376,6 +19453,51 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"8", titel:"Lineare Gleichungssysteme",
   ])
 });
 /* ENDE PAKET ma8_lgs */
+
+/* PAKET QUIZ ma7_winkel */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"7", titel:"Winkel und Dreiecke",
+  unter:"Klasse 7, Training: Winkel an Geraden, Winkelsummen, Basiswinkelsatz, Satz des Thales, besondere Linien, Dreiecksarten und Kongruenz. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Winkel an Geraden", "Winkelsummen", "Basiswinkelsatz", "Satz des Thales", "Besondere Linien", "Dreiecksarten und Kongruenz"],
+  fragen:jQ([
+    [0, "Wie heißen die Winkel $α$ und $β$ zueinander? $g$ und $h$ sind parallel.", ["Wechselwinkel", "Stufenwinkel", "Scheitelwinkel", "Nebenwinkel"], "Sie liegen an verschiedenen Schnittpunkten, auf verschiedenen Seiten der schneidenden Geraden und beide zwischen den Parallelen.",
+      aeDia({b:6.8, h:4.3, li:[[0.2, 0.9, 6.6, 0.9], [0.2, 3.3, 6.6, 3.3], [2.138, 0.1, 4.506, 4.2]], bo:[[2.6, 0.9, 0, 60], [3.986, 3.3, 180, 240]], t:[[3.62, 1.45, "α"], [2.96, 2.75, "β"], [6.4, 0.5, "g"], [6.4, 3.7, "h"]]})],
+    [0, "$g$ und $h$ sind parallel. Wie groß ist $α$?", ["110°", "70°", "20°", "160°"], "Der Stufenwinkel zu 70° liegt neben $α$. Nebenwinkel ergeben zusammen 180°: $180° - 70° = 110°$",
+      aeDia({b:6.8, h:4.6, li:[[0.2, 0.9, 6.6, 0.9], [0.2, 3.3, 6.6, 3.3], [2.509, 0.1, 4.075, 4.4]], bo:[[2.8, 0.9, 0, 70], [3.674, 3.3, 70, 180]], t:[[3.85, 1.55, "70°"], [3, 4.2, "α"], [6.4, 0.5, "g"], [6.4, 3.7, "h"]]})],
+    [0, "Ein Winkel ist 57° groß. Wie groß ist sein Nebenwinkel?", ["123°", "57°", "33°", "133°"], "$180° - 57° = 123°$. 33° ist nur die Ergänzung zu 90°."],
+    [0, "Welche Winkel sind auch dann gleich groß, wenn **keine** Geraden parallel sind?", ["Scheitelwinkel", "Stufenwinkel", "Wechselwinkel", "Nebenwinkel"], "Stufen- und Wechselwinkel sind nur an parallelen Geraden gleich groß. Nebenwinkel ergeben zusammen 180°."],
+    [0, "Zwei Stufenwinkel an den Geraden $g$ und $h$ sind beide 81° groß. Was folgt daraus?", ["$g$ und $h$ sind parallel.", "$g$ und $h$ stehen senkrecht aufeinander.", "$g$ und $h$ schneiden sich.", "Über $g$ und $h$ weiß man nichts."], "Das ist die Umkehrung des Stufenwinkelsatzes: Gleich große Stufenwinkel gibt es nur an Parallelen."],
+    [0, "Ein Winkel ist doppelt so groß wie sein Nebenwinkel. Wie groß ist der kleinere?", ["60°", "45°", "90°", "30°"], "Zusammen sind es drei gleiche Teile: $180° : 3 = 60°$. Der größere hat 120°."],
+    [1, "Zwei Winkel eines Dreiecks sind 34° und 76° groß. Wie groß ist der dritte?", ["70°", "110°", "80°", "250°"], "$180° - 34° - 76° = 70°$. 110° ist die Summe der beiden bekannten Winkel."],
+    [1, "Ein großes Dreieck wird mit einem Schnitt in zwei kleinere Dreiecke zerlegt. Wie groß ist die Winkelsumme in jedem Teil?", ["180°", "90°", "360°", "je nach Schnitt verschieden"], "Die Winkelsumme hängt nicht von der Größe des Dreiecks ab."],
+    [1, "Drei Winkel eines Vierecks sind 90°, 110° und 75° groß. Wie groß ist der vierte?", ["85°", "95°", "90°", "75°"], "$360° - 90° - 110° - 75° = 85°$"],
+    [1, "In wie viele Dreiecke zerlegen die Diagonalen von **einer** Ecke aus ein Achteck?", ["6", "8", "7", "5"], "Es sind immer zwei weniger als Ecken. Winkelsumme im Achteck: $6 · 180° = 1080°$"],
+    [1, "Welche Winkel kann ein Dreieck **nicht** haben?", ["95°, 95° und 10°", "100°, 40° und 40°", "90°, 89° und 1°", "60°, 60° und 60°"], "95° + 95° sind schon mehr als 180°. Zwei stumpfe Winkel passen nicht in ein Dreieck."],
+    [1, "In einem Dreieck ist $β$ doppelt und $γ$ dreimal so groß wie $α$. Wie groß ist $α$?", ["30°", "60°", "36°", "45°"], "$α + 2α + 3α = 6α = 180°$, also $α = 30°$"],
+    [2, "Im Dreieck $ABC$ sind $!{AC}$ und $!{BC}$ gleich lang. Wie groß ist $γ$?", ["40°", "70°", "55°", "110°"], "Basiswinkel bei $B$: $180° - 110° = 70°$, bei $A$ auch. $γ = 180° - 2 · 70° = 40°$",
+      aeDia({b:5.4, h:4.6, fl:[[[0.6, 0.6], [3.2, 0.6], [1.9, 4.172]]], li:[[0.6, 0.6, 5.2, 0.6], [3.2, 0.6, 1.9, 4.172], [0.6, 0.6, 1.9, 4.172]], bo:[[3.2, 0.6, 0, 110], [1.9, 4.172, 250, 290]], t:[[4.2, 1.5, "110°"], [1.9, 2.95, "γ"], [0.6, 0.18, "A"], [3.2, 0.18, "B"], [1.9, 4.55, "C"]]})],
+    [2, "Ein gleichschenkliges Dreieck hat Basiswinkel von je 35°. Wie groß ist der Winkel an der Spitze?", ["110°", "145°", "70°", "35°"], "$180° - 2 · 35° = 110°$. 145° erhält man, wenn man nur einen Basiswinkel abzieht."],
+    [2, "Ein gleichschenkliges Dreieck hat einen Winkel von 120°. Wie groß sind die beiden anderen?", ["je 30°", "je 60°", "120° und 30°", "je 120°"], "120° muss an der Spitze liegen, zwei solche Winkel wären zu viel. $(180° - 120°) : 2 = 30°$"],
+    [2, "Im Dreieck $ABC$ ist $α = β = 65°$. Welche Seiten sind gleich lang?", ["$a$ und $b$", "$a$ und $c$", "$b$ und $c$", "alle drei"], "Die Seiten gegenüber den gleich großen Winkeln sind gleich lang: $a$ liegt $A$ gegenüber, $b$ liegt $B$ gegenüber."],
+    [2, "Welcher Satz ist die Umkehrung von „Wenn ein Dreieck gleichschenklig ist, dann hat es zwei gleich große Winkel“?", ["Wenn zwei Winkel gleich groß sind, ist es gleichschenklig.", "Wenn es gleichschenklig ist, sind alle Winkel gleich groß.", "Wenn es gleichseitig ist, sind alle drei Winkel gleich groß.", "Wenn zwei Winkel verschieden sind, ist es nicht gleichschenklig."], "Bei der Umkehrung tauschen Voraussetzung und Behauptung die Plätze."],
+    [3, "$C$ liegt auf dem Kreis mit dem Durchmesser $!{AB}$, aber nicht auf $A$ oder $B$. Was gilt im Dreieck $ABC$?", ["Bei $C$ ist ein rechter Winkel.", "Bei $A$ ist ein rechter Winkel.", "Alle Winkel sind spitz.", "$!{AC}$ und $!{BC}$ sind gleich lang."], "Das ist der Satz des Thales. Gleich lang sind $!{AC}$ und $!{BC}$ nur, wenn $C$ genau über dem Mittelpunkt liegt."],
+    [3, "$C$ liegt auf dem Thaleskreis über $!{AB}$ und $α = 28°$. Wie groß ist $β$?", ["62°", "152°", "28°", "72°"], "$γ = 90°$, also $β = 90° - 28° = 62°$"],
+    [3, "Du willst den Thaleskreis über einer 8 cm langen Strecke $!{AB}$ zeichnen. Wo stichst du ein, welchen Radius nimmst du?", ["in der Mitte, 4 cm", "in der Mitte, 8 cm", "in $A$, 8 cm", "in $A$, 4 cm"], "$!{AB}$ ist der Durchmesser, der Radius ist halb so lang."],
+    [3, "$C$ liegt **innerhalb** des Kreises mit dem Durchmesser $!{AB}$, aber nicht auf $!{AB}$. Wie groß ist der Winkel bei $C$?", ["größer als 90°", "kleiner als 90°", "genau 90°", "genau 180°"], "Rückt $C$ vom Kreis zur Strecke $!{AB}$, wird der Winkel immer größer. Außerhalb des Kreises ist er kleiner als 90°."],
+    [3, "Zum Beweis des Satzes von Thales zeichnet man den Radius $!{MC}$ ein. Wozu?", ["Es entstehen zwei gleichschenklige Dreiecke.", "Es entstehen zwei rechtwinklige Dreiecke.", "Es entstehen zwei gleichseitige Dreiecke.", "Der Winkel bei $C$ wird halbiert."], "$!{MA}$, $!{MB}$ und $!{MC}$ sind Radien, also gleich lang. Dann hilft der Basiswinkelsatz."],
+    [4, "Welche besondere Linie ist farbig eingezeichnet?", ["Mittelsenkrechte", "Seitenhalbierende", "Winkelhalbierende", "Höhe"], "Sie geht senkrecht durch die Mitte der Seite. Höhe und Seitenhalbierende gehen durch die gegenüberliegende Ecke.",
+      aeDia({b:7, h:4.8, li:[[0.6, 0.8, 6.4, 0.8], [6.4, 0.8, 2, 4.2], [0.6, 0.8, 2, 4.2]], ak:[[3.5, 0.2, 3.5, 4.5]], rw:[[3.5, 0.8, 1, 0, 0, 1]], t:[[2.05, 0.4, "3 cm"], [4.95, 0.4, "3 cm"], [0.35, 0.45, "A"], [6.65, 0.45, "B"], [2, 4.55, "C"]]})],
+    [4, "Was gilt für jeden Punkt $P$ auf der Mittelsenkrechten von $!{AB}$?", ["$P$ ist von $A$ und $B$ gleich weit entfernt.", "$P$ liegt genau in der Mitte von $!{AB}$.", "$P$ ist von $A$ so weit entfernt, wie $!{AB}$ lang ist.", "Bei $P$ entsteht ein rechter Winkel $APB$."], "Deshalb schneiden sich die Mittelsenkrechten im Dreieck in einem Punkt, der von allen Ecken gleich weit entfernt ist."],
+    [4, "Was berührt der Inkreis eines Dreiecks?", ["die drei Seiten", "die drei Ecken", "nur die längste Seite", "die drei Seitenmitten"], "Durch die Ecken geht der Umkreis. Die Berührpunkte des Inkreises sind im Allgemeinen nicht die Seitenmitten."],
+    [4, "Welche Linie eines Dreiecks kann ganz außerhalb des Dreiecks verlaufen?", ["Höhe", "Seitenhalbierende", "Winkelhalbierende", "keine davon"], "Im stumpfwinkligen Dreieck liegen zwei Höhen außerhalb. Man verlängert dafür die Seiten."],
+    [4, "Eine Winkelhalbierende teilt $β = 74°$. Wie groß ist jeder Teilwinkel?", ["37°", "53°", "148°", "16°"], "$74° : 2 = 37°$"],
+    [5, "Ein Dreieck hat die Winkel 25° und 55°. Welche Art ist es?", ["stumpfwinklig", "spitzwinklig", "rechtwinklig", "gleichschenklig"], "Der dritte Winkel ist $180° - 80° = 100°$ groß, also stumpf."],
+    [5, "Welches Dreieck gibt es **nicht**?", ["rechtwinklig und gleichseitig", "rechtwinklig und gleichschenklig", "stumpfwinklig und gleichschenklig", "spitzwinklig und gleichseitig"], "Im gleichseitigen Dreieck ist jeder Winkel 60° groß."],
+    [5, "Zwei Seiten eines Dreiecks sind 5 cm und 8 cm lang. Welche Länge kann die dritte Seite haben?", ["6 cm", "3 cm", "13 cm", "15 cm"], "Sie muss kürzer sein als $5 + 8 = 13$ und länger als $8 - 5 = 3$ (in cm). Bei 3 cm und 13 cm liegt alles auf einer Strecke."],
+    [5, "Zwei Dreiecke stimmen in $b = 6$ cm, $c = 4$ cm und $α = 50°$ überein. Welcher Kongruenzsatz passt?", ["sws", "SsW", "wsw", "sss"], "$α$ liegt bei $A$, also zwischen den Seiten $b$ und $c$."],
+    [5, "Was bedeutet „kongruent“?", ["gleiche Form und gleiche Größe", "gleiche Form, Größe beliebig", "gleicher Flächeninhalt, Form beliebig", "gleicher Umfang, Form beliebig"], "Kongruente Figuren passen genau aufeinander, wenn man sie ausschneidet. Man darf sie dabei drehen und umklappen."]
+  ])
+});
+/* ENDE PAKET ma7_winkel */
 
 /* == ENDE QUIZ-PAKETE == */
 
