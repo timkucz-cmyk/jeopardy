@@ -10696,6 +10696,87 @@ KATALOGE.push({ id:"ma7_rational",
 ]});
 /* ENDE PAKET ma7_rational */
 
+/* PAKET JEOPARDY ma7_funktionen */
+/* Wertetabelle: xs und ys als Listen fertiger Texte */
+function ma7fTab(xs, ys){
+  function z(n, w){ return "<tr><td>$" + n + "$</td>" + w.map(function(v){ return "<td>" + v + "</td>"; }).join("") + "</tr>"; }
+  return "<table class='qtab'>" + z("x", xs) + z("y", ys) + "</table>";
+}
+KATALOGE.push({ id:"ma7_funktionen",
+  titel:"Mathematik — Funktionen und Dreisatz", fach:"Mathematik", stufe:"7", inhalt:"Funktionen und Dreisatz",
+  unter:"Klasse 7, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Checkliste 7",
+  kategorien:[
+  jK("Graphen lesen und deuten", [
+    ["I", "Lies ab", "K5", 1, "Radtour im Diagramm", "Der Graph zeigt eine Radtour.<br><br>**Lies ab**: Wie lang ist die ganze Tour, und wann beginnt und endet die Pause?",
+      ["Die Tour ist **50 km** lang (nach 4 h).", "Pause: von **1 h bis 2 h**. Dort verläuft der Graph waagerecht, der Weg wächst nicht."],
+      kDia({xmax:5, ymax:60, gx:1, gy:10, xname:"Zeit in h", yname:"Weg in km", linien:[{p:[[0, 0], [1, 20], [2, 20], [4, 50]]}]})],
+    ["I–II", "Entscheide", "K1, K5", 2, "Punkte verbinden oder nicht", "**Entscheide**, ob man die Punkte im Graphen verbinden darf. Begründe.<br>a) Anzahl der Kinokarten → Preis<br>b) Uhrzeit → Temperatur<br>c) getankte Liter → Preis",
+      ["a) **Nein.** Halbe Karten gibt es nicht, Zwischenwerte haben keinen Sinn.", "b) **Ja.** Zu jedem Zeitpunkt gehört eine Temperatur.", "c) **Ja.** Man kann auch 20,5 Liter tanken."]],
+    ["II", "Skizziere", "K5, K4", 3, "Gefäß füllen", "In das leere Gefäß fließt gleichmäßig Wasser.<br><br>**Skizziere** den Graphen der Funktion Zeit → Füllhöhe und erkläre seinen Verlauf.",
+      ["Der Graph besteht aus **zwei** geraden Stücken und beginnt bei 0.", "Unten ist das Gefäß breit: Das Wasser steigt langsam, der Graph ist **flach**.", "Oben ist es schmal: Das Wasser steigt schneller, der Graph ist **steiler**.", "Der Knick liegt dort, wo das Gefäß schmal wird (halbe Höhe)."],
+      aeDia({b:4.6, h:3.4, fl:[], li:[[0.3, 0.2, 4.3, 0.2], [0.3, 0.2, 0.3, 1.7], [4.3, 0.2, 4.3, 1.7], [0.3, 1.7, 1.6, 1.7], [4.3, 1.7, 3, 1.7], [1.6, 1.7, 1.6, 3.2], [3, 1.7, 3, 3.2]]})],
+    ["II–III", "Erkläre", "K1, K5", 4, "Graph ist kein Bild der Strecke", "Der Graph zeigt Maras Spaziergang. Luis sagt: „Erst geht es bergauf, dann ist es eben, dann geht es bergab.“<br><br>**Erkläre** seinen Fehler. Beschreibe den Spaziergang und vergleiche Hin- und Rückweg.",
+      ["Der Graph zeigt die **Entfernung** von zu Hause, nicht die Höhe des Weges.", "15 min weg von zu Hause, bis 600 m. Dann 5 min gleiche Entfernung, zum Beispiel eine Pause.", "Danach 10 min zurück bis nach Hause.", "Hin: 600 m in 15 min, also 40 m je Minute. Zurück: 600 m in 10 min, also 60 m je Minute. Der Rückweg ist **schneller**."],
+      kDia({xmax:30, ymax:800, gx:5, gy:200, xname:"Zeit in min", yname:"Entfernung von zu Hause in m", linien:[{p:[[0, 0], [15, 600], [20, 600], [30, 0]]}]})],
+    ["III", "Beurteile", "K1, K5", 5, "Senkrechtes Stück im Graphen", "Yasin hat seine Fahrt mit dem Roller gezeichnet.<br><br>**Beurteile**, ob das der Graph einer Funktion Zeit → Weg sein kann. **Ändere** einen Eckpunkt so, dass der Graph zu einer möglichen Fahrt passt.",
+      ["Nach 4 min gäbe es viele Werte gleichzeitig, von 200 m bis 600 m.", "Bei einer Funktion gehört zu jeder Zeit **genau ein** Weg. Es ist also kein Graph einer Funktion.", "Yasin müsste 400 m in 0 min schaffen.", "Zum Beispiel $(4|600)$ durch $(6|600)$ ersetzen: 400 m in 2 min, das sind 200 m je Minute, also 12 km/h."],
+      kDia({xmax:10, ymax:800, gx:2, gy:200, xname:"Zeit in min", yname:"Weg in m", linien:[{p:[[0, 0], [4, 200], [4, 600], [9, 600]]}]})]
+  ]),
+  jK("Proportionale Funktionen", [
+    ["I", "Prüfe", "K6, K1", 1, "Quotienten vergleichen", "**Prüfe**, ob die Funktion proportional sein kann." + ma7fTab(["2", "3", "5"], ["7", "10,5", "17,5"]),
+      ["Quotienten $y : x$ vergleichen:", "$7 : 2 = 3,5$; $10,5 : 3 = 3,5$; $17,5 : 5 = 3,5$", "Alle sind gleich, also **ja**."]],
+    ["I–II", "Gib an", "K4, K6", 2, "Gleichung aufstellen und deuten", "2,5 kg Kartoffeln kosten 4 €. Der Preis ist proportional zur Masse.<br><br>**Gib** eine Funktionsgleichung für den Preis $y$ (in €) von $x$ kg **an** und erkläre den Faktor.",
+      ["$q = 4 : 2,5 = 1,6$", "$y = 1,6 · x$", "Der Faktor ist der Preis für 1 kg: **1,60 €**."]],
+    ["II", "Bestimme", "K5, K6", 3, "Zwei Wasserhähne", "Zwei Hähne füllen je eine Regentonne.<br><br>**Bestimme** zu beiden Geraden die Funktionsgleichung $y = q · x$. Welche Bedeutung hat der Faktor $q$?",
+      ["Gerade 1 durch $(5|40)$: $q = 40 : 5 = 8$, also $y = 8 · x$", "Gerade 2 durch $(6|30)$: $q = 30 : 6 = 5$, also $y = 5 · x$", "$q$ gibt an, wie viele **Liter je Minute** fließen."],
+      kDia({xmax:7, ymax:50, gx:1, gy:10, xname:"Zeit in min", yname:"Wasser in Liter", linien:[{p:[[0, 0], [6, 48]], name:"1", at:[4.1, 40]}, {p:[[0, 0], [6.6, 33]], farbe:"--mathe", name:"2", at:[5.1, 17]}]})],
+    ["II–III", "Beurteile", "K1, K4", 4, "Farbe mischen", "Für ein Grün mischt Ole 4 Becher Blau mit 10 Bechern Gelb. Er braucht mehr Farbe und plant: „2 Becher Blau mehr, also auch 2 Becher Gelb mehr.“<br><br>**Beurteile** seinen Plan und **korrigiere**.",
+      ["Für den gleichen Farbton muss Gelb **proportional** zu Blau sein: $10 : 4 = 2,5$", "Oles Plan: 6 Blau und 12 Gelb, $12 : 6 = 2$. Das Grün wird blauer.", "Richtig: $6 · 2,5 = 15$, also **15 Becher Gelb**", "Man vervielfacht beide Größen, statt gleich viel zu addieren."]],
+    ["III", "Begründe", "K1, K3", 5, "Fläche und Umfang im Rechteck", "Ein Rechteck ist immer 3 cm breit, seine Länge $x$ (in cm) kann man ändern.<br><br>**Begründe**, welche Größe proportional zu $x$ ist: der Flächeninhalt oder der Umfang?",
+      ["Flächeninhalt: $y = 3 · x$. Er ist **proportional**, doppelte Länge ergibt doppelte Fläche.", "Umfang für $x = 1$: $2 · 1 + 2 · 3 = 8$ (in cm)", "Umfang für $x = 2$: $2 · 2 + 2 · 3 = 10$, nicht 16. Er ist **nicht proportional**.", "Grund: Die beiden 3 cm breiten Seiten wachsen nicht mit."]]
+  ]),
+  jK("Produkt bleibt gleich", [
+    ["I", "Ergänze", "K6", 1, "Tabelle ergänzen", "Die Funktion ist antiproportional. **Ergänze** die fehlenden Werte." + ma7fTab(["2", "3", "9"], ["18", "?", "?"]),
+      ["Das Produkt ist immer gleich: $2 · 18 = 36$", "$36 : 3 = 12$ und $36 : 9 = 4$"]],
+    ["I–II", "Gib an", "K4, K6", 2, "Busmiete aufteilen", "Ein Bus kostet 480 € Miete. Alle Mitfahrenden zahlen gleich viel.<br><br>**Gib** eine Gleichung für den Preis $y$ (in €) je Person bei $x$ Personen **an**. Wie viel zahlt jede Person bei 24 Personen?",
+      ["$y = 480 : x$", "$480 : 24 = 20$, also **20 €** je Person"]],
+    ["II", "Prüfe", "K1, K6", 3, "Je mehr, desto weniger", "Nele sagt: „Wenn $x$ größer wird, wird $y$ kleiner. Also ist die Funktion antiproportional.“" + ma7fTab(["2", "4", "6"], ["12", "8", "4"]) + "**Prüfe** ihre Aussage. **Ändere** einen $y$-Wert so, dass die Funktion antiproportional sein kann.",
+      ["Produkte: $2 · 12 = 24$; $4 · 8 = 32$; $6 · 4 = 24$", "Nicht alle sind gleich, also **nicht antiproportional**. „Je mehr, desto weniger“ reicht nicht.", "Mit dem Produkt 24: Bei $x = 4$ muss **6** statt 8 stehen, denn $4 · 6 = 24$."]],
+    ["II–III", "Bestimme", "K5, K3", 4, "Rechtecke mit gleicher Fläche", "Alle Rechtecke mit den Seiten $x$ und $y$ (in cm) auf dem Graphen haben den gleichen Flächeninhalt.<br><br>**Bestimme** eine Gleichung und **vergleiche** die Umfänge für $x = 2$ und $x = 4$.",
+      ["Punkte ablesen: $(2|8)$ und $(4|4)$, Flächeninhalt jeweils $2 · 8 = 4 · 4 = 16$ (in cm²)", "Gleichung: $y = 16 : x$", "$x = 2$: Umfang $2 · 2 + 2 · 8 = 20$, also 20 cm", "$x = 4$: Umfang $4 · 4 = 16$, also 16 cm. Das Quadrat hat den kleineren Umfang."],
+      eDia({xmin:0, xmax:10, ymin:0, ymax:10, gx:1, gy:1, lx:2, ly:2, fn:[function(x){ return x > 0 ? 16/x : 99; }], pkt:[[2, 8], [4, 4], [8, 2]]})],
+    ["III", "Beurteile", "K1, K4", 5, "Schneller fahren, Zeit sparen", "Eine Radstrecke ist 30 km lang. Ben meint: „Wenn ich im Schnitt 10 km/h schneller fahre, spare ich immer gleich viel Zeit.“<br><br>**Beurteile** die Aussage mit den Geschwindigkeiten 10, 20 und 30 km/h und erkläre das Ergebnis.",
+      ["10 km/h: 3 h; 20 km/h: 1,5 h; 30 km/h: 1 h", "Von 10 auf 20 km/h spart er 1,5 h, von 20 auf 30 km/h nur noch 0,5 h. Die Aussage ist **falsch**.", "Die Fahrzeit ist **antiproportional** zur Geschwindigkeit: $y = 30 : x$", "Der Graph fällt erst steil und wird dann immer flacher."]]
+  ]),
+  jK("Dreisatz im Alltag", [
+    ["I", "Berechne", "K6, K4", 1, "Brötchen", "6 Brötchen kosten 2,70 €.<br><br>**Berechne** den Preis für 10 Brötchen mit dem Dreisatz.",
+      ["6 Brötchen: 2,70 €", "1 Brötchen: $2,70 : 6 = 0,45$, also 0,45 €", "10 Brötchen: $10 · 0,45 = 4,50$, also **4,50 €**"]],
+    ["I–II", "Berechne", "K4, K6", 2, "Trinkwasser an Bord", "Auf einem Segelboot reicht das Trinkwasser für 8 Personen 6 Tage.<br><br>**Berechne**, wie lange es für 12 Personen reicht. Was nimmst du dabei an?",
+      ["1 Person: $8 · 6 = 48$ Tage", "12 Personen: $48 : 12 = 4$, also **4 Tage**", "Annahme: Alle trinken jeden Tag gleich viel."]],
+    ["II", "Berechne", "K4, K3", 3, "Rezept umrechnen", "Rezept für 12 Pfannkuchen: 300 g Mehl, 3 Eier, 480 ml Milch.<br>Yara möchte genau 5 Eier verwenden.<br><br>**Berechne**, wie viel Mehl und Milch sie braucht und wie viele Pfannkuchen es werden.",
+      ["Je Ei: 100 g Mehl, 160 ml Milch, 4 Pfannkuchen", "Bei 5 Eiern: **500 g** Mehl und **800 ml** Milch", "Es werden **20 Pfannkuchen**."]],
+    ["II–III", "Korrigiere", "K1, K4", 4, "Falscher Dreisatz", "5 gleiche Pumpen leeren ein Becken in 12 Stunden. Samir will wissen, wie lange 3 Pumpen brauchen, und rechnet $12 : 5 · 3 = 7,2$.<br><br>**Erkläre** ohne zu rechnen, warum das nicht stimmen kann. **Korrigiere**.",
+      ["Weniger Pumpen brauchen **länger**, nicht kürzer. Das Ergebnis muss größer als 12 h sein.", "Samir rechnet proportional, die Funktion ist aber antiproportional.", "1 Pumpe: $12 · 5 = 60$, also 60 h", "3 Pumpen: $60 : 3 = 20$, also **20 h**"]],
+    ["III", "Bestimme", "K3, K4", 5, "Zwei Größen ändern sich", "3 gleiche Drucker drucken zusammen 240 Seiten in 4 Minuten.<br><br>**Bestimme**, wie lange 5 dieser Drucker für 600 Seiten brauchen. Erkläre deinen Weg.",
+      ["Erst auf **1 Drucker und 1 Minute** herunterrechnen:", "3 Drucker in 1 Minute: $240 : 4 = 60$ Seiten", "1 Drucker in 1 Minute: $60 : 3 = 20$ Seiten", "5 Drucker in 1 Minute: $5 · 20 = 100$ Seiten", "600 Seiten: $600 : 100 = 6$, also **6 Minuten**"]]
+  ]),
+  jK("Passt das Modell?", [
+    ["I", "Entscheide", "K4, K2", 1, "Funktionen einordnen", "**Entscheide**: proportional, antiproportional oder keins von beiden?<br>a) Anzahl der Kopien → Kosten (8 Cent je Kopie)<br>b) Alter → Körpergröße<br>c) Anzahl der Kinder → Kekse je Kind (24 Kekse gerecht verteilt)",
+      ["a) **proportional**: doppelt so viele Kopien, doppelte Kosten", "b) **keins von beiden**: Mit 20 ist man nicht doppelt so groß wie mit 10.", "c) **antiproportional**: doppelt so viele Kinder, halb so viele Kekse für jedes"]],
+    ["I–II", "Entscheide", "K1, K4", 2, "Dreisatz sinnvoll?", "**Entscheide**, ob ein Dreisatz sinnvoll ist. Gib jeweils ein Ergebnis an.<br>a) Ein T-Shirt trocknet auf der Leine in 3 h. Wie lange brauchen 4 T-Shirts nebeneinander?<br>b) Ein Auto braucht 6 Liter für 100 km. Wie viel braucht es für 350 km?",
+      ["a) **Nein.** Alle trocknen gleichzeitig, also auch etwa 3 h.", "b) **Ja**, bei gleicher Fahrweise: $6 · 3,5 = 21$, also etwa 21 Liter"]],
+    ["II", "Beurteile", "K1, K4", 3, "Vom Sprint zum Langlauf", "Karim läuft 100 m in 14 s. Er rechnet: „Dann laufe ich 5000 m in 700 s.“<br><br>**Prüfe** die Rechnung und **beurteile** das Ergebnis. Der Weltrekord über 5000 m liegt bei über 12 Minuten.",
+      ["Gerechnet ist es richtig: $5000 : 100 = 50$ und $50 · 14 = 700$", "700 s sind 11 min 40 s. Das wäre schneller als der **Weltrekord**.", "Das Modell passt nicht: Sprinttempo hält niemand 5000 m lang durch. Zeit und Strecke sind hier nicht proportional."]],
+    ["II–III", "Beurteile", "K5, K1", 4, "Kanu mieten", "Der Graph zeigt den Preis für ein Leihkanu. Hanna sagt: „1 Stunde kostet 10 €, also kosten 6 Stunden 60 €.“<br><br>**Beurteile** ihre Rechnung. Bestimme den Preis für 6 Stunden, wenn es so weitergeht.",
+      ["Der Graph geht **nicht durch den Ursprung**: Bei 0 h stehen schon 5 €. Der Preis ist nicht proportional zur Zeit.", "Der Dreisatz ist hier falsch, die 5 € zahlt man nur einmal.", "Ablesen: 4 h kosten 25 €, jede weitere Stunde 5 € mehr.", "6 h: $25 + 2 · 5 = 35$, also **35 €**"],
+      kDia({xmax:5, ymax:30, gx:1, gy:5, xname:"Zeit in h", yname:"Preis in €", linien:[{p:[[0, 5], [4, 25]]}]})],
+    ["III", "Beurteile", "K4, K1", 5, "Grenzen eines Modells", "Eine Person streicht einen Zaun in 12 Stunden. Für $x$ Personen gibt Tom die Zeit $y$ (in h) mit $y = 12 : x$ an.<br><br>**Berechne** die Zeit für 2 und für 48 Personen. **Beurteile**, wann das Modell passt und was es voraussetzt.",
+      ["2 Personen: 6 h. 48 Personen: $12 : 48 = 0,25$, also 15 min", "Voraussetzungen: Alle arbeiten gleich schnell, und niemand stört die anderen.", "Für wenige Personen passt das gut.", "Bei 48 Personen fehlen Platz und Pinsel, Absprachen kosten Zeit. 15 min sind **unrealistisch**."]]
+  ])
+]});
+/* ENDE PAKET ma7_funktionen */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
