@@ -896,6 +896,7 @@
   .qbildbox{margin:14px 0 0; text-align:center;}
   .qbild{display:inline-block; width:100%; max-width:360px; height:auto;}
   .qbild.kdia{max-width:min(600px, 54vh);}
+  .qtext .qbild, #quizGame .qbild{max-height:44vh;}   /* hohe Figuren auf dem iPad */
   .sfragetext .qbild{max-width:260px;}
   .sfragetext .qbild.kdia{max-width:100%;}
   /* Diagramme der Physik-Saetze: am Tablet so klein, dass die Antworten mit auf den Schirm passen */
@@ -7916,6 +7917,120 @@ KATALOGE.push({ id:"ma7_prozent",
   ])
 ]});
 /* ENDE PAKET ma7_prozent */
+
+/* PAKET JEOPARDY mae_vektoren */
+/* Schraegbild wie agDia: x1 nach vorn links (halbe Laenge), x2 nach rechts, x3 nach oben, Ausgabe ueber aeDia.
+   L Achsenlaengen, in verdeckter Achsenteil je Achse, li ak st Strecken [[P],[Q]], pk Punkte, t [[P], Text, dx, dy, Anker] */
+function maeRaum(o){
+  var L = o.L, V = o.in || [0, 0, 0], u0 = 0.5*L[0] + 0.5, v0 = 0.5*L[0] + 0.3;
+  var d = {b:u0 + L[1] + 0.5, h:v0 + L[2] + 0.3, s:o.s || 40, li:[], ak:[], st:[], pk:[], t:[]};
+  function p(q){ return [u0 + q[1] - 0.5*q[0], v0 + q[2] - 0.5*q[0]]; }
+  function l(a, b){ return p(a).concat(p(b)); }
+  [0, 1, 2].forEach(function(i){
+    var e = [0, 0, 0], m = [0, 0, 0], E, k = 40/d.s;
+    e[i] = L[i]; m[i] = V[i]; E = p(e);
+    if(V[i]) d.st.push(l([0, 0, 0], m));
+    d.li.push(l(m, e));
+    [[[0.03, 0.2], [0.2, 0.03]], [[-0.18, 0.1], [-0.18, -0.1]], [[-0.1, -0.18], [0.1, -0.18]]][i].forEach(function(w){
+      d.li.push([E[0], E[1], E[0] + k*w[0], E[1] + k*w[1]]); });
+    d.t.push([E[0] + k*[-0.3, 0.1, 0.42][i], E[1] + k*[0.2, 0.38, -0.12][i], ["x₁", "x₂", "x₃"][i]]);
+  });
+  ["li", "ak", "st"].forEach(function(k){ (o[k] || []).forEach(function(s){ d[k].push(l(s[0], s[1])); }); });
+  (o.pk || []).forEach(function(q){ d.pk.push(p(q)); });
+  (o.t || []).forEach(function(t){ var q = p(t[0]); d.t.push([q[0] + t[2], q[1] + t[3], t[1], t[4]]); });
+  return aeDia(d);
+}
+/* Kanten eines Quaders ohne die drei verdeckten auf den Achsen */
+function maeQuader(a, b, c){
+  return [[[a, 0, 0], [a, b, 0]], [[a, b, 0], [0, b, 0]], [[a, 0, c], [a, b, c]], [[a, b, c], [0, b, c]], [[0, b, c], [0, 0, c]], [[0, 0, c], [a, 0, c]],
+    [[a, 0, 0], [a, 0, c]], [[a, b, 0], [a, b, c]], [[0, b, 0], [0, b, c]]];
+}
+/* Punkt mit Namen an einer Stelle des Schraegbilds agDia (Achsenlaenge 5) */
+function maePunkt(a, b, c, n){
+  var x = 34 + (b - 0.5*a + 2.5)*AG_S, y = 30 + (5 - c + 0.5*a)*AG_S;
+  return '<circle cx="' + x + '" cy="' + y + '" r="5" style="fill:var(--mathe)"/><text x="' + (x + 10) + '" y="' + (y - 8) +
+    '" style="fill:var(--fg-1); font-size:20px; font-style:italic">' + n + '</text>';
+}
+KATALOGE.push({ id:"mae_vektoren",
+  titel:"Mathematik — Vektoren und Geraden", fach:"Mathematik", stufe:"E-Phase", inhalt:"Vektoren und Geraden",
+  unter:"E-Phase, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Checkliste E-Phase",
+  kategorien:[
+  jK("Punkte im Raum", [
+    ["I", "Gib an", "K5", 1, "Koordinaten ablesen", "Eine Ecke des Quaders liegt im Ursprung.<br><br>**Geben** Sie die Koordinaten der Eckpunkte $E$ und $G$ **an**.",
+      ["$E(2|0|3)$: 2 nach vorn, 0 nach rechts, 3 nach oben", "$G(0|5|3)$: 0 nach vorn, 5 nach rechts, 3 nach oben"],
+      maeRaum({L:[3.4, 6, 4], in:[2, 5, 3], li:maeQuader(2, 5, 3), pk:[[2, 0, 3], [0, 5, 3]],
+        t:[[[2, 0, 3], "E", -0.3, 0.1], [[0, 5, 3], "G", 0.3, 0.2], [[2, 2.5, 0], "5", 0, -0.35], [[1, 5, 0], "2", 0.3, -0.2], [[0, 5, 1.5], "3", 0.3, 0]]})],
+    ["I–II", "Beschreibe", "K5, K2", 2, "Lage von Punkten", "**Beschreiben** Sie, wo die Punkte $P(0|4|0)$, $Q(3|0|2)$ und $R(1|2|-3)$ liegen: auf einer Achse, in einer Koordinatenebene, über oder unter der $x_{1}x_{2}$-Ebene?",
+      ["$P$ liegt auf der $x_{2}$-Achse, denn $x_{1} = x_{3} = 0$.", "$Q$ liegt in der $x_{1}x_{3}$-Ebene, denn $x_{2} = 0$.", "$R$ liegt 3 Einheiten **unter** der $x_{1}x_{2}$-Ebene, senkrecht unter $(1|2|0)$."]],
+    ["II", "Bestimme", "K6, K3", 3, "Parallelogramm ergänzen", "Die Punkte $A(1|2|0)$, $B(4|3|1)$, $C(6|7|3)$ und $D$ bilden das Parallelogramm $ABCD$.<br><br>**Bestimmen** Sie $D$.",
+      ["Im Parallelogramm gilt $>{AD} = >{BC}$.", "$>{BC} = #{6 - 4|7 - 3|3 - 1} = #{2|4|2}$", "Von $A$ aus: $D(1 + 2|2 + 4|0 + 2) = D(3|6|2)$", "Probe: $>{AB} = >{DC} = #{3|1|1}$ ✓"]],
+    ["II–III", "Erkläre", "K5, K1", 3, "Grenzen des Schrägbilds", "Mia liest $P(0|2|1)$ ab, Can liest $P(2|3|2)$ ab.<br><br>**Erklären** Sie, warum beide Angaben zur Zeichnung passen, und **nennen** Sie einen dritten möglichen Punkt.",
+      ["Das Schrägbild ist flach. Verschiedene Punkte im Raum fallen auf dieselbe Stelle.", "Can: 2 nach vorn, das ist im Bild 1 nach links und 1 nach unten. Dann 3 nach rechts und 2 nach oben: dieselbe Stelle wie bei Mia.", "Mit jedem Schritt um $#{2|1|1}$ bleibt man an der Stelle, z. B. $(4|4|3)$.", "Eindeutig wird das Bild erst mit Hilfslinien."],
+      agBild({}).replace("</svg>", maePunkt(0, 2, 1, "P") + "</svg>")],
+    ["III", "Untersuche", "K3, K1", 4, "Abstand zu den Koordinatenebenen", "Ein Punkt hat von allen drei Koordinatenebenen den Abstand 2.<br><br>**Untersuchen** Sie, wie viele solche Punkte es gibt und welchen Körper sie als Eckpunkte bilden.",
+      ["Der Abstand zur $x_{1}x_{2}$-Ebene ist $|x_{3}|$, bei den anderen Ebenen entsprechend.", "Also ist jede Koordinate 2 oder $-2$.", "Das ergibt $2·2·2 = 8$ Punkte.", "Sie bilden einen **Würfel** mit der Kantenlänge 4 und dem Ursprung als Mittelpunkt."]]
+  ]),
+  jK("Rechnen mit Vektoren", [
+    ["I", "Berechne", "K6", 1, "Vektoren vervielfachen, subtrahieren", "**Berechnen** Sie $2·#{3|-1|0} - #{1|4|-2}$.",
+      ["$#{6|-2|0} - #{1|4|-2} = #{5|-6|2}$", "Vorsicht bei der dritten Zeile: $0 - (-2) = 2$"]],
+    ["I–II", "Stelle dar", "K5, K6", 2, "Vektoren in Figuren", "$M$ ist der Mittelpunkt des Parallelogramms.<br><br>**Stellen** Sie $>{AC}$, $>{BD}$ und $>{AM}$ mit $>{a}$ und $>{b}$ **dar**.",
+      ["$>{AC} = >{a} + >{b}$", "$>{BD} = ->{a} + >{b}$: von $B$ zurück nach $A$, dann nach $D$", "$>{AM} = ~{1|2}·(>{a} + >{b})$, denn die Diagonalen halbieren sich."],
+      aeDia({b:7.4, h:3.8, li:[[5.4, 0.6, 6.9, 3.2], [1.9, 3.2, 6.9, 3.2]], st:[[0.4, 0.6, 6.9, 3.2], [5.4, 0.6, 1.9, 3.2]],
+        ak:[[0.4, 0.6, 5.4, 0.6], [5.4, 0.6, 5.14, 0.73], [5.4, 0.6, 5.14, 0.47], [0.4, 0.6, 1.9, 3.2], [1.9, 3.2, 1.66, 3.04], [1.9, 3.2, 1.88, 2.91]], pk:[[3.65, 1.9]],
+        t:[[0.1, 0.4, "A"], [5.7, 0.4, "B"], [7.2, 3.4, "C"], [1.6, 3.4, "D"], [3.65, 2.35, "M"], [2.9, 0.18, "a"], [0.8, 2.1, "b"]]})],
+    ["II", "Korrigiere", "K1, K6", 2, "Kollinearität prüfen", "Lea sagt: „$#{2|4|-1}$ und $#{6|12|3}$ sind parallel, denn $2·3 = 6$ und $4·3 = 12$.“<br><br>**Erklären** Sie den Fehler und **ändern** Sie eine Zahl im zweiten Vektor so, dass die Aussage stimmt.",
+      ["Der Faktor muss in **allen** Zeilen gleich sein.", "Dritte Zeile: $-1·3 = -3$, dort steht aber 3. Die Vektoren sind nicht parallel.", "Richtig wäre $#{6|12|-3} = 3·#{2|4|-1}$."]],
+    ["II", "Bestimme", "K6, K2", 4, "Linearkombination", "Gegeben sind $>{a} = #{1|1|2}$, $>{b} = #{3|-1|0}$ und $>{c} = #{-7|5|4}$.<br><br>**Bestimmen** Sie $r$ und $s$ mit $r·>{a} + s·>{b} = >{c}$.",
+      ["Dritte Zeile: $2r = 4$, also $r = 2$", "Zweite Zeile: $r - s = 5$, also $s = -3$", "Probe in der ersten Zeile: $r + 3s = 2 - 9 = -7$ ✓", "$>{c} = 2·>{a} - 3·>{b}$"]],
+    ["III", "Zeige", "K1", 5, "Mittelpunkte im Dreieck", "$M$ und $N$ sind die Mittelpunkte der Seiten $!{AC}$ und $!{BC}$.<br><br>**Zeigen** Sie mit Vektoren, dass $!{MN}$ parallel zu $!{AB}$ und halb so lang ist.",
+      ["Weg über $C$: $>{MN} = >{MC} + >{CN}$", "Mittelpunkte: $>{MC} = ~{1|2}·>{AC}$ und $>{CN} = ~{1|2}·>{CB}$", "$>{MN} = ~{1|2}·(>{AC} + >{CB}) = ~{1|2}·>{AB}$", "Ein Vielfaches ist parallel, der Faktor $~{1|2}$ halbiert die Länge."],
+      aeDia({b:6.6, h:4.2, li:[[0.5, 0.6, 6.1, 0.6], [6.1, 0.6, 2.3, 3.7], [2.3, 3.7, 0.5, 0.6]], ak:[[1.4, 2.15, 4.2, 2.15]], pk:[[1.4, 2.15], [4.2, 2.15]],
+        t:[[0.2, 0.4, "A"], [6.4, 0.4, "B"], [2.3, 4.1, "C"], [1.05, 2.35, "M"], [4.55, 2.4, "N"]]})]
+  ]),
+  jK("Betrag und Abstand", [
+    ["I", "Berechne", "K6", 1, "Betrag eines Vektors", "**Berechnen** Sie den Betrag des Vektors $#{6|-2|3}$.",
+      ["$√{6^{2} + (-2)^{2} + 3^{2}} = √{36 + 4 + 9} = √{49} = 7$"]],
+    ["I–II", "Bestimme", "K6", 2, "Vektor mit vorgegebener Länge", "**Bestimmen** Sie den Vektor der Länge 10, der entgegengesetzt zu $#{0|3|-4}$ zeigt.",
+      ["Länge des Vektors: $√{0 + 9 + 16} = 5$", "Doppelt so lang und umgedreht: Faktor $-2$", "$-2·#{0|3|-4} = #{0|-6|8}$"]],
+    ["II", "Weise nach", "K1, K6", 4, "Rechter Winkel mit Pythagoras", "**Weisen** Sie mit den Seitenlängen **nach**, dass das Dreieck $A(1|0|2)$, $B(3|1|4)$, $C(2|-4|3)$ rechtwinklig ist, und **geben** Sie die Ecke mit dem rechten Winkel **an**.",
+      ["$|>{AB}|^{2} = 2^{2} + 1^{2} + 2^{2} = 9$", "$|>{AC}|^{2} = 1^{2} + (-4)^{2} + 1^{2} = 18$", "$|>{BC}|^{2} = (-1)^{2} + (-5)^{2} + (-1)^{2} = 27$", "$9 + 18 = 27$: Nach der Umkehrung des Satzes des Pythagoras liegt der rechte Winkel bei $A$, gegenüber von $!{BC}$."]],
+    ["II–III", "Untersuche", "K3, K1", 4, "Betrag einer Summe", "Es ist $|>{a}| = 3$ und $|>{b}| = 4$. Die Richtungen sind frei wählbar.<br><br>**Untersuchen** Sie, welche Werte $|>{a} + >{b}|$ annehmen kann und wann der Wert 5 ist.",
+      ["Größter Wert 7: beide zeigen in dieselbe Richtung.", "Kleinster Wert 1: sie zeigen in entgegengesetzte Richtungen.", "Beim Drehen kommt jeder Wert dazwischen vor, also **1 bis 7**.", "Wert 5: $3^{2} + 4^{2} = 5^{2}$, die Vektoren stehen **senkrecht** zueinander."]],
+    ["III", "Bestimme", "K3, K6", 5, "Gleicher Abstand zu zwei Punkten", "**Bestimmen** Sie den Punkt auf der $x_{3}$-Achse, der von $A(4|1|0)$ und $B(1|2|6)$ gleich weit entfernt ist.",
+      ["Ansatz: $P(0|0|z)$", "$|>{PA}|^{2} = 16 + 1 + z^{2} = 17 + z^{2}$", "$|>{PB}|^{2} = 1 + 4 + (6 - z)^{2} = 41 - 12z + z^{2}$", "Gleichsetzen: $17 = 41 - 12z$, also $z = 2$ und $P(0|0|2)$", "Probe: Beide Abstände sind $√{21}$."]]
+  ]),
+  jK("Geraden und Punktprobe", [
+    ["I", "Gib an", "K6", 1, "Parameterform lesen", "Gegeben ist $g: >{x} = #{2|0|1} + t·#{3|-1|2}$.<br><br>**Geben** Sie Stützvektor, Richtungsvektor und den Punkt für $t = -1$ **an**.",
+      ["Stützvektor $#{2|0|1}$, Richtungsvektor $#{3|-1|2}$", "$t = -1$: $(2 - 3|0 + 1|1 - 2) = (-1|1|-1)$"]],
+    ["I–II", "Stelle auf", "K5, K6", 2, "Gerade durch zwei Punkte", "Die Kanten des Quaders sind 4, 6 und 3 lang.<br><br>**Stellen** Sie eine Gleichung der Geraden durch $A$ und $G$ **auf**.",
+      ["Ablesen: $A(4|0|0)$ und $G(0|6|3)$", "Richtungsvektor: $>{AG} = #{0 - 4|6 - 0|3 - 0} = #{-4|6|3}$", "z. B. $g: >{x} = #{4|0|0} + t·#{-4|6|3}$"],
+      maeRaum({L:[5.2, 7, 4], in:[4, 6, 3], s:36, li:maeQuader(4, 6, 3), ak:[[[4, 0, 0], [0, 6, 3]]], pk:[[4, 0, 0], [0, 6, 3]],
+        t:[[[4, 0, 0], "A", -0.35, 0.1], [[0, 6, 3], "G", 0.3, 0.2], [[4, 3, 0], "6", 0, -0.35], [[2, 6, 0], "4", 0.3, -0.2], [[0, 6, 1.5], "3", 0.3, 0]]})],
+    ["II", "Prüfe", "K6, K1", 3, "Punktprobe", "**Prüfen** Sie, ob $P(7|-4|8)$ auf $g: >{x} = #{1|2|0} + t·#{2|-2|3}$ liegt.<br>Falls nicht: **Ändern** Sie eine Koordinate von $P$ so, dass der Punkt auf $g$ liegt.",
+      ["Erste Zeile: $1 + 2t = 7$, also $t = 3$", "Zweite Zeile: $2 - 2·3 = -4$ ✓", "Dritte Zeile: $3·3 = 9 ≠ 8$, also liegt $P$ **nicht** auf $g$.", "Mit $x_{3} = 9$ passt es: $(7|-4|9)$"]],
+    ["II", "Stelle auf", "K4, K6", 4, "Geradlinige Bewegung", "Eine Drohne fliegt mit konstanter Geschwindigkeit in 10 s geradlinig von $A(10|20|5)$ nach $B(70|40|35)$ (Angaben in m).<br><br>**Stellen** Sie eine Gleichung für ihren Ort nach $t$ Sekunden **auf** und **berechnen** Sie die Geschwindigkeit.",
+      ["In 10 s: $>{AB} = #{60|20|30}$, in 1 s: $#{6|2|3}$", "$>{x} = #{10|20|5} + t·#{6|2|3}$ für $0 ≤ t ≤ 10$", "Weg je Sekunde: $√{36 + 4 + 9} = 7$, also **7 m/s**"]],
+    ["III", "Untersuche", "K4, K3", 5, "Schattenpunkt", "Eine Lampe hängt in $L(1|1|6)$. Die Spitze einer Stange ist $S(3|4|4)$. Der Boden ist die $x_{1}x_{2}$-Ebene, bei $x_{2} = 7$ steht eine hohe Wand (Angaben in m).<br><br>**Untersuchen** Sie, wo der Schatten der Spitze liegt.",
+      ["Lichtstrahl: $>{x} = #{1|1|6} + t·#{2|3|-2}$", "Wand: $1 + 3t = 7$, also $t = 2$ und der Punkt $(5|7|2)$", "Boden: $6 - 2t = 0$, also $t = 3$ und der Punkt $(7|10|0)$", "Der Strahl trifft die Wand **zuerst** ($2 < 3$). Der Schatten liegt bei $(5|7|2)$, also 2 m hoch an der Wand."]]
+  ]),
+  jK("Lage zweier Geraden", [
+    ["I", "Nenne", "K2", 1, "Lagebeziehungen", "**Nennen** Sie die vier möglichen Lagen zweier Geraden im Raum und jeweils die Anzahl der gemeinsamen Punkte.",
+      ["Sie schneiden sich: genau ein Punkt", "Echt parallel: kein Punkt", "Windschief: kein Punkt", "Identisch: unendlich viele Punkte"]],
+    ["I–II", "Gib an", "K5, K1", 2, "Lage am Würfel erkennen", "Zwei Geraden verlaufen jeweils durch die genannten Würfelecken.<br><br>**Geben** Sie die Lage **an**:<br>a) $AB$ und $GH$  b) $AB$ und $CG$  c) $AF$ und $BE$",
+      ["a) **Echt parallel:** Beide Kanten haben dieselbe Richtung.", "b) **Windschief:** nicht parallel und kein gemeinsamer Punkt.", "c) **Sie schneiden sich:** Es sind die Diagonalen der Vorderseite."],
+      aeDia({b:5.6, h:5.1, li:[[0.6, 0.6, 3.6, 0.6], [3.6, 0.6, 3.6, 3.6], [3.6, 3.6, 0.6, 3.6], [0.6, 3.6, 0.6, 0.6], [3.6, 0.6, 4.8, 1.6], [4.8, 1.6, 4.8, 4.6], [4.8, 4.6, 3.6, 3.6], [4.8, 4.6, 1.8, 4.6], [1.8, 4.6, 0.6, 3.6]],
+        st:[[0.6, 0.6, 1.8, 1.6], [1.8, 1.6, 4.8, 1.6], [1.8, 1.6, 1.8, 4.6]],
+        t:[[0.3, 0.4, "A"], [3.85, 0.35, "B"], [5.15, 1.6, "C"], [2.1, 1.95, "D"], [0.25, 3.7, "E"], [3.3, 3.25, "F"], [5.15, 4.7, "G"], [1.5, 4.8, "H"]]})],
+    ["II", "Untersuche", "K6, K1", 3, "Parallele Richtungsvektoren", "**Untersuchen** Sie die Lage der Geraden<br>$g: >{x} = #{1|0|3} + t·#{2|-1|4}$ und $h: >{x} = #{5|-2|11} + s·#{-4|2|-8}$.",
+      ["Richtungsvektoren: $#{-4|2|-8} = -2·#{2|-1|4}$, also parallel", "Punktprobe mit $(5|-2|11)$ in $g$: $1 + 2t = 5$, also $t = 2$", "Zweite Zeile: $0 - 2 = -2$ ✓, dritte Zeile: $3 + 8 = 11$ ✓", "Der Punkt liegt auch auf $g$, die Geraden sind **identisch**."]],
+    ["II–III", "Beurteile", "K1, K6", 3, "Gleichungssystem auswerten", "$g: >{x} = #{1|2|0} + t·#{1|-1|2}$, $h: >{x} = #{5|1|3} + s·#{2|1|-3}$<br><br>Nils löst die ersten beiden Zeilen: $t = 2$, $s = -1$. Er folgert: „$g$ und $h$ schneiden sich.“ **Beurteilen** Sie das.",
+      ["Nils muss auch die **dritte Zeile** prüfen.", "$g$: $0 + 2·2 = 4$, $h$: $3 - 3·(-1) = 6$", "$4 ≠ 6$, also gibt es keinen gemeinsamen Punkt.", "Die Richtungsvektoren sind nicht parallel. Die Geraden sind **windschief**, Nils hat unrecht."]],
+    ["III", "Beurteile", "K4, K1", 5, "Flugbahnen und Zeitpunkt", "Zwei Drohnen fliegen gleichzeitig los (Angaben in m, $t$ in s):<br>$>{x} = #{0|10|20} + t·#{4|3|0}$ und $>{x} = #{70|10|5} + t·#{-2|2|1}$<br><br>**Beurteilen** Sie, ob sich die Bahnen schneiden und ob die Drohnen zusammenstoßen.",
+      ["Bahnen: verschiedene Parameter $t$ und $s$ ansetzen", "Dritte Zeile: $20 = 5 + s$, also $s = 15$. Erste Zeile: $4t = 70 - 30$, also $t = 10$", "Zweite Zeile: $10 + 30 = 40$ und $10 + 30 = 40$ ✓", "Die Bahnen schneiden sich in $(40|40|20)$.", "**Kein Zusammenstoß:** Die erste Drohne ist nach 10 s dort, die zweite erst nach 15 s."]]
+  ])
+]});
+/* ENDE PAKET mae_vektoren */
 
 /* == ENDE JEOPARDY-PAKETE == */
 
