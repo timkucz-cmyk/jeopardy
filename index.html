@@ -8032,6 +8032,105 @@ KATALOGE.push({ id:"mae_vektoren",
 ]});
 /* ENDE PAKET mae_vektoren */
 
+/* PAKET JEOPARDY maq1_geometrie */
+/* Schraegbild wie agDia: x1 nach vorn links (halbe Laenge), x2 nach rechts, x3 nach oben, Ausgabe ueber aeDia.
+   L Achsenlaengen, in verdeckter Achsenteil je Achse, li ak st Strecken [[P],[Q]], pk Punkte, t [[P], Text, dx, dy, Anker] */
+function maq1Raum(o){
+  var L = o.L, V = o.in || [0, 0, 0], u0 = 0.5*L[0] + 0.5, v0 = 0.5*L[0] + 0.3;
+  var d = {b:u0 + L[1] + 0.5, h:v0 + L[2] + 0.3, s:o.s || 40, li:[], ak:[], st:[], pk:[], t:[]};
+  function p(q){ return [u0 + q[1] - 0.5*q[0], v0 + q[2] - 0.5*q[0]]; }
+  function l(a, b){ return p(a).concat(p(b)); }
+  [0, 1, 2].forEach(function(i){
+    var e = [0, 0, 0], m = [0, 0, 0], E, k = 40/d.s;
+    e[i] = L[i]; m[i] = V[i]; E = p(e);
+    if(V[i]) d.st.push(l([0, 0, 0], m));
+    d.li.push(l(m, e));
+    [[[0.03, 0.2], [0.2, 0.03]], [[-0.18, 0.1], [-0.18, -0.1]], [[-0.1, -0.18], [0.1, -0.18]]][i].forEach(function(w){
+      d.li.push([E[0], E[1], E[0] + k*w[0], E[1] + k*w[1]]); });
+    d.t.push([E[0] + k*[-0.3, 0.1, 0.42][i], E[1] + k*[0.2, 0.38, -0.12][i], ["x₁", "x₂", "x₃"][i]]);
+  });
+  ["li", "ak", "st"].forEach(function(k){ (o[k] || []).forEach(function(s){ d[k].push(l(s[0], s[1])); }); });
+  (o.pk || []).forEach(function(q){ d.pk.push(p(q)); });
+  (o.t || []).forEach(function(t){ var q = p(t[0]); d.t.push([q[0] + t[2], q[1] + t[3], t[1], t[4]]); });
+  return aeDia(d);
+}
+KATALOGE.push({ id:"maq1_geometrie",
+  titel:"Mathematik — Skalarprodukt und Ebenen", fach:"Mathematik", stufe:"Q1", inhalt:"Skalarprodukt und Ebenen",
+  unter:"Q1, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner sinnvoll", bezug:"Checkliste Q1",
+  kategorien:[
+  jK("Skalarprodukt und Winkel", [
+    ["I", "Berechne", "K6", 1, "Skalarprodukt, Orthogonalität", "**Berechnen** Sie $#{3|-2|5}·#{4|1|-2}$ und **deuten** Sie das Ergebnis geometrisch.",
+      ["$3·4 + (-2)·1 + 5·(-2) = 12 - 2 - 10 = 0$", "Die Vektoren sind **orthogonal** (senkrecht zueinander)."]],
+    ["I–II", "Berechne", "K6", 2, "Winkel zwischen Vektoren", "**Berechnen** Sie den Winkel zwischen $>{a} = #{2|-1|2}$ und $>{b} = #{3|0|4}$.",
+      ["$>{a}·>{b} = 6 + 0 + 8 = 14$", "$|>{a}| = √{9} = 3$ und $|>{b}| = √{25} = 5$", "$cos(φ) = ~{14|3·5} = ~{14|15}$, also $φ ≈ 21,0°$"]],
+    ["II", "Korrigiere", "K1, K5", 3, "Winkel im Dreieck", "Zoe berechnet den Winkel bei $B$ mit $>{AB} = #{2|0}$ und $>{BC} = #{1|1}$. Sie erhält 45°.<br><br>**Erklären** Sie den Fehler und **berechnen** Sie den richtigen Winkel.",
+      ["Beide Vektoren müssen vom Scheitelpunkt $B$ ausgehen: $>{BA}$ und $>{BC}$.", "$>{BA} = #{-2|0}$, also $>{BA}·>{BC} = -2$", "$cos(β) = ~{-2|2·√{2}} = -~{1|√{2}}$, also $β = 135°$", "Zoe hat den Nebenwinkel berechnet: $180° - 45° = 135°$."],
+      aeDia({b:6.4, h:3.2, s:44, li:[[0.6, 0.6, 3.6, 0.6], [3.6, 0.6, 5.1, 2.1], [5.1, 2.1, 0.6, 0.6]], pk:[[0.6, 0.6], [3.6, 0.6], [5.1, 2.1]], t:[[0.25, 0.4, "A"], [3.8, 0.2, "B"], [5.4, 2.3, "C"]]})],
+    ["II–III", "Untersuche", "K3, K6", 4, "Dreieck zum Quadrat ergänzen", "Gegeben sind $A(1|0|2)$, $B(2|2|4)$ und $C(3|1|0)$.<br><br>**Untersuchen** Sie, ob es einen Punkt $D$ gibt, sodass $ABDC$ ein Quadrat ist. **Geben** Sie $D$ gegebenenfalls **an**.",
+      ["$>{AB} = #{1|2|2}$ und $>{AC} = #{2|1|-2}$", "Rechter Winkel bei $A$: $>{AB}·>{AC} = 2 + 2 - 4 = 0$ ✓", "Gleich lang: $|>{AB}| = |>{AC}| = √{9} = 3$ ✓", "Von $B$ aus um $>{AC}$ weiter: $D(4|3|2)$"]],
+    ["III", "Beweise", "K1", 4, "Diagonalen im Parallelogramm", "$>{a}$ und $>{b}$ spannen ein Parallelogramm auf.<br><br>**Beweisen** Sie mit dem Skalarprodukt: Die Diagonalen sind genau dann orthogonal, wenn alle Seiten gleich lang sind.",
+      ["Diagonalen: $>{a} + >{b}$ und $>{a} - >{b}$", "$(>{a} + >{b})·(>{a} - >{b}) = >{a}·>{a} - >{b}·>{b}$", "Mit $>{a}·>{a} = |>{a}|^{2}$ ist das $|>{a}|^{2} - |>{b}|^{2}$.", "Der Term ist genau dann 0, wenn $|>{a}| = |>{b}|$ gilt. Das Parallelogramm ist dann eine **Raute**."]]
+  ]),
+  jK("Formen der Ebene", [
+    ["I", "Gib an", "K6", 1, "Koordinatenform lesen", "**Geben** Sie einen Normalenvektor und einen Punkt der Ebene $E: 4x_{1} - x_{3} = 8$ **an**.",
+      ["$>{n} = #{4|0|-1}$: $x_{2}$ fehlt, also steht dort 0.", "z. B. $(2|0|0)$, denn $4·2 - 0 = 8$"]],
+    ["I–II", "Stelle auf", "K6", 2, "Normalenform und Koordinatenform", "$E$ enthält $P(2|-1|3)$ und hat den Normalenvektor $>{n} = #{1|4|2}$.<br><br>**Stellen** Sie $E$ in Normalenform und in Koordinatenform **auf**.",
+      ["Normalenform: $(>{x} - #{2|-1|3})·#{1|4|2} = 0$", "$>{p}·>{n} = 2 - 4 + 6 = 4$", "Koordinatenform: $x_{1} + 4x_{2} + 2x_{3} = 4$"]],
+    ["II", "Bestimme", "K6", 4, "Ebene durch drei Punkte", "**Bestimmen** Sie eine Koordinatenform der Ebene durch $A(1|1|0)$, $B(2|1|2)$ und $C(1|3|1)$.",
+      ["Spannvektoren: $>{AB} = #{1|0|2}$ und $>{AC} = #{0|2|1}$", "Normalenvektor: $>{AB} × >{AC} = #{-4|-1|2}$", "$A$ einsetzen: $-4 - 1 + 0 = -5$", "$E: -4x_{1} - x_{2} + 2x_{3} = -5$ oder $4x_{1} + x_{2} - 2x_{3} = 5$", "Probe mit $B$: $8 + 1 - 4 = 5$ ✓"]],
+    ["II–III", "Erläutere", "K1, K2", 3, "Ebene aus zwei Geraden", "**Erläutern** Sie für alle vier Lagen zweier Geraden, ob es genau eine Ebene gibt, die beide Geraden enthält.",
+      ["**Schneiden:** ja, mit beiden Richtungsvektoren als Spannvektoren", "**Echt parallel:** ja, mit einem Richtungsvektor und dem Verbindungsvektor der Stützpunkte", "**Identisch:** nein, es gibt unendlich viele solche Ebenen", "**Windschief:** nein, keine Ebene enthält beide"]],
+    ["III", "Zeige", "K1, K3", 5, "Ebenenschar", "Für jede Zahl $k$ ist $E_{k}: 2x_{1} + x_{2} - k·x_{3} = 4$ eine Ebene.<br><br>a) **Bestimmen** Sie $k$ so, dass $P(1|5|3)$ in $E_{k}$ liegt.<br>b) **Zeigen** Sie, dass alle Ebenen $E_{k}$ eine gemeinsame Gerade haben.",
+      ["a) $2 + 5 - 3k = 4$, also $k = 1$", "b) Für $x_{3} = 0$ fällt $k$ weg.", "$(2|0|0)$ und $(0|4|0)$ erfüllen deshalb jede der Gleichungen.", "Mit zwei Punkten liegt auch die ganze Gerade in jeder Ebene: $>{x} = #{2|0|0} + t·#{-2|4|0}$"]]
+  ]),
+  jK("Ebenen im Schrägbild", [
+    ["I", "Gib an", "K5", 1, "Spurpunkte ablesen", "**Geben** Sie die Spurpunkte der Ebene **an**.",
+      ["$S_{1}(4|0|0)$, $S_{2}(0|3|0)$ und $S_{3}(0|0|2)$", "Spurpunkte sind die Schnittpunkte mit den Koordinatenachsen. Zwei Koordinaten sind 0."],
+      agBild({eb:[3, 4, 6, 12]})],
+    ["I–II", "Beschreibe", "K5, K6", 2, "Besondere Lage einer Ebene", "**Beschreiben** Sie die Lage der Ebene im Koordinatensystem und **geben** Sie eine Gleichung **an**. Gezeigt ist ein Ausschnitt.",
+      ["Die Ebene schneidet nur die $x_{2}$-Achse, und zwar bei 3.", "Sie ist parallel zur $x_{1}x_{3}$-Ebene.", "$E: x_{2} = 3$, denn $x_{1}$ und $x_{3}$ sind beliebig."],
+      agBild({eb:[0, 1, 0, 3]})],
+    ["II", "Bestimme", "K5, K6", 3, "Gleichung aus Spurpunkten", "**Bestimmen** Sie eine Koordinatenform der abgebildeten Ebene.",
+      ["Spurpunkte: $(2|0|0)$, $(0|4|0)$ und $(0|0|3)$", "Ansatz: $a·x_{1} + b·x_{2} + c·x_{3} = 12$ (12 ist durch 2, 4 und 3 teilbar)", "$2a = 12$, $4b = 12$, $3c = 12$, also $a = 6$, $b = 3$, $c = 4$", "$E: 6x_{1} + 3x_{2} + 4x_{3} = 12$"],
+      agBild({eb:[6, 3, 4, 12]})],
+    ["II", "Ordne zu", "K5, K1", 3, "Schrägbild und Gleichung", "**Ordnen** Sie jeder Gleichung ein Bild **zu** und begründen Sie. Ein Bild bleibt übrig.<br>$E: 3x_{1} + 2x_{2} = 6$, $F: 2x_{2} + 3x_{3} = 6$, $G: 2x_{1} + 3x_{2} = 6$",
+      ["$E$ ist **C**: Spurpunkte $(2|0|0)$ und $(0|3|0)$, $x_{3}$ fehlt, also parallel zur $x_{3}$-Achse", "$F$ ist **A**: Spurpunkte $(0|3|0)$ und $(0|0|2)$, parallel zur $x_{1}$-Achse", "$G$ ist **D**: Spurpunkte $(3|0|0)$ und $(0|2|0)$, parallel zur $x_{3}$-Achse", "**B** bleibt übrig: Die Ebene ist parallel zur $x_{2}$-Achse."],
+      agAuswahl([{eb:[0, 2, 3, 6]}, {eb:[2, 0, 3, 6]}, {eb:[3, 2, 0, 6]}, {eb:[2, 3, 0, 6]}])],
+    ["III", "Untersuche", "K3, K1", 5, "Pyramide unter einer Ebene", "$E: 6x_{1} + 4x_{2} + 3x_{3} = 12$ schließt mit den Koordinatenebenen eine Pyramide ein.<br><br>**Berechnen** Sie ihr Volumen. **Untersuchen** Sie, wie es sich ändert, wenn rechts 24 statt 12 steht.",
+      ["Spurpunkte: $(2|0|0)$, $(0|3|0)$, $(0|0|4)$", "Grundfläche in der $x_{1}x_{2}$-Ebene: $~{1|2}·2·3 = 3$, Höhe 4", "$V = ~{1|3}·3·4 = 4$", "Mit 24 verdoppeln sich alle Achsenabschnitte: 4, 6 und 8.", "Das Volumen wird $2^{3} = 8$-mal so groß, also 32."]]
+  ]),
+  jK("Gerade und Ebene", [
+    ["I", "Nenne", "K2", 1, "Lagebeziehungen", "**Nennen** Sie die drei möglichen Lagen einer Geraden zu einer Ebene und jeweils die Anzahl der gemeinsamen Punkte.",
+      ["Die Gerade schneidet die Ebene: genau ein Punkt", "Sie ist echt parallel: kein Punkt", "Sie liegt in der Ebene: unendlich viele Punkte"]],
+    ["I–II", "Untersuche", "K6, K1", 2, "Lage mit dem Normalenvektor", "**Untersuchen** Sie die Lage von<br>$g: >{x} = #{1|0|2} + t·#{2|1|-1}$ zu $E: x_{1} + x_{2} + 3x_{3} = 5$.",
+      ["$>{r}·>{n} = 2 + 1 - 3 = 0$, also schneidet $g$ die Ebene nicht in genau einem Punkt.", "Stützpunkt einsetzen: $1 + 0 + 6 = 7 ≠ 5$", "$g$ ist **echt parallel** zu $E$."]],
+    ["II", "Berechne", "K6", 3, "Schnittpunkt berechnen", "**Berechnen** Sie den Schnittpunkt von<br>$g: >{x} = #{1|-2|3} + t·#{2|1|-1}$ und $E: 3x_{1} - x_{2} + 2x_{3} = 17$.",
+      ["Einsetzen: $3(1 + 2t) - (-2 + t) + 2(3 - t) = 17$", "Zusammenfassen: $11 + 3t = 17$, also $t = 2$", "In $g$ einsetzen: $S(5|0|1)$", "Probe: $15 - 0 + 2 = 17$ ✓"]],
+    ["II–III", "Erkläre", "K1, K5", 3, "Winkel zwischen Gerade und Ebene", "$g$ hat den Richtungsvektor $>{r} = #{1|1|0}$, $E$ den Normalenvektor $>{n} = #{1|0|1}$. Jette rechnet $cos(φ) = ~{1|2}$ und nennt 60° als Schnittwinkel.<br><br>**Erklären** Sie den Fehler und **geben** Sie den richtigen Winkel **an**.",
+      ["Jette hat den Winkel zwischen $g$ und dem **Normalenvektor** berechnet.", "$>{n}$ steht senkrecht auf $E$. Der Winkel zur Ebene ergänzt 60° zu 90°.", "Schnittwinkel: $90° - 60° = 30°$", "Direkt mit Sinus statt Kosinus: $sin(φ) = ~{1|√{2}·√{2}} = ~{1|2}$"],
+      aeDia({b:7, h:4.4, li:[[0.4, 1, 6.6, 1]], ak:[[3.2, 1, 3.2, 3.6], [3.2, 3.6, 3.08, 3.36], [3.2, 3.6, 3.32, 3.36]], st:[[3.2, 1, 6.2, 2.73], [3.2, 1, 1.9, 0.25]], rw:[[3.2, 1, -1, 0, 0, 1]], pk:[[3.2, 1]], t:[[0.6, 1.35, "E"], [3.55, 3.6, "n"], [6.45, 2.9, "g"], [3.35, 0.6, "S"]]})],
+    ["III", "Untersuche", "K3, K1", 5, "Lage mit Parametern", "**Untersuchen** Sie, für welche Zahlen $a$ und $b$ die Gerade<br>$g: >{x} = #{1|2|b} + t·#{a|1|-1}$ in $E: 2x_{1} + x_{2} + 3x_{3} = 10$ liegt, echt parallel zu $E$ ist oder $E$ schneidet.",
+      ["$>{r}·>{n} = 2a + 1 - 3 = 2a - 2$, das ist 0 für $a = 1$.", "Stützpunkt in $E$: $2 + 2 + 3b = 10$, also $b = 2$", "$a ≠ 1$: $g$ **schneidet** $E$ in einem Punkt, $b$ ist beliebig.", "$a = 1$ und $b = 2$: $g$ **liegt in** $E$.", "$a = 1$ und $b ≠ 2$: $g$ ist **echt parallel** zu $E$."]]
+  ]),
+  jK("Anwendungen im Raum", [
+    ["I", "Deute", "K4", 1, "Bewegung im Raum deuten", "Ein Flugzeug bewegt sich auf $>{x} = #{0|0|900} + t·#{60|40|-5}$ ($t$ in s, Längen in m, Boden: $x_{3} = 0$).<br><br>**Deuten** Sie die Zahlen 900 und $-5$.",
+      ["900: Zu Beginn ist das Flugzeug 900 m hoch.", "$-5$: Es sinkt in jeder Sekunde um 5 m."]],
+    ["I–II", "Zeige", "K4, K6", 2, "Senkrechter Lichteinfall", "Ein Solarmodul liegt in der Ebene $E: 3x_{1} + 4x_{3} = 20$. Die Sonnenstrahlen haben die Richtung $#{-6|0|-8}$.<br><br>**Zeigen** Sie, dass das Licht senkrecht auf das Modul trifft.",
+      ["Normalenvektor des Moduls: $>{n} = #{3|0|4}$", "$#{-6|0|-8} = -2·#{3|0|4}$", "Die Strahlen sind parallel zu $>{n}$, also senkrecht zum Modul."]],
+    ["II", "Berechne", "K4, K6", 3, "Winkel zwischen zwei Ebenen", "Eine Dachfläche liegt in $E: 3x_{2} + 4x_{3} = 36$, der Boden in der $x_{1}x_{2}$-Ebene. Die Dachziegel brauchen mindestens 22° Neigung.<br><br>**Berechnen** Sie die Dachneigung und **entscheiden** Sie, ob die Ziegel geeignet sind.",
+      ["Normalenvektoren: $#{0|3|4}$ (Dach) und $#{0|0|1}$ (Boden)", "$cos(φ) = ~{4|5·1} = 0,8$, also $φ ≈ 36,9°$", "$36,9° > 22°$, die Ziegel sind **geeignet**."]],
+    ["II–III", "Bestimme", "K4, K3", 5, "Lot auf eine Ebene", "Von $P(3|2|0)$ aus wird senkrecht zu einer Gesteinsschicht in $E: 2x_{1} + x_{2} + 2x_{3} = -10$ gebohrt (1 Einheit = 10 m).<br><br>**Bestimmen** Sie den Punkt, an dem der Bohrer die Schicht trifft, und die Länge der Bohrung.",
+      ["Bohrgerade mit $>{n}$ als Richtung: $>{x} = #{3|2|0} + t·#{2|1|2}$", "Einsetzen: $2(3 + 2t) + (2 + t) + 2·2t = -10$", "$8 + 9t = -10$, also $t = -2$ und $F(-1|0|-4)$", "Länge: $|-2|·|>{n}| = 2·3 = 6$, also **60 m**"]],
+    ["III", "Untersuche", "K4, K3", 5, "Vier Punkte in einer Ebene", "Ein Sonnensegel wird an vier Pfosten befestigt: $A(0|0|4)$, $B(4|0|3)$, $C(4|4|2,5)$, $D(0|4|3)$ (Angaben in m).<br><br>**Untersuchen** Sie, ob es eben gespannt ist. Falls nicht: **Bestimmen** Sie die passende Höhe am Pfosten $C$.",
+      ["$>{AB} = #{4|0|-1}$, $>{AD} = #{0|4|-1}$, $>{AB} × >{AD} = #{4|4|16}$", "Ebene durch $A$, $B$, $D$: $x_{1} + x_{2} + 4x_{3} = 16$", "$C$ einsetzen: $4 + 4 + 10 = 18 ≠ 16$, das Segel ist **nicht eben**.", "$8 + 4h = 16$ ergibt $h = 2$. $C$ muss **2 m** hoch sein.", "Andere Idee: $>{DC} = >{AB}$ führt auch auf $C(4|4|2)$."],
+      maq1Raum({L:[5.4, 5.4, 4.8], li:[[[4, 0, 0], [4, 0, 3]], [[4, 4, 0], [4, 4, 2.5]], [[0, 4, 0], [0, 4, 3]]], ak:[[[0, 0, 4], [4, 0, 3]], [[4, 0, 3], [4, 4, 2.5]], [[4, 4, 2.5], [0, 4, 3]], [[0, 4, 3], [0, 0, 4]]],
+        st:[[[4, 0, 0], [4, 4, 0]], [[4, 4, 0], [0, 4, 0]]], pk:[[0, 0, 4], [4, 0, 3], [4, 4, 2.5], [0, 4, 3]],
+        t:[[[0, 0, 4], "A", -0.35, 0.1], [[4, 0, 3], "B", -0.3, 0.2], [[4, 4, 2.5], "C", 0.35, -0.1], [[0, 4, 3], "D", 0.35, 0.2]]})]
+  ])
+]});
+/* ENDE PAKET maq1_geometrie */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
