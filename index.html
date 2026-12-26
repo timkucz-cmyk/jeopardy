@@ -14052,6 +14052,80 @@ KATALOGE.push({ id:"maq2_analysis",
 ]});
 /* ENDE PAKET maq2_analysis */
 
+/* PAKET JEOPARDY maq2_geometrie */
+/* Schraegbild ueber maq1Raum (steht im Paket maq1_geometrie) */
+KATALOGE.push({ id:"maq2_geometrie",
+  titel:"Mathematik — Abstände, Flächen, Volumen", fach:"Mathematik", stufe:"Q2", inhalt:"Abstände, Flächen, Volumen",
+  unter:"Q2, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner sinnvoll", bezug:"Fachanforderungen Q2",
+  kategorien:[
+  jK("Punkt und Ebene (eA)", [
+    ["I", "Berechne", "K6", 1, "Abstandsformel", "**Berechnen** Sie den Abstand des Punktes $P(2|-1|5)$ von der Ebene $E: 2x_{1} - 2x_{2} + x_{3} = 5$.",
+      ["$P$ einsetzen: $2·2 - 2·(-1) + 5 - 5 = 6$", "$|>{n}| = √{4 + 4 + 1} = 3$", "$d = |6| : 3 = 2$"]],
+    ["I–II", "Korrigiere", "K1, K6", 2, "Betrag im Abstand", "Ravi berechnet den Abstand von $P(1|2|-3)$ zu $E: 4x_{1} + 3x_{3} = 10$ und erhält $~{4 - 9 - 10|5} = -3$.<br><br>**Korrigieren** Sie und **deuten** Sie das Vorzeichen.",
+      ["Ein Abstand ist nie negativ. Der Betrag fehlt: $d = 3$", "Das Vorzeichen zeigt die Seite: $P$ liegt von $E$ aus entgegen der Richtung von $>{n} = #{4|0|3}$."]],
+    ["II", "Bestimme", "K3, K6", 4, "Punkt an Ebene spiegeln", "Der Punkt $P(5|1|4)$ wird an der Ebene $E: 2x_{1} - x_{2} + 2x_{3} = -1$ gespiegelt.<br><br>**Bestimmen** Sie den Bildpunkt $P'$.",
+      ["Lotgerade mit $>{n}$ als Richtung: $>{x} = #{5|1|4} + t·#{2|-1|2}$", "Einsetzen: $17 + 9t = -1$, also $t = -2$ (Lotfußpunkt $F(1|3|0)$)", "Von $P$ aus den doppelten Weg gehen: $t = -4$", "$P'(-3|5|-4)$. Häufiger Fehler: $F$ als Bildpunkt angeben."]],
+    ["II–III", "Bestimme", "K3, K1", 4, "Punkte mit gegebenem Abstand", "**Bestimmen** Sie alle Punkte der $x_{3}$-Achse, die von $E: x_{1} + 2x_{2} - 2x_{3} = 4$ den Abstand 6 haben. **Erklären** Sie die Anzahl der Lösungen.",
+      ["Punkte der Achse: $P(0|0|z)$, $|>{n}| = 3$", "$|-2z - 4| : 3 = 6$, also $|-2z - 4| = 18$", "$-2z - 4 = 18$ ergibt $z = -11$, $-2z - 4 = -18$ ergibt $z = 7$", "$(0|0|-11)$ und $(0|0|7)$: Die Achse schneidet $E$, also gibt es auf jeder Seite von $E$ einen Punkt."]],
+    ["III", "Beurteile", "K1, K3", 5, "Gleicher Abstand zur Ebene", "Timo sagt: „Haben zwei verschiedene Punkte $P$ und $Q$ den gleichen Abstand $d > 0$ von einer Ebene $E$, dann ist die Gerade durch $P$ und $Q$ parallel zu $E$.“<br><br>**Beurteilen** Sie die Aussage und **geben** Sie **an**, wann sie stimmt.",
+      ["**Falsch.** Gegenbeispiel zu $E: x_{3} = 0$: $P(0|0|2)$ und $Q(1|0|-2)$ haben beide den Abstand 2.", "Die Gerade durch $P$ und $Q$ schneidet $E$ in $(0,5|0|0)$, der Mitte von $P$ und $Q$.", "Sie stimmt, wenn $P$ und $Q$ auf **derselben Seite** von $E$ liegen.", "Dann ist $>{n}·>{p} = >{n}·>{q}$, also $>{n}·>{PQ} = 0$."]]
+  ]),
+  jK("Punkt und Gerade (eA)", [
+    ["I", "Zeige", "K6, K1", 2, "Lotfußpunkt nachweisen", "**Zeigen** Sie, dass $F(3|1|2)$ der Lotfußpunkt von $P(4|-2|3)$ auf der Geraden $g: >{x} = #{1|0|1} + t·#{2|1|1}$ ist.",
+      ["$F$ liegt auf $g$: $t = 1$ ergibt $(3|1|2)$ ✓", "$>{PF} = #{-1|3|-1}$", "$>{PF}·>{r} = -2 + 3 - 1 = 0$, also $>{PF} ⊥ g$ ✓"]],
+    ["I–II", "Erkläre", "K1, K5", 2, "Kürzeste Entfernung", "Im Bild gilt $|>{AP}| = 8$. Paul nennt 8 als Abstand von $P$ zu $g$.<br><br>**Erklären** Sie den Fehler und **bestimmen** Sie den richtigen Abstand.",
+      ["$A$ ist nur irgendein Punkt auf $g$. Der Abstand ist die kürzeste Entfernung, also die Länge des Lots.", "Rechtwinkliges Dreieck: $d = 8·sin(30°) = 4$"],
+      aeDia({b:7.4, h:3.5, s:42, li:[[0.2, 0.6, 7.2, 0.6]], ak:[[1, 0.6, 5.33, 3.1]], bo:[[1, 0.6, 0, 30]], pk:[[1, 0.6], [5.33, 3.1]], t:[[1, 0.15, "A"], [5.7, 3.25, "P"], [7, 0.95, "g"], [2.9, 2.15, "8"], [2.3, 0.97, "30°"]]})],
+    ["II", "Bestimme", "K6", 4, "Lotfußpunktverfahren", "**Bestimmen** Sie den Lotfußpunkt von $P(6|6|2)$ auf<br>$g: >{x} = #{2|1|0} + t·#{1|2|2}$ und den Abstand von $P$ zu $g$.",
+      ["Punkt auf $g$: $F(2 + t|1 + 2t|2t)$", "$>{PF} = #{t - 4|2t - 5|2t - 2}$", "$>{PF}·>{r} = t - 4 + 4t - 10 + 4t - 4 = 9t - 18 = 0$, also $t = 2$ und $F(4|5|4)$", "$|>{PF}| = |#{-2|-1|2}| = 3$"]],
+    ["II–III", "Untersuche", "K4, K6", 5, "Kleinster Abstand einer Bahn", "Eine Drohne fliegt auf $>{x} = #{0|0|20} + t·#{6|3|2}$ ($t ≥ 0$ in s, Längen in m). Die Spitze eines Funkmasts ist $S(66|12|49)$.<br><br>**Untersuchen** Sie, wann sie der Spitze am nächsten ist und ob sie 20 m Abstand einhält.",
+      ["Drohne minus Mastspitze: $#{6t - 66|3t - 12|2t - 29}$", "Orthogonal zur Flugrichtung: $6(6t - 66) + 3(3t - 12) + 2(2t - 29) = 0$", "$49t - 490 = 0$, also $t = 10$. Nach **10 s** ist sie am nächsten.", "Abstand: $|#{-6|18|-9}| = √{441} = 21$, also **21 m**. Die 20 m werden eingehalten."]],
+    ["III", "Begründe", "K1, K5", 5, "Formel mit dem Vektorprodukt", "$g$ verläuft durch $A$ mit dem Richtungsvektor $>{r}$. Für den Abstand von $P$ zu $g$ gilt $d = |>{AP} × >{r}| : |>{r}|$.<br><br>**Begründen** Sie die Formel geometrisch und **zeigen** Sie, dass die Wahl von $A$ auf $g$ keine Rolle spielt.",
+      ["$|>{AP} × >{r}|$ ist der Inhalt des Parallelogramms aus $>{AP}$ und $>{r}$.", "Grundseite $|>{r}|$ auf $g$, die Höhe ist $d$. Aus Inhalt $= |>{r}|·d$ folgt die Formel.", "Anderer Punkt $B$ auf $g$: $>{BP} = >{AP} + s·>{r}$", "$>{BP} × >{r} = >{AP} × >{r} + s·(>{r} × >{r})$, und $>{r} × >{r}$ ist der Nullvektor."]]
+  ]),
+  jK("Parallele Objekte (eA)", [
+    ["I", "Gib an", "K5", 1, "Besondere Ebenen", "**Geben** Sie den Abstand der Ebenen $E: x_{2} = -3$ und $F: x_{2} = 5$ **an** und **begründen** Sie, dass beide parallel sind.",
+      ["Beide haben den Normalenvektor $#{0|1|0}$.", "Abstand: $5 - (-3) = 8$"]],
+    ["I–II", "Korrigiere", "K1, K6", 3, "Abstand paralleler Ebenen", "Gegeben sind $E: 2x_{1} + 3x_{2} + 6x_{3} = 5$ und $F: 4x_{1} + 6x_{2} + 12x_{3} = 38$. Kim rechnet $d = ~{38 - 5|7} = ~{33|7}$.<br><br>**Erklären** Sie den Fehler und **korrigieren** Sie.",
+      ["Die Zahlen rechts darf man nur bei gleichem Normalenvektor vergleichen.", "$F$ durch 2 teilen: $2x_{1} + 3x_{2} + 6x_{3} = 19$", "$|>{n}| = √{4 + 9 + 36} = 7$, also $d = ~{19 - 5|7} = 2$"]],
+    ["II", "Zeige", "K1, K6", 3, "Gerade und Ebene", "**Zeigen** Sie, dass $g: >{x} = #{1|2|4} + t·#{2|-1|0}$ echt parallel zu $E: x_{1} + 2x_{2} + 2x_{3} = 1$ ist, und **berechnen** Sie den Abstand.",
+      ["$>{r}·>{n} = 2 - 2 + 0 = 0$: $g$ ist parallel zu $E$ oder liegt in $E$.", "Stützpunkt einsetzen: $1 + 4 + 8 = 13 ≠ 1$, also **echt parallel**", "Alle Punkte von $g$ sind gleich weit entfernt: $d = |13 - 1| : 3 = 4$"]],
+    ["II–III", "Untersuche", "K4, K6", 5, "Abstand paralleler Geraden", "Zwei Rohre mit je 1,2 dm Außenradius haben die Achsen $g: >{x} = #{1|0|2} + t·#{2|2|1}$ und $h: >{x} = #{4|0|5} + s·#{-4|-4|-2}$ (Längen in dm).<br><br>**Untersuchen** Sie, ob 5 cm dicke Dämmplatten zwischen die Rohre passen.",
+      ["$#{-4|-4|-2} = -2·#{2|2|1}$, die Achsen sind parallel.", "Lot von $A(4|0|5)$ auf $g$: $#{2t - 3|2t|t - 3}·#{2|2|1} = 9t - 9 = 0$, also $t = 1$", "Abstand der Achsen: $|#{-1|2|-2}| = 3$, also 3 dm", "Freier Raum: $3 - 2·1,2 = 0,6$, also 6 cm. Die Platten **passen**."]],
+    ["III", "Beurteile", "K1, K6", 5, "Abstand und Normalenvektor", "Gegeben sind $E: >{n}·>{x} = a$ und $F: >{n}·>{x} = b$ mit demselben Normalenvektor $>{n}$. Jule sagt: „Der Abstand von $E$ und $F$ ist $|a - b|$.“<br><br>**Beurteilen** Sie die Aussage allgemein.",
+      ["Von $P$ in $E$ entlang $>{n}$ nach $F$: $>{n}·(>{p} + t·>{n}) = b$", "$a + t·|>{n}|^{2} = b$, also $t = (b - a) : |>{n}|^{2}$", "Weglänge: $|t|·|>{n}| = |b - a| : |>{n}|$", "Im Allgemeinen **falsch**. Sie stimmt nur, wenn $|>{n}| = 1$ ist oder $a = b$ (identische Ebenen, Abstand 0)."]]
+  ]),
+  jK("Flächen und Volumen (eA)", [
+    ["I", "Berechne", "K6", 2, "Dreiecksfläche", "**Berechnen** Sie den Flächeninhalt des Dreiecks $ABC$ mit $>{AB} = #{2|2|1}$ und $>{AC} = #{1|-2|2}$.",
+      ["$>{AB} × >{AC} = #{6|-3|-6}$", "$|#{6|-3|-6}| = √{81} = 9$ (Parallelogramm)", "Das Dreieck ist halb so groß: 4,5 FE"]],
+    ["I–II", "Deute", "K2, K6", 2, "Spatprodukt deuten", "Rosa berechnet für drei Kantenvektoren $(>{a} × >{b})·>{c} = -24$.<br><br>**Deuten** Sie das Ergebnis und **geben** Sie das Volumen des Spats und der dreiseitigen Pyramide mit diesen Kanten **an**.",
+      ["Der Betrag ist das Volumen des Spats: 24 VE", "Das Vorzeichen zeigt nur, dass $>{c}$ und $>{a} × >{b}$ auf verschiedenen Seiten der Grundfläche liegen.", "Pyramide: $~{1|6}·24 = 4$, also 4 VE ($~{1|2}$ für das Dreieck, $~{1|3}$ für die Spitze)"]],
+    ["II", "Berechne", "K6, K3", 4, "Höhe einer Pyramide", "Eine Pyramide hat die Grundfläche $ABC$ mit $A(2|0|1)$, $B(3|2|3)$, $C(4|1|-1)$ und die Spitze $S(2|3|-2)$.<br><br>**Berechnen** Sie ihr Volumen und ihre Höhe.",
+      ["$>{AB} × >{AC} = #{1|2|2} × #{2|1|-2} = #{-6|6|-3}$, Betrag 9, also $G = 4,5$", "$V = ~{1|6}·|#{-6|6|-3}·#{0|3|-3}| = ~{27|6} = 4,5$", "$V = ~{1|3}·G·h$, also $h = ~{3·4,5|4,5} = 3$", "Oder: $h$ ist der Abstand von $S$ zur Ebene durch $A$, $B$ und $C$."]],
+    ["II–III", "Vergleiche", "K4, K1", 5, "Segel und Schatten", "Ein dreieckiges Sonnensegel hat die Ecken $A(0|0|5)$, $B(4|0|3)$ und $C(0|4|1)$ (Längen in m). Die Sonne steht senkrecht über dem Boden $x_{3} = 0$.<br><br>**Vergleichen** Sie die Flächeninhalte von Segel und Schatten. **Begründen** Sie, dass der Schatten nie größer ist.",
+      ["Segel: $~{1|2}·|#{4|0|-2} × #{0|4|-4}| = ~{1|2}·|#{8|16|16}| = 12$, also 12 m²", "Schatten mit den Ecken $(0|0)$, $(4|0)$, $(0|4)$: 8 m², das sind $~{2|3}$ des Segels", "Der Schatten ist die Hälfte vom Betrag der dritten Koordinate des Vektorprodukts, hier $~{1|2}·16$.", "Eine Koordinate ist nie größer als die Länge des Vektors. Gleich groß nur bei waagerechtem Segel."],
+      maq1Raum({s:36, L:[4.6, 9, 5.4], ak:[[[0, 0, 5], [4, 0, 3]], [[4, 0, 3], [0, 4, 1]], [[0, 4, 1], [0, 0, 5]]], st:[[[4, 0, 0], [0, 4, 0]], [[4, 0, 0], [4, 0, 3]], [[0, 4, 0], [0, 4, 1]]],
+        pk:[[0, 0, 5], [4, 0, 3], [0, 4, 1]], t:[[[0, 0, 5], "A", -0.4, 0.15], [[4, 0, 3], "B", -0.35, 0.1], [[0, 4, 1], "C", 0.4, 0.1]]})],
+    ["III", "Begründe", "K1, K3", 5, "Spitze auf einer Geraden", "Das Dreieck $ABC$ liegt in $E: x_{1} + x_{2} + 2x_{3} = 4$, die Spitzen $S_{t}(2 + t|3 + t|1 - t)$ auf einer Geraden.<br><br>**Begründen** Sie, dass alle Pyramiden $ABCS_{t}$ das gleiche Volumen haben. **Bestimmen** Sie alle Punkte der $x_{1}$-Achse, die als Spitze dasselbe Volumen ergeben.",
+      ["Richtung $#{1|1|-1}$, Normalenvektor $#{1|1|2}$: $1 + 1 - 2 = 0$, die Gerade ist parallel zu $E$.", "Alle Spitzen haben also die gleiche Höhe über derselben Grundfläche.", "$S_{t}$ einsetzen: $7 - 4 = 3$, die Höhe ist $~{3|√{6}}$.", "$(x|0|0)$ braucht $|x - 4| = 3$: $(7|0|0)$ und $(1|0|0)$, auf jeder Seite von $E$ eine Spitze"]]
+  ]),
+  jK("Geraden- und Ebenenscharen", [
+    ["I", "Beschreibe", "K2, K5", 2, "Geradenschar beschreiben", "Für jede reelle Zahl $a$ ist $g_{a}: >{x} = #{a|0|2} + t·#{1|3|0}$ eine Gerade.<br><br>**Beschreiben** Sie, wie die Geraden der Schar zueinander und im Koordinatensystem liegen.",
+      ["Gleicher Richtungsvektor, verschiedene Stützpunkte auf einer Parallelen zur $x_{1}$-Achse: Die Geraden sind paarweise **echt parallel**.", "Alle liegen in der Ebene $x_{3} = 2$, parallel zur $x_{1}x_{2}$-Ebene."]],
+    ["I–II", "Korrigiere", "K1, K6", 3, "Gerade senkrecht zur Ebene", "Die Ebene $E_{a}: a·x_{1} + 2x_{2} - x_{3} = 4$ soll senkrecht zu einer Geraden mit $>{r} = #{6|4|-2}$ sein. Ben löst $>{r}·>{n} = 0$.<br><br>**Erklären** Sie den Fehler und **bestimmen** Sie $a$.",
+      ["$>{n}$ steht selbst senkrecht auf $E_{a}$. Bei $>{r}·>{n} = 0$ ist die Gerade **parallel** zu $E_{a}$ oder liegt darin.", "Senkrecht heißt: $>{r}$ ist ein Vielfaches von $>{n} = #{a|2|-1}$.", "$#{6|4|-2} = 2·#{3|2|-1}$, also $a = 3$"]],
+    ["II", "Entscheide", "K5, K1", 3, "Schrägbilder einer Schar", "Gegeben ist die Schar $E_{a}: 2x_{1} + a·x_{2} + 3x_{3} = 6$ mit $a ≥ 0$.<br><br>**Entscheiden** Sie begründet, welche Bilder Ebenen der Schar zeigen, und **geben** Sie jeweils $a$ **an**.",
+      ["Jede Ebene der Schar enthält $(3|0|0)$ und $(0|0|2)$. Nur der Schnittpunkt mit der $x_{2}$-Achse hängt von $a$ ab.", "**A**: Spurpunkt $(0|2|0)$, also $2a = 6$ und $a = 3$", "**C**: parallel zur $x_{2}$-Achse, also $a = 0$", "**B** und **D** nicht: B schneidet die $x_{1}$-Achse bei 2, D schneidet die $x_{3}$-Achse nicht."],
+      agAuswahl([{eb:[2, 3, 3, 6]}, {eb:[3, 2, 2, 6]}, {eb:[2, 0, 3, 6]}, {eb:[2, 3, 0, 6]}])],
+    ["II–III", "Beurteile", "K1, K6", 4, "Parallel oder identisch", "Gegeben sind $E_{a}: x_{1} + a·x_{2} + 2x_{3} = 3$ und $F_{a}: 2x_{1} + 4x_{2} + a^{2}·x_{3} = 3a$. Lena sagt: „Für $a = 2$ sind sie parallel, also haben sie keinen gemeinsamen Punkt.“<br><br>**Beurteilen** Sie das. **Untersuchen** Sie, ob sich $E_{a}$ und $F_{a}$ für jedes $a ≠ 2$ schneiden.",
+      ["$a = 2$: $E_{2}: x_{1} + 2x_{2} + 2x_{3} = 3$ und $F_{2}: 2x_{1} + 4x_{2} + 4x_{3} = 6$", "$F_{2}$ ist das Doppelte von $E_{2}$. Die Ebenen sind **identisch**, Lenas Schluss ist falsch.", "Parallel nur bei $#{2|4|a^{2}} = 2·#{1|a|2}$, also $2a = 4$ und $a^{2} = 4$: nur $a = 2$", "Für $a ≠ 2$ schneiden sie sich in einer Geraden, auch für $a = -2$."]],
+    ["III", "Untersuche", "K1, K3", 5, "Schar in einer Ebene", "Für jede reelle Zahl $a$ ist $g_{a}: >{x} = #{1|0|2} + t·#{a|1|-2}$ eine Gerade durch $A(1|0|2)$.<br><br>**Zeigen** Sie, dass alle $g_{a}$ in einer Ebene $E$ liegen. **Untersuchen** Sie, ob jede Gerade in $E$ durch $A$ zur Schar gehört.",
+      ["$#{a|1|-2} = #{0|1|-2} + a·#{1|0|0}$: Zwei feste Spannvektoren genügen.", "Normalenvektor $#{0|2|1}$, also $E: 2x_{2} + x_{3} = 2$", "Probe: $2t + (2 - 2t) = 2$ für alle $a$ und $t$ ✓", "**Nein:** Die Gerade durch $A$ mit der Richtung $#{1|0|0}$ liegt in $E$, gehört aber nicht zur Schar. Die zweite Koordinate 1 wird nie 0."]]
+  ])
+]});
+/* ENDE PAKET maq2_geometrie */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -27803,6 +27877,51 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"Q2", titel:"Funktionenscharen und Anal
   ])
 });
 /* ENDE PAKET maq2_analysis */
+
+/* PAKET QUIZ maq2_geometrie */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"Q2", titel:"Abstände, Flächen, Volumen",
+  unter:"Q2, Training: Flächeninhalte, Geradenscharen, Ebenenscharen; für eA: Abstände von Punkten, Geraden und Ebenen, Spatvolumen. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Flächeninhalte", "Geradenscharen", "Ebenenscharen", "Punkt und Ebene (eA)", "Punkt und Gerade (eA)", "Parallele Objekte (eA)", "Spatvolumen (eA)"],
+  fragen:jQ([
+    [0, "Es ist $>{a} × >{b} = #{2|-3|6}$. Welchen Flächeninhalt hat das Parallelogramm aus $>{a}$ und $>{b}$?", ["7 FE", "3,5 FE", "5 FE", "49 FE"], "$√{4 + 9 + 36} = √{49} = 7$. 3,5 FE hat das Dreieck."],
+    [0, "Es ist $>{AB} × >{AC} = #{0|-8|6}$. Welchen Flächeninhalt hat das Dreieck $ABC$?", ["5 FE", "10 FE", "1 FE", "50 FE"], "Betrag $√{64 + 36} = 10$, das Dreieck ist halb so groß wie das Parallelogramm."],
+    [0, "$|>{a}| = 4$, $|>{b}| = 5$, der Winkel dazwischen beträgt 30°. Welchen Flächeninhalt hat das Parallelogramm aus $>{a}$ und $>{b}$?", ["10 FE", "20 FE", "5 FE", "9 FE"], "$4·5·sin(30°) = 10$. 5 FE hat das Dreieck."],
+    [0, "$A$, $B$ und $C$ sind verschiedene Punkte und $>{AB} × >{AC}$ ist der Nullvektor. Was folgt?", ["Die Punkte liegen auf einer Geraden.", "Das Dreieck ist rechtwinklig bei $A$.", "Das Dreieck ist gleichschenklig.", "$>{AB}$ und $>{AC}$ sind gleich lang."], "Der Flächeninhalt ist 0, die Vektoren sind parallel. Bei einem rechten Winkel wäre das Skalarprodukt 0."],
+    [0, "Zwei Vektoren spannen ein Dreieck auf. Beide werden verdoppelt. Was passiert mit dem Flächeninhalt?", ["Er wird viermal so groß.", "Er wird doppelt so groß.", "Er wird achtmal so groß.", "Er bleibt gleich."], "Grundseite und Höhe verdoppeln sich: Faktor $2·2 = 4$"],
+    [1, "Was haben alle Geraden $g_{a}: >{x} = #{1|2|0} + t·#{a|0|1}$ gemeinsam?", ["den Punkt $(1|2|0)$", "den Punkt $(a|0|1)$", "den Richtungsvektor", "nur den Ursprung"], "Der Stützpunkt hängt nicht von $a$ ab. $#{a|0|1}$ ist die Richtung, kein gemeinsamer Punkt."],
+    [1, "Wie liegen zwei verschiedene Geraden der Schar $g_{a}: >{x} = #{0|a|1} + t·#{2|0|3}$ zueinander?", ["Sie sind echt parallel.", "Sie schneiden sich in einem Punkt.", "Sie sind windschief.", "Sie sind identisch."], "Gleiche Richtung, aber verschiedene Werte von $x_{2} = a$, also keine gemeinsamen Punkte"],
+    [1, "Für welches $a$ sind $#{2|a|-4}$ und $#{-1|3|2}$ parallel?", ["$a = -6$", "$a = 6$", "$a = -3$", "$a = ~{10|3}$"], "Der Faktor ist $-2$, also $a = -2·3 = -6$. Für $a = ~{10|3}$ sind sie orthogonal."],
+    [1, "Für welches $a$ liegt $P(3|6|4)$ auf $g_{a}: >{x} = #{1|0|0} + t·#{1|a|2}$?", ["$a = 3$", "$a = 6$", "$a = 2$", "$a = 12$"], "Aus $1 + t = 3$ folgt $t = 2$, das passt zu $2t = 4$. Dann $2a = 6$. 2 ist der Wert von $t$."],
+    [1, "Für welches $a$ ist eine Gerade mit der Richtung $#{a|2|1}$ orthogonal zu einer mit der Richtung $#{3|-1|-4}$?", ["$a = 2$", "$a = -2$", "$a = -6$", "$a = 0$"], "Skalarprodukt null: $3a - 2 - 4 = 0$"],
+    [2, "Zu welcher Achse ist jede Ebene $E_{a}: a·x_{1} + x_{3} = 2$ parallel?", ["zur $x_{2}$-Achse", "zur $x_{1}$-Achse", "zur $x_{3}$-Achse", "zu keiner Achse"], "$x_{2}$ fehlt in der Gleichung und ist deshalb beliebig."],
+    [2, "Welcher Punkt liegt in jeder Ebene $E_{a}: x_{1} + a·x_{2} - 2x_{3} = 3$?", ["$(5|0|1)$", "$(1|0|1)$", "$(0|3|0)$", "$(2|1|0)$"], "Bei $x_{2} = 0$ fällt $a$ weg: $5 - 2 = 3$. $(2|1|0)$ passt nur für $a = 1$."],
+    [2, "Welches $a$ passt zu $E_{a}: a·x_{1} + 3x_{2} + 2x_{3} = 6$?", ["$a = 1,5$", "$a = 4$", "$a = 6$", "$a = 2$"], "Der Schnittpunkt mit der $x_{1}$-Achse ist $(4|0|0)$, also $4a = 6$.",
+      agBild({eb:[1.5, 3, 2, 6]})],
+    [2, "Für welches $a$ ist $E_{a}: 2x_{1} + a·x_{2} - x_{3} = 1$ senkrecht zu einer Geraden mit $>{r} = #{-4|6|2}$?", ["$a = -3$", "$a = 3$", "$a = -12$", "$a = ~{5|3}$"], "$>{r}$ muss ein Vielfaches von $>{n}$ sein: Faktor $-2$, also $-2a = 6$. Für $~{5|3}$ ist $>{r}·>{n} = 0$."],
+    [2, "Wie liegt $E_{a}: 2x_{1} + a·x_{2} + 4x_{3} = 6$ für $a = 6$ zu $F: x_{1} + 3x_{2} + 2x_{3} = 3$?", ["identisch", "echt parallel", "schneidend, nicht orthogonal", "orthogonal"], "Die Gleichung von $E_{6}$ ist das Doppelte der Gleichung von $F$, auch auf der rechten Seite."],
+    [3, "Welchen Abstand hat der Ursprung von $E: 2x_{1} - x_{2} + 2x_{3} = 6$?", ["$2$", "$6$", "$3$", "$~{2|3}$"], "$|0 - 6| : 3 = 2$. Die 6 muss noch durch $|>{n}| = 3$ geteilt werden."],
+    [3, "Welchen Abstand hat $P(3|5|-2)$ von der $x_{1}x_{2}$-Ebene?", ["$2$", "$-2$", "$3$", "$5$"], "Es zählt nur der Betrag der $x_{3}$-Koordinate."],
+    [3, "Welchen Richtungsvektor hat die Lotgerade von $P$ auf die Ebene $E$?", ["einen Normalenvektor von $E$", "einen Spannvektor von $E$", "den Ortsvektor von $P$", "den Stützvektor von $E$"], "Das Lot steht senkrecht auf $E$, genau wie der Normalenvektor. Spannvektoren verlaufen in $E$."],
+    [3, "Es ist $E: >{n}·>{x} = d$ mit $|>{n}| = 4$. Für $P$ gilt $>{n}·>{p} - d = -12$. Welchen Abstand hat $P$ von $E$?", ["$3$", "$-3$", "$12$", "$8$"], "$|-12| : 4 = 3$. Ein Abstand ist nie negativ."],
+    [3, "$P(1|4|2)$ hat auf $E$ den Lotfußpunkt $F(2|2|0)$. Welcher Punkt entsteht, wenn man $P$ an $E$ spiegelt?", ["$(3|0|-2)$", "$(0|6|4)$", "$(1|-2|-2)$", "$(1,5|3|1)$"], "$>{PF} = #{1|-2|-2}$ von $F$ aus noch einmal gehen"],
+    [4, "$F$ ist der Lotfußpunkt von $P$ auf $g$ mit dem Richtungsvektor $>{r}$, $P$ liegt nicht auf $g$. Was gilt?", ["$>{PF}·>{r} = 0$", "$>{PF} × >{r} = >{0}$", "$>{PF} = >{r}$", "$|>{PF}| = |>{r}|$"], "Das Lot ist orthogonal zu $g$. Das Vektorprodukt wäre bei parallelen Vektoren null."],
+    [4, "Welchen Abstand hat $P(1|-4|3)$ von der $x_{1}$-Achse?", ["$5$", "$1$", "$7$", "$√{26}$"], "Lotfußpunkt $(1|0|0)$, Abstand $√{16 + 9} = 5$. $√{26}$ ist der Abstand vom Ursprung."],
+    [4, "Welchen Abstand hat $P$ von der Geraden $g$?", ["$6$", "$10$", "$8$", "$2$"], "Satz des Pythagoras: $√{10^{2} - 8^{2}} = √{36} = 6$",
+      aeDia({b:7, h:3.7, s:42, li:[[0.2, 0.6, 6.8, 0.6]], ak:[[1, 0.6, 4.6, 3.3]], st:[[4.6, 0.6, 4.6, 3.3]], rw:[[4.6, 0.6, 1, 0, 0, 1]], pk:[[1, 0.6], [4.6, 0.6], [4.6, 3.3]], t:[[1, 0.15, "A"], [4.6, 0.15, "F"], [4.95, 3.4, "P"], [6.6, 0.95, "g"], [2.5, 2.25, "10"], [2.8, 0.2, "8"]]})],
+    [4, "Die Punkte $Q_{t}$ liegen auf $g$, und es gilt $|>{PQ_{t}}|^{2} = 2(t - 1)^{2} + 9$. Welchen Abstand hat $P$ von $g$?", ["$3$", "$9$", "$1$", "$√{11}$"], "Am kleinsten für $t = 1$: $√{9} = 3$. $√{11}$ gehört zu $t = 0$, also zum Stützpunkt."],
+    [4, "$g$ verläuft durch $A$ mit dem Richtungsvektor $>{r}$. $|>{AP} × >{r}| = 20$ und $|>{r}| = 4$. Welchen Abstand hat $P$ von $g$?", ["$5$", "$2,5$", "$16$", "$80$"], "Parallelogramm durch Grundseite gleich Höhe: $20 : 4 = 5$"],
+    [5, "Welchen Abstand haben $E: x_{1} - 2x_{2} + 2x_{3} = 4$ und $F: x_{1} - 2x_{2} + 2x_{3} = -5$?", ["$3$", "$9$", "$1$", "$~{1|3}$"], "$|4 - (-5)| : 3 = 3$. Es ist $|>{n}| = 3$."],
+    [5, "Zwei Ebenen haben einen Abstand größer als 0. Wie liegen sie zueinander?", ["echt parallel", "identisch", "schneidend", "orthogonal"], "Bei allen anderen Lagen gibt es gemeinsame Punkte, dann ist der Abstand 0."],
+    [5, "$g$ ist parallel zur Ebene $E$. Wie erhält man den Abstand von $g$ zu $E$?", ["Abstand eines Punktes von $g$ zu $E$", "Abstand des Ursprungs zur Ebene $E$", "Länge des Stützvektors von $g$", "Betrag von $>{r}·>{n}$"], "Alle Punkte von $g$ sind gleich weit von $E$ entfernt. $>{r}·>{n}$ ist hier immer 0."],
+    [5, "Welche Ebene ist parallel zu $E: 3x_{1} + 4x_{3} = 5$ und hat von $E$ den Abstand 2?", ["$3x_{1} + 4x_{3} = 15$", "$3x_{1} + 4x_{3} = 7$", "$3x_{1} + 4x_{3} = 10$", "$3x_{1} + 4x_{3} = 3$"], "$|>{n}| = 5$, die rechte Seite ändert sich also um $2·5 = 10$."],
+    [5, "$g$ und $h$ sind parallel. $A$ liegt auf $g$, $B$ auf $h$, $>{AB} = #{0|3|4}$ ist orthogonal zu $g$. Welchen Abstand haben $g$ und $h$?", ["$5$", "$7$", "$25$", "$0$"], "$>{AB}$ ist schon das gemeinsame Lot: $√{9 + 16} = 5$"],
+    [6, "Es ist $>{a} × >{b} = #{1|4|-2}$ und $>{c} = #{2|0|3}$. Welches Volumen hat der Spat aus $>{a}$, $>{b}$ und $>{c}$?", ["4 VE", "8 VE", "2 VE", "16 VE"], "$|2 + 0 - 6| = |-4| = 4$. 8 entsteht, wenn man die Beträge addiert."],
+    [6, "Ein Spat hat das Volumen 42 VE. Welches Volumen hat die dreiseitige Pyramide mit denselben drei Kantenvektoren?", ["7 VE", "14 VE", "21 VE", "6 VE"], "$42 : 6 = 7$: halbe Grundfläche und ein Drittel für die Pyramide"],
+    [6, "Es ist $|>{a} × >{b}| = 6$, der Spat aus $>{a}$, $>{b}$, $>{c}$ hat das Volumen 18 VE. Wie hoch ist er über der Fläche aus $>{a}$ und $>{b}$?", ["3 LE", "9 LE", "12 LE", "1 LE"], "Volumen gleich Grundfläche mal Höhe: $18 : 6 = 3$. 9 entsteht mit der Pyramidenformel."],
+    [6, "Der Spat aus $>{a}$, $>{b}$, $>{c}$ hat das Volumen 5 VE. Welches Volumen hat der Spat aus $>{a}$, $>{b}$ und $2>{c} + >{a}$?", ["10 VE", "15 VE", "5 VE", "20 VE"], "$2>{c}$ verdoppelt die Höhe. Der Anteil $>{a}$ verschiebt nur parallel zur Grundfläche."]
+  ])
+});
+/* ENDE PAKET maq2_geometrie */
 
 /* == ENDE QUIZ-PAKETE == */
 
