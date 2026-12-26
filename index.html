@@ -8927,6 +8927,121 @@ KATALOGE.push({ id:"ph10_induktion",
 ]});
 /* ENDE PAKET ph10_induktion */
 
+/* PAKET JEOPARDY phq1_magnetfeld */
+/* Rahmen, Pfeil, Text, Teilchen, Feldsymbole fuer eigene Zeichnungen */
+function phq1MgSvg(w, h, inhalt){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h +
+    '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' + inhalt + '</svg></div>';
+}
+function phq1MgPf(x1, y1, x2, y2, farbe){
+  var w = Math.atan2(y2 - y1, x2 - x1), d = "M" + x1 + " " + y1 + "L" + x2 + " " + y2;
+  [2.6, -2.6].forEach(function(a){ d += "M" + x2 + " " + y2 + "l" + (12*Math.cos(w + a)).toFixed(1) + " " + (12*Math.sin(w + a)).toFixed(1); });
+  return '<path d="' + d + '" style="stroke:var(' + (farbe || "--mathe") + '); stroke-width:3; fill:none; stroke-linecap:round"/>';
+}
+function phq1MgTxt(x, y, t, kursiv){
+  return '<text x="' + x + '" y="' + y + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:600; paint-order:stroke; stroke:var(--surface-page); stroke-width:4px' + (kursiv ? "; font-style:italic" : "") + '">' + t + '</text>';
+}
+function phq1MgLin(d, farbe, b){ return '<path d="' + d + '" style="stroke:var(' + (farbe || "--fg-1") + '); stroke-width:' + (b || 3) + '; fill:none; stroke-linejoin:round"/>'; }
+function phq1MgTeil(x, y, r, t){
+  return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/>' +
+    (t ? '<text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:700">' + t + '</text>' : "");
+}
+function phq1MgPkt(x, y){ return '<circle cx="' + x + '" cy="' + y + '" r="6" style="fill:var(--fg-1)"/>'; }
+/* Magnetfeld senkrecht zur Zeichenebene: Kreuze (hinein) oder Punkte (heraus) */
+function phq1MgFeld(x1, y1, x2, y2, s, hinein){
+  var d = "", p = "", x, y;
+  for(y = y1; y <= y2; y += s) for(x = x1; x <= x2; x += s){
+    d += "M" + (x - 5) + " " + (y - 5) + "l10 10M" + (x + 5) + " " + (y - 5) + "l-10 10";
+    p += '<circle cx="' + x + '" cy="' + y + '" r="3.5" style="fill:var(--fg-3)"/>';
+  }
+  return hinein ? phq1MgLin(d, "--fg-3", 2) : p;
+}
+/* Spur eines Teilchens, das Energie verliert: gerade bis zum Feldrand (y = 215), dann Spirale nach innen */
+function phq1MgSpirale(){
+  var d = "", i, p = [];
+  function P(i){ var w = Math.PI + i*Math.PI/40, r = 105*Math.exp(-i/110); return [225 + r*Math.cos(w), 120 + r*Math.sin(w)]; }
+  for(i = -12; i <= 240; i++){ p = P(i); d += (d ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }
+  var u = P(-12), v = P(-11.9), k = 48/(u[1] - v[1]);
+  return phq1MgLin("M" + (u[0] - k*(v[0] - u[0])).toFixed(1) + " " + (u[1] + 48).toFixed(1) + "L" + u[0].toFixed(1) + " " + u[1].toFixed(1), "--mathe", 3.5) + phq1MgLin(d, "--mathe", 3.5);
+}
+KATALOGE.push({ id:"phq1_magnetfeld",
+  titel:"Physik — Magnetfeld und Induktion", fach:"Physik", stufe:"Q1", inhalt:"Magnetfeld und Induktion",
+  unter:"Q1, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner nötig", bezug:"Checkliste Q1",
+  kategorien:[
+  jK("Magnetfeld und Flussdichte", [
+    ["I", "Gib an", "Fachwissen", 1, "Flussdichte", "**Geben** Sie **an**, wie die magnetische Flussdichte $B$ über die Kraft auf einen Leiter definiert ist, wie der Leiter dabei liegen muss und welche Einheit $B$ hat.",
+      ["$B = ~{F|I·l}$", "Der Leiter der Länge $l$ liegt **senkrecht** zu den Feldlinien.", "Einheit Tesla: $1 [T] = 1 [N/(A·m)]$"]],
+    ["I–II", "Bestimme", "Fachwissen", 2, "Feld eines Leiters", "Ein gerader Leiter steht senkrecht zur Zeichenebene. Die technische Stromrichtung zeigt aus der Ebene heraus (Punkt).<br><br>**Bestimmen** Sie die Richtung des Magnetfelds in P und in Q und **geben** Sie **an**, wo es stärker ist.",
+      ["Rechte Faust, Daumen in technischer Stromrichtung (zu Ihnen): Die Feldlinien sind Kreise **gegen den Uhrzeigersinn**.", "In P zeigt das Feld nach **oben**, in Q nach **links**.", "Q liegt näher am Leiter, dort ist das Feld **stärker**."],
+      phq1MgSvg(480, 260, phq1MgTeil(200, 170, 18) + phq1MgPkt(200, 170) + phq1MgPkt(360, 170) + phq1MgPkt(200, 60) + phq1MgTxt(382, 177, "P") + phq1MgTxt(222, 58, "Q") + phq1MgTxt(165, 177, "I", 1))],
+    ["II", "Bestimme", "Erkenntnisgewinnung", 3, "Stromwaage", "Ein 5,0 cm langes Leiterstück liegt senkrecht im Feld eines Hufeisenmagneten. Gemessen wird die Kraft $F$ bei verschiedenen Stromstärken $I$.<br><br>**Bestimmen** Sie die Flussdichte und **begründen** Sie, dass sie nicht von $I$ abhängt.",
+      ["Steigung: $~{F|I} = ~{20 [mN]|5,0 [A]} = 4,0 [mN/A]$", "$B = ~{F|I·l} = ~{4,0·10^{-3} [N/A]|0,050 [m]} = 0,080 [T]$", "Ursprungsgerade: $F$ ist proportional zu $I$, der Quotient bleibt gleich. $B$ beschreibt das Feld des **Magneten**, der Leiter dient nur zum Messen."],
+      kDia({xmax:5, ymax:24, gx:1, gy:4, xname:"I in A", yname:"F in mN", linien:[{p:[[0, 0], [5, 20]]}]})],
+    ["II–III", "Untersuche", "Fachwissen", 4, "Lange Spule", "Eine lange, luftgefüllte Spule (800 Windungen, 40 cm) soll innen 10 mT erzeugen.<br>$μ_{0} = 1,26·10^{-6} [Vs/(Am)]$<br><br>**Berechnen** Sie die Stromstärke. **Untersuchen** Sie, wie sich $B$ ändert, wenn man nur die halbe Spule (400 Windungen, 20 cm) mit gleicher Stromstärke betreibt.",
+      ["$B = μ_{0}·~{N·I|l}$, also $I = ~{B·l|μ_{0}·N}$", "$I = ~{0,010·0,40|1,26·10^{-6}·800} [A] ≈ 4,0 [A]$", "Halbe Spule: $N$ und $l$ halbieren sich, $~{N|l}$ bleibt gleich. Also bleibt auch **$B$ gleich**, solange die Spule noch lang gegenüber ihrem Durchmesser ist."]],
+    ["III", "Begründe", "Fachwissen", 5, "Zwei parallele Leiter", "Zwei parallele Leiter werden in gleicher Richtung vom Strom durchflossen ($I$: technische Stromrichtung).<br><br>**Begründen** Sie mithilfe von Feld- und Kraftrichtung, dass sie sich anziehen, und **beurteilen** Sie, ob das auch bei gleichphasigem Wechselstrom gilt.",
+      ["Rechte Faust: Das Feld von Leiter 1 zeigt am Ort von Leiter 2 **in die Zeichenebene hinein**.", "Rechte Hand (technische Stromrichtung): Daumen nach oben, Zeigefinger ins Blatt, Mittelfinger nach links. Leiter 2 wird **zu Leiter 1 gezogen**.", "Leiter 1 wird nach dem Wechselwirkungsprinzip gleich stark nach rechts gezogen.", "**Wechselstrom:** Strom und Feld kehren sich gleichzeitig um. Die Kraftrichtung bleibt, die Leiter ziehen sich weiter an."],
+      phq1MgSvg(480, 240, phq1MgLin("M170 20V225M310 20V225", "--fg-1", 7) + phq1MgPf(148, 160, 148, 80) + phq1MgPf(332, 160, 332, 80) + phq1MgTxt(126, 126, "I", 1) + phq1MgTxt(354, 126, "I", 1) + phq1MgTxt(195, 222, "1") + phq1MgTxt(285, 222, "2"))]
+  ]),
+  jK("Lorentzkraft und Kreisbahn", [
+    ["I", "Gib an", "Fachwissen", 1, "Lorentzkraft", "Für die Lorentzkraft gilt der Betrag $F_{L} = q·v·B$.<br><br>**Geben** Sie die Voraussetzung **an** und **nennen** Sie zwei Fälle, in denen auf ein geladenes Teilchen im Magnetfeld keine Lorentzkraft wirkt.",
+      ["Voraussetzung: Geschwindigkeit **senkrecht** zum Magnetfeld", "Keine Lorentzkraft: Das Teilchen **ruht** oder bewegt sich **parallel** zu den Feldlinien."]],
+    ["I–II", "Bestimme", "Fachwissen", 2, "Kraftrichtungen", "**Bestimmen** Sie jeweils die Richtung der Lorentzkraft.<br>a) Elektron fliegt nach oben, das Feld zeigt aus der Zeichenebene heraus.<br>b) Proton fliegt nach oben, das Feld zeigt in der Zeichenebene nach rechts.",
+      ["a) Linke Hand (Elektron): Daumen nach oben, Zeigefinger zu Ihnen, Mittelfinger **nach links**", "b) Rechte Hand (Proton): Daumen nach oben, Zeigefinger nach rechts, Mittelfinger **in die Zeichenebene hinein**"]],
+    ["II", "Bestimme", "Erkenntnisgewinnung", 4, "Fadenstrahlrohr", "Im Fadenstrahlrohr werden Elektronen aus der Ruhe mit 250 V beschleunigt. Bei $B = 1,1 [mT]$ hat ihre Kreisbahn den Radius 4,8 cm.<br><br>**Bestimmen** Sie die spezifische Ladung $~{e|m}$. Nutzen Sie den Energieansatz und $e·v·B = ~{m·v^{2}|r}$.",
+      ["Energie: $e·U = ~{1|2}·m·v^{2}$", "Kraft: $e·v·B = ~{m·v^{2}|r}$, also $v = ~{e|m}·B·r$", "Einsetzen: $~{e|m} = ~{2·U|B^{2}·r^{2}}$", "$~{e|m} = ~{2·250|(1,1·10^{-3})^{2}·0,048^{2}} [C/kg] ≈ 1,8·10^{11} [C/kg]$"]],
+    ["II–III", "Untersuche", "Fachwissen", 5, "Schräger Eintritt", "Elektronen fliegen mit $4,0·10^{6} [m/s]$ unter 30° zu den Feldlinien in ein homogenes Feld mit 2,0 mT.<br>$e = 1,60·10^{-19} [C]$, $m = 9,11·10^{-31} [kg]$<br><br>**Untersuchen** Sie die Form der Bahn und **berechnen** Sie ihren Radius.",
+      ["Zerlegen: Parallel zum Feld wirkt keine Kraft, $v_{p}$ bleibt konstant.", "Senkrecht dazu: $v_{s} = v·sin(30°) = 2,0·10^{6} [m/s]$. Dieser Anteil ergibt eine Kreisbewegung.", "Zusammen entsteht eine **Schraubenbahn** um die Feldlinien.", "$r = ~{m·v_{s}|e·B} = ~{9,11·10^{-31}·2,0·10^{6}|1,60·10^{-19}·2,0·10^{-3}} [m] ≈ 5,7 [mm]$"]],
+    ["III", "Deute", "Erkenntnisgewinnung", 5, "Spur in der Blasenkammer", "Ein Teilchen dringt von unten in eine Blasenkammer ein und verliert dort ständig Energie. Kreuze: Das Feld zeigt in die Zeichenebene hinein.<br><br>**Deuten** Sie die Spur: **Bestimmen** Sie das Vorzeichen der Ladung und **erklären** Sie, warum die Bahn enger wird.",
+      ["Ganz links in der Bahn fliegt es nach oben und wird nach rechts abgelenkt, es läuft im Uhrzeigersinn.", "Rechte Hand (positive Ladung): Daumen nach oben, Zeigefinger ins Blatt, Mittelfinger nach links. Das passt nicht, die Ladung ist **negativ**.", "$q·v·B = ~{m·v^{2}|r}$ ergibt $r = ~{m·v|q·B}$. Das Teilchen wird **langsamer**, also sinkt $r$.", "Die Lorentzkraft bremst es nicht, sie wirkt senkrecht zu $v$. Energie verliert es durch **Stöße** in der Flüssigkeit."],
+      phq1MgSvg(480, 280, '<g transform="translate(15 0)">' + '<rect x="65" y="8" width="330" height="207" style="fill:var(--mathe-soft); stroke:var(--fg-3); stroke-width:2; stroke-dasharray:7 5"/>' + phq1MgFeld(90, 28, 370, 200, 56, true) + phq1MgSpirale() + '</g>')]
+  ]),
+  jK("Teilchen in der Technik", [
+    ["I", "Nenne", "Fachwissen", 1, "Hall-Effekt", "Am Metallstreifen einer Hallsonde hat sich eine konstante Hallspannung eingestellt.<br><br>**Nennen** Sie die beiden Kräfte, die quer zum Streifen auf ein Elektron wirken, und **vergleichen** Sie Betrag und Richtung.",
+      ["**Lorentzkraft** und **elektrische Kraft** (Feld der verschobenen Ladungen)", "Sie sind gleich groß und entgegengesetzt gerichtet."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Geschwindigkeitsfilter", "In einem Wienfilter stehen ein elektrisches Feld ($3,0·10^{4} [V/m]$) und ein Magnetfeld (0,15 T) senkrecht zueinander und zum Ionenstrahl.<br><br>**Berechnen** Sie die Geschwindigkeit der Ionen, die geradeaus fliegen, und **geben** Sie **an**, ob sie von der Ladung abhängt.",
+      ["Kräftegleichgewicht: $q·E = q·v·B$", "$v = ~{E|B} = ~{3,0·10^{4}|0,15} [m/s] = 2,0·10^{5} [m/s]$", "$q$ kürzt sich, auch $m$ kommt nicht vor: **unabhängig** von der Ladung."]],
+    ["II", "Bestimme", "Fachwissen", 3, "Hallspannung", "Elektronen driften mit 0,25 mm/s nach links durch einen 1,5 cm breiten Leiterstreifen. Das Feld (0,80 T) zeigt in die Zeichenebene hinein.<br><br>**Bestimmen** Sie, welcher Rand negativ wird, und **berechnen** Sie die Hallspannung.",
+      ["Linke Hand (Elektronen): Daumen nach links, Zeigefinger ins Blatt, Mittelfinger nach oben. Der **obere Rand** wird negativ.", "Gleichgewicht: $e·~{U_{H}|b} = e·v·B$, also $U_{H} = B·v·b$", "$U_{H} = 0,80·2,5·10^{-4}·0,015 [V] = 3,0 [µV]$"],
+      phq1MgSvg(480, 220, '<rect x="40" y="50" width="400" height="120" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/>' + phq1MgFeld(65, 25, 415, 195, 56.6, true) + phq1MgPf(270, 110, 170, 110) + phq1MgTeil(287, 110, 17, "e⁻") + phq1MgTxt(214, 99, "v", 1))],
+    ["II–III", "Bestimme", "Erkenntnisgewinnung", 5, "Neon-Isotope trennen", "Einfach positiv geladene Ionen der Isotope Ne-20 und Ne-22 treten mit $1,0·10^{5} [m/s]$ in ein Feld von 0,20 T ein und treffen nach einem Halbkreis auf den Schirm.<br>$1 [u] = 1,66·10^{-27} [kg]$, $e = 1,60·10^{-19} [C]$<br><br>**Ordnen** Sie die Bahnen **zu** und **berechnen** Sie den Abstand der Auftreffpunkte.",
+      ["$r = ~{m·v|e·B}$: Größere Masse, größerer Radius. Bahn 1 gehört zu **Ne-20**, Bahn 2 zu **Ne-22**.", "$r_{20} = ~{20·1,66·10^{-27}·1,0·10^{5}|1,60·10^{-19}·0,20} [m] ≈ 0,104 [m]$", "$r_{22} = 1,1·r_{20} ≈ 0,114 [m]$", "Abstand: $2·(r_{22} - r_{20}) ≈ 2,1 [cm]$"],
+      phq1MgSvg(480, 230, phq1MgFeld(60, 25, 420, 175, 50, false) + phq1MgLin("M30 195H450", "--fg-1", 4) + phq1MgLin("M80 195A130 130 0 0 1 340 195M80 195A143 143 0 0 1 366 195", "--mathe", 3) + phq1MgPf(80, 226, 80, 203) + phq1MgTxt(334, 219, "1") + phq1MgTxt(372, 219, "2"))],
+    ["III", "Erläutere", "Fachwissen", 5, "Zyklotron", "Im Zyklotron werden Protonen im Spalt zwischen zwei Metallkammern beschleunigt. Die Wechselspannung am Spalt hat eine **feste** Frequenz, obwohl die Protonen immer schneller werden.<br><br>**Erläutern** Sie, warum das passt und welche Aufgabe das Magnetfeld hat. **Nennen** Sie eine Grenze des Verfahrens.",
+      ["Das **elektrische Feld** im Spalt beschleunigt. Das **Magnetfeld** ändert nur die Richtung und führt die Protonen immer wieder zum Spalt.", "$r = ~{m·v|q·B}$ und $T = ~{2π·r|v}$ ergeben $T = ~{2π·m|q·B}$.", "Schnellere Protonen laufen auf größeren Kreisen, brauchen aber **gleich lange**. Die Frequenz bleibt passend.", "**Grenze:** Nahe der Lichtgeschwindigkeit steigt $T$ (relativistisch), der Takt passt nicht mehr. Auch die Größe des Magneten begrenzt die Energie."]]
+  ]),
+  jK("Fluss und Induktion", [
+    ["I", "Berechne", "Fachwissen", 1, "Magnetischer Fluss", "Eine Leiterschleife mit 50 cm² Fläche ist in einem homogenen Feld mit 0,20 T.<br><br>**Berechnen** Sie den magnetischen Fluss, wenn die Feldlinien<br>a) senkrecht zur Schleifenfläche,<br>b) parallel zur Schleifenfläche verlaufen.",
+      ["a) $Φ = B·A = 0,20·50·10^{-4} [Vs] = 1,0 [mVs]$", "b) $Φ = 0$, keine Feldlinie geht durch die Fläche."]],
+    ["I–II", "Berechne", "Fachwissen", 2, "Feld abschalten", "Eine Spule (500 Windungen, 12 cm²) wird senkrecht von einem homogenen Feld durchsetzt. Es sinkt in 0,15 s gleichmäßig von 80 mT auf null.<br><br>**Berechnen** Sie den Betrag der Induktionsspannung.",
+      ["$|U_{ind}| = N·A·~{ΔB|Δt}$ (Beträge)", "$|U_{ind}| = 500·12·10^{-4}·~{0,080|0,15} [V] = 0,32 [V]$"]],
+    ["II", "Bestimme", "Kommunikation", 3, "Vom Fluss zur Spannung", "Das Diagramm zeigt den Fluss durch jede Windung einer Spule mit 100 Windungen.<br><br>**Bestimmen** Sie die Induktionsspannung in den drei Abschnitten von 0 bis 6 s. Beachten Sie das Vorzeichen in $U_{ind} = -N·~{ΔΦ|Δt}$.",
+      ["0 bis 2 s: $U_{ind} = -100·~{6 [mVs]|2 [s]} = -0,30 [V]$", "2 bis 5 s: Der Fluss ist konstant, $U_{ind} = 0$.", "5 bis 6 s: $U_{ind} = -100·~{-6 [mVs]|1 [s]} = +0,60 [V]$"],
+      kDia({xmax:7, ymax:8, gx:1, gy:2, xname:"t in s", yname:"Φ in mVs", linien:[{p:[[0, 0], [2, 6], [5, 6], [6, 0]]}]})],
+    ["II–III", "Skizziere", "Kommunikation", 5, "Schleife quert Feld", "Eine quadratische Schleife ($N = 1$) fährt mit konstant 2,0 cm/s durch ein begrenztes Feld mit 0,50 T. Bei $t = 0$ erreicht ihre rechte Seite den Feldrand.<br><br>**Skizzieren** Sie $U_{ind}(t)$ für 0 bis 8 s mit Werten an den Achsen und **begründen** Sie den Verlauf. Welches Vorzeichen Sie zuerst wählen, ist frei.",
+      ["**0 bis 2,5 s:** Die Fläche im Feld wächst gleichmäßig. $|U| = B·l·v = 0,50·0,050·0,020 [V] = 0,50 [mV]$", "**2,5 bis 5,0 s:** Die Schleife ist ganz im Feld, der Fluss bleibt gleich: $U = 0$", "**5,0 bis 7,5 s:** Die Fläche im Feld nimmt ab: wieder 0,50 mV, aber mit **entgegengesetztem Vorzeichen**", "Danach null. Skizze: zwei Rechtecke, eines über und eines unter der Zeitachse"],
+      phq1MgSvg(480, 230, '<rect x="190" y="35" width="170" height="160" style="fill:var(--mathe-soft); stroke:var(--fg-3); stroke-width:2; stroke-dasharray:7 5"/>' + phq1MgFeld(211, 55, 340, 180, 42.6, true) + '<rect x="105" y="75" width="85" height="85" style="fill:none; stroke:var(--fg-1); stroke-width:4"/>' +
+        phq1MgPf(115, 118, 175, 118) + phq1MgTxt(145, 107, "v", 1) + phq1MgTxt(147, 66, "5,0 cm") + phq1MgTxt(66, 124, "5,0 cm") + phq1MgTxt(275, 25, "10 cm"))],
+    ["III", "Begründe", "Fachwissen", 5, "Stab auf Schienen", "Ein Stab wird mit konstant 0,10 N reibungsfrei über zwei Schienen gezogen (Abstand 0,40 m), die ein Widerstand von 0,20 Ω verbindet. Senkrecht zur Schienenebene ist $B = 0,50 [T]$.<br><br>**Begründen** Sie, dass eine Endgeschwindigkeit entsteht, und **berechnen** Sie sie (übrige Widerstände null).",
+      ["Bewegung induziert $U = B·l·v$, es fließt $I = ~{B·l·v|R}$.", "Auf den stromdurchflossenen Stab wirkt $F_{m} = B·I·l$ gegen die Bewegung (Lenz). Sie **wächst mit $v$**.", "Bei $F_{m} = F$ ist die Gesamtkraft null, $v$ bleibt konstant.", "$v = ~{F·R|B^{2}·l^{2}} = ~{0,10·0,20|0,50^{2}·0,40^{2}} [m/s] = 0,50 [m/s]$"]]
+  ]),
+  jK("Lenz’sche Regel und Technik", [
+    ["I", "Deute", "Fachwissen", 1, "Minuszeichen", "**Deuten** Sie das Minuszeichen im Induktionsgesetz $U_{ind} = -N·~{ΔΦ|Δt}$.",
+      ["Es drückt die **Lenz’sche Regel** aus: Spannung und Strom sind so gerichtet, dass ihr Magnetfeld der **Flussänderung entgegenwirkt**.", "Nicht dem Fluss selbst: Sinkt der Fluss, wird er vom Induktionsstrom gestützt."]],
+    ["I–II", "Bestimme", "Fachwissen", 3, "Stromrichtung", "Eine geschlossene Leiterschleife wird nach rechts aus einem Magnetfeld gezogen. Kreuze: Das Feld zeigt in die Zeichenebene hinein.<br><br>**Bestimmen** Sie den Umlaufsinn des Induktionsstroms (technische Stromrichtung) und die Richtung der magnetischen Kraft auf die Schleife.",
+      ["Der Fluss ins Blatt hinein nimmt ab. Der Induktionsstrom stützt ihn, sein Feld zeigt innen ebenfalls **hinein**.", "Rechte Faust (technische Stromrichtung): **im Uhrzeigersinn**", "Kraft nach **links**, sie hemmt das Herausziehen. Probe an der linken Seite: Strom nach oben, Feld hinein, rechte Hand ergibt links."],
+      phq1MgSvg(480, 220, '<rect x="40" y="20" width="220" height="180" style="fill:var(--mathe-soft); stroke:var(--fg-3); stroke-width:2; stroke-dasharray:7 5"/>' + phq1MgFeld(65, 45, 245, 185, 43, true) + '<rect x="172" y="60" width="160" height="100" style="fill:none; stroke:var(--fg-1); stroke-width:4"/>' + phq1MgPf(340, 110, 420, 110) + phq1MgTxt(380, 98, "v", 1))],
+    ["II", "Berechne", "Fachwissen", 3, "Generator", "Eine Spule (200 Windungen, 50 cm²) dreht sich 50-mal pro Sekunde in einem homogenen Feld mit 0,10 T.<br><br>**Berechnen** Sie die Scheitelspannung mit $Û = N·B·A·ω$ und **geben** Sie **an**, bei welcher Stellung der Spule sie auftritt.",
+      ["$ω = 2π·f = 2π·50 [1/s] ≈ 314 [1/s]$", "$Û = 200·0,10·50·10^{-4}·314 [V] ≈ 31 [V]$", "Sie tritt auf, wenn die Feldlinien **parallel zur Spulenfläche** verlaufen. Dort ist der Fluss null, ändert sich aber am schnellsten."]],
+    ["II–III", "Erkläre", "Erkenntnisgewinnung", 4, "Pendel im Magnetfeld", "Gleich große Platten pendeln durch das Feld eines starken Magneten. Schwingungen bis zum Stillstand:<br>Alu, ganz: 1<br>Alu, mit Schlitzen wie ein Kamm: 14<br>Kunststoff: 40<br><br>**Erklären** Sie die Unterschiede und **geben** Sie **an**, wohin die Energie übertragen wird.",
+      ["**Alu, ganz:** Beim Ein- und Austritt ändert sich der Fluss. Es entstehen große **Wirbelströme**, die Kraft auf sie hemmt die Bewegung.", "**Kamm:** Die Schlitze unterbrechen große Stromkreise. Nur kleine Wirbelströme in den Zinken bleiben, die Bremsung ist schwächer.", "**Kunststoff:** kein Leiter, keine Wirbelströme. Es bremsen nur Luft und Lager.", "Alu: Die Bewegungsenergie wird in **innere Energie** der Platte umgewandelt."]],
+    ["III", "Beurteile", "Bewertung", 5, "Metalldetektor", "Ein Metalldetektor hat eine Sendespule mit Wechselstrom und eine Empfangsspule.<br><br>**Erläutern** Sie, wie er einen Goldring im Boden anzeigt, obwohl Gold nicht ferromagnetisch ist. **Beurteilen** Sie, ob er auch Tonscherben findet und ob ruhig gehalten Gleichstrom genügen würde.",
+      ["Das **wechselnde Feld** der Sendespule induziert im Ring einen Strom.", "Dieser Strom erzeugt ein eigenes wechselndes Magnetfeld. Es ändert die Spannung in der **Empfangsspule**, das wird angezeigt.", "**Tonscherben:** nein, Ton leitet praktisch nicht. Es kommt auf die Leitfähigkeit an, nicht auf Ferromagnetismus.", "**Gleichstrom:** nein. Das Feld ist konstant, in Ring und Empfangsspule wird nichts induziert."]]
+  ])
+]});
+/* ENDE PAKET phq1_magnetfeld */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -20906,6 +21021,53 @@ Q_SAETZE.push({ fach:"Physik", stufe:"10", titel:"Induktion und Transformator",
   ])
 });
 /* ENDE PAKET ph10_induktion */
+
+/* PAKET QUIZ phq1_magnetfeld */
+Q_SAETZE.push({ fach:"Physik", stufe:"Q1", titel:"Magnetfeld und Induktion",
+  unter:"Q1, Training: Flussdichte, Lorentzkraft, Kreisbahn, Induktionsgesetz, Lenz’sche Regel, Generator. Selbstinduktion nur für eN, sonst abwählen. Ohne Taschenrechner.",
+  sekunden:50, bereiche:["Magnetfeld und Flussdichte", "Lorentzkraft", "Kreisbahn und Anwendungen", "Fluss und Induktionsgesetz", "Lenz’sche Regel, Wirbelströme", "Generator", "Selbstinduktion (nur eN)"],
+  fragen:jQ([
+    [0, "Wodurch unterscheiden sich magnetische Feldlinien von denen ruhender elektrischer Ladungen?", ["Sie sind immer geschlossen.", "Sie können sich schneiden.", "Sie sind überall gleich dicht.", "Sie beginnen am Südpol."], "Es gibt keine einzelnen magnetischen Pole. Die Feldlinien laufen im Magneten vom Süd- zum Nordpol weiter."],
+    [0, "Ein Leiter liegt senkrecht zum Magnetfeld. Die Stromstärke wird verdoppelt, die Leiterlänge im Feld verdreifacht. Die Kraft wird …", ["6-mal so groß.", "5-mal so groß.", "9-mal so groß.", "1,5-mal so groß."], "$F = B·I·l$, also Faktor $2·3 = 6$"],
+    [0, "Eine lange Spule wird auf die halbe Länge zusammengeschoben und ist immer noch lang. Windungszahl und Strom bleiben gleich. Was gilt für $B$ innen?", ["$B$ verdoppelt sich.", "$B$ halbiert sich.", "$B$ bleibt gleich.", "$B$ vervierfacht sich."], "$B = μ_{0}·~{N·I|l}$: halbe Länge, doppelte Windungsdichte"],
+    [0, "Welche Einheit ist gleich 1 T?", ["$1 [N/(A·m)]$", "$1 [N·A/m]$", "$1 [N·m/A]$", "$1 [N/(C·m)]$"], "Aus $B = ~{F|I·l}$. Ebenso gilt $1 [T] = 1 [Vs/m²]$."],
+    [0, "Die technische Stromrichtung zeigt in die Zeichenebene hinein (Kreuz). Wohin zeigt das Magnetfeld des Leiters in P?", ["nach links", "nach rechts", "nach oben", "nach unten"], "Rechte Faust, Daumen ins Blatt: Feldlinien im Uhrzeigersinn. Unter dem Leiter zeigen sie nach links.",
+      phq1MgSvg(480, 210, phq1MgTeil(240, 65, 24) + phq1MgLin("M229 54L251 76M251 54L229 76", "--fg-1", 3) + phq1MgPkt(240, 165) + phq1MgTxt(264, 172, "P"))],
+    [0, "Was geschieht mit Eisen oberhalb der Curie-Temperatur?", ["Es ist nicht mehr ferromagnetisch.", "Es wird zum Dauermagneten.", "Es wird zum Isolator.", "Es verliert alle Elektronen."], "Die Wärmebewegung zerstört die gemeinsame Ausrichtung der Elementarmagnete."],
+    [1, "Ein Elektron fliegt in die Zeichenebene hinein, das Magnetfeld zeigt nach rechts. Wohin wirkt die Lorentzkraft?", ["nach oben", "nach unten", "nach links", "nach rechts"], "Linke Hand (Elektron): Daumen ins Blatt, Zeigefinger nach rechts, Mittelfinger nach oben."],
+    [1, "Ein Proton fliegt senkrecht zu den Feldlinien in ein homogenes Magnetfeld (Vakuum). Was gilt für seine kinetische Energie?", ["Sie bleibt gleich.", "Sie nimmt zu.", "Sie nimmt ab.", "Sie schwankt periodisch."], "Die Lorentzkraft steht senkrecht zur Bewegung und verrichtet keine Arbeit."],
+    [1, "Ein Elektron ($e = 1,6·10^{-19} [C]$) fliegt mit $2·10^{6} [m/s]$ senkrecht zu einem Feld mit 0,5 T. Wie groß ist die Lorentzkraft?", ["$1,6·10^{-13} [N]$", "$6,4·10^{-13} [N]$", "$1,6·10^{-25} [N]$", "$3,2·10^{-13} [N]$"], "$F_{L} = e·v·B$ mit $2·0,5 = 1$, also $1,6·10^{-19+6} [N]$"],
+    [1, "Ein Proton ($+e$) und ein Heliumkern ($+2e$) fliegen gleich schnell senkrecht zum selben Magnetfeld. Die Kraft auf den Heliumkern ist …", ["doppelt so groß.", "viermal so groß.", "gleich groß.", "halb so groß."], "$F_{L} = q·v·B$. Die Masse spielt für die Kraft keine Rolle."],
+    [1, "Der Leiter liegt zwischen den Polen, die technische Stromrichtung zeigt aus der Zeichenebene heraus (Punkt). Wohin wirkt die Kraft?", ["nach oben", "nach unten", "zum Nordpol", "zum Südpol"], "Rechte Hand (technische Stromrichtung): Daumen zu Ihnen, Zeigefinger von N nach S (rechts), Mittelfinger nach oben.",
+      phq1MgSvg(480, 190, '<rect x="50" y="45" width="100" height="100" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/><rect x="330" y="45" width="100" height="100" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2.5"/>' + phq1MgTxt(100, 102, "N") + phq1MgTxt(380, 102, "S") + phq1MgTeil(240, 95, 20) + phq1MgPkt(240, 95))],
+    [2, "Geschwindigkeit und Flussdichte werden beide verdoppelt. Was gilt für den Radius der Kreisbahn?", ["Er bleibt gleich.", "Er verdoppelt sich.", "Er vervierfacht sich.", "Er halbiert sich."], "$r = ~{m·v|q·B}$: Beide Faktoren kürzen sich."],
+    [2, "Vier Teilchen fliegen von links in ein Magnetfeld, das in die Zeichenebene hinein zeigt. Welche Bahn gehört zu einem Elektron?", ["Bahn A", "Bahn B", "Bahn C", "Bahn D"], "Linke Hand (Elektron): Kraft nach unten. A und B gehören zu positiven Teilchen, C zu einem ungeladenen.",
+      phq1MgSvg(480, 270, phq1MgFeld(140, 25, 400, 245, 55, true) + phq1MgLin("M40 135H110A70 70 0 0 0 180 65M110 135A190 190 0 0 0 268 50M110 135H425M110 135A120 120 0 0 1 228 235", "--mathe", 3.5) + phq1MgPf(50, 135, 90, 135) + phq1MgTxt(180, 54, "A") + phq1MgTxt(281, 46, "B") + phq1MgTxt(442, 142, "C") + phq1MgTxt(229, 257, "D")), {fest:1, r:3}],
+    [2, "Elektronen werden aus der Ruhe beschleunigt und laufen im Magnetfeld auf einem Kreis. Die Beschleunigungsspannung wird vervierfacht. Der Radius wird …", ["doppelt so groß.", "viermal so groß.", "halb so groß.", "16-mal so groß."], "$v$ ist proportional zu $√{U}$ und $r$ proportional zu $v$: Faktor $√{4} = 2$"],
+    [2, "Ein Heliumkern (4-fache Masse, 2-fache Ladung eines Protons) fliegt so schnell wie ein Proton in dasselbe Magnetfeld. Sein Bahnradius ist …", ["doppelt so groß.", "viermal so groß.", "halb so groß.", "achtmal so groß."], "$r = ~{m·v|q·B}$: Faktor $4 : 2 = 2$"],
+    [2, "Bei einer Hallsonde werden Stromrichtung und Magnetfeld beide umgekehrt. Was gilt für die Hallspannung?", ["Sie bleibt gleich.", "Sie wechselt das Vorzeichen.", "Sie verdoppelt sich.", "Sie wird null."], "Jede einzelne Umkehrung wechselt das Vorzeichen, beide zusammen heben sich auf."],
+    [2, "Warum ist der Elektronenstrahl im Fadenstrahlrohr sichtbar?", ["Elektronen regen Gasatome an.", "Elektronen leuchten bei hohem Tempo.", "Das Magnetfeld bringt sie zum Leuchten.", "Der Glaskolben reflektiert sie."], "Im Rohr ist Gas mit geringem Druck. Angestoßene Atome geben Licht ab."],
+    [3, "Durch eine Schleife senkrecht zum Feld geht der Fluss 2 mVs. Sie wird um 180° gedreht. Wie groß ist die Flussänderung (Betrag)?", ["4 mVs", "2 mVs", "0 mVs", "1 mVs"], "Von $+2 [mVs]$ auf $-2 [mVs]$: Das Feld geht nun von der anderen Seite durch die Schleife."],
+    [3, "Der Fluss durch eine Spule mit 50 Windungen ändert sich in 0,5 s gleichmäßig um 0,02 Vs. Wie groß ist die Induktionsspannung (Betrag)?", ["2 V", "0,5 V", "0,04 V", "4 V"], "$|U_{ind}| = 50·~{0,02 [Vs]|0,5 [s]} = 50·0,04 [V] = 2 [V]$"],
+    [3, "Das Diagramm zeigt den Fluss durch eine Schleife. Bei welchem Zeitpunkt ist der Betrag der Induktionsspannung am größten?", ["bei A", "bei B", "bei C", "bei D"], "Entscheidend ist die Steigung. In A und D ist sie null, in C am steilsten.",
+      eDia({xmin:0, xmax:4.4, ymin:-5, ymax:5, gx:1, gy:2, vorn:1, xname:"t in s", yname:"Φ in mVs", fn:[function(x){ return 4*Math.sin(Math.PI*x/2); }], pkt:[[1, 4], [1.5, 4*Math.SQRT1_2], [2, 0], [3, -4]]}).replace("</svg>", phq1MgTxt(127, 34, "A") + phq1MgTxt(188, 72, "B") + phq1MgTxt(242, 135, "C") + phq1MgTxt(320, 266, "D") + "</svg>"), {fest:1, r:2}],
+    [3, "Ein Flugzeug mit 60 m Spannweite fliegt mit 250 m/s. Der senkrechte Anteil des Erdmagnetfelds ist $4·10^{-5} [T]$. Welche Spannung entsteht zwischen den Flügelspitzen?", ["0,6 V", "6 V", "60 V", "0,01 V"], "$U = B·l·v = 4·10^{-5}·60·250 [V] = 4·10^{-5}·15 000 [V]$"],
+    [3, "Die Flussdichte in einer ruhenden Spule steigt gleichmäßig mit der Zeit an. Die Induktionsspannung …", ["ist konstant, aber nicht null.", "steigt ebenfalls gleichmäßig an.", "ist durchgehend null.", "sinkt gleichmäßig bis auf null."], "Gleichmäßiger Anstieg bedeutet konstante Änderungsrate."],
+    [4, "Ein Nordpol nähert sich einem Metallring. Sie blicken vom Magneten aus auf den Ring. Wie fließt der Induktionsstrom (technische Stromrichtung)?", ["gegen den Uhrzeigersinn", "im Uhrzeigersinn", "gar nicht", "ständig wechselnd"], "Der Ring stößt ab, sein Nordpol zeigt zu Ihnen. Rechte Faust, Daumen zu Ihnen: gegen den Uhrzeigersinn."],
+    [4, "Ein Aluring liegt auf einer stehenden Spule mit Eisenkern. Was macht der Ring, wenn ein starker Gleichstrom eingeschaltet wird?", ["Er springt nach oben weg.", "Er wird dauerhaft festgehalten.", "Er bleibt unbeeinflusst liegen.", "Er schwebt dauerhaft über der Spule."], "Beim Einschalten steigt der Fluss. Der Induktionsstrom im Ring stößt ihn ab. Danach ändert sich nichts mehr, er fällt zurück."],
+    [4, "Gleich große Scheiben drehen sich gleich langsam zwischen Magnetpolen. Welche wird am stärksten gebremst?", ["Kupfer", "Edelstahl", "Glas", "Plexiglas"], "Kupfer leitet viel besser als Edelstahl, die Wirbelströme sind am größten. Glas und Plexiglas leiten nicht."],
+    [4, "Eine geschlossene Leiterschleife fällt unten aus einem Magnetfeld heraus, die Feldlinien sind senkrecht zu ihr. Wohin wirkt die magnetische Kraft?", ["nach oben", "nach unten", "zur Seite", "Es wirkt keine Kraft."], "Der Fluss nimmt ab. Nach Lenz wird die Bewegung gehemmt, die Schleife fällt langsamer."],
+    [5, "Eine Leiterschleife rotiert im homogenen Feld. Der Fluss durch sie ist gerade maximal. Wie groß ist in diesem Moment die Induktionsspannung?", ["null", "maximal", "halb so groß wie maximal", "je nach Drehsinn verschieden"], "Im Maximum ist die Änderungsrate des Flusses null."],
+    [5, "Die Flussdichte im Generator wird halbiert, die Drehfrequenz verdoppelt. Was gilt für die Wechselspannung?", ["Scheitelwert gleich, Frequenz doppelt", "Scheitelwert gleich, Frequenz gleich", "Scheitelwert doppelt, Frequenz doppelt", "Scheitelwert halb, Frequenz doppelt"], "$Û = N·B·A·ω$: Die Faktoren $~{1|2}$ und 2 heben sich auf."],
+    [5, "Ein Generator hat einen Kommutator statt Schleifringen. Welche Spannung liefert er?", ["pulsierende Gleichspannung", "völlig konstante Gleichspannung", "sinusförmige Wechselspannung", "gar keine Spannung"], "Der Kommutator tauscht die Anschlüsse nach jeder halben Drehung. Die Polung bleibt gleich, der Betrag schwankt."],
+    [5, "Die Netzspannung hat den Effektivwert 230 V (sinusförmig). Wie groß ist ihr Scheitelwert ungefähr?", ["325 V", "230 V", "163 V", "460 V"], "$Û = √{2}·U_{eff} ≈ 1,41·230 [V]$"],
+    [6, "Die Stromstärke in einer Spule wird verdreifacht. Wie ändert sich die Energie ihres Magnetfelds?", ["Sie wird neunmal so groß.", "Sie wird dreimal so groß.", "Sie wird sechsmal so groß.", "Sie bleibt gleich."], "$E = ~{1|2}·L·I^{2}$, also Faktor $3^{2} = 9$"],
+    [6, "In einer Spule mit $L = 0,3 [H]$ steigt die Stromstärke in 0,2 s gleichmäßig um 2 A. Wie groß ist die Selbstinduktionsspannung (Betrag)?", ["3 V", "0,12 V", "0,6 V", "1,2 V"], "$|U_{ind}| = L·~{ΔI|Δt} = 0,3·~{2|0,2} [V] = 3 [V]$"],
+    [6, "Eine reale Spule wird an eine Gleichspannung angeschlossen. Wovon hängt die Stromstärke nach langer Zeit ab?", ["von Spannung und ohmschem Widerstand", "von Spannung und Induktivität", "nur von der Induktivität", "von Induktivität und Einschaltdauer"], "Am Ende ändert sich $I$ nicht mehr, es gibt keine Selbstinduktion: $I = ~{U|R}$. Die Induktivität bestimmt nur, wie schnell das geht."],
+    [6, "Eine lange Spule bekommt doppelt so viele Windungen, Länge und Querschnitt bleiben gleich. Wie ändert sich ihre Induktivität?", ["Sie vervierfacht sich.", "Sie verdoppelt sich.", "Sie halbiert sich.", "Sie bleibt gleich."], "$L = μ_{0}·~{N^{2}·A|l}$: doppeltes Feld und doppelt so viele Windungen, die es durchsetzt."]
+  ])
+});
+/* ENDE PAKET phq1_magnetfeld */
 
 /* == ENDE QUIZ-PAKETE == */
 
