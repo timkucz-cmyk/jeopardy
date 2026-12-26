@@ -11914,6 +11914,104 @@ KATALOGE.push({ id:"ph7_magnet",
 ]});
 /* ENDE PAKET ph7_magnet */
 
+/* PAKET JEOPARDY ph9_emag */
+/* nutzt ph10InSvg, ph10InPf, ph10InTxt, ph10InLin, ph10InTeil, ph10InFeld aus dem Paket ph10_induktion */
+/* Magnetblock: N rot, S grün, sonst weiß */
+function ph9EmB(x, y, b, h, t){
+  var n = t === "N", s = t === "S";
+  return '<rect x="' + x + '" y="' + y + '" width="' + b + '" height="' + h + '" style="fill:' + (n ? "var(--mathe)" : s ? "var(--ok)" : "var(--surface-page)") + '; stroke:var(--fg-1); stroke-width:2"/>' +
+    '<text x="' + (x + b/2) + '" y="' + (y + h/2 + 7) + '" text-anchor="middle" style="fill:' + (n || s ? "#fff" : "var(--fg-1)") + '; font-weight:700">' + t + '</text>';
+}
+/* Leiter im Querschnitt: Kreuz = Elektronen vom Betrachter weg, Punkt = auf ihn zu */
+function ph9EmL(x, y, weg){
+  return '<circle cx="' + x + '" cy="' + y + '" r="14" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/>' +
+    (weg ? ph10InLin("M" + (x - 7) + " " + (y - 7) + "l14 14m0 -14l-14 14", "--fg-1", 2.5) : '<circle cx="' + x + '" cy="' + y + '" r="4.5" style="fill:var(--fg-1)"/>');
+}
+/* leerer Kompass mit Beschriftung */
+function ph9EmK(x, y, t){ return '<circle cx="' + x + '" cy="' + y + '" r="20" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2.5"/>' + ph10InTxt(x, y + 6, t); }
+/* Spule mit Kern, Leiterstücke vorn mit Richtung der Elektronen (1 = nach oben, -1 = nach unten) */
+function ph9EmS(auf, l, r){
+  var i, x, s = '<rect x="110" y="58" width="260" height="52" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2"/>', d = "";
+  for(i = 0; i < 6; i++){ x = 150 + 34*i; d += "M" + x + " 118L" + (x + 12) + " 50"; }
+  s += ph10InLin(d + "M150 118V138H60M332 50V30H420", "--fg-1", 4);
+  for(i = 0; i < 6; i++) s += '<path d="M0 -11L-8 6H8Z" transform="translate(' + (156 + 34*i) + ' 84) rotate(' + (auf > 0 ? 10 : 190) + ')" style="fill:var(--mathe)"/>';
+  return ph10InSvg(480, 132, '<g transform="translate(0 -18)">' + s + ph10InTxt(80, 90, l) + ph10InTxt(400, 90, r) + '</g>');
+}
+KATALOGE.push({ id:"ph9_emag",
+  titel:"Physik — Elektromagnetismus", fach:"Physik", stufe:"9", inhalt:"Elektromagnetismus",
+  unter:"Klasse 9, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift. Regeln mit der linken Hand: Der Daumen zeigt, wohin sich die Elektronen bewegen (von Minus nach Plus).", bezug:"Fachcurriculum 9",
+  kategorien:[
+  jK("Magnetfeld am Draht", [
+    ["I", "Beschreibe", "Fachwissen", 1, "Der Versuch von Ørsted", "**Beschreibe** den Versuch von Ørsted: Was hat er beobachtet, und was folgt daraus?",
+      ["Eine Kompassnadel steht neben einem Draht. Beim Einschalten des Stroms **dreht sie sich**.", "Folgerung: Ein stromdurchflossener Leiter hat ein **Magnetfeld**."]],
+    ["I–II", "Bestimme", "Fachwissen", 2, "Linke Faust", "Das Kreuz bedeutet: Im Draht bewegen sich die Elektronen von dir weg, in die Zeichenebene hinein.<br><br>**Bestimme**, wie die Feldlinien umlaufen und wohin der Nordpol der Kompassnadel bei P zeigt.",
+      ["Linke Faust: Der Daumen zeigt in die Zeichenebene hinein, wie die Elektronen.", "Die Finger zeigen den Umlauf: **gegen den Uhrzeigersinn**.", "Über dem Draht zeigt das Feld **nach links**, dorthin zeigt auch der Nordpol der Nadel."],
+      ph10InSvg(480, 210, '<circle cx="240" cy="125" r="35" style="fill:none; stroke:var(--fg-3); stroke-width:2"/><circle cx="240" cy="125" r="75" style="fill:none; stroke:var(--fg-3); stroke-width:2"/>' + ph9EmL(240, 125, true) + ph9EmK(240, 50, "P"))],
+    ["II", "Zeichne", "Kommunikation", 3, "Feldlinienbild", "In einem geraden Draht bewegen sich die Elektronen aus dem Blatt heraus auf dich zu.<br><br>**Zeichne** das Feldlinienbild mit drei Feldlinien und Richtung. **Beschreibe**, was sich bei größerer Stromstärke ändert und was beim Umpolen.",
+      ["Drei **Kreise** um den Draht, die Abstände werden nach außen größer: Dort ist das Feld schwächer.", "Linke Faust, Daumen zu dir: Die Pfeile laufen **im Uhrzeigersinn**.", "Größere Stromstärke: Das Feld wird stärker, man zeichnet die Linien dichter.", "Umpolen: Die Kreise bleiben, die Pfeile laufen andersherum."]],
+    ["II–III", "Untersuche", "Erkenntnisgewinnung", 4, "Hin- und Rückleiter", "Im Kabel eines Gleichstromgeräts liegen zwei Drähte nebeneinander. Durch A kommen die Elektronen auf dich zu, durch B bewegen sie sich von dir weg.<br><br>**Untersuche** die Richtung beider Felder bei P. **Begründe**, warum man weit außen kaum ein Magnetfeld misst.",
+      ["Linke Faust bei A: im Uhrzeigersinn. Rechts von A zeigt das Feld **nach unten**.", "Linke Faust bei B: gegen den Uhrzeigersinn. Links von B zeigt das Feld auch **nach unten**.", "Zwischen den Drähten **verstärken** sich die Felder.", "Weit außen sind beide Drähte fast gleich weit entfernt, ihre Felder sind entgegengesetzt und **heben sich fast auf**."],
+      ph10InSvg(480, 110, ph9EmL(140, 50, false) + ph9EmL(340, 50, true) + '<circle cx="240" cy="50" r="5" style="fill:var(--mathe)"/>' + ph10InTxt(140, 92, "A") + ph10InTxt(340, 92, "B") + ph10InTxt(240, 82, "P"))],
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Die Nadel bleibt stehen", "Emil spannt einen Draht in **Ost-West-Richtung** über einen Kompass und schaltet den Strom ein. Die Nadel zeigt weiter nach Norden. Emil: „Der Draht hat kein Magnetfeld.“<br><br>**Beurteile** Emils Schluss und **entwickle** einen besseren Versuch.",
+      ["Der Schluss ist **falsch**. Die Feldlinien laufen im Kreis um den Draht, unter ihm also **senkrecht zum Draht**.", "Bei einem Draht in Ost-West-Richtung zeigt das Feld dort nach Norden oder nach Süden.", "Zeigt es nach Norden, steht die Nadel schon richtig und bewegt sich nicht.", "Besser: Draht in **Nord-Süd-Richtung** über die Nadel spannen. Das Feld zeigt dann nach Osten oder Westen, die Nadel dreht sich.", "Zur Kontrolle umpolen: Sie dreht sich zur anderen Seite."]]
+  ]),
+  jK("Magnetfeld der Spule", [
+    ["I", "Beschreibe", "Fachwissen", 1, "Feld einer Spule", "**Beschreibe** das Magnetfeld einer langen, stromdurchflossenen Spule innen und außen.",
+      ["**Innen:** gerade, parallele Feldlinien, überall etwa gleich dicht", "**Außen:** wie bei einem Stabmagneten, Bögen vom Nordpol zum Südpol"]],
+    ["I–II", "Bestimme", "Fachwissen", 2, "Pole der Spule", "Die Pfeile zeigen, wie sich die Elektronen auf der **Vorderseite** der Spule bewegen.<br><br>**Bestimme**, an welchem Ende der Nordpol liegt. Was ändert sich beim Umpolen?",
+      ["Linke Hand um die Spule legen, die Finger zeigen in Richtung der **Elektronen**: vorn nach oben.", "Der Daumen zeigt zum Nordpol: Er liegt **rechts**, bei B.", "Beim Umpolen tauschen Nordpol und Südpol die Plätze."],
+      ph9EmS(1, "A", "B")],
+    ["II", "Vergleiche", "Erkenntnisgewinnung", 3, "Drei Spulen", "Drei lange Spulen ohne Kern, gleiche Stromstärke:<br>A: 200 Windungen auf 10 cm<br>B: 600 Windungen auf 10 cm<br>C: 600 Windungen auf 30 cm<br><br>**Vergleiche** die Stärke der Magnetfelder im Inneren und begründe.",
+      ["Entscheidend ist, wie **dicht** die Windungen liegen.", "A: 20 Windungen je cm; B: 60 Windungen je cm; C: 20 Windungen je cm", "**A und C** haben etwa gleich starke Felder, das Feld in **B** ist am stärksten.", "Mehr Windungen helfen nur, wenn die Spule nicht im gleichen Maß länger wird."]],
+    ["II–III", "Erkläre", "Fachwissen", 4, "Spule als Kompass", "Eine lange, leichte Spule hängt waagerecht und frei drehbar an einem Faden. Andere Magnete sind weit weg.<br><br>**Erkläre**, was geschieht, wenn man<br>a) einen Gleichstrom einschaltet,<br>b) danach umpolt,<br>c) den Strom ausschaltet.",
+      ["a) Die Spule wird zum Magneten. Sie dreht sich im Magnetfeld der Erde, bis ihr **Nordpol nach Norden** zeigt.", "b) Die Pole tauschen. Die Spule dreht sich um **180°**, denn nun liegt der Nordpol am anderen Ende. (Manchmal braucht sie einen kleinen Stoß.)", "c) Ohne Strom gibt es kein Magnetfeld. Keine Richtung ist mehr bevorzugt."]],
+    ["III", "Begründe", "Fachwissen", 5, "Vom Draht zur Spule", "Das Bild zeigt eine Spule im Längsschnitt. Punkt: Elektronen kommen auf dich zu. Kreuz: Sie bewegen sich von dir weg.<br><br>**Begründe** mit der Linke-Faust-Regel, warum das Feld im Inneren so stark ist, und **bestimme** den Nordpol.",
+      ["**Obere Drähte** (auf dich zu): Feld im Uhrzeigersinn, unter ihnen zeigt es **nach links**.", "**Untere Drähte** (von dir weg): Feld gegen den Uhrzeigersinn, über ihnen zeigt es ebenfalls **nach links**.", "Im Inneren zeigen alle Felder in dieselbe Richtung und **verstärken sich**.", "Die Feldlinien treten links aus: Der **Nordpol liegt links**.", "Oberhalb und unterhalb der Spule wirken die beiden Reihen gegeneinander, dort ist das Feld schwach."],
+      ph10InSvg(480, 160, [0, 1, 2, 3, 4, 5, 6].map(function(i){ return ph9EmL(120 + 40*i, 35, false) + ph9EmL(120 + 40*i, 125, true); }).join("") + ph10InTxt(65, 86, "links") + ph10InTxt(420, 86, "rechts"))]
+  ]),
+  jK("Geräte mit Elektromagnet", [
+    ["I", "Nenne", "Fachwissen", 1, "Der Elektromagnet", "**Nenne** die Bauteile eines Elektromagneten und zwei Vorteile gegenüber einem Dauermagneten.",
+      ["**Spule** aus isoliertem Draht, **Eisenkern**, Stromquelle", "Vorteile: Man kann ihn **ausschalten**, seine **Stärke** ändern und ihn **umpolen**."]],
+    ["I–II", "Erkläre", "Fachwissen", 2, "Relais im Auto", "Der Anlasser eines Autos braucht einen sehr großen Strom. Der Startknopf schaltet ihn über ein Relais.<br><br>**Erkläre**, wie das Relais arbeitet und welchen Vorteil es hat.",
+      ["Der Knopf schließt einen Stromkreis mit **kleinem** Strom durch einen Elektromagneten.", "Der Elektromagnet zieht einen Schalter aus Eisen an. Dieser schließt den Stromkreis mit dem **großen** Strom.", "Vorteil: Am Startknopf und in seinen dünnen Kabeln fließt nur der kleine Strom."]],
+    ["II", "Beschreibe", "Kommunikation", 3, "Elektrische Klingel", "In einer Klingel zieht ein Elektromagnet den Klöppel aus Eisen an. Der Strom fließt dabei über den Klöppel und einen Kontakt. Eine Feder drückt den Klöppel zurück.<br><br>**Beschreibe** in vier Schritten, warum es klingelt, solange man den Knopf drückt.",
+      ["1. Knopf gedrückt: Der Stromkreis ist geschlossen, der Elektromagnet zieht den Klöppel an.", "2. Der Klöppel schlägt an die Glocke und **öffnet dabei den Kontakt**.", "3. Es fließt kein Strom mehr. Der Magnet lässt los, die Feder drückt den Klöppel zurück.", "4. Der Kontakt ist wieder geschlossen, alles beginnt **von vorn**."]],
+    ["II–III", "Werte aus", "Erkenntnisgewinnung", 4, "Messreihe", "Ein Nagel ist mit Draht umwickelt. Bei immer gleicher Stromstärke trägt er (Beispielmessung):<br>50 Windungen: 5 Klammern<br>100 Windungen: 10 Klammern<br>150 Windungen: 14 Klammern<br>200 Windungen: 20 Klammern<br><br>**Werte** die Messreihe **aus** und **sage** das Ergebnis für 300 Windungen **voraus**. Warum ist die Vorhersage unsicher?",
+      ["Doppelte Windungszahl, etwa doppelte Zahl der Klammern: Beide sind **annähernd proportional**.", "Je 10 Windungen etwa eine Klammer. Für 300 Windungen erwartet man etwa **30 Klammern**.", "Unsicher: 300 liegt **außerhalb** des Messbereichs. Sind fast alle Elementarmagnete im Nagel ausgerichtet, nimmt die Kraft kaum noch zu.", "Außerdem hat längerer Draht mehr Widerstand. Die Stromstärke muss man deshalb nachregeln."]],
+    ["III", "Beurteile", "Bewertung", 5, "Wenn der Strom ausfällt", "Brandschutztüren werden von Elektromagneten offen gehalten, eine Feder drückt sie zu. Schrottkräne halten ihre Last mit Elektromagneten.<br><br>**Erkläre** für beide, was bei Stromausfall passiert. **Beurteile**, ob der Elektromagnet jeweils die sichere Lösung ist, und **nenne** eine Verbesserung.",
+      ["Ohne Strom verliert der Eisenkern aus Weicheisen fast seinen ganzen Magnetismus, beide Magnete **lassen los**.", "**Tür: sicher.** Sie fällt von selbst zu und hält Rauch und Feuer auf. Ein Dauermagnet würde sie offen halten.", "**Kran: gefährlich.** Die Last fällt herunter.", "Verbesserung: eine Batterie als Notstromquelle oder ein Dauermagnet, dessen Feld man zum Loslassen mit einer Spule aufhebt.", "Unter der Last darf sich nie jemand aufhalten."]]
+  ]),
+  jK("Kraft auf Leiter", [
+    ["I", "Nenne", "Fachwissen", 1, "Wovon die Kraft abhängt", "Ein stromdurchflossener Leiter liegt senkrecht zu den Feldlinien eines Magneten.<br><br>**Nenne** drei Möglichkeiten, die Kraft auf ihn zu vergrößern. Wann ist sie null?",
+      ["größere Stromstärke, stärkerer Magnet, längeres Leiterstück im Magnetfeld", "Sie ist null, wenn **kein Strom** fließt oder der Leiter **parallel** zu den Feldlinien liegt."]],
+    ["I–II", "Bestimme", "Fachwissen", 2, "Leiter im Magnetfeld", "Zwischen zwei Magnetpolen liegt ein Draht. Das Kreuz bedeutet: Die Elektronen bewegen sich von dir weg in die Zeichenebene hinein.<br><br>**Bestimme** die Richtung der Kraft mit der Linke-Hand-Regel.",
+      ["Daumen (Elektronen): in die Zeichenebene hinein", "Zeigefinger (Magnetfeld): vom Nordpol zum Südpol, also **nach unten**", "Mittelfinger (Kraft): **nach rechts**"],
+      ph10InSvg(480, 200, ph9EmB(170, 10, 140, 44, "N") + ph9EmB(170, 146, 140, 44, "S") + ph9EmL(240, 100, true))],
+    ["II", "Entscheide", "Erkenntnisgewinnung", 3, "Leiterschaukel", "Eine Leiterschaukel aus Kupfer schwingt beim Einschalten nach rechts aus.<br><br>**Entscheide** begründet, wohin sie dann jeweils ausschwingt:<br>a) Strom umgepolt<br>b) Strom umgepolt und Magnet umgedreht<br>c) Kupfer durch Aluminium ersetzt, gleiche Stromstärke",
+      ["a) Sie schwingt nach **links** aus. Die Kraft kehrt sich um.", "b) Sie schwingt weiter nach **rechts** aus. Zweimal Umkehren hebt sich auf.", "c) Sie schwingt weiter nach **rechts** aus, die Kraft bleibt gleich. Es kommt auf den Strom an, nicht darauf, ob das Metall magnetisch ist.", "Weil Aluminium leichter ist, schlägt die Schaukel bei gleicher Form sogar etwas weiter aus."]],
+    ["II–III", "Erkläre", "Fachwissen", 4, "Der Lautsprecher", "In einem Lautsprecher sitzt eine Spule an einer Membran, im Feld eines Dauermagneten.<br><br>**Erkläre**, wie aus Wechselstrom ein Ton entsteht. Was ändert sich am Strom, wenn der Ton lauter wird, und was, wenn er höher wird?",
+      ["Auf die Drähte der Spule wirkt im Magnetfeld eine **Kraft**.", "Der Wechselstrom ändert ständig seine Richtung, also auch die Kraft. Spule und **Membran schwingen** hin und her und erzeugen Schall.", "**Lauter:** größere Stromstärke, größere Kraft, die Membran schwingt weiter aus.", "**Höher:** Der Strom wechselt öfter pro Sekunde die Richtung, die Membran schwingt schneller."]],
+    ["III", "Leite her", "Erkenntnisgewinnung", 5, "Zwei Drähte", "In zwei parallelen Drähten bewegen sich die Elektronen nach oben.<br><br>**Bestimme** zuerst die Richtung des Magnetfelds von A am Ort von B und **leite** daraus **her**, ob B zu A hingezogen oder weggedrückt wird. Was gilt, wenn man nur B umpolt?",
+      ["Linke Faust an A, Daumen nach oben: Rechts von A zeigt das Feld **aus der Zeichenebene heraus** auf dich zu.", "Linke Hand an B: Daumen nach oben, Zeigefinger zu dir. Der Mittelfinger zeigt nach **links**.", "B wird **zu A hingezogen**. Ebenso wird A zu B hingezogen.", "Umgepolt: Die Kraft auf B zeigt nach rechts, die Drähte **stoßen sich ab**."],
+      ph10InSvg(480, 190, ph10InLin("M180 15V175M300 15V175", "--fg-3", 7) + ph10InPf(160, 135, 160, 60) + ph10InPf(320, 135, 320, 60) + ph10InTxt(135, 104, "e⁻") + ph10InTxt(347, 104, "e⁻") + ph10InTxt(205, 172, "A") + ph10InTxt(275, 172, "B"))]
+  ]),
+  jK("Elektromotor", [
+    ["I", "Gib an", "Fachwissen", 1, "Energie im Motor", "**Gib an**, welche Energieumwandlung im Elektromotor stattfindet, und **nenne** drei Geräte mit Elektromotor.",
+      ["**elektrische Energie → Bewegungsenergie**, ein Teil wird zu Wärme", "zum Beispiel Föhn, Waschmaschine, E-Bike, Mixer, Akkuschrauber"]],
+    ["I–II", "Ordne zu", "Fachwissen", 2, "Teile und Aufgaben", "**Ordne** den Teilen Stator, Rotor, Kommutator und Bürsten ihre Aufgaben **zu**:<br>1 polt den Strom in der Spule um<br>2 steht fest und liefert ein Magnetfeld<br>3 leiten den Strom auf das drehende Teil<br>4 ist die drehbare Spule mit Eisenkern",
+      ["Stator: **2**", "Rotor: **4**", "Kommutator: **1**", "Bürsten (Schleifkontakte): **3**"]],
+    ["II", "Bestimme", "Fachwissen", 3, "Drehsinn der Schleife", "Das Bild zeigt eine drehbare Leiterschleife im Schnitt. In Seite A bewegen sich die Elektronen von dir weg (Kreuz), in Seite B auf dich zu (Punkt).<br><br>**Bestimme** die Kräfte auf A und B und den Drehsinn um M.",
+      ["Das Magnetfeld zeigt von Nord nach Süd, also **nach rechts**.", "A, linke Hand: Daumen ins Blatt, Zeigefinger nach rechts, Mittelfinger **nach oben**", "B: Die Elektronen bewegen sich entgegengesetzt, die Kraft zeigt **nach unten**.", "Links nach oben, rechts nach unten: Die Schleife dreht sich **im Uhrzeigersinn**."],
+      ph10InSvg(480, 150, ph9EmB(15, 25, 80, 100, "N") + ph9EmB(385, 25, 80, 100, "S") + ph10InLin("M160 75H320", "--fg-3", 4) + ph9EmL(160, 75, true) + ph9EmL(320, 75, false) + '<circle cx="240" cy="75" r="5" style="fill:var(--fg-1)"/>' + ph10InTxt(240, 103, "M") + ph10InTxt(160, 112, "A") + ph10InTxt(320, 112, "B"))],
+    ["II–III", "Erkläre", "Erkenntnisgewinnung", 4, "Motor Marke Eigenbau", "Zoes selbst gebauter Gleichstrommotor mit Kommutator startet manchmal nicht. Stößt sie ihn an, läuft er weiter.<br><br>**Erkläre** das. **Erkläre** auch, was ohne Kommutator geschehen würde.",
+      ["Der Rotor steht dann im **Totpunkt:** Seine Pole liegen den ungleichen Polen des Stators genau gegenüber, oder der Kommutator unterbricht gerade den Strom. Nichts dreht ihn weiter.", "Nach dem Anstoßen trägt ihn sein **Schwung** über den Totpunkt.", "Der **Kommutator** polt dort den Strom im Rotor um. Nun stoßen sich die Pole ab, die Drehung geht weiter.", "**Ohne Kommutator** zöge es den Rotor zum Totpunkt zurück. Er pendelt kurz und bleibt stehen."]],
+    ["III", "Begründe", "Fachwissen", 5, "Batterie vertauscht", "Motor 1 hat einen Dauermagneten als Stator. Motor 2 hat einen Elektromagneten als Stator, er hängt an derselben Batterie wie der Rotor.<br><br>**Begründe**, wie sich der Drehsinn jeweils ändert, wenn man die Batterie umdreht. Welcher Motor läuft auch mit Wechselstrom?",
+      ["**Motor 1:** Nur der Strom im Rotor kehrt sich um. Alle Kräfte kehren sich um, er dreht sich **andersherum**.", "**Motor 2:** Strom im Rotor **und** Magnetfeld des Stators kehren sich um.", "Zweimal Umkehren hebt sich auf, Motor 2 dreht sich **wie vorher**.", "Bei Wechselstrom kehrt sich die Richtung ständig um. **Motor 2** läuft trotzdem weiter, Motor 1 würde nur zittern."]]
+  ])
+]});
+/* ENDE PAKET ph9_emag */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -24672,6 +24770,55 @@ Q_SAETZE.push({ fach:"Physik", stufe:"7", titel:"Magnetismus",
   ])
 });
 /* ENDE PAKET ph7_magnet */
+
+/* PAKET QUIZ ph9_emag */
+Q_SAETZE.push({ fach:"Physik", stufe:"9", titel:"Elektromagnetismus",
+  unter:"Klasse 9, Training: Magnetfeld von Leiter und Spule, Elektromagnet, Geräte, Kraft auf Leiter, Elektromotor. Regeln mit der linken Hand: Daumen in Richtung der Elektronen. Versuche nur mit Batterie oder Schulnetzgerät!",
+  sekunden:45, bereiche:["Magnetfeld am Draht", "Magnetfeld der Spule", "Elektromagnet", "Klingel, Relais, Lautsprecher", "Kraft auf Leiter", "Elektromotor"],
+  fragen:jQ([
+    [0, "Welche Form haben die Feldlinien um einen langen, geraden Draht mit Strom?", ["Kreise um den Draht", "Geraden neben dem Draht", "Strahlen vom Draht weg", "Bögen von Ende zu Ende"], "Ein gerader Draht hat keinen Nordpol und keinen Südpol, die Feldlinien sind geschlossen."],
+    [0, "Im Draht bewegen sich die Elektronen auf dich zu (Punkt). Wie verläuft das Magnetfeld?", ["im Uhrzeigersinn", "gegen den Uhrzeigersinn", "vom Draht nach außen", "von außen zum Draht"], "Linke Faust: Daumen zu dir, die Finger zeigen im Uhrzeigersinn.",
+      ph10InSvg(480, 170, '<circle cx="240" cy="85" r="35" style="fill:none; stroke:var(--fg-3); stroke-width:2"/><circle cx="240" cy="85" r="72" style="fill:none; stroke:var(--fg-3); stroke-width:2"/>' + ph9EmL(240, 85, false))],
+    [0, "Was zeigt der Daumen bei der Linke-Faust-Regel?", ["die Bewegung der Elektronen", "die Richtung des Magnetfelds", "die Kraft auf den Draht", "den Weg vom Pluspol zum Minuspol"], "Elektronen bewegen sich im Draht vom Minuspol zum Pluspol. Die Finger zeigen das Magnetfeld."],
+    [0, "Neben einem Draht mit Strom ist eine Kompassnadel ausgelenkt. Der Strom wird ausgeschaltet. Was macht die Nadel?", ["Sie dreht sich nach Norden zurück.", "Sie bleibt ausgelenkt stehen.", "Sie dreht sich zur Gegenseite.", "Sie dreht sich ständig im Kreis."], "Das Feld des Drahts ist weg, es wirkt nur noch das Magnetfeld der Erde."],
+    [0, "Du entfernst dich von einem Draht mit Strom. Wie ändert sich das Magnetfeld?", ["Es wird schwächer.", "Es wird stärker.", "Es bleibt gleich stark.", "Es kehrt seine Richtung um."], "Nach außen liegen die Kreise im Feldlinienbild immer weiter auseinander."],
+    [0, "Durch einen Aluminiumdraht fließt Strom. Hat er ein Magnetfeld?", ["ja, wegen des Stroms", "ja, aber nur mit Eisenkern", "nein, Aluminium ist nicht magnetisch", "nein, das geht nur mit Kupfer"], "Das Magnetfeld entsteht durch die bewegten Elektronen, nicht durch das Metall."],
+
+    [1, "Die Pfeile zeigen den Weg der Elektronen auf der Vorderseite. Was liegt am rechten Ende der Spule?", ["ein Südpol", "ein Nordpol", "ein Pluspol", "gar kein Pol"], "Linke Hand: Die Finger zeigen vorn nach unten, der Daumen nach links. Dort ist der Nordpol, rechts der Südpol.", ph9EmS(-1, "", "?")],
+    [1, "Wie verlaufen die Feldlinien im Inneren einer langen Spule?", ["gerade und parallel", "in Kreisen um den Kern", "von der Mitte nach außen", "ungeordnet durcheinander"], "Das Feld ist dort fast überall gleich stark."],
+    [1, "In welche Richtung zeigen die Feldlinien **im Inneren** einer Spule?", ["vom Südpol zum Nordpol", "vom Nordpol zum Südpol", "vom Pluspol zum Minuspol", "vom Rand zur Mitte"], "Außen laufen sie von Nord nach Süd, innen zurück. Feldlinien sind geschlossen."],
+    [1, "Du ziehst eine Spule auf die doppelte Länge auseinander, der Strom bleibt gleich. Wie ändert sich das Feld im Inneren?", ["Es wird schwächer.", "Es wird stärker.", "Es bleibt gleich stark.", "Es verschwindet ganz."], "Die Windungen liegen nicht mehr so dicht."],
+    [1, "Zwei Spulen hängen nebeneinander, Nordpol gegenüber Südpol. Beide werden gleichzeitig umgepolt. Was passiert?", ["Sie ziehen sich weiter an.", "Sie stoßen sich nun ab.", "Sie wirken nicht mehr aufeinander.", "Nur eine zieht die andere an."], "Bei beiden tauschen die Pole. Es liegen sich weiter ungleiche Pole gegenüber."],
+
+    [2, "Der Elektromagnet soll beim Ausschalten sofort loslassen und stark sein. Woraus ist der Kern?", ["Weicheisen", "harter Stahl", "Aluminium", "Kupfer"], "Harter Stahl bleibt magnetisch. Aluminium und Kupfer verstärken das Feld nicht."],
+    [2, "Welchen Vorteil hat ein Elektromagnet gegenüber einem Dauermagneten?", ["Man kann ihn ausschalten.", "Er braucht keine Energie.", "Er zieht auch Kupfer an.", "Er hat nur einen Pol."], "Auch seine Stärke kann man einstellen."],
+    [2, "Ein Elektromagnet zieht einen Eisennagel an. Nun wird er umgepolt. Was macht er mit dem Nagel?", ["Er zieht ihn wieder an.", "Er stößt ihn jetzt ab.", "Er wirkt nicht mehr auf ihn.", "Er entmagnetisiert ihn ganz."], "Unmagnetisches Eisen wird von Nordpol und Südpol angezogen."],
+    [2, "Warum muss der Kupferdraht auf dem Eisenkern isoliert sein?", ["Sonst fließt der Strom nicht alle Windungen entlang.", "Sonst zieht der Eisenkern den Kupferdraht an sich.", "Sonst kommt das Magnetfeld nicht aus dem Draht.", "Sonst bekommt der Eisenkern nur einen einzigen Pol."], "Berühren sich blanke Windungen, nimmt der Strom die Abkürzung: Kurzschluss, der Draht wird heiß."],
+    [2, "Dein selbst gebauter Elektromagnet wird an der Batterie sehr heiß. Was tust du zuerst?", ["den Stromkreis unterbrechen", "eine zweite Batterie anschließen", "den Eisenkern herausziehen", "Wasser darübergießen"], "Verbrennungsgefahr! Danach mehr Windungen nehmen und nur kurz einschalten."],
+
+    [3, "Der Klöppel einer Klingel schlägt gegen die Glocke. Was passiert dabei im Stromkreis?", ["Der Kontakt öffnet sich.", "Der Kontakt schließt sich.", "Der Strom wird größer.", "Der Strom wird umgepolt."], "Ohne Strom lässt der Elektromagnet los, der Klöppel federt zurück."],
+    [3, "Wozu benutzt man ein Relais?", ["Ein kleiner Strom schaltet einen großen.", "Ein kleiner Strom wird gespeichert.", "Ein großer Strom wird gemessen.", "Ein großer Strom wird umgepolt."], "Ein Elektromagnet betätigt den Schalter im zweiten Stromkreis."],
+    [3, "Welches Teil bleibt liegen, wenn ein Schrottkran mit Elektromagnet arbeitet?", ["Kupferrohr", "Stahlträger", "Eisenrad", "Nickelplatte"], "Kupfer wird nicht angezogen, egal wie der Magnet gebaut ist."],
+    [3, "Ein Lautsprecher soll einen höheren Ton abgeben. Was muss sich am Wechselstrom ändern?", ["Er muss öfter die Richtung wechseln.", "Er muss seltener die Richtung wechseln.", "Er muss nur eine größere Stärke haben.", "Er muss zu einem Gleichstrom werden."], "Dann schwingt die Membran schneller. Eine größere Stromstärke macht den Ton lauter."],
+    [3, "Welches Gerät arbeitet **ohne** Elektromagnet?", ["Wanderkompass", "Relais", "Klingel mit Klöppel", "Schrottkran"], "Die Kompassnadel ist ein Dauermagnet und braucht keinen Strom."],
+
+    [4, "Das Magnetfeld zeigt in die Zeichenebene hinein (Kreuze). Die Elektronen im Draht bewegen sich nach links. Wohin wirkt die Kraft auf den Draht?", ["nach oben", "nach unten", "nach links", "nach rechts"], "Linke Hand: Daumen nach links, Zeigefinger ins Blatt, Mittelfinger nach oben.",
+      ph10InSvg(480, 168, ph10InFeld(65, 14, 415, 14, 50, true) + ph10InFeld(65, 58, 115, 58, 50, true) + ph10InFeld(365, 58, 415, 58, 50, true) + ph10InFeld(65, 114, 415, 114, 50, true) + ph10InFeld(65, 154, 415, 154, 50, true) + ph10InLin("M30 86H450", "--fg-1", 7) + ph10InPf(275, 58, 185, 58) + ph10InTxt(300, 64, "e⁻"))],
+    [4, "Ein Kupferdraht **ohne** Strom liegt zwischen den Polen eines Magneten. Was passiert?", ["Es wirkt keine magnetische Kraft.", "Er wird zum Nordpol gezogen.", "Er wird aus dem Feld gedrückt.", "Er dreht sich in Feldrichtung."], "Kupfer wird nicht angezogen. Eine Kraft gibt es erst, wenn Strom fließt."],
+    [4, "Wie muss ein Draht mit Strom liegen, damit im Magnetfeld **keine** Kraft auf ihn wirkt?", ["parallel zu den Feldlinien", "senkrecht zu den Feldlinien", "schräg zu den Feldlinien", "möglichst nah am Nordpol"], "Senkrecht zu den Feldlinien ist die Kraft am größten."],
+    [4, "Eine Leiterschaukel schwingt nach rechts aus. Wie bringst du sie dazu, nach links auszuschwingen?", ["nur den Strom umpolen", "die Stromstärke verdoppeln", "einen stärkeren Magneten nehmen", "Strom umpolen und Magnet umdrehen"], "Dreht man Strom und Magnetfeld zugleich um, bleibt die Kraftrichtung gleich."],
+    [4, "Die Stromstärke in einer Leiterschaukel wird kleiner. Was beobachtet man?", ["Sie schlägt weniger weit aus.", "Sie schlägt weiter aus.", "Sie schlägt zur anderen Seite aus.", "Sie schlägt gleich weit aus."], "Je kleiner die Stromstärke, desto kleiner die Kraft."],
+
+    [5, "Der Rotor ist im Moment ein Magnet mit dem Nordpol oben. Wie dreht er sich?", ["im Uhrzeigersinn", "gegen den Uhrzeigersinn", "gar nicht, er steht im Totpunkt", "abwechselnd links- und rechtsherum"], "Der Nordpol des Rotors wird vom Südpol rechts angezogen und vom Nordpol links abgestoßen.",
+      ph10InSvg(480, 180, ph9EmB(50, 40, 90, 100, "N") + ph9EmB(340, 40, 90, 100, "S") + ph9EmB(222, 15, 36, 75, "N") + ph9EmB(222, 90, 36, 75, "S") + '<circle cx="240" cy="90" r="7" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:2.5"/>')],
+    [5, "Welche Aufgabe hat der Kommutator im Gleichstrommotor?", ["Er polt den Strom im Rotor um.", "Er polt den Magneten im Stator um.", "Er bremst den Rotor im Totpunkt.", "Er verstärkt den Strom im Rotor."], "Nach jeder halben Umdrehung wird umgepolt. So geht die Drehung immer weiter."],
+    [5, "Ein Motor nimmt 50 J elektrische Energie auf und gibt 35 J Bewegungsenergie ab. Was ist mit dem Rest?", ["15 J werden zu Wärme.", "15 J sind verschwunden.", "15 J bleiben im Magneten.", "85 J werden zu Wärme."], "$50 [J] - 35 [J] = 15 [J]$. Energie geht nicht verloren, sie wird umgewandelt."],
+    [5, "Ein Spielzeugmotor mit Dauermagnet soll sich andersherum drehen. Was tust du?", ["die Batterie umdrehen", "eine stärkere Batterie nehmen", "mehr Windungen aufwickeln", "den Kommutator ausbauen"], "Der Strom im Rotor kehrt sich um, also auch die Kräfte."],
+    [5, "Was macht einen Elektromotor bei gleicher Stromstärke stärker?", ["mehr Windungen auf dem Rotor", "ein Rotorkern aus Aluminium", "ein größerer Abstand zum Stator", "schwächere Magnete im Stator"], "Auf mehr Windungen wirkt eine größere Kraft. Auch stärkere Magnete helfen."],
+    [5, "Wozu dienen die Bürsten im Motor?", ["Sie leiten Strom auf das drehende Teil.", "Sie halten den Rotor frei von Staub.", "Sie bremsen den Rotor beim Ausschalten.", "Sie erzeugen das Magnetfeld im Stator."], "Es sind Schleifkontakte. Fest angelötete Kabel würden sich beim Drehen aufwickeln."]
+  ])
+});
+/* ENDE PAKET ph9_emag */
 
 /* == ENDE QUIZ-PAKETE == */
 
