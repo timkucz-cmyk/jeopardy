@@ -8908,7 +8908,7 @@ KATALOGE.push({ id:"maq1_analysis",
   jK("Rechnen mit e und ln", [
     ["I", "Vereinfache", "K6", 1, "Checkliste 6", "**Vereinfachen** Sie.<br>a) $e^{5}·e^{-2}$<br>b) $ln(e^{7})$<br>c) $e^{ln(4)}$",
       ["a) Exponenten addieren: $e^{3}$", "b) 7", "c) 4", "Zu b und c: $ln$ und e-Funktion heben sich auf."]],
-    ["I–II", "Löse", "K6", 2, "Checkliste 10", "**Lösen** Sie die Gleichung $3e^{2x} - 12 = 0$.&nbsp;<span class=\"ea\">(eA)</span>",
+    ["I–II", "Löse", "K6", 2, "Checkliste 10", "**Lösen** Sie die Gleichung $3e^{2x} - 12 = 0$.",
       ["$3e^{2x} = 12$, also $e^{2x} = 4$", "Logarithmieren: $2x = ln(4)$", "$x = ~{1|2}·ln(4) = ln(2) ≈ 0,69$"]],
     ["II", "Korrigiere", "K1, K6", 3, "Checkliste 10", "Can löst $e^{2x} = 5e^{x}$: „Logarithmieren ergibt $2x = 5x$, also $x = 0$.“<br><br>**Widerlegen** Sie das Ergebnis, **erklären** Sie den Fehler und **korrigieren** Sie.&nbsp;<span class=\"ea\">(eA)</span>",
       ["Probe mit $x = 0$: links 1, rechts 5. Das Ergebnis ist falsch.", "Die 5 steht nicht im Exponenten: $ln(5e^{x}) = ln(5) + x$ und nicht $5x$.", "Richtig: $2x = ln(5) + x$, also $x = ln(5) ≈ 1,61$", "Oder durch $e^{x} > 0$ teilen: $e^{x} = 5$"]],
@@ -8934,11 +8934,11 @@ KATALOGE.push({ id:"maq1_analysis",
   jK("Wachsen und zerfallen", [
     ["I", "Gib an", "K4", 1, "Checkliste 8", "Eine Bakterienkultur wird durch $f(t) = 250·e^{0,4t}$ beschrieben ($t$ in Stunden, $f(t)$ Anzahl der Bakterien).<br><br>**Geben** Sie den Anfangsbestand **an** und **begründen** Sie, dass der Bestand wächst.",
       ["$f(0) = 250·e^{0} = 250$, also 250 Bakterien", "Die Zahl im Exponenten vor $t$ ist positiv: $0,4 > 0$. Der Bestand wächst."]],
-    ["I–II", "Berechne", "K4, K6", 2, "Checkliste 8", "Nach einer Tasse Kaffee wird die Koffeinmenge im Körper mit $f(t) = 100·e^{-0,14t}$ modelliert ($t$ in Stunden, $f(t)$ in mg).<br><br>**Berechnen** Sie die Halbwertszeit.&nbsp;<span class=\"ea\">(eA)</span>",
+    ["I–II", "Berechne", "K4, K6", 2, "Checkliste 8", "Nach einer Tasse Kaffee wird die Koffeinmenge im Körper mit $f(t) = 100·e^{-0,14t}$ modelliert ($t$ in Stunden, $f(t)$ in mg).<br><br>**Berechnen** Sie die Halbwertszeit.",
       ["$e^{-0,14t} = 0,5$", "$-0,14t = ln(0,5)$, also $t = ~{ln(0,5)|-0,14} ≈ 4,95$", "Nach etwa **5 Stunden** ist die Hälfte abgebaut."]],
-    ["II", "Bestimme", "K4, K6", 4, "Checkliste 8", "Ein Bestand an Blattläusen wächst exponentiell. Zu Beginn sind es 80, nach 4 Tagen 200 Tiere.<br><br>**Bestimmen** Sie eine Gleichung der Form $f(t) = a·e^{k·t}$ und den Bestand nach 6 Tagen.&nbsp;<span class=\"ea\">(eA)</span>",
+    ["II", "Bestimme", "K4, K6", 4, "Checkliste 8", "Ein Bestand an Blattläusen wächst exponentiell. Zu Beginn sind es 80, nach 4 Tagen 200 Tiere.<br><br>**Bestimmen** Sie eine Gleichung der Form $f(t) = a·e^{k·t}$ und den Bestand nach 6 Tagen.",
       ["$a = f(0) = 80$", "$80·e^{4k} = 200$, also $e^{4k} = 2,5$ und $k = ~{ln(2,5)|4} ≈ 0,229$", "$f(t) = 80·e^{0,229t}$", "$f(6) ≈ 316$, also etwa 316 Tiere"]],
-    ["II–III", "Bestimme", "K4, K6", 5, "Checkliste 6, 8", "Kaffee kühlt ab: $T(t) = 20 + 65·e^{-0,05t}$ ($t$ in min, $T(t)$ in °C).<br><br>**Bestimmen** Sie, wann der Kaffee 45 °C warm ist. **Berechnen** und **deuten** Sie $T′(0)$.&nbsp;<span class=\"ea\">(eA)</span>",
+    ["II–III", "Bestimme", "K4, K6", 5, "Checkliste 6, 8", "Kaffee kühlt ab: $T(t) = 20 + 65·e^{-0,05t}$ ($t$ in min, $T(t)$ in °C).<br><br>**Bestimmen** Sie, wann der Kaffee 45 °C warm ist. **Berechnen** und **deuten** Sie $T′(0)$.",
       ["$65·e^{-0,05t} = 25$, also $t = ~{ln(25/65)|-0,05} ≈ 19,1$. Nach etwa **19 min** sind es 45 °C.", "$T′(t) = -3,25·e^{-0,05t}$, also $T′(0) = -3,25$", "Zu Beginn sinkt die Temperatur momentan um 3,25 °C pro Minute. Danach wird die Abkühlung langsamer."],
       eDia({xmin:0, xmax:60, ymin:0, ymax:100, gx:10, gy:20, xname:"t in min", yname:"T in °C", asy:[20], fn:[function(t){ return 20 + 65*Math.exp(-0.05*t); }]})],
     ["III", "Beurteile", "K4, K1", 5, "Checkliste 8", "Auf einem Teich von 400 m² breiten sich Seerosen aus. Ihre Fläche wird mit $f(t) = 5·e^{0,3t}$ modelliert ($t$ in Wochen, $f(t)$ in m²).<br><br>**Beurteilen** Sie, ob das Modell nach 4 und nach 20 Wochen geeignet ist.",
@@ -18249,7 +18249,7 @@ var FE_KURVE = {
   fach:"Mathematik",
   stufe:"E",
   titel:"Kurvendiskussion",
-  unter:"Klasse E, Nullstellen, Symmetrie, Monotonie, Extrem- und Wendepunkte, Randwerte, Wendetangente, ohne Taschenrechner",
+  unter:"Klasse E, Nullstellen, Symmetrie, Monotonie, Extrem- und Wendepunkte, Randwerte, ohne Taschenrechner",
   aufgaben:[
     {
       auftrag:"Bestimme die Nullstellen.",
@@ -18315,13 +18315,13 @@ var FE_KURVE = {
       s:"Der Hochpunkt ist nur in seiner Umgebung der höchste Punkt. Am Rand bei 6 Tonnen beträgt der Gewinn 36 Tausend Euro, das ist das Maximum."
     },
     {
-      auftrag:"Bestimme die Gleichung der Wendetangente.",
-      start:aM("f(x) = x³ + 3x²"),
-      zeilen:[aM("f″(x) = 6x + 6 = 0")+", also "+aM("x = −1")+". "+aM("f‴(−1) = 6 ≠ 0"), aM("f(−1) = −1 + 3 = 2")+", also "+aM("W(−1 | 2)"), aM("f′(−1) = 3 − 6 = −3")+", also "+aM("t(x) = −3x + b"), aM("W")+" einsetzen: "+aM("2 = −3 + b"), aM("b = 5")+", also "+aM("t(x) = −3x + 5")],
+      auftrag:"Bestimme die Wendestellen.",
+      start:aM("f(x) = x⁴ − 6x²"),
+      zeilen:[aM("f′(x) = 4x³ − 12x"), aM("f″(x) = 12x² − 12"), aM("12x² − 12 = 0")+", also "+aM("x² = 1"), aM("x = 1"), aM("f‴(1) = 24 ≠ 0")+", also ist 1 die einzige Wendestelle."],
       fehler:4,
-      art:"Vorzeichen des x-Werts beim Einsetzen verloren",
-      richtig:aM("W")+" einsetzen: "+aM("2 = −3 · (−1) + b = 3 + b"),
-      s:"Minus mal Minus ergibt Plus, also "+aM("b = −1")+" und "+aM("t(x) = −3x − 1")+". Probe: "+aM("t(−1) = 3 − 1 = 2")+" stimmt."
+      art:"Negative Lösung vergessen",
+      richtig:aM("x = 1")+" oder "+aM("x = −1"),
+      s:aM("x² = 1")+" hat zwei Lösungen. Mit "+aM("f‴(x) = 24x")+" ist "+aM("f‴(−1) = −24 ≠ 0")+", also ist auch −1 eine Wendestelle."
     }
   ]
 };
@@ -23048,7 +23048,7 @@ var Q10_EXPONENTIAL = {
   fach:"Mathematik",
   stufe:"10",
   titel:"Exponentialfunktionen",
-  unter:"Klasse 10, Festigung: natürliche Exponentialfunktion bˣ, allgemeine Exponentialfunktion a · bˣ + c, Exponentialgleichungen und Logarithmus, Halbwertszeit und Verdopplungszeit. Taschenrechner erlaubt.",
+  unter:"Klasse 10, Festigung: Exponentialfunktion bˣ, allgemeine Exponentialfunktion a · bˣ + c, Exponentialgleichungen und Logarithmus, Halbwertszeit und Verdopplungszeit. Taschenrechner erlaubt.",
   sekunden:60,
   bereiche:["Natürliche Exponentialfunktion", "Allgemeine Exponentialfunktion", "Gleichungen und Logarithmus", "Halbwerts- und Verdopplungszeit"],
   fragen:[
@@ -23700,6 +23700,24 @@ var Q1_EBENEN = {
       a:["Die Sonne scheint auf die Oberseite.", "Die Sonne scheint auf die Unterseite.", "Das Licht fällt senkrecht auf das Dach.", "Das Licht fällt parallel zum Dach ein."], r:0, zeit:60,
       s:"Positives Skalarprodukt: spitzer Winkel zwischen Normale und Richtung zur Sonne. Die Normale zeigt nach oben (" + AG_X3 +
         "-Eintrag 3), also trifft das Licht die Oberseite. Senkrecht fiele es nur ein, wenn beide Vektoren parallel wären, parallel zum Dach bei Skalarprodukt 0."
+    },
+    {
+      b:6,
+      q:"Wann stehen zwei Vektoren (beide nicht der Nullvektor) senkrecht aufeinander?",
+      a:["wenn ihr Skalarprodukt 0 ist", "wenn ihr Skalarprodukt 1 ist", "wenn sie gleich lang sind", "wenn einer ein Vielfaches des anderen ist"], r:0,
+      s:'<span class="m agm">'+agP("a")+" ∘ "+agP("b")+" = 0</span> genau dann, wenn die Vektoren senkrecht aufeinander stehen."
+    },
+    {
+      b:6,
+      q:"Für welche Zahl "+eM("z")+" stehen "+agV(2, "−1", "<i>z</i>")+" und "+agV(3, 4, 1)+" senkrecht aufeinander?",
+      a:[eM("z = −2"), eM("z = 2"), eM("z = −10"), eM("z = 10")], r:0,
+      s:"6 − 4 + "+eM("z")+" = 0, also "+eM("z = −2")+"."
+    },
+    {
+      b:6,
+      q:"Es gilt "+'<span class="m agm">'+agP("a")+" ∘ "+agP("b")+" = 6</span>, "+eM("|")+agP("a")+eM("| = 3")+" und "+eM("|")+agP("b")+eM("| = 4")+". Wie groß ist der Winkel zwischen "+agP("a")+" und "+agP("b")+"?",
+      a:["60°", "30°", "120°", "0,5°"], r:0,
+      s:"cos φ = 6 : (3 · 4) = 0,5, also φ = 60°."
     }
   ]
 };
@@ -24223,9 +24241,9 @@ var QE_KURVE = {
     {b:3, q:"Stimmt die Aussage? „In einem Wendepunkt ist die Steigung immer 0.“",
       a:["wahr", "falsch"], r:1, fest:true,
       s:"Das gilt nur im Sattelpunkt, einem besonderen Wendepunkt."},
-    {b:3, q:"Der Graph von "+aM("f(x) = x³ − 3x² + 4")+" hat den Wendepunkt (1 | 2). Welche Steigung hat die Wendetangente?",
-      a:["−3", "0", "2", "1"], r:0,
-      s:aM("f′(x) = 3x² − 6x")+", also "+aM("f′(1) = 3 − 6 = −3")+". 0 ist "+aM("f″(1)")+"."},
+    {b:3, q:"Wo ist der Graph von "+aM("f(x) = x³ − 3x² + 4")+" rechtsgekrümmt?",
+      a:["nur für "+aM("x < 1"), "nur für "+aM("x > 1"), "nur zwischen 0 und 2", "nur für "+aM("x < 0")], r:0,
+      s:aM("f″(x) = 6x − 6 < 0")+" für "+aM("x < 1")+". Zwischen 0 und 2 fällt der Graph, das sagt nichts über die Krümmung."},
 
     /* ---- 4 Nullstellen, Symmetrie, Grenzverhalten ---- */
     {b:4, q:"Welche Nullstellen hat "+aM("f(x) = x³ − 9x")+"?",
@@ -25723,9 +25741,9 @@ var QE_VEKTOREN = {
   fach:"Mathematik",
   stufe:"E",
   titel:"Vektoren und Geraden",
-  unter:"E-Phase, Training: Punkte im Raum, Orts- und Verschiebungsvektoren, Rechnen mit Vektoren, Betrag, Skalarprodukt, Geraden, Lagebeziehungen. Bereiche in der Reihenfolge des Unterrichts. Ohne Taschenrechner.",
+  unter:"E-Phase, Training: Punkte im Raum, Orts- und Verschiebungsvektoren, Rechnen mit Vektoren, Betrag, Linearkombination, Geraden, Lagebeziehungen. Bereiche in der Reihenfolge des Unterrichts. Ohne Taschenrechner.",
   sekunden:60,
-  bereiche:["Punkte im Raum", "Orts- und Verschiebungsvektoren", "Rechnen mit Vektoren", "Betrag", "Skalarprodukt", "Geraden", "Lagebeziehungen"],
+  bereiche:["Punkte im Raum", "Orts- und Verschiebungsvektoren", "Rechnen mit Vektoren", "Betrag", "Linearkombination, lineare Abhängigkeit", "Geraden", "Lagebeziehungen"],
   fragen:[
     /* ---- 0 Punkte im Raum ---- */
     {
@@ -25857,36 +25875,36 @@ var QE_VEKTOREN = {
       a:["ja, weil 6² + 8² = 10²", "nein", "nur, wenn zwei Seiten gleich lang sind", "das lässt sich ohne Winkel nicht entscheiden"], r:0,
       s:"Umkehrung des Satzes von Pythagoras: 36 + 64 = 100. Der rechte Winkel liegt gegenüber der längsten Seite."
     },
-    /* ---- 4 Skalarprodukt ---- */
+    /* ---- 4 Linearkombination und lineare Abhaengigkeit (Stellen 21 bis 25 bleiben besetzt) ---- */
     {
       b:4,
-      q:"Berechne das Skalarprodukt "+agV(1, "−2", 3)+" · "+agV(4, 1, 2)+".",
-      a:["8", "12", "9", agV(4, "−2", 6)], r:0,
-      s:"1 · 4 + (−2) · 1 + 3 · 2 = 4 − 2 + 6 = 8. Das Ergebnis ist eine Zahl, kein Vektor."
+      q:"Für welche Zahlen "+eM("r")+" und "+eM("s")+" gilt "+eM("r")+" · "+agV(1, 0, 2)+" + "+eM("s")+" · "+agV(0, 1, "−1")+" = "+agV(3, 2, 4)+"?",
+      a:[eM("r = 3")+", "+eM("s = 2"), eM("r = 2")+", "+eM("s = 3"), eM("r = 3")+", "+eM("s = −2"), "Es gibt keine solchen Zahlen."], r:0,
+      s:"Zeile I liefert "+eM("r = 3")+", Zeile II "+eM("s = 2")+". Probe in Zeile III: 3 · 2 + 2 · (−1) = 4 stimmt."
     },
     {
       b:4,
-      q:"Wann stehen zwei Vektoren (beide nicht der Nullvektor) senkrecht aufeinander?",
-      a:["wenn ihr Skalarprodukt 0 ist", "wenn ihr Skalarprodukt 1 ist", "wenn sie gleich lang sind", "wenn einer ein Vielfaches des anderen ist"], r:0,
-      s:agP("a")+" · "+agP("b")+" = 0 genau dann, wenn die Vektoren senkrecht aufeinander stehen."
+      q:"Wann sind zwei Vektoren (beide nicht der Nullvektor) linear abhängig?",
+      a:["wenn einer ein Vielfaches des anderen ist", "wenn sie gleich lang sind", "wenn sie einen rechten Winkel bilden", "wenn ihre Koordinaten dieselbe Summe haben"], r:0,
+      s:"Dann verlaufen ihre Pfeile parallel, mit gleicher oder entgegengesetzter Richtung."
     },
     {
       b:4,
-      q:"Für welche Zahl "+eM("z")+" stehen "+agV(2, "−1", "<i>z</i>")+" und "+agV(3, 4, 1)+" senkrecht aufeinander?",
-      a:[eM("z = −2"), eM("z = 2"), eM("z = −10"), eM("z = 10")], r:0,
-      s:"6 − 4 + "+eM("z")+" = 0, also "+eM("z = −2")+"."
+      q:"Für welche Zahl "+eM("z")+" sind "+agV(2, "−1", "<i>z</i>")+" und "+agV("−6", 3, 12)+" linear abhängig?",
+      a:[eM("z = −4"), eM("z = 4"), eM("z = −36"), eM("z = 20")], r:0,
+      s:"Der Faktor ist −3, denn 2 · (−3) = −6 und (−1) · (−3) = 3. Aus "+eM("z")+" · (−3) = 12 folgt "+eM("z = −4")+"."
     },
     {
       b:4,
-      q:"Das Skalarprodukt zweier Vektoren ist negativ. Wie groß ist der Winkel zwischen ihnen?",
-      a:["größer als 90°", "kleiner als 90°", "genau 90°", "genau 0°"], r:0,
-      s:"Der Kosinus des Winkels hat dasselbe Vorzeichen wie das Skalarprodukt. Negativ heißt: stumpfer Winkel."
+      q:"Ist "+agV(3, 2, 5)+" eine Linearkombination von "+agV(1, 0, 1)+" und "+agV(0, 1, 0)+"?",
+      a:["nein", "ja, mit den Faktoren 3 und 2", "ja, mit den Faktoren 5 und 2", "ja, mit den Faktoren 3 und 5"], r:0,
+      s:"Die Zeilen I und II verlangen die Faktoren 3 und 2. Zeile III ergibt dann 3 statt 5."
     },
     {
       b:4,
-      q:"Es gilt "+agP("a")+" · "+agP("b")+" = 6, "+eM("|")+agP("a")+eM("| = 3")+" und "+eM("|")+agP("b")+eM("| = 4")+". Wie groß ist der Winkel zwischen "+agP("a")+" und "+agP("b")+"?",
-      a:["60°", "30°", "120°", "0,5°"], r:0,
-      s:"cos φ = 6 : (3 · 4) = 0,5, also φ = 60°."
+      q:"Für drei Vektoren gilt "+agP("c")+" = 2 · "+agP("a")+" − "+agP("b")+". Was folgt daraus sicher?",
+      a:["Die drei Vektoren sind linear abhängig.", "Die drei Vektoren sind linear unabhängig.", agP("c")+" ist ein Vielfaches von "+agP("a")+".", agP("c")+" ist länger als "+agP("a")+"."], r:0,
+      s:"Lässt sich einer der Vektoren als Linearkombination der anderen schreiben, sind sie linear abhängig."
     },
     /* ---- 5 Geraden ---- */
     {
@@ -26329,7 +26347,7 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"Q1", titel:"Binomialverteilung",
 /* PAKET QUIZ maq1_analysis */
 Q_SAETZE.push({ fach:"Mathematik", stufe:"Q1", titel:"e-Funktion und Ableitungsregeln",
   unter:"Q1, Training: e-Funktion und ln, Kettenregel, Produktregel, Gleichungen mit e, Graphen und besondere Punkte, Wachstum und Zerfall. Ohne Taschenrechner.",
-  sekunden:45, bereiche:["e-Funktion und ln", "Kettenregel", "Produktregel", "Gleichungen, Logarithmen, Stammfunktion (eA)", "Graphen und besondere Punkte", "Wachstum und Zerfall"],
+  sekunden:45, bereiche:["e-Funktion, ln, einfache Gleichungen", "Kettenregel", "Produktregel", "Logarithmen, Ausklammern, Stammfunktion (eA)", "Graphen und besondere Punkte", "Wachstum und Zerfall"],
   fragen:jQ([
     [0, "Welche Ableitung hat $f(x) = e^{x}$?", ["$e^{x}$", "$x·e^{x - 1}$", "$e^{x - 1}$", "$ln(x)$"], "Die e-Funktion ist ihre eigene Ableitung. Die Potenzregel gilt nur, wenn $x$ in der Basis steht."],
     [0, "Welchen Wert hat $e^{0} + ln(1)$?", ["$1$", "$0$", "$2$", "$e$"], "$e^{0} = 1$ und $ln(1) = 0$"],
@@ -26348,11 +26366,11 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"Q1", titel:"e-Funktion und Ableitungsr
     [2, "Welche Ableitung hat $f(x) = (x + 2)·e^{-x}$?", ["$(-x - 1)·e^{-x}$", "$(x + 3)·e^{-x}$", "$-e^{-x}$", "$(1 - x)·e^{-x}$"], "$1·e^{-x} - (x + 2)·e^{-x}$, das Minus gilt für die ganze Klammer."],
     [2, "Es ist $u(2) = 1$, $u′(2) = 3$, $v(2) = 5$ und $v′(2) = 4$.<br>Wie groß ist $f′(2)$ für $f(x) = u(x)·v(x)$?", ["$19$", "$12$", "$17$", "$11$"], "$3·5 + 1·4 = 19$. 12 ist das Produkt der Ableitungen."],
     [2, "Bei welcher Funktion genügt die Faktorregel, um sie abzuleiten?", ["$f(x) = 7·e^{x}$", "$f(x) = x·e^{x}$", "$f(x) = x^{7}·e^{x}$", "$f(x) = (x + 7)·e^{x}$"], "7 ist eine Konstante. Bei den anderen hängen beide Faktoren von $x$ ab."],
-    [3, "Welche Lösung hat $e^{x} = 7$?", ["$x = ln(7)$", "$x = ~{7|e}$", "$x = e^{7}$", "$x = ~{1|7}$"], "$x$ steht im Exponenten, also logarithmieren."],
-    [3, "Welche Lösung hat $e^{2x} = e^{10}$?", ["$x = 5$", "$x = 10$", "$x = e^{5}$", "$x = ln(5)$"], "Exponenten vergleichen: $2x = 10$"],
+    [0, "Welche Lösung hat $e^{x} = 7$?", ["$x = ln(7)$", "$x = ~{7|e}$", "$x = e^{7}$", "$x = ~{1|7}$"], "$x$ steht im Exponenten, also logarithmieren."],
+    [0, "Welche Lösung hat $e^{2x} = e^{10}$?", ["$x = 5$", "$x = 10$", "$x = e^{5}$", "$x = ln(5)$"], "Exponenten vergleichen: $2x = 10$"],
     [4, "Welche Lösungen hat $(x - 4)·e^{x} = 0$?", ["nur $x = 4$", "nur $x = 0$", "$x = 0$ und $x = 4$", "nur $x = -4$"], "Ein Produkt ist null, wenn ein Faktor null ist. $e^{x}$ wird nie null."],
     [4, "Welche Lösung hat $e^{x} + 3 = 0$?", ["keine", "$x = ln(3)$", "$x = -ln(3)$", "$x = -3$"], "$e^{x} = -3$ ist unmöglich, denn $e^{x}$ ist immer positiv."],
-    [3, "Welche Lösung hat $ln(x) = 3$?", ["$x = e^{3}$", "$x = ln(3)$", "$x = 3e$", "$x = ~{3|e}$"], "Die e-Funktion macht den $ln$ rückgängig: $x = e^{3}$"],
+    [0, "Welche Lösung hat $ln(x) = 3$?", ["$x = e^{3}$", "$x = ln(3)$", "$x = 3e$", "$x = ~{3|e}$"], "Die e-Funktion macht den $ln$ rückgängig: $x = e^{3}$"],
     [3, "Welche Lösungen hat $e^{2x} - 4e^{x} = 0$?", ["nur $x = ln(4)$", "$x = 0$ und $x = ln(4)$", "$x = 0$ und $x = 4$", "nur $x = ln(2)$"], "Ausklammern: $e^{x}·(e^{x} - 4) = 0$. Der erste Faktor wird nie null."],
     [4, "Es gilt $f′(x) = (x - 3)·e^{x}$. Was hat der Graph von $f$ bei $x = 3$?", ["einen Tiefpunkt", "einen Hochpunkt", "einen Wendepunkt", "einen Sattelpunkt"], "$e^{x} > 0$, also wechselt $f′$ mit der Klammer von $-$ nach $+$."],
     [4, "Welche Gerade ist die Tangente an den Graphen von $f(x) = e^{x} + x$ im Punkt $P(0|1)$?", ["$y = 2x + 1$", "$y = x + 1$", "$y = 2x$", "$y = x + 2$"], "$f′(x) = e^{x} + 1$, also $f′(0) = 2$"],
@@ -28145,7 +28163,7 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"6", titel:"Daten und Zufall",
 /* PAKET QUIZ maq2_analysis */
 Q_SAETZE.push({ fach:"Mathematik", stufe:"Q2", titel:"Funktionenscharen und Analysis",
   unter:"Q2, Training: Funktionenscharen, Ortskurven, Integralfunktion; für eA: ln-Funktion, Umkehrfunktion, uneigentliche Integrale, Rotationsvolumen. Ohne Taschenrechner.",
-  sekunden:45, bereiche:["Scharen und Parameter", "Ortskurven", "Integralfunktion", "ln- und e-Funktion (eA)", "Umkehrfunktion (eA)", "Uneigentliche Integrale (eA)", "Rotationsvolumen (eA)"],
+  sekunden:45, bereiche:["Scharen und Parameter", "Ortskurven", "Integralfunktion", "ln-Funktion (eA)", "Umkehrfunktion (eA)", "Uneigentliche Integrale (eA)", "Rotationsvolumen (eA)"],
   fragen:jQ([
     [0, "Welche Ableitung nach $x$ hat $f_{a}(x) = a^{2}·x^{3} + a^{4}$?", ["$3a^{2}·x^{2}$", "$3a^{2}·x^{2} + 4a^{3}$", "$6a·x^{2}$", "$3a^{2}·x^{2} + a^{4}$"], "$a$ ist eine feste Zahl. Der Faktor $a^{2}$ bleibt, der Summand $a^{4}$ fällt weg."],
     [0, "Für welche Werte von $a$ hat $f_{a}(x) = x^{2} + a·x + 9$ genau eine Nullstelle?", ["$a = 6$ und $a = -6$", "$a = 3$ und $a = -3$", "nur für $a = 6$", "nur für $a = 0$"], "Dann ist $f_{a}(x) = (x + 3)^{2}$ oder $f_{a}(x) = (x - 3)^{2}$."],
@@ -28153,7 +28171,7 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"Q2", titel:"Funktionenscharen und Anal
       eDia({vorn:1, xmin:-3.5, xmax:3.5, ymin:-4, ymax:4, gx:1, gy:1, fn:[function(x){ return x < -2.7 ? 99 : x*x*x - 4*x; }]})],
     [0, "Welcher Punkt liegt auf jedem Graphen der Schar $f_{a}(x) = e^{a·x} + 2$?", ["$(0|3)$", "$(0|2)$", "$(0|1)$", "$(1|3)$"], "Für $x = 0$ fällt $a$ weg: $e^{0} + 2 = 3$"],
     [0, "Für jedes $a$ gilt $f_{a}'(a) = 0$. Was folgt daraus sicher für den Graphen von $f_{a}$ bei $x = a$?", ["Er hat dort eine waagerechte Tangente.", "Er hat dort einen Hoch- oder Tiefpunkt.", "Er hat dort einen Sattelpunkt.", "Er schneidet dort die $x$-Achse."], "$f_{a}'(a) = 0$ ist nur notwendig für ein Extremum. Es könnte auch ein Sattelpunkt sein."],
-    [3, "An welcher Stelle hat $f_{a}(x) = e^{x} - a·x$ mit $a > 0$ ein Minimum?", ["$x = ln(a)$", "$x = a$", "$x = e^{a}$", "$x = 0$"], "$f_{a}'(x) = e^{x} - a = 0$, also $e^{x} = a$ und $x = ln(a)$"],
+    [0, "An welcher Stelle hat $f_{a}(x) = e^{x} - a·x$ mit $a > 0$ ein Minimum?", ["$x = ln(a)$", "$x = a$", "$x = e^{a}$", "$x = 0$"], "$f_{a}'(x) = e^{x} - a = 0$, also $e^{x} = a$ und $x = ln(a)$"],
     [1, "Die Hochpunkte einer Schar sind $H_{a}(a - 2|a)$. Welche Gleichung hat die Ortskurve?", ["$y = x + 2$", "$y = x - 2$", "$y = 2 - x$", "$y = x$"], "$x = a - 2$, also $a = x + 2$. Das ist die $y$-Koordinate."],
     [1, "Die Wendepunkte einer Schar sind $W_{a}(~{1|a}|a^{2})$ mit $a > 0$. Welche Gleichung hat die Ortskurve?", ["$y = ~{1|x^{2}}$", "$y = x^{2}$", "$y = ~{1|x}$", "$y = √{x}$"], "$a = ~{1|x}$ einsetzen: $y = (~{1|x})^{2}$"],
     [1, "Welche Ortskurve haben die Hochpunkte?", ["$y = x^{2}$", "$y = x + 2$", "$y = 2x$", "$y = -x^{2}$"], "$(-1|1)$, $(1|1)$ und $(2|4)$ erfüllen nur $y = x^{2}$.",
@@ -28184,7 +28202,8 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"Q2", titel:"Funktionenscharen und Anal
     [6, "Der Graph von $f(x) = √{2x}$ rotiert über $[0;3]$ um die $x$-Achse. Welches Volumen entsteht?", ["$9π$", "$18π$", "$6π$", "$3π$"], "$π·∫_{0}^{3} 2x dx = π·3^{2} = 9π$"],
     [6, "Der Graph von $f(x) = √{9 - x^{2}}$ rotiert über $[-3;3]$ um die $x$-Achse. Welcher Körper entsteht?", ["Kugel mit Radius 3", "Halbkugel mit Radius 3", "Kugel mit Radius 9", "Zylinder mit Radius 3"], "Der Graph ist ein Halbkreis mit Radius 3. Seine Rotation ergibt die ganze Kugel."],
     [6, "Alle Funktionswerte von $f$ werden verdoppelt. Was passiert mit dem Rotationsvolumen über $[a;b]$?", ["Es wird viermal so groß.", "Es wird doppelt so groß.", "Es wird achtmal so groß.", "Es bleibt gleich groß."], "Im Integral steht $(2·f(x))^{2} = 4·(f(x))^{2}$. Die Länge $b - a$ bleibt."],
-    [6, "Die Fläche zwischen $f(x) = 3$ und $g(x) = 1$ über $[0;4]$ rotiert um die $x$-Achse. Welches Volumen entsteht?", ["$32π$", "$16π$", "$8π$", "$40π$"], "Großer minus kleiner Zylinder: $36π - 4π = 32π$. $16π$ entsteht aus $(3 - 1)^{2}$."]
+    [6, "Die Fläche zwischen $f(x) = 3$ und $g(x) = 1$ über $[0;4]$ rotiert um die $x$-Achse. Welches Volumen entsteht?", ["$32π$", "$16π$", "$8π$", "$40π$"], "Großer minus kleiner Zylinder: $36π - 4π = 32π$. $16π$ entsteht aus $(3 - 1)^{2}$."],
+    [0, "Welche Steigung hat die Wendetangente von $f_{a}(x) = x^{3} - 3a·x^{2}$ mit $a > 0$?", ["$-3a^{2}$", "$0$", "$-2a^{3}$", "$3a^{2}$"], "$f_{a}''(x) = 6x - 6a = 0$ für $x = a$, dann $f_{a}'(a) = 3a^{2} - 6a^{2} = -3a^{2}$. $-2a^{3}$ ist die $y$-Koordinate des Wendepunkts."]
   ])
 });
 /* ENDE PAKET maq2_analysis */
@@ -38910,16 +38929,39 @@ function srParallel(){
   if(srMinus(u) > 1) return null;
   return srTripel("Welcher Vektor ist parallel dazu?", srV(u), r, i, fl(i), j, fl(j), [h(i), h(j)], "Parallel heißt: ein Vielfaches, hier mal " + srKlammer(k) + ".", srV);
 }
+/* Begriffe zum Skalarprodukt aus der E-Phase (12/2026) und Aufgaben zum Winkel.
+   Als Generator, weil das Turnier sonst zuerst nur die festen Fragen zieht. */
+var SRQ1_SKALARFRAGEN = srEnListe("Skalarprodukt und Winkel", [
+  [1, "Wann stehen zwei Vektoren (nicht der Nullvektor) senkrecht zueinander?", "Skalarprodukt 0", "Skalarprodukt 1", "gleich lang", "Vielfache voneinander", "Senkrecht genau dann, wenn " + agP("a") + " ∘ " + agP("b") + " = 0."],
+  [2, "Das Skalarprodukt zweier Vektoren ist negativ. Der Winkel zwischen ihnen ist …", "größer als 90°", "kleiner als 90°", "genau 90°", "genau 0°", "Der Kosinus ist dann negativ, also liegt der Winkel über 90°."],
+  [2, "Was ist das Ergebnis eines Skalarprodukts?", "eine Zahl", "ein Vektor", "ein Punkt", "ein Winkel", "Man addiert die drei Produkte."],
+  [3, agP("a") + " ∘ " + agP("a") + " ist gleich …", eM("|") + agP("a") + eM("|²"), eM("|") + agP("a") + eM("|"), "0", "1", "a₁² + a₂² + a₃² ist das Quadrat der Länge."]
+]);
+function srSkalarWinkel(){
+  var x = Math.random(), p = srZufall(2, 6), q = srZufall(2, 6), n = p * q, c = srAus([60, 120, 90, 0]), v = { 60:n / 2, 120:-n / 2, 90:0, 0:n }[c], l, r;
+  function lg(b, z){ return eM("|") + agP(b) + eM("| = " + z); }
+  if(x < 0.35) return srAus(SRQ1_SKALARFRAGEN);
+  if(n % 2) return null;
+  l = { 60:"0,5", 120:"−0,5", 90:"0", 0:"1" }[c];
+  if(x < 0.7) return { auftrag:"Skalarprodukt und Winkel", q:agP("a") + " ∘ " + agP("b") + " = " + srD(v) + ", " + lg("a", p) + ", " + lg("b", q) + ". Winkel?",
+    a:{ 60:["60°", "30°", "120°", "0,5°"], 120:["120°", "60°", "150°", "−60°"], 90:["90°", "0°", "45°", "180°"], 0:["0°", "90°", "180°", "45°"] }[c],
+    s:"cos φ = " + srD(v) + " : (" + p + " · " + q + ") = " + l + ", also φ = " + c + "°." };
+  r = { 60:[v, n, p + q, -v], 120:[v, -v, -n, p + q], 90:[0, n, p + q, 1], 0:[n, 0, p + q, -n] }[c];
+  if(r.some(function(y, i){ return r.indexOf(y) !== i; })) return null;
+  return { auftrag:"Skalarprodukt und Winkel", q:lg("a", p) + ", " + lg("b", q) + ", Winkel " + c + "°. " + agP("a") + " ∘ " + agP("b") + " = ?",
+    a:r.map(srD), s:p + " · " + q + " · cos " + c + "° = " + n + " · " + srKlammer(c === 60 ? 0.5 : c === 120 ? -0.5 : c ? 0 : 1) + " = " + srD(v) + "." };
+}
 var SRQ1_VEKTOREN = {
   kurz:"vektoren", fach:"Mathematik", stufe:"Q1", titel:"Vektoren und Geraden",
-  unter:"Verbindungsvektor, Skalarprodukt, Betrag, Geraden im Kopf",
+  unter:"Verbindungsvektor, Skalarprodukt, Winkel, Betrag, Geraden im Kopf",
   bereiche:[
     {name:"Verbindungsvektor", neu:srVerbind},
     {name:"Skalarprodukt", neu:srSkalar},
     {name:"Orthogonale Vektoren", neu:srOrtho},
     {name:"Betrag", neu:srBetrag},
     {name:"Punkt auf der Geraden", neu:srGerade},
-    {name:"Parallele Vektoren", neu:srParallel}
+    {name:"Parallele Vektoren", neu:srParallel},
+    {name:"Skalarprodukt und Winkel", neu:srSkalarWinkel}
   ]
 };
 
@@ -40584,23 +40626,6 @@ function srEBetrag(t, p){
     s:(ab ? agP("AB") + " = " + srV(v) + ", " : "") + v.map(function(x){ return srKlammer(x) + "²"; }).join(" + ") + " = " + S + ", √" + S + " = " + w,
     falsch:[[S, "Am Ende noch die Wurzel ziehen."], [b, "Erst jede Koordinate quadrieren."]].concat(mw ? [[mw, "Auch das Quadrat einer negativen Zahl ist positiv."]] : [], [[2 * b, "Quadrieren heißt nicht verdoppeln."], [w + 1], [w - 1], [w + 2], [w - 2]]) });
 }
-/* [t, a, b, i, j]: Skalarprodukt, Fehler: Vorzeichen oder plus statt mal */
-function srESkalar(t, p){
-  var a = p[1], b = p[2], i = p[3], j = p[4], q = srDrei(function(k){ return a[k] * b[k]; }), r = q[0] + q[1] + q[2];
-  function d(k){ return a[k] < 0 || b[k] < 0 ? -2 * q[k] : a[k] + b[k] - q[k]; }
-  function h(k){ return (k + 1) + ". Produkt: " + srD(a[k]) + " · " + srKlammer(b[k]) + " = " + srD(q[k]) + "."; }
-  return srVier("Skalarprodukt", srV(a) + " · " + srV(b) + " = ?", [r, r + d(i), r + d(j), r + d(i) + d(j)].map(srD), [h(i), h(j)],
-    srDrei(function(k){ return k ? (q[k] < 0 ? " − " : " + ") + Math.abs(q[k]) : srD(q[k]); }).join("") + " = " + srD(r));
-}
-/* [t, a, b mit null an der Stelle k]: fuer welche Zahl z ist das Skalarprodukt 0? */
-function srEOrtho(t, p){
-  var a = p[1], b = p[2], k = p[3], S = 0, f, l;
-  b.forEach(function(x, m){ if(m !== k) S += a[m] * x; });
-  l = b.map(function(x, m){ return m === k ? "<i>z</i>" : srD(x); });
-  f = -S / a[k];
-  return srVorz("Für welche Zahl " + eM("z") + " sind die Vektoren senkrecht?", srV(a) + srGes(agV(l[0], l[1], l[2])), f, -S,
-    ["Prüfe das Vorzeichen: Das Skalarprodukt muss 0 sein.", "Am Ende noch durch " + srD(a[k]) + " teilen."], "Skalarprodukt " + srD(S) + (a[k] < 0 ? " − " : " + ") + Math.abs(a[k]) + " · " + eM("z") + " = 0, also " + eM("z = " + srD(f)));
-}
 /* [t, Stuetzpunkt, Richtung, Parameterwert, i, j] */
 function srEGer(t, p){
   var P = p[1], u = p[2], w = p[3], i = p[4], j = p[5], o = srDrei(function(k){ return P[k] + w * u[k]; });
@@ -40677,15 +40702,34 @@ var SRE_BETRAG = srEnFest(srEBetrag, [[1, [1, 2, 2]], [1, [0, 3, 4]], [1, [2, 3,
     [3, "Wie erhält man den Einheitsvektor zu " + agP("a") + "?", agP("a") + " durch " + eM("|") + agP("a") + eM("|") + " teilen", agP("a") + " mit " + eM("|") + agP("a") + eM("|") + " malnehmen", "jede Koordinate durch 3 teilen", "durch die Summe der Koordinaten teilen", "Dann hat er die Länge 1 und dieselbe Richtung."],
     [3, "Ein Dreieck hat die Seitenlängen 3, 4 und 5. Hat es einen rechten Winkel?", "ja, weil 3² + 4² = 5²", "nein", "nur, wenn es gleichschenklig ist", "ja, weil 3 + 4 > 5", "Umkehrung des Satzes von Pythagoras: 9 + 16 = 25."]
   ]));
-var SRE_SKALAR = srEnFest(srESkalar, [[1, [1, 2, 3], [4, 1, 3], 0, 2], [1, [2, 0, 1], [3, 5, 4], 1, 2], [2, [1, -2, 3], [4, 1, 2], 1, 2], [2, [3, 1, -1], [2, 4, 5], 2, 0], [2, [-2, 3, 1], [4, 1, 3], 0, 1],
-    [2, [2, 2, -1], [1, -3, 4], 1, 2], [3, [-1, 4, 2], [3, -2, 5], 0, 1], [3, [3, -2, 4], [-1, 3, 2], 1, 0], [3, [2, -3, -1], [-4, 1, 3], 0, 1]])
-  .concat(srEnFest(srEOrtho, [[2, [2, -1, 2], [3, 4, 0], 2], [2, [1, 3, 2], [4, 0, 1], 1], [3, [2, 1, -1], [0, 5, 3], 0], [3, [3, -2, 4], [2, -1, 0], 2]]))
-  .concat(srEnListe("Skalarprodukt", [
-    [1, "Wann stehen zwei Vektoren (nicht der Nullvektor) senkrecht zueinander?", "Skalarprodukt 0", "Skalarprodukt 1", "gleich lang", "Vielfache voneinander", "Senkrecht genau dann, wenn " + agP("a") + " · " + agP("b") + " = 0."],
-    [2, "Das Skalarprodukt zweier Vektoren ist negativ. Der Winkel zwischen ihnen ist …", "stumpf", "spitz", "ein rechter", "null", "Der Kosinus ist dann negativ, also liegt der Winkel zwischen 90° und 180°."],
-    [2, "Was ist das Ergebnis eines Skalarprodukts?", "eine Zahl", "ein Vektor", "ein Punkt", "ein Winkel", "Man addiert die drei Produkte."],
-    [3, agP("a") + " · " + agP("a") + " ist gleich …", eM("|") + agP("a") + eM("|²"), eM("|") + agP("a") + eM("|"), "0", "1", "a₁² + a₂² + a₃² ist das Quadrat der Länge."],
-    [3, agP("a") + " · " + agP("b") + " = 6, " + eM("|") + agP("a") + eM("| = 3") + ", " + eM("|") + agP("b") + eM("| = 4") + ". Winkel?", "60°", "30°", "120°", "0,5°", "cos φ = 6 : 12 = 0,5, also φ = 60°."]
+/* ohne Hinweise, 18 Aufgaben: die Stellen stehen im Turnier */
+var SRE_LINEAR = srEnListe("Linearkombination: Was kommt heraus?", [
+    [1, "2 · " + srV([1, 0, 1]) + " + " + srV([0, 3, 1]), srV([2, 3, 3]), srV([1, 3, 2]), srV([2, 3, 2]), srV([2, 6, 4]), "Erst verdoppeln, dann addieren: Zeile III ist 2 + 1 = 3."],
+    [1, srV([1, 2, 0]) + " + 3 · " + srV([0, 1, 1]), srV([1, 5, 3]), srV([1, 3, 1]), srV([3, 9, 3]), srV([1, 5, 1]), "Zeile II: 2 + 3 · 1 = 5, Zeile III: 0 + 3 · 1 = 3."],
+    [2, "2 · " + srV([1, -1, 2]) + " − " + srV([3, 0, 1]), srV([-1, -2, 3]), srV([5, -2, 5]), srV([-1, -2, 5]), srV([-2, -1, 1]), "Zeile I: 2 − 3 = −1, Zeile III: 4 − 1 = 3."],
+    [2, "3 · " + srV([1, 1, 0]) + " + 2 · " + srV([0, -1, 2]), srV([3, 1, 4]), srV([3, 5, 4]), srV([3, 1, 2]), srV([1, 0, 2]), "Zeile II: 3 − 2 = 1, Zeile III: 0 + 4 = 4."],
+    [2, "2 · " + srV([1, 0, 1]) + " − " + srV([2, 1, -3]), srV([0, -1, 5]), srV([4, 1, -1]), srV([0, -1, -1]), srV([0, 1, 5]), "Zeile II: 0 − 1 = −1, Zeile III: 2 − (−3) = 5."]
+  ])
+  .concat(srEnListe("Für welche Zahl <i>r</i> stimmt die Gleichung?", [
+    [1, eM("r") + " · " + srV([1, -2, 3]) + " = " + srV([4, -8, 12]), "4", "−4", "3", "8", "In jeder Zeile ist der Faktor 4."],
+    [1, eM("r") + " · " + srV([2, 0, -1]) + " = " + srV([-6, 0, 3]), "−3", "3", "−8", "−2", "2 · (−3) = −6 und (−1) · (−3) = 3."]
+  ]))
+  .concat(srEnListe("Welche Zahlen passen?", [
+    [2, eM("r") + " · " + srV([1, 0, 1]) + " + " + eM("s") + " · " + srV([0, 1, 1]) + " = " + srV([2, 5, 7]), eM("r = 2, s = 5"), eM("r = 5, s = 2"), eM("r = 2, s = 7"), eM("r = 7, s = 5"), "Zeile I: r = 2, Zeile II: s = 5, Probe in III: 2 + 5 = 7."],
+    [3, eM("r") + " · " + srV([1, 0, 2]) + " + " + eM("s") + " · " + srV([0, 1, -1]) + " = " + srV([4, 3, 5]), eM("r = 4, s = 3"), eM("r = 3, s = 4"), eM("r = 4, s = −3"), eM("r = 5, s = 3"), "Zeile I: r = 4, Zeile II: s = 3, Probe in III: 8 − 3 = 5."],
+    [3, eM("r") + " · " + srV([1, 1, 0]) + " + " + eM("s") + " · " + srV([0, 1, 1]) + " = " + srV([2, -1, -3]), eM("r = 2, s = −3"), eM("r = 2, s = −1"), eM("r = −3, s = 2"), eM("r = 2, s = 3"), "Zeile I: r = 2, Zeile III: s = −3, Probe in II: 2 − 3 = −1."]
+  ]))
+  .concat(srEnListe("Für welche Zahl <i>z</i> sind die Vektoren linear abhängig?", [
+    [2, srV([1, 2, 3]) + srGes(agV(2, 4, "<i>z</i>")), "6", "5", "−6", "3", "Der Faktor ist 2, also z = 2 · 3 = 6."],
+    [2, srV([3, -1, 2]) + srGes(agV("−6", 2, "<i>z</i>")), "−4", "4", "−7", "−1", "Der Faktor ist −2, also z = −2 · 2 = −4."],
+    [3, agV(4, "<i>z</i>", "−2") + srGes(srV([-2, 3, 1])), "−6", "6", "−3", "1,5", "Der Faktor ist −2, also z = −2 · 3 = −6."],
+    [3, agV("<i>z</i>", 6, 3) + srGes(srV([2, 4, 2])), "3", "4", "1", "5", "Der Faktor ist 1,5, also z = 1,5 · 2 = 3."]
+  ]))
+  .concat(srEnListe("Lineare Abhängigkeit", [
+    [1, "Zwei Vektoren (nicht der Nullvektor) sind linear abhängig, wenn …", "einer ein Vielfaches des anderen ist", "sie gleich lang sind", "sie senkrecht zueinander stehen", "ihre Koordinaten dieselbe Summe haben", "Ihre Pfeile verlaufen dann parallel, mit gleicher oder entgegengesetzter Richtung."],
+    [2, "Welcher Vektor ist linear abhängig von " + srV([2, -4, 6]) + "?", srV([-1, 2, -3]), srV([1, -2, -3]), srV([4, -2, 8]), srV([1, 2, 3]), "Der Faktor −0,5 passt in jeder Zeile: 2 · (−0,5) = −1."],
+    [2, "Es gilt " + agP("c") + " = " + agP("a") + " + 3 · " + agP("b") + ". Die drei Vektoren sind sicher …", "linear abhängig", "linear unabhängig", "parallel", "gleich lang", "Einer ist eine Linearkombination der beiden anderen."],
+    [3, "Drei Vektoren liegen in einer Ebene. Sie sind sicher …", "linear abhängig", "linear unabhängig", "parallel", "gleich lang", "Dann ist mindestens einer eine Linearkombination der anderen."]
   ]));
 var SRE_GERADEN = srEnFest(srEGer, [[1, [1, 0, 2], [2, -1, 1], 3, 0, 2], [1, [2, 1, 0], [1, 2, 3], 2, 1, 2], [2, [0, 3, 1], [2, 1, -1], -1, 0, 1], [2, [1, -2, 4], [3, 2, -1], 2, 1, 0],
     [2, [3, 1, -2], [-1, 2, 2], 3, 2, 0], [3, [-2, 4, 1], [2, -3, 1], -2, 0, 2], [3, [5, -1, 0], [-2, 1, 3], 4, 2, 1]])
@@ -40710,13 +40754,13 @@ var SRE_LAGE = srEnFest(srELage2, [
 ]));
 var SRE_VEKTOREN_E = {
   kurz:"vektorene", fach:"Mathematik", stufe:"E", titel:"Vektoren und Geraden",
-  unter:"Punkte im Raum, Verschiebungsvektoren, Rechnen, Betrag, Skalarprodukt, Geraden, Lage im Kopf", standard:15,
+  unter:"Punkte im Raum, Verschiebungsvektoren, Rechnen, Betrag, Linearkombination, Geraden, Lage im Kopf", standard:15,
   bereiche:[
     {name:"Punkte im Raum", fragen:SRE_PUNKTE},
     {name:"Orts- und Verschiebungsvektoren", fragen:SRE_VEKTOREN},
     {name:"Rechnen mit Vektoren", fragen:SRE_RECHNEN},
     {name:"Betrag und Abstand", fragen:SRE_BETRAG},
-    {name:"Skalarprodukt", fragen:SRE_SKALAR},
+    {name:"Linearkombination, lineare Abhängigkeit", fragen:SRE_LINEAR},
     {name:"Geraden", fragen:SRE_GERADEN},
     {name:"Lage zweier Geraden", fragen:SRE_LAGE}
   ]
@@ -44338,8 +44382,8 @@ var SN_SAETZE = [SN_QUADRAT9,
     "$f′(x) = 2e^{2x}$ # Ableitung # Leite $f(x) = e^{2x}$ ab.",
     "$f′(x) = (1 + x) · e^{x}$ # Ableitung # Leite $f(x) = x · e^{x}$ ab.",
     "$f′(x) = −e^{−x}$ # Ableitung # Leite $f(x) = e^{−x}$ ab.",
-    "$x = ln(5)$ # Lösung einer Gleichung # Löse $e^{x} = 5$. (eA)",
-    "$x = 0$ # Lösung einer Gleichung # Löse $e^{x} = 1$. (eA)",
+    "$x = ln(5)$ # Lösung einer Gleichung # Löse $e^{x} = 5$.",
+    "$x = 0$ # Lösung einer Gleichung # Löse $e^{x} = 1$.",
     "1 # Wert # Berechne $ln(e)$.",
     "0 # Wert # Berechne $ln(1)$.",
     "keine Nullstelle # Anzahl # Wie viele Nullstellen hat $f(x) = e^{x}$?",
@@ -49355,7 +49399,7 @@ klPaket({ k:"maestochastik", fach:"Mathematik", stufe:"E", titel:"Stochastik-Gru
 
 /* PAKET SPIELE maq2_analysis_klein */
 klPaket({ k:"maq2analysis", fach:"Mathematik", stufe:"Q2", titel:"Funktionenscharen und Analysis",
-  fehler:{ unter:"Parameter, Ortskurven, Integralfunktion; für eA: ln-Funktion, Umkehrfunktion, uneigentliche Integrale, Rotationsvolumen", a:[
+  fehler:{ unter:"Parameter, Ortskurven, Wendetangente, Integralfunktion; für eA: ln-Funktion, Umkehrfunktion, uneigentliche Integrale, Rotationsvolumen", a:[
     ["Bestimmen Sie die Wendestelle von $f_{a}$ in Abhängigkeit von $a$.", "$f_{a}(x) = x^{3} - 6a·x^{2} + a^{3}$", ["$f_{a}'(x) = 3x^{2} - 12a·x$", "$f_{a}''(x) = 6x - 12$", "$6x - 12 = 0$, also $x = 2$", "Für jedes $a$ liegt die Wendestelle bei 2."], 2, "Parameter beim Ableiten verloren", "$f_{a}''(x) = 6x - 12a$",
       "Der Faktor $a$ bleibt beim Ableiten stehen, genau wie die 12. Richtig ist $x = 2a$."],
     ["Für welche Werte von $a$ hat $f_{a}$ zwei Nullstellen?", "$f_{a}(x) = x^{2} + 2a·x + 16$", ["$p,q$-Formel: $x = -a ± √{a^{2} - 16}$", "Bedingung: $a^{2} - 16 > 0$, also $a^{2} > 16$", "Das gilt genau für $a > 4$.", "Für $a = -5$ gibt es also keine zwei Nullstellen."], 3, "Negative Werte des Parameters vergessen", "Das gilt genau für $a > 4$ oder $a < -4$.",
@@ -49372,7 +49416,9 @@ klPaket({ k:"maq2analysis", fach:"Mathematik", stufe:"Q2", titel:"Funktionenscha
     ["Berechnen Sie das uneigentliche Integral. (eA)", "$∫_{0}^{∞} 10e^{-2x} dx$", ["Stammfunktion: $F(x) = -5e^{-2x}$", "Untere Grenze: $F(0) = -5·e^{0} = -5·0 = 0$", "Für $b → ∞$ geht $F(b)$ gegen 0.", "Der Wert ist $0 - 0 = 0$."], 2, "$e^{0}$ falsch berechnet", "Untere Grenze: $F(0) = -5·e^{0} = -5·1 = -5$",
       "$e^{0}$ ist 1. Der Wert ist $0 - (-5) = 5$. Null kann nicht stimmen, denn der Graph liegt ganz über der $x$-Achse."],
     ["Der Graph von $f$ rotiert über $[0;1]$ um die $x$-Achse. Berechnen Sie das Volumen. (eA)", "$f(x) = x^{2} + 1$", ["Ansatz: $V = π·∫_{0}^{1} (x^{2} + 1)^{2} dx$", "Ausmultipliziert: $(x^{2} + 1)^{2} = x^{4} + 1$", "$V = π·(~{1|5} + 1) = ~{6|5}π$", "Das Volumen beträgt etwa 3,77 VE."], 2, "Gemischtes Glied vergessen", "Ausmultipliziert: $(x^{2} + 1)^{2} = x^{4} + 2x^{2} + 1$",
-      "Erste binomische Formel. $V = π·(~{1|5} + ~{2|3} + 1) = ~{28|15}π ≈ 5,86$"]
+      "Erste binomische Formel. $V = π·(~{1|5} + ~{2|3} + 1) = ~{28|15}π ≈ 5,86$"],
+    ["Bestimmen Sie die Gleichung der Wendetangente.", "$f(x) = x^{3} + 3x^{2}$", ["$f''(x) = 6x + 6 = 0$, also $x = -1$. $f‴(-1) = 6 ≠ 0$", "$f(-1) = -1 + 3 = 2$, also $W(-1|2)$", "$f'(-1) = 3 - 6 = -3$, also $t(x) = -3x + b$", "$W$ einsetzen: $2 = -3 + b$", "$b = 5$, also $t(x) = -3x + 5$"], 4, "Vorzeichen des x-Werts beim Einsetzen verloren", "$W$ einsetzen: $2 = -3·(-1) + b = 3 + b$",
+      "Minus mal Minus ergibt Plus, also $b = -1$ und $t(x) = -3x - 1$. Probe: $t(-1) = 3 - 1 = 2$ stimmt."]
   ] },
   memory:{ unter:"Fachwörter, Graphen und Terme, Gründe, Ansätze und typische Fehler, auch zu den Themen für eA", a:[
     ["begriff", "Begriff # Funktionen&shy;schar", "Bedeutung # Term mit Parameter: Jeder Wert liefert eine andere Funktion.", "Bei $f_{a}(x) = a·x^{2}$ gehört zu jedem $a$ ein eigener Graph."],
@@ -49837,11 +49883,11 @@ klPaket({ k:"maq1analysis", fach:"Mathematik", stufe:"Q1", titel:"e-Funktion und
   fehler:{ unter:"Ableitungsregeln, Gleichungen mit e, Tangente, Graph der Ableitung und Wachstum", a:[
     ["Leiten Sie $f$ ab.", "$f(x) = (2x + 3)·e^{2x}$", ["Produktregel mit $u(x) = 2x + 3$ und $v(x) = e^{2x}$", "$u′(x) = 2$ und $v′(x) = e^{2x}$", "$f′(x) = 2·e^{2x} + (2x + 3)·e^{2x}$", "$f′(x) = (2x + 5)·e^{2x}$"], 2, "Innere Ableitung vergessen", "$u′(x) = 2$ und $v′(x) = 2e^{2x}$",
       "$e^{2x}$ ist verkettet, die innere Ableitung ist 2. Richtig ist $f′(x) = (4x + 8)·e^{2x}$."],
-    ["Lösen Sie die Gleichung. (eA)", "$e^{x} + 4 = 10$", ["Logarithmieren: $x + ln(4) = ln(10)$", "$x = ln(10) - ln(4)$", "$x = ln(2,5) ≈ 0,92$"], 1, "Summe gliedweise logarithmiert", "Zuerst 4 subtrahieren: $e^{x} = 6$",
+    ["Lösen Sie die Gleichung.", "$e^{x} + 4 = 10$", ["Logarithmieren: $x + ln(4) = ln(10)$", "$x = ln(10) - ln(4)$", "$x = ln(2,5) ≈ 0,92$"], 1, "Summe gliedweise logarithmiert", "Zuerst 4 subtrahieren: $e^{x} = 6$",
       "$ln(e^{x} + 4)$ ist nicht $x + ln(4)$. Richtig ist $x = ln(6) ≈ 1,79$."],
     ["Bestimmen Sie die Gleichung der Tangente an den Graphen von $f$ an der Stelle 1.", "$f(x) = x·e^{x}$", ["$f′(x) = (x + 1)·e^{x}$, Steigung $f′(1) = 2e$", "Gemeinsamer Punkt: $P(1|e)$", "$y$-Achsenabschnitt der Tangente: $b = e$", "Tangente: $y = 2e·x + e$"], 3, "$y$-Wert des Punkts als Achsenabschnitt genommen", "$P$ einsetzen: $e = 2e·1 + b$, also $b = -e$",
       "$P$ liegt nicht auf der $y$-Achse. Richtig ist $y = 2e·x - e$."],
-    ["Ein Bestand von 50 Pilzen wächst exponentiell um 20 % pro Tag. Bestimmen Sie $f(t) = a·e^{k·t}$ ($t$ in Tagen) und den Bestand nach 3 Tagen. (eA)", "", ["Anfangsbestand: $a = 50$", "20 % Wachstum pro Tag bedeutet $k = 0,2$.", "$f(t) = 50·e^{0,2t}$", "$f(3) ≈ 91$, also etwa 91 Pilze"], 2, "Prozentsatz für die Zahl $k$ gehalten", "20 % Wachstum pro Tag bedeutet $e^{k} = 1,2$, also $k = ln(1,2) ≈ 0,182$.",
+    ["Ein Bestand von 50 Pilzen wächst exponentiell um 20 % pro Tag. Bestimmen Sie $f(t) = a·e^{k·t}$ ($t$ in Tagen) und den Bestand nach 3 Tagen.", "", ["Anfangsbestand: $a = 50$", "20 % Wachstum pro Tag bedeutet $k = 0,2$.", "$f(t) = 50·e^{0,2t}$", "$f(3) ≈ 91$, also etwa 91 Pilze"], 2, "Prozentsatz für die Zahl $k$ gehalten", "20 % Wachstum pro Tag bedeutet $e^{k} = 1,2$, also $k = ln(1,2) ≈ 0,182$.",
       "Pro Tag wird mit 1,2 multipliziert. Nach 3 Tagen sind es $50·1,2^{3} ≈ 86$ Pilze."],
     ["Gezeigt ist der Graph von $f′$. Untersuchen Sie den Graphen von $f$ an den Stellen $-1$ und 0.", "", ["$f′$ wechselt bei $x = -1$ von $-$ nach $+$.", "Dort hat der Graph von $f$ einen Tiefpunkt.", "$f′$ hat bei $x = 0$ ein Maximum.", "Dort hat der Graph von $f$ einen Hochpunkt.", "Für $x > 0$ fällt der Graph von $f$."], 4, "Graph von $f′$ wie den Graphen von $f$ gelesen", "Dort hat der Graph von $f$ einen Wendepunkt.",
       "$f′(0)$ ist nicht 0, sondern die größte Steigung. Auch für $x > 0$ ist $f′(x) > 0$, $f$ steigt also weiter.", eDia({vorn:1, xmin:-2, xmax:5, ymin:-2, ymax:3, gx:1, gy:1, yname:maq1aF, fn:[function(x){ return 2*(x + 1)*Math.exp(-x); }]})],
@@ -49928,7 +49974,7 @@ klPaket({ k:"maq1analysis", fach:"Mathematik", stufe:"Q1", titel:"e-Funktion und
       [3, "Ableitung von", "$f(x) = x·e^{2x}$", ["$(1 + 2x)·e^{2x}$", "$2e^{2x}$", "$(1 + x)·e^{2x}$", "$2x·e^{2x}$"], "$1·e^{2x} + x·2e^{2x}$", ["Faktoren nicht einzeln ableiten.", "Die innere Ableitung 2 fehlt.", "Der Summand $1·e^{2x}$ fehlt."]],
       [1, "Ableitung von", "$f(x) = e^{x} + x^{2}$", ["$e^{x} + 2x$", "$2x·e^{x}$", "$e^{x} + 2$", "$x·e^{x} + 2x$"], "Summanden einzeln ableiten", ["Es bleibt eine Summe.", "$x^{2}$ hat die Ableitung $2x$.", "$e^{x}$ hat die Ableitung $e^{x}$."]],
       [2, "Innere Funktion von", "$f(x) = (x^{3} + 2)^{5}$", ["$x^{3} + 2$", "$x^{5}$", "$3x^{2}$", "$x^{3}$"], "Die Klammer wird zuerst berechnet.", ["Das ist die äußere Funktion.", "Das ist die innere Ableitung.", "Auch $+2$ gehört dazu."]]],
-    ["Gleichungen und Logarithmen (eA)",
+    ["Gleichungen und Logarithmen",
       [1, "$e^{3x} = 1$", "$x = $ ?", ["$0$", "$~{1|3}$", "$1$", "$~{ln(3)|3}$"], "$3x = ln(1) = 0$", ["Es gilt $3x = ln(1)$, nicht $3x = 1$.", "$e^{3}$ ist nicht 1.", "Rechts steht 1, nicht 3."]],
       [2, "$2e^{x} = 12$", "$x = $ ?", ["$ln(6)$", "$~{1|2}·ln(12)$", "$ln(24)$", "$ln(10)$"], "$e^{x} = 6$", ["Zuerst durch 2 teilen, dann logarithmieren.", "Durch 2 teilen, nicht multiplizieren.", "Durch 2 teilen, nicht 2 abziehen."]],
       [1, "$e^{x} - 3 = 5$", "$x = $ ?", ["$ln(8)$", "$ln(2)$", "$ln(15)$", "$8$"], "$e^{x} = 8$", ["3 addieren, nicht subtrahieren.", "3 addieren, nicht multiplizieren.", "Logarithmieren Sie noch."]],
@@ -49937,9 +49983,9 @@ klPaket({ k:"maq1analysis", fach:"Mathematik", stufe:"Q1", titel:"e-Funktion und
       [1, "$ln(x) = 0$", "$x = $ ?", ["$1$", "$0$", "$e$", "$-1$"], "$x = e^{0} = 1$", ["$ln(0)$ gibt es nicht.", "$ln(e)$ ist 1.", "$ln(-1)$ gibt es nicht."]],
       [3, "$e^{2x} = 16$", "$x = $ ?", ["$ln(4)$", "$ln(8)$", "$2·ln(16)$", "$8$"], "$(e^{x})^{2} = 16$, also $e^{x} = 4$", ["Halbiert wird $ln(16)$, nicht die 16.", "Durch 2 teilen, nicht multiplizieren.", "Es fehlt der Logarithmus."]],
       [3, "$e^{-x} = 2$", "$x = $ ?", ["$-ln(2)$", "$ln(2)$", "$-2$", "keine Lösung"], "$-x = ln(2)$", ["Es ist $-x = ln(2)$.", "Es fehlt der Logarithmus.", "$e^{-x}$ nimmt jeden positiven Wert an, auch 2."]],
-      [2, "Schreiben Sie als einen Logarithmus:", "$ln(3) + ln(4)$", ["$ln(12)$", "$ln(7)$", "$ln(~{3|4})$", "$ln(81)$"], "Aus der Summe wird $ln(3·4)$.", ["Multiplizieren Sie 3 und 4.", "Das gehört zu $ln(3) - ln(4)$.", "$3·4$, nicht $3^{4}$"]],
-      [3, "Gleich groß wie $ln(9)$ ist", "", ["$2·ln(3)$", "$3·ln(3)$", "$ln(3) + 3$", "$ln(3)·ln(3)$"], "$ln(3^{2}) = 2·ln(3)$", ["Das ist $ln(3^{3})$, also $ln(27)$.", "Es ist $ln(3) + ln(3)$.", "$ln(3)$ wird addiert, nicht multipliziert."]],
-      [3, "Welcher Wert?", "$e^{2·ln(3)}$", ["$9$", "$6$", "$3$", "$e^{6}$"], "$e^{ln(3^{2})} = 9$", ["Aus $2·ln(3)$ wird $ln(3^{2})$, nicht $ln(6)$.", "Die 2 zählt mit: $(e^{ln(3)})^{2}$", "$e^{ln(3)}$ ist 3."]],
+      [2, "Schreiben Sie als einen Logarithmus: (eA)", "$ln(3) + ln(4)$", ["$ln(12)$", "$ln(7)$", "$ln(~{3|4})$", "$ln(81)$"], "Aus der Summe wird $ln(3·4)$.", ["Multiplizieren Sie 3 und 4.", "Das gehört zu $ln(3) - ln(4)$.", "$3·4$, nicht $3^{4}$"]],
+      [3, "Gleich groß wie $ln(9)$ ist (eA)", "", ["$2·ln(3)$", "$3·ln(3)$", "$ln(3) + 3$", "$ln(3)·ln(3)$"], "$ln(3^{2}) = 2·ln(3)$", ["Das ist $ln(3^{3})$, also $ln(27)$.", "Es ist $ln(3) + ln(3)$.", "$ln(3)$ wird addiert, nicht multipliziert."]],
+      [3, "Welcher Wert? (eA)", "$e^{2·ln(3)}$", ["$9$", "$6$", "$3$", "$e^{6}$"], "$e^{ln(3^{2})} = 9$", ["Aus $2·ln(3)$ wird $ln(3^{2})$, nicht $ln(6)$.", "Die 2 zählt mit: $(e^{ln(3)})^{2}$", "$e^{ln(3)}$ ist 3."]],
       [3, "Verdopplungszeit von", "$f(t) = 8·e^{kt}$, $k > 0$", ["$~{ln(2)|k}$", "$~{ln(8)|k}$", "$~{k|ln(2)}$", "$~{2|k}$"], "$e^{kt} = 2$, also $kt = ln(2)$", ["Der Anfangsbestand spielt keine Rolle.", "Teilen Sie $ln(2)$ durch $k$.", "Der Logarithmus fehlt."]]],
     ["Graphen und Wachstum",
       [2, "$x·e^{x} = 5e^{x}$", "$x = $ ?", ["nur $5$", "$0$ und $5$", "$ln(5)$", "nur $0$"], "Durch $e^{x} > 0$ teilen", ["Probe mit 0: 0 ist nicht 5.", "$e^{x}$ kürzt sich weg, ein ln ist nicht nötig.", "Probe mit 0: 0 ist nicht 5."]],
