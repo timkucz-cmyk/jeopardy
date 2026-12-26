@@ -12335,6 +12335,115 @@ KATALOGE.push({ id:"ma9_wahrsch",
 ]});
 /* ENDE PAKET ma9_wahrsch */
 
+/* PAKET JEOPARDY ma9_reell */
+function ma9rSvg(w, h, inhalt){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' + inhalt + '</svg></div>';
+}
+function ma9rTxt(x, y, t, stil){
+  return '<text x="' + x + '" y="' + y + '" text-anchor="middle" style="fill:var(--fg-1); ' + (stil || "") + '">' + t + '</text>';
+}
+/* Zahlengerade von 0 bis 6 mit Zehntelstrichen, Marken A bis D */
+function ma9rGerade(marken){
+  var s = '<path d="M20 70H470m-9 -5l9 5l-9 5" style="stroke:var(--fg-2); stroke-width:2; fill:none"/>', i;
+  for(i = 0; i <= 60; i++){
+    s += '<path d="M' + (30 + i*7) + ' ' + (i % 10 ? (i % 5 ? 67 : 64) : 61) + 'V' + (i % 10 ? (i % 5 ? 73 : 76) : 79) + '" style="stroke:var(--fg-2); stroke-width:' + (i % 10 ? 1 : 2.2) + '"/>';
+    if(i % 10 === 0) s += ma9rTxt(30 + i*7, 101, i/10);
+  }
+  marken.forEach(function(m, k){
+    var x = (30 + m*70).toFixed(1);
+    s += '<path d="M' + x + ' 70V42" style="stroke:var(--mathe); stroke-width:2.5"/><circle cx="' + x + '" cy="70" r="4.5" style="fill:var(--mathe)"/>' + ma9rTxt(x, 34, "ABCD".charAt(k), "font-weight:700; font-size:22px");
+  });
+  return ma9rSvg(480, 112, s);
+}
+/* Quadrat p mit den Ecken im Kaestchengitter n mal n, ein Kaestchen ist 1 cm breit */
+function ma9rGitter(n, p){
+  var s = "", i, k = 38, x0 = 135;
+  for(i = 0; i <= n; i++) s += '<path d="M' + (x0 + i*k) + ' 10v' + n*k + 'M' + x0 + ' ' + (10 + i*k) + 'h' + n*k + '" style="stroke:var(--line-2); stroke-width:1.5"/>';
+  s += '<polygon points="' + p.map(function(q){ return (x0 + q[0]*k) + "," + (10 + (n - q[1])*k); }).join(" ") + '" style="fill:var(--mathe-soft); fill-opacity:0.75; stroke:var(--mathe); stroke-width:3; stroke-linejoin:round"/>';
+  s += '<path d="M' + x0 + ' ' + (n*k + 24) + 'h' + k + 'm0 -5v10m-' + k + ' 0v-10" style="stroke:var(--fg-1); stroke-width:2; fill:none"/>' + ma9rTxt(x0 + k/2, n*k + 46, "1 cm");
+  return ma9rSvg(2*x0 + n*k, n*k + 54, s);
+}
+/* Zahlenmengen ineinander, Felder A bis D von innen nach aussen */
+function ma9rMengen(){
+  var s = "";
+  [[400, 178, "ℝ", "D"], [310, 138, "ℚ", "C"], [220, 98, "ℤ", "B"], [130, 58, "ℕ", "A"]].forEach(function(m, i){
+    var y = 190 - 8*i - m[1];
+    s += '<rect x="' + (10 + 8*i) + '" y="' + y + '" width="' + m[0] + '" height="' + m[1] + '" rx="22" style="fill:var(--mathe-soft); fill-opacity:0.45; stroke:var(--fg-1); stroke-width:2"/>' +
+      ma9rTxt(34 + 8*i, y + 25, m[2], "font-weight:700; font-size:21px") + ma9rTxt(m[0] - 12 + 8*i, y + 32, m[3], "fill:var(--mathe); font-weight:700; font-size:23px");
+  });
+  return ma9rSvg(420, 200, s);
+}
+KATALOGE.push({ id:"ma9_reell",
+  titel:"Mathematik — Reelle Zahlen und Wurzeln", fach:"Mathematik", stufe:"9", inhalt:"Reelle Zahlen und Wurzeln",
+  unter:"Klasse 9, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Checkliste 9",
+  kategorien:[
+  jK("Quadratwurzel verstehen", [
+    ["I", "Berechne", "K6", 1, "Quadratwurzeln im Kopf", "**Berechne**:<br>a) $√{196}$<br>b) $√{0,09}$<br>c) $√{16} : √{81}$ als Bruch",
+      ["a) $14$, denn $14^{2} = 196$", "b) $0,3$, denn $0,3·0,3 = 0,09$", "c) $~{4|9}$"]],
+    ["I–II", "Erkläre", "K1, K2", 2, "Definition der Quadratwurzel", "Es gilt $7^{2} = 49$ und $(-7)^{2} = 49$.<br><br>**Erkläre**, warum trotzdem nur $√{49} = 7$ richtig ist und warum es $√{-49}$ in den reellen Zahlen nicht gibt.",
+      ["$√{49}$ ist festgelegt als die **nicht negative** Zahl, deren Quadrat 49 ist. Sonst wäre das Zeichen nicht eindeutig.", "$√{-49}$ müsste quadriert $-49$ ergeben. Das Quadrat einer reellen Zahl ist aber nie negativ."]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler beim Wurzelziehen", "Ole rechnet:<br>a) $√{64} = 32$<br>b) $√{0,4} = 0,2$<br>c) $√{1600} = 400$<br><br>**Erkläre** die Fehler und **korrigiere**. Bei b) genügt ein Näherungswert.",
+      ["a) Ole hat halbiert. $√{64} = 8$, denn $8^{2} = 64$", "b) Probe: $0,2^{2} = 0,04$. Wegen $0,6^{2} = 0,36$ und $0,7^{2} = 0,49$ ist $√{0,4} ≈ 0,6$.", "c) $1600 = 16·100$, also $√{1600} = 4·10 = 40$"]],
+    ["II–III", "Bestimme", "K3, K5", 4, "Seitenlänge aus der Fläche", "Das gefärbte Viereck ist ein Quadrat, seine Ecken liegen auf Gitterpunkten.<br><br>**Bestimme** erst den Flächeninhalt, dann die genaue Seitenlänge.",
+      ["Ganzes Gitter: $4·4 = 16$, also 16 cm²", "Vier Dreiecke in den Ecken mit je $~{1|2}·3·1 = 1,5$, zusammen 6 cm²", "Quadrat: $16 - 6 = 10$, also **10 cm²**", "Seitenlänge: $√{10} [cm]$, etwa 3,2 cm"],
+      ma9rGitter(4, [[1, 0], [4, 1], [3, 4], [0, 3]])],
+    ["III", "Beurteile", "K1, K6", 5, "Wurzel aus einem Quadrat", "Emma sagt: „Wurzelziehen und Quadrieren heben sich auf. Also gilt $√{a^{2}} = a$ für jede Zahl $a$.“<br><br>**Beurteile** die Aussage. Gib an, was für negative $a$ gilt.",
+      ["Für $a ≥ 0$ stimmt sie: $√{5^{2}} = √{25} = 5$", "Für $a < 0$ ist sie **falsch**: $√{(-5)^{2}} = √{25} = 5$ und nicht $-5$. Eine Wurzel ist nie negativ.", "Für $a < 0$ gilt $√{a^{2}} = -a$, das ist die positive Gegenzahl.", "Kurz für alle Zahlen: $√{a^{2}}$ ist der Betrag von $a$."]]
+  ]),
+  jK("Schätzen und eingrenzen", [
+    ["I", "Gib an", "K6", 1, "Nachbarzahlen einer Wurzel", "**Gib** die benachbarten ganzen Zahlen **an**, zwischen denen die Wurzel liegt:<br>a) $√{45}$<br>b) $√{150}$",
+      ["a) $36 < 45 < 49$, also zwischen **6 und 7**", "b) $144 < 150 < 169$, also zwischen **12 und 13**"]],
+    ["I–II", "Ordne zu", "K5", 2, "Wurzeln an der Zahlengeraden", "**Ordne** $√{5}$, $√{11}$ und $√{30}$ je eine Marke **zu**. Eine Marke bleibt übrig.",
+      ["$√{5}$: **A**, denn $2,2^{2} = 4,84$ und $2,3^{2} = 5,29$", "$√{11}$: **B**, denn $3,3^{2} = 10,89$", "$√{30}$: **D**, denn $5,5^{2} = 30,25$", "C liegt bei etwa 4,4. Das passt zu keiner der Zahlen."],
+      ma9rGerade([2.236, 3.317, 4.4, 5.477])],
+    ["II", "Bestimme", "K6, K2", 3, "Intervallschachtelung", "**Bestimme** $√{7}$ durch Probieren und Eingrenzen auf eine Nachkommastelle gerundet. Beschreibe dein Vorgehen.",
+      ["$2^{2} = 4$ und $3^{2} = 9$, also $2 < √{7} < 3$", "$2,6^{2} = 6,76$ und $2,7^{2} = 7,29$, also $2,6 < √{7} < 2,7$", "Mitte prüfen: $2,65^{2} = 7,0225 > 7$, also liegt $√{7}$ unter 2,65.", "$√{7} ≈ 2,6$"]],
+    ["II–III", "Ordne", "K6, K3", 4, "Wurzelterme vergleichen", "**Ordne** ohne Taschenrechner, beginne mit der kleinsten Zahl:<br>$2√{7}$; $5$; $3√{3}$; $√{26}$<br><br>Begründe dein Vorgehen.",
+      ["Alle Zahlen sind positiv. Dann gehört zum größeren Quadrat die größere Zahl.", "$(2√{7})^{2} = 28$ und $5^{2} = 25$", "$(3√{3})^{2} = 27$ und $(√{26})^{2} = 26$", "$5 < √{26} < 3√{3} < 2√{7}$"]],
+    ["III", "Beurteile", "K1, K3", 5, "Zahl und Wurzel vergleichen", "Milan sagt: „Die Wurzel aus einer Zahl ist immer kleiner als die Zahl.“<br><br>**Beurteile** die Aussage für alle Zahlen $a ≥ 0$. Unterscheide Fälle.",
+      ["So allgemein ist sie **falsch**.", "$a > 1$: Sie stimmt, zum Beispiel $√{9} = 3 < 9$.", "$a = 0$ und $a = 1$: Wurzel und Zahl sind gleich.", "$0 < a < 1$: Die Wurzel ist größer, zum Beispiel $√{0,25} = 0,5$.", "Grund: $a = √{a}·√{a}$. Ein Faktor unter 1 verkleinert, ein Faktor über 1 vergrößert."]]
+  ]),
+  jK("Rational oder irrational?", [
+    ["I", "Nenne", "K6", 1, "Zahlenmengen", "**Nenne** jeweils die kleinste der Mengen ℕ, ℤ, ℚ und ℝ, in der die Zahl liegt:<br>$-5$; $√{36}$; $0,25$; $√{6}$",
+      ["$-5$: ℤ", "$√{36} = 6$: ℕ", "$0,25 = ~{1|4}$: ℚ", "$√{6}$: ℝ, denn 6 ist keine Quadratzahl. Die Zahl ist irrational."]],
+    ["I–II", "Entscheide", "K1, K6", 2, "Irrationale Zahlen erkennen", "**Entscheide**, ob die Zahl rational oder irrational ist. Begründe kurz.<br>a) $0,!{27}$<br>b) $√{0,16}$<br>c) $√{15}$<br>d) 0,101001000… (immer eine Null mehr)",
+      ["a) **rational**: periodisch, $0,!{27} = ~{27|99} = ~{3|11}$", "b) **rational**: $√{0,16} = 0,4$", "c) **irrational**: 15 ist keine Quadratzahl.", "d) **irrational**: unendlich viele Stellen ohne Periode. Ein Muster allein genügt nicht."]],
+    ["II", "Erkläre", "K1, K2", 3, "Grenzen der Anzeige", "Der Taschenrechner zeigt für $1 : 17$ den Wert 0,0588235294. Jan sagt: „Viele Stellen, keine Wiederholung, also ist die Zahl irrational.“<br><br>**Erkläre** Jans Irrtum.",
+      ["$1 : 17 = ~{1|17}$ ist ein Bruch aus ganzen Zahlen, also **rational**.", "Die Anzeige ist gerundet und zeigt nur den Anfang. Die Periode ist länger als die Anzeige.", "An einer Anzeige erkennt man nie sicher, ob eine Zahl irrational ist."]],
+    ["II–III", "Prüfe", "K1", 4, "Aussagen über Zahlen", "**Prüfe** die Aussagen. Begründe oder nenne ein Gegenbeispiel.<br>a) Jede ganze Zahl ist rational.<br>b) Das Produkt zweier irrationaler Zahlen ist irrational.<br>c) Die Summe zweier irrationaler Zahlen ist irrational.",
+      ["a) **Wahr**: Jede ganze Zahl ist ein Bruch mit Nenner 1, zum Beispiel $-3 = ~{-3|1}$.", "b) **Falsch**: $√{2}·√{8} = √{16} = 4$", "c) **Falsch**: $√{2} + (-√{2}) = 0$"]],
+    ["III", "Begründe", "K1, K3", 5, "Wurzel 2 ist irrational", "Angenommen, $√{2} = ~{p|q}$ ist ein vollständig gekürzter Bruch aus natürlichen Zahlen.<br><br>**Begründe** schrittweise, dass das nicht sein kann. Tipp: Ist $p^{2}$ gerade, dann ist auch $p$ gerade.",
+      ["Quadrieren: $2 = ~{p^{2}|q^{2}}$, also $p^{2} = 2q^{2}$. Damit ist $p^{2}$ gerade und auch $p$.", "Schreibe $p = 2k$. Dann ist $4k^{2} = 2q^{2}$, also $q^{2} = 2k^{2}$.", "Also ist auch $q$ gerade, und man könnte $~{p|q}$ mit 2 kürzen.", "Das ist ein **Widerspruch**. $√{2}$ ist kein Bruch, also irrational."]]
+  ]),
+  jK("Rechnen mit Wurzeln", [
+    ["I", "Berechne", "K6", 1, "Produkt und Quotient", "**Berechne** ohne Taschenrechner:<br>a) $√{3}·√{27}$<br>b) $√{80} : √{5}$",
+      ["a) $√{3·27} = √{81} = 9$", "b) $√{80 : 5} = √{16} = 4$"]],
+    ["I–II", "Vereinfache", "K6", 2, "Teilweise Wurzelziehen", "**Vereinfache** durch teilweises Wurzelziehen:<br>a) $√{28}$<br>b) $√{98}$",
+      ["Eine möglichst große Quadratzahl als Faktor suchen.", "a) $√{4·7} = 2√{7}$", "b) $√{49·2} = 7√{2}$"]],
+    ["II", "Prüfe", "K1, K6", 3, "Summe und Produkt unterscheiden", "Luis rechnet:<br>a) $√{36·64} = 6·8 = 48$<br>b) $√{36 + 64} = 6 + 8 = 14$<br><br>**Prüfe** beide Rechnungen, begründe und korrigiere, wo es nötig ist.",
+      ["a) **Richtig**: Bei Produkten darf man die Wurzel aus jedem Faktor ziehen. Probe: $(6·8)^{2} = 6^{2}·8^{2} = 36·64$", "b) **Falsch**: Probe $14^{2} = 196$, nicht 100.", "Erst addieren: $√{36 + 64} = √{100} = 10$"]],
+    ["II–III", "Zeige", "K1, K6", 4, "Wurzeln zusammenfassen", "**Zeige** ohne Taschenrechner, dass $√{12} + √{27} = √{75}$ gilt, obwohl $12 + 27$ nicht 75 ist.",
+      ["$√{12} = √{4·3} = 2√{3}$ und $√{27} = √{9·3} = 3√{3}$", "Zusammenfassen wie $2x + 3x$: $2√{3} + 3√{3} = 5√{3}$", "$√{75} = √{25·3} = 5√{3}$", "Das klappt, weil in allen drei Wurzeln $√{3}$ steckt. Die Radikanden werden dabei nicht addiert."]],
+    ["III", "Untersuche", "K3, K1", 5, "Wurzel aus einer Summe", "**Untersuche**, für welche Zahlen $a ≥ 0$ und $b ≥ 0$ die Gleichung $√{a + b} = √{a} + √{b}$ stimmt.<br><br>Tipp: Quadriere beide Seiten.",
+      ["Linke Seite: $(√{a + b})^{2} = a + b$", "Rechte Seite: $(√{a} + √{b})^{2} = a + 2√{a·b} + b$ (binomische Formel)", "Beide Seiten sind nicht negativ. Sie sind genau dann gleich, wenn $2√{a·b} = 0$ ist, also $a = 0$ oder $b = 0$.", "Sind beide Zahlen positiv, ist die rechte Seite immer größer."]]
+  ]),
+  jK("Gleichungen mit Quadrat", [
+    ["I", "Löse", "K6", 1, "Gleichung mit zwei Lösungen", "**Löse** die Gleichungen. Lass Wurzeln stehen, die nicht aufgehen.<br>a) $x^{2} = 121$<br>b) $x^{2} = 13$",
+      ["a) $x_{1} = 11$ und $x_{2} = -11$", "b) $x_{1} = √{13}$ und $x_{2} = -√{13}$"]],
+    ["I–II", "Löse", "K6", 2, "Erst nach dem Quadrat auflösen", "**Löse** die Gleichung $3x^{2} - 12 = 36$ und mache die Probe.",
+      ["$3x^{2} = 48$, also $x^{2} = 16$", "$x_{1} = 4$ und $x_{2} = -4$", "Probe: $3·16 - 12 = 36$ ✓ für beide Lösungen"]],
+    ["II", "Bestimme", "K5, K6", 3, "Lösungen am Graphen", "Das Bild zeigt den Graphen zu $y = x^{2}$ und die Gerade $y = 3$.<br><br>**Bestimme** die Lösungen von $x^{2} = 3$ näherungsweise am Graphen und genau. Für welche Zahlen $a$ hat $x^{2} = a$ keine reelle Lösung?",
+      ["Schnittstellen ablesen: $x ≈ -1,7$ und $x ≈ 1,7$", "Genau: $x_{1} = -√{3}$ und $x_{2} = √{3}$", "Keine Lösung für $a < 0$: Eine Gerade unterhalb der $x$-Achse trifft den Graphen nicht."],
+      eDia({xmin:-4, xmax:4, ymin:-1, ymax:6, gx:1, gy:2, fn:[function(x){ return x*x; }, function(x){ return 3; }]})],
+    ["II–III", "Bestimme", "K4, K3", 4, "Platten auf der Terrasse", "50 gleiche quadratische Platten bedecken lückenlos 18 m².<br><br>**Bestimme** die Kantenlänge einer Platte in cm. Begründe, ob man aus allen 50 Platten ein Quadrat legen kann, ohne sie zu zerschneiden.",
+      ["Eine Platte: $18 : 50 = 0,36$, also 0,36 m²", "$s^{2} = 0,36$, also $s = 0,6$. Die Kante ist **60 cm** lang. $-0,6$ entfällt, denn Längen sind nicht negativ.", "**Nein.** Ein Quadrat aus $n$ Reihen mit je $n$ Platten braucht $n^{2}$ Platten. 50 ist keine Quadratzahl."]],
+    ["III", "Beurteile", "K4, K1", 5, "Doppelter Flächeninhalt", "Ein A3-Blatt hat den doppelten Flächeninhalt eines A4-Blatts und dieselbe Form. Kai will von A4 auf A3 vergrößern und stellt am Kopierer 200 % ein.<br><br>**Beurteile** das und **bestimme** die passende Einstellung. Sie gilt für die Längen.",
+      ["Bei 200 % werden Länge **und** Breite verdoppelt. Der Flächeninhalt wird $2·2 = 4$-mal so groß, das ist zu viel.", "Gesucht ist ein Faktor $k$ mit $k^{2} = 2$, also $k = √{2}$. Die negative Lösung entfällt.", "$1,4^{2} = 1,96$ und $1,42^{2} ≈ 2,02$, also $k ≈ 1,41$", "Kai muss etwa **141 %** einstellen."]]
+  ])
+]});
+/* ENDE PAKET ma9_reell */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -25289,6 +25398,49 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"9", titel:"Wahrscheinlichkeit",
   ])
 });
 /* ENDE PAKET ma9_wahrsch */
+
+/* PAKET QUIZ ma9_reell */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"9", titel:"Reelle Zahlen und Wurzeln",
+  unter:"Klasse 9, Training: Quadratwurzel, Abschätzen, irrationale Zahlen und Zahlenmengen, Wurzelgesetze, teilweises Wurzelziehen, Gleichung x² = a. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Quadratwurzel", "Wurzeln abschätzen", "Irrationale Zahlen und Mengen", "Wurzelgesetze", "Teilweise Wurzelziehen", "Gleichung x² = a"],
+  fragen:jQ([
+    [0, "Wie groß ist $√{225}$?", ["$15$", "$25$", "$112,5$", "$22,5$"], "$15·15 = 225$. Bei $112,5$ wurde halbiert."],
+    [0, "Wie groß ist $√{0,64}$?", ["$0,8$", "$0,08$", "$0,32$", "$8$"], "$0,8·0,8 = 0,64$"],
+    [0, "Wie groß ist $√{(-9)^{2}}$?", ["$9$", "$-9$", "$81$", "Die Wurzel gibt es nicht."], "Erst quadrieren: $√{81} = 9$. Eine Wurzel ist nie negativ."],
+    [0, "Welchen Wert hat $√{16}$?", ["nur $4$", "$4$ und $-4$", "nur $8$", "$8$ und $-8$"], "Die Quadratwurzel ist die nicht negative Zahl. Zwei Lösungen hat erst die Gleichung $x^{2} = 16$."],
+    [0, "Welche Wurzel gibt es in den reellen Zahlen **nicht**?", ["$√{-4}$", "$√{0}$", "$√{0,04}$", "$√{(-4)^{2}}$"], "Kein Quadrat ist negativ. $√{0} = 0$ und $√{(-4)^{2}} = √{16} = 4$."],
+    [0, "Wie groß ist $(√{11})^{2}$?", ["$11$", "$121$", "$22$", "$√{22}$"], "$√{11}$ ist die Zahl, die quadriert 11 ergibt."],
+    [1, "Zwischen welchen benachbarten ganzen Zahlen liegt $√{60}$?", ["7 und 8", "6 und 7", "8 und 9", "30 und 31"], "$49 < 60 < 64$, also $7 < √{60} < 8$"],
+    [1, "Welche Marke gehört zu $√{10}$?", ["A", "B", "C", "D"], "$3^{2} = 9$ und $3,2^{2} = 10,24$. $√{10}$ liegt knapp über 3. Die 5 ist nur die Hälfte von 10.", ma9rGerade([2.5, 3.162, 3.9, 5]), {fest:1, r:1}],
+    [1, "Welcher Wert ist die beste Näherung für $√{40}$?", ["$6,3$", "$6,8$", "$5,9$", "$20$"], "$6,3^{2} = 39,69$, aber $6,8^{2} = 46,24$"],
+    [1, "Welche Zahl ist am größten?", ["$√{17}$", "$4$", "$√{15}$", "$3,9$"], "$4 = √{16}$, also $√{15} < 4 < √{17}$"],
+    [1, "Welche Aussage stimmt?", ["$√{0,5} > 0,5$", "$√{0,5} < 0,5$", "$√{0,5} = 0,5$", "$√{0,5} = 0,25$"], "$0,5^{2} = 0,25$ ist zu klein. Zwischen 0 und 1 ist die Wurzel größer als die Zahl."],
+    [1, "Es ist $2,2^{2} = 4,84$ und $2,3^{2} = 5,29$. Was folgt für $√{5}$?", ["$2,2 < √{5} < 2,3$", "$√{5} = 2,25$", "$4,84 < √{5} < 5,29$", "$√{5} > 2,3$"], "5 liegt zwischen den Quadraten, also liegt $√{5}$ zwischen 2,2 und 2,3. $2,25^{2} = 5,0625$ ist nicht 5."],
+    [2, "Welche Zahl ist irrational?", ["$√{8}$", "$√{0,01}$", "$0,!{6}$", "$~{22|7}$"], "8 ist keine Quadratzahl. $√{0,01} = 0,1$, $0,!{6} = ~{2|3}$, und $~{22|7}$ ist ein Bruch."],
+    [2, "Welche Zahl ist rational?", ["$√{2}·√{8}$", "$√{2} + 1$", "$2·√{3}$", "$π - 3$"], "$√{2}·√{8} = √{16} = 4$"],
+    [2, "Woran erkennt man eine irrationale Zahl in Dezimalschreibweise?", ["unendlich viele Stellen ohne Periode", "sehr viele Stellen hinter dem Komma", "mehr Stellen, als ein Rechner anzeigt", "eine Periode aus sehr vielen Ziffern"], "Auch Brüche können viele Stellen und lange Perioden haben, zum Beispiel $~{1|17}$."],
+    [2, "Welche Aussage stimmt?", ["Jede ganze Zahl ist rational.", "Jede rationale Zahl ist ganz.", "Jede reelle Zahl ist rational.", "Jede Quadratwurzel ist irrational."], "Beispiel: $5 = ~{5|1}$. $√{9} = 3$ ist rational."],
+    [2, "Zu welchen Mengen gehört die Zahl $-3$?", ["zu ℤ, ℚ und ℝ", "nur zu ℤ", "zu ℕ, ℤ, ℚ und ℝ", "nur zu ℤ und ℚ"], "ℤ ist in ℚ enthalten und ℚ in ℝ. Natürliche Zahlen sind nicht negativ."],
+    [2, "In welches Feld gehört $√{1,44}$?", ["A", "B", "C", "D"], "$√{1,44} = 1,2 = ~{6|5}$ ist rational, aber nicht ganz.", ma9rMengen(), {fest:1, r:2}],
+    [3, "Wie groß ist $√{2}·√{32}$?", ["$8$", "$√{34}$", "$64$", "$16$"], "$√{2·32} = √{64} = 8$"],
+    [3, "Wie groß ist $√{64 + 36}$?", ["$10$", "$14$", "$50$", "$100$"], "$√{100} = 10$. Aus den Summanden einzeln darf man die Wurzel nicht ziehen."],
+    [3, "Wie groß ist $√{63} : √{7}$?", ["$3$", "$9$", "$√{56}$", "$4,5$"], "$√{63 : 7} = √{9} = 3$"],
+    [3, "Welche Regel gilt für alle positiven Zahlen $a$ und $b$?", ["$√{a·b} = √{a}·√{b}$", "$√{a + b} = √{a} + √{b}$", "$√{a^{2} + b^{2}} = a + b$", "$√{2·a} = 2·√{a}$"], "Gegenbeispiel für die Summe: $√{9 + 16} = 5$, aber $3 + 4 = 7$."],
+    [3, "Wie groß ist $(3√{2})^{2}$?", ["$18$", "$6$", "$12$", "$36$"], "Beide Faktoren quadrieren: $3^{2}·2 = 18$"],
+    [3, "Für welche Zahlen $a$ gilt $√{a^{2}} = -a$?", ["für $a ≤ 0$", "für $a ≥ 0$", "für alle $a$", "für kein $a$"], "Für $a = -5$ ist $√{25} = 5 = -(-5)$. Ist $a$ negativ, dann ist $-a$ positiv."],
+    [4, "Welcher Term ist gleich $√{20}$?", ["$2√{5}$", "$5√{2}$", "$4√{5}$", "$10√{2}$"], "$√{4·5} = 2√{5}$. Vor die Wurzel kommt 2, nicht 4."],
+    [4, "Welcher Term ist gleich $5√{3}$?", ["$√{75}$", "$√{15}$", "$√{45}$", "$√{225}$"], "$5√{3} = √{25·3} = √{75}$"],
+    [4, "Welcher Term ist gleich $√{32}$?", ["$4√{2}$", "$2√{4}$", "$16√{2}$", "$8√{2}$"], "$√{16·2} = 4√{2}$"],
+    [4, "Wie groß ist $√{18} + √{2}$?", ["$4√{2}$", "$√{20}$", "$3√{2}$", "$10√{2}$"], "$√{18} = 3√{2}$, und $3√{2} + √{2} = 4√{2}$"],
+    [4, "Bei welcher Zahl kann man teilweise die Wurzel ziehen?", ["$√{24}$", "$√{15}$", "$√{30}$", "$√{21}$"], "$24 = 4·6$, also $√{24} = 2√{6}$. In den anderen steckt keine Quadratzahl über 1."],
+    [5, "Welche Lösungen hat $x^{2} = 81$?", ["$9$ und $-9$", "nur $9$", "nur $40,5$", "$9$ und $81$"], "$9^{2} = 81$ und $(-9)^{2} = 81$"],
+    [5, "Welche reellen Lösungen hat $x^{2} + 25 = 0$?", ["keine", "$5$ und $-5$", "nur $-5$", "nur $5$"], "$x^{2} = -25$ ist nicht möglich, denn Quadrate sind nie negativ."],
+    [5, "Welche Gleichung hat **genau eine** Lösung?", ["$x^{2} = 0$", "$x^{2} = 1$", "$x^{2} = -1$", "$x^{2} = 4$"], "Nur $0^{2} = 0$. Für $a > 0$ gibt es zwei Lösungen, für $a < 0$ keine."],
+    [5, "Welche Lösungen hat $4x^{2} = 36$?", ["$3$ und $-3$", "$9$ und $-9$", "$1,5$ und $-1,5$", "nur $3$"], "Erst durch 4 teilen: $x^{2} = 9$"],
+    [5, "Wie lang ist eine Seite des gefärbten Quadrats?", ["$√{8} [cm]$", "$√{12} [cm]$", "$2 [cm]$", "$√{6} [cm]$"], "Das Quadrat ist halb so groß wie das Gitter: 8 cm². Aus $s^{2} = 8$ folgt $s = √{8} ≈ 2,8$.", ma9rGitter(4, [[2, 0], [4, 2], [2, 4], [0, 2]])]
+  ])
+});
+/* ENDE PAKET ma9_reell */
 
 /* == ENDE QUIZ-PAKETE == */
 
