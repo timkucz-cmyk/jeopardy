@@ -13755,6 +13755,112 @@ KATALOGE.push({ id:"ma6_dezimal",
 ]});
 /* ENDE PAKET ma6_dezimal */
 
+/* PAKET JEOPARDY ma6_konstruktion */
+/* aeDia mit Kreisen kr = [[x, y, r]] und Zirkelboegen zb = [[x, y, r, von, bis]] dahinter */
+function ma6kBild(o){
+  var S = o.s || 40, g = "";
+  function X(x){ return (22 + x*S).toFixed(1); }
+  function Y(y){ return (22 + (o.h - y)*S).toFixed(1); }
+  (o.kr || []).forEach(function(k){ g += '<circle cx="' + X(k[0]) + '" cy="' + Y(k[1]) + '" r="' + (k[2]*S) + '" style="stroke:var(--fg-1); stroke-width:2.5; fill:none"/>'; });
+  (o.zb || []).forEach(function(k){
+    var a = k[3]*Math.PI/180, b = k[4]*Math.PI/180, r = k[2];
+    g += '<path d="M' + X(k[0] + r*Math.cos(a)) + ' ' + Y(k[1] + r*Math.sin(a)) + 'A' + (r*S) + ' ' + (r*S) + ' 0 ' + (k[4] - k[3] > 180 ? 1 : 0) + ' 0 ' + X(k[0] + r*Math.cos(b)) + ' ' + Y(k[1] + r*Math.sin(b)) + '" style="stroke:var(--fg-2); stroke-width:2; fill:none"/>';
+  });
+  return aeDia(o).replace(/<svg[^>]*>/, function(m){ return m + g; });
+}
+/* Punkt im Abstand r von (x, y) in Richtung w Grad */
+function ma6kP(x, y, r, w){ return [x + r*Math.cos(w*Math.PI/180), y + r*Math.sin(w*Math.PI/180)]; }
+/* Strecke vom Punkt (x, y) aus, Laenge r, Richtung w Grad */
+function ma6kS(x, y, r, w){ return [x, y].concat(ma6kP(x, y, r, w)); }
+/* Skala des Geodreiecks (aussen links ab 0, innen rechts ab 0), Schenkel in den Richtungen w1 und w2 */
+function ma6kSkala(w1, w2){
+  var x = 6.5, y = 0.2, li = [], t = [], i, p, q;
+  for(i = 0; i <= 180; i += 10){ p = ma6kP(x, y, 3.9, i); q = ma6kP(x, y, i % 30 ? 3.7 : 3.6, i); li.push(p.concat(q)); }
+  for(i = 0; i <= 180; i += 30){
+    p = ma6kP(x, y, 3.26, i); q = ma6kP(x, y, 2.18, i);
+    t.push([p[0], p[1] + (i % 180 ? 0 : 0.3), String(180 - i)], [q[0], q[1] + (i % 180 ? 0 : 0.3), String(i)]);
+  }
+  li.push([x - 3.9, y, x + 3.9, y]);
+  return ma6kBild({b:13, h:4.4, s:36, zb:[[x, y, 3.9, 0, 180], [x, y, 2.7, 0, 180]], li:li, ak:[ma6kS(x, y, 4.9, w1), ma6kS(x, y, 4.3, w2)], pk:[[x, y]], t:t});
+}
+KATALOGE.push({ id:"ma6_konstruktion",
+  titel:"Mathematik — Winkel, Kreis, Konstruktionen", fach:"Mathematik", stufe:"6", inhalt:"Winkel, Kreis, Konstruktionen",
+  unter:"Klasse 6, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier, Stift, Zirkel und Geodreieck bereitlegen", bezug:"Fachcurriculum 6",
+  kategorien:[
+  jK("Winkel und ihre Namen", [
+    ["I", "Ordne zu", "K2", 1, "Winkelarten", "78° &nbsp; 90° &nbsp; 135° &nbsp; 180° &nbsp; 250°<br><br>**Ordne** jedem Winkel seine Winkelart **zu**.",
+      ["78°: **spitzer** Winkel", "90°: **rechter** Winkel", "135°: **stumpfer** Winkel", "180°: **gestreckter** Winkel", "250°: **überstumpfer** Winkel"]],
+    ["I–II", "Gib an", "K2, K5", 2, "Winkel mit drei Punkten", "a) **Gib** die Winkel $α$ und $β$ mit drei Punkten **an**.<br>b) $α$ ist 40° und $β$ ist 65° groß. **Bestimme** die Größe des Winkels $ASC$.",
+      ["Der Scheitel $S$ steht immer in der Mitte.", "a) $α$ ist der Winkel $ASB$, $β$ ist der Winkel $BSC$. Auch $BSA$ und $CSB$ sind richtig.", "b) Der Winkel $ASC$ besteht aus beiden Teilen: $40° + 65° = 105°$"],
+      ma6kBild({b:9, h:4, s:38, li:[ma6kS(4, 0.4, 4.4, 0), ma6kS(4, 0.4, 4.4, 40), ma6kS(4, 0.4, 3.5, 105)], bo:[[4, 0.4, 0, 40], [4, 0.4, 40, 105]], pk:[[4, 0.4], [7.4, 0.4], ma6kP(4, 0.4, 3.4, 40), ma6kP(4, 0.4, 2.8, 105)],
+        t:[[3.65, 0.3, "S"], [7.4, 0.85, "A"], [6.35, 2.9, "B"], [2.85, 3.05, "C"], [5.15, 0.82, "α"], [4.36, 1.55, "β"]]})],
+    ["II", "Beurteile", "K1", 2, "Welcher Winkel ist größer?", "Kim sagt: „Winkel 1 ist größer als Winkel 2. Seine Schenkel sind viel länger.“<br><br>**Beurteile** Kims Aussage.",
+      ["Kim hat **nicht recht**.", "Die Länge der Schenkel ist egal. Man könnte sie beliebig verlängern.", "Es zählt nur, wie weit der Winkel **geöffnet** ist.", "Winkel 2 ist weiter geöffnet, also ist **Winkel 2** größer."],
+      ma6kBild({b:11, h:3.8, s:36, li:[ma6kS(0.4, 0.3, 6.2, 0), ma6kS(0.4, 0.3, 6.2, 33), ma6kS(8, 0.3, 2.3, 0), ma6kS(8, 0.3, 2.3, 60)], bo:[[0.4, 0.3, 0, 33], [8, 0.3, 0, 60]], t:[[1.65, 0.68, "1"], [9.05, 0.9, "2"]]})],
+    ["II–III", "Widerlege", "K1, K3", 4, "Halb vier", "Um 3 Uhr bilden die Uhrzeiger einen rechten Winkel. Timo sagt: „Um 3:30 Uhr auch, denn der eine zeigt auf die 3 und der andere auf die 6.“<br><br>**Widerlege** das. **Bestimme** den Winkel um 3:30 Uhr.",
+      ["Der Stundenzeiger wandert mit. Um 3:30 Uhr steht er schon **in der Mitte** zwischen 3 und 4.", "Von einer Zahl zur nächsten sind es $360° : 12 = 30°$.", "Vom Stundenzeiger bis zur 4 sind es 15°, von der 4 bis zur 6 sind es 60°.", "Der Winkel ist $15° + 60° = 75°$ groß, also **kein** rechter Winkel."]],
+    ["III", "Untersuche", "K1, K3", 5, "Verdoppeln und halbieren", "Ada: „Verdoppelt man einen spitzen Winkel, ist er immer stumpf.“<br>Ben: „Halbiert man einen stumpfen Winkel, ist er immer spitz.“<br>Cem: „Zwei spitze Winkel ergeben zusammen nie einen gestreckten Winkel.“<br><br>**Untersuche**, wer recht hat. Begründe.",
+      ["Ada hat **nicht recht**. Gegenbeispiel: $2 · 20° = 40°$ ist immer noch spitz.", "Ben hat **recht**. Ein stumpfer Winkel ist kleiner als 180°. Die Hälfte ist also kleiner als 90°.", "Cem hat **recht**. Jeder der beiden ist kleiner als 90°. Zusammen sind sie also kleiner als 180°."]]
+  ]),
+  jK("Winkel messen und zeichnen", [
+    ["I", "Beschreibe", "K2, K5", 1, "Geodreieck anlegen", "Du willst einen Winkel messen. **Beschreibe**, wie du das Geodreieck anlegst.",
+      ["Der **Nullpunkt** (Mitte der langen Kante) liegt genau auf dem **Scheitel**.", "Die **lange Kante** liegt genau an einem Schenkel."]],
+    ["I–II", "Ordne zu", "K5", 2, "Winkel schätzen", "30° &nbsp; 60° &nbsp; 120° &nbsp; 150°<br><br>**Ordne** jedem Winkel im Bild eine Größe **zu**, ohne zu messen. Eine Angabe bleibt übrig. Erkläre, wie du vorgehst.",
+      ["Vergleiche mit einem rechten Winkel (90°).", "Winkel 1: spitz, aber weiter offen als ein halber rechter Winkel, also **60°**", "Winkel 2: stumpf und fast gestreckt, also **150°**", "Winkel 3: spitz und schmaler als ein halber rechter Winkel, also **30°**", "Übrig bleibt 120°."],
+      ma6kBild({b:13.8, h:3.7, s:32, li:[ma6kS(0.6, 0.2, 3.2, 10), ma6kS(0.6, 0.2, 3.2, 70), ma6kS(6.6, 0.8, 2.2, 15), ma6kS(6.6, 0.8, 2.2, 165), ma6kS(9.8, 0.2, 4.2, 22), ma6kS(9.8, 0.2, 4.2, 52)], bo:[[0.6, 0.2, 10, 70], [6.6, 0.8, 15, 165], [9.8, 0.2, 22, 52]], t:[[1.5, 1.1, "1"], [6.6, 1.95, "2"], [10.95, 1.07, "3"]]})],
+    ["II", "Korrigiere", "K1, K5", 2, "Falsch abgelesen", "Zoe misst den Winkel zwischen den farbigen Schenkeln und liest 130° ab.<br><br>**Erkläre** ihren Fehler und **korrigiere**. Woran hätte sie ihn merken können?",
+      ["Zoe hat die **falsche Skala** benutzt.", "Man nimmt die Skala, die am ersten Schenkel bei **0** beginnt. Das ist hier die innere.", "Richtig sind **50°**.", "Kontrolle: Der Winkel ist spitz. Er muss also kleiner als 90° sein."],
+      ma6kSkala(0, 50)],
+    ["II–III", "Zeichne", "K5, K3", 4, "Größer als die Skala", "Auf dem Geodreieck gibt es nur Winkel bis 180°.<br><br>**Zeichne** damit trotzdem einen Winkel von 230°. **Erkläre** deinen Trick.",
+      ["Eine volle Drehung hat 360°. Auf der anderen Seite bleiben $360° - 230° = 130°$.", "Zeichne einen Winkel von **130°**.", "Markiere den Bogen auf der **anderen** Seite. Dieser Winkel ist 230° groß.", "Auch richtig: Erst 180° zeichnen, dann noch 50° anlegen."]],
+    ["III", "Begründe", "K3, K1", 5, "Zwei Schablonen", "Du hast zwei Schablonen: eine Ecke mit 25° und eine mit 60°. Du darfst sie beliebig oft anlegen.<br><br>a) **Erkläre**, wie du damit 35° und 10° zeichnest.<br>b) **Begründe**, dass du 32° nie genau treffen kannst.",
+      ["a) Trage 60° ab und gehe 25° zurück: $60° - 25° = 35°$", "Gehe noch einmal 25° zurück: $35° - 25° = 10°$", "b) 25 und 60 sind beide durch 5 teilbar.", "Beim Addieren und Subtrahieren kommen deshalb nur Zahlen heraus, die durch 5 teilbar sind. 32 ist nicht durch 5 teilbar."]]
+  ]),
+  jK("Rund um den Kreis", [
+    ["I", "Ordne zu", "K2, K5", 1, "Strecken im Kreis", "$M$ ist der Mittelpunkt.<br><br>**Ordne** den Strecken $!{AB}$, $!{MC}$ und $!{DE}$ den Namen **zu**, der am genauesten passt: Radius, Durchmesser, Sehne.",
+      ["$!{AB}$: **Durchmesser**, er geht durch den Mittelpunkt von Rand zu Rand.", "$!{MC}$: **Radius**, er geht vom Mittelpunkt bis zur Kreislinie.", "$!{DE}$: **Sehne**, sie verbindet zwei Punkte der Kreislinie."],
+      (function(){ var x = 5, y = 2.3, r = 2, A = ma6kP(x, y, r, 200), B = ma6kP(x, y, r, 20), C = ma6kP(x, y, r, 300), D = ma6kP(x, y, r, 70), E = ma6kP(x, y, r, 150);
+        function n(w, s){ return ma6kP(x, y, r + 0.38, w).concat([s]); }
+        return ma6kBild({b:10, h:4.7, s:38, kr:[[x, y, r]], li:[A.concat(B), [x, y].concat(C), D.concat(E)], pk:[[x, y], A, B, C, D, E], t:[[x - 0.12, y + 0.42, "M"], n(200, "A"), n(20, "B"), n(300, "C"), n(70, "D"), n(150, "E")]}); })()],
+    ["I–II", "Korrigiere", "K1, K6", 2, "Zirkel falsch eingestellt", "Lina soll einen Kreis mit dem Durchmesser 7 cm zeichnen. Sie stellt den Zirkel auf 7 cm ein.<br><br>**Erkläre** ihren Fehler und **korrigiere**. Welchen Durchmesser hat Linas Kreis?",
+      ["Am Zirkel stellt man den **Radius** ein, nicht den Durchmesser.", "Richtig: $7 : 2 = 3,5$, also **3,5 cm**", "Linas Kreis hat den Radius 7 cm und damit den Durchmesser **14 cm**. Er ist doppelt so breit wie verlangt."]],
+    ["II", "Bestimme", "K4, K3", 3, "Runde Platte", "Aus einem quadratischen Brett mit 60 cm Seitenlänge soll eine möglichst große runde Platte gesägt werden.<br><br>**Bestimme** ihren Radius. **Beschreibe**, wie du den Punkt findest, an dem du den Zirkel einstichst.",
+      ["Der Kreis darf höchstens so breit sein wie das Brett: Durchmesser 60 cm.", "Radius: $60 : 2 = 30$, also **30 cm**", "Der Einstich liegt in der Mitte des Quadrats. Dort schneiden sich die beiden **Diagonalen**."]],
+    ["II–III", "Bestimme", "K4, K5", 4, "Zwei Rasensprenger", "Zwei Rasensprenger $A$ und $B$ stehen 6 m auseinander. $A$ spritzt rundherum 4 m weit, $B$ 3 m weit.<br><br>**Zeichne** mit dem Zirkel einen Plan (1 cm für 1 m) und färbe, wo beide hinkommen. **Bestimme**, wie breit dieser Bereich auf der Strecke $!{AB}$ ist.",
+      ["Kreis um $A$ mit Radius 4 cm, Kreis um $B$ mit Radius 3 cm", "Beide kommen dort hin, wo sich die Kreisflächen **überlappen**.", "Auf der Strecke $!{AB}$ reicht $A$ bis 4 m. $B$ reicht von der anderen Seite bis $6 - 3 = 3$, also bis 3 m vor $A$.", "Der Bereich geht von 3 m bis 4 m. Er ist **1 m** breit."]],
+    ["III", "Beurteile", "K3, K1", 5, "Kreise berühren sich", "Ein Kreis hat den Radius 3 cm, ein anderer den Radius 2 cm. Mika sagt: „Sie haben nur dann genau einen gemeinsamen Punkt, wenn die Mittelpunkte 5 cm voneinander entfernt sind.“<br><br>**Beurteile** das. Zeichne dazu mit dem Zirkel.",
+      ["Bei 5 cm stimmt es: Die Kreise berühren sich von **außen**, denn $3 + 2 = 5$.", "Es gibt aber noch einen Fall: Der kleine Kreis liegt **im** großen und berührt ihn von innen.", "Dann sind die Mittelpunkte $3 - 2 = 1$, also **1 cm** entfernt.", "Mika hat **nicht recht**. Es geht mit 5 cm und mit 1 cm."]]
+  ]),
+  jK("Halbieren und Lote", [
+    ["I", "Nenne", "K2", 1, "Drei besondere Linien", "**Nenne** den Namen der Linie:<br>a) Sie teilt einen Winkel in zwei gleich große Winkel.<br>b) Sie geht durch die Mitte einer Strecke und steht senkrecht auf ihr.<br>c) Sie geht durch einen Punkt $P$ und steht senkrecht auf einer Geraden $g$.",
+      ["a) **Winkelhalbierende**", "b) **Mittelsenkrechte**", "c) **Lot** (Senkrechte) zu $g$ durch $P$"]],
+    ["I–II", "Ordne", "K2, K5", 2, "Schritte in der Reihenfolge", "So halbierst du einen Winkel mit Scheitel $S$. **Ordne** die Schritte:<br>1) Um diese Punkte zwei Bögen mit gleichem Radius zeichnen, die sich schneiden<br>2) Den neuen Schnittpunkt mit $S$ verbinden<br>3) Um $S$ einen Bogen zeichnen, der beide Schenkel schneidet",
+      ["Reihenfolge: **3, 1, 2**", "Zuerst entsteht auf jedem Schenkel ein Punkt, beide sind gleich weit von $S$ entfernt.", "Dann findet man einen Punkt, der von beiden gleich weit entfernt ist.", "Durch ihn und durch $S$ geht die Winkelhalbierende."]],
+    ["II", "Korrigiere", "K1, K5", 3, "Daneben konstruiert", "Tarik wollte die Mittelsenkrechte von $!{AB}$ konstruieren. Das Bild zeigt seine Zirkelbögen und seine Gerade.<br><br>**Erkläre** seinen Fehler und **korrigiere**.",
+      ["Die Gerade steht zwar senkrecht auf $!{AB}$, geht aber **nicht durch die Mitte**.", "Tarik hat bei $A$ und $B$ **verschiedene Radien** genommen.", "Richtig: Der Zirkel bleibt bei beiden Bögen gleich weit offen.", "Der Radius muss größer sein als die halbe Strecke, sonst schneiden sich die Bögen nicht."],
+      ma6kBild({b:9, h:4.6, s:38, zb:[[1.5, 2.3, 4.2, -36, 36], [7.5, 2.3, 3, 128, 232]], li:[[1.5, 2.3, 7.5, 2.3]], ak:[[5.22, 0, 5.22, 4.6]], pk:[[1.5, 2.3], [7.5, 2.3]], t:[[1.15, 2.3, "A"], [7.85, 2.3, "B"]]})],
+    ["II–III", "Entscheide", "K4, K1", 4, "Die Bushaltestelle", "An der Straße $g$ soll eine Haltestelle gebaut werden. Sie soll von den Dörfern $A$ und $B$ gleich weit entfernt sein (Luftlinie).<br><br>**Entscheide**, welche Linie du konstruierst. **Begründe**, warum du so die richtige Stelle findest.",
+      ["Man konstruiert die **Mittelsenkrechte** von $!{AB}$.", "Jeder Punkt auf ihr ist von $A$ und $B$ **gleich weit** entfernt.", "Die Haltestelle liegt dort, wo die Mittelsenkrechte die Straße $g$ **schneidet**.", "Eine Winkelhalbierende hilft nicht: Sie gehört zu zwei Schenkeln, nicht zu zwei Punkten."],
+      ma6kBild({b:10, h:3.7, s:36, li:[[0.3, 0.4, 9.7, 0.4]], pk:[[2, 1.8], [6, 3.2]], t:[[1.65, 2.05, "A"], [6.4, 3.4, "B"], [9.4, 0.8, "g"]]})],
+    ["III", "Untersuche", "K3, K1", 5, "Die Schatzkarte", "Zwei gerade Wege kreuzen sich in $S$. Der Schatz ist von beiden Wegen gleich weit entfernt und 4 cm von $S$. Emre sagt: „Dann gibt es nur eine Stelle.“<br><br>**Untersuche**, wie viele Stellen möglich sind. Zeichne mit Zirkel und Geodreieck und begründe.",
+      ["Punkte, die von beiden Wegen gleich weit entfernt sind, liegen auf einer **Winkelhalbierenden**.", "An der Kreuzung gibt es **vier** Winkel. Jeden kann man halbieren.", "Der Kreis um $S$ mit Radius 4 cm trifft jede dieser vier Halbierenden einmal.", "Es gibt also **4 Stellen**. Emre hat nicht recht."]]
+  ]),
+  jK("Tangenten", [
+    ["I", "Beschreibe", "K2", 1, "Was ist eine Tangente?", "**Beschreibe**, was eine Tangente ist. Wie heißt der Punkt, den Kreis und Tangente gemeinsam haben?",
+      ["Eine Tangente ist eine **Gerade**, die den Kreis in **genau einem** Punkt berührt.", "Dieser Punkt heißt **Berührpunkt**."]],
+    ["I–II", "Entscheide", "K5, K1", 2, "Schneiden oder berühren?", "Ein Kreis hat den Durchmesser 6 cm. Drei Geraden haben vom Mittelpunkt diese Abstände:<br>$g$: 2 cm, $h$: 3 cm, $k$: 5 cm<br><br>**Entscheide**, wie viele Punkte jede Gerade mit dem Kreis gemeinsam hat.",
+      ["Man vergleicht mit dem **Radius**: $6 : 2 = 3$, also 3 cm.", "$g$: 2 cm ist kleiner, also **zwei** Punkte", "$h$: genau 3 cm, also **ein** Punkt. $h$ ist eine Tangente.", "$k$: 5 cm ist größer, also **kein** Punkt"]],
+    ["II", "Zeichne", "K5, K2", 3, "Tangente zeichnen", "**Zeichne** mit dem Zirkel einen Kreis mit Radius 3 cm und markiere einen Punkt $B$ auf der Kreislinie. **Zeichne** die Tangente in $B$ und beschreibe deine Schritte.",
+      ["Verbinde den Mittelpunkt $M$ mit $B$. Das ist ein Radius.", "Zeichne durch $B$ die Gerade, die **senkrecht** auf $!{MB}$ steht.", "Das ist die Tangente. Kontrolle: Sie trifft den Kreis nur in $B$."]],
+    ["II–III", "Begründe", "K4, K1", 4, "Dose ausmessen", "Elif will den Radius einer runden Dose bestimmen. Dazu klemmt sie die Dose zwischen zwei parallele Bretter und misst den Abstand der Bretter: 9 cm.<br><br>**Bestimme** den Radius der Dose. **Begründe**, warum Elifs Verfahren klappt.",
+      ["Von oben gesehen sind die Bretter **zwei parallele Tangenten** an einen Kreis.", "Beide stehen senkrecht auf den Radien zu ihren Berührpunkten. Diese Radien liegen deshalb auf einer Linie und bilden einen **Durchmesser**.", "Der Abstand der Bretter ist also der Durchmesser: 9 cm.", "Radius: $9 : 2 = 4,5$, also **4,5 cm**"]],
+    ["III", "Begründe", "K3, K1", 5, "Runder Tisch in der Ecke", "Ein runder Tisch mit Radius 50 cm steht in einer rechtwinkligen Zimmerecke und berührt beide Wände. Zeichne ihn von oben (1 cm für 10 cm, Zirkel und Geodreieck).<br><br>Auf welcher besonderen Linie der Ecke liegt seine Mitte? **Begründe**. Gilt das auch für einen größeren Tisch?",
+      ["Von oben gesehen sind die Wände **Tangenten** an den Kreis.", "Der Abstand der Mitte zu jeder Wand ist deshalb der Radius, also beide Male **50 cm**.", "Punkte mit gleichem Abstand zu beiden Schenkeln liegen auf der **Winkelhalbierenden**.", "Es gilt für **jeden** runden Tisch: Die beiden Abstände sind immer gleich, nämlich der Radius."]]
+  ])
+]});
+/* ENDE PAKET ma6_konstruktion */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -27359,6 +27465,51 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"6", titel:"Dezimalzahlen",
   ])
 });
 /* ENDE PAKET ma6_dezimal */
+
+/* PAKET QUIZ ma6_konstruktion */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"6", titel:"Winkel, Kreis, Konstruktionen",
+  unter:"Klasse 6, Training: Winkelarten, Winkel messen und benennen, Kreis mit Radius und Durchmesser, Mittelsenkrechte, Winkelhalbierende, Lot und Tangente. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Winkelarten", "Winkel messen", "Winkel benennen", "Kreis", "Mittelsenkrechte, Halbierende, Lot", "Tangente"],
+  fragen:jQ([
+    [0, "Ein Winkel ist 172° groß. Welche Winkelart ist das?", ["stumpf", "gestreckt", "überstumpf", "spitz"], "172° liegt zwischen 90° und 180°. Gestreckt ist ein Winkel nur bei genau 180°."],
+    [0, "Welche Größe kann ein überstumpfer Winkel haben?", ["200°", "180°", "170°", "95°"], "Überstumpfe Winkel sind größer als 180° und kleiner als 360°."],
+    [0, "Wie groß ist der kleinere Winkel zwischen den Uhrzeigern um 2 Uhr?", ["60°", "30°", "20°", "90°"], "Von Zahl zu Zahl sind es $360° : 12 = 30°$. Von der 12 bis zur 2 sind es $2 · 30° = 60°$."],
+    [0, "Du drehst dich dreimal um 90° nach links. Mit welcher Drehung schaust du am Ende in dieselbe Richtung?", ["90° nach rechts", "180° nach rechts", "270° nach rechts", "360° nach rechts"], "$3 · 90° = 270°$ nach links. Bis zur vollen Drehung fehlen 90°, also genügt eine Drehung um 90° nach rechts."],
+    [0, "Eine kleine und eine große runde Pizza werden in je 8 gleiche Stücke geschnitten. Wie groß ist der Winkel an der Spitze?", ["bei beiden 45°", "bei beiden 80°", "bei der großen größer", "bei der kleinen größer"], "$360° : 8 = 45°$. Die Schenkel sind bei der großen Pizza länger, die Öffnung ist gleich."],
+    [1, "Wie groß ist der Winkel zwischen den farbigen Schenkeln?", ["110°", "70°", "130°", "90°"], "Der erste Schenkel zeigt nach links. Dort beginnt die äußere Skala bei 0. Außerdem ist der Winkel stumpf.",
+      ma6kSkala(180, 70)],
+    [1, "Ein Winkel ist spitz. Am Schenkel stehen auf dem Geodreieck die Zahlen 35 und 145. Wie groß ist er?", ["35°", "145°", "180°", "110°"], "Ein spitzer Winkel ist kleiner als 90°."],
+    [1, "Wie bestimmst du einen überstumpfen Winkel mit dem Geodreieck?", ["andere Seite messen, von 360° abziehen", "andere Seite messen, von 180° abziehen", "andere Seite messen, 90° dazuzählen", "andere Seite messen, dann verdoppeln"], "Beide Winkel zusammen ergeben eine volle Drehung, also 360°."],
+    [1, "Drei Kinder messen denselben Winkel: 58°, 59° und 122°. Was ist wahrscheinlich passiert?", ["Ein Kind hat die falsche Skala benutzt.", "Ein Kind hat die Schenkel verlängert.", "Ein Kind hat ein größeres Geodreieck.", "Alle drei haben richtig gemessen."], "$180° - 58° = 122°$. Diese beiden Zahlen stehen auf dem Geodreieck an derselben Stelle. Längere Schenkel ändern nichts."],
+    [1, "Du faltest die rechtwinklige Ecke eines Blatts so, dass die beiden Kanten aufeinanderliegen. Welcher Winkel entsteht?", ["45°", "90°", "30°", "60°"], "Der rechte Winkel wird halbiert: $90° : 2 = 45°$"],
+    [2, "Wie heißt der markierte Winkel?", ["Winkel $BCD$", "Winkel $CBD$", "Winkel $ABC$", "Winkel $CDA$"], "Der Scheitel ist $C$, also steht $C$ in der Mitte. Die Schenkel gehen durch $B$ und $D$.",
+      ma6kBild({b:9, h:3.6, s:36, li:[[1, 0.2, 6, 0.2], [6, 0.2, 7.2, 2.8], [7.2, 2.8, 2.2, 3.4], [2.2, 3.4, 1, 0.2]], bo:[[7.2, 2.8, 173.2, 245.2]], t:[[0.65, 0.05, "A"], [6.35, 0.05, "B"], [7.6, 2.95, "C"], [1.85, 3.55, "D"]]})],
+    [2, "Welcher Punkt ist der Scheitel des Winkels $KLM$?", ["$L$", "$K$", "$M$", "Das kann man nicht wissen."], "Der Scheitel steht immer in der Mitte der drei Buchstaben."],
+    [2, "Der Winkel $ASB$ ist spitz. Welche Bezeichnung meint denselben spitzen Winkel?", ["$BSA$", "$SAB$", "$ABS$", "$ASC$"], "Der Scheitel $S$ muss in der Mitte bleiben. Die äußeren Buchstaben darf man tauschen."],
+    [2, "Der Winkel $ASB$ ist 85° groß. $C$ liegt zwischen den Schenkeln, der Winkel $ASC$ ist 30° groß. Wie groß ist der Winkel $CSB$?", ["55°", "115°", "85°", "45°"], "$SC$ teilt den großen Winkel: $85° - 30° = 55°$"],
+    [2, "Der Winkel $ASC$ ist 70° groß. Ein Strahl von $S$ durch $B$ liegt zwischen den Schenkeln. Wie viele spitze Winkel mit Scheitel $S$ siehst du?", ["3", "2", "1", "6"], "$ASB$, $BSC$ und der große Winkel $ASC$ sind alle spitz."],
+    [2, "Welcher Winkel im Dreieck $ABC$ heißt üblicherweise $γ$?", ["der Winkel bei $C$", "der Winkel bei $A$", "der Winkel bei $B$", "der größte Winkel"], "$α$ liegt bei $A$, $β$ bei $B$ und $γ$ bei $C$, egal wie groß die Winkel sind."],
+    [3, "Du zeichnest einen Kreis mit dem Durchmesser 9 cm. Wie weit öffnest du den Zirkel?", ["4,5 cm", "9 cm", "18 cm", "3 cm"], "Am Zirkel stellt man den Radius ein: $9 : 2 = 4,5$"],
+    [3, "Ein Kreis um $M$ hat den Durchmesser 8 cm. $P$ ist 5 cm von $M$ entfernt. Wo liegt $P$?", ["außerhalb des Kreises", "auf der Kreislinie", "innerhalb des Kreises", "im Mittelpunkt"], "Der Radius ist nur 4 cm, und 5 cm sind mehr als 4 cm."],
+    [3, "Ein Kreis hat den Radius 4 cm. Welche Länge kann eine Sehne **nicht** haben?", ["9 cm", "8 cm", "5 cm", "1 cm"], "Die längste Sehne ist der Durchmesser: $2 · 4 = 8$, also 8 cm."],
+    [3, "Du markierst **alle** Punkte, die genau 3 cm von $M$ entfernt sind. Was entsteht?", ["Kreislinie mit Radius 3 cm", "Kreislinie mit Durchmesser 3 cm", "Kreisfläche mit Radius 3 cm", "Quadrat mit 3 cm langen Seiten"], "Die Punkte im Inneren gehören nicht dazu, sie sind näher an $M$."],
+    [3, "Zwei Kreise mit den Durchmessern 6 cm und 10 cm berühren sich von außen. Wie weit sind die Mittelpunkte voneinander entfernt?", ["8 cm", "16 cm", "4 cm", "2 cm"], "Man addiert die Radien: $3 + 5 = 8$. Mit den Durchmessern käme man auf 16 cm."],
+    [4, "$P$ ist von $A$ und $B$ gleich weit entfernt. Auf welcher Linie liegt $P$ sicher?", ["Mittelsenkrechte von $!{AB}$", "Lot zu $!{AB}$ durch $A$", "Winkelhalbierende bei $A$", "Kreis um $A$ durch $B$"], "Jeder Punkt der Mittelsenkrechten ist von beiden Endpunkten gleich weit entfernt."],
+    [4, "$!{AB}$ ist 10 cm lang. Du konstruierst die Mittelsenkrechte. Welcher Radius klappt für die Bögen um $A$ und $B$?", ["6 cm", "5 cm", "4 cm", "3 cm"], "Der Radius muss größer sein als die Hälfte. Bei 5 cm gibt es nur einen Berührpunkt, darunter gar keinen Punkt."],
+    [4, "Welche farbige Linie halbiert den Winkel?", ["$a$", "$b$", "$c$", "keine der drei"], "Über und unter $c$ ist der Winkel gleich weit offen. Wie lang die Linien sind, spielt keine Rolle.",
+      ma6kBild({b:9.6, h:3.1, s:36, li:[ma6kS(2.5, 0, 4.4, 8), ma6kS(2.5, 0, 2.9, 92)], ak:[ma6kS(2.5, 0, 4.7, 25), ma6kS(2.5, 0, 4.1, 37), ma6kS(2.5, 0, 3.2, 50)], t:[ma6kP(2.5, 0, 5, 25).concat(["a"]), ma6kP(2.5, 0, 4.4, 37).concat(["b"]), ma6kP(2.5, 0, 3.5, 50).concat(["c"])]}), {fest:1, r:2}],
+    [4, "Eine Winkelhalbierende erzeugt zwei Winkel von je 64°. Wie groß war der ganze Winkel, und welche Art ist er?", ["128°, stumpf", "128°, spitz", "32°, spitz", "64°, spitz"], "$2 · 64° = 128°$, das ist mehr als 90°."],
+    [4, "Ein Zelt steht neben einem geraden Bach. Welcher Weg zum Bach ist der kürzeste?", ["der Weg im rechten Winkel zum Bach", "der Weg im 45°-Winkel zum Bach", "der Weg parallel zum Bach", "Alle geraden Wege sind gleich lang."], "Das ist das Lot vom Zelt auf den Bach. Schräge Wege sind länger."],
+    [4, "$P$ liegt auf einer Winkelhalbierenden. Der Abstand zum einen Schenkel ist 3 cm. Wie groß ist der Abstand zum anderen?", ["3 cm", "6 cm", "1,5 cm", "Das kann man nicht wissen."], "Jeder Punkt der Winkelhalbierenden ist von beiden Schenkeln gleich weit entfernt."],
+    [4, "Du zeichnest zwei verschiedene Lote zu derselben Geraden $g$. Wie liegen die Lote zueinander?", ["parallel", "senkrecht", "im Winkel von 45°", "Sie schneiden sich auf $g$."], "Beide stehen senkrecht auf $g$, gehen also in dieselbe Richtung."],
+    [5, "Eine Tangente berührt den Kreis um $M$ im Punkt $B$. Welchen Winkel bildet sie mit $!{MB}$?", ["90°", "45°", "180°", "60°"], "Die Tangente steht senkrecht auf dem Radius zum Berührpunkt."],
+    [5, "Eine Tangente ist 3,5 cm vom Mittelpunkt entfernt. Welchen Durchmesser hat der Kreis?", ["7 cm", "3,5 cm", "1,75 cm", "14 cm"], "Der Abstand der Tangente ist der Radius: $2 · 3,5 = 7$"],
+    [5, "Ein Kreis hat den Radius 5 cm. Eine Gerade ist 4 cm vom Mittelpunkt entfernt. Wie viele Punkte haben sie gemeinsam?", ["2", "1", "0", "unendlich viele"], "Die Gerade ist näher am Mittelpunkt als der Rand. Sie geht durch den Kreis hindurch."],
+    [5, "Ein Fahrrad steht auf einer ebenen Straße. Von der Seite ist das Rad ein Kreis. Was ist die Straße?", ["eine Tangente", "ein Radius", "ein Durchmesser", "eine Sehne"], "Das Rad berührt die Straße in genau einem Punkt."],
+    [5, "$B$ liegt auf der Kreislinie. Wie viele Tangenten an den Kreis gehen durch $B$?", ["genau eine", "genau zwei", "keine", "unendlich viele"], "Durch $B$ gibt es nur eine Gerade, die senkrecht auf $!{MB}$ steht. Alle anderen schneiden den Kreis noch einmal."]
+  ])
+});
+/* ENDE PAKET ma6_konstruktion */
 
 /* == ENDE QUIZ-PAKETE == */
 
