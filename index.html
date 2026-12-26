@@ -21861,7 +21861,7 @@ var QE_KINEMATIK = {
     },
     {
       b:4, zeit:60,
-      q:"Der Ball aus 20 m ist nach "+M("2,0")+" s unten. Wie schnell ist er kurz vor dem Aufprall?",
+      q:"Der Ball aus 20 m ist nach "+M("2,02")+" s unten. Wie schnell ist er kurz vor dem Aufprall?",
       a:[M("19,8")+" m/s", M("9,9")+" m/s", M("196")+" m/s", M("2,0")+" m/s"], r:0,
       s:M("v = g · t = 9,81 · 2,02 ≈ 19,8")+" m/s. 9,9 m/s ist "+M("h : t")+", das ist nur die mittlere Geschwindigkeit."
     },
@@ -21874,7 +21874,7 @@ var QE_KINEMATIK = {
     {
       b:4, zeit:30,
       q:"Waagerechter Wurf: Wie ändern sich "+mi("v","x")+" und "+mi("v","y")+" während des Flugs?",
-      a:[mi("v","x")+" bleibt, "+mi("v","y")+" wächst", mi("v","x")+" nimmt ab, "+mi("v","y")+" bleibt", "beide bleiben gleich", "beide wachsen"], r:0,
+      a:[mi("v","x")+" bleibt, "+mi("v","y")+" wächst im Betrag", mi("v","x")+" nimmt ab, "+mi("v","y")+" bleibt", "beide bleiben gleich", "beide wachsen"], r:0,
       s:"Zerlegung: waagerecht gleichförmig ("+mi("v","x")+M(" = ")+mi("v","0")+"), senkrecht freier Fall ("+mi("v","y")+M(" = −g · t")+", der Betrag wächst)."
     },
     {
@@ -21942,7 +21942,7 @@ var QE_KINEMATIK = {
     {
       b:5, zeit:45,
       q:"Ein Polizeiauto fährt aus dem Stand los, als ein Raser vorbeifährt. Was bedeutet der Schnittpunkt der Graphen bei 5 s?"+K_VT_POLIZEI,
-      a:["gleich schnell, Abstand am größten", "Die Polizei holt den Raser ein.", "Beide sind am selben Ort.", "Die Polizei hört auf zu beschleunigen."], r:0,
+      a:["gleich schnell, Vorsprung des Rasers am größten", "Die Polizei holt den Raser ein.", "Beide sind am selben Ort.", "Die Polizei hört auf zu beschleunigen."], r:0,
       s:"Im "+M("t")+"-"+M("v")+"-Diagramm heißt Schnittpunkt: gleiche Geschwindigkeit. Bis dahin ist der Raser schneller und der Abstand wächst, danach schrumpft er. Eingeholt wird erst bei 10 s, wenn die Flächen unter beiden Graphen gleich sind."
     },
     {
@@ -24587,7 +24587,7 @@ var QE_STOESSE = {
     },
     {
       b:0,
-      q:"Ein Klotz (10 kg) gleitet mit konstanter Geschwindigkeit, die Zugkraft beträgt 30 N. Wie groß ist " + phM("μ_G") + "?",
+      q:"Ein Klotz (10 kg) wird waagerecht über ebenen Boden gezogen und gleitet mit konstanter Geschwindigkeit, die Zugkraft beträgt 30 N. Wie groß ist " + phM("μ_G") + "?",
       a:["0,3", "3", "0,33", "30"], r:0,
       s:"Konstante Geschwindigkeit heißt Kräftegleichgewicht: " + phM("F_R = [30 N]") + ". Dann " + phM("μ_G = F_R : F_N = 30 : 100 = 0,3") + "."
     },
@@ -24815,7 +24815,7 @@ var QE_STOESSE = {
     },
     {
       b:6,
-      q:"Ein Auto fährt durch eine Kurve mit " + phM("r = [50 m]") + ", " + phM("μ_H = 0,8") + ". Wie schnell darf es höchstens sein?",
+      q:"Ein Auto fährt durch eine ebene Kurve mit " + phM("r = [50 m]") + ", " + phM("μ_H = 0,8") + ". Wie schnell darf es höchstens sein?",
       a:["20 m/s", "40 m/s", "400 m/s", "6,3 m/s"], r:0, zeit:75,
       s:phM("v_max = √{μ_H · g · r} = √{0,8 · 10 · 50} [m/s] = √{400} [m/s] = [20 m/s]") + ", also 72 km/h. Die Masse spielt keine Rolle."
     },
@@ -34739,7 +34739,7 @@ function mmEKreis(innen){
 }
 var MME_IMPULS = {
   kurz:"impulse", fach:"Physik", stufe:"E", titel:"Reibung, Impuls, Kreisbewegung",
-  unter:"Haft- und Gleitreibung, Impulserhaltung, plastische und elastische Stöße, Zentripetalkraft",
+  unter:"Haft- und Gleitreibung, Impulserhaltung, plastische und elastische Stöße (Wagen in den Bildern gleich schwer), Zentripetalkraft",
   arten:mmArten(["Größen und Begriffe", "Bilder", "Erklärungen", "Rechnen", "Fehlvorstellungen"]),
   paare:[
     /* Groessen und Begriffe */
@@ -39604,7 +39604,7 @@ var srStSumme = srAusgewogen(function(){
 });
 var srStAbstoss = srAusgewogen(function(){
   var k = srAus([2, 3, 4, 5]), um = Math.random() < 0.5, b = srAus([10, 20, 30, 2, 3]), v = srVz(srZufall(1, 6)), m = um ? b : k * b, n = um ? k * b : b, r = -m * v / n, f = -n * v / m;
-  if(Math.abs(r * 10 % 1) > 1e-9 || Math.abs(f * 10 % 1) > 1e-9) return null;
+  if(Math.abs(r) > 10 || Math.abs(r * 10 % 1) > 1e-9 || Math.abs(f * 10 % 1) > 1e-9) return null;
   return srVorz("Zwei ruhende Körper stoßen sich voneinander ab", srG("m_1", srE(m, "kg")) + srGes(srG("m_2", srE(n, "kg"))) + srGes(srG("v_1", srStV(v))) + srGes(srG("v_2", "?")), r, f,
     ["Sie bewegen sich in entgegengesetzte Richtungen.", "Der schwerere Körper ist langsamer."], "Gesamtimpuls null: " + srD(n) + " · " + (r < 0 ? "(" + srD(r) + ")" : srD(r)) + " = " + srD(-m * v), srStV);
 });
@@ -45030,7 +45030,7 @@ var SN_SAETZE = [SN_QUADRAT9,
   snSatzAus("kinematike", "Physik", "E", "Kinematik", "Beschleunigte Bewegung, freier Fall, Würfe", [
     "Beschleunigung # Änderung der Geschwindigkeit pro Zeit",
     "gleichförmige Bewegung # Geschwindigkeit konstant",
-    "freier Fall # Nur die Gewichtskraft wirkt",
+    "freier Fall # Aus der Ruhe losgelassen, nur die Gewichtskraft wirkt",
     "Fall­beschleunigung # etwa 9,81 m/s²",
     "waagerechter Wurf # waagerecht gleichförmig, senkrecht freier Fall",
     "schiefer Wurf # Abwurf unter einem Winkel zur Waagerechten",
@@ -45040,7 +45040,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Superpositions­prinzip # Bewegungen überlagern sich ungestört",
     "Momentan­geschwindigkeit # Ableitung des Orts nach der Zeit",
     "Durchschnitts­geschwindigkeit # Gesamte Ortsänderung durch Gesamtzeit",
-    "Zeit-Ort-Diagramm # Steigung ist die Geschwindigkeit",
+    "Zeit-Weg-Diagramm # Steigung ist die Geschwindigkeit",
     "Zeit-Geschwindigkeits-Diagramm # Steigung ist die Beschleunigung",
     "Bezugssystem # Von dort aus beschreibt man die Bewegung",
     "Bremsweg # wächst mit dem Quadrat der Geschwindigkeit",
@@ -45064,9 +45064,9 @@ var SN_SAETZE = [SN_QUADRAT9,
     "108 km/h # Umrechnung # Wie viel km/h sind 30 m/s?"
   ]),
   snSatzAus("dynamike", "Physik", "E", "Dynamik", "Newtonsche Gesetze, Impuls, Energie", [
-    "Trägheits­gesetz # Ohne resultierende Kraft bleibt die Geschwindigkeit gleich",
+    "Trägheits­prinzip # Ohne resultierende Kraft bleibt die Geschwindigkeit gleich",
     "Grundgleichung der Mechanik # Kraft gleich Masse mal Beschleunigung",
-    "Wechselwirkungs­gesetz # Kraft und Gegenkraft wirken auf verschiedene Körper",
+    "Wechselwirkungs­prinzip # Kraft und Gegenkraft wirken auf verschiedene Körper",
     "Isaac Newton # Drei Gesetze tragen seinen Namen",
     "Masse # Maß für die Trägheit",
     "Trägheit # Widerstand gegen Änderungen der Bewegung",
@@ -45083,7 +45083,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "unelastischer Stoß # Ein Teil der Bewegungsenergie wird umgewandelt",
     "Kraftstoß # Kraft mal Zeit",
     "Rückstoß # Raketen nutzen ihn",
-    "Knautschzone # verlängert die Bremszeit beim Unfall",
+    "Knautschzone # Teil des Autos, der sich beim Unfall verformt",
     "Energieerhaltungs­satz # Die Gesamtenergie bleibt im abgeschlossenen System gleich"
   ], [
     "$F = m · a$ # Formel # Wie lautet die Grundgleichung der Mechanik?",
@@ -45109,7 +45109,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Bahn­geschwindigkeit # Umfang geteilt durch Umlaufdauer",
     "Winkel­geschwindigkeit # überstrichener Winkel pro Zeit",
     "Zentripetal­kraft # hält einen Körper auf der Kreisbahn",
-    "Zentripetal­beschleunigung # zeigt zum Mittelpunkt",
+    "Zentripetal­beschleunigung # $v²$ durch $r$, zeigt zum Mittelpunkt",
     "Zentrifugal­kraft # Scheinkraft im rotierenden Bezugssystem",
     "Bogenmaß # Winkel als Verhältnis aus Bogenlänge und Radius",
     "Radius # Abstand zur Drehachse",
@@ -45147,7 +45147,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "homogenes Feld # Überall gleich stark und gleich gerichtet",
     "radiales Feld # Feldlinien zeigen zum Mittelpunkt",
     "Satellit # umkreist einen Planeten",
-    "geostationär # steht scheinbar still über dem Äquator",
+    "geostationärer Satellit # Steht scheinbar still über dem Äquator",
     "Flucht­geschwindigkeit # So schnell muss man sein, um die Erde für immer zu verlassen",
     "Johannes Kepler # Drei Gesetze zur Planetenbewegung",
     "Ellipse # Form der Planetenbahnen",
@@ -45158,7 +45158,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Mond # verursacht hauptsächlich Ebbe und Flut",
     "Schwarzes Loch # Nicht einmal Licht entkommt",
     "Internationale Raumstation # kreist in etwa 400 km Höhe",
-    "potenzielle Energie # wächst mit dem Abstand zur Erde"
+    "potenzielle Energie # Energie, die mit der Höhe über der Erde wächst"
   ], [
     "$F = G · {m_{1} · m_{2}/r²}$ # Formel # Wie lautet das Gravitationsgesetz?",
     "$g = {F/m}$ # Formel # Wie ist die Feldstärke im Gravitationsfeld definiert?",
@@ -45201,7 +45201,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "$E = {U/d}$ # Formel # Wie berechnet man die Feldstärke im Plattenkondensator?",
     "$C = {Q/U}$ # Formel # Wie ist die Kapazität definiert?",
     "100 V/m # Feldstärke # An Platten im Abstand 0,1 m liegen 10 V. Wie groß ist die Feldstärke?",
-    "2 F # Kapazität # Ein Kondensator speichert 10 C bei 5 V. Wie groß ist die Kapazität?",
+    "2 mF # Kapazität # Ein Kondensator speichert 10 mC bei 5 V. Wie groß ist die Kapazität?",
     "von Plus nach Minus # Richtung # Wie sind elektrische Feldlinien gerichtet?",
     "ein Viertel # Coulombkraft # Der Abstand zweier Punktladungen verdoppelt sich. Was passiert mit der Coulombkraft?",
     "abstoßend # Kraft # Wie wirkt die Kraft zwischen zwei negativen Ladungen?",
