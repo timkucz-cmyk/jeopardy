@@ -36,7 +36,11 @@ kürzen. Regeln:
   das entscheidet `fBildKlasse` am `viewBox`.
 - Ab fünf Gruppen oder mit Tablet-Antworten steht die Wertung nach dem Auflösen
   breiter, die Knöpfe neben dem Namen (`fantw`).
-- Beamer (1920×1080) und Hochformat bleiben unberührt.
+- Hochformat bleibt unberührt.
+- Beamer (ab 1401 px Breite, eigener Block „Fehlerjagd: Beamer quer“): gleiche
+  Anordnung über die volle Breite, Schrift nach Fensterhöhe (44 px bei 1080,
+  40 px bei 950). Jede Aufgabe passt dort mit 4 und mit 8 Gruppen ohne Scrollen.
+  Bei 730 px Höhe (Laptop mit 125 %) dürfen wenige Bruchaufgaben überstehen.
 
 ### Live-Quiz
 
