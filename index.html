@@ -9548,6 +9548,151 @@ KATALOGE.push({ id:"ma10_potenzen",
 ]});
 /* ENDE PAKET ma10_potenzen */
 
+/* PAKET JEOPARDY ma10_koerper */
+/* Zeichenhilfen: Linie (art: 0 sichtbar, 1 verdeckt, 2 betont, 3 Masslinie), Text (*h* kursiv, _s tief), Ellipse */
+function ma10kSvg(w, h, inhalt){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:20px">' + inhalt + '</svg></div>';
+}
+function ma10kStil(art){
+  return 'fill:none; stroke-linecap:round; ' + ['stroke:var(--fg-1); stroke-width:2.5', 'stroke:var(--fg-2); stroke-width:2; stroke-dasharray:7 6', 'stroke:var(--mathe); stroke-width:3.5', 'stroke:var(--fg-2); stroke-width:1.5'][art || 0];
+}
+function ma10kL(x1, y1, x2, y2, art, strich){
+  return '<path d="M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'L' + x2.toFixed(1) + ' ' + y2.toFixed(1) + '" style="' + ma10kStil(art) + (strich ? '; stroke-dasharray:8 7' : '') + '"/>';
+}
+function ma10kT(x, y, t, anker){
+  t = t.replace(/\*(.)\*/g, '<tspan style="font-style:italic">$1</tspan>').replace(/_(.)/g, '<tspan dy="5" style="font-size:15px">$1</tspan>');
+  return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anker || "middle") + '" style="fill:var(--fg-1); paint-order:stroke; stroke:var(--surface-page); stroke-width:5px; stroke-linejoin:round">' + t + '</text>';
+}
+/* senkrechte Masslinie mit Querstrichen, Text rechts daneben */
+function ma10kM(x, y1, y2, t){
+  return ma10kL(x, y1, x, y2, 3) + ma10kL(x - 6, y1, x + 6, y1, 3) + ma10kL(x - 6, y2, x + 6, y2, 3) + ma10kT(x + 11, (y1 + y2)/2 + 7, t, "start");
+}
+/* Bogen einer Ellipse von Winkel a bis b in Grad, 0 rechts, 90 vorn (unten) */
+function ma10kE(cx, cy, rx, ry, a, b, art){
+  var p = [], i, w;
+  for(i = 0; i <= 48; i++){ w = (a + (b - a)*i/48)*Math.PI/180; p.push((cx + rx*Math.cos(w)).toFixed(1) + " " + (cy + ry*Math.sin(w)).toFixed(1)); }
+  return '<path d="M' + p.join("L") + '" style="' + ma10kStil(art) + '"/>';
+}
+function ma10kF(p, stil){ return '<polygon points="' + p.map(function(q){ return q.join(","); }).join(" ") + '" style="' + (stil || "fill:var(--mathe-soft)") + '; stroke:none"/>'; }
+/* Pyramide: vordere linke Ecke, Breite a, Tiefe (dx, dy), Hoehe h; A B vorn, C D hinten */
+function ma10kPyr(x, y, a, dx, dy, h){
+  var A = [x, y], B = [x + a, y], C = [x + a + dx, y - dy], D = [x + dx, y - dy], M = [x + (a + dx)/2, y - dy/2], S = [M[0], M[1] - h];
+  function l(p, q, art){ return ma10kL(p[0], p[1], q[0], q[1], art); }
+  return { A:A, B:B, C:C, D:D, M:M, S:S, l:l, bild:l(A, D, 1) + l(D, C, 1) + l(S, D, 1) + l(A, B) + l(B, C) + l(S, A) + l(S, B) + l(S, C) };
+}
+/* gerade Pyramide mit drei Strecken x, y, z */
+function ma10kStrecken(){
+  var p = ma10kPyr(50, 285, 210, 100, 80, 215), N = [(p.B[0] + p.C[0])/2, (p.B[1] + p.C[1])/2];
+  return ma10kSvg(410, 310, p.bild + p.l(p.M, N, 1) + ma10kL(p.S[0], p.S[1], p.M[0], p.M[1], 2, 1) + p.l(p.S, N, 2) + p.l(p.S, p.A, 2) +
+    '<circle cx="' + p.M[0] + '" cy="' + p.M[1] + '" r="4" style="fill:var(--fg-1)"/><circle cx="' + N[0] + '" cy="' + N[1] + '" r="4" style="fill:var(--fg-1)"/>' +
+    ma10kT(p.M[0] - 14, 185, "*x*") + ma10kT(300, 180, "*y*") + ma10kT(105, 160, "*z*"));
+}
+/* Wuerfel mit Raumdiagonalen, untere Pyramide gefaerbt */
+function ma10kWuerfel(){
+  var x = 40, y = 270, a = 180, d = 84, t = 48, E = [[x, y], [x + a, y], [x + a + d, y - t], [x + d, y - t]], O = E.map(function(p){ return [p[0], p[1] - a]; }), M = [x + (a + d)/2, y - (a + t)/2], s = "", i;
+  function l(p, q, art){ return ma10kL(p[0], p[1], q[0], q[1], art); }
+  s += ma10kF([E[0], E[1], E[2], M]);
+  s += l(E[0], E[3], 1) + l(E[3], E[2], 1) + l(E[3], O[3], 1) + l(E[0], E[1]) + l(E[1], E[2]);
+  for(i = 0; i < 4; i++){ s += l(O[i], O[(i + 1) % 4]); if(i < 3) s += l(E[i], O[i]); s += ma10kL(E[i][0], E[i][1], M[0], M[1], 2, 1) + ma10kL(O[i][0], O[i][1], M[0], M[1], 1); }
+  return ma10kSvg(340, 305, s + '<circle cx="' + M[0] + '" cy="' + M[1] + '" r="4.5" style="fill:var(--fg-1)"/>' + ma10kT(130, 295, "*a*") + ma10kT(276, 262, "*a*") + ma10kT(322, 140, "*a*"));
+}
+/* Pyramide mit Massen: Breite, Tiefe, Hoehe als Masslinie neben dem Koerper */
+function ma10kPyrMass(a, dx, dy, h, tb, tt, th, seitenhoehe){
+  var p = ma10kPyr(25, h + dy/2 + 15, a, dx, dy, h), N = [(p.B[0] + p.C[0])/2, (p.B[1] + p.C[1])/2], X = p.C[0] + 45, s = p.bild + p.l(p.S, p.M, 1);
+  s += ma10kL(p.S[0] + 8, p.S[1], X + 8, p.S[1], 3) + ma10kL(p.C[0], p.M[1], X + 8, p.M[1], 3);
+  if(seitenhoehe) s += p.l(p.M, N, 1) + p.l(p.S, N, 2) + ma10kT(p.S[0] + (N[0] - p.S[0])*0.62 + 24, p.S[1] + (N[1] - p.S[1])*0.62 + 7, seitenhoehe);
+  return ma10kSvg(X + 80, p.A[1] + 38, s + ma10kM(X, p.S[1], p.M[1], th) + ma10kT(p.A[0] + a/2, p.A[1] + 26, tb) + ma10kT(N[0] + 17, N[1] + 26, tt, "start"));
+}
+/* Achsenschnitte: Halbkugel und Zylinder mit Kegelbohrung, Schnitt in Hoehe x */
+function ma10kCav(){
+  var r = 100, b = 125, u = 112, v = 348, y = 60, w = Math.sqrt(r*r - y*y), s = "", g = "fill:var(--mathe-soft)";
+  s += '<path d="M' + (u - r) + ' ' + b + 'A' + r + ' ' + r + ' 0 0 1 ' + (u + r) + ' ' + b + 'Z" style="' + g + '; stroke:var(--fg-1); stroke-width:2.5"/>';
+  s += ma10kF([[v - r, b], [v, b], [v - r, b - r]]) + ma10kF([[v + r, b], [v, b], [v + r, b - r]]);
+  s += ma10kL(v - r, b, v + r, b) + ma10kL(v - r, b, v - r, b - r) + ma10kL(v + r, b, v + r, b - r) + ma10kL(v - r, b - r, v, b) + ma10kL(v + r, b - r, v, b) + ma10kL(v - r, b - r, v + r, b - r, 1);
+  s += ma10kL(u - w, b - y, u + w, b - y, 2) + ma10kL(v - r, b - y, v - y, b - y, 2) + ma10kL(v + y, b - y, v + r, b - y, 2);
+  s += ma10kL(u, b, u, b - y, 1) + ma10kL(v, b, v, b - y, 1) + ma10kT(u + 13, b - 22, "*x*") + ma10kT(v + 13, b - 36, "*x*");
+  s += ma10kT(u - r/2, b + 26, "*r*") + ma10kT(v - r/2, b + 26, "*r*") + ma10kT(v + r + 14, b - r/2 + 6, "*r*") + ma10kL(u, b - 5, u, b + 5) + ma10kL(v, b - 5, v, b + 5);
+  return ma10kSvg(475, 190, s + ma10kT(u, 181, "Halbkugel") + ma10kT(v, 181, "Zylinder ohne Kegel"));
+}
+/* Zylinder mit kegelfoermiger Bohrung von oben */
+function ma10kBohrung(){
+  var x = 140, r = 90, o = 50, u = 255, e = 24;
+  return ma10kSvg(340, 295, ma10kE(x, o, r, e, 0, 360) + ma10kE(x, u, r, e, 0, 180) + ma10kE(x, u, r, e, 180, 360, 1) + ma10kL(x - r, o, x - r, u) + ma10kL(x + r, o, x + r, u) +
+    ma10kL(x - r, o, x, u, 1) + ma10kL(x + r, o, x, u, 1) + ma10kL(x, o, x + r, o, 3) + '<circle cx="' + x + '" cy="' + o + '" r="3.5" style="fill:var(--fg-1)"/>' + ma10kT(x + 44, o - 32, "5 cm") + ma10kM(x + r + 32, o, u, "12 cm"));
+}
+KATALOGE.push({ id:"ma10_koerper",
+  titel:"Mathematik — Pyramide, Kegel, Kugel", fach:"Mathematik", stufe:"10", inhalt:"Pyramide, Kegel, Kugel",
+  unter:"Klasse 10, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift, Formelsammlung erlaubt, π stehen lassen", bezug:"Checkliste 10",
+  kategorien:[
+  jK("Formen und Längen", [
+    ["I", "Benenne", "K5, K2", 1, "Strecken in der Pyramide", "**Benenne** die Strecken $x$, $y$ und $z$ in der geraden quadratischen Pyramide.",
+      ["$x$: Körperhöhe, von der Spitze senkrecht zur Grundfläche", "$y$: Seitenhöhe, Höhe einer dreieckigen Seitenfläche", "$z$: Seitenkante, von der Spitze zu einer Ecke"],
+      ma10kStrecken()],
+    ["I–II", "Ordne", "K1, K5", 2, "Rechtwinklige Hilfsdreiecke", "In einer geraden quadratischen Pyramide sind $h$ die Körperhöhe, $h_{s}$ die Seitenhöhe und $s$ die Seitenkante.<br><br>**Ordne** die drei Längen, beginne mit der kleinsten. Begründe mit rechtwinkligen Dreiecken.",
+      ["$h$ ist Kathete, $h_{s}$ Hypotenuse: $h < h_{s}$", "$h_{s}$ ist Kathete, $s$ Hypotenuse (andere Kathete: halbe Grundkante): $h_{s} < s$", "Also $h < h_{s} < s$"]],
+    ["II", "Begründe", "K1, K5", 3, "Netz einer Pyramide", "Milan zeichnet ein Netz: ein Quadrat mit 6 cm Seitenlänge und an jeder Seite ein gleichschenkliges Dreieck, 3 cm hoch.<br><br>**Begründe**, dass daraus keine Pyramide entsteht. Welche Dreieckshöhen sind möglich?",
+      ["Von der Seitenmitte bis zur Mitte des Quadrats sind es 3 cm.", "Die Dreiecke treffen sich flach in der Mitte. Die Körperhöhe wäre 0.", "Die Seitenhöhe ist Hypotenuse, sie muss **größer als 3 cm** sein."]],
+    ["II–III", "Vergleiche", "K3, K5", 4, "Drehkörper", "Ein rechtwinkliges Dreieck hat die Katheten 3 cm und 4 cm. Es dreht sich einmal um die lange und einmal um die kurze Kathete.<br><br>**Vergleiche** die Volumen der beiden Drehkörper.",
+      ["Es entstehen Kegel. Die Drehachse ist die Höhe, die andere Kathete der Radius.", "Lange Kathete: $~{1|3}π·3^{2}·4 = 12π$, also $12π [cm³]$", "Kurze Kathete: $~{1|3}π·4^{2}·3 = 16π$, also $16π [cm³]$", "Der zweite Kegel ist größer, denn der Radius geht quadratisch ein."]],
+    ["III", "Zeige", "K1, K3", 5, "Woher kommt der Faktor ein Drittel?", "Die Raumdiagonalen zerlegen einen Würfel mit der Kante $a$ in sechs gleiche Pyramiden. Eine ist gefärbt.<br><br>**Zeige** damit, dass für diese Pyramiden $V = ~{1|3}·G·h$ gilt.",
+      ["Volumen einer Pyramide: $V = ~{1|6}·a^{3}$", "Grundfläche: $G = a^{2}$", "Die Spitze ist der Mittelpunkt des Würfels, also $h = ~{a|2}$.", "$~{1|3}·G·h = ~{1|3}·a^{2}·~{a|2} = ~{1|6}·a^{3}$. Das ist genau $V$."],
+      ma10kWuerfel()]
+  ]),
+  jK("Pyramiden", [
+    ["I", "Berechne", "K6", 1, "Volumen", "Eine quadratische Pyramide hat die Grundkante $a = 5 [cm]$ und die Höhe $h = 12 [cm]$. **Berechne** ihr Volumen.",
+      ["$G = 5^{2} = 25$, also 25 cm²", "$V = ~{1|3}·25·12 = 100$, also **100 cm³**"]],
+    ["I–II", "Berechne", "K6", 2, "Oberfläche", "Eine gerade quadratische Pyramide hat die Grundkante $a = 4 [cm]$ und die Seitenhöhe $h_{s} = 7 [cm]$. **Berechne** ihren Oberflächeninhalt.",
+      ["Grundfläche: $4^{2} = 16$", "Mantel aus vier Dreiecken: $4·~{1|2}·4·7 = 56$", "$O = 16 + 56 = 72$, also **72 cm²**"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler beim Mantel", "Eine gerade quadratische Pyramide hat die Grundkante 10 cm und die Körperhöhe 12 cm. Ela rechnet für den Mantel $4·~{1|2}·10·12 = 240$.<br><br>**Erkläre** den Fehler und **korrigiere**.",
+      ["Ela nimmt die Körperhöhe. Für die Dreiecke braucht man die Seitenhöhe $h_{s}$.", "$h_{s} = √{12^{2} + 5^{2}} = √{169} = 13$, mit der halben Grundkante 5", "Mantel: $4·~{1|2}·10·13 = 260$, also **260 cm²**"]],
+    ["II–III", "Berechne", "K3, K6", 4, "Pyramide mit rechteckiger Grundfläche", "Die Spitze liegt senkrecht über der Mitte der rechteckigen Grundfläche.<br><br>**Berechne** die Mantelfläche der Pyramide.",
+      ["Es gibt zwei verschiedene Seitenhöhen.", "Über den Kanten mit 18 cm: $√{12^{2} + 5^{2}} = 13$", "Über den Kanten mit 10 cm: $√{12^{2} + 9^{2}} = 15$", "Je zwei gleiche Dreiecke: $18·13 + 10·15 = 234 + 150 = 384$, also **384 cm²**"],
+      ma10kPyrMass(230, 58, 46, 175, "18 cm", "10 cm", "12 cm")],
+    ["III", "Beurteile", "K1, K3", 5, "Abgeschnittene Pyramide", "Eine Pyramide wird in halber Höhe parallel zur Grundfläche durchgeschnitten. Kim sagt: „Halbe Höhe, also ist die Spitze halb so groß wie die ganze Pyramide.“<br><br>**Beurteile** die Aussage. Vergleiche auch die beiden Teile.",
+      ["Die abgeschnittene Spitze ist eine Pyramide. Alle ihre Längen sind halb so groß wie bei der ganzen.", "Grundfläche: $~{1|4}·G$, Höhe: $~{1|2}·h$", "Volumen: $~{1|4}·~{1|2} = ~{1|8}$ der ganzen Pyramide. Kims Aussage ist **falsch**.", "Unten bleiben $~{7|8}$. Der untere Teil ist 7-mal so groß wie die Spitze."]]
+  ]),
+  jK("Kegel", [
+    ["I", "Berechne", "K6", 1, "Volumen", "Ein Kegel hat den Radius $r = 6 [cm]$ und die Höhe $h = 5 [cm]$. **Berechne** sein Volumen.",
+      ["$V = ~{1|3}·π·r^{2}·h = ~{1|3}·π·36·5$", "Das Volumen beträgt $60π [cm³]$ (etwa 188 cm³)."]],
+    ["I–II", "Berechne", "K6, K3", 2, "Höhe und Mantel", "Ein gerader Kegel hat den Radius $r = 5 [cm]$ und die Mantellinie $s = 13 [cm]$. **Berechne** seine Höhe und seine Mantelfläche.",
+      ["$h = √{13^{2} - 5^{2}} = √{144} = 12$, also **12 cm**", "$M = π·r·s = π·5·13$, also $65π [cm²]$"]],
+    ["II", "Bestimme", "K3, K5", 3, "Kegel aus einem Halbkreis", "Aus einem Halbkreis aus Papier mit 12 cm Radius wird ohne Überlappung der Mantel eines Kegels gerollt.<br><br>**Bestimme** Mantellinie und Radius des Kegels.",
+      ["Der Radius des Halbkreises wird zur Mantellinie: $s = 12 [cm]$", "Der Bogen des Halbkreises ist $π·12$ lang. Er wird zum Umfang des Grundkreises.", "$2π·r = 12π$, also $r = 6 [cm]$"]],
+    ["II–III", "Ermittle", "K4, K6", 4, "Sandhaufen", "Ein kegelförmiger Sandhaufen hat 6 m Durchmesser und ist 2 m hoch. Ein Anhänger fasst 5 m³.<br><br>**Ermittle**, wie viele Fahrten nötig sind. Rechne mit $π ≈ 3,1$.",
+      ["Radius 3 m: $V = ~{1|3}·π·3^{2}·2 = 6π$", "$6·3,1 = 18,6$, also etwa 19 m³", "3 Fahrten schaffen nur 15 m³, 4 Fahrten 20 m³.", "Es sind **4 Fahrten** nötig."]],
+    ["III", "Zeige", "K1, K3", 5, "Besonderer Kegel", "Bei einem geraden Kegel ist die Mantelfläche genau doppelt so groß wie die Grundfläche. Er wird durch die Spitze und den Mittelpunkt des Grundkreises zerschnitten.<br><br>**Zeige**, dass die Schnittfläche ein gleichseitiges Dreieck ist.",
+      ["Bedingung: $π·r·s = 2·π·r^{2}$", "Durch $π·r$ teilen: $s = 2r$", "Die Schnittfläche ist ein Dreieck mit den Seiten $s$, $s$ und $2r$ (Durchmesser).", "Wegen $s = 2r$ sind alle drei Seiten gleich lang."]]
+  ]),
+  jK("Kugeln", [
+    ["I", "Berechne", "K6", 1, "Oberfläche", "**Berechne** den Oberflächeninhalt einer Kugel mit dem Radius $r = 10 [cm]$.",
+      ["$O = 4·π·r^{2} = 4·π·100$", "Der Oberflächeninhalt beträgt $400π [cm²]$ (etwa 1257 cm²)."]],
+    ["I–II", "Berechne", "K6", 2, "Volumen", "**Berechne** das Volumen einer Kugel mit dem Durchmesser 12 cm.",
+      ["Radius: $r = 6 [cm]$", "$V = ~{4|3}·π·6^{3} = ~{4|3}·π·216$", "Das Volumen beträgt $288π [cm³]$ (etwa 905 cm³)."]],
+    ["II", "Bestimme", "K3, K6", 3, "Rückwärts rechnen", "Eine Kugel hat den Oberflächeninhalt $196π [cm²]$. Sie wird durch ihren Mittelpunkt in zwei Hälften geschnitten.<br><br>**Bestimme** den Radius der Kugel und den Umfang der Schnittfläche.",
+      ["$4·π·r^{2} = 196π$, also $r^{2} = 49$ und $r = 7 [cm]$", "Die Schnittfläche ist ein Kreis mit demselben Radius.", "$u = 2·π·7$, also $14π [cm]$ (etwa 44 cm)"]],
+    ["II–III", "Berechne", "K3, K4", 4, "Große und kleine Kugeln", "Eine Knetkugel mit 6 cm Radius wird vollständig zu kleinen Kugeln mit 2 cm Radius umgeformt.<br><br>**Berechne**, wie viele es werden und auf das Wievielfache die gesamte Oberfläche wächst.",
+      ["Der Radius ist ein Drittel, das Volumen $(~{1|3})^{3} = ~{1|27}$.", "Es werden **27** kleine Kugeln.", "Oberfläche je Kugel: $(~{1|3})^{2} = ~{1|9}$ der großen", "Zusammen: $27·~{1|9} = 3$, also auf das **3-Fache**"]],
+    ["III", "Zeige", "K1, K3", 5, "Volumen der Halbkugel mit Cavalieri", "Die Bilder zeigen Achsenschnitte. Aus dem Zylinder ist ein Kegel herausgebohrt.<br><br>**Zeige**, dass die Schnittflächen in jeder Höhe $x$ gleich groß sind. **Leite** daraus das Volumen der Halbkugel **her**.",
+      ["Halbkugel: Der Schnittkreis hat das Radiusquadrat $r^{2} - x^{2}$ (Pythagoras). Fläche: $π·(r^{2} - x^{2})$", "Zylinder: Kreis mit Loch. Das Loch hat den Radius $x$. Fläche: $π·r^{2} - π·x^{2}$", "Beide Flächen sind gleich. Nach Cavalieri sind es auch die Volumen.", "$V = π·r^{2}·r - ~{1|3}·π·r^{2}·r = ~{2|3}·π·r^{3}$"],
+      ma10kCav()]
+  ]),
+  jK("Kombinierte Körper", [
+    ["I", "Nenne", "K5, K2", 1, "Oberfläche beschreiben", "Ein Silo besteht aus einem Zylinder und einem passend aufgesetzten Kegel mit demselben Radius. **Nenne** alle Flächen, die zur Oberfläche gehören.",
+      ["ein Kreis (der Boden)", "der Mantel des Zylinders", "der Mantel des Kegels", "Die Kreise zwischen Zylinder und Kegel liegen innen und zählen nicht."]],
+    ["I–II", "Berechne", "K6, K4", 2, "Eiswaffel", "Eine kegelförmige Waffel hat innen 3 cm Radius und ist 10 cm tief. Sie ist ganz mit Eis gefüllt, oben sitzt eine Halbkugel Eis mit 3 cm Radius.<br><br>**Berechne** das Volumen des Eises.",
+      ["Kegel: $~{1|3}·π·3^{2}·10 = 30π$", "Halbkugel: $~{1|2}·~{4|3}·π·3^{3} = 18π$", "Zusammen $48π [cm³]$, etwa 151 cm³"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler bei der Oberfläche", "Auf einem Würfel mit 6 cm Kante sitzt passend eine quadratische Pyramide mit 5 cm Seitenhöhe. Oli rechnet $O = 6·36 + 36 + 60 = 312$.<br><br>**Erkläre** den Fehler und **korrigiere**.",
+      ["Oben am Würfel und unten an der Pyramide liegt je ein Quadrat innen. Beide zählen nicht.", "Mantel der Pyramide: $4·~{1|2}·6·5 = 60$ stimmt.", "Fünf Quadrate und der Mantel: $5·36 + 60 = 240$, also **240 cm²**"]],
+    ["II–III", "Berechne", "K3, K6", 4, "Zylinder mit Bohrung", "Aus einem Zylinder ist von oben ein Kegel herausgebohrt. Seine Spitze berührt den Boden.<br><br>**Berechne** Volumen und Oberflächeninhalt des Restkörpers.",
+      ["$V = π·25·12 - ~{1|3}·π·25·12 = 300π - 100π$, also $200π [cm³]$", "Mantellinie des Kegels: $s = √{5^{2} + 12^{2}} = 13 [cm]$", "$O$: Boden $25π$, Zylindermantel $2π·5·12 = 120π$, Kegelmantel $π·5·13 = 65π$", "Zusammen $210π [cm²]$. Oben ist keine Kreisfläche mehr."],
+      ma10kBohrung()],
+    ["III", "Beurteile", "K1, K4", 5, "Bälle in der Dose", "In eine zylinderförmige Dose passen genau $n$ gleiche Bälle übereinander. Sie berühren Wand, Boden und Deckel.<br><br>Jette sagt: „Je mehr Bälle, desto besser ist die Dose gefüllt.“ **Beurteile** die Aussage durch eine Rechnung mit $r$ und $n$.",
+      ["Bälle: $n·~{4|3}·π·r^{3}$", "Die Dose hat den Radius $r$ und die Höhe $n·2r$. Volumen: $π·r^{2}·2r·n = 2n·π·r^{3}$", "Anteil: $~{4|3} : 2 = ~{2|3}$, denn $n$, $π$ und $r^{3}$ kürzen sich.", "**Falsch.** Es sind immer $~{2|3}$, egal wie viele Bälle und wie groß."]]
+  ])
+]});
+/* ENDE PAKET ma10_koerper */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -21756,6 +21901,70 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"10", titel:"Potenzen",
   ])
 });
 /* ENDE PAKET ma10_potenzen */
+
+/* PAKET QUIZ ma10_koerper */
+/* Kegel mit Tangenten an den Grundkreis; o.auf: Spitze unten (Glas) */
+function ma10kKegel(){
+  var x = 170, y = 250, r = 125, e = 34, h = 210, a = Math.asin(e/h), k = a*180/Math.PI, px = r*Math.cos(a), py = e*Math.sin(a);
+  return ma10kSvg(340, 300, ma10kE(x, y, r, e, -k, 180 + k) + ma10kE(x, y, r, e, 180 + k, 360 - k, 1) + ma10kL(x, y - h, x - px, y - py) + ma10kL(x, y - h, x + px, y - py) +
+    ma10kL(x, y - h, x, y, 1) + ma10kL(x, y, x + r, y, 1) + '<path d="M' + x + ' ' + (y - 18) + 'h18v18" style="' + ma10kStil(3) + '"/>' + ma10kT(x + 62, y + 21, "*x*") + ma10kT(x - 15, y - 80, "*y*") + ma10kT(x + 82, y - 120, "*z*"));
+}
+function ma10kGlas(){
+  var x = 130, o = 50, u = 250, r = 100, e = 22, m = 150, s = "";
+  s += '<path d="M' + (x - r/2) + ' ' + m + 'L' + x + ' ' + u + 'L' + (x + r/2) + ' ' + m + 'Z" style="fill:var(--mathe-soft); stroke:none"/>';
+  s += '<ellipse cx="' + x + '" cy="' + m + '" rx="' + r/2 + '" ry="' + e/2 + '" style="fill:var(--mathe-soft); stroke:var(--mathe); stroke-width:2.5"/>';
+  s += ma10kE(x, o, r, e, 0, 360) + ma10kL(x - r, o, x, u) + ma10kL(x + r, o, x, u) + ma10kL(x, u, x, u + 45) + ma10kE(x, u + 50, 42, 8, 0, 360);
+  s += ma10kL(x + r + 8, o, x + r + 40, o, 3) + ma10kL(x + r/2 + 8, m, x + r + 40, m, 3) + ma10kL(x + 8, u, x + r + 40, u, 3);
+  return ma10kSvg(320, 315, s + ma10kM(x + r + 32, o, m, "*h* : 2") + ma10kM(x + r + 32, m, u, "*h* : 2"));
+}
+function ma10kHaus(){
+  var x = 25, a = 150, d = 53, u = 280, o = u - a, p = ma10kPyr(x, o, a, d, d, 100), s = "", X = x + a + d + 40;
+  function l(A, B, C, D, art){ s += ma10kL(A, B, C, D, art); }
+  l(x, u, x + a, u); l(x + a, u, x + a + d, u - d); l(x, u, x, o); l(x + a, u, x + a, o); l(x + a + d, u - d, x + a + d, o - d);
+  l(x, u, x + d, u - d, 1); l(x + d, u - d, x + a + d, u - d, 1); l(x + d, u - d, x + d, o - d, 1); l(p.S[0], p.S[1], p.M[0], p.M[1], 1);
+  l(p.S[0] + 8, p.S[1], X + 8, p.S[1], 3); l(x + a + d - 18, p.M[1], X + 8, p.M[1], 3);
+  return ma10kSvg(X + 75, 318, s + p.bild + ma10kM(X, p.S[1], p.M[1], "2 cm") + ma10kT(x + a/2, u + 26, "3 cm") + ma10kT(x + a + 38, u - 8, "3 cm", "start") + ma10kT(x + a + d + 10, u - d - 60, "3 cm", "start"));
+}
+Q_SAETZE.push({ fach:"Mathematik", stufe:"10", titel:"Pyramide, Kegel, Kugel",
+  unter:"Klasse 10, Training: Pyramide, Kegel und Kugel, Vergrößern, zusammengesetzte Körper. Ohne Taschenrechner, π bleibt stehen.",
+  sekunden:50, bereiche:["Körper beschreiben", "Pyramide: Volumen", "Pyramide: Oberfläche", "Kegel", "Kugel", "Längen vervielfachen", "Zusammengesetzte Körper"],
+  fragen:jQ([
+    [0, "Wie viele Kanten hat eine Pyramide mit fünfeckiger Grundfläche?", ["10", "5", "6", "15"], "5 Kanten am Boden und 5 Seitenkanten zur Spitze. 6 ist die Zahl der Ecken und der Flächen, 15 Kanten hat das Prisma."],
+    [0, "Welcher Körper hat genau eine ebene und genau eine gekrümmte Fläche?", ["Kegel", "Zylinder", "Kugel", "Pyramide"], "Ebener Grundkreis, gekrümmter Mantel. Der Zylinder hat zwei ebene Flächen, die Kugel keine."],
+    [0, "Welche Gleichung gilt für die Strecken in diesem Kegel?", ["$z^{2} = x^{2} + y^{2}$", "$x^{2} = y^{2} + z^{2}$", "$y^{2} = x^{2} + z^{2}$", "$z = x + y$"], "Radius $x$ und Höhe $y$ sind Katheten, die Mantellinie $z$ ist die Hypotenuse.", ma10kKegel()],
+    [0, "Aus welchen Flächen besteht das Netz einer quadratischen Pyramide?", ["1 Quadrat, 4 Dreiecke", "2 Quadrate, 4 Dreiecke", "1 Quadrat, 3 Dreiecke", "4 Quadrate, 1 Dreieck"], "Zur quadratischen Grundfläche gehört an jeder der vier Seiten ein Dreieck."],
+    [1, "Eine Pyramide hat die Grundfläche 15 cm² und die Höhe 8 cm. Welches Volumen hat sie?", ["40 cm³", "120 cm³", "60 cm³", "23 cm³"], "$~{1|3}·15·8 = 5·8 = 40$. 120 cm³ hat das Prisma."],
+    [1, "Eine Pyramide und ein Prisma haben gleiche Grundfläche und gleiches Volumen. Das Prisma ist 4 cm hoch. Wie hoch ist die Pyramide?", ["12 cm", "4 cm", "7 cm", "$~{4|3} [cm]$"], "Der Faktor $~{1|3}$ muss durch die dreifache Höhe ausgeglichen werden."],
+    [1, "Eine Pyramide hat das Volumen 70 cm³ und die Grundfläche 21 cm². Wie hoch ist sie?", ["10 cm", "30 cm", "7 cm", "$~{10|3} [cm]$"], "$70·3 = 210$ und $210 : 21 = 10$. Ohne den Faktor 3 käme $~{10|3}$ heraus."],
+    [1, "Die Spitze einer Pyramide wird parallel zur Grundfläche verschoben. Was gilt für das Volumen?", ["Es bleibt gleich.", "Es wird größer.", "Es wird kleiner.", "Es hängt von der Richtung ab."], "Grundfläche und Höhe ändern sich nicht: $V = ~{1|3}·G·h$ gilt auch für schiefe Pyramiden."],
+    [2, "Gerade quadratische Pyramide: Grundkante $a$, Körperhöhe $h$, Seitenhöhe $h_{s}$. Welche Formel gibt die Oberfläche an?", ["$a^{2} + 2·a·h_{s}$", "$a^{2} + 4·a·h_{s}$", "$a^{2} + 2·a·h$", "$a^{2} + ~{1|2}·a·h_{s}$"], "Vier Dreiecke: $4·~{1|2}·a·h_{s} = 2·a·h_{s}$"],
+    [2, "Wie lang ist die Seitenhöhe $h_{s}$ der geraden quadratischen Pyramide?", ["10 cm", "14 cm", "$√{28} [cm]$", "$√{208} [cm]$"], "Mit der halben Grundkante: $√{6^{2} + 8^{2}} = √{100} = 10$", ma10kPyrMass(210, 74, 74, 140, "12 cm", "12 cm", "8 cm", "*h*_s")],
+    [2, "Eine gerade quadratische Pyramide hat die Grundkante 3 cm und die Seitenhöhe 10 cm. Wie groß ist der Mantel?", ["60 cm²", "120 cm²", "69 cm²", "15 cm²"], "$4·~{1|2}·3·10 = 60$. 69 cm² ist die ganze Oberfläche, 15 cm² nur ein Dreieck."],
+    [2, "Eine gerade quadratische Pyramide hat die Grundkante 4 cm und die Oberfläche 56 cm². Wie lang ist die Seitenhöhe?", ["5 cm", "7 cm", "10 cm", "2,5 cm"], "Mantel: $56 - 16 = 40$. Ein Dreieck: $10 = ~{1|2}·4·h_{s}$, also $h_{s} = 5 [cm]$"],
+    [3, "Welches Volumen hat ein Kegel mit $r = 3 [cm]$ und $h = 7 [cm]$?", ["$21π [cm³]$", "$63π [cm³]$", "$7π [cm³]$", "$42π [cm³]$"], "$~{1|3}·π·9·7 = 21π$. $63π [cm³]$ hat der Zylinder."],
+    [3, "Ein zylinderförmiges Glas fasst 240 ml. Wie viel fasst ein Kegel mit gleichem Radius und gleicher Höhe?", ["80 ml", "120 ml", "60 ml", "160 ml"], "Der Kegel hat ein Drittel des Zylindervolumens: $240 : 3 = 80$"],
+    [3, "Ein gerader Kegel hat den Radius 4 cm und die Mantellinie 9 cm. Wie groß ist die Mantelfläche?", ["$36π [cm²]$", "$144π [cm²]$", "$12π [cm²]$", "$72π [cm²]$"], "$M = π·r·s = π·4·9$"],
+    [3, "Der Mantel eines Kegels wird zu einem Kreisausschnitt abgerollt. Welchen Radius hat dieser Ausschnitt?", ["Mantellinie $s$", "Grundkreisradius $r$", "Körperhöhe $h$", "Durchmesser $2r$"], "Alle Punkte des Randes sind von der Spitze gleich weit entfernt, nämlich $s$."],
+    [3, "Ein gerader Kegel hat den Radius 8 cm und die Höhe 15 cm. Wie lang ist die Mantellinie?", ["17 cm", "23 cm", "$√{161} [cm]$", "$√{23} [cm]$"], "$√{8^{2} + 15^{2}} = √{64 + 225} = √{289} = 17$"],
+    [3, "Welche Formel gibt die Oberfläche eines geraden Kegels an (Radius $r$, Höhe $h$, Mantellinie $s$)?", ["$π·r^{2} + π·r·s$", "$π·r^{2} + π·r·h$", "$2π·r^{2} + π·r·s$", "$π·r^{2} + 2π·r·s$"], "Ein Grundkreis und der Mantel $π·r·s$"],
+    [4, "Welche Oberfläche hat eine Kugel mit dem Radius 4 cm?", ["$64π [cm²]$", "$16π [cm²]$", "$256π [cm²]$", "$~{256|3}π [cm²]$"], "$O = 4·π·r^{2} = 4·π·16$. $16π$ ist nur eine Kreisfläche."],
+    [4, "Welches Volumen hat eine Kugel mit dem Durchmesser 6 cm?", ["$36π [cm³]$", "$288π [cm³]$", "$108π [cm³]$", "$12π [cm³]$"], "$r = 3 [cm]$: $~{4|3}·π·27 = 36π$. $288π$ entsteht, wenn man 6 cm als Radius nimmt."],
+    [4, "Eine Kugel hat die Oberfläche $100π [cm²]$. Wie groß ist ihr Radius?", ["5 cm", "10 cm", "25 cm", "50 cm"], "$4·r^{2} = 100$, also $r^{2} = 25$"],
+    [4, "Eine massive Halbkugel hat den Radius 2 cm. Wie groß ist ihre gesamte Oberfläche?", ["$12π [cm²]$", "$8π [cm²]$", "$16π [cm²]$", "$20π [cm²]$"], "Halbe Kugelfläche $8π$ und Schnittkreis $4π$"],
+    [4, "Eine Kugel passt genau in einen Würfel. Etwa welcher Anteil des Würfels ist gefüllt?", ["die Hälfte", "ein Drittel", "drei Viertel", "neun Zehntel"], "Kante $2r$: $~{4|3}π·r^{3} : (8r^{3}) = ~{π|6} ≈ 0,52$"],
+    [5, "Bei einem Kegel wird der Radius verdoppelt und die Höhe halbiert. Wie ändert sich das Volumen?", ["Es verdoppelt sich.", "Es bleibt gleich.", "Es halbiert sich.", "Es vervierfacht sich."], "Der Radius geht quadratisch ein: $2^{2}·~{1|2} = 2$"],
+    [5, "Alle Längen einer Pyramide werden verdreifacht. Auf das Wievielfache wächst die Oberfläche?", ["9-Fache", "3-Fache", "6-Fache", "27-Fache"], "Flächen wachsen mit dem Quadrat: $3^{2} = 9$. Das 27-Fache gilt für das Volumen."],
+    [5, "Der Radius einer Kugel wird halbiert. Welcher Anteil des Volumens bleibt übrig?", ["$~{1|8}$", "$~{1|2}$", "$~{1|4}$", "$~{1|6}$"], "$(~{1|2})^{3} = ~{1|8}$"],
+    [5, "Eine Kugel soll das 64-fache Volumen bekommen. Mit welchem Faktor muss man den Radius multiplizieren?", ["4", "8", "16", "64"], "$4^{3} = 64$. Faktor 8 ergäbe die 64-fache Oberfläche."],
+    [5, "Ein kegelförmiges Glas ist bis zur halben Höhe gefüllt. Welcher Anteil des Glases ist voll?", ["$~{1|8}$", "$~{1|4}$", "$~{1|3}$", "$~{1|2}$"], "In halber Höhe ist auch der Radius halb so groß: $(~{1|2})^{2}·~{1|2} = ~{1|8}$", ma10kGlas()],
+    [6, "Auf einem Würfel sitzt eine Pyramide. Welches Volumen hat der ganze Körper?", ["33 cm³", "45 cm³", "36 cm³", "29 cm³"], "Würfel $3^{3} = 27$, Pyramide $~{1|3}·9·2 = 6$", ma10kHaus()],
+    [6, "Eine Kugel passt genau in einen Zylinder, sie berührt Wand, Boden und Deckel. Welchen Anteil füllt sie?", ["$~{2|3}$", "$~{1|2}$", "$~{3|4}$", "$~{1|3}$"], "Zylinder: $π·r^{2}·2r = 2π·r^{3}$. Anteil: $~{4|3} : 2 = ~{2|3}$"],
+    [6, "Zwei Körper sind gleich hoch. Was muss nach Cavalieri in jeder Höhe gleich groß sein, damit die Volumen gleich sind?", ["die Schnittflächen", "die Umfänge", "die Seitenlängen", "die Abstände zur Achse"], "Haben die Schnittflächen in jeder Höhe gleichen Inhalt, sind die Volumen gleich. Die Form darf verschieden sein."],
+    [6, "Aus einem Zylinder mit 90 cm³ wird ein Kegel mit gleicher Grundfläche und Höhe herausgebohrt. Wie viel bleibt übrig?", ["60 cm³", "30 cm³", "45 cm³", "70 cm³"], "Der Kegel nimmt $90 : 3 = 30$ weg, also bleiben $90 - 30 = 60$."],
+    [6, "Auf einem Zylinder ($r = 1 [cm]$, $h = 3 [cm]$) sitzt passend eine Halbkugel. Wie groß ist die Oberfläche?", ["$9π [cm²]$", "$10π [cm²]$", "$11π [cm²]$", "$8π [cm²]$"], "Boden $π$, Zylindermantel $6π$, halbe Kugelfläche $2π$. Der Kreis dazwischen zählt nicht."]
+  ])
+});
+/* ENDE PAKET ma10_koerper */
 
 /* == ENDE QUIZ-PAKETE == */
 
