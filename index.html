@@ -7463,6 +7463,82 @@ KATALOGE.push({ id:"ma8_lgs",
 ]});
 /* ENDE PAKET ma8_lgs */
 
+/* PAKET JEOPARDY ma10_trigo */
+KATALOGE.push({ id:"ma10_trigo",
+  titel:"Mathematik — Trigonometrie", fach:"Mathematik", stufe:"10", inhalt:"Trigonometrie",
+  unter:"Klasse 10, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner erlaubt (Einstellung DEG)", bezug:"Checkliste 10",
+  kategorien:[
+  jK("Sinus, Kosinus, Tangens", [
+    ["I", "Gib an", "K5, K6", 1, "Seitenverhältnisse", "**Gib** $sin(α)$, $cos(α)$ und $tan(α)$ als Brüche der Seiten **an**.",
+      ["Hypotenuse $z$ (gegenüber vom rechten Winkel), Gegenkathete $x$, Ankathete $y$", "$sin(α) = ~{x|z}$, $cos(α) = ~{y|z}$, $tan(α) = ~{x|y}$"],
+      aeDia({b:7, h:3.8, fl:[[[0.5, 0.5], [6.5, 0.5], [2.66, 3.38]]], li:[[0.5, 0.5, 6.5, 0.5], [6.5, 0.5, 2.66, 3.38], [2.66, 3.38, 0.5, 0.5]], rw:[[2.66, 3.38, -0.6, -0.8, 0.8, -0.6]], bo:[[6.5, 0.5, 143.13, 180]], t:[[5.3, 0.88, "α"], [1.25, 2.15, "x"], [4.85, 2.3, "y"], [3.5, 0.1, "z"]]})],
+    ["I–II", "Berechne", "K6", 2, "Seiten berechnen", "In einem rechtwinkligen Dreieck ist die Hypotenuse 12 cm lang, ein Winkel beträgt $α = 35°$.<br><br>**Berechne** beide Katheten.",
+      ["Gegenkathete: $12·sin(35°) ≈ 6,9$, also etwa **6,9 cm**", "Ankathete: $12·cos(35°) ≈ 9,8$, also etwa **9,8 cm**", "Kontrolle: Beide sind kürzer als die Hypotenuse."]],
+    ["II", "Berechne", "K6", 3, "Winkel berechnen", "Ein rechtwinkliges Dreieck hat die Katheten 5 cm und 8 cm.<br><br>**Berechne** die beiden spitzen Winkel.",
+      ["Winkel gegenüber von 5 cm: $tan(α) = ~{5|8}$", "$α = arctan(~{5|8}) ≈ 32,0°$", "Winkelsumme: $β = 90° - 32,0° = 58,0°$"]],
+    ["II–III", "Korrigiere", "K1, K6", 3, "Fehler beim Umstellen", "Die Gegenkathete zu 40° ist 7 cm lang, gesucht ist die Ankathete $x$. Jonas rechnet $x = 7·tan(40°) ≈ 5,9$.<br><br>**Begründe** ohne Rechnung, dass das nicht stimmen kann, und **korrigiere**.",
+      ["Der andere spitze Winkel ist 50°. Ihm liegt $x$ gegenüber, also muss $x$ **länger** als 7 cm sein.", "Ansatz: $tan(40°) = ~{7|x}$", "Umstellen: $x = ~{7|tan(40°)} ≈ 8,3$, also etwa **8,3 cm**"]],
+    ["III", "Leite her", "K1, K3", 5, "Besondere Werte", "Ein gleichseitiges Dreieck mit der Seitenlänge 2 cm wird durch eine Höhe halbiert.<br><br>**Leite** daraus die genauen Werte von $sin(30°)$, $cos(30°)$ und $tan(60°)$ **her**.",
+      ["Teildreieck: Winkel 30°, 60°, 90°, Hypotenuse 2 cm, kurze Kathete 1 cm (gegenüber von 30°)", "Höhe mit Pythagoras: $h^{2} = 2^{2} - 1^{2} = 3$, also $h = √{3}$ cm", "$sin(30°) = ~{1|2}$ und $cos(30°) = ~{√{3}|2}$", "$tan(60°) = ~{√{3}|1} = √{3}$"]]
+  ]),
+  jK("Sinussatz und Kosinussatz", [
+    ["I", "Gib an", "K6", 1, "Beide Sätze", "In einem Dreieck liegen die Seiten $a$, $b$, $c$ den Winkeln $α$, $β$, $γ$ gegenüber.<br><br>**Gib** den Sinussatz und den Kosinussatz für $a^{2}$ **an**.",
+      ["Sinussatz: $~{a|sin(α)} = ~{b|sin(β)} = ~{c|sin(γ)}$", "Kosinussatz: $a^{2} = b^{2} + c^{2} - 2bc·cos(α)$"]],
+    ["I–II", "Berechne", "K6", 2, "Seite mit dem Sinussatz", "In einem Dreieck sind $a = 6$ cm, $α = 40°$ und $β = 75°$.<br><br>**Berechne** die Seite $b$.",
+      ["$~{b|sin(75°)} = ~{6|sin(40°)}$", "$b = ~{6·sin(75°)|sin(40°)} ≈ 9,0$, also etwa **9,0 cm**", "Kontrolle: Dem größeren Winkel liegt die längere Seite gegenüber."]],
+    ["II", "Entscheide", "K1, K3", 3, "Passender Ansatz", "**Entscheide**, mit welchem Satz du beginnst, und begründe.<br>a) gegeben $a$, $b$, $c$, gesucht $β$<br>b) gegeben $c$, $α$, $γ$, gesucht $a$<br>c) gegeben $b$, $c$, $α$, gesucht $a$",
+      ["a) **Kosinussatz:** Drei Seiten sind bekannt, aber kein Winkel.", "b) **Sinussatz:** Seite $c$ und ihr Gegenwinkel $γ$ sind bekannt, dazu der Gegenwinkel von $a$.", "c) **Kosinussatz:** Zwei Seiten und der eingeschlossene Winkel sind bekannt."]],
+    ["II", "Berechne", "K6, K1", 4, "Winkel mit dem Kosinussatz", "Ein Dreieck hat die Seiten $a = 7$ cm, $b = 5$ cm und $c = 4$ cm.<br><br>**Berechne** den größten Winkel. Begründe, welcher es ist.",
+      ["Der längsten Seite $a$ liegt der größte Winkel $α$ gegenüber.", "$49 = 25 + 16 - 2·5·4·cos(α)$", "$cos(α) = ~{25 + 16 - 49|40} = -0,2$", "$α ≈ 101,5°$. Der negative Kosinus zeigt: Der Winkel ist stumpf."]],
+    ["III", "Untersuche", "K3, K1", 5, "Zwei Dreiecke möglich?", "Von einem Dreieck sind $a = 5$ cm, $b = 7$ cm und $α = 40°$ bekannt.<br><br>**Untersuche**, wie viele verschiedene Dreiecke dazu passen.",
+      ["Sinussatz: $sin(β) = ~{7·sin(40°)|5} ≈ 0,90$", "Der Taschenrechner liefert $β_{1} ≈ 64,1°$.", "Denselben Sinus hat $β_{2} ≈ 180° - 64,1° = 115,9°$.", "Winkelsumme: $40° + 115,9° < 180°$, auch das ist möglich.", "Es gibt **zwei** Dreiecke, denn der bekannte Winkel liegt der kürzeren Seite gegenüber."]]
+  ]),
+  jK("Einheitskreis und Bogenmaß", [
+    ["I", "Rechne um", "K6", 2, "Grad und Bogenmaß", "**Rechne um.**<br>a) $135°$ ins Bogenmaß<br>b) $~{5π|6}$ in Grad",
+      ["$180°$ entspricht $π$.", "a) $~{135|180}·π = ~{3|4}π$", "b) $~{5|6}·180° = 150°$"]],
+    ["I–II", "Bestimme", "K5, K6", 2, "Punkt auf dem Einheitskreis", "Der Punkt $P(-0,6|0,8)$ liegt auf dem Einheitskreis.<br><br>**Bestimme** $sin(α)$, $cos(α)$ und den Winkel $α$.",
+      ["$x$-Koordinate: $cos(α) = -0,6$", "$y$-Koordinate: $sin(α) = 0,8$", "$α = arccos(-0,6) ≈ 126,9°$", "Achtung: $arcsin(0,8) ≈ 53,1°$ gehört zum 1. Quadranten."],
+      aeDia({b:6, h:5.2, li:[[0.4, 2.6, 5.7, 2.6], [5.7, 2.6, 5.52, 2.72], [5.7, 2.6, 5.52, 2.48], [3, 0.1, 3, 5.2], [3, 5.2, 2.88, 5.02], [3, 5.2, 3.12, 5.02]], ak:[[3, 2.6, 1.68, 4.36]], st:[[1.68, 4.36, 1.68, 2.6], [1.68, 4.36, 3, 4.36]], bo:[[3, 2.6, 0, 126.87]], pk:[[1.68, 4.36]], t:[[1.35, 4.65, "P"], [3.6, 3.65, "α"], [5.42, 2.25, "1"], [5.95, 2.95, "x"], [3.4, 5.15, "y"]]}).replace("</svg>", '<circle cx="142" cy="126" r="88" style="fill:none; stroke:var(--fg-1); stroke-width:2"/></svg>')],
+    ["II", "Bestimme", "K6, K5", 3, "Alle Winkel finden", "**Bestimme** alle Winkel zwischen $0°$ und $360°$ mit $sin(α) = -0,4$.",
+      ["Der Taschenrechner liefert $-23,6°$.", "Der Sinus ist negativ im 3. und 4. Quadranten.", "$α_{1} ≈ 180° + 23,6° = 203,6°$", "$α_{2} ≈ 360° - 23,6° = 336,4°$"]],
+    ["II–III", "Begründe", "K1, K5", 4, "Symmetrie am Einheitskreis", "**Begründe** mit einer Skizze am Einheitskreis für spitze Winkel $α$:<br>$sin(180° - α) = sin(α)$ und<br>$cos(180° - α) = -cos(α)$",
+      ["Die Punkte zu $α$ und $180° - α$ liegen **spiegelbildlich zur $y$-Achse**.", "Gleiche Höhe: Die $y$-Koordinaten stimmen überein, also auch die Sinuswerte.", "Die $x$-Koordinaten unterscheiden sich nur im Vorzeichen, also auch die Kosinuswerte."]],
+    ["III", "Begründe", "K1, K3", 5, "Bogen und Sehne", "**Begründe** ohne Taschenrechner und ohne den Wert von $π$: Der Winkel mit dem Bogenmaß 1 ist kleiner als $60°$.<br><br>Tipp: Vergleiche Bogen und Sehne im Einheitskreis.",
+      ["Bei $60°$ bilden zwei Radien und die Sehne ein **gleichseitiges Dreieck**. Die Sehne hat also die Länge 1.", "Der Bogen ist länger als die Sehne, die kürzeste Verbindung der Endpunkte.", "Der Bogen zu $60°$ ist also länger als 1.", "Zum Bogen der Länge 1 gehört daher ein kleinerer Winkel als $60°$."]]
+  ]),
+  jK("Sinusfunktion", [
+    ["I", "Nenne", "K2, K6", 1, "Eigenschaften", "**Nenne** für $f(x) = sin(x)$ die Periode, den größten und den kleinsten Funktionswert und die Nullstellen von $0$ bis $2π$.",
+      ["Periode $2π$ (360°)", "Größter Wert 1, kleinster Wert $-1$", "Nullstellen: $0$, $π$ und $2π$"]],
+    ["I–II", "Entscheide", "K5, K1", 2, "Graph erkennen", "Der Graph gehört zu $sin(x)$, $cos(x)$, $-sin(x)$ oder $-cos(x)$, mit $x$ in Grad.<br><br>**Entscheide** und begründe.",
+      ["$f(x) = -cos(x)$", "Bei $x = 0°$ ist der Wert $-1$. Sinus und $-sin(x)$ hätten dort 0, der Kosinus 1.", "Der Graph ist der an der $x$-Achse gespiegelte Kosinus."],
+      eDia({xmin:0, xmax:380, bis:360, ymin:-1.5, ymax:1.5, gx:90, gy:1, vorn:1, fn:[function(x){ return -Math.cos(x*Math.PI/180); }]})],
+    ["II", "Bestimme", "K5, K6", 3, "Gleichung aus dem Graphen", "Der Graph gehört zu $f(x) = a·sin(x) + d$, mit $x$ in Grad.<br><br>**Bestimme** $a$ und $d$.",
+      ["Größter Wert 3, kleinster Wert $-1$", "Mitte: $d = ~{3 + (-1)|2} = 1$", "Amplitude: $a = ~{3 - (-1)|2} = 2$, positiv, weil der Graph bei 0° steigt", "$f(x) = 2·sin(x) + 1$"],
+      eDia({xmin:0, xmax:380, bis:360, ymin:-2, ymax:4, gx:90, gy:1, vorn:1, fn:[function(x){ return 2*Math.sin(x*Math.PI/180) + 1; }]})],
+    ["II", "Berechne", "K6, K5", 3, "Nullstellen berechnen", "**Berechne** alle Nullstellen von $f(x) = 4·sin(x) + 2$ zwischen $0°$ und $360°$.",
+      ["$4·sin(x) + 2 = 0$, also $sin(x) = -0,5$", "Aus $sin(30°) = 0,5$ folgt mit der Symmetrie:", "$x_{1} = 180° + 30° = 210°$", "$x_{2} = 360° - 30° = 330°$"]],
+    ["III", "Untersuche", "K3, K1", 5, "Verschiebung und Nullstellen", "Gegeben ist $f(x) = 3·sin(x) + d$ für $0° ≤ x < 360°$.<br><br>**Untersuche**, wie die Anzahl der Nullstellen von $d$ abhängt.",
+      ["Die Funktionswerte liegen zwischen $d - 3$ und $d + 3$.", "$-3 < d < 3$: Der Graph kreuzt die $x$-Achse, **zwei** Nullstellen.", "$d = 3$ oder $d = -3$: Tiefpunkt oder Hochpunkt liegt auf der $x$-Achse, **eine** Nullstelle.", "$d > 3$ oder $d < -3$: Der Graph liegt ganz über oder unter der $x$-Achse, **keine** Nullstelle."]]
+  ]),
+  jK("Vermessen im Gelände", [
+    ["I", "Berechne", "K4, K6", 2, "Höhe eines Drachens", "Eine 40 m lange, straff gespannte Drachenschnur bildet mit dem waagerechten Boden einen Winkel von 50°.<br><br>**Berechne**, wie hoch der Drachen über dem Boden steht.",
+      ["Schnur: Hypotenuse, Höhe: Gegenkathete", "$h = 40·sin(50°) ≈ 30,6$, also etwa **31 m**"]],
+    ["I–II", "Berechne", "K4, K6", 2, "Steigung einer Straße", "Ein Verkehrsschild zeigt 12 % Steigung: Auf 100 m waagerechter Strecke geht es 12 m nach oben.<br><br>**Berechne** den Steigungswinkel der Straße.",
+      ["$tan(α) = ~{12|100} = 0,12$", "$α = arctan(0,12) ≈ 6,8°$", "12 % sind also **nicht** 12°."]],
+    ["II", "Berechne", "K4, K6", 3, "Höhe eines Baumes", "Samira peilt aus 1,60 m Augenhöhe die Spitze eines Baumes an. Sie steht 25 m vom Baum entfernt.<br><br>**Berechne** die Höhe des Baumes.",
+      ["Höhe über der Augenhöhe: $25·tan(32°) ≈ 15,6$, also 15,6 m", "Augenhöhe addieren: $15,6 + 1,6 = 17,2$", "Der Baum ist etwa **17 m** hoch."],
+      aeDia({b:8.6, h:5.2, li:[[0.6, 0.6, 8.4, 0.6], [1.6, 0.6, 1.6, 1.2]], ak:[[7.6, 0.6, 7.6, 4.95]], st:[[1.6, 1.2, 7.6, 1.2], [1.6, 1.2, 7.6, 4.95]], rw:[[7.6, 1.2, -1, 0, 0, 1]], bo:[[1.6, 1.2, 0, 32]], pk:[[1.6, 1.2]], t:[[3.05, 1.62, "32°"], [4.6, 0.15, "25 m"], [1.4, 0.95, "1,60 m", "end"], [8, 2.8, "h"]]}).replace(/<tspan style="font-style:italic">m<\/tspan>/g, "m")],
+    ["II", "Berechne", "K4, K3", 4, "Breite eines Sees", "Zwischen den Punkten $A$ und $B$ liegt ein See. Vom Punkt $S$ aus sind beide Strecken und der Winkel gemessen.<br><br>**Berechne** die Entfernung $x$ von $A$ nach $B$.",
+      ["Zwei Seiten und der eingeschlossene Winkel sind bekannt: Kosinussatz", "$x^{2} = 140^{2} + 190^{2} - 2·140·190·cos(72°)$", "$x^{2} ≈ 39260$, also $x ≈ 198$", "$A$ und $B$ sind etwa **198 m** voneinander entfernt."],
+      aeDia({b:7.2, h:4.6, li:[[2, 0.5, 1.88, 4], [2, 0.5, 6.46, 2.12]], ak:[[1.88, 4, 6.46, 2.12]], bo:[[2, 0.5, 20, 92]], pk:[[2, 0.5], [1.88, 4], [6.46, 2.12]], t:[[2.85, 1.72, "72°"], [1.7, 2.2, "140 m", "end"], [4.7, 0.95, "190 m"], [1.88, 4.4, "A"], [6.85, 2.12, "B"], [2, 0.1, "S"], [4.4, 3.45, "x"]]}).replace(/<tspan style="font-style:italic">m<\/tspan>/g, "m")],
+    ["III", "Bestimme", "K4, K3", 5, "Unzugänglicher Turm", "Der Fuß eines Turms ist nicht zugänglich. Von $A$ und vom 40 m näheren Punkt $B$ wird die Spitze angepeilt (Messung am Boden).<br><br>**Bestimme** die Höhe $h$ des Turms.",
+      ["Bei $B$: Wegen 45° ist der Abstand zum Turm genauso groß wie $h$.", "Bei $A$: $tan(28°) = ~{h|h + 40}$", "$h = h·tan(28°) + 40·tan(28°)$", "$h = ~{40·tan(28°)|1 - tan(28°)} ≈ 45,4$", "Der Turm ist etwa **45 m** hoch."],
+      aeDia({b:8.8, h:5, li:[[0.48, 0.7, 8.6, 0.7]], ak:[[8, 0.7, 8, 4.7]], st:[[0.48, 0.7, 8, 4.7], [4, 0.7, 8, 4.7]], rw:[[8, 0.7, -1, 0, 0, 1]], bo:[[0.48, 0.7, 0, 28], [4, 0.7, 0, 45]], pk:[[0.48, 0.7], [4, 0.7]], t:[[1.95, 1.03, "28°"], [5.3, 1.25, "45°"], [0.48, 0.25, "A"], [4, 0.25, "B"], [2.24, 0.25, "40 m"], [8.4, 2.7, "h"]]}).replace(/<tspan style="font-style:italic">m<\/tspan>/g, "m")]
+  ])
+]});
+/* ENDE PAKET ma10_trigo */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
