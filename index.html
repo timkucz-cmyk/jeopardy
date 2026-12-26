@@ -13818,8 +13818,8 @@ KATALOGE.push({ id:"ma6_konstruktion",
       ["a) Trage 60° ab und gehe 25° zurück: $60° - 25° = 35°$", "Gehe noch einmal 25° zurück: $35° - 25° = 10°$", "b) 25 und 60 sind beide durch 5 teilbar.", "Beim Addieren und Subtrahieren kommen deshalb nur Zahlen heraus, die durch 5 teilbar sind. 32 ist nicht durch 5 teilbar."]]
   ]),
   jK("Rund um den Kreis", [
-    ["I", "Ordne zu", "K2, K5", 1, "Strecken im Kreis", "$M$ ist der Mittelpunkt.<br><br>**Ordne** den Strecken $!{AB}$, $!{MC}$ und $!{DE}$ den Namen **zu**, der am genauesten passt: Radius, Durchmesser, Sehne.",
-      ["$!{AB}$: **Durchmesser**, er geht durch den Mittelpunkt von Rand zu Rand.", "$!{MC}$: **Radius**, er geht vom Mittelpunkt bis zur Kreislinie.", "$!{DE}$: **Sehne**, sie verbindet zwei Punkte der Kreislinie."],
+    ["I", "Ordne zu", "K2, K5", 1, "Strecken im Kreis", "$M$ ist der Mittelpunkt.<br><br>**Ordne** den Strecken $!{AB}$, $!{MC}$ und $!{DE}$ „Radius“, „Durchmesser“ oder „keins von beidem“ **zu**.",
+      ["$!{AB}$: **Durchmesser**, er geht durch den Mittelpunkt von Rand zu Rand.", "$!{MC}$: **Radius**, er geht vom Mittelpunkt bis zur Kreislinie.", "$!{DE}$: **keins von beidem**, sie geht nicht durch den Mittelpunkt und beginnt auch nicht dort."],
       (function(){ var x = 5, y = 2.3, r = 2, A = ma6kP(x, y, r, 200), B = ma6kP(x, y, r, 20), C = ma6kP(x, y, r, 300), D = ma6kP(x, y, r, 70), E = ma6kP(x, y, r, 150);
         function n(w, s){ return ma6kP(x, y, r + 0.38, w).concat([s]); }
         return ma6kBild({b:10, h:4.7, s:38, kr:[[x, y, r]], li:[A.concat(B), [x, y].concat(C), D.concat(E)], pk:[[x, y], A, B, C, D, E], t:[[x - 0.12, y + 0.42, "M"], n(200, "A"), n(20, "B"), n(300, "C"), n(70, "D"), n(150, "E")]}); })()],
@@ -27756,7 +27756,7 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"6", titel:"Winkel, Kreis, Konstruktion
     [2, "Welcher Winkel im Dreieck $ABC$ heißt üblicherweise $γ$?", ["der Winkel bei $C$", "der Winkel bei $A$", "der Winkel bei $B$", "der größte Winkel"], "$α$ liegt bei $A$, $β$ bei $B$ und $γ$ bei $C$, egal wie groß die Winkel sind."],
     [3, "Du zeichnest einen Kreis mit dem Durchmesser 9 cm. Wie weit öffnest du den Zirkel?", ["4,5 cm", "9 cm", "18 cm", "3 cm"], "Am Zirkel stellt man den Radius ein: $9 : 2 = 4,5$"],
     [3, "Ein Kreis um $M$ hat den Durchmesser 8 cm. $P$ ist 5 cm von $M$ entfernt. Wo liegt $P$?", ["außerhalb des Kreises", "auf der Kreislinie", "innerhalb des Kreises", "im Mittelpunkt"], "Der Radius ist nur 4 cm, und 5 cm sind mehr als 4 cm."],
-    [3, "Ein Kreis hat den Radius 4 cm. Welche Länge kann eine Sehne **nicht** haben?", ["9 cm", "8 cm", "5 cm", "1 cm"], "Die längste Sehne ist der Durchmesser: $2 · 4 = 8$, also 8 cm."],
+    [3, "Zwei Punkte liegen auf der Kreislinie eines Kreises mit dem Radius 4 cm. Welchen Abstand können sie **nicht** haben?", ["9 cm", "8 cm", "5 cm", "1 cm"], "Am weitesten sind zwei Punkte entfernt, die sich gegenüberliegen. Das ist der Durchmesser: $2 · 4 = 8$, also 8 cm."],
     [3, "Du markierst **alle** Punkte, die genau 3 cm von $M$ entfernt sind. Was entsteht?", ["Kreislinie mit Radius 3 cm", "Kreislinie mit Durchmesser 3 cm", "Kreisfläche mit Radius 3 cm", "Quadrat mit 3 cm langen Seiten"], "Die Punkte im Inneren gehören nicht dazu, sie sind näher an $M$."],
     [3, "Zwei Kreise mit den Durchmessern 6 cm und 10 cm berühren sich von außen. Wie weit sind die Mittelpunkte voneinander entfernt?", ["8 cm", "16 cm", "4 cm", "2 cm"], "Man addiert die Radien: $3 + 5 = 8$. Mit den Durchmessern käme man auf 16 cm."],
     [4, "$P$ ist von $A$ und $B$ gleich weit entfernt. Auf welcher Linie liegt $P$ sicher?", ["Mittelsenkrechte von $!{AB}$", "Lot zu $!{AB}$ durch $A$", "Winkelhalbierende bei $A$", "Kreis um $A$ durch $B$"], "Jeder Punkt der Mittelsenkrechten ist von beiden Endpunkten gleich weit entfernt."],
@@ -27770,7 +27770,7 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"6", titel:"Winkel, Kreis, Konstruktion
     [5, "Eine Tangente berührt den Kreis um $M$ im Punkt $B$. Welchen Winkel bildet sie mit $!{MB}$?", ["90°", "45°", "180°", "60°"], "Die Tangente steht senkrecht auf dem Radius zum Berührpunkt."],
     [5, "Eine Tangente ist 3,5 cm vom Mittelpunkt entfernt. Welchen Durchmesser hat der Kreis?", ["7 cm", "3,5 cm", "1,75 cm", "14 cm"], "Der Abstand der Tangente ist der Radius: $2 · 3,5 = 7$"],
     [5, "Ein Kreis hat den Radius 5 cm. Eine Gerade ist 4 cm vom Mittelpunkt entfernt. Wie viele Punkte haben sie gemeinsam?", ["2", "1", "0", "unendlich viele"], "Die Gerade ist näher am Mittelpunkt als der Rand. Sie geht durch den Kreis hindurch."],
-    [5, "Ein Fahrrad steht auf einer ebenen Straße. Von der Seite ist das Rad ein Kreis. Was ist die Straße?", ["eine Tangente", "ein Radius", "ein Durchmesser", "eine Sehne"], "Das Rad berührt die Straße in genau einem Punkt."],
+    [5, "Ein Fahrrad steht auf einer ebenen Straße. Von der Seite ist das Rad ein Kreis. Was ist die Straße?", ["eine Tangente", "ein Radius", "ein Durchmesser", "eine Mittelsenkrechte"], "Das Rad berührt die Straße in genau einem Punkt."],
     [5, "$B$ liegt auf der Kreislinie. Wie viele Tangenten an den Kreis gehen durch $B$?", ["genau eine", "genau zwei", "keine", "unendlich viele"], "Durch $B$ gibt es nur eine Gerade, die senkrecht auf $!{MB}$ steht. Alle anderen schneiden den Kreis noch einmal."]
   ])
 });
