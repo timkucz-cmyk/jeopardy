@@ -12429,6 +12429,127 @@ KATALOGE.push({ id:"ma9_reell",
 ]});
 /* ENDE PAKET ma9_reell */
 
+/* PAKET JEOPARDY ph9_optik */
+/* Zeichenhilfen Klasse 9, nutzt ph7Op… aus dem Paket ph7_optik; Winkel in Grad, Brechung berechnet */
+function ph9OpS(w){ return Math.sin(w*Math.PI/180); }
+function ph9OpC(w){ return Math.cos(w*Math.PI/180); }
+function ph9OpR(x){ return +x.toFixed(1); }
+/* Brechungswinkel; n = Brechzahl vorher durch Brechzahl nachher */
+function ph9OpB(a, n){ return Math.asin(n*ph9OpS(a))*180/Math.PI; }
+function ph9OpK(x, y, r, farbe){ return '<circle cx="' + ph9OpR(x) + '" cy="' + ph9OpR(y) + '" r="' + (r || 5) + '" style="fill:var(' + (farbe || "--fg-1") + ')"/>'; }
+function ph9OpRe(x, y, b, h, farbe){ return ph7OpF([[x, y], [x + b, y], [x + b, y + h], [x, y + h]], farbe || "--physik-soft, #e8eef5"); }
+function ph9OpBo(x, y, r, v, b){
+  return ph7OpW("M" + ph9OpR(x + r*ph9OpC(v)) + " " + ph9OpR(y - r*ph9OpS(v)) + "A" + r + " " + r + " 0 0 0 " + ph9OpR(x + r*ph9OpC(b)) + " " + ph9OpR(y - r*ph9OpS(b)), "--fg-1", 2);
+}
+/* Sammellinse, Mitte (x|y), halbe Hoehe h, halbe Dicke w */
+function ph9OpL(x, y, h, w){
+  return '<path d="M' + x + ' ' + (y - h) + 'Q' + (x + 2*w) + ' ' + y + ' ' + x + ' ' + (y + h) + 'Q' + (x - 2*w) + ' ' + y + ' ' + x + ' ' + (y - h) + 'Z" style="fill:var(--physik-soft, #e8eef5); stroke:var(--physik, #2C5282); stroke-width:2"/>';
+}
+/* Kaestchenbild: Spalte und Zeile in Bildpunkte */
+function ph9OpX(c){ return 4 + 40*c; }
+function ph9OpZug(p, farbe, art){ return ph7OpW("M" + p.map(function(q){ return ph9OpX(q[0]) + " " + ph9OpX(q[1]); }).join("L"), farbe || "--mathe", 2.8, art); }
+function ph9OpPf(c, von, bis){ var y = ph9OpX(bis), v = bis < von ? 1 : -1; return ph7OpW("M" + ph9OpX(c) + " " + ph9OpX(von) + "V" + y + "M" + (ph9OpX(c) - 9) + " " + (y + 13*v) + "L" + ph9OpX(c) + " " + y + "L" + (ph9OpX(c) + 9) + " " + (y + 13*v), "--fg-1", 4); }
+function ph9OpAch(b, z){ return ph7OpW("M4 " + ph9OpX(z) + "H" + ph9OpX(b), "--fg-3", 2, "10 5"); }
+KATALOGE.push({ id:"ph9_optik",
+  titel:"Physik — Brechung und Linsen", fach:"Physik", stufe:"9", inhalt:"Brechung und Linsen",
+  unter:"Klasse 9, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier, Stift und Geodreieck. Nie in einen Laser schauen, nie durch eine Linse in die Sonne schauen!", bezug:"Checkliste 9",
+  kategorien:[
+  jK("Brechung", [
+    ["I", "Gib an", "Fachwissen", 1, "Richtung der Brechung", "**Gib an**, wie das Licht weiterläuft:<br>a) schräg von Luft in Wasser<br>b) schräg von Wasser in Luft (30° zum Lot)<br>c) senkrecht auf die Wasseroberfläche",
+      ["a) Es wird **zum Lot hin** gebrochen.", "b) Es wird **vom Lot weg** gebrochen.", "c) Es läuft **geradeaus** weiter, der Einfallswinkel ist 0°."]],
+    ["I–II", "Bestimme", "Fachwissen", 2, "Winkel ablesen", "**Bestimme** den Einfallswinkel und den Brechungswinkel. **Begründe**, welcher Stoff optisch dichter ist.",
+      ["Beide Winkel misst man zum **Lot**, nicht zur Grenzfläche.", "Einfallswinkel: $90° - 40° = 50°$", "Brechungswinkel: $90° - 59° = 31°$", "Das Licht wird zum Lot hin gebrochen. Also ist **Stoff 2** optisch dichter."],
+      (function(){
+        var b = ph9OpB(50, 1/1.5), r = 118, x = 240, y = 102;
+        return ph7OpSvg(480, 208, ph9OpRe(20, y, 440, 102) + ph7OpW("M20 " + y + "H460", "--fg-1", 3) + ph7OpW("M240 24V200", "--fg-2", 2, "7 5") +
+          ph7OpP(ph9OpR(x - r*ph9OpS(50)), ph9OpR(y - r*ph9OpC(50)), x, y) + ph7OpP(x, y, ph9OpR(x + r*ph9OpS(b)), ph9OpR(y + r*ph9OpC(b))) +
+          ph9OpBo(x, y, 62, 180, 140) + ph9OpBo(x, y, 46, b - 90, 0) + ph7OpT(160, 88, "40°") + ph7OpT(304, 136, "59°") + ph7OpT(240, 18, "Lot") + ph7OpT(450, 90, "Stoff 1", "end") + ph7OpT(450, 194, "Stoff 2", "end"));
+      })()],
+    ["II", "Prüfe", "Erkenntnisgewinnung", 3, "Messkurve lesen", "Das Diagramm zeigt den Übergang von Luft in Wasser.<br><br>**Lies** den Brechungswinkel für 50° **ab**. **Prüfe** mit zwei Wertepaaren: „Doppelter Einfallswinkel, doppelter Brechungswinkel.“",
+      ["Bei 50° beträgt der Brechungswinkel etwa **35°**.", "Bei 40° sind es etwa 29°, bei 80° etwa 48°.", "Das Doppelte von 29° wäre 58°. Die Aussage ist **falsch**.", "Der Brechungswinkel wächst mit dem Einfallswinkel, aber immer langsamer."],
+      (function(){
+        var p = [], a;
+        for(a = 0; a <= 90; a += 2) p.push([a, ph9OpB(a, 1/1.333)]);
+        return kDia({xmax:90, ymax:50, gx:10, gy:10, xname:"Einfallswinkel in °", yname:"Brechungswinkel in °", linien:[{p:p, farbe:"--mathe"}]});
+      })()],
+    ["II–III", "Erkläre", "Fachwissen", 4, "Die Münze taucht auf", "Eine Münze liegt in einer Tasse. Aylin schaut so über den Rand, dass sie die Münze gerade nicht mehr sieht. Jetzt gießt Bo Wasser hinein, und Aylin sieht die Münze.<br><br>**Erkläre** das.",
+      ["**Ohne Wasser:** Das Licht der Münze läuft geradlinig. Der Tassenrand hält das Licht auf, das zu Aylins Auge laufen würde.", "**Mit Wasser:** An der Oberfläche wird das Licht **vom Lot weg** gebrochen. So gelangt Licht über den Rand in ihr Auge.", "Das Gehirn nimmt an, dass Licht geradeaus läuft. Die Münze scheint deshalb **höher** zu liegen, als sie liegt."]],
+    ["III", "Beurteile", "Erkenntnisgewinnung", 5, "Strahl durch die Scheibe", "Ein Lichtstrahl fällt schräg auf eine Fensterscheibe. Ada sagt: „Er wird zweimal zum Lot gebrochen, also hat er danach eine andere Richtung.“<br><br>**Beurteile** Adas Aussage. **Begründe**, was eine doppelt so dicke Scheibe ändert.",
+      ["**Eintritt** (Luft in Glas): Brechung zum Lot hin", "**Austritt** (Glas in Luft): Brechung **vom Lot weg**. Ada hat unrecht.", "Die Flächen sind parallel, also auch die Lote. Beide Brechungen heben sich in der Richtung auf.", "Der Strahl hat danach **dieselbe Richtung** wie vorher, er ist nur seitlich verschoben.", "Bei doppelter Dicke ist die Verschiebung **doppelt so groß**, die Richtung bleibt gleich."]]
+  ]),
+  jK("Gefangenes Licht", [
+    ["I", "Nenne", "Fachwissen", 1, "Totalreflexion", "**Nenne** die beiden Bedingungen für Totalreflexion.",
+      ["Das Licht läuft im **optisch dichteren** Stoff und trifft auf einen optisch dünneren, z. B. von Glas auf Luft.", "Der Einfallswinkel ist **größer als der Grenzwinkel**."]],
+    ["I–II", "Entscheide", "Fachwissen", 2, "Grenzwinkel", "Licht läuft im Glas und trifft auf die Grenze zu Luft. Der Grenzwinkel ist 42°.<br><br>**Entscheide** für die Einfallswinkel 25°, 42° und 70°, wie das Licht weiterläuft.",
+      ["**25°:** Es tritt aus und wird vom Lot weg gebrochen. Ein kleiner Teil wird reflektiert.", "**42°:** Grenzfall, der Brechungswinkel wäre 90°. Der Strahl liefe an der Grenzfläche entlang.", "**70°:** Totalreflexion, das Licht bleibt ganz im Glas. Der Reflexionswinkel ist auch 70°."]],
+    ["II", "Beschreibe", "Fachwissen", 3, "Lampe im Schwimmbecken", "Die Einfallswinkel der drei Strahlen sind 0°, 35° und 60°. Der Grenzwinkel von Wasser zu Luft ist 49°.<br><br>**Skizziere** und **beschreibe**, wie jeder Strahl weiterläuft.",
+      ["**Strahl 1** (0°): Er läuft geradeaus in die Luft.", "**Strahl 2** (35°, kleiner als 49°): Er tritt aus und wird vom Lot weg gebrochen (etwa 50°).", "**Strahl 3** (60°, größer als 49°): Er wird total reflektiert und läuft unter 60° zum Lot zurück nach unten."],
+      (function(){
+        var x = 110, y = 172, o = 52, h = y - o, s = ph9OpRe(20, o, 440, 146) + ph7OpW("M20 " + o + "H460", "--fg-1", 3);
+        [[0, "1", 0.55, -16, 50], [35, "2", 0.55, -2, 42], [60, "3", 0.55, 0, 40]].forEach(function(q){
+          var e = x + h*Math.tan(q[0]*Math.PI/180);
+          s += ph7OpP(x, y, ph9OpR(e), o, "--mathe", 0.5) + (q[0] ? ph7OpW("M" + ph9OpR(e) + " 14V92", "--fg-2", 2, "7 5") : "") + ph7OpT(ph9OpR(e + (q[0] ? -13 : -13)), 34, q[1]);
+        });
+        return ph7OpSvg(480, 202, s + ph7OpLampe(x, y) + ph7OpT(450, 34, "Luft", "end") + ph7OpT(450, 186, "Wasser", "end"));
+      })()],
+    ["II–III", "Erkläre", "Fachwissen", 4, "Licht in der Glasfaser", "Im Glasfaserkabel läuft Licht viele Kilometer weit, auch um sanfte Kurven.<br><br>**Erkläre**, warum es nicht seitlich austritt. **Sage voraus**, was passieren kann, wenn man die Faser sehr eng biegt.",
+      ["Das Licht trifft sehr **flach** auf die Wand. Der Einfallswinkel zum Lot ist groß, größer als der Grenzwinkel.", "Der Kern der Faser ist optisch dichter als seine Hülle. Es gibt **Totalreflexion**, immer wieder.", "**Enge Biegung:** Das Licht trifft steiler auf die Wand. Der Einfallswinkel kann kleiner als der Grenzwinkel werden.", "Dann tritt ein Teil des Lichts aus, das Signal wird **schwächer**."]],
+    ["III", "Begründe", "Fachwissen", 5, "Prisma als Spiegel", "Ein Lichtstrahl trifft senkrecht auf ein Glasprisma.<br><br>**Skizziere** seinen Weg und **begründe** ihn. **Sage voraus**, was sich ändert, wenn das Prisma im Wasser liegt.<br>Grenzwinkel: Glas zu Luft 42°, Glas zu Wasser 63°",
+      ["**Eintritt:** senkrecht, also keine Brechung", "**Schräge Fläche:** Der Einfallswinkel ist 45° und damit größer als 42°. Es gibt Totalreflexion, der Strahl läuft senkrecht nach **unten**.", "**Austritt** unten: wieder senkrecht, keine Brechung", "**Im Wasser:** 45° ist kleiner als 63°. Der größte Teil tritt an der schrägen Fläche aus und wird dort etwas vom Lot weg gebrochen."],
+      ph7OpSvg(480, 200, '<path d="M170 15V185H340Z" style="fill:var(--physik-soft, #e8eef5); stroke:var(--fg-1); stroke-width:3; stroke-linejoin:round"/>' + ph7OpW("M170 167H188V185", "--fg-1", 2) + ph7OpP(40, 95, 170, 95) + ph9OpBo(340, 185, 44, 180, 135) + ph7OpT(280, 176, "45°") + ph7OpT(208, 150, "Glas") + ph7OpT(380, 60, "Luft") + ph7OpT(90, 80, "Licht"))]
+  ]),
+  jK("Linsen und Brennpunkt", [
+    ["I", "Vergleiche", "Fachwissen", 1, "Zwei Arten von Linsen", "**Vergleiche** Sammellinse und Zerstreuungslinse aus Glas: Form und Wirkung auf paralleles Licht.",
+      ["**Sammellinse:** in der Mitte dicker als am Rand, bündelt paralleles Licht im Brennpunkt", "**Zerstreuungslinse:** in der Mitte dünner als am Rand, das Licht läuft danach auseinander"]],
+    ["I–II", "Bestimme", "Erkenntnisgewinnung", 2, "Brennweite ablesen", "Ein Kästchen ist 5 cm breit.<br><br>**Bestimme** die Brennweite der Linse. **Gib an**, wo der Brennpunkt bei einer stärker gewölbten Linse aus gleichem Glas liegt.",
+      ["Die parallelen Strahlen treffen sich im Brennpunkt, **4 Kästchen** hinter der Linse.", "$f = 4·5 [cm] = 20 [cm]$", "Eine stärker gewölbte Linse bricht das Licht stärker. Der Brennpunkt liegt **näher** an der Linse."],
+      ph7OpSvg(448, 168, ph7OpG(11, 4, 40) + ph9OpAch(11, 2) + ph9OpL(ph9OpX(3), 84, 76, 11) +
+        [1, 2, 3].map(function(r){ var y = ph9OpX(r), e = ph9OpX(2 - 0.75*(r - 2)); return ph7OpP(4, y, 124, y) + ph7OpP(124, y, 404, e, "--mathe", 0.3); }).join(""))],
+    ["II", "Plane", "Erkenntnisgewinnung", 3, "Brennweite messen", "Du hast eine Lupe, ein weißes Blatt und ein Lineal. Mit Sonnenlicht sollst du nicht arbeiten.<br><br>**Plane** einen Versuch, mit dem du die Brennweite ungefähr bestimmst. **Begründe** ihn und **nenne** die Gefahr bei Sonnenlicht.",
+      ["Stelle dich gegenüber vom Fenster hinten in den Raum. Bilde etwas **weit Entferntes** ab, z. B. ein Haus.", "Verschiebe das Blatt hinter der Lupe, bis das Bild **scharf** ist. Miss den Abstand von Linse und Blatt.", "**Begründung:** Das Licht von einem weit entfernten Punkt kommt fast parallel an. Es trifft sich ungefähr in der Brennebene.", "**Gefahr:** Gebündeltes Sonnenlicht kann Papier entzünden und die Augen schwer verletzen."]],
+    ["II–III", "Korrigiere", "Kommunikation", 4, "Fehler im Strahlengang", "Malik hat drei Strahlen gezeichnet, die von der Pfeilspitze ausgehen. Zwei davon sind falsch.<br><br>**Nenne** und **korrigiere** die Fehler.",
+      ["**Strahl 1** stimmt: vorher parallel zur Achse, danach durch den Brennpunkt F.", "**Strahl 2** ist falsch: Der Mittelpunktstrahl läuft **ohne Knick** geradeaus weiter.", "**Strahl 3** ist falsch: Er kommt durch den Brennpunkt F′ und läuft hinter der Linse **parallel zur Achse**.", "Kontrolle: Richtig gezeichnet treffen sich alle drei in einem Punkt, 4 Kästchen hinter der Linse und 1,5 Kästchen unter der Achse."],
+      ph7OpSvg(448, 208, ph7OpG(11, 5, 40) + ph9OpAch(11, 2) + ph9OpL(ph9OpX(5), 84, 80, 9) + ph9OpPf(1, 2, 0.5) +
+        ph9OpZug([[1, 0.5], [5, 0.5], [9, 3.5]]) + ph9OpZug([[1, 0.5], [5, 2], [9, 5]], "--fg-1") + ph9OpZug([[1, 0.5], [5, 3.5], [7, 5]], "--physik, #2C5282", "9 5") +
+        ph9OpK(ph9OpX(3), 84) + ph9OpK(ph9OpX(7), 84) + ph7OpT(134, 74, "F′") + ph7OpT(292, 74, "F") + ph7OpT(384, 142, "1") + ph7OpT(372, 178, "2") + ph7OpT(250, 196, "3"))],
+    ["III", "Begründe", "Fachwissen", 5, "Eine Linse aus Luft", "Zwei gewölbte Glasschalen sind wasserdicht verklebt, innen ist Luft. Das Ganze ist geformt wie eine Sammellinse. Unter Wasser trifft paralleles Licht darauf.<br><br>**Begründe**, ob es gebündelt wird. Die dünnen Schalen darfst du vernachlässigen.",
+      ["Licht läuft hier vom optisch **dichteren** Wasser in die **dünnere** Luft und wieder zurück. Bei einer Glaslinse in Luft ist es umgekehrt.", "**Erste Fläche:** Das Licht wird vom Lot weg gebrochen, also von der Achse weg.", "**Zweite Fläche:** Es wird zum Lot hin gebrochen. Auch das lenkt es weiter von der Achse weg.", "Das Licht läuft auseinander: Die Luftlinse wirkt im Wasser als **Zerstreuungslinse**.", "Nicht die Form allein entscheidet, sondern auch, welcher Stoff optisch dichter ist."]]
+  ]),
+  jK("Bilder konstruieren", [
+    ["I", "Beschreibe", "Fachwissen", 1, "Drei besondere Strahlen", "**Beschreibe**, wie diese Strahlen hinter einer Sammellinse weiterlaufen: Parallelstrahl, Mittelpunktstrahl, Brennpunktstrahl.",
+      ["**Parallelstrahl:** durch den Brennpunkt hinter der Linse", "**Mittelpunktstrahl:** geradeaus", "**Brennpunktstrahl:** parallel zur optischen Achse"]],
+    ["I–II", "Konstruiere", "Erkenntnisgewinnung", 3, "Bild konstruieren", "**Übertrage** die Zeichnung und **konstruiere** das Bild des Pfeils mit zwei Strahlen. **Gib** Bildweite und Bildgröße in Kästchen **an**.",
+      ["**Parallelstrahl:** von der Spitze parallel zur Achse bis zur Linse, dann durch F", "**Mittelpunktstrahl:** von der Spitze gerade durch die Mitte der Linse", "Schnittpunkt: Bildweite **3 Kästchen**, Bildgröße **1 Kästchen**", "Das Bild ist umgekehrt, verkleinert und reell."],
+      ph7OpSvg(448, 208, ph7OpG(11, 5, 40) + ph9OpAch(11, 3) + ph9OpL(ph9OpX(7), 124, 78, 9) + ph9OpPf(1, 3, 1) + ph9OpK(ph9OpX(5), 124) + ph9OpK(ph9OpX(9), 124) + ph7OpT(204, 150, "F′") + ph7OpT(364, 150, "F"))],
+    ["II", "Ordne zu", "Fachwissen", 3, "Vier Gegenstandsweiten", "Eine Sammellinse hat 10 cm Brennweite. Eine Kerze steht 40 cm, 20 cm, 15 cm und 5 cm vor ihr.<br><br>**Ordne** jeder Entfernung das Bild **zu**: Ist es größer, kleiner oder gleich groß wie die Kerze, aufrecht oder umgekehrt, reell oder virtuell?",
+      ["**40 cm** (über $2f$): kleiner, umgekehrt, reell", "**20 cm** (genau $2f$): gleich groß, umgekehrt, reell", "**15 cm** (zwischen $f$ und $2f$): größer, umgekehrt, reell", "**5 cm** (unter $f$): größer, aufrecht, virtuell. Die Linse wirkt als Lupe."]],
+    ["II–III", "Widerlege", "Erkenntnisgewinnung", 4, "Die halbe Linse", "Eine Linse bildet eine Kerze scharf auf einem Schirm ab. Yusuf klebt die obere Hälfte der Linse zu und sagt: „Jetzt fehlt die Hälfte des Bildes.“<br><br>**Widerlege** das mit dem Licht, das von der Flammenspitze ausgeht. **Beschreibe** das Bild.",
+      ["Die Flammenspitze sendet Licht auf die **ganze Linse**, nicht nur auf eine Stelle.", "Alle Teile der Linse lenken dieses Licht zum **selben Bildpunkt**.", "Auch die freie untere Hälfte reicht dafür aus. Das gilt für jeden Punkt der Kerze.", "Das Bild ist **vollständig** und gleich groß. Es ist nur **dunkler**, weil etwa die Hälfte des Lichts fehlt."]],
+    ["III", "Konstruiere", "Erkenntnisgewinnung", 5, "Wo steht die Linse?", "Eine Sammellinse hat vom Gegenstand G das Bild B erzeugt. Die Linse fehlt in der Zeichnung.<br><br>**Übertrage** die Zeichnung und **konstruiere** die Lage der Linse und beide Brennpunkte. **Gib** die Brennweite in Kästchen **an**.",
+      ["**Mittelpunktstrahl:** Verbinde die beiden Pfeilspitzen. Der Strahl läuft gerade durch die Linsenmitte, sie liegt auf der Achse: **3 Kästchen** rechts von G.", "**Parallelstrahl:** von der Spitze von G parallel zur Achse bis zur Linse, dann zur Spitze von B", "Er schneidet die Achse **2 Kästchen** hinter der Linse: Dort ist F, also $f = 2$.", "F′ liegt 2 Kästchen vor der Linse. Kontrolle: Der Strahl von der Spitze durch F′ läuft danach parallel zur Achse zur Spitze von B."],
+      ph7OpSvg(448, 208, ph7OpG(11, 5, 40) + ph9OpAch(11, 2) + ph9OpPf(1, 2, 1) + ph9OpPf(10, 2, 4) + ph7OpT(26, 70, "G") + ph7OpT(424, 130, "B"))]
+  ]),
+  jK("Auge, Brille und Farben", [
+    ["I", "Ordne zu", "Fachwissen", 1, "Teile des Auges", "**Ordne** jedem Teil des Auges eine Aufgabe **zu**.<br><br>Teile: Hornhaut und Linse, Iris mit Pupille, Netzhaut<br>Aufgaben: Bild auffangen, Licht bündeln, Lichtmenge regeln",
+      ["**Hornhaut und Linse:** Licht bündeln", "**Iris mit Pupille:** Lichtmenge regeln", "**Netzhaut:** Bild auffangen, dort sitzen die Sinneszellen"]],
+    ["I–II", "Beschreibe", "Fachwissen", 2, "Vom Baum zum Handy", "Mei schaut erst zu einem weit entfernten Baum, dann auf ihr Handy.<br><br>**Beschreibe**, wie sich ihre Augenlinse und deren Brennweite ändern. **Vergleiche** mit einer Kamera, die scharf stellt.",
+      ["Die Augenlinse **wölbt sich stärker**, ihre Brennweite wird **kleiner**. Das heißt Akkommodation.", "So entsteht das Bild des nahen Handys wieder scharf auf der Netzhaut.", "In der Kamera ändern die Glaslinsen ihre Form nicht. Sie werden **verschoben**."]],
+    ["II", "Erkläre", "Fachwissen", 3, "Unscharf in der Ferne", "Paralleles Licht von einem fernen Schild fällt in Noras Auge.<br><br>**Gib an**, welche Fehlsichtigkeit sie hat. **Erkläre**, was sie unscharf sieht und welche Linse in ihre Brille gehört.",
+      ["Die Strahlen treffen sich **vor** der Netzhaut: Nora ist **kurzsichtig**.", "Auf der Netzhaut ist aus jedem Punkt ein kleiner Fleck geworden. **Ferne** Dinge sieht sie unscharf, nahe scharf.", "Eine **Zerstreuungslinse** weitet das Licht vor dem Auge etwas auf. So treffen sich die Strahlen erst auf der Netzhaut."],
+      (function(){
+        var s = '<circle cx="330" cy="100" r="88" style="fill:var(--surface-page); stroke:var(--fg-1); stroke-width:3"/>' + ph7OpW("M374 23.8A88 88 0 0 1 374 176.2", "--physik, #2C5282", 7) + ph9OpL(262, 100, 44, 11);
+        [-30, 0, 30].forEach(function(d){ var fx = 372, k = d/(fx - 262), xe = 330 + Math.sqrt(88*88 - 144) - 4; s += ph7OpP(30, 100 + d, 262, 100 + d, "--mathe", 0.4) + ph7OpW("M262 " + (100 + d) + "L" + ph9OpR(xe) + " " + ph9OpR(100 + d - k*(xe - 262)), "--mathe"); });
+        return ph7OpSvg(480, 200, s + ph7OpT(300, 170, "Linse") + ph7OpT(390, 24, "Netzhaut", "start"));
+      })()],
+    ["II–III", "Sage voraus", "Fachwissen", 4, "Bühnenlicht", "Eine Tänzerin trägt bei Tageslicht ein weißes Hemd, einen roten Schal und eine blaue Hose. Auf der dunklen Bühne leuchtet erst nur rotes, dann nur blaues Licht.<br><br>**Sage** die Farben der drei Teile **voraus** und **begründe**.",
+      ["Rote Stoffe streuen rotes Licht und absorbieren die anderen Farben. Weiße Stoffe streuen **alle** Farben.", "**Rotes Licht:** Hemd rot, Schal rot, Hose fast schwarz", "**Blaues Licht:** Hemd blau, Schal fast schwarz, Hose blau", "Fast schwarz wirkt ein Stoff, wenn er das vorhandene Licht absorbiert und kaum etwas ins Auge gelangt."]],
+    ["III", "Widerlege", "Erkenntnisgewinnung", 5, "Zwei Prismen", "Weißes Licht fällt auf ein Prisma, dahinter sieht man ein farbiges Band. Tom sagt: „Das Glas färbt das Licht.“<br><br>**Plane** mit einem Spalt und einem zweiten Prisma einen Versuch, der das **widerlegt**. **Erkläre** das farbige Band.",
+      ["**Versuch:** Der Spalt lässt aus dem Band nur eine Farbe durch, z. B. Grün. Dieses Licht fällt auf das zweite Prisma.", "**Beobachtung:** Es wird gebrochen, bleibt aber **grün**.", "Würde Glas Licht färben, müssten auch hier neue Farben entstehen.", "**Erklärung:** Weißes Licht ist ein **Gemisch** aller Spektralfarben. Das Prisma bricht sie verschieden stark, Rot am schwächsten, Violett am stärksten.", "So werden die Farben getrennt. Sie waren vorher schon im Licht."]]
+  ])
+]});
+/* ENDE PAKET ph9_optik */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -25426,6 +25547,72 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"9", titel:"Reelle Zahlen und Wurzeln",
   ])
 });
 /* ENDE PAKET ma9_reell */
+
+/* PAKET QUIZ ph9_optik */
+/* Feld 240 mal 96 mit Grenzflaeche; Einfall unter a, weiter unter b (negativ: falsche Seite) */
+function ph9OpFeld(a, b){
+  var r = 48, x = 130, y = 48;
+  return ph9OpRe(40, y, 180, 42) + ph7OpW("M40 " + y + "H220", "--fg-1", 2.5) + ph7OpW("M130 4V92", "--fg-2", 1.8, "6 5") +
+    ph7OpP(ph9OpR(x - r*ph9OpS(a)), ph9OpR(y - r*ph9OpC(a)), x, y, "--mathe", 0.5) + ph7OpP(x, y, ph9OpR(x + r*ph9OpS(b)), ph9OpR(y + r*ph9OpC(b)), "--mathe", 0.65);
+}
+/* Linsenquerschnitt: rl und rr Woelbung links und rechts (positiv nach aussen), halbe Dicke am Rand d */
+function ph9OpForm(rl, rr, d){
+  return '<path d="M' + (125 - d) + ' 8H' + (125 + d) + 'Q' + (125 + d + rr) + ' 58 ' + (125 + d) + ' 108H' + (125 - d) + 'Q' + (125 - d - rl) + ' 58 ' + (125 - d) + ' 8Z" style="fill:var(--physik-soft, #e8eef5); stroke:var(--fg-1); stroke-width:2.5; stroke-linejoin:round"/>';
+}
+Q_SAETZE.push({ fach:"Physik", stufe:"9", titel:"Brechung und Linsen",
+  unter:"Klasse 9, Training: Brechung, Totalreflexion, Linsen, Bilder, Auge und Brille, optische Geräte, Farben. Nie in einen Laser schauen, nie durch eine Linse in die Sonne schauen!",
+  sekunden:45, bereiche:["Brechung", "Totalreflexion", "Linsen", "Bilder an Linsen", "Auge und Brille", "Optische Geräte", "Farben"],
+  fragen:jQ([
+    [0, "Licht geht schräg von Luft (oben) in Glas (unten). Welches Bild stimmt?", ["Bild A", "Bild B", "Bild C", "Bild D"], "Glas ist optisch dichter als Luft. Das Licht wird zum Lot hin gebrochen und wechselt dabei auf die andere Seite des Lots.",
+      ph7OpVier([ph9OpFeld(50, 74), ph9OpFeld(50, 50), ph9OpFeld(50, ph9OpB(50, 1/1.5)), ph9OpFeld(50, -ph9OpB(50, 1/1.5))], 93), {fest:1, r:2}],
+    [0, "Licht trifft im Glas unter 30° zum Lot auf die Grenze zu Luft. Welcher Brechungswinkel ist möglich?", ["49°", "30°", "19°", "0°"], "Vom optisch dichteren in den dünneren Stoff wird Licht vom Lot weg gebrochen. Der Winkel wird größer."],
+    [0, "Ein Lichtstrahl trifft senkrecht auf eine Wasseroberfläche. Was passiert?", ["Er läuft geradeaus weiter.", "Er wird zum Lot hin gebrochen.", "Er wird vom Lot weg gebrochen.", "Er wird vollständig reflektiert."], "Der Einfallswinkel ist 0°, der Brechungswinkel auch. Ein kleiner Teil wird reflektiert."],
+    [0, "Warum wird Licht beim Übergang von Luft in Glas gebrochen?", ["Es ist in Glas langsamer.", "Es ist in Glas schneller.", "Es verliert in Glas seine Farbe.", "Es wird von Glas angezogen."], "Weil sich die Geschwindigkeit ändert, ändert schräg einfallendes Licht seine Richtung."],
+    [0, "Luka sieht den Fisch in Richtung der gestrichelten Linie. Wo ist der Fisch wirklich?", ["bei A", "bei B", "bei C", "bei D"], "Das Licht wird beim Austritt vom Lot weg gebrochen. Der Fisch ist tiefer, als er scheint. Bei D müsste das Licht senkrecht nach oben laufen.",
+      (function(){
+        var x = 190, y = 68, d = 84, b = ph9OpB(55, 1/1.333), t1 = d/Math.tan(55*Math.PI/180), t2 = d/Math.tan(b*Math.PI/180), s = ph9OpRe(20, y, 440, 118) + ph7OpW("M20 " + y + "H460", "--fg-1", 3), ax = x - 66, ay = y - 66/Math.tan(55*Math.PI/180);
+        s += ph7OpW("M" + x + " " + y + "L" + ph9OpR(x + 1.7*d) + " " + ph9OpR(y + 1.7*t1), "--fg-2", 2.2, "8 6") + ph7OpP(x, y, ph9OpR(ax + 14), ph9OpR(ay + 10)) + ph7OpAuge(ph9OpR(ax), ph9OpR(ay));
+        [[x + d, y + 22, "A"], [x + d, y + t1, "B"], [x + d, y + t2, "C"], [x, y + t2, "D"]].forEach(function(p){ s += ph9OpK(p[0], p[1], 6) + ph7OpT(ph9OpR(p[0] + 20), ph9OpR(p[1] + (p[2] === "B" ? -4 : 7)), p[2]); });
+        return ph7OpSvg(480, 188, s + ph7OpT(450, 52, "Luft", "end") + ph7OpT(450, 182, "Wasser", "end"));
+      })(), {fest:1, r:2}],
+    [0, "Zwischen Lichtstrahl und Wasseroberfläche liegen 70°. Wie groß ist der Einfallswinkel?", ["20°", "70°", "110°", "160°"], "Der Einfallswinkel wird zum Lot gemessen: $90° - 70° = 20°$"],
+
+    [1, "Bei welchem Übergang kann es Totalreflexion geben?", ["von Wasser in Luft", "von Luft in Wasser", "von Luft in Glas", "von Wasser in Glas"], "Nur beim Übergang vom optisch dichteren in den dünneren Stoff. Glas ist optisch dichter als Wasser."],
+    [1, "Der Grenzwinkel von Glas zu Luft ist 42°. Licht trifft im Glas unter 50° auf die Grenze. Was passiert?", ["Es wird vollständig reflektiert.", "Es tritt aus, vom Lot weg gebrochen.", "Es tritt aus, zum Lot hin gebrochen.", "Es läuft an der Grenze entlang."], "50° ist größer als der Grenzwinkel. An der Grenze entlang liefe es genau bei 42°."],
+    [1, "Welches Gerät nutzt Totalreflexion?", ["ein Endoskop", "eine Brille", "ein Badspiegel", "ein Farbfilter"], "Im Endoskop läuft Licht durch Glasfasern in den Körper und zurück."],
+    [1, "Licht im Glas trifft unter 10° zum Lot auf die Grenze zu Luft (Grenzwinkel 42°). Was passiert mit dem größten Teil?", ["Er tritt in die Luft aus.", "Er wird ins Glas reflektiert.", "Er wird im Glas verschluckt.", "Er läuft an der Grenze entlang."], "10° ist kleiner als der Grenzwinkel. Nur ein kleiner Teil wird reflektiert."],
+
+    [2, "Welche Glaslinse ist eine Zerstreuungslinse?", ["Linse A", "Linse B", "Linse C", "Linse D"], "Sie ist in der Mitte dünner als am Rand. A, C und D sind in der Mitte dicker.",
+      ph7OpVier([ph9OpForm(44, 44, 3), ph9OpForm(-34, -34, 26), ph9OpForm(0, 50, 5), ph9OpForm(62, -24, 4)], 114), {fest:1, r:1}],
+    [2, "Wie laufen parallele Strahlen hinter einer Sammellinse weiter?", ["Sie treffen sich im Brennpunkt.", "Sie bleiben alle parallel.", "Sie laufen sofort auseinander.", "Sie treffen sich in der Linse."], "Gemeint sind Strahlen parallel zur optischen Achse. Erst hinter dem Brennpunkt laufen sie auseinander."],
+    [2, "Eine kleine Lampe steht genau im Brennpunkt einer Sammellinse. Wie verläuft das Licht hinter der Linse?", ["parallel", "in einem Punkt gebündelt", "stärker auseinander als vorher", "zurück zur Lampe"], "Der Lichtweg ist umkehrbar: Paralleles Licht läuft zum Brennpunkt, Licht vom Brennpunkt wird parallel."],
+    [2, "Zwei Linsen aus gleichem Glas haben die Brennweiten 5 cm und 20 cm. Was gilt für die Linse mit 5 cm?", ["Sie ist stärker gewölbt.", "Sie ist schwächer gewölbt.", "Sie bricht Licht schwächer.", "Sie lässt weniger Licht durch."], "Je stärker die Wölbung, desto stärker die Brechung und desto kleiner die Brennweite."],
+    [2, "Warum darfst du nie durch eine Lupe in die Sonne schauen?", ["Gebündeltes Licht verletzt das Auge.", "Das Glas zerspringt durch das Licht.", "Die Lupe wird davon dauerhaft trüb.", "Das Bild der Sonne ist zu klein."], "Die Netzhaut kann in kürzester Zeit verbrennen, ohne dass es wehtut. Schäden bleiben oft für immer."],
+
+    [3, "Die untere Hälfte einer Sammellinse wird abgedeckt. Wie ändert sich das Bild auf dem Schirm?", ["Es wird dunkler, bleibt aber ganz.", "Die obere Hälfte des Bildes fehlt.", "Die untere Hälfte des Bildes fehlt.", "Es wird nur noch halb so groß."], "Jeder Teil der Linse trägt zu jedem Bildpunkt bei. Es fehlt nur Licht."],
+    [3, "Wie viele besondere Strahlen brauchst du mindestens, um einen Bildpunkt zu konstruieren?", ["zwei", "einen", "drei", "vier"], "Wo sich zwei Strahlen vom selben Punkt schneiden, liegt der Bildpunkt. Der dritte dient zur Kontrolle."],
+    [3, "Ein Gegenstand steht genau in der doppelten Brennweite. Wie groß ist sein Bild?", ["genauso groß", "halb so groß", "doppelt so groß", "viermal so groß"], "Das Bild steht umgekehrt in der doppelten Brennweite hinter der Linse."],
+    [3, "Eine Linse mit $f = 10 [cm]$ bildet einen 5 m entfernten Baum ab. Wo entsteht das scharfe Bild?", ["knapp über 10 cm hinter der Linse", "genau in der Mitte der Linse", "knapp unter 10 cm hinter der Linse", "etwa 5 m hinter der Linse"], "Das Licht vom Baum kommt fast parallel an. Das Bild liegt deshalb fast im Brennpunkt, etwas dahinter."],
+    [3, "Eine Linse erzeugt auf einem Schirm ein scharfes Bild. Der Schirm wird weggenommen. Was gilt?", ["Das Licht trifft sich dort weiterhin.", "Das Licht trifft sich erst am Auge.", "Das Bild rückt zurück auf die Linse.", "Das Bild wird aufrecht und größer."], "Das reelle Bild entsteht dort, wo sich das Licht trifft. Der Schirm macht es nur sichtbar."],
+    [3, "Eine Kerze rückt näher an die Linse, bleibt aber außerhalb der Brennweite. Was passiert mit ihrem scharfen Bild?", ["Es wird größer und rückt weiter weg.", "Es wird größer und rückt näher heran.", "Es wird kleiner und rückt weiter weg.", "Es wird kleiner und rückt näher heran."], "Den Schirm muss man dafür weiter von der Linse wegschieben."],
+
+    [4, "Wo entsteht im gesunden Auge das scharfe Bild?", ["auf der Netzhaut", "auf der Linse", "auf der Pupille", "auf der Hornhaut"], "Hornhaut und Linse bündeln das Licht. Die Netzhaut ist der Schirm."],
+    [4, "Wie stellt sich das Auge auf etwas Nahes ein?", ["Die Linse wölbt sich stärker.", "Die Linse wird flacher.", "Die Linse rückt nach vorn.", "Die Netzhaut rückt nach hinten."], "Die Brennweite wird kleiner. Verschoben wird die Linse nur in der Kamera."],
+    [4, "Bei Weitsichtigkeit läge das scharfe Bild eines nahen Buchs hinter der Netzhaut. Was hilft?", ["eine Sammellinse", "eine Zerstreuungslinse", "ein Farbfilter", "eine ebene Glasscheibe"], "Sie bündelt das Licht schon vor dem Auge etwas. So trifft es sich früher, auf der Netzhaut."],
+    [4, "Du gehst aus einem dunklen Raum in die helle Sonne. Was macht die Pupille?", ["Sie wird kleiner.", "Sie wird größer.", "Sie wölbt sich stärker.", "Sie wird undurchsichtig."], "Die Iris verengt die Öffnung, damit weniger Licht auf die Netzhaut fällt."],
+
+    [5, "Wann wirkt eine Sammellinse als Lupe?", ["Gegenstand innerhalb der Brennweite", "Gegenstand in der doppelten Brennweite", "Gegenstand sehr weit entfernt", "Gegenstand hinter dem Schirm"], "Dann sieht man ein aufrechtes, vergrößertes, virtuelles Bild."],
+    [5, "Du siehst eine Briefmarke vergrößert durch eine Lupe. Warum kannst du dieses Bild nicht auf Papier auffangen?", ["Es ist ein virtuelles Bild.", "Es ist viel zu groß.", "Es ist ein reelles Bild.", "Es ist viel zu dunkel."], "Die Strahlen laufen hinter der Lupe auseinander. Sie scheinen nur von dem vergrößerten Bild zu kommen."],
+    [5, "Wie heißt beim Mikroskop die Linse, durch die du hineinschaust?", ["Okular", "Objektiv", "Objektträger", "Iris"], "Das Objektiv sitzt beim Objekt, das Okular beim Auge (lateinisch oculus: Auge)."],
+
+    [6, "Was macht ein Prisma mit weißem Licht?", ["Es trennt die enthaltenen Farben.", "Es färbt das Licht mit Glasfarbe ein.", "Es bündelt das Licht in einem Punkt.", "Es entfernt alle Farben außer Rot."], "Weißes Licht ist ein Gemisch. Violett wird stärker gebrochen als Rot."],
+    [6, "Rotes und grünes Licht treffen auf dieselbe Stelle einer weißen Wand. Was siehst du?", ["Gelb", "Braun", "Blau", "Schwarz"], "Beim Mischen von Licht kommt Licht dazu (additive Mischung). Braun entsteht beim Mischen von Malfarben."],
+    [6, "Eine reife Tomate liegt in rein grünem Licht. Wie sieht sie aus?", ["fast schwarz", "kräftig rot", "leuchtend grün", "fast weiß"], "Ihre Schale streut vor allem rotes Licht. Grünes Licht absorbiert sie."],
+    [6, "Weißes Licht fällt durch einen blauen Farbfilter. Was macht der Filter?", ["Er absorbiert die anderen Farben.", "Er fügt dem Licht Blau hinzu.", "Er macht alle Farben zu Blau.", "Er reflektiert nur das blaue Licht."], "Durchgelassen wird das Blau, das im weißen Licht schon enthalten war."],
+    [6, "Du siehst einen Regenbogen. Wo steht die Sonne?", ["hinter dir", "vor dir", "genau über dir", "hinter dem Regen"], "Das Sonnenlicht wird in den Tropfen gebrochen, an ihrer Rückseite reflektiert und kommt zu dir zurück."]
+  ])
+});
+/* ENDE PAKET ph9_optik */
 
 /* == ENDE QUIZ-PAKETE == */
 
