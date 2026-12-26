@@ -49537,6 +49537,83 @@ klPaket({ k:"maq2geometrie", fach:"Mathematik", stufe:"Q2", titel:"Abstände, Fl
 });
 /* ENDE PAKET maq2_geometrie_klein */
 
+/* PAKET SPIELE maq2_stochastik_klein */
+klPaket({ k:"maq2stochastik", fach:"Mathematik", stufe:"Q2", titel:"Normalverteilung, Schätzen, Testen",
+  fehler:{ unter:"Sigma-Regeln; für eA: Normalverteilung, Konfidenzintervall, Hypothesentest und Näherung mit 0,5", a:[
+    ["$X$ ist binomialverteilt mit $n = 150$ und $p = 0,4$. Bestimmen Sie mit den Sigma-Regeln einen Näherungswert für $P(X > 72)$.", "", ["$μ = 60$ und $σ = √{150·0,4·0,6} = 6$", "72 ist also $μ + 2σ$.", "Etwa 95 % der Werte liegen von 48 bis 72.", "Also gilt $P(X > 72) ≈ 5 %$.", "Das kommt bei etwa 50 von 1000 Versuchsreihen vor."], 4, "Beide Ränder auf eine Seite gerechnet", "Also gilt $P(X > 72) ≈ 2,5 %$.",
+      "Die übrigen 5 % verteilen sich auf beide Seiten. Oberhalb liegt nur etwa die Hälfte, also bei etwa 25 von 1000 Versuchsreihen."],
+    ["Die Masse von Äpfeln ist normalverteilt mit $μ = 150$ und $σ = 20$ (in g). Wie groß ist der Anteil der Äpfel ab 180 g? Es gilt $Φ(1,5) ≈ 0,933$.", "", ["$z = ~{180 - 150|20} = 1,5$", "Gesucht: Fläche rechts von 180", "Sie ist $Φ(1,5) ≈ 0,933$ groß.", "Etwa 93 % wiegen mindestens 180 g."], 3, "Fläche auf der falschen Seite angegeben", "Sie ist $1 - Φ(1,5) ≈ 0,067$ groß.",
+      "$Φ$ gibt die Fläche **links** vom $z$-Wert an. Rechts bleiben etwa 7 %. Das passt zum Bild: Die gefärbte Fläche ist klein.",
+      maq2sGl({xmin:90, xmax:210, gx:30, ymax:0.02, gy:0.01, k:[[150, 20]], fl:[[0, 180, 210]]})],
+    ["$X$ ist binomialverteilt mit $μ = 50$ und $σ = 5$. Nähern Sie $P(45 ≤ X ≤ 55)$ mit einer Normalverteilung an. Es gilt $Φ(0,9) ≈ 0,816$ und $Φ(1,1) ≈ 0,864$.", "", ["Zu jedem Wert gehört eine 1 breite Säule.", "Gesucht ist die Fläche von 45,5 bis 54,5.", "Die $z$-Werte sind $-0,9$ und $0,9$.", "$P ≈ 2·Φ(0,9) - 1 ≈ 0,632$"], 2, "Grenzen um 0,5 in die falsche Richtung verschoben", "Gesucht ist die Fläche von 44,5 bis 55,5.",
+      "Die Säulen zu 45 und 55 gehören ganz dazu. Mit $z = ±1,1$ folgt $P ≈ 2·0,864 - 1 = 0,728$."],
+    ["324 von 900 zufällig befragten Haushalten haben ein Haustier. Bestimmen Sie das 95 %-Konfidenzintervall für den Anteil $p$.", "Näherung: $h ± 2·√{~{h·(1 - h)|n}}$", ["$h = 324 : 900 = 0,36$", "$√{0,36·0,64} = 0,6·0,8 = 0,48$", "Von $h$ bis zum Rand: $2·0,48 : 900 ≈ 0,001$", "Das Intervall ist etwa $[0,359;0,361]$."], 3, "Durch $n$ statt durch $√{n}$ geteilt", "Von $h$ bis zum Rand: $2·0,48 : √{900} = 0,032$",
+      "$n$ steht mit unter der Wurzel, und $√{900} = 30$. Das Intervall ist $[0,328;0,392]$."],
+    ["Eine Bahngesellschaft wirbt: „Mindestens 90 % unserer Züge sind pünktlich.“ Ein Verband vermutet, dass es weniger sind, und will das mit einem Test belegen. Planen Sie den Test.", "", ["Die Vermutung wird zu $H_{0}$, also $H_{0}: p < 0,9$.", "Dann ist $H_{1}: p ≥ 0,9$.", "Gegen $H_{0}$ sprechen viele pünktliche Züge.", "Der Test ist rechtsseitig."], 1, "Nullhypothese und Vermutung vertauscht", "Die Vermutung wird zu $H_{1}$, also $H_{1}: p < 0,9$.",
+      "Belegen kann man nur $H_{1}$, indem man $H_{0}: p ≥ 0,9$ verwirft. Dafür sprechen wenige pünktliche Züge: linksseitiger Test."],
+    ["$H_{0}: p ≤ 0,3$ wird bei $n = 50$ ab 21 Treffern verworfen. Bestimmen Sie die größte Wahrscheinlichkeit für einen Fehler 1. Art und die für einen Fehler 2. Art, falls $p = 0,5$ ist.", "$p = 0,3$: $P(X ≥ 21) ≈ 0,048$<br>$p = 0,5$: $P(X ≥ 21) ≈ 0,899$", ["1. Art: $H_{0}$ ist wahr und wird verworfen.", "Das passiert mit höchstens etwa 4,8 %.", "2. Art: Gegenwahrscheinlichkeit $1 - 0,048 = 0,952$", "Man übersieht $p = 0,5$ also in etwa 95 % der Fälle."], 3, "Fehler 2. Art mit dem falschen $p$ berechnet", "2. Art: $P(X ≤ 20) = 1 - 0,899 = 0,101$ für $p = 0,5$",
+      "Beim Fehler 2. Art gilt $p = 0,5$, nicht 0,3. Man übersieht die Abweichung nur in etwa 10 % der Fälle."],
+    ["$H_{0}: p = 0,4$ wird mit $n = 600$ zweiseitig auf dem Signifikanzniveau von etwa 5 % getestet. Entscheiden Sie mit der $2σ$-Regel bei 261 Treffern.", "", ["$μ = 240$ und $σ = √{600·0,4·0,6} = 12$", "Das $2σ$-Intervall reicht von 216 bis 264.", "261 liegt in diesem Intervall.", "261 liegt also im Verwerfungsbereich.", "$H_{0}$ wird verworfen."], 4, "Verwerfungsbereich innen statt außen gesucht", "261 liegt also **nicht** im Verwerfungsbereich.",
+      "Verworfen wird bei höchstens 215 oder mindestens 265 Treffern. 261 passt noch zu $p = 0,4$: $H_{0}$ wird nicht verworfen."],
+    ["Bei $n = 100$ und $p = 0,2$ ist $μ = 20$ und $σ = 4$. Bestimmen Sie für $n = 400$ und gleiches $p$ das 95 %-Prognoseintervall mit der $2σ$-Regel.", "", ["$n$ ist viermal so groß, also $μ = 4·20 = 80$.", "Ebenso ist $σ = 4·4 = 16$.", "$2σ = 32$", "Das Intervall ist $[48;112]$."], 2, "Streuung wächst nicht im gleichen Maß wie $n$", "Dagegen ist $σ = √{4}·4 = 8$.",
+      "In $σ = √{n·p·(1 - p)}$ steht $n$ unter der Wurzel. Vierfacher Umfang verdoppelt $σ$ nur: $[64;96]$"]
+  ] },
+  memory:{ unter:"Fachwörter, Glockenkurven, Gründe, Rechenwege und typische Fehler, vor allem für eA", a:[
+    ["begriff", "Begriff # Null&shy;hypothese", "Bedeutung # Annahme, unter der man beim Testen rechnet", "Man behält sie bei, solange das Ergebnis nicht deutlich dagegen spricht."],
+    ["begriff", "Begriff # Signifikanz&shy;niveau", "Bedeutung # Obergrenze für die Wahrschein&shy;lichkeit eines Fehlers 1. Art", "Häufig wählt man 5 % oder 1 %. Festgelegt wird es vor dem Test."],
+    ["begriff", "Begriff # Verwerfungs&shy;bereich", "Bedeutung # alle Trefferzahlen, bei denen man $H_{0}$ ablehnt", "Er liegt am Rand der Verteilung."],
+    ["begriff", "Begriff # Prognose&shy;intervall", "Bedeutung # Trefferzahlen, mit denen man bei bekanntem $p$ rechnet", "Schluss von der Grundgesamtheit auf die Stichprobe"],
+    ["begriff", "Begriff # Konfidenz&shy;intervall", "Bedeutung # Anteile $p$, die zum Ergebnis der Stichprobe passen", "Schluss von der Stichprobe auf die Grundgesamtheit"],
+    ["darst", "Bild # Glocken&shy;kurve 1", "Parameter # $μ = 10$ und $σ = 2$", "Hochstelle 10, Wendestellen 8 und 12",
+      maq2sGl({h:240, xmin:0, xmax:30, gx:5, ymax:0.2, gy:0.1, k:[[10, 2]]})],
+    ["darst", "Bild # Glocken&shy;kurve 2", "Parameter # $μ = 10$ und $σ = 4$", "Doppelt so breit, halb so hoch wie bei $σ = 2$",
+      maq2sGl({h:240, xmin:0, xmax:30, gx:5, ymax:0.2, gy:0.1, k:[[10, 4]]})],
+    ["darst", "Bild # Glocken&shy;kurve 3", "Parameter # $μ = 20$ und $σ = 2$", "Schmale Kurve mit der Hochstelle 20",
+      maq2sGl({h:240, xmin:0, xmax:30, gx:5, ymax:0.2, gy:0.1, k:[[20, 2]]})],
+    ["darst", "Bild # Fläche, Wendepunkte markiert (1)", "Anteil # etwa 16 %", "Links von $μ - σ$ liegt die Hälfte von 32 %.",
+      maq2sGl({h:240, xmin:10, xmax:90, gx:10, ymax:0.04, gy:0.02, k:[[50, 10]], fl:[[0, 10, 40]], pk:[[40, 0], [60, 0]]})],
+    ["darst", "Bild # Fläche, Wendepunkte markiert (2)", "Anteil # etwa 95 %", "Von $μ - 2σ$ bis $μ + 2σ$",
+      maq2sGl({h:240, xmin:10, xmax:90, gx:10, ymax:0.04, gy:0.02, k:[[50, 10]], fl:[[0, 30, 70]], pk:[[40, 0], [60, 0]]})],
+    ["erkl", "Aussage # Normalverteilt: $P(X = μ) = 0$", "Grund # Über einem einzelnen Wert liegt keine Fläche.", "Erst zu einem Intervall gehört eine Fläche."],
+    ["erkl", "Aussage # Kleineres $σ$, höhere Glocken&shy;kurve", "Grund # Die Gesamtfläche muss 1 bleiben.", "Was die Kurve an Breite verliert, gewinnt sie an Höhe."],
+    ["erkl", "Aussage # Bei $n = 20$ und $p = 0,1$ sind die Sigma-Regeln unzuverlässig.", "Grund # $σ$ ist kleiner als 3.", "$σ = √{20·0,1·0,9} = √{1,8} ≈ 1,3$"],
+    ["erkl", "Aussage # 50 000 Klicks im Netz können ein falsches Bild geben.", "Grund # Die Teilnehmenden wurden nicht zufällig ausgewählt.", "Ein großes $n$ gleicht eine verzerrte Auswahl nicht aus."],
+    ["verf", "Normalverteilt, $μ = 40$, $σ = 5$ # $z$-Wert zu 48", "Rechnung # $~{48 - 40|5}$", "$z = 1,6$: 48 liegt 1,6 Standardabweichungen über $μ$."],
+    ["verf", "Normalverteilt, $μ = 40$, $σ = 5$ # $P(X ≤ 48)$", "Rechnung # $Φ(1,6)$", "$Φ$ liefert die Fläche links vom $z$-Wert, hier etwa 0,945."],
+    ["verf", "Normalverteilt, $μ = 40$, $σ = 5$ # $P(X ≥ 48)$", "Rechnung # $1 - Φ(1,6)$", "Fläche rechts vom $z$-Wert, etwa 0,055"],
+    ["verf", "Normalverteilt, $μ = 40$, $σ = 5$ # $P(32 ≤ X ≤ 48)$", "Rechnung # $2·Φ(1,6) - 1$", "Symmetrisch um 40: An beiden Rändern fehlt gleich viel, es bleiben etwa 0,890."],
+    ["verf", "Binomialverteilt, $n = 48$, $p = 0,25$ # $σ$", "Rechnung # $√{48·0,25·0,75}$", "$σ = √{9} = 3$"],
+    ["fehler", "Falsch # $H_{0}$ wird nicht verworfen, also stimmt $H_{0}$.", "Fehler # fehlenden Gegenbeleg für einen Beweis gehalten", "Auch andere Werte von $p$ können zu den Daten passen."],
+    ["fehler", "Falsch # Doppelt so viele Befragte, halb so breites Konfidenz&shy;intervall", "Fehler # Wurzel aus $n$ nicht beachtet", "Für die halbe Breite braucht man viermal so viele Befragte."],
+    ["fehler", "Falsch # $μ = 30$, Varianz 16, also $μ + σ = 46$", "Fehler # Varianz und Standard&shy;abweichung verwechselt", "$σ = √{16} = 4$, also $μ + σ = 34$"],
+    ["fehler", "Falsch # $X$ binomialverteilt: $P(X ≤ 12) ≈ Φ(~{12 - μ|σ})$", "Fehler # halbe Breite der letzten Säule vergessen", "Die Säule zu 12 reicht bis 12,5."],
+    ["fehler", "Falsch # $φ(3) = 0,2$, also tritt 3 mit 20 % auf.", "Fehler # Höhe der Kurve als Wahrschein&shy;lichkeit gelesen", "Wahrscheinlichkeiten sind Flächen unter der Dichtefunktion."]
+  ] },
+  kreuz:{ unter:"Wichtige Wörter rund um Normalverteilung, Umfragen und Tests", a:[
+    "Glockenkurve # Der Graph einer Normalverteilung heißt nach seiner Form …",
+    "Dichtefunktion # $φ$ heißt … der Normalverteilung, $Φ$ heißt Verteilungsfunktion.",
+    "Varianz # Quadrat der Standardabweichung",
+    "Sigma # Griechischer Buchstabe, der für die Standardabweichung steht",
+    "Erwartungswert # Für $n = 250$ und $p = 0,3$ ist $μ = 75$ der …",
+    "Nullhypothese # $H_{0}$ ist die …",
+    "verwerfen # Passt das Ergebnis sehr schlecht zu $H_{0}$, wird man $H_{0}$ …",
+    "signifikant # Spricht ein Ergebnis deutlich gegen $H_{0}$, nennt man es statistisch …",
+    "Stichprobe # Fachwort für die kleine Auswahl, von der man auf die Grundgesamtheit schließt",
+    "Prognose # Aus bekanntem $p$ sagt man die Trefferzahl voraus. So eine Vorhersage heißt …",
+    "Fläche # Bei einer Normalverteilung ist jede Wahrscheinlichkeit eine … unter dem Graphen.",
+    "symmetrisch # Der Graph einer Normalverteilung ist zur Geraden $x = μ$ …",
+    "linksseitig # Nur kleine Trefferzahlen sprechen gegen $H_{0}$: Der Test ist …",
+    "Umfang # Es werden $n = 500$ Personen befragt. $n$ ist der … der Befragung.",
+    "Gauß # Mathematiker mit den Vornamen Carl Friedrich, sein Bild war auf dem 10-DM-Schein",
+    "Wendestellen # $μ - σ$ und $μ + σ$ sind bei $φ$ die beiden …",
+    "zufällig # Wer per Los bestimmt wird, ist … ausgewählt.",
+    "standardisieren # Aus $x$ den $z$-Wert $~{x - μ|σ}$ berechnen, das heißt …",
+    "Anteil # 45 von 300 Personen stimmen zu, also 15 %. Das ist ihr … an allen.",
+    "Intervall # $[0,16;0,24]$ ist ein …"
+  ] }
+});
+/* ENDE PAKET maq2_stochastik_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
