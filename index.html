@@ -10492,6 +10492,120 @@ KATALOGE.push({ id:"phe_dynamik",
 ]});
 /* ENDE PAKET phe_dynamik */
 
+/* PAKET JEOPARDY mae_kurve */
+/* Skizzen zum Optimieren: d = Linien, fl = Flaeche, st = gestrichelt, t = [[x, y, Text, kursiv]] */
+function maekSkizze(w, h, o){
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:19px">' +
+    (o.fl ? '<path d="' + o.fl + '" style="fill:var(--mathe-soft); stroke:none"/>' : "") +
+    (o.st ? '<path d="' + o.st + '" style="stroke:var(--fg-2); stroke-width:2; stroke-dasharray:7 5; fill:none"/>' : "") +
+    '<path d="' + o.d + '" style="stroke:var(--fg-1); stroke-width:3; fill:none"/>' +
+    (o.ak ? '<path d="' + o.ak + '" style="stroke:var(--mathe); stroke-width:3; fill:none"/>' : "") +
+    o.t.map(function(t){ return '<text x="' + t[0] + '" y="' + t[1] + '" text-anchor="middle" style="fill:var(--fg-1); font-weight:600' + (t[3] ? "; font-style:italic" : "") + '">' + t[2] + '</text>'; }).join("") + '</svg></div>';
+}
+/* Graph mit Achsenkreuz, Achsenzahlen ausserhalb des Gitters, damit sie nicht auf dem Graphen liegen.
+   re = [u, Hoehe] zeichnet ein Rechteck von -u bis u, Ecke P */
+function maekDia(o){
+  var W = 480, H = 320, L = 46, R = 24, T = 26, B = 40, g = "", t = "", d = "", v, i, x, y, an = 0, s;
+  function X(x){ return +(L + (x - o.xmin)*(W - L - R)/(o.xmax - o.xmin)).toFixed(1); }
+  function Y(y){ return +(T + (o.ymax - y)*(H - T - B)/(o.ymax - o.ymin)).toFixed(1); }
+  for(v = o.xmin; v <= o.xmax; v++){
+    g += "M" + X(v) + " " + T + "V" + (H - B);
+    t += '<text x="' + X(v) + '" y="' + (H - B + 23) + '" text-anchor="middle">' + String(v).replace("-", "−") + '</text>';
+  }
+  for(v = o.ymin; v <= o.ymax; v += o.gy || 1){
+    g += "M" + L + " " + Y(v) + "H" + (W - R);
+    t += '<text x="' + (L - 9) + '" y="' + (Y(v) + 6) + '" text-anchor="end">' + String(v).replace("-", "−") + '</text>';
+  }
+  for(i = 0; i <= 800; i++){
+    x = o.xmin + (o.xmax - o.xmin)*i/800; y = o.fn(x);
+    if(y > o.ymax || y < o.ymin){ an = 0; continue; }
+    d += (an ? "L" : "M") + X(x) + " " + Y(y); an = 1;
+  }
+  s = '<path d="' + g + '" style="stroke:var(--line-2); stroke-width:1; fill:none"/><g style="fill:var(--fg-2)">' + t + '</g>' +
+    '<path d="M' + L + ' ' + Y(0) + 'H' + (W - 6) + 'm-8 -5l8 5l-8 5M' + X(0) + ' ' + (H - B) + 'V8m-5 8l5 -8l5 8" style="stroke:var(--fg-3); stroke-width:2; fill:none"/>';
+  if(o.re) s += '<path d="M' + X(-o.re[0]) + ' ' + Y(0) + 'V' + Y(o.re[1]) + 'H' + X(o.re[0]) + 'V' + Y(0) + 'Z" style="fill:var(--mathe); fill-opacity:.14; stroke:var(--mathe); stroke-width:3"/>' +
+    '<text x="' + (X(o.re[0]) + 12) + '" y="' + (Y(o.re[1]) - 6) + '" style="fill:var(--fg-1); font-weight:700">P</text>';
+  s += '<path d="' + d + '" style="fill:none; stroke:var(--fg-1); stroke-width:3.5; stroke-linejoin:round"/>';
+  (o.pkt || []).forEach(function(q){ s += '<circle cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="5.5" style="fill:var(--fg-1)"/>'; });
+  return '<div class="qbildbox"><svg class="qbild kdia" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans); font-size:18px">' + s +
+    '<g style="fill:var(--fg-1); font-weight:600; font-style:italic"><text x="' + (W - 8) + '" y="' + (Y(0) - 10) + '" text-anchor="end">x</text><text x="' + (X(0) + 11) + '" y="19">' + (o.yname || "y") + '</text></g></svg></div>';
+}
+KATALOGE.push({ id:"mae_kurve",
+  titel:"Mathematik — Kurvendiskussion", fach:"Mathematik", stufe:"E-Phase", inhalt:"Kurvendiskussion",
+  unter:"E-Phase, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Checkliste E-Phase",
+  kategorien:[
+  jK("Verlauf und Nullstellen", [
+    ["I", "Gib an", "K6", 1, "Symmetrie und Verhalten im Unendlichen", "**Geben** Sie Symmetrie und Verhalten für $x → ∞$ und $x → -∞$ **an**:<br>a) $f(x) = -x^{4} + 3x^{2}$<br>b) $g(x) = 2x^{3} - 5x$",
+      ["a) Nur gerade Exponenten: achsensymmetrisch zur $y$-Achse. $f(x) → -∞$ auf beiden Seiten", "b) Nur ungerade Exponenten: punktsymmetrisch zum Ursprung. $g(x) → ∞$ für $x → ∞$ und $g(x) → -∞$ für $x → -∞$"]],
+    ["I–II", "Bestimme", "K6, K5", 3, "Nullstellen und ihre Bedeutung", "**Bestimmen** Sie die Nullstellen von $f(x) = x^{4} - 5x^{3} + 6x^{2}$. **Beschreiben** Sie, wie der Graph dort jeweils zur $x$-Achse verläuft.",
+      ["Ausklammern: $x^{2}·(x^{2} - 5x + 6) = 0$", "$x_{1} = 0$ (doppelt), $x_{2} = 2$ und $x_{3} = 3$", "Bei 0 **berührt** der Graph die $x$-Achse, bei 2 und 3 **schneidet** er sie."]],
+    ["II", "Bestimme", "K5, K6", 3, "Funktionsterm zum Graphen", "Gezeigt ist der Graph einer ganzrationalen Funktion $f$ vom Grad 3. Die Nullstellen sind ganzzahlig.<br><br>**Bestimmen** Sie einen Funktionsterm in Produktform.",
+      ["Nullstellen: $-3$ (Graph schneidet) und 1 (Graph berührt, doppelt)", "Ansatz: $f(x) = a·(x + 3)·(x - 1)^{2}$", "Punkt $(0|1)$: $a·3·1 = 1$, also $a = ~{1|3}$", "$f(x) = ~{1|3}·(x + 3)·(x - 1)^{2}$"],
+      maekDia({xmin:-4, xmax:3, ymin:-2, ymax:4, fn:function(x){ return (x + 3)*(x - 1)*(x - 1)/3; }})],
+    ["II–III", "Untersuche", "K3, K1", 4, "Anzahl der Nullstellen", "**Untersuchen** Sie, wie viele Nullstellen $f(x) = x^{3} - k·x$ je nach Wert von $k$ hat.",
+      ["Ausklammern: $x·(x^{2} - k) = 0$, also immer $x = 0$ oder $x^{2} = k$", "$k > 0$: **drei** Nullstellen $0$, $√{k}$ und $-√{k}$", "$k = 0$: **eine** Nullstelle, denn $f(x) = x^{3}$", "$k < 0$: **eine** Nullstelle, denn $x^{2} = k$ hat keine Lösung."]],
+    ["III", "Beurteile", "K1", 5, "Aussagen über ganzrationale Funktionen", "**Beurteilen** Sie und begründen Sie:<br>a) Jede ganzrationale Funktion vom Grad 3 hat mindestens eine Nullstelle.<br>b) Ihr Graph kann achsensymmetrisch zur $y$-Achse sein.<br>c) Eine Funktion vom Grad 4 kann genau drei Nullstellen haben.",
+      ["a) **Wahr:** Eine Seite geht gegen $∞$, die andere gegen $-∞$. Der Graph hat keine Lücken, er muss die $x$-Achse schneiden.", "b) **Falsch:** Dann müssten beide Seiten in dieselbe Richtung gehen, das widerspricht a).", "c) **Wahr:** Eine Nullstelle ist doppelt, z. B. $f(x) = x^{2}·(x - 1)·(x + 1)$."]]
+  ]),
+  jK("Monotonie und Extrempunkte", [
+    ["I", "Gib an", "K5", 1, "Am Graphen ablesen", "**Geben** Sie Hochpunkt, Tiefpunkt und Monotonie der Funktion $f$ **an**.",
+      ["$H(-2|3)$ und $T(2|-1)$", "Streng monoton steigend für $x < -2$ und für $x > 2$", "Streng monoton fallend für $-2 < x < 2$"],
+      maekDia({xmin:-5, xmax:5, ymin:-3, ymax:4, fn:function(x){ return x*x*x/8 - 1.5*x + 1; }})],
+    ["I–II", "Berechne", "K6", 4, "Extrempunkte berechnen", "**Berechnen** Sie die Extrempunkte des Graphen von $f(x) = 2x^{3} - 3x^{2} - 12x + 5$.",
+      ["$f′(x) = 6x^{2} - 6x - 12$ und $f″(x) = 12x - 6$", "Notwendig: $f′(x) = 0$, also $x^{2} - x - 2 = 0$ mit $x_{1} = -1$ und $x_{2} = 2$", "$f″(-1) = -18 < 0$ und $f(-1) = 12$: $H(-1|12)$", "$f″(2) = 18 > 0$ und $f(2) = -15$: $T(2|-15)$"]],
+    ["II", "Untersuche", "K6, K1", 4, "Wenn die zweite Ableitung null ist", "**Untersuchen** Sie den Graphen von $f(x) = 3x^{4} - 4x^{3}$ auf Extrempunkte. **Begründen** Sie, warum an einer Stelle der Vorzeichenwechsel von $f′$ nötig ist.",
+      ["$f′(x) = 12x^{3} - 12x^{2} = 12x^{2}·(x - 1)$, also $x_{1} = 0$ und $x_{2} = 1$", "$f″(x) = 36x^{2} - 24x$: $f″(1) = 12 > 0$, also $T(1|-1)$", "$f″(0) = 0$ entscheidet nichts. $f′(-1) = -24$ und $f′(0,5) = -1,5$ sind beide negativ.", "**Kein** Vorzeichenwechsel: Bei 0 liegt kein Extrempunkt, sondern ein Sattelpunkt."]],
+    ["II–III", "Bestimme", "K3, K6", 4, "Anzahl der Extremstellen", "**Bestimmen** Sie, für welche Werte von $k$ die Funktion $f(x) = ~{1|3}x^{3} - x^{2} + k·x$ zwei Extremstellen hat. Was geschieht bei $k = 1$?",
+      ["$f′(x) = x^{2} - 2x + k = 0$ hat die Lösungen $x = 1 ± √{1 - k}$.", "Zwei Lösungen für $1 - k > 0$, also **$k < 1$**. $f′$ wechselt dort jeweils das Vorzeichen.", "$k = 1$: $f′(x) = (x - 1)^{2}$ ist nie negativ. Es gibt keine Extremstelle, bei 1 liegt ein Sattelpunkt."]],
+    ["III", "Beurteile", "K1, K5", 5, "Aussagen über Extrempunkte", "Es geht um ganzrationale Funktionen, die nicht konstant sind. **Beurteilen** Sie, jeweils mit Begründung oder Gegenbeispiel (Skizze genügt):<br>a) Zwischen zwei Nullstellen liegt immer eine Extremstelle.<br>b) Jeder Hochpunkt liegt höher als jeder Tiefpunkt.",
+      ["a) **Wahr:** Der Graph verlässt die $x$-Achse nach der ersten Nullstelle und kommt zur nächsten zurück. Dazwischen muss er umkehren.", "b) **Falsch:** Ein Graph kann insgesamt ansteigen, in der Reihenfolge $H_{1}$, $T_{1}$, $H_{2}$, $T_{2}$ (etwa Grad 5). $T_{2}$ kann dann höher liegen als $H_{1}$.", "Extrempunkte sind nur in ihrer **Umgebung** die höchsten oder tiefsten Punkte. Zwischen benachbarten Extrempunkten stimmt die Aussage."]]
+  ]),
+  jK("Krümmung und Wendepunkte", [
+    ["I", "Gib an", "K5", 1, "Krümmung am Graphen", "Der Wendepunkt des Graphen hat ganzzahlige Koordinaten.<br><br>**Geben** Sie ihn **an** und **beschreiben** Sie die Krümmung links und rechts davon.",
+      ["$W(1|1)$", "Für $x < 1$ ist der Graph **linksgekrümmt**, für $x > 1$ **rechtsgekrümmt**.", "Merkhilfe: Fährt man den Graphen von links nach rechts ab, lenkt man erst nach links, dann nach rechts."],
+      maekDia({xmin:-3, xmax:5, ymin:-2, ymax:4, fn:function(x){ var u = x - 1; return -0.2*u*u*u + 1.2*u + 1; }})],
+    ["I–II", "Berechne", "K6", 3, "Wendepunkt berechnen", "**Berechnen** Sie den Wendepunkt des Graphen von $f(x) = x^{3} - 9x^{2} + 24x - 10$. Ist er ein Sattelpunkt?",
+      ["$f′(x) = 3x^{2} - 18x + 24$ und $f″(x) = 6x - 18$", "Notwendig: $f″(x) = 0$, also $x = 3$", "Hinreichend: $f‴(3) = 6 ≠ 0$ ✓", "$f(3) = 27 - 81 + 72 - 10 = 8$, also $W(3|8)$", "$f′(3) = 27 - 54 + 24 = -3 ≠ 0$: **kein** Sattelpunkt"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehlschluss bei der Wendestelle", "Aylin untersucht $f(x) = x^{4} + 2x$:<br>„$f″(x) = 12x^{2}$ und $f″(0) = 0$. Also ist 0 eine Wendestelle.“<br><br>**Erklären** Sie den Fehler und **korrigieren** Sie.",
+      ["$f″(0) = 0$ ist nur das **notwendige** Kriterium. Es reicht allein nicht aus.", "$f″(x) = 12x^{2}$ ist links und rechts von 0 positiv, es gibt keinen Vorzeichenwechsel.", "Die Krümmung wechselt nicht: Der Graph ist überall linksgekrümmt und hat **keinen** Wendepunkt."]],
+    ["II–III", "Entscheide", "K5, K1", 4, "Von der zweiten Ableitung zur Funktion", "Gezeigt ist der Graph der **zweiten Ableitung** $f″$ mit den Nullstellen $-1$ und 2.<br><br>**Entscheiden** Sie: richtig, falsch oder nicht entscheidbar?<br>a) $f$ hat zwei Wendestellen.<br>b) Der Graph von $f$ ist bei $x = 1$ rechtsgekrümmt.<br>c) $f$ fällt bei $x = 1$.",
+      ["a) **Falsch:** Bei $-1$ wechselt $f″$ das Vorzeichen nicht. Nur 2 ist Wendestelle.", "b) **Richtig:** $f″(1) < 0$", "c) **Nicht entscheidbar:** $f″$ gibt an, wie sich die Steigung ändert, nicht wie groß sie ist. Eine Gerade zu $f$ addiert ändert $f″$ nicht."],
+      maekDia({xmin:-3, xmax:4, ymin:-3, ymax:3, yname:"f″(x)", fn:function(x){ return 0.25*(x + 1)*(x + 1)*(x - 2); }})],
+    ["III", "Begründe", "K1, K6", 5, "Wendestelle bei Grad 3", "Es sei $f(x) = a·x^{3} + b·x^{2} + c·x + d$ mit $a ≠ 0$.<br><br>**Begründen** Sie:<br>a) $f$ hat genau eine Wendestelle.<br>b) Hat $f$ zwei Extremstellen, liegt die Wendestelle genau in der Mitte zwischen ihnen.",
+      ["a) $f″(x) = 6a·x + 2b$ ist linear mit $6a ≠ 0$. Es gibt genau eine Nullstelle $x = -~{b|3a}$, und dort wechselt $f″$ das Vorzeichen.", "b) Der Graph von $f′$ ist eine Parabel. Ihre Nullstellen sind die beiden Extremstellen.", "Sie liegen symmetrisch zum Scheitelpunkt.", "Die Scheitelstelle ist die Extremstelle von $f′$, also die Nullstelle von $f″$: die **Wendestelle** von $f$."]]
+  ]),
+  jK("Steckbriefe", [
+    ["I", "Gib an", "K6", 1, "Eigenschaften als Gleichungen", "**Geben** Sie zu jeder Eigenschaft des Graphen von $f$ zwei Gleichungen **an**:<br>a) Hochpunkt $H(2|5)$<br>b) Wendepunkt $W(-1|3)$",
+      ["a) $f(2) = 5$ und $f′(2) = 0$", "b) $f(-1) = 3$ und $f″(-1) = 0$"]],
+    ["I–II", "Übersetze", "K2, K5", 2, "Gleichungen in Worte übersetzen", "**Beschreiben** Sie, was die Gleichungen für den Graphen von $f$ bedeuten:<br>a) $f(3) = 0$ und $f′(3) = 0$<br>b) $f(0) = -4$<br>c) $f′(1) = -2$",
+      ["a) Der Graph **berührt** bei 3 die $x$-Achse.", "b) Er schneidet die $y$-Achse im Punkt $(0|-4)$.", "c) Die Tangente an der Stelle 1 hat die Steigung $-2$."]],
+    ["II", "Bestimme", "K6, K3", 4, "Symmetrie nutzen", "Der Graph einer ganzrationalen Funktion $f$ vom Grad 3 ist punktsymmetrisch zum Ursprung und hat den Tiefpunkt $T(2|-8)$.<br><br>**Bestimmen** Sie $f(x)$.",
+      ["Wegen der Symmetrie: $f(x) = a·x^{3} + c·x$ und $f′(x) = 3a·x^{2} + c$", "$f(2) = 8a + 2c = -8$ und $f′(2) = 12a + c = 0$", "$c = -12a$ einsetzen: $-16a = -8$, also $a = ~{1|2}$ und $c = -6$", "$f(x) = ~{1|2}x^{3} - 6x$", "Probe: $f″(2) = 6 > 0$, also wirklich ein Tiefpunkt ✓"]],
+    ["II–III", "Bestimme", "K5, K6", 5, "Steckbrief aus dem Graphen", "Gezeigt ist der Graph einer ganzrationalen Funktion $f$ vom Grad 3. Die Extrempunkte haben ganzzahlige Koordinaten.<br><br>**Bestimmen** Sie $f(x)$.",
+      ["Ansatz: $f(x) = a·x^{3} + b·x^{2} + c·x + d$", "$T(0|0)$: $f(0) = 0$ und $f′(0) = 0$, also $d = 0$ und $c = 0$", "$H(2|2)$: $8a + 4b = 2$ und $12a + 4b = 0$", "Subtrahieren: $4a = -2$, also $a = -~{1|2}$ und $b = ~{3|2}$", "$f(x) = -~{1|2}x^{3} + ~{3|2}x^{2}$"],
+      maekDia({xmin:-2, xmax:4, ymin:-2, ymax:4, fn:function(x){ return -0.5*x*x*x + 1.5*x*x; }, pkt:[[0, 0], [2, 2]]})],
+    ["III", "Begründe", "K1, K3", 5, "Steckbrief ohne Lösung", "Gesucht ist $f$ vom Grad 3 mit Punktsymmetrie zum Ursprung und Tiefpunkt $T(-1|2)$. Die Rechnung ergibt $f(x) = x^{3} - 3x$.<br><br>**Zeigen** Sie, dass keine solche Funktion existiert. **Erläutern** Sie, warum die Rechnung trotzdem ein Ergebnis liefert.",
+      ["Die Bedingungen $f(-1) = 2$ und $f′(-1) = 0$ sind erfüllt.", "Aber $f″(x) = 6x$, also $f″(-1) = -6 < 0$: Dort liegt ein **Hochpunkt**.", "Das Gleichungssystem hat nur diese eine Lösung. Also gibt es keine Funktion mit dem Tiefpunkt.", "$f′(-1) = 0$ ist nur **notwendig** und unterscheidet Hoch- und Tiefpunkt nicht. Deshalb gehört zu jedem Steckbrief eine Probe."]]
+  ]),
+  jK("Anwenden und optimieren", [
+    ["I", "Erläutere", "K4, K2", 2, "Punkte im Sachzusammenhang", "$T(t)$ gibt die Temperatur in °C an, $t$ die Zeit in Stunden nach Mitternacht. Für $0 ≤ t ≤ 24$ hat der Graph den Hochpunkt $(15|23)$ und bei $t = 10$ den Wendepunkt mit der größten Steigung 1,8.<br><br>**Erläutern** Sie beide Punkte im Sachzusammenhang.",
+      ["**Hochpunkt:** Um 15 Uhr ist es am wärmsten, nämlich 23 °C (sofern es auch an den Rändern nicht wärmer ist).", "**Wendepunkt:** Um 10 Uhr steigt die Temperatur am schnellsten, momentan um 1,8 °C pro Stunde."]],
+    ["I–II", "Bestimme", "K6", 4, "Größter und kleinster Wert", "**Bestimmen** Sie den größten und den kleinsten Funktionswert von $f(x) = x^{3} - 12x + 1$ auf $[-3;5]$.",
+      ["$f′(x) = 3x^{2} - 12 = 0$ bei $x_{1} = -2$ und $x_{2} = 2$", "$f(-2) = 17$ und $f(2) = -15$", "**Ränder:** $f(-3) = 10$ und $f(5) = 66$", "Größter Wert **66** (am Rand), kleinster Wert **−15** (im Tiefpunkt)"]],
+    ["II", "Bestimme", "K4, K6", 4, "Gehege an der Wand", "Mit 60 m Zaun wird an einer Hauswand ein rechteckiges Gehege mit einer Trennwand aus Zaun gebaut. An der Hauswand steht kein Zaun.<br><br>**Bestimmen** Sie $x$ und $y$ so, dass die Fläche möglichst groß ist.",
+      ["Nebenbedingung: $3x + y = 60$, also $y = 60 - 3x$", "Zielfunktion: $A(x) = x·(60 - 3x) = 60x - 3x^{2}$ mit $0 < x < 20$", "$A′(x) = 60 - 6x = 0$, also $x = 10$. $A″(x) = -6 < 0$: Maximum", "$x = 10 [m]$ und $y = 30 [m]$, Fläche $300 [m²]$"],
+      maekSkizze(480, 220, {d:"M50 40H430", fl:"M90 40H390V170H90Z", ak:"M90 40V170H390V40M240 40V170", t:[[240, 26, "Hauswand"], [70, 111, "x", 1], [222, 111, "x", 1], [410, 111, "x", 1], [240, 200, "y", 1]]})],
+    ["II–III", "Ermittle", "K4, K6", 5, "Schachtel falten", "Aus einem quadratischen Blatt (Seitenlänge 18 cm) werden an den Ecken Quadrate der Seitenlänge $x$ (in cm) ausgeschnitten. Der Rest wird zu einer offenen Schachtel gefaltet.<br><br>**Ermitteln** Sie das größte Volumen.",
+      ["$V(x) = x·(18 - 2x)^{2} = 4x^{3} - 72x^{2} + 324x$ mit $0 < x < 9$", "$V′(x) = 12x^{2} - 144x + 324 = 0$, also $x^{2} - 12x + 27 = 0$", "$x_{1} = 3$ und $x_{2} = 9$. Bei 9 bleibt kein Boden übrig, 9 gehört nicht zur Definitionsmenge.", "$V″(3) = 72 - 144 = -72 < 0$: Maximum", "$V(3) = 3·12^{2} = 432$, also **432 cm³**"],
+      maekSkizze(480, 290, {d:"M120 25H360V265H120Z", fl:"M165 25H315V70H360V220H315V265H165V220H120V70H165Z", st:"M165 25V265M315 25V265M120 70H360M120 220H360", t:[[142, 17, "x", 1], [104, 53, "x", 1], [410, 152, "18 cm"]]})],
+    ["III", "Beurteile", "K3, K1", 5, "Rechteck unter der Parabel", "Unter dem Graphen von $f(x) = 12 - x^{2}$ liegt ein Rechteck auf der $x$-Achse, symmetrisch zur $y$-Achse. $P(u|f(u))$ ist eine Ecke.<br><br>**Beurteilen** Sie: „Das Rechteck mit der größten Fläche hat auch den größten Umfang.“",
+      ["Breite $2u$, Höhe $12 - u^{2}$ mit $0 < u < √{12}$", "Fläche: $A(u) = 24u - 2u^{3}$ und $A′(u) = 24 - 6u^{2} = 0$, also $u = 2$ (Maximum, denn $A″(2) = -24$)", "Umfang: $U(u) = 4u + 24 - 2u^{2}$ und $U′(u) = 4 - 4u = 0$, also $u = 1$ (Maximum, denn $U″(1) = -4$)", "**Falsch:** Bei $u = 2$ ist der Umfang 24, bei $u = 1$ ist er 26. Die Fläche beträgt dort aber nur 22 statt 32."],
+      maekDia({xmin:-5, xmax:5, ymin:-2, ymax:14, gy:2, fn:function(x){ return 12 - x*x; }, re:[1.5, 9.75]})]
+  ])
+]});
+/* ENDE PAKET mae_kurve */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
