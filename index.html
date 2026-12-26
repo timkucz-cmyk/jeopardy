@@ -13978,6 +13978,80 @@ KATALOGE.push({ id:"ma6_daten",
 ]});
 /* ENDE PAKET ma6_daten */
 
+/* PAKET JEOPARDY maq2_analysis */
+/* Bilder: eDia mit Flaeche und Beschriftung ueber maq1iFl (steht im Paket maq1_integral) */
+KATALOGE.push({ id:"maq2_analysis",
+  titel:"Mathematik — Funktionenscharen und Analysis", fach:"Mathematik", stufe:"Q2", inhalt:"Funktionenscharen und Analysis",
+  unter:"Q2, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Taschenrechner sinnvoll", bezug:"Fachanforderungen Q2",
+  kategorien:[
+  jK("Scharen und Parameter", [
+    ["I", "Bestimme", "K6", 1, "Ableiten mit Parameter", "**Bestimmen** Sie die Ableitung von $f_{a}(x) = a·x^{4} - a^{3}·x + a^{2}$ nach $x$.",
+      ["Der Parameter $a$ wird wie eine feste Zahl behandelt.", "$f_{a}'(x) = 4a·x^{3} - a^{3}$", "Der Summand $a^{2}$ ist konstant und fällt weg."]],
+    ["I–II", "Ordne zu", "K5", 2, "Graphen einer Schar", "Gezeigt sind drei Graphen der Schar $f_{a}(x) = a·(x^{2} - 4)$.<br><br>**Ordnen** Sie jedem Graphen seinen Wert von $a$ **zu** und **geben** Sie die gemeinsamen Punkte aller Graphen der Schar **an**.",
+      ["Auf der $y$-Achse gilt $f_{a}(0) = -4a$.", "A: $-4a = 2$, also $a = -0,5$", "B: $-4a = -2$, also $a = 0,5$; C: $-4a = -4$, also $a = 1$", "Gemeinsam: $(-2|0)$ und $(2|0)$, denn dort ist $x^{2} - 4 = 0$ für jedes $a$."],
+      maq1iFl({vorn:1, xmin:-4, xmax:4, ymin:-5, ymax:4, gx:1, gy:1, fn:[function(x){ return -0.5*(x*x - 4); }, function(x){ return 0.5*(x*x - 4); }, function(x){ return x*x - 4; }], tx:[[-0.6, 2.5, "A"], [-0.6, -1.4, "B"], [-0.6, -4.4, "C"]]})],
+    ["II", "Korrigiere", "K1, K6", 4, "Kettenregel mit Parameter", "Emre leitet $f_{a}(x) = x·e^{a·x}$ mit $a > 0$ ab und erhält $f_{a}'(x) = (1 + x)·e^{a·x}$.<br><br>**Korrigieren** Sie und **bestimmen** Sie die Extremstelle mit ihrer Art.",
+      ["Emre hat die innere Ableitung $a$ vergessen.", "$f_{a}'(x) = 1·e^{a·x} + x·a·e^{a·x} = (1 + a·x)·e^{a·x}$", "$e^{a·x} > 0$, also $1 + a·x = 0$ und $x = -~{1|a}$", "$f_{a}'$ wechselt dort von $-$ nach $+$ (wegen $a > 0$): **Minimum**"]],
+    ["II–III", "Untersuche", "K3, K6", 5, "Fallunterscheidung", "Gegeben ist die Schar $f_{a}(x) = x^{3} + a·x^{2} + 3x$ mit einer reellen Zahl $a$.<br><br>**Untersuchen** Sie, wie viele Extremstellen $f_{a}$ in Abhängigkeit von $a$ hat.",
+      ["$f_{a}'(x) = 3x^{2} + 2a·x + 3 = 0$, also $x = ~{-a ± √{a^{2} - 9}|3}$", "$a > 3$ oder $a < -3$: zwei Nullstellen mit Vorzeichenwechsel, **zwei** Extremstellen", "$-3 < a < 3$: $f_{a}'$ hat keine Nullstelle, **keine** Extremstelle", "$a = 3$ oder $a = -3$: Nullstelle ohne Vorzeichenwechsel, Sattelpunkt, **keine** Extremstelle. $f_{a}'(x) = 0$ ist nur notwendig."]],
+    ["III", "Beurteile", "K1, K3", 5, "Gemeinsame Punkte einer Schar", "Gegeben ist die Schar $f_{a}(x) = e^{x} + a·(x - 1)^{2}$. Mila sagt: „Zwei verschiedene Graphen der Schar haben genau einen Punkt gemeinsam und dort verschiedene Steigungen.“<br><br>**Beurteilen** Sie beide Teile der Aussage.",
+      ["Für $a ≠ b$: $f_{a}(x) = f_{b}(x)$ führt auf $(a - b)·(x - 1)^{2} = 0$, also nur $x = 1$.", "Teil 1 ist **richtig**: Einziger gemeinsamer Punkt ist $(1|e)$.", "$f_{a}'(x) = e^{x} + 2a·(x - 1)$, also $f_{a}'(1) = e$ für jedes $a$", "Teil 2 ist **falsch**: Alle Graphen berühren sich dort. Gemeinsame Tangente: $y = e·x$"]]
+  ]),
+  jK("Ortskurven", [
+    ["I", "Gib an", "K6, K2", 1, "Begriff Ortskurve", "Die Hochpunkte einer Schar sind $H_{k}(k|3k^{2} - 1)$ mit einer reellen Zahl $k$.<br><br>**Geben** Sie die Ortskurve der Hochpunkte **an** und **beschreiben** Sie ihre Bedeutung.",
+      ["$x = k$ einsetzen: $y = 3x^{2} - 1$", "Auf dieser Kurve liegen alle Hochpunkte der Schar."]],
+    ["I–II", "Bestimme", "K6", 2, "Parameter eliminieren", "Die Tiefpunkte einer Schar sind $T_{a}(3a|a^{2} - 2a)$ mit $a > 0$.<br><br>**Bestimmen** Sie eine Gleichung der Ortskurve und **geben** Sie **an**, für welche $x$ sie gilt.",
+      ["$x = 3a$, also $a = ~{x|3}$", "Einsetzen: $y = ~{1|9}x^{2} - ~{2|3}x$", "Aus $a > 0$ folgt $x > 0$."]],
+    ["II", "Bestimme", "K6, K3", 4, "Ortskurve der Tiefpunkte", "Gegeben ist die Schar $f_{a}(x) = (x - a)·e^{x}$ mit einer reellen Zahl $a$.<br><br>**Bestimmen** Sie die Ortskurve der Tiefpunkte.",
+      ["$f_{a}'(x) = e^{x} + (x - a)·e^{x} = (x - a + 1)·e^{x}$", "$f_{a}'(x) = 0$ für $x = a - 1$, Vorzeichenwechsel von $-$ nach $+$ ✓", "$f_{a}(a - 1) = -e^{a - 1}$, also $T_{a}(a - 1|-e^{a - 1})$", "Mit $a = x + 1$: $y = -e^{x}$"]],
+    ["II–III", "Widerlege", "K1, K5", 4, "Fehler bei der Ortskurve", "Gezeigt sind drei Graphen der Schar $f_{a}(x) = a·x^{2} - 4x$ mit $a > 0$. Can kennt $T_{a}(~{2|a}|-~{4|a})$. Er ersetzt $a$ durch $x$ und erhält die Ortskurve $y = -~{4|x}$.<br><br>**Widerlegen** Sie das am Bild und **korrigieren** Sie.",
+      ["Ablesen: $(1|-2)$, $(2|-4)$ und $(4|-8)$ sind Tiefpunkte.", "Cans Kurve liefert bei $x = 1$ den Wert $-4$ statt $-2$.", "Fehler: Die $x$-Koordinate ist nicht $a$, sondern $~{2|a}$. Also ist $a = ~{2|x}$.", "$y = -4 : ~{2|x} = -2x$ für $x > 0$"],
+      eDia({vorn:1, xmin:-1, xmax:7, ymin:-9, ymax:3, gx:1, gy:1, ly:2, fn:[function(x){ return 2*x*x - 4*x; }, function(x){ return x*x - 4*x; }, function(x){ return 0.5*x*x - 4*x; }], pkt:[[1, -2], [2, -4], [4, -8]]})],
+    ["III", "Beurteile", "K1, K3", 5, "Schar zur Ortskurve finden", "Die Tiefpunkte einer Parabelschar sollen auf der Geraden $y = 2x + 1$ liegen. **Geben** Sie eine solche Schar **an**.<br><br>Nele sagt: „Die Ortskurve berührt jede Parabel in ihrem Tiefpunkt.“ **Beurteilen** Sie die Aussage.",
+      ["Scheitelpunkte $T_{a}(a|2a + 1)$, zum Beispiel $f_{a}(x) = (x - a)^{2} + 2a + 1$", "Berühren heißt: gemeinsamer Punkt und dort gleiche Steigung.", "Im Tiefpunkt hat die Parabel die Steigung 0, die Gerade hat überall die Steigung 2.", "Die Aussage ist **falsch**: Die Ortskurve schneidet die Parabel im Tiefpunkt. Das gilt für jede solche Schar."]]
+  ]),
+  jK("ln und Umkehrung (eA)", [
+    ["I", "Bestimme", "K6", 1, "Definitionsbereich, Nullstelle", "**Bestimmen** Sie den größtmöglichen Definitionsbereich und die Nullstelle von $f(x) = ln(2x - 6)$.",
+      ["$2x - 6 > 0$, also $x > 3$", "$ln(2x - 6) = 0$, also $2x - 6 = 1$ und $x = 3,5$"]],
+    ["I–II", "Korrigiere", "K1, K6", 2, "ln-Funktion ableiten", "Sina leitet $f(x) = ln(3x^{2} + 2)$ ab und erhält $f'(x) = ~{1|3x^{2} + 2}$.<br><br>**Erklären** Sie den Fehler und **korrigieren** Sie.",
+      ["Sina hat nur die äußere Ableitung gebildet. Die innere Ableitung $6x$ fehlt (Kettenregel).", "$f'(x) = ~{1|3x^{2} + 2}·6x = ~{6x|3x^{2} + 2}$"]],
+    ["II", "Bestimme", "K6", 3, "Umkehrfunktion bestimmen", "**Bestimmen** Sie die Umkehrfunktion von $f(x) = e^{2x} - 3$ und **geben** Sie ihren Definitionsbereich **an**.",
+      ["$y = e^{2x} - 3$ nach $x$ auflösen: $e^{2x} = y + 3$, also $x = ~{1|2}·ln(y + 3)$", "Variablen tauschen: $f^{-1}(x) = ~{1|2}·ln(x + 3)$", "Definitionsbereich: $x > -3$. Das ist die Wertemenge von $f$."]],
+    ["II–III", "Beurteile", "K1, K6", 4, "Stammfunktion für negative x", "Jonas sagt: „$∫_{-4}^{-2} ~{1|x} dx$ gibt es nicht, denn $ln(x)$ ist für negative Zahlen nicht definiert.“<br><br>**Beurteilen** Sie die Aussage und **berechnen** Sie gegebenenfalls den Wert.",
+      ["$f(x) = ~{1|x}$ hat auf $[-4;-2]$ keine Lücke. Das Integral existiert, die Aussage ist **falsch**.", "Nur die Stammfunktion passt nicht. Für $x < 0$ eignet sich $F(x) = ln(-x)$, denn $F'(x) = ~{1|-x}·(-1) = ~{1|x}$.", "$F(-2) - F(-4) = ln(2) - ln(4) = -ln(2) ≈ -0,69$", "Negativ, weil der Graph unter der $x$-Achse liegt."]],
+    ["III", "Zeige", "K1, K5", 5, "Fläche über die Umkehrfunktion", "Der Graph gehört zu $f(x) = ln(x)$, der Punkt hat die Koordinaten $(e|1)$.<br><br>**Zeigen** Sie mit der Umkehrfunktion und einem Rechteck, dass die gefärbte Fläche genau 1 FE groß ist. Eine Stammfunktion von $ln(x)$ ist nicht erlaubt.",
+      ["Rechteck mit den Ecken $(0|0)$ und $(e|1)$: Inhalt $e·1 = e$", "Der Graph teilt es in die gefärbte Fläche und den Rest an der $y$-Achse.", "Spiegeln an $y = x$: Der Rest wird zur Fläche unter $e^{x}$ über $[0;1]$, gleich groß.", "$∫_{0}^{1} e^{x} dx = e - 1$", "Gefärbt: $e - (e - 1) = 1$"],
+      maq1iFl({vorn:1, xmin:-1, xmax:5, ymin:-1.5, ymax:2, gx:1, gy:0.5, ly:1, fn:[function(x){ return x > 0 ? Math.log(x) : -99; }], fl:[[1, Math.E, function(x){ return Math.log(x); }]], pkt:[[Math.E, 1]]})]
+  ]),
+  jK("Unendlich und Rotation (eA)", [
+    ["I", "Beschreibe", "K5, K6", 2, "Rotationskörper erkennen", "Der Graph von $f(x) = ~{1|2}x$ rotiert über $[0;4]$ um die $x$-Achse.<br><br>**Beschreiben** Sie den Körper mit seinen Maßen und **berechnen** Sie sein Volumen.",
+      ["Kegel mit der Höhe 4 und dem Radius $f(4) = 2$", "$V = ~{1|3}·π·2^{2}·4 = ~{16|3}π ≈ 16,8$, also etwa 16,8 VE", "Oder: $V = π·∫_{0}^{4} ~{1|4}x^{2} dx = ~{16|3}π$"]],
+    ["I–II", "Berechne", "K6", 3, "Uneigentliches Integral", "**Berechnen** Sie $∫_{0}^{∞} 6e^{-3x} dx$.",
+      ["Stammfunktion: $F(x) = -2e^{-3x}$", "Bis zur Grenze $b$: $∫_{0}^{b} 6e^{-3x} dx = -2e^{-3b} + 2$", "Für $b → ∞$ geht $e^{-3b}$ gegen 0. Der Wert ist 2."]],
+    ["II", "Korrigiere", "K1, K6", 4, "Rotation einer Zwischenfläche", "Die Fläche zwischen $f(x) = x + 1$ und $g(x) = 1$ über $[0;3]$ rotiert um die $x$-Achse. Tom rechnet $V = π·∫_{0}^{3} (f(x) - g(x))^{2} dx = 9π$.<br><br>**Erklären** Sie den Fehler und **korrigieren** Sie.",
+      ["Tom quadriert die Differenz. Der Querschnitt ist aber ein Kreisring: großer Kreis minus kleiner Kreis.", "$V = π·∫_{0}^{3} ((x + 1)^{2} - 1^{2}) dx$", "$V = π·∫_{0}^{3} (x^{2} + 2x) dx = π·(9 + 9) = 18π$", "$V ≈ 56,5$, also etwa 56,5 VE"]],
+    ["II–III", "Untersuche", "K4, K6", 4, "Bestand auf lange Sicht", "Ein Tank enthält 40 Liter. Durch ein Leck fließt Wasser mit der Rate $r(t) = 12·e^{-0,4t}$ aus ($t$ in h, $r(t)$ in Litern pro Stunde, $t ≥ 0$).<br><br>**Untersuchen** Sie, ob der Tank nach diesem Modell jemals leer wird.",
+      ["Ausgeflossen bis zur Zeit $b$: $∫_{0}^{b} 12e^{-0,4t} dt = 30 - 30e^{-0,4b}$", "Für $b → ∞$ nähert sich der Wert 30, bleibt aber darunter.", "Es fließen nie mehr als 30 Liter aus. Der Tank wird **nicht leer**, langfristig bleiben 10 Liter.", "Häufiger Fehler: Aus $r(t) > 0$ folgt nicht, dass alles ausläuft."]],
+    ["III", "Beurteile", "K1, K6", 5, "Fläche und Volumen vergleichen", "Aylin sagt: „Ist eine Fläche unendlich groß, dann hat auch der Körper, der bei ihrer Rotation um die $x$-Achse entsteht, ein unendliches Volumen.“<br><br>**Beurteilen** Sie die Aussage mit $f(x) = ~{1|x}$ für $x ≥ 1$.",
+      ["Fläche: $∫_{1}^{b} ~{1|x} dx = ln(b)$ wächst für $b → ∞$ unbegrenzt.", "Volumen: $π·∫_{1}^{b} ~{1|x^{2}} dx = π·(1 - ~{1|b})$ geht gegen $π$.", "Die Aussage ist **falsch**: unendliche Fläche, aber Volumen $π$.", "Grund: Beim Volumen zählt $(f(x))^{2}$. Für große $x$ wird $~{1|x^{2}}$ viel schneller klein als $~{1|x}$."]]
+  ]),
+  jK("Integral als Funktion", [
+    ["I", "Gib an", "K6", 1, "Begriff Integralfunktion", "Gegeben ist $I(x) = ∫_{2}^{x} (t^{3} - 5) dt$.<br><br>**Geben** Sie $I(2)$ und $I'(x)$ **an**, ohne eine Stammfunktion zu bilden.",
+      ["$I(2) = 0$, denn obere und untere Grenze sind gleich.", "Hauptsatz: $I'(x) = x^{3} - 5$"]],
+    ["I–II", "Bestimme", "K6", 3, "Term ohne Integral", "**Bestimmen** Sie für $I(x) = ∫_{-1}^{x} (4t + 2) dt$ einen Term ohne Integral und alle Nullstellen von $I$.",
+      ["Stammfunktion: $F(t) = 2t^{2} + 2t$ mit $F(-1) = 0$", "$I(x) = 2x^{2} + 2x$", "$2x·(x + 1) = 0$, also $x_{1} = -1$ (untere Grenze) und $x_{2} = 0$"]],
+    ["II", "Bestimme", "K5, K1", 3, "Integralfunktion am Graphen", "Gezeigt ist der Graph von $f$. Es ist $I(x) = ∫_{0}^{x} f(t) dt$ für $0 ≤ x ≤ 6$.<br><br>**Bestimmen** Sie $I(6)$, den Inhalt der Fläche zwischen Graph und $t$-Achse und die Stelle, an der $I$ am größten ist.",
+      ["Oben: Rechteck 4 und Dreieck 2, zusammen 6. Unten: Dreieck 2.", "Integral (Bilanz): $I(6) = 6 - 2 = 4$", "Flächeninhalt: $6 + 2 = 8$, also 8 FE", "Am größten bei $x = 4$: Dort wechselt $f = I'$ von $+$ nach $-$."],
+      eDia({vorn:1, xmin:-1, xmax:7, bis:6, ymin:-3, ymax:3, gx:1, gy:1, xname:"t", yname:"f(t)", fn:[function(t){ return t < 0 ? 99 : t <= 2 ? 2 : 4 - t; }]})],
+    ["II–III", "Widerlege", "K4, K1", 5, "Rate und Bestand mit Parameter", "Ein Becken hat die Änderungsrate $f_{a}(t) = a·t - t^{2}$ ($t ≥ 0$ in h, $f_{a}(t)$ in $[m³/h]$, $a > 0$). Jonas sagt: „Bei der größten Rate ist das Becken am vollsten.“<br><br>**Widerlegen** Sie das. **Bestimmen** Sie $a$ so, dass bis zum höchsten Stand 36 m³ dazukommen.",
+      ["Größte Rate bei $t = ~{a|2}$. Danach ist die Rate noch positiv, das Wasser steigt weiter.", "Am vollsten: Wechsel der Rate von $+$ nach $-$, also bei $t = a$", "$∫_{0}^{a} (a·t - t^{2}) dt = ~{a^{3}|2} - ~{a^{3}|3} = ~{a^{3}|6}$", "$~{a^{3}|6} = 36$, also $a^{3} = 216$ und $a = 6$"]],
+    ["III", "Untersuche", "K1, K3", 5, "Stammfunktion, Integralfunktion", "Jede Funktion $F_{c}(x) = x^{2} - 2x + c$ ist eine Stammfunktion von $f(x) = 2x - 2$.<br><br>**Untersuchen** Sie, für welche $c$ sie auch eine Integralfunktion von $f$ ist. **Geben** Sie die möglichen unteren Grenzen für $c = -3$ **an**.",
+      ["Eine Integralfunktion mit der unteren Grenze $u$ hat bei $u$ den Wert 0. $F_{c}$ braucht also eine Nullstelle.", "Umgekehrt: Ist $F_{c}(u) = 0$, dann ist $∫_{u}^{x} f(t) dt = F_{c}(x) - 0$.", "$F_{c}(x) = (x - 1)^{2} + c - 1$ hat genau für $c ≤ 1$ Nullstellen.", "$c = -3$: $x^{2} - 2x - 3 = 0$, untere Grenze $-1$ oder 3"]]
+  ])
+]});
+/* ENDE PAKET maq2_analysis */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -27682,6 +27756,53 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"6", titel:"Daten und Zufall",
   ])
 });
 /* ENDE PAKET ma6_daten */
+
+/* PAKET QUIZ maq2_analysis */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"Q2", titel:"Funktionenscharen und Analysis",
+  unter:"Q2, Training: Funktionenscharen, Ortskurven, Integralfunktion; für eA: ln-Funktion, Umkehrfunktion, uneigentliche Integrale, Rotationsvolumen. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Scharen und Parameter", "Ortskurven", "Integralfunktion", "ln-Funktion (eA)", "Umkehrfunktion (eA)", "Uneigentliche Integrale (eA)", "Rotationsvolumen (eA)"],
+  fragen:jQ([
+    [0, "Welche Ableitung nach $x$ hat $f_{a}(x) = a^{2}·x^{3} + a^{4}$?", ["$3a^{2}·x^{2}$", "$3a^{2}·x^{2} + 4a^{3}$", "$6a·x^{2}$", "$3a^{2}·x^{2} + a^{4}$"], "$a$ ist eine feste Zahl. Der Faktor $a^{2}$ bleibt, der Summand $a^{4}$ fällt weg."],
+    [0, "Für welche Werte von $a$ hat $f_{a}(x) = x^{2} + a·x + 9$ genau eine Nullstelle?", ["$a = 6$ und $a = -6$", "$a = 3$ und $a = -3$", "nur für $a = 6$", "nur für $a = 0$"], "Dann ist $f_{a}(x) = (x + 3)^{2}$ oder $f_{a}(x) = (x - 3)^{2}$."],
+    [0, "Für welches $a$ zeigt das Bild $f_{a}(x) = x^{3} - a·x$?", ["$4$", "$2$", "$-4$", "$-2$"], "Nullstelle 2 ablesen: $8 - 2a = 0$, also $a = 4$",
+      eDia({vorn:1, xmin:-3.5, xmax:3.5, ymin:-4, ymax:4, gx:1, gy:1, fn:[function(x){ return x < -2.7 ? 99 : x*x*x - 4*x; }]})],
+    [0, "Welcher Punkt liegt auf jedem Graphen der Schar $f_{a}(x) = e^{a·x} + 2$?", ["$(0|3)$", "$(0|2)$", "$(0|1)$", "$(1|3)$"], "Für $x = 0$ fällt $a$ weg: $e^{0} + 2 = 3$"],
+    [0, "Für jedes $a$ gilt $f_{a}'(a) = 0$. Was folgt daraus sicher für den Graphen von $f_{a}$ bei $x = a$?", ["Er hat dort eine waagerechte Tangente.", "Er hat dort einen Hoch- oder Tiefpunkt.", "Er hat dort einen Sattelpunkt.", "Er schneidet dort die $x$-Achse."], "$f_{a}'(a) = 0$ ist nur notwendig für ein Extremum. Es könnte auch ein Sattelpunkt sein."],
+    [0, "An welcher Stelle hat $f_{a}(x) = e^{x} - a·x$ mit $a > 0$ ein Minimum?", ["$x = ln(a)$", "$x = a$", "$x = e^{a}$", "$x = 0$"], "$f_{a}'(x) = e^{x} - a = 0$, also $e^{x} = a$ und $x = ln(a)$"],
+    [1, "Die Hochpunkte einer Schar sind $H_{a}(a - 2|a)$. Welche Gleichung hat die Ortskurve?", ["$y = x + 2$", "$y = x - 2$", "$y = 2 - x$", "$y = x$"], "$x = a - 2$, also $a = x + 2$. Das ist die $y$-Koordinate."],
+    [1, "Die Wendepunkte einer Schar sind $W_{a}(~{1|a}|a^{2})$ mit $a > 0$. Welche Gleichung hat die Ortskurve?", ["$y = ~{1|x^{2}}$", "$y = x^{2}$", "$y = ~{1|x}$", "$y = √{x}$"], "$a = ~{1|x}$ einsetzen: $y = (~{1|x})^{2}$"],
+    [1, "Welche Ortskurve haben die Hochpunkte?", ["$y = x^{2}$", "$y = x + 2$", "$y = 2x$", "$y = -x^{2}$"], "$(-1|1)$, $(1|1)$ und $(2|4)$ erfüllen nur $y = x^{2}$.",
+      eDia({vorn:1, xmin:-4, xmax:5, ymin:-1, ymax:5, gx:1, gy:1, fn:[function(x){ return -x*x - 2*x; }, function(x){ return -x*x + 2*x; }, function(x){ return -x*x + 4*x; }], pkt:[[-1, 1], [1, 1], [2, 4]]})],
+    [1, "Auf welcher Geraden liegen die Tiefpunkte von $f_{a}(x) = (x - a)^{2} + 3a$?", ["$y = 3x$", "$y = 3a$", "$y = x + 3$", "$y = ~{1|3}x$"], "Tiefpunkt $(a|3a)$, mit $a = x$ folgt $y = 3x$. In der Ortskurve kommt kein $a$ mehr vor."],
+    [2, "Welcher Term gehört zu $I(x) = ∫_{1}^{x} 6t^{2} dt$?", ["$2x^{3} - 2$", "$2x^{3}$", "$6x^{2} - 6$", "$2x^{3} - 1$"], "Stammfunktion $2t^{3}$, obere minus untere Grenze: $2x^{3} - 2$"],
+    [2, "Welche Ableitung hat $I(x) = ∫_{3}^{x} √{t^{2} + 1} dt$?", ["$√{x^{2} + 1}$", "$√{x^{2} + 1} - √{10}$", "$~{x|√{x^{2} + 1}}$", "$√{2x}$"], "Hauptsatz: $I'(x) = f(x)$. Die untere Grenze spielt für die Ableitung keine Rolle."],
+    [2, "Was hat $I(x) = ∫_{0}^{x} f(t) dt$ bei $x = 2$?", ["eine Wendestelle", "eine Minimalstelle", "eine Maximalstelle", "eine Nullstelle"], "$I' = f$ hat bei 2 ein Minimum, also ist dort eine Wendestelle von $I$. $I$ fällt hier am stärksten.",
+      eDia({vorn:1, xmin:-1.5, xmax:6, ymin:-3, ymax:3, gx:1, gy:1, xname:"t", yname:"f(t)", fn:[function(t){ return t < -1.1 ? 99 : 0.5*(t - 2)*(t - 2) - 2; }]})],
+    [2, "Es ist $I(x) = ∫_{0}^{x} (4 - t) dt$. Für welches $x > 0$ gilt $I(x) = 0$?", ["$x = 8$", "$x = 4$", "$x = 2$", "$x = 16$"], "$4x - ~{1|2}x^{2} = 0$ für $x = 8$. Bei 4 ist $f$ null, dort ist $I$ am größten."],
+    [2, "Zwei Integralfunktionen derselben Funktion $f$ haben verschiedene untere Grenzen. Was gilt immer?", ["Ihre Differenz ist konstant.", "Ihr Quotient ist konstant.", "Ihre Ableitungen sind verschieden.", "Ihre Nullstellen sind gleich."], "Beide sind Stammfunktionen von $f$. Sie unterscheiden sich nur um eine Konstante."],
+    [3, "Welche Ableitung hat $f(x) = ln(x^{3})$ für $x > 0$?", ["$~{3|x}$", "$~{1|x^{3}}$", "$~{1|3x^{2}}$", "$3·ln(x^{2})$"], "$~{1|x^{3}}·3x^{2} = ~{3|x}$. Oder: $ln(x^{3}) = 3·ln(x)$"],
+    [3, "Für welche $x$ ist $f(x) = ln(8 - 2x)$ definiert?", ["$x < 4$", "$x > 4$", "$x > 0$", "$x ≤ 4$"], "$8 - 2x > 0$, also $x < 4$. $ln(0)$ ist nicht definiert."],
+    [3, "Welche Funktion gehört zum Graphen?", ["$f(x) = -ln(x)$", "$f(x) = ln(-x)$", "$f(x) = ln(x) - 1$", "$f(x) = e^{-x}$"], "An der $x$-Achse gespiegelte ln-Funktion: fällt, nur für $x > 0$ definiert, Nullstelle 1",
+      eDia({vorn:1, xmin:-1, xmax:7, ymin:-3, ymax:3, gx:1, gy:1, fn:[function(x){ return x > 0 ? -Math.log(x) : 99; }]})],
+    [3, "Welchen Wert hat $∫_{2}^{6} ~{1|x} dx$?", ["$ln(3)$", "$ln(4)$", "$ln(12)$", "$-~{1|3}$"], "$ln(6) - ln(2) = ln(6 : 2) = ln(3)$. $ln(4)$ entsteht, wenn man die Grenzen subtrahiert."],
+    [3, "Wie verhält sich $f(x) = ln(x)$ für $x → ∞$?", ["Sie wächst unbegrenzt, aber immer langsamer.", "Sie wächst unbegrenzt und immer schneller.", "Sie nähert sich einer waagerechten Asymptote.", "Sie nähert sich von oben dem Wert 1."], "Die Steigung $~{1|x}$ geht gegen 0, trotzdem wird jeder Wert $c$ erreicht, nämlich bei $e^{c}$."],
+    [4, "Welche Umkehrfunktion hat $f(x) = 3x - 6$?", ["$f^{-1}(x) = ~{1|3}x + 2$", "$f^{-1}(x) = ~{1|3}x + 6$", "$f^{-1}(x) = ~{1|3x - 6}$", "$f^{-1}(x) = -3x + 6$"], "$x = 3y - 6$ nach $y$ auflösen: $y = ~{x + 6|3}$. Der Kehrwert ist etwas anderes."],
+    [4, "$P(2|-5)$ liegt auf dem Graphen der umkehrbaren Funktion $f$. Welcher Punkt liegt auf dem Graphen von $f^{-1}$?", ["$(-5|2)$", "$(5|-2)$", "$(-2|5)$", "$(2|5)$"], "Spiegeln an $y = x$ vertauscht die Koordinaten."],
+    [4, "Welche Funktion ist auf dem angegebenen Bereich umkehrbar?", ["$f(x) = x^{2}$ für $x ≤ 0$", "$f(x) = x^{2}$ für $x ≥ -1$", "$f(x) = x^{4}$ für $x ≤ 1$", "$f(x) = sin(x)$ für $x ≥ 0$"], "Dort ist $f$ streng monoton. Bei den anderen kommt ein Funktionswert mehrfach vor."],
+    [4, "$f$ ist umkehrbar mit $f(1) = 4$ und $f'(1) = ~{1|3}$. Welche Steigung hat der Graph von $f^{-1}$ an der Stelle 4?", ["$3$", "$~{1|3}$", "$-3$", "$~{1|4}$"], "Beim Spiegeln an $y = x$ wird aus der Steigung der Kehrwert. $-3$ gehört zur Normalen."],
+    [4, "Welche Umkehrfunktion hat $f(x) = e^{x} + 1$?", ["$f^{-1}(x) = ln(x - 1)$", "$f^{-1}(x) = ln(x) - 1$", "$f^{-1}(x) = ln(x + 1)$", "$f^{-1}(x) = e^{-x} - 1$"], "Erst 1 subtrahieren, dann logarithmieren: $e^{y} = x - 1$"],
+    [5, "Welchen Wert hat $∫_{1}^{∞} ~{3|x^{4}} dx$?", ["$1$", "$3$", "$0$", "$~{3|5}$"], "$F(x) = -~{1|x^{3}}$, also $0 - (-1) = 1$"],
+    [5, "Welchen Wert hat $∫_{0}^{∞} 2e^{-0,5x} dx$?", ["$4$", "$2$", "$1$", "$0$"], "$F(x) = -4e^{-0,5x}$, also $0 - (-4) = 4$"],
+    [5, "Welches Integral hat einen endlichen Wert?", ["$∫_{1}^{∞} ~{1|x^{3}} dx$", "$∫_{1}^{∞} ~{1|x} dx$", "$∫_{1}^{∞} ~{1|√{x}} dx$", "$∫_{1}^{∞} (1 + ~{1|x^{2}}) dx$"], "$∫_{1}^{b} ~{1|x^{3}} dx = ~{1|2} - ~{1|2b^{2}}$ geht gegen $~{1|2}$. Die anderen wachsen unbegrenzt."],
+    [5, "$f$ ist positiv und $f(x) → 0$ für $x → ∞$. Was gilt für den Inhalt der Fläche unter dem Graphen ab $x = 1$?", ["Er kann endlich oder unendlich sein.", "Er ist endlich, denn $f$ geht gegen 0.", "Er ist unendlich, denn $f$ ist positiv.", "Er ist 0, denn $f$ geht gegen 0."], "Beispiele: $~{1|x^{2}}$ führt auf 1, $~{1|x}$ auf eine unendlich große Fläche."],
+    [5, "Ein Wirkstoff wird mit der Rate $r(t) = 8e^{-0,2t}$ abgebaut ($t$ in h, $r$ in mg/h). Welche Menge wird insgesamt für $t → ∞$ abgebaut?", ["40 mg", "8 mg", "1,6 mg", "0 mg"], "$∫_{0}^{∞} 8e^{-0,2t} dt = 8 : 0,2 = 40$. Die Rate geht gegen 0, nicht die abgebaute Menge."],
+    [6, "Der Graph von $f(x) = √{2x}$ rotiert über $[0;3]$ um die $x$-Achse. Welches Volumen entsteht?", ["$9π$", "$18π$", "$6π$", "$3π$"], "$π·∫_{0}^{3} 2x dx = π·3^{2} = 9π$"],
+    [6, "Der Graph von $f(x) = √{9 - x^{2}}$ rotiert über $[-3;3]$ um die $x$-Achse. Welcher Körper entsteht?", ["Kugel mit Radius 3", "Halbkugel mit Radius 3", "Kugel mit Radius 9", "Zylinder mit Radius 3"], "Der Graph ist ein Halbkreis mit Radius 3. Seine Rotation ergibt die ganze Kugel."],
+    [6, "Alle Funktionswerte von $f$ werden verdoppelt. Was passiert mit dem Rotationsvolumen über $[a;b]$?", ["Es wird viermal so groß.", "Es wird doppelt so groß.", "Es wird achtmal so groß.", "Es bleibt gleich groß."], "Im Integral steht $(2·f(x))^{2} = 4·(f(x))^{2}$. Die Länge $b - a$ bleibt."],
+    [6, "Die Fläche zwischen $f(x) = 3$ und $g(x) = 1$ über $[0;4]$ rotiert um die $x$-Achse. Welches Volumen entsteht?", ["$32π$", "$16π$", "$8π$", "$40π$"], "Großer minus kleiner Zylinder: $36π - 4π = 32π$. $16π$ entsteht aus $(3 - 1)^{2}$."]
+  ])
+});
+/* ENDE PAKET maq2_analysis */
 
 /* == ENDE QUIZ-PAKETE == */
 
