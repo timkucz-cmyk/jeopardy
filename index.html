@@ -44950,6 +44950,93 @@ var SN_SAETZE = [SN_QUADRAT9,
 ];
 
 
+/* =======================================================================
+   KLEINE SPIELE: Pakete im Kompaktformat
+   Ein Paket je Thema haengt seine Saetze an alle passenden Listen an.
+   Text mit $Formel$ und **fett** wie jT(). Trenner in Kurzzeilen: " # ".
+   fehler  [Auftrag, Start, [Zeilen, "Zeile # Umformung"], falsche Zeile (ab 1), Art, richtige Zeile, Begruendung, Bild]
+   memory  [Art, "Typ # Karte", "Typ # Karte", Begruendung, Bild fuer Karte a, Bild fuer Karte b]
+   domino  [Aufgabe, kurz auf dem Stein, Loesung, Rechenweg, Tipp, "falsch # Hinweis", "falsch # Hinweis"]
+   speed   Bereich: [Name, [Stufe 1 bis 3, Auftrag, Frage, [richtig, falsch, falsch, falsch], Begruendung, [Hinweis je falsche Antwort], Bild], ...]
+   kreuz   "Wort # Hinweis" oder ["Wort # Hinweis", Bild]
+   stirn   begriffe "Begriff # Erklaerung", loesungen "Loesung # Art # Beispielaufgabe"
+   bingo   pool mit 16 Ergebnissen, a: [Index im Pool ab 0, Auftrag oder "", Term, Rechenweg]
+   Neue Pakete immer hinten anhaengen, k nie aendern (Links, Spielstaende).
+   ======================================================================= */
+function klPaket(o){
+  function kopf(x, id){
+    var r = { fach:o.fach, stufe:o.stufe, titel:x.titel || o.titel, unter:x.unter };
+    if(id) r[id] = o.k;
+    return r;
+  }
+  function teile(z){ return z.split(" # ").map(jT); }
+  function karte(z, bild){ z = teile(z); var k = { t:z[0], h:bild || z[1] }; if(bild) k.bild = 1; return k; }
+  function stein(z){ return '<span class="dmnb">' + z + "</span>"; }
+  var r;
+  if(o.fehler){
+    r = kopf(o.fehler);
+    r.aufgaben = o.fehler.a.map(function(z){
+      var x = { auftrag:jT(z[0]), start:jT(z[1]), fehler:z[3], art:jT(z[4]), richtig:jT(z[5]), s:jT(z[6]),
+        zeilen:z[2].map(function(y){ y = teile(y); return y[1] ? { t:y[0], op:y[1] } : y[0]; }) };
+      if(z[7]) x.bild = z[7];
+      return x;
+    });
+    F_SAETZE.push(r);
+  }
+  if(o.memory){
+    r = kopf(o.memory, "kurz");
+    r.arten = mmArten(o.fach === "Physik" ? MM_ARTEN_PH : MM_ARTEN_MA);
+    r.paare = o.memory.a.map(function(z){ return { art:z[0], a:karte(z[1], z[4]), b:karte(z[2], z[5]), w:jT(z[3]) }; });
+    MM_SAETZE.push(r);
+  }
+  if(o.domino){
+    r = kopf(o.domino, "id");
+    r.kopf = jT(o.domino.kopf); r.start = stein(jT(o.domino.start)); r.weit = o.domino.weit || 5; r.streu = o.domino.streu === undefined ? 2 : o.domino.streu;
+    if(o.domino.traegt) r.traegt = true;
+    r.schritte = o.domino.a.map(function(z){
+      return { q:jT(z[0]), k:jT(z[1]), e:stein(jT(z[2])), s:jT(z[3]), h:jT(z[4]),
+        b:z.slice(5).map(function(y){ y = teile(y); return [stein(y[0]), y[1]]; }) };
+    });
+    DM_SAETZE.push(r);
+  }
+  if(o.speed){
+    r = kopf(o.speed, "kurz");
+    r.standard = o.speed.standard || (1 << o.speed.a.length) - 1;
+    r.bereiche = o.speed.a.map(function(b){
+      return { name:b[0], fragen:b.slice(1).map(function(z){
+        var x = { t:z[0], auftrag:jT(z[1]), q:jT(z[2]) + (z[6] || ""), a:z[3].map(jT), s:jT(z[4]) };
+        if(z[5]) x.w = [""].concat(z[5].map(jT));
+        return x;
+      }) };
+    });
+    SR_SAETZE.push(r);
+  }
+  if(o.kreuz){
+    r = kopf(o.kreuz, "kurz");
+    r.woerter = o.kreuz.a.map(function(z){
+      var y = (z.pop ? z[0] : z).split(" # "), x = { w:y[0], h:jT(y[1]) };
+      if(z.pop) x.b = z[1];
+      return x;
+    });
+    KW_SAETZE.push(r);
+  }
+  if(o.stirn){
+    r = kopf(o.stirn, "kurz");
+    r.begriffe = o.stirn.begriffe.map(function(z){ z = teile(z); return { w:z[0], h:z[1] }; });
+    r.loesungen = o.stirn.loesungen.map(function(z){ z = teile(z); return { w:z[0], art:z[1], b:z[2] }; });
+    SN_SAETZE.push(r);
+  }
+  if(o.bingo){
+    r = kopf(o.bingo);
+    r.pool = o.bingo.pool.map(function(h, i){ return { k:"p" + i, h:jT(h) }; });
+    r.aufgaben = o.bingo.a.map(function(z){ var x = { e:"p" + z[0], q:jT(z[2]), s:jT(z[3]) }; if(z[1]) x.auftrag = jT(z[1]); return x; });
+    B_SAETZE.push(r);
+  }
+}
+
+/* == SPIELE-PAKETE == */
+/* == ENDE SPIELE-PAKETE == */
+
 /* -----------------------------------------------------------------------
    STIRNRATEN: Zustand
    snst wird gespeichert (Runden, gespielte Karten), snui gilt nur fuer die
