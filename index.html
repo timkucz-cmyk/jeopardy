@@ -53163,6 +53163,52 @@ klPaket({ k:"phq2roentgen", fach:"Physik", stufe:"Q2", titel:"Röntgenstrahlung"
 });
 /* ENDE PAKET phq2_roentgen_klein */
 
+/* PAKET SPIELE phq2_quanten_klein */
+klPaket({ k:"phq2quanten", fach:"Physik", stufe:"Q2", titel:"Quantenphysik",
+  fehler:{ unter:"Photoeffekt, Photonenenergie, Gegenfeldmethode, einzelne Photonen und Weginformation", a:[
+    ["Zink ($W_{A} = 4,3 [eV]$) wird mit UV-Licht bestrahlt, jedes Photon hat 4,9 eV. Nun wird das Licht doppelt so hell. Bestimmen Sie die größte kinetische Energie der Elektronen.", "", ["Ein Photon mit 4,9 eV kann ein Elektron auslösen.", "Jetzt treffen doppelt so viele Photonen pro Sekunde auf.", "Jedes Photon hat weiterhin 4,9 eV.", "Jedes Elektron nimmt jetzt 9,8 eV auf.", "$E_{kin,max} = 9,8 [eV] - 4,3 [eV] = 5,5 [eV]$"], 4, "Energie mehrerer Photonen gesammelt", "Jedes Elektron nimmt weiterhin 4,9 eV auf.",
+      "Ein Elektron absorbiert nur ein Photon. Es bleibt bei $4,9 [eV] - 4,3 [eV] = 0,6 [eV]$, nur werden mehr Elektronen ausgelöst."],
+    ["Eine Kathode mit $W_{A} = 2,3 [eV]$ wird mit Photonen von 2,8 eV bestrahlt. Bestimmen Sie die Grenzspannung.", "", ["$E_{kin,max} = 2,8 [eV] + 2,3 [eV] = 5,1 [eV]$", "Bei der Grenzspannung gilt $e·U_{G} = E_{kin,max}$.", "Also ist $U_{G} = 5,1 [V]$."], 1, "Austrittsarbeit addiert statt abgezogen", "$E_{kin,max} = 2,8 [eV] - 2,3 [eV] = 0,5 [eV]$",
+      "Einen Teil der Photonenenergie braucht das Elektron, um das Metall zu verlassen. Die Grenzspannung ist 0,5 V."],
+    ["Licht mit $λ = 500 [nm]$ trifft auf Kalium ($W_{A} = 2,25 [eV]$). Untersuchen Sie, ob Elektronen ausgelöst werden.", "$h = 6,626·10^{-34} [J·s]$, $c = 3,0·10^{8} [m/s]$", ["$f = ~{c|λ} = 6,0·10^{14} [Hz]$", "$E_{Ph} = h·f ≈ 3,98·10^{-19} [J]$", "$3,98·10^{-19}·1,602·10^{-19} ≈ 6,4·10^{-38}$, also in eV", "$6,4·10^{-38} [eV]$ sind weniger als 2,25 eV.", "Es werden keine Elektronen ausgelöst."], 3, "Mit $1,602·10^{-19}$ multipliziert statt dividiert", "$3,98·10^{-19} : 1,602·10^{-19} ≈ 2,48$, also in eV",
+      "1 eV ist sehr viel kleiner als 1 J, der Zahlenwert in eV muss also viel größer sein. 2,48 eV reichen für den Photoeffekt."],
+    ["Das Diagramm zeigt die Ausgleichsgerade zu den Messwerten einer Photozelle. Bestimmen Sie die Planck-Konstante.", "$e = 1,602·10^{-19} [C]$", ["Bei $10·10^{14} [Hz]$ ist $U_{G} ≈ 2,1 [V]$.", "Für die Steigung gilt $~{h|e}$ $= ~{2,1 [V]|10·10^{14} [Hz]}$.", "Das sind $2,1·10^{-15} [V·s]$.", "Mal $e$ ergibt $h$: etwa $3,4·10^{-34} [J·s]$"], 2, "Koordinaten eines Punktes statt eines Steigungsdreiecks benutzt", "Für die Steigung gilt $~{h|e}$ $= ~{2,1 [V]|5·10^{14} [Hz]}$.",
+      "Die Gerade beginnt erst bei $5·10^{14} [Hz]$, nicht im Ursprung. Die Steigung ist $4,2·10^{-15} [V·s]$, also $h ≈ 6,7·10^{-34} [J·s]$.",
+      phq2RoDia({xmin:0, xmax:12, ymin:0, ymax:3, gx:1, gy:0.5, lx:2, ly:1, xname:"f in 10¹⁴ Hz", yname:"Grenzspannung in V", fn:[[function(x){ return x < 5 ? NaN : 0.414*(x - 5); }]]}).replace(/ ?[0-9.]+,NaN/g, "")],
+    ["Ein großes, dünnes Segel wird im Weltall vom Sonnenlicht getroffen. Erklären Sie, ob das Licht es antreiben kann.", "", ["Auf das Segel treffen sehr viele Photonen.", "Photonen haben keine Masse, also auch keinen Impuls.", "Sie übertragen deshalb auch keinen Impuls auf das Segel.", "Das Licht kann das Segel nicht antreiben."], 2, "Impuls nur Körpern mit Masse zugeschrieben", "Photonen haben keine Masse, aber den Impuls $p = ~{h|λ}$.",
+      "Beim Auftreffen übertragen sie ihn auf das Segel. Die Kraft ist winzig, wirkt aber ständig und fast ohne Reibung."],
+    ["Licht am Doppelspalt wird so stark abgeschwächt, dass die Photonen einzeln nacheinander ankommen. Was zeigt die Kamera nach langer Zeit?", "", ["Jedes Photon wird an genau einer Stelle nachgewiesen.", "Für Interferenz müssen zwei Photonen aufeinandertreffen.", "Das passiert hier nicht.", "Es entsteht kein Interferenzmuster."], 2, "Interferenz als Zusammentreffen von Photonen gedeutet", "Für Interferenz genügt ein einzelnes Photon.",
+      "Die Möglichkeiten „durch Spalt 1“ und „durch Spalt 2“ überlagern sich. Die einzelnen Punkte bauen nach und nach das Interferenzmuster auf."],
+    ["An einer Stelle hinter dem Doppelspalt ist $ψ_{1} = 0,3$ und $ψ_{2} = -0,3$ (ohne Einheit). Bestimmen Sie dort $|ψ|²$, wenn beide Spalte offen sind. (eA)", "", ["Nur Spalt 1 offen: $|ψ_{1}|² = 0,09$", "Nur Spalt 2 offen: $|ψ_{2}|² = 0,09$", "Beide offen: $|ψ|² = 0,09 + 0,09 = 0,18$", "Dort kommen mehr Photonen an als mit einem Spalt."], 3, "Erst quadriert, dann addiert", "Beide offen: $|ψ|² = |0,3 - 0,3|² = 0$",
+      "Erst werden $ψ_{1}$ und $ψ_{2}$ addiert, dann wird quadriert. An dieser Stelle wird nie ein Photon nachgewiesen, dort ist ein Minimum."],
+    ["Vor den Spalten eines Doppelspalts stehen gekreuzte Polfilter (↕ und ↔). Niemand misst die Polarisation. Was zeigt der Schirm?", "", ["Je nach Spalt sind die Photonen verschieden polarisiert.", "Der Weg wäre also prinzipiell feststellbar.", "Das Muster verschwindet nur, wenn jemand nachmisst.", "Der Schirm zeigt hier also ein Interferenzmuster."], 3, "Weginformation mit Beobachtung verwechselt", "Das Muster verschwindet auch, wenn niemand nachmisst.",
+      "Es kommt nur darauf an, ob der Weg prinzipiell feststellbar ist. Der Schirm zeigt kein Interferenzmuster."]
+  ] },
+  kreuz:{ unter:"Fachwörter und Personen zu Photoeffekt, einzelnen Photonen und Weginformation", a:[
+    "Photon # Ein Elektron im Metall nimmt es nur als Ganzes auf.",
+    "Zinkplatte # Negativ geladen entlädt sie sich im UV-Licht, positiv geladen nicht.",
+    "Elektroskop # Sein Zeigerausschlag zeigt, ob eine Metallplatte noch geladen ist.",
+    "Austrittsarbeit # Beim Kalium beträgt sie 2,25 eV, beim Zink 4,3 eV.",
+    "Grenzfrequenz # Liegt das Licht darunter, löst es auch bei großer Helligkeit kein Elektron aus.",
+    "Gegenfeld # Es bremst in der Photozelle die Elektronen auf dem Weg zur Anode.",
+    "Kathode # Aus diesem Teil der Photozelle löst das Licht die Elektronen.",
+    "Frequenz # Im Licht mit doppelt so großer … hat jedes Photon doppelt so viel Energie.",
+    "Intensität # Steigt sie bei gleicher Farbe, kommen mehr Photonen pro Sekunde an.",
+    "Elektronenvolt # So viel Energie bekommt ein Elektron, das 1 V Spannung durchläuft.",
+    "Einstein # Er erklärte 1905, dass Licht seine Energie in Portionen abgibt.",
+    "Millikan # Er wollte die Lichtquantenhypothese widerlegen, doch seine Messung bestätigte sie.",
+    "Hallwachs # Er zeigte 1887, dass UV-Licht negativ geladene Metallplatten entlädt.",
+    "Doppelspalt # Hinter ihm bauen einzeln ankommende Photonen mit der Zeit Streifen auf.",
+    "Interferenz # Sie zeigt sich auf dem Schirm als Wechsel von hellen und dunklen Streifen.",
+    "Zufall # Er entscheidet, welcher Detektor hinter einem halbdurchlässigen Spiegel anspricht.",
+    "Polarisation # Hinter gekreuzten Filtern verrät sie, durch welchen Spalt ein Photon kam.",
+    "Weginformation # Ist sie prinzipiell vorhanden, sieht man auf dem Schirm keine Streifen.",
+    "Lichtsegel # Es treibt eine Raumsonde an, weil Photonen einen Impuls haben.",
+    "Partnerphoton # Im Kristall entstehen immer zwei Photonen zugleich. Jedes ist für das andere das … (eA)"
+  ] }
+});
+/* ENDE PAKET phq2_quanten_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
