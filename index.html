@@ -50212,6 +50212,127 @@ klPaket({ k:"ph7strom", fach:"Physik", stufe:"7", titel:"Stromkreis",
 });
 /* ENDE PAKET ph7_strom_klein */
 
+/* PAKET SPIELE ph7_optik_klein */
+/* Kartenbilder, nutzen ph7Op… aus ph7_optik */
+/* Lampe bei Kästchen 1, Stab (1 Kästchen hoch) im Abstand a, Schirm im Abstand 6 */
+function ph7KlSch(a){
+  return ph7OpSvg(242, 134, ph7OpG(9, 4, 26) + ph7OpW("M" + (30 + 26*a) + " 82V56", "--fg-1", 7) + ph7OpW("M186 6V106", "--fg-3", 5) + ph7OpLampe(30, 82) + ph7OpT(30, 128, "Lampe") + ph7OpT(186, 128, "Schirm") + ph7OpT(30 + 26*a, 128, "Stab"));
+}
+/* Strahl trifft auf Spiegel; w = Winkel zum Spiegel, amLot = Bogen am Lot statt am Spiegel */
+function ph7KlSp(w, amLot, t, tx, ty){
+  var a = w*Math.PI/180, r = 112, s = "", i, ex = (120 - 52*Math.cos(a)).toFixed(1), ey = (122 - 52*Math.sin(a)).toFixed(1);
+  for(i = 0; i < 9; i++) s += "M" + (24 + i*26) + " 122l-10 10";
+  return ph7OpSvg(240, 136, ph7OpW(s, "--fg-3", 1.6) + ph7OpW("M10 122H230", "--fg-1", 4) + ph7OpW("M120 118V24", "--fg-2", 2, "7 5") +
+    ph7OpP(+(120 - r*Math.cos(a)).toFixed(1), +(122 - r*Math.sin(a)).toFixed(1), 120, 122, "--mathe", 0.3) +
+    ph7OpW(amLot ? "M" + ex + " " + ey + "A52 52 0 0 1 120 70" : "M68 122A52 52 0 0 1 " + ex + " " + ey, "--fg-1", 2) + ph7OpT(tx, ty, t) + ph7OpT(120, 18, "Lot") + ph7OpT(226, 110, "Spiegel", "end"));
+}
+klPaket({ k:"ph7optik", fach:"Physik", stufe:"7", titel:"Licht und Schatten",
+  memory:{ unter:"Fachwörter, Zeichnungen, Gründe, Werte und typische Fehler", a:[
+    ["begriff", "Begriff # Randstrahl", "Bedeutung # Lichtweg, der einen Gegenstand gerade noch streift", "Zwischen den Randstrahlen liegt der Schattenraum."],
+    ["begriff", "Begriff # Kern&shy;schatten", "Bedeutung # Bereich, den keine von zwei Lampen beleuchtet", "Dort ist es am dunkelsten."],
+    ["begriff", "Begriff # Halb&shy;schatten", "Bedeutung # Bereich, den genau eine von zwei Lampen beleuchtet", "Er ist heller als der Kernschatten."],
+    ["begriff", "Begriff # Reflexions&shy;winkel", "Bedeutung # Winkel zwischen Lot und zurück&shy;geworfenem Strahl", "Er ist genauso groß wie der Einfallswinkel."],
+    ["begriff", "Begriff # Bildweite", "Bedeutung # Abstand vom Loch der Lochkamera zum Schirm", "Man kürzt sie mit $b$ ab."],
+    ["darst", "Zeichnung # Lampe, Stab und Schirm", "Schatten auf dem Schirm # doppelt so lang wie der Stab", "Der Schirm ist doppelt so weit von der Lampe entfernt wie der Stab.", ph7KlSch(3)],
+    ["darst", "Zeichnung # Lampe, Stab und Schirm", "Schatten auf dem Schirm # dreimal so lang wie der Stab", "Der Schirm ist dreimal so weit von der Lampe entfernt wie der Stab.", ph7KlSch(2)],
+    ["darst", "Zeichnung # Strahl trifft auf Spiegel", "Reflexions&shy;winkel # 35°", "Eingezeichnet ist der Einfallswinkel, er wird zum Lot gemessen. Der Reflexionswinkel ist gleich groß.", ph7KlSp(55, 1, "35°", 101, 60)],
+    ["darst", "Zeichnung # Strahl trifft auf Spiegel", "Reflexions&shy;winkel # 60°", "30° ist der Winkel zum Spiegel. Zum Lot sind es 90° − 30° = 60°.", ph7KlSp(30, 0, "30°", 46, 111)],
+    ["erkl", "Frage # Warum siehst du im Kino manchmal den Weg des Lichts durch den Saal?", "Antwort # Staub in der Luft streut etwas Licht in dein Auge.", "In sauberer Luft ist Licht von der Seite nicht zu sehen."],
+    ["erkl", "Frage # Warum ist dein Schatten am Mittag kürzer als am Abend?", "Antwort # Die Sonne steht dann höher am Himmel.", "Steht sie tief, streift ihr Licht flach über den Boden. Der Schatten wird lang."],
+    ["erkl", "Frage # Warum steht vorn auf manchen Rettungs&shy;wagen Spiegel&shy;schrift?", "Antwort # Im Rückspiegel liest man sie dann richtig.", "Im Spiegel erscheint die Schrift seitenverkehrt."],
+    ["erkl", "Frage # Warum macht man das Loch einer Lochkamera klein?", "Antwort # Nur so wird das Bild scharf.", "Jeder Punkt des Gegenstands erzeugt dann nur einen kleinen Lichtfleck. Das Bild ist aber dunkler."],
+    ["erkl", "Frage # Warum ist es im Zimmer auch unter dem Tisch nicht ganz dunkel?", "Antwort # Wände und Decke werfen Licht in viele Richtungen.", "Das nennt man Streuung. So gelangt etwas Licht auch in den Schatten."],
+    ["verf", "Aufgabe # 90° zwischen den beiden Strahlen am Spiegel. Einfalls&shy;winkel?", "Ergebnis # 45°", "Beide Winkel sind gleich groß: 90° : 2 = 45°"],
+    ["verf", "Aufgabe # 2 m vor dem Spiegel gehst du 0,5 m näher. Abstand zu deinem Bild?", "Ergebnis # 3 m", "1,5 m bis zum Spiegel und 1,5 m dahinter"],
+    ["verf", "Aufgabe # Lochkamera: $G = 60 [cm]$, $g = 120 [cm]$, $b = 10 [cm]$. $B$?", "Ergebnis # 5 cm", "$b : g = 10 : 120 = 1 : 12$ und $60 : 12 = 5$"],
+    ["verf", "Aufgabe # Ein 1 m hoher Stock hat 2 m Schatten, ein Baum 14 m. Höhe des Baums?", "Ergebnis # 7 m", "Der Schatten ist doppelt so lang wie der Gegenstand: 14 : 2 = 7"],
+    ["verf", "Aufgabe # Licht schafft 300\u202f000 km in 1 s. Wie weit kommt es in 4 s?", "Ergebnis # 1\u202f200\u202f000 km", "4 · 300\u202f000 = 1\u202f200\u202f000. Das ist etwa dreimal so weit wie zum Mond."],
+    ["fehler", "Falsche Aussage # Mond&shy;finsternis gibt es nur bei Neumond.", "Fehler # Mond auf die falsche Seite der Erde gestellt", "Der Mond muss von der Sonne aus hinter der Erde stehen, dann ist Vollmond."],
+    ["fehler", "Falsche Aussage # Der Mond ist eine Lichtquelle.", "Fehler # Zurück&shy;geworfenes Licht für eigenes gehalten", "Der Mond wirft nur Sonnenlicht zurück."],
+    ["fehler", "Falsche Aussage # 20° zum Spiegel, also ist der Einfalls&shy;winkel 20°.", "Fehler # Nicht zum Lot gemessen", "Zum Lot sind es 90° − 20° = 70°."],
+    ["fehler", "Falsche Aussage # Rückt die Figur zur Wand, wächst ihr Schatten.", "Fehler # Nähe zur Wand mit Nähe zur Lampe verwechselt", "Größer wird der Schatten, wenn die Figur näher an die Lampe rückt."],
+    ["fehler", "Falsche Aussage # In der Lochkamera ist oben auch im Bild oben.", "Fehler # Kreuzung der Strahlen im Loch vergessen", "Licht von oben läuft durch das Loch geradlinig nach unten."]
+  ] },
+  speed:{ unter:"Sehen, Schatten, Mond, Finsternisse, Lochkamera und Spiegel. Nie in die Sonne schauen!", a:[
+    ["Licht und Sehen",
+      [1, "Was erzeugt", "selbst Licht?", ["Kerzenflamme", "Mond", "Spiegel", "Reflektor"], "Die anderen werfen nur Licht zurück.", ["Der Mond wirft nur Sonnenlicht zurück.", "Ein Spiegel wirft Licht nur zurück.", "Ein Reflektor wirft Licht nur zurück."]],
+      [1, "Was wird", "nur beleuchtet?", ["Buch", "Sonne", "Blitz", "Lagerfeuer"], "Das Buch erzeugt selbst kein Licht."],
+      [1, "Wie zeichnet man", "einen Lichtstrahl?", ["als gerade Linie", "als Bogen", "als Wellenlinie", "als Zickzacklinie"], "Licht breitet sich geradlinig aus."],
+      [1, "Beim Sehen ist das Auge", "ein …", ["Empfänger", "Sender", "Reflektor", "Schirm"], "Licht vom Gegenstand fällt ins Auge.", ["Aus dem Auge kommt kein Licht.", "", ""]],
+      [1, "Licht trifft auf schwarzen Stoff.", "Das meiste wird …", ["verschluckt", "gespiegelt", "durchgelassen", "verstärkt"], "Deshalb sieht er dunkel aus."],
+      [1, "Durch eine Fensterscheibe", "geht Licht …", ["fast ganz", "gar nicht", "nur nachts", "nur nach innen"], "Klares Glas ist durchsichtig."],
+      [2, "Du liest im Lampenlicht.", "Weg des Lichts?", ["Lampe, Buch, Auge", "Auge, Buch, Lampe", "Lampe, Auge, Buch", "Buch, Lampe, Auge"], "Das Buch streut Licht der Lampe ins Auge.", ["Genau andersherum. Das Auge empfängt nur.", "Vom Auge geht kein Licht zum Buch.", "Das Licht beginnt bei der Lampe."]],
+      [2, "Wohin wirft weißes Papier", "das Licht?", ["in alle Richtungen", "in eine Richtung", "nur zur Lampe", "nur nach unten"], "Papier ist rau, es streut das Licht.", ["So macht es ein Spiegel.", "So ähnlich macht es ein Reflektor.", ""]],
+      [2, "Licht schafft 300\u202f000 km in 1 s.", "Und in 2 s?", ["600\u202f000 km", "150\u202f000 km", "300\u202f002 km", "900\u202f000 km"], "2 · 300\u202f000 = 600\u202f000", ["Verdoppeln, nicht halbieren.", "", "So weit kommt es in 3 s."]],
+      [2, "Angenommen, die Sonne ginge aus.", "Wann sähen wir das?", ["nach etwa 8 min", "nach etwa 1 s", "nach etwa 8 h", "sofort"], "So lange ist ihr Licht unterwegs.", ["So lange braucht Licht vom Mond zu uns.", "", "Licht ist sehr schnell, braucht aber Zeit."]],
+      [2, "Laser in ganz sauberer Luft.", "Von der Seite siehst du …", ["nichts", "einen roten Faden", "einen hellen Kegel", "einen Schatten"], "Kein Licht gelangt in dein Auge.", ["Dafür müsste Nebel Licht zu dir streuen.", "Dafür müsste Nebel Licht zu dir streuen.", ""]],
+      [3, "Licht schafft 300\u202f000 km in 1 s.", "Zeit für 1\u202f500\u202f000 km?", ["5 s", "15 s", "0,2 s", "2 s"], "1\u202f500\u202f000 : 300\u202f000 = 5", ["", "Du hast falsch herum geteilt.", ""]]],
+    ["Schatten",
+      [1, "Was wirft", "kaum einen Schatten?", ["Klarsichtfolie", "Holzbrett", "Pappkarton", "Stein"], "Sie lässt das meiste Licht durch."],
+      [1, "Die Sonne steht links von dir.", "Wohin fällt dein Schatten?", ["nach rechts", "nach links", "nach vorn", "nach hinten"], "Er zeigt von der Sonne weg.", ["Er zeigt von der Lichtquelle weg.", "", ""]],
+      [1, "Die Sonne steht im Süden.", "Wohin zeigt der Schatten?", ["nach Norden", "nach Süden", "nach Osten", "nach Westen"], "Er zeigt von der Sonne weg.", ["Er zeigt von der Sonne weg, nicht zu ihr hin.", "", ""]],
+      [1, "Der Schatten ist 12 cm lang, doppelt so", "lang wie der Stab. Stab?", ["6 cm", "24 cm", "10 cm", "14 cm"], "12 : 2 = 6", ["Der Stab ist kürzer als sein Schatten.", "Rechne durch 2, nicht minus 2.", "Rechne durch 2, nicht plus 2."]],
+      [1, "Was gelangt in einen", "Schatten?", ["weniger Licht", "schwarzes Licht", "dunkles Licht", "kaltes Licht"], "Dort wird Licht abgehalten.", ["Schwarzes Licht gibt es nicht.", "Dunkles Licht gibt es nicht.", ""]],
+      [2, "Lampe weiter weg, Figur und Wand bleiben.", "Der Schatten wird …", ["kleiner", "größer", "bunter", "heller als die Wand"], "Die Randstrahlen laufen weniger auseinander.", ["Größer wird er, wenn die Lampe näher kommt.", "", ""]],
+      [2, "Zwei Lampen, ein Ball.", "Licht im Halbschatten von …", ["einer Lampe", "keiner Lampe", "beiden Lampen", "dem Ball"], "Die andere Lampe ist verdeckt.", ["So ist es im Kernschatten.", "Dann ist dort kein Schatten.", "Der Ball erzeugt kein Licht."]],
+      [2, "Schatten einer Kugel zeichnen, eine Lampe.", "Wie viele Randstrahlen?", ["2", "1", "4", "8"], "Einer oben und einer unten", ["Der Schatten hat zwei Ränder.", "So viele sind es bei zwei Lampen.", ""]],
+      [2, "3 Lampen leuchten von verschiedenen Seiten.", "Schatten eines Stabs?", ["3", "1", "2", "6"], "Zu jeder Lampe gehört ein eigener Schatten."],
+      [2, "Hand direkt vor der Wand, Lampe weit weg.", "Der Schatten ist …", ["fast handgroß", "riesengroß", "winzig", "unsichtbar"], "Bis zur Wand laufen die Strahlen kaum auseinander.", ["Riesig wird er, wenn die Hand nah an der Lampe ist.", "Kleiner als die Hand wird er nicht.", ""]],
+      [3, "Stock 1 m, Schatten 3 m. Zaun 2 m hoch.", "Schatten des Zauns?", ["6 m", "4 m", "5 m", "2 m"], "Der Schatten ist 3-mal so lang: 3 · 2 = 6", ["Rechne mal 3, nicht plus 2.", "Rechne mal 3, nicht plus 3.", "So hoch ist der Zaun."]],
+      [3, "Ein Pfahl hat gar keinen Schatten.", "Die Sonne steht …", ["genau darüber", "tief im Westen", "tief im Osten", "halb hoch"], "Bei uns kommt das nie vor, nahe am Äquator schon.", ["Dann ist der Schatten sehr lang.", "Dann ist der Schatten sehr lang.", ""]]],
+    ["Mond, Finsternisse",
+      [1, "Woher kommt das Licht,", "das wir vom Mond sehen?", ["von der Sonne", "von der Erde", "von Sternen", "aus dem Mond"], "Der Mond wirft Sonnenlicht zurück.", ["", "", "Der Mond ist keine Lichtquelle."]],
+      [1, "Der Mond ist als volle Scheibe zu sehen.", "Welche Phase?", ["Vollmond", "Neumond", "Halbmond", "Sichelmond"], "Wir sehen die ganze helle Hälfte.", ["Bei Neumond sehen wir die dunkle Hälfte.", "", ""]],
+      [1, "Einmal um die Erde", "braucht der Mond etwa …", ["4 Wochen", "1 Tag", "1 Woche", "1 Jahr"], "Das ist etwa ein Monat.", ["In 1 Tag dreht sich die Erde einmal.", "So lange dauert es von Halbmond zu Vollmond.", "So lange braucht die Erde um die Sonne."]],
+      [1, "Sonnenfinsternis:", "Was steht in der Mitte?", ["Mond", "Erde", "Sonne", "Venus"], "Der Mond steht zwischen Sonne und Erde.", ["So ist es bei der Mondfinsternis.", "", ""]],
+      [1, "Sonnenfinsternis ansehen:", "Womit ist es sicher?", ["Finsternisbrille", "Sonnenbrille", "Fernglas", "bloßes Auge"], "Alles andere kann das Auge dauerhaft schädigen.", ["Sie lässt zu viel Strahlung durch.", "Es bündelt das Licht und ist besonders gefährlich.", "Das Auge kann dauerhaft Schaden nehmen."]],
+      [2, "Bei Halbmond beleuchtet die Sonne", "vom ganzen Mond …", ["die Hälfte", "ein Viertel", "drei Viertel", "nichts"], "Wir sehen nur einen Teil der hellen Hälfte.", ["So groß ist nur der Teil, den wir hell sehen.", "", ""]],
+      [2, "Heute ist Neumond.", "In etwa 2 Wochen ist …", ["Vollmond", "Neumond", "Halbmond", "Sichelmond"], "Von Neumond zu Neumond sind es etwa 4 Wochen.", ["Das dauert etwa 4 Wochen.", "Das ist etwa nach 1 Woche so.", ""]],
+      [2, "Zwischen Neumond und Vollmond", "ist der Mond …", ["zunehmend", "abnehmend", "verfinstert", "unverändert"], "Wir sehen jeden Tag etwas mehr vom hellen Teil.", ["Das gilt nach Vollmond.", "", ""]],
+      [2, "Mondfinsternis: Auf den Mond fällt", "der Schatten der …", ["Erde", "Sonne", "Wolken", "Venus"], "Die Erde steht zwischen Sonne und Mond.", ["Die Sonne ist die Lichtquelle.", "", ""]],
+      [2, "Mondfinsternis: Wo auf der Erde", "sieht man sie?", ["wo Nacht ist", "wo Tag ist", "nur am Nordpol", "nur am Äquator"], "Überall, wo der Mond gerade am Himmel steht.", ["Der Mond steht dann der Sonne gegenüber.", "", ""]],
+      [3, "Heute ist Vollmond.", "Bis zum Halbmond etwa …", ["1 Woche", "2 Wochen", "4 Wochen", "1 Tag"], "Ein Viertel von 4 Wochen", ["Dann ist schon Neumond.", "Dann ist wieder Vollmond.", ""]],
+      [3, "Nicht jeden Monat eine Finsternis:", "Die Mondbahn ist …", ["geneigt", "zu kurz", "eckig", "unsichtbar"], "Meist geht der Schatten vorbei."]],
+    ["Lochkamera, Spiegel",
+      [1, "Bild der Lochkamera:", "Oben und unten sind …", ["vertauscht", "wie im Original", "beide unscharf", "beide doppelt"], "Die Strahlen kreuzen sich im Loch.", ["Die Strahlen kreuzen sich im Loch.", "", ""]],
+      [1, "Einfallswinkel 15°.", "Reflexionswinkel?", ["15°", "75°", "30°", "165°"], "Beide sind gleich groß.", ["Das ist der Winkel zum Spiegel.", "Das sind beide Winkel zusammen.", ""]],
+      [1, "Wie steht das Lot", "zum Spiegel?", ["senkrecht", "parallel", "schräg", "gar nicht"], "Zwischen Lot und Spiegel sind 90°."],
+      [1, "Eine raue Wand", "wirft Licht zurück und …", ["streut es", "bündelt es", "verstärkt es", "färbt es schwarz"], "Es geht in alle Richtungen."],
+      [1, "Damit schaust du über eine Mauer:", "Welches Gerät?", ["Periskop", "Mikroskop", "Teleskop", "Lochkamera"], "Darin sind zwei Spiegel.", ["Es vergrößert kleine Dinge.", "Damit schaut man in die Ferne.", ""]],
+      [2, "Einfallswinkel 30°.", "Zwischen den Strahlen?", ["60°", "30°", "120°", "90°"], "30° + 30° = 60°", ["Das ist nur einer der beiden Winkel.", "Das wären zweimal 60°. Der Einfallswinkel ist 30°.", ""]],
+      [2, "Zwischen Strahl und Spiegel sind 80°.", "Einfallswinkel?", ["10°", "80°", "100°", "20°"], "90° − 80° = 10°", ["Gemessen wird zum Lot, nicht zum Spiegel.", "Ergänze auf 90°, nicht auf 180°.", "Das sind Einfalls- und Reflexionswinkel zusammen."]],
+      [2, "Licht trifft senkrecht auf den Spiegel.", "Wohin geht es?", ["genau zurück", "nach rechts weg", "nach links weg", "am Spiegel entlang"], "Einfalls- und Reflexionswinkel sind 0°."],
+      [2, "Lochkamera: Das Loch wird kleiner.", "Das Bild wird …", ["dunkler, schärfer", "heller, schärfer", "dunkler, unscharf", "heller, unscharf"], "Weniger Licht, aber kleinere Lichtflecken", ["Durch ein kleines Loch kommt weniger Licht.", "Kleinere Lichtflecken überdecken sich weniger.", "So ist es bei einem größeren Loch."]],
+      [2, "Du gehst mit der Lochkamera näher heran.", "Das Bild wird …", ["größer", "kleiner", "aufrecht", "seitenrichtig"], "Die Gegenstandsweite $g$ wird kleiner.", ["Kleiner wird es, wenn du weggehst.", "", ""]],
+      [2, "Eine Lochkamera hat 3 Löcher.", "Wie viele Bilder?", ["3", "1", "6", "9"], "Jedes Loch erzeugt ein eigenes Bild."],
+      [3, "Baum 4 m hoch, $g$ ist 10-mal $b$.", "Wie hoch ist sein Bild?", ["40 cm", "4 cm", "14 cm", "40 m"], "4 m : 10 = 0,4 m = 40 cm", ["Hier ist durch 100 geteilt. Es ist nur ein Zehntel.", "", "Das Bild ist kleiner als der Baum."]],
+      [3, "Du bist 1,60 m groß, willst dich ganz sehen.", "Spiegelhöhe mindestens?", ["0,80 m", "1,60 m", "3,20 m", "0,40 m"], "Es genügt die Hälfte deiner Größe.", ["Licht von den Füßen trifft den Spiegel auf halber Augenhöhe.", "", ""]]]
+  ] },
+  kreuz:{ unter:"Fachwörter zu Licht, Schatten, Mond, Lochkamera und Spiegel", a:[
+    "Schirm # Auf ihm fängst du im Versuch ein Bild auf.",
+    "Lochkamera # Dieses einfache Gerät macht ohne Linse ein Bild, das auf dem Kopf steht.",
+    "Reflektor # Dieses Teil am Schulranzen wirft Licht dorthin zurück, wo es herkam.",
+    "Spiegel # In ihm siehst du dich selbst, denn er ist ganz glatt.",
+    "Lot # Von dieser Hilfslinie aus misst man den Einfallswinkel.",
+    "Periskop # Damit schaut man aus einem getauchten U-Boot über das Wasser.",
+    "Auge # Dieses Organ sendet kein Licht aus, es empfängt nur welches.",
+    "Laser # Sein stark gebündeltes Licht kann die Netzhaut verletzen.",
+    "Neumond # In dieser Phase zeigt uns unser Begleiter am Himmel seine dunkle Hälfte.",
+    "Vollmond # Nur in dieser Phase kann der Erdschatten auf unseren Begleiter am Himmel fallen.",
+    "Sichel # So heißt die schmale, gebogene Form, in der der Mond manchmal zu sehen ist.",
+    "Halbschatten # Bei zwei Lampen ist er der hellere der beiden dunklen Bereiche.",
+    "Streuung # So heißt es, wenn eine raue Wand Licht in alle Richtungen zurückwirft.",
+    "Finsternis # Stehen Sonne, Mond und Erde genau in einer Linie, gibt es eine.",
+    "Blitz # Bei Gewitter erzeugt er für einen Augenblick selbst Licht.",
+    "geradlinig # So breitet sich Licht aus. Deshalb siehst du nicht um die Ecke.",
+    "seitenverkehrt # So ist ein Bild, bei dem links und rechts vertauscht sind.",
+    "undurchsichtig # So ist ein Gegenstand, der kein Licht hindurchlässt.",
+    "Schattentheater # Dabei spielen Figuren zwischen Lampe und Leinwand eine Geschichte.",
+    "Bildweite # In der Kamera ohne Linse ist das der Abstand vom Loch bis zur Rückwand."
+  ] }
+});
+/* ENDE PAKET ph7_optik_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
