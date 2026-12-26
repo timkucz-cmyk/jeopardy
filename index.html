@@ -52921,6 +52921,52 @@ klPaket({ k:"phq1magnetfeld", fach:"Physik", stufe:"Q1", titel:"Magnetfeld und I
 });
 /* ENDE PAKET phq1_magnetfeld_klein */
 
+/* PAKET SPIELE phq1_schwingung_klein */
+klPaket({ k:"phq1schwingung", fach:"Physik", stufe:"Q1", titel:"Schwingungen",
+  fehler:{ unter:"Schwingungsgleichung, Federpendel, Fadenpendel, Energie, Dämpfung, Resonanz", a:[
+    ["Stellen Sie die Schwingungsgleichung auf und bestimmen Sie die Auslenkung nach 0,2 s.", "", ["Amplitude 3 cm, $T = 0,8 [s]$", "$ω = ~{2π|T} ≈ 7,85 [s]^{-1}$", "Start: oberer Umkehrpunkt", "$y(t) = 3 [cm]·sin(ω·t)$", "$y(0,2 [s]) = 3 [cm]$"], 4, "Sinus statt Kosinus trotz Start im Umkehrpunkt", "$y(t) = 3 [cm]·cos(ω·t)$",
+      "Bei $t = 0$ muss $y = 3 [cm]$ herauskommen, der Sinus ergibt null. Nach 0,2 s, einer Viertelperiode, ist der Körper in der Ruhelage: $y = 0$.",
+      phq1WeDia({xmin:0, xmax:1.6, ymin:-4, ymax:4, gx:0.1, gy:1, lx:0.2, ly:1, xname:"t in s", yname:"y in cm", fn:[[function(t){ return 3*Math.cos(2.5*Math.PI*t); }]]})],
+    ["Ein Körper hängt an einer Feder und schwingt auf der Erde mit $T = 1,2 [s]$. Wie groß ist die Periodendauer auf dem Mond?", "", ["Auf dem Mond ist die Gewichtskraft kleiner.", "In der Ruhelage ist die Feder weniger gedehnt.", "Bei gleicher Auslenkung ist auch die rücktreibende Kraft kleiner.", "Der Körper schwingt langsamer, $T > 1,2 [s]$."], 3, "Rücktreibende Kraft von der Gewichtskraft abhängig gemacht", "Bei gleicher Auslenkung ist die rücktreibende Kraft gleich groß.",
+      "Es gilt $F = -D·y$, und $D$ gehört zur Feder. Die Gewichtskraft verschiebt nur die Ruhelage. Es bleibt bei $T = 1,2 [s]$."],
+    ["Eine Feder ist 20 cm lang. Hängt man 0,30 kg an, ist sie 26 cm lang ($g = 9,81 [m/s²]$). Berechnen Sie die Periodendauer dieses Federpendels.", "", ["$F_{G} = 0,30·9,81 [N] ≈ 2,94 [N]$", "$D = ~{2,94 [N]|0,26 [m]} ≈ 11,3 [N/m]$", "$T = 2π·√{0,30/11,3} [s] ≈ 1,0 [s]$"], 2, "Länge der Feder statt Verlängerung eingesetzt", "$D = ~{2,94 [N]|0,06 [m]} ≈ 49 [N/m]$",
+      "Die Kraft ist proportional zur Verlängerung $26 [cm] - 20 [cm] = 6 [cm]$. Damit ist $T = 2π·√{0,30/49} [s] ≈ 0,49 [s]$."],
+    ["Ein Fadenpendel schwingt bei 4° Auslenkung mit $T = 2,0 [s]$. Bestimmen Sie die Frequenz bei 8° Auslenkung (Reibung vernachlässigt).", "", ["Der Weg je Schwingung ist etwa doppelt so lang.", "Das Pendel braucht dafür doppelt so lange.", "$T = 4,0 [s]$", "$f = ~{1|4,0} [Hz] = 0,25 [Hz]$"], 2, "Periodendauer von der Amplitude abhängig gemacht", "Das Pendel braucht dafür fast genau gleich lang.",
+      "Bei kleinen Winkeln ist auch die rücktreibende Kraft doppelt so groß, das Pendel ist schneller. Es bleibt bei $T ≈ 2,0 [s]$ und $f ≈ 0,50 [Hz]$."],
+    ["Ein Fadenpendel ($l = 0,50 [m]$, kleine Auslenkung) geht alle 0,71 s durch die Ruhelage. Bestimmen Sie daraus die Fallbeschleunigung.", "", ["Periodendauer: $T = 0,71 [s]$", "Umstellen: $g = ~{4π^{2}·l|T^{2}}$", "$g = ~{4π^{2}·0,50|0,71^{2}} [m/s²] ≈ 39 [m/s²]$"], 1, "Halbe Periode für eine ganze gehalten", "Periodendauer: $T = 2·0,71 [s] = 1,42 [s]$",
+      "In jeder Periode geht das Pendel zweimal durch die Ruhelage, einmal hin und einmal zurück. Damit ist $g ≈ 9,8 [m/s²]$."],
+    ["Ein waagerechtes Federpendel schwingt reibungsfrei, Amplitude 6,0 cm, Gesamtenergie 0,36 J. Bestimmen Sie die kinetische Energie bei $y = 2,0 [cm]$.", "", ["Im Umkehrpunkt ist die Spannenergie 0,36 J.", "2,0 cm ist ein Drittel der Amplitude.", "Spannenergie bei 2,0 cm: ein Drittel, also 0,12 J", "Kinetische Energie: $0,36 [J] - 0,12 [J] = 0,24 [J]$"], 3, "Spannenergie für proportional zur Auslenkung gehalten", "Spannenergie bei 2,0 cm: ein Neuntel, also 0,04 J",
+      "Die Spannenergie $~{1|2}·D·y^{2}$ ist proportional zu $y^{2}$. Die kinetische Energie beträgt $0,36 [J] - 0,04 [J] = 0,32 [J]$."],
+    ["Die Amplitude eines Pendels ist am Anfang 10 cm. Sie nimmt exponentiell ab, um 20 % je Periode. Bestimmen Sie die Amplitude nach drei Perioden.", "", ["Nach einer Periode: 8 cm", "In jeder weiteren Periode sind es wieder 2 cm weniger.", "Nach drei Perioden: 4 cm", "Nach fünf Perioden steht das Pendel still."], 2, "Mit gleichem Abstand statt gleichem Faktor gerechnet", "In jeder weiteren Periode bleiben 80 % des letzten Werts.",
+      "Die 20 % beziehen sich immer auf die letzte Amplitude: 8 cm; 6,4 cm; 5,1 cm. Auch nach fünf Perioden schwingt das Pendel noch."],
+    ["Ein schwach gedämpftes Pendel (Eigenfrequenz 2,0 Hz) wird mit 2,0 Hz und dann mit 6,0 Hz angeregt, Erregeramplitude gleich. Vergleichen Sie seine Amplituden. (eA)", "", ["Bei 2,0 Hz ist das Pendel in Resonanz.", "Bei 6,0 Hz wird es dreimal so oft angestoßen.", "Bei 6,0 Hz wird seine Amplitude noch größer.", "Je höher die Frequenz, desto stärker schwingt es."], 3, "Häufiges Anstoßen mit starkem Mitschwingen gleichgesetzt", "Bei 6,0 Hz ist seine Amplitude klein.",
+      "Weit über der Eigenfrequenz kommt das Pendel wegen seiner Trägheit nicht mehr mit. Am stärksten schwingt es nahe 2,0 Hz."]
+  ] },
+  kreuz:{ unter:"Fachwörter zu Schwingungen, Pendeln, Energie, Dämpfung und Resonanz", a:[
+    "Ruhelage # An dieser Stelle hat ein Pendel sein größtes Tempo.",
+    "Umkehrpunkt # Hier ist die Geschwindigkeit null, die Beschleunigung aber am größten.",
+    "Amplitude # Ein Körper schwingt zwischen den Marken 5 cm und 11 cm. 3 cm ist seine …",
+    "Periodendauer # Bei 4 Hz beträgt sie 0,25 s.",
+    "Frequenz # 15 Schwingungen in 5 s: 3 Hz ist die …",
+    "Kreisfrequenz # $ω = ~{2π|T}$ ist die …",
+    "Federhärte # Sie sagt, wie viele Newton man je Meter Verlängerung braucht.",
+    "Fadenpendel # Je länger es ist, desto langsamer schwingt es. Die Masse der Kugel ist egal.",
+    "Federpendel # Es schwingt in einer Raumstation genauso schnell wie auf der Erde.",
+    "Trägheit # Ihretwegen bewegt sich ein Pendel über die Mitte hinaus.",
+    "Hooke # Nach ihm heißt das Gesetz, dass Kraft und Dehnung proportional sind.",
+    "harmonisch # Nur wenn $F = -D·y$ gilt, nennt man eine Schwingung so.",
+    "periodisch # Eine Bewegung, die sich regelmäßig wiederholt, nennt man …",
+    "Bogenmaß # Darauf stellt man den Taschenrechner ein, bevor man $sin(ω·t)$ eintippt.",
+    "Dämpfung # Sie ist bei einem Pendel in Wasser stärker als in Luft.",
+    "Kriechfall # So heißt der Fall, in dem der Körper stark gedämpft nur langsam zurückkehrt und nie überschwingt.",
+    "Spannenergie # Ein gedehntes Gummiband hat sie gespeichert.",
+    "exponentiell # Ausschläge 10 cm; 8 cm; 6,4 cm; 5,1 cm: Sie nehmen … ab.",
+    "Eigenfrequenz # Mit ihr schwingt ein Körper, den man einmal anstößt und dann loslässt. (eA)",
+    "Resonanz # Bei 35 km/h zittern die Räder auf den Querrillen besonders stark. Das ist … (eA)"
+  ] }
+});
+/* ENDE PAKET phq1_schwingung_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
