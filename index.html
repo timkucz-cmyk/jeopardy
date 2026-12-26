@@ -15694,7 +15694,7 @@ var B_GANZE = {
   pool:["−20","−15","−12","−9","−8","−6","−4","−2","−1","0","3","5","7","10","14","24"],
   aufgaben:[
     {e:"−20", q:"−4 · 5",        s:"Ungleiche Vorzeichen ergeben bei der Multiplikation ein negatives Ergebnis."},
-    {e:"−20", q:"−13 − 7",       s:"Zwei Schritte nach links: von −13 aus noch sieben weiter."},
+    {e:"−20", q:"−13 − 7",       s:"Von −13 aus sieben Schritte nach links."},
     {e:"−15", q:"−45 : 3",       s:"45 : 3 = 15, ungleiche Vorzeichen ergeben minus."},
     {e:"−15", q:"8 − 23",        s:"23 ist um 15 größer als 8, das Ergebnis liegt also 15 unter null."},
     {e:"−12", q:"−3 · 8 : 2",    s:"Von links nach rechts: −3 · 8 = −24, dann −24 : 2."},
@@ -15849,7 +15849,7 @@ var B_GEMISCHT = {
     {e:"−1",   q:"2 − 3 · (2 − 1)",  s:"Klammer, dann Punkt vor Strich: 2 − 3 · 1."},
     {e:"−0,5", q:"−2 : 4",           s:"2 : 4 = 0,5, das Vorzeichen bleibt negativ."},
     {e:"−0,5", q:"1,5 − 2",          s:"Ein halber Schritt über die Null hinaus."},
-    {e:"0",    q:"(−3)² − 3²",       s:"Beide ergeben 9, mit und ohne Klammer, weil der Exponent gerade ist."},
+    {e:"0",    q:"(−3)² − 3²",       s:"(−3)² = 9 und 3² = 9, also 9 − 9 = 0."},
     {e:"0",    q:"−4 + 2 · 2",       s:"Punkt vor Strich: −4 + 4."},
     {e:"0,5",  q:"−1,5 + 2",         s:"Ein halber Schritt über die Null hinaus."},
     {e:"0,5",  q:"2 : 4",            s:"Zwei Viertel sind ein Halb."},
@@ -19377,7 +19377,7 @@ var Q7_BASAL = {
     "<span class=\"m\">0,035 <span class=\"mt\"> m</span></span>"
    ],
    "r": 1,
-   "s": "Richtig ist „<span class=\"m\">3 500 <span class=\"mt\"> m</span></span>“. Typische Fehler: „<span class=\"m\">350 <span class=\"mt\"> m</span></span>“: nur mit 100 multipliziert (km→m verwechselt mit km→cm); „<span class=\"m\">35 000 <span class=\"mt\"> m</span></span>“: mit 10 000 multipliziert; „<span class=\"m\">0,035 <span class=\"mt\"> m</span></span>“: durch 100 dividiert statt multipliziert"
+   "s": "Richtig ist „<span class=\"m\">3 500 <span class=\"mt\"> m</span></span>“. <span class=\"m\">3,5 · 1 000 = 3 500</span>. „350 m“: Mit <span class=\"m\">100</span> statt <span class=\"m\">1 000</span> multipliziert. „35 000 m“: Mit <span class=\"m\">10 000</span> multipliziert. „0,035 m“: Dividiert statt multipliziert."
   },
   {
    "b": 0,
@@ -19413,7 +19413,7 @@ var Q7_BASAL = {
     "<span class=\"m\">30 <span class=\"mt\"> m</span></span>"
    ],
    "r": 0,
-   "s": "Richtig ist „<span class=\"m\">30 <span class=\"mt\"> cm</span></span>“. Typische Fehler: „<span class=\"m\">3 <span class=\"mt\"> cm</span></span>“: 3 cm ist viel zu klein (etwa Breite eines Fingers); „<span class=\"m\">3 <span class=\"mt\"> m</span></span>“: 3 m ist eine Türhöhe; „<span class=\"m\">30 <span class=\"mt\"> m</span></span>“: 30 m entspricht einem mehrgeschossigen Gebäude."
+   "s": "Richtig ist „<span class=\"m\">30 <span class=\"mt\"> cm</span></span>“. „3 cm“ ist etwa die Breite von zwei Fingern. „3 m“ ist höher als eine Tür. „30 m“ ist so hoch wie ein Haus mit vielen Stockwerken."
   },
   {
    "b": 0,
@@ -19693,7 +19693,7 @@ var Q7_BASAL = {
   },
   {
    "b": 0,
-   "q": "Luisa kauft Hefte für <span class=\"m\">3,80</span> €, einen Stift für <span class=\"m\">1,95</span> € und ein Lineal für <span class=\"m\">2,10</span> €. Welcher Überschlag zeigt am besten, ob <span class=\"m\">8</span> € reichen?",
+   "q": "Luisa kauft Hefte für <span class=\"m\">3,80</span> €, einen Stift für <span class=\"m\">1,95</span> € und ein Lineal für <span class=\"m\">2,10</span> €. Sie rundet jeden Preis auf ganze Euro. Welcher Überschlag ist richtig?",
    "a": [
     "<span class=\"m\">4 + 2 + 2 = 8</span>",
     "<span class=\"m\">3 + 1 + 2 = 6</span>",
@@ -19701,11 +19701,11 @@ var Q7_BASAL = {
     "<span class=\"m\">3,80 + 1,95 + 2,10 = 7,85</span>"
    ],
    "r": 0,
-   "s": "Richtig ist „<span class=\"m\">4 + 2 + 2 = 8</span>“. Typische Fehler: „<span class=\"m\">3 + 1 + 2 = 6</span>“: Rundet alle Beträge ab – der Überschlag ist zu niedrig und nicht auf der sicheren Seite; „<span class=\"m\">4 + 2 + 3 = 9</span>“: Rundet <span class=\"m\">2,10</span> auf <span class=\"m\">3</span> auf, obwohl sinnvolles Runden auf <span class=\"m\">2</span> ergibt; „<span class=\"m\">3,80 + 1,95 + 2,10 = 7,85</span>“: Ist die exakte Rechnung, kein Überschlag."
+   "s": "Richtig ist „<span class=\"m\">4 + 2 + 2 = 8</span>“. <span class=\"m\">3,80 ≈ 4</span>, <span class=\"m\">1,95 ≈ 2</span> und <span class=\"m\">2,10 ≈ 2</span>. „3 + 1 + 2 = 6“: Alles abgerundet. „4 + 2 + 3 = 9“: <span class=\"m\">2,10</span> aufgerundet. „3,80 + 1,95 + 2,10 = 7,85“: Genau gerechnet, kein Überschlag."
   },
   {
    "b": 0,
-   "q": "Welcher Überschlag passt am besten zur Aufgabe <span class=\"m\">47 · 19</span>?",
+   "q": "Runde beide Zahlen auf Zehner. Welcher Überschlag passt zur Aufgabe <span class=\"m\">47 · 19</span>?",
    "a": [
     "<span class=\"m\">50 · 20 = 1 000</span>",
     "<span class=\"m\">40 · 20 = 800</span>",
@@ -19713,7 +19713,7 @@ var Q7_BASAL = {
     "<span class=\"m\">47 · 20 = 940</span>"
    ],
    "r": 0,
-   "s": "Richtig ist „<span class=\"m\">50 · 20 = 1 000</span>“. Typische Fehler: „<span class=\"m\">50 · 10 = 500</span>“: Rundet <span class=\"m\">19</span> auf <span class=\"m\">10</span> statt auf <span class=\"m\">20</span> – zu weit weg vom echten Wert (<span class=\"m\">893</span>); „<span class=\"m\">40 · 20 = 800</span>“: Rundet <span class=\"m\">47</span> auf <span class=\"m\">40</span> ab und <span class=\"m\">19</span> auf <span class=\"m\">20</span> auf – einseitiges Runden ergibt einen schlechteren Überschlag; „<span class=\"m\">47 · 20 = 940</span>“: Ist keine Überschlagsrechnung mit gerundeten Zahlen, da <span class=\"m\">47</span> nicht gerundet wurde."
+   "s": "Richtig ist „<span class=\"m\">50 · 20 = 1 000</span>“. <span class=\"m\">47 ≈ 50</span> und <span class=\"m\">19 ≈ 20</span>. „40 · 20 = 800“: <span class=\"m\">47</span> abgerundet. „50 · 10 = 500“: <span class=\"m\">19</span> abgerundet. „47 · 20 = 940“: <span class=\"m\">47</span> nicht gerundet."
   },
   {
    "b": 0,
@@ -19725,7 +19725,7 @@ var Q7_BASAL = {
     "<span class=\"m\">38 + 17</span>"
    ],
    "r": 3,
-   "s": "Richtig ist „<span class=\"m\">38 + 17</span>“. Typische Fehler: „<span class=\"m\">17 − 38</span>“ verwechselt Kommutativgesetz mit Vorzeichenwechsel; „<span class=\"m\">17 + (38 + 0)</span>“ zeigt das Assoziativgesetz (Nulladdition); „<span class=\"m\">(17 + 38) + 1</span>“ verändert den Wert des Ausdrucks."
+   "s": "Richtig ist „<span class=\"m\">38 + 17</span>“. Beim Kommutativgesetz werden die Summanden vertauscht. „17 − 38“: Rechenzeichen geändert. „(17 + 38) + 1“: Der Wert ändert sich. „17 + (38 + 0)“: Der Wert stimmt, die Reihenfolge ist aber nicht vertauscht."
   },
   {
    "b": 0,
@@ -19845,7 +19845,7 @@ var Q7_BASAL = {
     "schief"
    ],
    "r": 0,
-   "s": "Richtig ist „orthogonal“. Typische Fehler: „parallel“ (parallel) wäre korrekt, wenn sich die Geraden gar nicht schneiden; „identisch“ (identisch) bedeutet, die Geraden sind dieselbe Gerade; „schief“ (schief) ist kein Fachbegriff für Geraden in der Ebene – Verwechslung mit dem Alltagswort."
+   "s": "Richtig ist „orthogonal“. „parallel“: Parallele Geraden schneiden sich nicht. „identisch“: Das wäre zweimal dieselbe Gerade. „schief“: Kein Fachbegriff für zwei Geraden in der Ebene."
   },
   {
    "b": 0,
@@ -19985,11 +19985,11 @@ var Q7_BASAL = {
    "a": [
     "<span class=\"m\">132 <span class=\"mt\">cm</span><sup>3</sup></span>",
     "<span class=\"m\">80 <span class=\"mt\">cm</span><sup>3</sup></span>",
-    "<span class=\"m\">30 <span class=\"mt\">cm</span><sup>3</sup></span>",
+    "<span class=\"m\">15 <span class=\"mt\">cm</span><sup>3</sup></span>",
     "<span class=\"m\">40 <span class=\"mt\">cm</span><sup>3</sup></span>"
    ],
    "r": 1,
-   "s": "Richtig ist „<span class=\"m\">80 <span class=\"mt\">cm</span><sup>3</sup></span>“. <span class=\"m\"><i>V</i> = 8 · 5 · 2 = 80 <span class=\"mt\">cm</span><sup>3</sup></span>. „40 cm³“: Nur die Grundfläche <span class=\"m\">8 · 5</span>. „132 cm³“: Die Oberfläche berechnet. „30 cm³“: Kanten addiert statt multipliziert."
+   "s": "Richtig ist „<span class=\"m\">80 <span class=\"mt\">cm</span><sup>3</sup></span>“. <span class=\"m\"><i>V</i> = 8 · 5 · 2 = 80 <span class=\"mt\">cm</span><sup>3</sup></span>. „40 cm³“: Nur die Grundfläche <span class=\"m\">8 · 5</span>. „132 cm³“: Die Oberfläche berechnet. „15 cm³“: Kanten addiert statt multipliziert."
   },
   {
    "b": 0,
@@ -20277,7 +20277,7 @@ var Q7_BASAL = {
     "<span class=\"m\"><span class=\"fr\"><span class=\"fz\">28</span><span class=\"fn\">6</span></span>  <span class=\"mt\">km</span></span>"
    ],
    "r": 1,
-   "s": "Richtig ist „<span class=\"m\"><span class=\"fr\"><span class=\"fz\">9</span><span class=\"fn\">2</span></span>  <span class=\"mt\">km</span></span>“. Typische Fehler: „<span class=\"m\">4  <span class=\"mt\">km</span></span>“: Schüler wählt den dritten Wert aus der unsortierten Liste statt zu sortieren. „<span class=\"m\">5  <span class=\"mt\">km</span></span>“: Nach Sortieren (<span class=\"m\">2, 3, 4, 5, 6, 8</span>) sind die mittleren Werte <span class=\"m\">4</span> und <span class=\"m\">5</span>; Schüler nimmt nur den größeren der beiden. „<span class=\"m\"><span class=\"fr\"><span class=\"fz\">28</span><span class=\"fn\">6</span></span>  <span class=\"mt\">km</span></span>“: Das ist der Mittelwert (<span class=\"m\"><span class=\"fr\"><span class=\"fz\">28</span><span class=\"fn\">6</span></span></span>), also Verwechslung von Median und arithmetischem Mittel."
+   "s": "Richtig ist „<span class=\"m\"><span class=\"fr\"><span class=\"fz\">9</span><span class=\"fn\">2</span></span>  <span class=\"mt\">km</span></span>“. Sortiert: <span class=\"m\">2, 3, 4, 5, 6, 8</span>. Der Median liegt in der Mitte zwischen <span class=\"m\">4</span> und <span class=\"m\">5</span>. „4 km“ und „5 km“: Nur einen der beiden mittleren Werte genommen. <span class=\"m\"><span class=\"fr\"><span class=\"fz\">28</span><span class=\"fn\">6</span></span></span> km ist das arithmetische Mittel."
   },
   {
    "b": 1,
@@ -20305,7 +20305,7 @@ var Q7_BASAL = {
   },
   {
    "b": 1,
-   "q": "Ein Taucher befindet sich auf einer Tiefe von <span class=\"m\">−12 <span class=\"mt\">m</span></span>. Bestimme, wie viele Meter der Taucher unter der Wasseroberfläche ist.",
+   "q": "Ein Taucher befindet sich auf einer Höhe von <span class=\"m\">−12</span> m. Bestimme, wie viele Meter der Taucher unter der Wasseroberfläche ist.",
    "a": [
     "<span class=\"m\">−12 <span class=\"mt\">m</span></span>",
     "<span class=\"m\">144 <span class=\"mt\">m</span></span>",
@@ -20313,7 +20313,7 @@ var Q7_BASAL = {
     "<span class=\"m\">12 <span class=\"mt\">m</span></span>"
    ],
    "r": 3,
-   "s": "Richtig ist „<span class=\"m\">12 <span class=\"mt\">m</span></span>“. Typische Fehler: „<span class=\"m\">−12 <span class=\"mt\">m</span></span>“: Schüler übernehmen den negativen Wert direkt, ohne den Betrag zu bilden. „<span class=\"m\">144 <span class=\"mt\">m</span></span>“: Schüler quadrieren die Zahl <span class=\"m\">(−12)<sup>2</sup> = 144</span> anstatt den Betrag zu bestimmen. „<span class=\"m\">6 <span class=\"mt\">m</span></span>“: Schüler halbieren den Zahlenwert fälschlicherweise."
+   "s": "Richtig ist „<span class=\"m\">12 <span class=\"mt\">m</span></span>“. Gesucht ist der Abstand zu <span class=\"m\">0</span>, also der Betrag <span class=\"m\">12</span>. „−12 m“: Ein Abstand ist nie negativ. „144 m“: Quadriert. „6 m“: Halbiert."
   },
   {
    "b": 2,
@@ -20325,7 +20325,7 @@ var Q7_BASAL = {
     "<span class=\"m\">280 <span class=\"mt\">km</span></span>"
    ],
    "r": 1,
-   "s": "Richtig ist „<span class=\"m\">420 <span class=\"mt\">km</span></span>“. Typische Fehler: „<span class=\"m\">360 <span class=\"mt\">km</span></span>“: Fehler beim Dreisatz – Schüler rechnen <span class=\"m\">240 · <span class=\"fr\"><span class=\"fz\">3</span><span class=\"fn\">2</span></span></span> statt <span class=\"m\">· <span class=\"fr\"><span class=\"fz\">7</span><span class=\"fn\">4</span></span></span>. „<span class=\"m\">480 <span class=\"mt\">km</span></span>“: Schüler verdoppeln nur den Ausgangswert. „<span class=\"m\">280 <span class=\"mt\">km</span></span>“: Schüler addieren <span class=\"m\">240 + 4 · (7−4) = 252</span> oder rechnen <span class=\"m\">40 · 7 = 280</span> mit falschem Einheitswert (<span class=\"m\">240 : 6 = 40</span> statt <span class=\"m\">: 4 = 60</span>)."
+   "s": "Richtig ist „<span class=\"m\">420 <span class=\"mt\">km</span></span>“. In <span class=\"m\">1</span> Stunde <span class=\"m\">240 : 4 = 60</span> km, in <span class=\"m\">7</span> Stunden <span class=\"m\">7 · 60 = 420</span> km. „480 km“: Nur verdoppelt. „360 km“: Mit <span class=\"m\">6</span> statt <span class=\"m\">7</span> Stunden gerechnet. „280 km“: Mit <span class=\"m\">40</span> km pro Stunde gerechnet."
   },
   {
    "b": 2,
@@ -20337,7 +20337,7 @@ var Q7_BASAL = {
     "<span class=\"m\">9</span> Tage"
    ],
    "r": 3,
-   "s": "Richtig ist „<span class=\"m\">9</span> Tage“. Typische Fehler: „<span class=\"m\">25</span> Tage“: Schüler rechnen proportional statt antiproportional: <span class=\"m\"><span class=\"fr\"><span class=\"fz\">10</span><span class=\"fn\">6</span></span> · 15 = 25</span>. „<span class=\"m\">10</span> Tage“: Schüler subtrahieren die Differenz der Arbeiter von den Tagen: <span class=\"m\">15 − (10−6) = 11</span> oder runden intuitiv auf <span class=\"m\">10</span>. „<span class=\"m\">12</span> Tage“: Schüler teilen durch <span class=\"m\"><span class=\"fr\"><span class=\"fz\">10</span><span class=\"fn\">6</span></span></span> falsch und erhalten <span class=\"m\">12</span> durch eine fehlerhafte Kürzung."
+   "s": "Richtig ist „<span class=\"m\">9</span> Tage“. <span class=\"m\">6 · 15 = 90</span> Arbeitstage, geteilt durch <span class=\"m\">10</span> Arbeiter sind <span class=\"m\">9</span> Tage. „25 Tage“: Proportional gerechnet. „10 Tage“ und „12 Tage“: Geschätzt statt gerechnet."
   },
   {
    "b": 2,
@@ -20353,15 +20353,15 @@ var Q7_BASAL = {
   },
   {
    "b": 2,
-   "q": "Bestimme den Grundwert: In einer Klasse sind <span class=\"m\">12</span> Schülerinnen und Schüler krank. Das sind <span class=\"m\"> 30 %</span> der Klasse. Wie viele Schülerinnen und Schüler hat die Klasse insgesamt?",
+   "q": "Bestimme den Grundwert: In einer Klasse sind <span class=\"m\">6</span> Schülerinnen und Schüler krank. Das sind <span class=\"m\">20 %</span> der Klasse. Wie viele Schülerinnen und Schüler hat die Klasse insgesamt?",
    "a": [
-    "<span class=\"m\">3,6</span>",
-    "<span class=\"m\">40</span>",
-    "<span class=\"m\">42</span>",
-    "<span class=\"m\">36</span>"
+    "<span class=\"m\">1,2</span>",
+    "<span class=\"m\">30</span>",
+    "<span class=\"m\">26</span>",
+    "<span class=\"m\">12</span>"
    ],
    "r": 1,
-   "s": "Richtig ist „<span class=\"m\">40</span>“. Typische Fehler: „<span class=\"m\">3,6</span>“: Prozentwert mit Prozentsatz multipliziert (<span class=\"m\">12 · 0,3</span>); „<span class=\"m\">42</span>“: Prozentwert zum Prozentsatz addiert (<span class=\"m\">12 + 30</span>); „<span class=\"m\">36</span>“: Prozentwert mit Prozentsatz multipliziert ohne Komma (<span class=\"m\">12 · 3</span>)"
+   "s": "Richtig ist „<span class=\"m\">30</span>“. <span class=\"m\">20 %</span> sind <span class=\"m\">6</span>, also sind <span class=\"m\">100 %</span> das Fünffache: <span class=\"m\">5 · 6 = 30</span>. „1,2“: <span class=\"m\">20 %</span> von <span class=\"m\">6</span> berechnet. „26“: <span class=\"m\">6 + 20</span> gerechnet. „12“: Nur verdoppelt."
   },
   {
    "b": 2,
@@ -20481,7 +20481,7 @@ var Q7_BASAL = {
     "<span class=\"m\">7 242</span>"
    ],
    "r": 2,
-   "s": "Richtig ist „<span class=\"m\">7 452</span>“. Typische Fehler: „<span class=\"m\">7 352</span>“: Fehler beim Addieren der Teilprodukte (324·20=6480, 324·3=972, Summe falsch); „<span class=\"m\">6 480</span>“: Nur 324·20 berechnet, 324·3 vergessen; „<span class=\"m\">7 242</span>“: Vorzeichenfehler oder Übertragssfehler bei der Addition der Teilprodukte"
+   "s": "Richtig ist „<span class=\"m\">7 452</span>“. <span class=\"m\">324 · 20 = 6 480</span> und <span class=\"m\">324 · 3 = 972</span>, zusammen <span class=\"m\">7 452</span>. „6 480“: <span class=\"m\">324 · 3</span> vergessen. „7 352“ und „7 242“: Fehler beim Addieren der Teilprodukte."
   },
   {
    "b": 0,
@@ -20649,7 +20649,7 @@ var Q7_BASAL = {
     "<span class=\"m\">54</span>"
    ],
    "r": 0,
-   "s": "Richtig ist „<span class=\"m\">30</span>“. Typische Fehler: „<span class=\"m\">42</span>“: Klammer korrekt, aber dann 8·(3+6)=8·9=72, Punkt-vor-Strich ignoriert. „<span class=\"m\">18</span>“: Klammer vergessen, nur 4·3+6=18. „<span class=\"m\">54</span>“: Klammer korrekt, aber 8·(3+6)=8·6=48 oder 8·(6+3)=54 (Addition vor Multiplikation)."
+   "s": "Richtig ist „<span class=\"m\">30</span>“. Erst die Klammer: <span class=\"m\">8</span>, dann <span class=\"m\">8 · 3 = 24</span>, dann <span class=\"m\">24 + 6 = 30</span>. „18“: Klammer nicht beachtet, <span class=\"m\">4 · 3 + 6</span>. „42“ und „54“: Rechenfehler."
   },
   {
    "b": 0,
@@ -20701,7 +20701,7 @@ var Q7_BASAL = {
   },
   {
    "b": 0,
-   "q": "In einer Klasse wurde die Lieblingsfarbe aller <span class=\"m\">28</span> Schülerinnen und Schüler erfragt. Die Strichliste zeigt die Ergebnisse: Blau: <span class=\"m\"><span class=\"mt\">|||| |||||</span></span>, Rot: <span class=\"m\"><span class=\"mt\">|||| ||</span></span>, Grün: <span class=\"m\"><span class=\"mt\">||||</span></span>, Gelb: <span class=\"m\"><span class=\"mt\">|||| |</span></span>. Wie viele Schüler haben <b>Blau</b> als Lieblingsfarbe angegeben?",
+   "q": "In einer Klasse wurde die Lieblingsfarbe aller 28 Schülerinnen und Schüler erfragt. Die Strichliste zeigt die Ergebnisse:<table class=\"qtab\"><tr><td>Blau</td><td>Rot</td><td>Grün</td><td>Gelb</td></tr><tr><td><span style=\"text-decoration:line-through\">||||</span> <span style=\"text-decoration:line-through\">||||</span> </td><td><span style=\"text-decoration:line-through\">||||</span> ||</td><td><span style=\"text-decoration:line-through\">||||</span> </td><td><span style=\"text-decoration:line-through\">||||</span> |</td></tr></table>Wie viele haben <b>Blau</b> angegeben?",
    "a": [
     "<span class=\"m\">8</span>",
     "<span class=\"m\">10</span>",
@@ -20709,7 +20709,7 @@ var Q7_BASAL = {
     "<span class=\"m\">11</span>"
    ],
    "r": 1,
-   "s": "Richtig ist „<span class=\"m\">10</span>“. Typische Fehler: „<span class=\"m\">8</span>“: Fehler beim Zählen der Striche – nur 8 statt 10 gezählt. „<span class=\"m\">9</span>“: 9 entsteht, wenn ein Bündel als 4 statt 5 gezählt wird. „<span class=\"m\">11</span>“: 11 entsteht durch Doppelzählen eines Strichs. Richtig: <span class=\"m\"><span class=\"mt\">|||| ||||| </span> = 5 + 5 = 10</span>."
+   "s": "Richtig ist „<span class=\"m\">10</span>“. Ein durchgestrichenes Bündel steht für <span class=\"m\">5</span>, also <span class=\"m\">5 + 5 = 10</span>. „8“: Den Querstrich nicht mitgezählt. „9“ und „11“: Verzählt."
   },
   {
    "b": 0,
@@ -20781,7 +20781,7 @@ var Q7_BASAL = {
     "<span class=\"m\">40 <span class=\"mt\">cm</span></span>"
    ],
    "r": 0,
-   "s": "Richtig ist „<span class=\"m\">40 <span class=\"mt\">cm</span><sup>2</sup></span>“. Typische Fehler: „<span class=\"m\">26 <span class=\"mt\">cm</span><sup>2</sup></span>“: Umfang-Formel statt Flächenformel verwendet (<span class=\"m\">2·(8+5)=26</span>). „<span class=\"m\">13 <span class=\"mt\">cm</span><sup>2</sup></span>“: Seiten addiert statt multipliziert und halbiert (<span class=\"m\"><span class=\"fr\"><span class=\"fz\">8+5</span><span class=\"fn\">1</span></span>=13</span>). „<span class=\"m\">40 <span class=\"mt\">cm</span></span>“: Richtiges Ergebnis, aber falsche Einheit (cm statt cm²)."
+   "s": "Richtig ist „<span class=\"m\">40 <span class=\"mt\">cm</span><sup>2</sup></span>“. <span class=\"m\">8 · 5 = 40</span>. „26 cm²“: Den Umfang <span class=\"m\">2 · (8 + 5)</span> berechnet. „13 cm²“: Nur <span class=\"m\">8 + 5</span> gerechnet. „40 cm“: Die Einheit für Flächen ist cm²."
   },
   {
    "b": 0,
@@ -20793,7 +20793,7 @@ var Q7_BASAL = {
     "<span class=\"m\">38 <span class=\"mt\">m</span></span>"
    ],
    "r": 3,
-   "s": "Richtig ist „<span class=\"m\">38 <span class=\"mt\">m</span></span>“. Typische Fehler: „<span class=\"m\">84 <span class=\"mt\">m</span></span>“: Flächeninhalt statt Umfang berechnet (<span class=\"m\">12· 7=84</span>). „<span class=\"m\">19 <span class=\"mt\">m</span></span>“: Nur <span class=\"m\">12+7=19</span>, also nur zwei Seiten addiert (Faktor 2 vergessen). „<span class=\"m\">34 <span class=\"mt\">m</span></span>“: <span class=\"m\">2· 12 + 7 = 31</span> – Breite nur einmal gezählt, oder Rechenfehler <span class=\"m\">2·(12+5)</span>."
+   "s": "Richtig ist „<span class=\"m\">38 <span class=\"mt\">m</span></span>“. <span class=\"m\">2 · (12 + 7) = 38</span>. „84 m“: <span class=\"m\">12 · 7</span> gerechnet, das gehört zum Flächeninhalt. „19 m“: Nur zwei Seiten addiert. „34 m“: Rechenfehler."
   },
   {
    "b": 0,
@@ -20811,13 +20811,13 @@ var Q7_BASAL = {
    "b": 0,
    "q": "Lena kauft im Supermarkt ein und bezahlt <span class=\"m\">2   <span class=\"mt\">€</span></span> und <span class=\"m\">75   <span class=\"mt\">ct</span></span>. Welche Aussage ist richtig?",
    "a": [
-    "Lena bezahlt <span class=\"m\">275   <span class=\"mt\">ct</span></span>.",
+    "Lena bezahlt <span class=\"m\">77</span> ct.",
     "Lena bezahlt <span class=\"m\">2 075   <span class=\"mt\">ct</span></span>.",
     "Lena bezahlt <span class=\"m\">27,5   <span class=\"mt\">€</span></span>.",
     "Lena bezahlt <span class=\"m\">2,75   <span class=\"mt\">€</span></span>."
    ],
    "r": 3,
-   "s": "Richtig ist „Lena bezahlt <span class=\"m\">2,75   <span class=\"mt\">€</span></span>.“. Typische Fehler: „Lena bezahlt <span class=\"m\">275   <span class=\"mt\">ct</span></span>.“: <span class=\"m\">2   <span class=\"mt\">€</span></span> fälschlicherweise als <span class=\"m\">2   <span class=\"mt\">ct</span></span> behandelt, ergibt <span class=\"m\">2 + 75 = 77 …</span>, oder Euro-Betrag einfach aneinandergehängt; „Lena bezahlt <span class=\"m\">2 075   <span class=\"mt\">ct</span></span>.“: 2 Euro als 2 000 ct und dann 2 000 + 75 = 2 075 (Kommafehler, korrekt wären 275 ct); „Lena bezahlt <span class=\"m\">27,5   <span class=\"mt\">€</span></span>.“: Komma um eine Stelle verschoben"
+   "s": "Richtig ist „Lena bezahlt <span class=\"m\">2,75   <span class=\"mt\">€</span></span>.“. <span class=\"m\">2</span> € sind <span class=\"m\">200</span> ct, zusammen <span class=\"m\">275</span> ct oder <span class=\"m\">2,75</span> €. „77 ct“: <span class=\"m\">2</span> € wie <span class=\"m\">2</span> ct behandelt. „2 075 ct“: <span class=\"m\">2</span> € als <span class=\"m\">2 000</span> ct gerechnet. „27,5 €“: Komma um eine Stelle verschoben."
   },
   {
    "b": 0,
@@ -20881,7 +20881,7 @@ var Q7_BASAL = {
   },
   {
    "b": 0,
-   "q": "Eine Schachtel hat die Form eines Würfels mit der Kantenlänge <span class=\"m\"><i>a</i> = 6 <span class=\"mt\">cm</span></span>. Welche Aussage über das Volumen ist richtig?<div class=\"qbildbox\"><svg class=\"qbild\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 180\" style=\"font-family:Arial,sans-serif;font-size:11px\"><polygon points=\"80.0,95.0 180.0,95.0 180.0,-5.0 80.0,-5.0\" fill=\"white\" stroke=\"#6b7280\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\" fill-opacity=\"0\"/><line x1=\"30.0\" y1=\"130.0\" x2=\"80.0\" y2=\"95.0\" stroke=\"#374151\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><line x1=\"130.0\" y1=\"130.0\" x2=\"180.0\" y2=\"95.0\" stroke=\"#374151\" stroke-width=\"1.2\" /><line x1=\"130.0\" y1=\"30.0\" x2=\"180.0\" y2=\"-5.0\" stroke=\"#374151\" stroke-width=\"1.2\" /><line x1=\"30.0\" y1=\"30.0\" x2=\"80.0\" y2=\"-5.0\" stroke=\"#374151\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><polygon points=\"30.0,130.0 130.0,130.0 130.0,30.0 30.0,30.0\" fill=\"#dbeafe\" stroke=\"#374151\" stroke-width=\"2\"/><polygon points=\"30.0,30.0 130.0,30.0 180.0,-5.0 80.0,-5.0\" fill=\"#dbeafe\" fill-opacity=\"0.6\" stroke=\"#374151\" stroke-width=\"2\"/><polygon points=\"130.0,130.0 180.0,95.0 180.0,-5.0 130.0,30.0\" fill=\"#dbeafe\" fill-opacity=\"0.4\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"80.0\" y=\"144.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-weight=\"bold\" fill=\"#1f2937\" style=\"paint-order:stroke;stroke:white;stroke-width:3\">a=6</text><text x=\"148.0\" y=\"80.0\" text-anchor=\"start\" dominant-baseline=\"middle\" font-weight=\"bold\" fill=\"#1f2937\" style=\"paint-order:stroke;stroke:white;stroke-width:3\">h=6</text><text x=\"159.0\" y=\"106.5\" text-anchor=\"start\" dominant-baseline=\"middle\" font-weight=\"bold\" fill=\"#1f2937\" style=\"paint-order:stroke;stroke:white;stroke-width:3\">b=6</text></svg></div>",
+   "q": "Eine Schachtel hat die Form eines Würfels mit der Kantenlänge <span class=\"m\"><i>a</i> = 6 <span class=\"mt\">cm</span></span>. Welche Aussage über das Volumen ist richtig?",
    "a": [
     "Das Volumen beträgt <span class=\"m\">18 <span class=\"mt\">cm</span><sup>3</sup></span>, denn <span class=\"m\"><i>V</i> = 3 · <i>a</i></span>.",
     "Das Volumen beträgt <span class=\"m\">36 <span class=\"mt\">cm</span><sup>3</sup></span>, denn <span class=\"m\"><i>V</i> = <i>a</i><sup>2</sup> · 6</span>.",
@@ -20965,15 +20965,15 @@ var Q7_BASAL = {
   },
   {
    "b": 0,
-   "q": "Welches Bruchrechteck zeigt den Anteil <span class=\"m\"><span class=\"fr\"><span class=\"fz\">3</span><span class=\"fn\">8</span></span></span> des Ganzen korrekt?<div class=\"qbildbox\"><svg class=\"qbild\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 110\" style=\"font-family:Arial,sans-serif;font-size:11px\"><rect x=\"12.0\" y=\"27.0\" width=\"22.0\" height=\"40.0\" fill=\"#dbeafe\" stroke=\"#374151\" stroke-width=\"1.5\"/><rect x=\"34.0\" y=\"27.0\" width=\"22.0\" height=\"40.0\" fill=\"#dbeafe\" stroke=\"#374151\" stroke-width=\"1.5\"/><rect x=\"56.0\" y=\"27.0\" width=\"22.0\" height=\"40.0\" fill=\"#dbeafe\" stroke=\"#374151\" stroke-width=\"1.5\"/><rect x=\"78.0\" y=\"27.0\" width=\"22.0\" height=\"40.0\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.5\"/><rect x=\"100.0\" y=\"27.0\" width=\"22.0\" height=\"40.0\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.5\"/><rect x=\"122.0\" y=\"27.0\" width=\"22.0\" height=\"40.0\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.5\"/><rect x=\"144.0\" y=\"27.0\" width=\"22.0\" height=\"40.0\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.5\"/><rect x=\"166.0\" y=\"27.0\" width=\"22.0\" height=\"40.0\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.5\"/><text x=\"100\" y=\"85.0\" text-anchor=\"middle\" fill=\"#1f2937\" font-size=\"13\" font-weight=\"bold\">3/8</text></svg></div>",
+   "q": "Welcher Anteil des Rechtecks ist gefärbt?<div class=\"qbildbox\"><svg class=\"qbild\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 110\" style=\"font-family:Arial,sans-serif;font-size:11px\"><rect x=\"12.0\" y=\"27.0\" width=\"22.0\" height=\"40.0\" fill=\"#dbeafe\" stroke=\"#374151\" stroke-width=\"1.5\"/><rect x=\"34.0\" y=\"27.0\" width=\"22.0\" height=\"40.0\" fill=\"#dbeafe\" stroke=\"#374151\" stroke-width=\"1.5\"/><rect x=\"56.0\" y=\"27.0\" width=\"22.0\" height=\"40.0\" fill=\"#dbeafe\" stroke=\"#374151\" stroke-width=\"1.5\"/><rect x=\"78.0\" y=\"27.0\" width=\"22.0\" height=\"40.0\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.5\"/><rect x=\"100.0\" y=\"27.0\" width=\"22.0\" height=\"40.0\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.5\"/><rect x=\"122.0\" y=\"27.0\" width=\"22.0\" height=\"40.0\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.5\"/><rect x=\"144.0\" y=\"27.0\" width=\"22.0\" height=\"40.0\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.5\"/><rect x=\"166.0\" y=\"27.0\" width=\"22.0\" height=\"40.0\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.5\"/></svg></div>",
    "a": [
-    "3 von 5 Teile sind gefärbt",
-    "5 von 8 Teile sind gefärbt",
-    "8 von 3 Teile sind gefärbt",
-    "3 von 8 Teile sind gefärbt"
+    "<span class=\"m\">3</span> von <span class=\"m\">5</span> Teilen",
+    "<span class=\"m\">5</span> von <span class=\"m\">8</span> Teilen",
+    "<span class=\"m\">8</span> von <span class=\"m\">3</span> Teilen",
+    "<span class=\"m\">3</span> von <span class=\"m\">8</span> Teilen"
    ],
    "r": 3,
-   "s": "Richtig ist „3 von 8 Teile sind gefärbt“. Typische Fehler: „3 von 5 Teile sind gefärbt“: verwechselt Nenner mit der Differenz 8−3=5; „8 von 3 Teile sind gefärbt“: vertauscht Zähler und Nenner; „5 von 8 Teile sind gefärbt“: subtrahiert Zähler vom Nenner und nimmt diese Zahl als neuen Zähler."
+   "s": "Richtig ist „<span class=\"m\">3</span> von <span class=\"m\">8</span> Teilen“. <span class=\"m\">8</span> gleich große Teile, <span class=\"m\">3</span> davon sind gefärbt. „3 von 5 Teilen“: Gefärbte mit ungefärbten verglichen. „5 von 8 Teilen“: Die ungefärbten gezählt. „8 von 3 Teilen“: Vertauscht."
   },
   {
    "b": 0,
@@ -20991,13 +20991,13 @@ var Q7_BASAL = {
    "b": 0,
    "q": "Welcher Punkt auf der Zahlengeraden liegt genau bei <span class=\"m\"><span class=\"fr\"><span class=\"fz\">5</span><span class=\"fn\">4</span></span></span>?<div class=\"qbildbox\"><svg class=\"qbild\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 72\" style=\"font-family:Arial,sans-serif;font-size:11px\"><line x1=\"22\" y1=\"36\" x2=\"218\" y2=\"36\" stroke=\"#374151\" stroke-width=\"2\"/><polygon points=\"224,36 217,32 217,40\" fill=\"#374151\"/><line x1=\"22.0\" y1=\"31\" x2=\"22.0\" y2=\"41\" stroke=\"#374151\" stroke-width=\"1.5\"/><text x=\"22.0\" y=\"53\" text-anchor=\"middle\" fill=\"#1f2937\">0</text><line x1=\"85.3\" y1=\"31\" x2=\"85.3\" y2=\"41\" stroke=\"#374151\" stroke-width=\"1.5\"/><text x=\"85.3\" y=\"53\" text-anchor=\"middle\" fill=\"#1f2937\">1</text><line x1=\"148.7\" y1=\"31\" x2=\"148.7\" y2=\"41\" stroke=\"#374151\" stroke-width=\"1.5\"/><text x=\"148.7\" y=\"53\" text-anchor=\"middle\" fill=\"#1f2937\">2</text><line x1=\"212.0\" y1=\"31\" x2=\"212.0\" y2=\"41\" stroke=\"#374151\" stroke-width=\"1.5\"/><text x=\"212.0\" y=\"53\" text-anchor=\"middle\" fill=\"#1f2937\">3</text><circle cx=\"101.2\" cy=\"36\" r=\"5\" fill=\"#dc2626\" stroke=\"white\" stroke-width=\"1.5\"/><text x=\"101.2\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#dc2626\">P</text><circle cx=\"69.5\" cy=\"36\" r=\"5\" fill=\"#2563eb\" stroke=\"white\" stroke-width=\"1.5\"/><text x=\"69.5\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#2563eb\">Q</text><circle cx=\"117.0\" cy=\"36\" r=\"5\" fill=\"#16a34a\" stroke=\"white\" stroke-width=\"1.5\"/><text x=\"117.0\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#16a34a\">R</text><circle cx=\"47.3\" cy=\"36\" r=\"5\" fill=\"#ea580c\" stroke=\"white\" stroke-width=\"1.5\"/><text x=\"47.3\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#ea580c\">S</text></svg></div>",
    "a": [
-    "Punkt <span class=\"m\"><i>Q</i></span> bei <span class=\"m\"><span class=\"fr\"><span class=\"fz\">3</span><span class=\"fn\">4</span></span></span>",
-    "Punkt <span class=\"m\"><i>P</i></span> bei <span class=\"m\"><span class=\"fr\"><span class=\"fz\">5</span><span class=\"fn\">4</span></span></span>",
-    "Punkt <span class=\"m\"><i>R</i></span> bei <span class=\"m\"><span class=\"fr\"><span class=\"fz\">3</span><span class=\"fn\">2</span></span></span>",
-    "Punkt <span class=\"m\"><i>S</i></span> bei <span class=\"m\"><span class=\"fr\"><span class=\"fz\">2</span><span class=\"fn\">5</span></span></span>"
+    "Punkt Q",
+    "Punkt P",
+    "Punkt R",
+    "Punkt S"
    ],
    "r": 1,
-   "s": "Richtig ist „Punkt <span class=\"m\"><i>P</i></span> bei <span class=\"m\"><span class=\"fr\"><span class=\"fz\">5</span><span class=\"fn\">4</span></span></span>“. Typische Fehler: „Punkt <span class=\"m\"><i>Q</i></span> bei <span class=\"m\"><span class=\"fr\"><span class=\"fz\">3</span><span class=\"fn\">4</span></span></span>“ verwechselt Zähler 5 mit 3 (liest den Abstand zum nächsten ganzen als Bruch); „Punkt <span class=\"m\"><i>R</i></span> bei <span class=\"m\"><span class=\"fr\"><span class=\"fz\">3</span><span class=\"fn\">2</span></span></span>“ liest <span class=\"m\"><span class=\"fr\"><span class=\"fz\">5</span><span class=\"fn\">4</span></span>=1,5</span> statt <span class=\"m\">1,25</span>, also Verwechslung mit <span class=\"m\"><span class=\"fr\"><span class=\"fz\">6</span><span class=\"fn\">4</span></span>=<span class=\"fr\"><span class=\"fz\">3</span><span class=\"fn\">2</span></span></span>; „Punkt <span class=\"m\"><i>S</i></span> bei <span class=\"m\"><span class=\"fr\"><span class=\"fz\">2</span><span class=\"fn\">5</span></span></span>“ dreht Zähler und Nenner um."
+   "s": "Richtig ist „Punkt P“. <span class=\"m\"><span class=\"fr\"><span class=\"fz\">5</span><span class=\"fn\">4</span></span> = 1,25</span>, also ein Viertel hinter der <span class=\"m\">1</span>. „Punkt Q“ liegt bei <span class=\"m\"><span class=\"fr\"><span class=\"fz\">3</span><span class=\"fn\">4</span></span></span>, „Punkt R“ bei <span class=\"m\"><span class=\"fr\"><span class=\"fz\">3</span><span class=\"fn\">2</span></span></span>, „Punkt S“ bei <span class=\"m\"><span class=\"fr\"><span class=\"fz\">2</span><span class=\"fn\">5</span></span></span>."
   },
   {
    "b": 0,
@@ -21069,7 +21069,7 @@ var Q7_BASAL = {
     "<span class=\"m\"><span class=\"fr\"><span class=\"fz\">2</span><span class=\"fn\">3</span></span></span>"
    ],
    "r": 0,
-   "s": "Richtig ist „<span class=\"m\"><span class=\"fr\"><span class=\"fz\">1</span><span class=\"fn\">2</span></span></span>“. Typische Fehler: „<span class=\"m\"><span class=\"fr\"><span class=\"fz\">25</span><span class=\"fn\">18</span></span></span>“: Der Kehrwert wird nicht gebildet, stattdessen werden die Brüche direkt multipliziert (5·5=25, 6·3=18). „<span class=\"m\"><span class=\"fr\"><span class=\"fz\">1</span><span class=\"fn\">3</span></span></span>“: Zähler und Nenner werden jeweils dividiert (5:5=1, 6:3=2) – falsche Methode. „<span class=\"m\"><span class=\"fr\"><span class=\"fz\">2</span><span class=\"fn\">3</span></span></span>“: Kehrwert wird gebildet, aber Nenner und Zähler des Kehrwerts werden vertauscht (Division durch 3/5 statt 3/5 korrekt angewendet, Rechenfehler beim Kürzen)."
+   "s": "Richtig ist „<span class=\"m\"><span class=\"fr\"><span class=\"fz\">1</span><span class=\"fn\">2</span></span></span>“. Mit dem Kehrwert: <span class=\"m\"><span class=\"fr\"><span class=\"fz\">5</span><span class=\"fn\">6</span></span> · <span class=\"fr\"><span class=\"fz\">3</span><span class=\"fn\">5</span></span> = <span class=\"fr\"><span class=\"fz\">15</span><span class=\"fn\">30</span></span> = <span class=\"fr\"><span class=\"fz\">1</span><span class=\"fn\">2</span></span></span>. „25/18“: Ohne Kehrwert multipliziert. „1/3“ und „2/3“: Rechenfehler beim Kürzen."
   },
   {
    "b": 0,
@@ -21261,7 +21261,7 @@ var Q7_BASAL = {
     "<span class=\"m\"><i>y</i> = −2<i>x</i> − 1</span>"
    ],
    "r": 0,
-   "s": "Richtig ist „<span class=\"m\"><i>y</i> = 2<i>x</i> − 1</span>“. Typische Fehler: „<span class=\"m\"><i>y</i> = <i>x</i> − 1</span>“: Steigung falsch berechnet (nur auf einen Schritt geachtet, Steigung 1 statt 2). „<span class=\"m\"><i>y</i> = 2<i>x</i> + 1</span>“: Vorzeichen des y-Achsenabschnitts vertauscht (+1 statt −1). „<span class=\"m\"><i>y</i> = −2<i>x</i> − 1</span>“: Vorzeichen der Steigung falsch (fallend statt steigend)."
+   "s": "Richtig ist „<span class=\"m\"><i>y</i> = 2<i>x</i> − 1</span>“. Pro Schritt wächst <span class=\"m\"><i>y</i></span> um <span class=\"m\">2</span>, bei <span class=\"m\"><i>x</i> = 0</span> ist <span class=\"m\"><i>y</i> = −1</span>. „y = x − 1“: Der Schritt ist <span class=\"m\">2</span>, nicht <span class=\"m\">1</span>. „y = 2x + 1“: Bei <span class=\"m\"><i>x</i> = 0</span> käme <span class=\"m\">1</span> heraus. „y = −2x − 1“: Die Werte würden fallen."
   },
   {
    "b": 2,
@@ -21273,7 +21273,7 @@ var Q7_BASAL = {
     "<span class=\"m\"><i>y</i> = 3,00<i>x</i> + 1,50</span>"
    ],
    "r": 2,
-   "s": "Richtig ist „<span class=\"m\"><i>y</i> = 1,50<i>x</i> + 3,00</span>“. Typische Fehler: „<span class=\"m\"><i>y</i> = 3,00 · <i>x</i></span>“: Grundgebühr als Steigung verwendet, y-Achsenabschnitt vergessen. „<span class=\"m\"><i>y</i> = 1,50 · <i>x</i></span>“: Grundgebühr komplett ignoriert, kein y-Achsenabschnitt. „<span class=\"m\"><i>y</i> = 3,00<i>x</i> + 1,50</span>“: Grundgebühr und Preis pro km vertauscht (3,00 als Steigung statt 1,50)."
+   "s": "Richtig ist „<span class=\"m\"><i>y</i> = 1,50<i>x</i> + 3,00</span>“. <span class=\"m\">1,50</span> € kommen mit jedem Kilometer dazu, <span class=\"m\">3,00</span> € nur einmal. „y = 3,00 · x“: Grundgebühr mit den Kilometern multipliziert. „y = 1,50 · x“: Grundgebühr vergessen. „y = 3,00x + 1,50“: Beides vertauscht."
   },
   {
    "b": 2,
@@ -21313,7 +21313,7 @@ var Q7_BASAL = {
   },
   {
    "b": 3,
-   "q": "Zwei Parallelen werden von einer Geraden geschnitten. Der eingezeichnete Winkel <span class=\"m\">α = 65°</span> liegt oben. Welche Aussage über den Stufenwinkel <span class=\"m\">β</span> (unten, gleiche Seite) ist richtig?<div class=\"qbildbox\"><svg class=\"qbild\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 200\" style=\"font-family:Arial,sans-serif;font-size:11px\"><line x1=\"15\" y1=\"65\" x2=\"205\" y2=\"65\" stroke=\"#374151\" stroke-width=\"2\"/><line x1=\"45\" y1=\"59\" x2=\"52\" y2=\"65\" stroke=\"#374151\" stroke-width=\"1.5\"/><line x1=\"45\" y1=\"71\" x2=\"52\" y2=\"65\" stroke=\"#374151\" stroke-width=\"1.5\"/><line x1=\"165\" y1=\"59\" x2=\"172\" y2=\"65\" stroke=\"#374151\" stroke-width=\"1.5\"/><line x1=\"165\" y1=\"71\" x2=\"172\" y2=\"65\" stroke=\"#374151\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"145\" x2=\"205\" y2=\"145\" stroke=\"#374151\" stroke-width=\"2\"/><line x1=\"45\" y1=\"139\" x2=\"52\" y2=\"145\" stroke=\"#374151\" stroke-width=\"1.5\"/><line x1=\"45\" y1=\"151\" x2=\"52\" y2=\"145\" stroke=\"#374151\" stroke-width=\"1.5\"/><line x1=\"165\" y1=\"139\" x2=\"172\" y2=\"145\" stroke=\"#374151\" stroke-width=\"1.5\"/><line x1=\"165\" y1=\"151\" x2=\"172\" y2=\"145\" stroke=\"#374151\" stroke-width=\"1.5\"/><line x1=\"100.0\" y1=\"35.0\" x2=\"165.3\" y2=\"175.0\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M 114.0,65.0 A 24,24 0 0,0 100.1,43.2\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"122.0\" y=\"44.6\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#2563eb\" font-size=\"13\" font-style=\"italic\" font-weight=\"bold\">α</text><path d=\"M 151.3,145.0 A 24,24 0 0,0 137.4,123.2\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"159.4\" y=\"124.6\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#2563eb\" font-size=\"13\" font-style=\"italic\" font-weight=\"bold\">β</text></svg></div>",
+   "q": "Zwei Parallelen werden von einer Geraden geschnitten. Der eingezeichnete Winkel <span class=\"m\">α = 65°</span> liegt oben. Welche Aussage über den Stufenwinkel <span class=\"m\">β</span> (unten, gleiche Seite) ist richtig?<div class=\"qbildbox\"><svg class=\"qbild\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 200\" style=\"font-family:Arial,sans-serif;font-size:11px\"><line x1=\"15.0\" y1=\"65.0\" x2=\"205.0\" y2=\"65.0\" stroke=\"#374151\" stroke-width=\"2\"/><line x1=\"15.0\" y1=\"145.0\" x2=\"205.0\" y2=\"145.0\" stroke=\"#374151\" stroke-width=\"2\"/><line x1=\"141.3\" y1=\"30.0\" x2=\"71.4\" y2=\"180.0\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M 151,65 A 26,26 0 0,0 136,41.4\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"138.5\" y=\"56.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#2563eb\" font-size=\"13\" font-style=\"italic\" font-weight=\"bold\">α</text><path d=\"M 113.7,145 A 26,26 0 0,0 98.7,121.4\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"101.2\" y=\"136.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#2563eb\" font-size=\"13\" font-style=\"italic\" font-weight=\"bold\">β</text></svg></div>",
    "a": [
     "<span class=\"m\">β = 65°</span>, denn Stufenwinkel sind gleich groß",
     "<span class=\"m\">β = 25°</span>, denn <span class=\"m\">α + β = 90°</span>",
@@ -21337,7 +21337,7 @@ var Q7_BASAL = {
   },
   {
    "b": 3,
-   "q": "Zwei Parallelen werden von einer Transversalen geschnitten. Der Wechselwinkel zu <span class=\"m\">α = 73°</span> liegt auf der gegenüberliegenden Seite der Transversalen zwischen den Parallelen. Entscheide: Welcher Wert hat der Wechselwinkel <span class=\"m\">β</span>?<div class=\"qbildbox\"><svg class=\"qbild\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 200\" style=\"font-family:Arial,sans-serif;font-size:11px\"><line x1=\"15\" y1=\"65\" x2=\"205\" y2=\"65\" stroke=\"#374151\" stroke-width=\"2\"/><line x1=\"45\" y1=\"59\" x2=\"52\" y2=\"65\" stroke=\"#374151\" stroke-width=\"1.5\"/><line x1=\"45\" y1=\"71\" x2=\"52\" y2=\"65\" stroke=\"#374151\" stroke-width=\"1.5\"/><line x1=\"165\" y1=\"59\" x2=\"172\" y2=\"65\" stroke=\"#374151\" stroke-width=\"1.5\"/><line x1=\"165\" y1=\"71\" x2=\"172\" y2=\"65\" stroke=\"#374151\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"145\" x2=\"205\" y2=\"145\" stroke=\"#374151\" stroke-width=\"2\"/><line x1=\"45\" y1=\"139\" x2=\"52\" y2=\"145\" stroke=\"#374151\" stroke-width=\"1.5\"/><line x1=\"45\" y1=\"151\" x2=\"52\" y2=\"145\" stroke=\"#374151\" stroke-width=\"1.5\"/><line x1=\"165\" y1=\"139\" x2=\"172\" y2=\"145\" stroke=\"#374151\" stroke-width=\"1.5\"/><line x1=\"165\" y1=\"151\" x2=\"172\" y2=\"145\" stroke=\"#374151\" stroke-width=\"1.5\"/><line x1=\"104.8\" y1=\"35.0\" x2=\"147.7\" y2=\"175.0\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M 114.0,65.0 A 24,24 0 0,0 97.0,42.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"120.5\" y=\"42.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#2563eb\" font-size=\"13\" font-style=\"italic\" font-weight=\"bold\">α</text><path d=\"M 138.5,145.0 A 24,24 0 0,0 121.5,122.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"145.0\" y=\"122.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#2563eb\" font-size=\"13\" font-style=\"italic\" font-weight=\"bold\">β</text></svg></div>",
+   "q": "Zwei Parallelen werden von einer Geraden geschnitten. Die Winkel <span class=\"m\">α = 73°</span> und <span class=\"m\">β</span> sind Wechselwinkel. Entscheide: Wie groß ist <span class=\"m\">β</span>?<div class=\"qbildbox\"><svg class=\"qbild\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 200\" style=\"font-family:Arial,sans-serif;font-size:11px\"><line x1=\"15.0\" y1=\"65.0\" x2=\"205.0\" y2=\"65.0\" stroke=\"#374151\" stroke-width=\"2\"/><line x1=\"15.0\" y1=\"145.0\" x2=\"205.0\" y2=\"145.0\" stroke=\"#374151\" stroke-width=\"2\"/><line x1=\"132.7\" y1=\"30.0\" x2=\"86.8\" y2=\"180.0\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M 96,65 A 26,26 0 0,0 114.4,89.9\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"109.0\" y=\"75.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#2563eb\" font-size=\"13\" font-style=\"italic\" font-weight=\"bold\">α</text><path d=\"M 123.5,145 A 26,26 0 0,0 105.1,120.1\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"110.5\" y=\"135.0\" text-anchor=\"middle\" dominant-baseline=\"middle\" fill=\"#2563eb\" font-size=\"13\" font-style=\"italic\" font-weight=\"bold\">β</text></svg></div>",
    "a": [
     "<span class=\"m\">β = 17°</span>, denn <span class=\"m\">α + β = 90°</span>",
     "<span class=\"m\">β = 107°</span>, denn <span class=\"m\">α + β = 180°</span>",
@@ -38457,11 +38457,11 @@ function srDiag7(o){
    zusammen 8), genau eine Pause unterwegs, hoechstens ein Rueckweg, hoechstens
    2 Kaestchen je Einheit (sonst unrealistisch schnell). */
 var SR7_WEGE = [
-  { wer:"Mia", verb:"fährt", titel:"Mias Schulweg mit dem Rad", xs:5, xe:"min", ys:500, ye:"m" },
+  { wer:"Mia", verb:"fährt", titel:"Mias Schulweg mit dem Rad", xs:2, xe:"min", ys:500, ye:"m" },
   { wer:"Ben", verb:"fährt", titel:"Bens Radtour", xs:1, xe:"h", ys:10, ye:"km" },
   { wer:"Lea", verb:"wandert", titel:"Leas Wanderung", xs:1, xe:"h", ys:2, ye:"km" },
   { wer:"Tom", verb:"läuft", titel:"Tom geht joggen", xs:10, xe:"min", ys:1, ye:"km" },
-  { wer:"Ida", verb:"fährt", titel:"Idas Weg zum Training mit dem Roller", xs:2, xe:"min", ys:200, ye:"m" }
+  { wer:"Ida", verb:"fährt", titel:"Idas Weg zum Training mit dem Roller", xs:1, xe:"min", ys:200, ye:"m" }
 ];
 function srWegPfad7(){
   for(var k = 0, p = null; !p && k < 300; k++) p = srWegVersuch7();
@@ -44519,7 +44519,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Sicherung # unterbricht den Stromkreis bei zu großem Strom",
     "Reihen­schaltung # Alles liegt hintereinander in einem Kreis",
     "Parallel­schaltung # Jede Lampe hat ihren eigenen Stromkreis",
-    "Pluspol # Ein Anschluss der Batterie",
+    "Pluspol # Anschluss der Batterie, zu dem die Elektronen im Stromkreis fließen",
     "Kabel # Metall innen, Kunststoff außen",
     "Steckdose # Lebensgefährlich, 230 Volt",
     "Elektromotor # macht aus elektrischer Energie Bewegung",
