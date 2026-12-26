@@ -51870,6 +51870,117 @@ klPaket({ k:"ph10versorgung", fach:"Physik", stufe:"10", titel:"Kernenergie und 
 });
 /* ENDE PAKET ph10_versorgung_klein */
 
+/* PAKET SPIELE ph10_klima_klein */
+/* Bilanz fuer kleine Karten: grosse Schrift */
+function ph10KkBilanz(a, b, c){
+  return ph10KlSvg(300, 225, ph10KlLin("M8 185H292V218H8Z", "--fg-1", 2, "--mathe-soft") + ph10KlTxt(150, 209, "Erde mit Atmosphäre") +
+    ph10KlPf(30, 62, 62, 180, "--mathe", 6) + ph10KlPf(130, 180, 162, 62, "--mathe", 4) + ph10KlPf(245, 180, 245, 62, "--fg-1", 5) +
+    ph10KlTxt(38, 28, "Sonne") + ph10KlTxt(145, 28, "reflektiert") + ph10KlTxt(248, 28, "Infrarot") +
+    ph10KlTxt(46, 118, a) + ph10KlTxt(148, 118, b) + ph10KlTxt(245, 118, c)).replace("font-size:19px", "font-size:21px");
+}
+klPaket({ k:"ph10klima", fach:"Physik", stufe:"10", titel:"Klima",
+  memory:{ unter:"Treibhauseffekt, Belege, Folgen und Klimaschutz", a:[
+    ["begriff", "Begriff # Treibhaus&shy;gas", "Bedeutung # Gas, das Infrarot&shy;strahlung absorbiert und selbst abgibt", "Zum Beispiel Wasserdampf, Kohlenstoffdioxid und Methan"],
+    ["begriff", "Begriff # Reflexion", "Bedeutung # Zurückwerfen von Strahlung, etwa an Schnee", "Reflektiertes Sonnenlicht erwärmt den Boden nicht."],
+    ["begriff", "Begriff # Verstärkende Rück&shy;kopplung", "Bedeutung # Die Folge vergrößert ihre eigene Ursache.", "Beispiel: Weniger Eis führt zu mehr Erwärmung und die zu noch weniger Eis."],
+    ["begriff", "Begriff # Kipp&shy;element", "Bedeutung # Teil des Klima&shy;systems, der sich ab einer Schwelle stark ändert", "Beispiel: das Grönlandeis"],
+    ["begriff", "Begriff # ppm", "Bedeutung # Ein Teil von einer Million", "420 ppm CO₂ heißt: 420 von 1\u202f000\u202f000 Teilen der Luft"],
+    ["darst", "Bilanz je m² # 340 W Sonne, 100 W reflektiert, 240 W Infrarot", "Folge für die Erde # Die Temperatur bleibt gleich.", "340 − 100 = 240: Aufnahme und Abgabe sind gleich groß.", ph10KkBilanz("340 W", "100 W", "240 W")],
+    ["darst", "Bilanz je m² # 340 W Sonne, 100 W reflektiert, 235 W Infrarot", "Folge für die Erde # Es wird wärmer.", "Aufgenommen werden 240 W, abgegeben nur 235 W.", ph10KkBilanz("340 W", "100 W", "235 W")],
+    ["darst", "Bilanz je m² # 340 W Sonne, 110 W reflektiert, 240 W Infrarot", "Folge für die Erde # Es wird kälter.", "Aufgenommen werden nur 230 W, abgegeben 240 W.", ph10KkBilanz("340 W", "110 W", "240 W")],
+    ["darst", "Messwerte CO₂ # 1990: 354 ppm<br>2010: 390 ppm", "Mittlerer Anstieg # 1,8 ppm pro Jahr", "(390 − 354) : 20 = 36 : 20 = 1,8"],
+    ["darst", "Wirkungskette # Luft wird wärmer → mehr Wasserdampf → ?", "Nächster Schritt # Der Treibhaus&shy;effekt wird stärker.", "Wasserdampf ist selbst ein Treibhausgas."],
+    ["erkl", "Frage # Warum wird es in klaren Wüsten&shy;nächten so kalt?", "Antwort # Kaum Wolken und Wasserdampf: Mehr Infrarot entweicht ins All.", "Über der Wüste ist die Luft sehr trocken."],
+    ["erkl", "Frage # Warum erwärmt sich das Land schneller als das Meer?", "Antwort # Wasser braucht je Grad besonders viel Energie.", "Das Meer verteilt die Energie außerdem auf eine dicke Schicht."],
+    ["erkl", "Frage # Warum heizt sich Asphalt in der Sonne so stark auf?", "Antwort # Dunkle Flächen absorbieren viel Licht.", "Helle Flächen reflektieren mehr."],
+    ["erkl", "Frage # Warum widerlegt ein kalter Winter die Erwärmung nicht?", "Antwort # Klima ist ein Mittel über viele Jahre.", "Ein einzelner Winter ist Wetter."],
+    ["erkl", "Frage # Warum hilft ein neuer Wald dem Klima?", "Antwort # Bäume binden beim Wachsen CO₂.", "Beim Verbrennen oder Verrotten wird es wieder frei."],
+    ["verf", "Aufgabe # Schnee reflektiert 80 % von 500 W. Wie viel absorbiert er?", "Ergebnis # 100 W", "20 % von 500 W"],
+    ["verf", "Aufgabe # Das Meer steigt 50 Jahre lang um 3 mm pro Jahr. Anstieg?", "Ergebnis # 15 cm", "50 · 3 mm = 150 mm"],
+    ["verf", "Aufgabe # 1 kg Methan wirkt wie 28 kg CO₂. Und 3 kg?", "Ergebnis # wie 84 kg", "3 · 28 = 84"],
+    ["verf", "Aufgabe # Wie viel Prozent sind 500 ppm?", "Ergebnis # 0,05 %", "1 % sind 10\u202f000 ppm."],
+    ["verf", "Aufgabe # Wärmepumpe: 3 kWh Strom, 12 kWh Wärme. Aus der Umgebung?", "Ergebnis # 9 kWh", "12 − 3 = 9"],
+    ["fehler", "Falsche Aussage # Ohne Menschen gäbe es keinen Treibhaus&shy;effekt.", "Fehler # Natürlichen Anteil übersehen", "Ohne ihn wären es im Mittel rund −18 °C. Der Mensch verstärkt ihn."],
+    ["fehler", "Falsche Aussage # Die Erde wird wärmer, weil das Ozonloch mehr Sonne durchlässt.", "Fehler # UV-Problem und Erwärmung vermischt", "Die Ursache sind zusätzliche Treibhausgase."],
+    ["fehler", "Falsche Aussage # Schmilzt das Eis am Nordpol, steigt das Meer um viele Meter.", "Fehler # Schwimmendes Eis wie Landeis behandelt", "Schwimmendes Eis verdrängt schon vorher so viel Wasser, wie es beim Schmelzen ergibt."],
+    ["fehler", "Falsche Aussage # Zwei Kurven steigen zugleich. Das allein beweist die Ursache.", "Fehler # Gemeinsam mit ursächlich verwechselt", "Man braucht weitere Belege, zum Beispiel Messungen, wie CO₂ Infrarot absorbiert."]
+  ] },
+  speed:{ unter:"Wetter und Klima, Strahlung, Treibhausgase, Folgen und Klimaschutz", a:[
+    ["Wetter und Klima",
+      [1, "„Am Montag schneit es in Husum.“", "Das beschreibt …", ["das Wetter", "das Klima", "eine Rückkopplung", "ein Kippelement"], "Ein Tag, ein Ort", ["Klima ist ein Mittel über viele Jahre.", "", ""]],
+      [1, "„In Rom regnet es im Juli meist wenig.“", "Das beschreibt …", ["das Klima", "das Wetter", "eine Rückkopplung", "ein Kippelement"], "Es gilt im Mittel vieler Jahre.", ["Es geht nicht um einen einzelnen Juli.", "", ""]],
+      [1, "Ein üblicher Klimawert beginnt 1991.", "Er endet …", ["2020", "2000", "1992", "2090"], "30 Jahre: 1991 bis 2020", ["Das wären nur 10 Jahre.", "Das wären nur 2 Jahre.", "Das wären 100 Jahre."]],
+      [1, "Anteil der Meere", "an der Erdoberfläche?", ["rund 70 %", "rund 30 %", "rund 50 %", "rund 95 %"], "Rund 30 % sind Land.", ["Das ist der Anteil des Landes.", "", ""]],
+      [1, "Was erwärmt sich in der Sonne", "am langsamsten?", ["das Meer", "der Strand", "der Asphalt", "der Acker"], "Wasser braucht je Grad viel Energie."],
+      [2, "2011–2020: Land +1,6 °C, Meer +0,9 °C", "Weltweites Mittel?", ["rund +1,1 °C", "rund +1,6 °C", "rund +2,5 °C", "rund +0,5 °C"], "Das Meer hat den größeren Anteil.", ["Das gilt nur über Land.", "Mitteln, nicht addieren", "Es liegt zwischen den beiden Werten."]],
+      [2, "Winter an der Nordsee, verglichen", "mit dem Binnenland:", ["milder", "kälter", "gleich kalt", "viel länger"], "Das Meer gibt gespeicherte Wärme ab.", ["Das Meer kühlt langsamer ab als das Land.", "Das Meer kühlt langsamer ab als das Land.", ""]],
+      [2, "Drei Jahre: 8 °C, 9 °C und 13 °C", "Mittelwert?", ["10 °C", "9 °C", "30 °C", "13 °C"], "30 : 3 = 10", ["Das ist nur der Wert in der Mitte.", "Teile die Summe noch durch 3.", "Das ist der größte Wert."]],
+      [2, "Was kann man für Juli 2080", "sinnvoll berechnen?", ["mittlere Werte", "Regen am 3. Juli", "Sturm am 9. Juli", "Nebel am 1. Juli"], "Mittelwerte, aber keine einzelnen Tage", ["Das wäre eine Wettervorhersage.", "Das wäre eine Wettervorhersage.", "Das wäre eine Wettervorhersage."]],
+      [2, "Ein Messwert fällt 3 Jahre lang.", "Beim Klima heißt das …", ["noch nichts", "Ende der Erwärmung", "Beginn einer Eiszeit", "Messfehler"], "Drei Jahre sind für einen Trend zu kurz.", ["Dafür sind 3 Jahre zu kurz.", "Dafür sind 3 Jahre zu kurz.", "Schwankungen sind normal."]],
+      [3, "Klimarechnungen bis 2100: Wovon", "hängen sie stark ab?", ["vom CO₂-Ausstoß", "vom Wetter heute", "vom Ozonloch", "vom Mondlicht"], "Darum rechnet man mehrere Szenarien.", ["Das Wetter heute sagt darüber wenig.", "", ""]]],
+    ["Strahlung und Treibhauseffekt",
+      [1, "Der Erdboden sendet selbst aus:", "", ["Infrarot", "sichtbares Licht", "UV-Strahlung", "Röntgenstrahlung"], "Man nennt sie auch Wärmestrahlung.", ["Du siehst nur reflektiertes Sonnenlicht.", "UV-Strahlung kommt von der Sonne.", ""]],
+      [1, "Mittlere Temperatur am Erdboden heute?", "", ["rund 15 °C", "rund −18 °C", "rund 33 °C", "rund 0 °C"], "Der natürliche Treibhauseffekt macht es möglich.", ["So kalt wäre es ohne Treibhauseffekt.", "33 °C ist der Unterschied durch den Effekt.", ""]],
+      [1, "Frischer Schnee …", "", ["reflektiert viel", "reflektiert wenig", "absorbiert viel", "absorbiert alles"], "Er wirft rund 80 % des Lichts zurück.", ["Das gilt für dunkles Meer.", "Das gilt für dunkles Meer.", "Dann wäre er schwarz."]],
+      [1, "Was lassen Treibhausgase", "fast ungehindert durch?", ["sichtbares Licht", "Infrarotstrahlung", "jede Strahlung", "gar nichts"], "Deshalb erreicht viel Sonnenlicht den Boden.", ["Davon absorbieren sie einen großen Teil.", "Infrarot absorbieren sie zum großen Teil.", "Dann wäre es am Boden dunkel."]],
+      [1, "Die Ozonschicht hält vor allem ab:", "", ["UV-Strahlung", "Infrarot", "sichtbares Licht", "Radiowellen"], "Sie schützt vor Sonnenbrand.", ["Das tun die Treibhausgase.", "Dann wäre es am Boden dunkel.", ""]],
+      [2, "200 W Sonnenlicht, 60 W reflektiert", "Absorbiert?", ["140 W", "260 W", "60 W", "30 W"], "200 − 60 = 140", ["Subtrahiere, statt zu addieren.", "Das ist der reflektierte Teil.", "30 % ist der Anteil, der reflektiert wird."]],
+      [2, "Je m²: Aufnahme 240 W, Abgabe 238 W", "Die Erde …", ["wird wärmer", "wird kälter", "bleibt gleich warm", "gibt nichts ab"], "Es kommt mehr Energie an, als abgeht.", ["Dann müsste sie mehr abgeben als aufnehmen.", "Dafür müssten beide gleich groß sein.", "Sie gibt ja 238 W ab."]],
+      [2, "Im Strahlungsgleichgewicht:", "Aufnahme und Abgabe sind …", ["gleich groß", "beide null", "beide maximal", "verschieden"], "Deshalb bleibt die Temperatur gleich.", ["Es fließt ständig Energie hindurch.", "", "Dann würde sich die Temperatur ändern."]],
+      [2, "Der Erdboden wird wärmer.", "Er strahlt Infrarot ab:", ["mehr", "weniger", "gleich viel", "gar keins"], "Warme Körper strahlen mehr ab.", ["Nur ein kälterer Boden strahlt weniger ab.", "Die Temperatur spielt eine Rolle.", ""]],
+      [2, "Mehr Treibhausgase: Zum Boden", "kommt zurück …", ["mehr Infrarot", "weniger Infrarot", "mehr UV", "kein Licht"], "Dadurch wird es am Boden wärmer.", ["Mehr Gas strahlt auch mehr zurück.", "Treibhausgase strahlen Infrarot ab.", ""]],
+      [3, "Ein dunkles Dach wird weiß gestrichen.", "Es absorbiert …", ["weniger Licht", "mehr Licht", "gleich viel Licht", "gar kein Licht"], "Weiß reflektiert mehr.", ["Dunkle Flächen absorbieren mehr.", "Die Farbe zählt mit.", "Auch Weiß reflektiert nicht alles."]]],
+    ["Treibhausgase",
+      [1, "Welches Gas ist", "ein Treibhausgas?", ["Methan", "Sauerstoff", "Stickstoff", "Helium"], "Es absorbiert Infrarotstrahlung.", ["Er lässt Infrarot fast ungehindert durch.", "Er lässt Infrarot fast ungehindert durch.", ""]],
+      [1, "Reisfelder und Rinder:", "Welches Treibhausgas?", ["Methan", "Lachgas", "Ozon", "Stickstoff"], "Es entsteht beim Abbau ohne Sauerstoff.", ["Das kommt vor allem von gedüngten Feldern.", "", "Stickstoff ist kein Treibhausgas."]],
+      [1, "Stark gedüngte Felder:", "Welches Treibhausgas?", ["Lachgas", "Sauerstoff", "Helium", "Ozon"], "Es entsteht aus dem Stickstoff im Dünger.", ["Sauerstoff ist kein Treibhausgas.", "", ""]],
+      [1, "1 ppm ist ein …", "", ["Millionstel", "Tausendstel", "Hundertstel", "Milliardstel"], "Kurz für „parts per million“", ["", "Ein Hundertstel ist 1 %.", ""]],
+      [2, "400 ppm in Prozent?", "", ["0,04 %", "4 %", "0,4 %", "40 %"], "1 % sind 10\u202f000 ppm.", ["Teile durch 10\u202f000, nicht durch 100.", "Teile durch 10\u202f000, nicht durch 1\u202f000.", ""]],
+      [2, "1 kg Methan wirkt wie 28 kg CO₂.", "Und 10 kg?", ["280 kg", "38 kg", "2,8 kg", "28 kg"], "10 · 28 = 280", ["Multipliziere, statt zu addieren.", "Multipliziere, statt zu teilen.", "So viel gilt für 1 kg."]],
+      [2, "410 ppm, jedes Jahr 2,5 ppm mehr", "Nach 10 Jahren?", ["435 ppm", "412,5 ppm", "420 ppm", "4\u202f125 ppm"], "410 + 25 = 435", ["Das gilt nach 1 Jahr.", "Es sind 2,5 ppm pro Jahr, nicht 1 ppm.", ""]],
+      [2, "Ein junger Wald wächst.", "CO₂ aus der Luft …", ["wird gebunden", "wird frei", "wird zu Methan", "wird zu Ozon"], "Pflanzen brauchen es für die Fotosynthese.", ["Frei wird es beim Verbrennen und Verrotten.", "", ""]],
+      [2, "Warum bringt Kohle zusätzliches CO₂ in die Luft?", "Ihr Kohlenstoff …", ["war lange gebunden", "ist sehr leicht", "ist radioaktiv", "kommt aus dem All"], "Er lag Millionen Jahre unter der Erde.", ["", "Kohle enthält fast kein Kohlenstoff-14 mehr.", ""]],
+      [2, "Wärmere Luft kann enthalten:", "", ["mehr Wasserdampf", "weniger Dampf", "keinen Dampf", "nur Stickstoff"], "Das verstärkt die Erwärmung.", ["Warme Luft kann mehr davon aufnehmen als kalte.", "", ""]],
+      [3, "Was bleibt zum Teil Jahrhunderte", "in der Luft?", ["CO₂", "Wasserdampf", "Regentropfen", "Nebel"], "CO₂ regnet nicht einfach ab.", ["Er regnet nach einigen Tagen ab.", "", ""]]],
+    ["Folgen und Klimaschutz",
+      [1, "Eis auf Grönland schmilzt.", "Der Meeresspiegel …", ["steigt", "sinkt", "bleibt gleich", "schwankt nur"], "Das Wasser kommt vom Land neu dazu.", ["Es kommt Wasser hinzu.", "Das gilt nur für schwimmendes Eis.", ""]],
+      [1, "Ein Eiswürfel schwimmt im Glas und schmilzt.", "Wasserstand?", ["bleibt gleich", "steigt", "sinkt", "schwankt"], "Das Eis verdrängt vorher schon gleich viel Wasser.", ["Das gilt für Eis, das auf einem Stein liegt.", "", ""]],
+      [1, "Deiche erhöhen:", "Das ist …", ["Anpassung", "Klimaschutz", "Rückkopplung", "Reflexion"], "Es mildert die Folgen.", ["Der Ausstoß sinkt dadurch nicht.", "", ""]],
+      [1, "Windräder statt Kohlekraftwerke:", "Das ist …", ["Klimaschutz", "Anpassung", "Rückkopplung", "Absorption"], "Es wird weniger CO₂ ausgestoßen.", ["Anpassung mildert nur die Folgen.", "", ""]],
+      [1, "Paris 2015: Erwärmung möglichst", "höchstens …", ["1,5 °C", "15 °C", "0,1 °C", "5 °C"], "Verglichen mit der Zeit vor der Industrialisierung", ["15 °C ist etwa die Mitteltemperatur der Erde.", "Diesen Wert hat die Erde längst überschritten.", ""]],
+      [2, "50 Jahre lang 4 mm pro Jahr", "Anstieg?", ["20 cm", "200 cm", "54 cm", "2 cm"], "50 · 4 = 200, also 200 mm", ["200 mm sind 20 cm.", "", "10 mm sind 1 cm."]],
+      [2, "Weniger Eis, mehr Erwärmung, noch weniger Eis.", "Rückkopplung?", ["verstärkend", "abschwächend", "gar keine", "ausgleichend"], "Die Folge vergrößert ihre Ursache.", ["Dann würde die Erwärmung gebremst.", "Die Folge wirkt auf die Ursache zurück.", "Dann würde die Erwärmung gebremst."]],
+      [2, "Meerwasser wird wärmer.", "Sein Volumen …", ["wird größer", "wird kleiner", "bleibt gleich", "schwankt nur"], "Auch dadurch steigt der Meeresspiegel.", ["Warmes Meerwasser dehnt sich aus.", "Warmes Meerwasser dehnt sich aus.", ""]],
+      [2, "10 kWh Strom, 400 g CO₂ je kWh", "Ausstoß?", ["4 kg", "40 kg", "410 g", "40 g"], "10 · 400 = 4\u202f000, also 4\u202f000 g", ["4\u202f000 g sind 4 kg.", "Multipliziere, statt zu addieren.", "Multipliziere, statt zu teilen."]],
+      [2, "Wärmepumpe: 1 kWh Strom, 4 kWh Wärme", "Aus der Umgebung?", ["3 kWh", "5 kWh", "4 kWh", "0,25 kWh"], "4 − 1 = 3", ["Subtrahiere, statt zu addieren.", "1 kWh davon kommt aus dem Strom.", ""]],
+      [2, "Kleinster CO₂-Ausstoß je kWh Strom?", "", ["Wind", "Erdgas", "Steinkohle", "Braunkohle"], "Rund 11 g je kWh, mit Bau gerechnet", ["Beim Verbrennen entsteht CO₂.", "Beim Verbrennen entsteht besonders viel CO₂.", "Beim Verbrennen entsteht am meisten CO₂."]],
+      [3, "Auto: 200 g CO₂ je km, vier Personen", "Je Person und km?", ["50 g", "200 g", "800 g", "196 g"], "200 : 4 = 50", ["Das gilt, wenn nur eine Person fährt.", "Teile, statt zu multiplizieren.", "Teile, statt abzuziehen."]]]
+  ] },
+  kreuz:{ unter:"Fachwörter zu Atmosphäre, Belegen, Folgen und Klimaschutz", a:[
+    "Infrarot # Unsichtbare Strahlung, die eine Wärmebildkamera sichtbar macht",
+    "Methan # Treibhausgas, das den größten Teil von Erdgas ausmacht",
+    "Atmosphäre # Ohne diese Hülle aus Gasen wäre es auf der Erde viel kälter.",
+    "Stratosphäre # In ihr liegt die Ozonschicht. Ihr oberer Teil kühlt sich seit Jahrzehnten ab.",
+    "Eisbohrkern # Lange Probe aus der Antarktis mit uralten Luftbläschen",
+    "Gletscher # Er fließt langsam ins Tal und wird in den Alpen seit Jahrzehnten kürzer.",
+    "Meeresspiegel # Von 1901 bis 2018 ist er weltweit um rund 20 cm gestiegen.",
+    "Rückkopplung # Fachwort dafür, dass eine Folge auf ihre eigene Ursache zurückwirkt",
+    "Kippelement # Das Grönlandeis ist eins: Ab einer Schwelle ändert es sich stark.",
+    "Absorption # Fachwort dafür, dass dunkler Asphalt das Sonnenlicht aufnimmt",
+    "Reflexion # Schnee blendet, weil er viel Licht zurückwirft. Das nennt man …",
+    "Trend # Langfristige Richtung einer Messreihe trotz einzelner Ausreißer",
+    "Deich # Er schützt die Küste vor Sturmfluten und wird vielerorts erhöht.",
+    "Wärmepumpe # Sie heizt mit 1 kWh Strom und rund 3 kWh aus der Umgebung.",
+    "Wasserdampf # Er trägt am meisten zum natürlichen Treibhauseffekt bei.",
+    "klimaneutral # So nennt man es, wenn sich Ausstoß und Bindung von Treibhausgasen ausgleichen.",
+    "Anpassung # Trinkbrunnen in der Stadt gehören dazu: Sie mildern die Folgen von Hitze.",
+    "Paris # Hauptstadt, in der 2015 ein Abkommen gegen die Erderwärmung beschlossen wurde",
+    "Kohle # Schwarzer Brennstoff aus Pflanzen, die vor Millionen Jahren wuchsen",
+    "Wolken # Ohne sie kühlt es nachts besonders stark ab."
+  ] }
+});
+/* ENDE PAKET ph10_klima_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
