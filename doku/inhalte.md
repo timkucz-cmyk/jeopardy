@@ -26,6 +26,26 @@ Fehlt Schritt 4, 7 oder 8, ist das Spiel unerreichbar, ohne dass ein Fehler auft
 
 ## Rezept: Inhalte ergänzen
 
+**Erhöhtes Niveau kennzeichnen (Q1 und Q2, Entscheidung vom 26.12.2026).** Jede
+Aufgabe, die nur zum erhöhten Niveau gehört, trägt einzeln die Marke „(eA)“, wie
+die Kategorien in Jeopardy und die Bereiche im Quiz. Die Marke darf nichts verraten:
+
+| Spiel | Platz der Marke |
+|---|---|
+| Fehlerjagd, Domino | am Ende des Auftrags, nie auf dem Stein |
+| Memory | `ea:1` am Paar, angezeigt nur an der ersten Karte, nicht bei „gesucht“ |
+| Kreuzworträtsel, Stirnraten, Buchstabenrunde | am Ende von Hinweis, Erklärung oder Beispielaufgabe |
+| Speedrechnen, Quiz | im Namen eines eigenen, abwählbaren Bereichs |
+| Bingo | am Ende des Auftrags, nicht am Ergebnis |
+
+In `klPaket` genügt „ (eA)“ am Textende, beim Memory hinter der Art der ersten
+Karte (`"Begriff (eA) # …"`). Zuordnung Mathematik nach den Fachanforderungen:
+Scharen, Ortskurven, Integralfunktion und Sigma-Regeln sind gA. eA sind ln- und
+Umkehrfunktion, uneigentliche Integrale, Rotationsvolumen, Abstände, Lotfußpunkt,
+Spiegelpunkt, Spatvolumen, Normalverteilung, Schätzen und Testen. Allgemeine
+Wörter (Abstand, Stichprobe, Varianz) bleiben ohne Marke. Begriffe der
+Buchstabenrunde, die schon in der Mittelstufe vorkommen, ebenfalls.
+
 **Bingo-Aufgabensatz.** Objekt mit `stufe`, `titel`, `unter`, `pool`, `aufgaben`
 und **hinten** an `B_SAETZE` anhängen. `pool` braucht **genau 16** Ergebnisse,
 `aufgaben` **genau zwei** je Poolzahl (`{e:Poolschlüssel, q:Term als HTML, s:Rechenweg}`).
