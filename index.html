@@ -16059,7 +16059,7 @@ var B8_LEICHT = {
     {e:"4x²",    q:M("2x · 2x"),        s:"Zahlen mal Zahlen, Variablen mal Variablen: " + M("2 · 2 = 4") + " und " + M("x · x = x²") + "."},
     {e:"4x²",    q:M("x² + 3x²"),       s:"Gleiche Potenz, also 1 + 3."},
     {e:"x³",     q:M("x · x · x"),      s:"Drei gleiche Faktoren, der Exponent zählt sie."},
-    {e:"x³",     q:M("x² · x"),         s:"Bei gleicher Basis werden die Exponenten addiert: 2 + 1."},
+    {e:"x³",     q:M("x² · x"),         s:M("x² · x = x · x · x") + ", das sind drei Faktoren " + M("x") + "."},
     {e:"3x + 6", q:M("3 · (x + 2)"),    s:"Distributivgesetz: die 3 trifft beide Summanden."},
     {e:"3x + 6", q:M("5x + 6 − 2x"),    s:"Nur die " + M("x") + " zusammenfassen, die 6 bleibt stehen."},
     {e:"2x − 8", q:M("2 · (x − 4)"),    s:"Distributivgesetz: auch der abgezogene Teil wird verdoppelt."},
@@ -16116,7 +16116,7 @@ var B8_MITTEL = {
     {e:"x + 9",    q:M("5x − (4x − 9)"),         s:"Das Minus dreht beide Vorzeichen um: " + M("−4x") + " und " + M("+9") + "."},
     {e:"8x²",      q:M("2x · 4x"),               s:"Zahlen mal Zahlen, Variablen mal Variablen: " + M("2 · 4 = 8") + " und " + M("x · x = x²") + "."},
     {e:"8x²",      q:M("5x² + 6x² − 3x²"),       s:"Alle Glieder haben " + M("x²") + ", also nur 5 + 6 − 3 rechnen."},
-    {e:"6x³",      q:M("2x · 3x²"),              s:M("2 · 3 = 6") + ", und " + M("x · x² = x³") + ", denn die Exponenten werden addiert."},
+    {e:"6x³",      q:M("2x · 3x²"),              s:M("2 · 3 = 6") + ", und " + M("x · x² = x · x · x = x³") + "."},
     {e:"6x³",      q:M("10x³ − 4x³"),            s:"Gleiche Potenz, also 10 − 4."},
     {e:"12xy",     q:M("3x · 4y"),               s:"Kommutativgesetz: erst " + M("3 · 4") + ", dann " + M("x · y") + "."},
     {e:"12xy",     q:M("4 · (5xy − 2xy)"),       s:"Die Klammer ergibt " + M("3xy") + ", das Vierfache davon ist " + M("12xy") + "."},
@@ -16169,13 +16169,13 @@ var B8_SCHWER = {
     {e:"6xy²",     q:M("2xy · 3y"),                   s:M("2 · 3 = 6") + ", das " + M("x") + " bleibt, und " + M("y · y = y²") + "."},
     {e:"6xy²",     q:M("10xy² − (6xy² − 2xy²)"),      s:"Die Klammer ergibt " + M("4xy²") + "."},
     {e:"7x⁵",      q:M("2x³ · 5x² − 3x⁵"),            s:M("2 · 5 = 10") + " und " + M("x³ · x² = x⁵") + ", dann " + M("10x⁵ − 3x⁵") + "."},
-    {e:"7x⁵",      q:M("(x²)² · x + 6x⁵"),            s:"Beim Potenzieren werden die Exponenten multipliziert: " + M("(x²)² = x⁴") + ", mal " + M("x") + " ergibt " + M("x⁵") + "."},
+    {e:"7x⁵",      q:M("(x²)² · x + 6x⁵"),            s:M("(x²)² = x² · x² = x⁴") + ", mal " + M("x") + " ergibt " + M("x⁵") + "."},
     {e:"3x³",      q:M("2x² · 3x − (4x³ − x³)"),      s:"Vorn " + M("6x³") + ", die Klammer ergibt " + M("3x³") + "."},
     {e:"3x³",      q:M("x · x² + 2x³"),               s:M("x · x² = x³") + ", dazu " + M("2x³") + "."},
     {e:"8x³",      q:M("(2x)³"),                      s:"Beide Faktoren der Klammer werden dreimal genommen: " + M("2³ = 8") + " und " + M("x³") + "."},
     {e:"8x³",      q:M("12x³ − (6x³ − 2x³)"),         s:"Die Klammer ergibt " + M("4x³") + "."},
-    {e:"x⁶",       q:M("(x³)²"),                      s:"Potenz einer Potenz: die Exponenten werden multipliziert."},
-    {e:"x⁶",       q:M("x² · x³ · x"),                s:"Gleiche Basis, also Exponenten addieren: 2 + 3 + 1."},
+    {e:"x⁶",       q:M("(x³)²"),                      s:M("(x³)² = x³ · x³") + ", das sind sechs Faktoren " + M("x") + "."},
+    {e:"x⁶",       q:M("x² · x³ · x"),                s:"Faktoren " + M("x") + " zählen: 2 + 3 + 1 = 6."},
     {e:"2x + y",   q:M("3x + 2y − (x + y)"),          s:"Das Minus zieht beides ab: " + M("3x − x") + " und " + M("2y − y") + "."},
     {e:"2x + y",   q:M("4x − 2 · (x − y) − y"),       s:"Punkt vor Strich: " + M("2 · (x − y) = 2x − 2y") + ", das Minus dreht beide Vorzeichen um."},
     {e:"6x + 2y",  q:M("2 · (4x + y) − 2x"),          s:M("8x + 2y") + ", dann " + M("8x − 2x") + "."},
@@ -17857,7 +17857,7 @@ var FM8_DIST_SCHWER = {
       fehler:1,
       art:"Klammern um die Seitenlängen vergessen",
       richtig:M("A = (a + 3)(a − 2)"),
-      s:"Beide Seitenlängen sind Summen und brauchen Klammern. Ausmultipliziert: "+M("a² − 2a + 3a − 6 = a² + a − 6")+". Probe mit "+M("a = 5")+": 8 mal 3 ergibt 24, und "+M("25 + 5 − 6 = 24")+"."
+      s:"Die Seitenlängen sind eine Summe und eine Differenz, beide brauchen Klammern. Ausmultipliziert: "+M("a² − 2a + 3a − 6 = a² + a − 6")+". Probe mit "+M("a = 5")+": 8 mal 3 ergibt 24, und "+M("25 + 5 − 6 = 24")+"."
     }
   ]
 };
@@ -18028,7 +18028,7 @@ var FM8_MEHRVAR = {
       fehler:2,
       art:"Beträge addiert statt Vorzeichen beachtet",
       richtig:M("= x² + y"),
-      s:M("3x² − 2x² = x²")+" und "+M("−y + 2y = y")+". Die Probe ist richtig gerechnet, beweist aber nichts: Mit "+M("x = 1")+", "+M("y = 1")+" liefern hier zufällig beide Terme "+M("2")+". Mit "+M("x = 2")+", "+M("y = 1")+" fällt es auf: Ausgangsterm "+M("5")+", "+M("5x² − 3y = 17")+". Für Proben lieber verschiedene Zahlen ungleich 1 wählen."
+      s:M("3x² − 2x² = x²")+" und "+M("−y + 2y = y")+". Die Probe ist richtig gerechnet, beweist aber nichts: Mit "+M("x = 1")+", "+M("y = 1")+" liefern hier zufällig beide Terme "+M("2")+". Mit "+M("x = 2")+", "+M("y = 3")+" fällt es auf: Ausgangsterm "+M("7")+", "+M("5x² − 3y = 11")+". Für Proben lieber verschiedene Zahlen ungleich 1 wählen."
     },
     {
       auftrag:"Vereinfache den Term.",
@@ -22737,7 +22737,7 @@ var Q8_FLAECHE = {
       b:1,
       q:"Ole: „Alle Dreiecke mit "+M("α = 30°")+", "+M("β = 60°")+" und "+M("γ = 90°")+" sind deckungsgleich.“ Stimmt das?",
       a:["Nein, gleiche Winkel legen nur die Form fest.", "Ja, das sagt der Kongruenzsatz WWW.", "Ja, die Winkelsumme beträgt ja 180°.", "Nein, solche Dreiecke gibt es gar nicht."], r:0,
-      s:"WWW ist kein Kongruenzsatz. Ein vergrößertes Dreieck hat dieselben Winkel, ist aber größer. Gleiche Winkel ergeben nur ähnliche Dreiecke."
+      s:"WWW ist kein Kongruenzsatz. Ein vergrößertes Dreieck hat dieselben Winkel, ist aber größer. Gleiche Winkel legen nur die Form fest, nicht die Größe."
     },
     {
       b:1,
@@ -38709,7 +38709,7 @@ function srRueck8(){
   var art = srZufall(0, 2), b = Math.random() < 0.5, a = b ? 2 * srZufall(1, 5) : srZufall(2, 10), z = b ? a / 2 : srAus([2 * a, a * a]), andere = srAus([0, 1, 2].filter(function(x){ return x !== art; }));
   function t(form, n){ return srM(["(x + " + n + ")^{2}", "(x − " + n + ")^{2}", "(x + " + n + ")(x − " + n + ")"][form]); }
   return srVier("Schreibe als Produkt", srP([[1, 2], [[2 * a, -2 * a, 0][art], 1], [art === 2 ? -a * a : a * a, 0]]), [t(art, a), t(andere, a), t(art, z), t(andere, z)],
-    [art === 2 ? "Kein Mischglied und ein Minus: 3. binomische Formel." : andere === 2 ? t(2, a) + " hat kein Mischglied." : "Das Vorzeichen des Mischglieds entscheidet.", "Wurzel aus " + a * a + " ziehen: " + a + "."],
+    [art === 2 ? "Kein Mischglied und ein Minus: 3. binomische Formel." : andere === 2 ? t(2, a) + " hat kein Mischglied." : "Das Vorzeichen des Mischglieds entscheidet.", "Quadratzahl erkennen: " + a * a + " = " + a + "²."],
     a * a + " = " + srM(a + "^{2}") + (art === 2 ? ", ohne Mischglied: 3. binomische Formel." : " und das Mischglied ist " + srP([[art ? -2 * a : 2 * a, 1]]) + "."));
 }
 var srPot8 = srAusgewogen(function(){
