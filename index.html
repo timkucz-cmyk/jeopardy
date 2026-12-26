@@ -7090,7 +7090,7 @@ var PHYSIK_Q2_QUANTEN = [
     s:"<li><b>Negativ geladen:</b> Der Zeigerausschlag geht zurück, die Platte entlädt sich.</li>"+
       "<li><b>Positiv geladen:</b> Nichts passiert, der Ausschlag bleibt.</li>"+
       "<li>Deutung: Das Licht löst <b>Elektronen</b> aus der Platte. Bei der negativen Platte verschwinden die überschüssigen Elektronen.</li>"+
-      "<li>Das heißt <b>äußerer Photoeffekt</b> (Hallwachs 1887).</li>"
+      "<li>Das heißt <b>äußerer Photoeffekt</b> (Hallwachs 1888).</li>"
   },
   {
     points:200, afb:"I–II", operator:"Erkläre", kompetenz:"Fachwissen, Erkenntnisgewinnung",
@@ -7136,7 +7136,7 @@ var PHYSIK_Q2_QUANTEN = [
   {
     points:100, afb:"I", operator:"Berechne", kompetenz:"Fachwissen",
     zeit:"ca. 2 min", check:"E = h · f, Umrechnung J und eV",
-    q:"Gelbes Licht hat die Frequenz "+M("f")+" = 5,0 · "+zp("14")+" Hz.<br><br><b>Berechne</b> die Energie eines Photons in J und in eV.",
+    q:"Oranges Licht hat die Frequenz "+M("f")+" = 5,0 · "+zp("14")+" Hz.<br><br><b>Berechne</b> die Energie eines Photons in J und in eV.",
     s:"<li>"+mi("E","Ph")+" = "+M("h · f")+" = 6,626 · "+zp("−34")+" J·s · 5,0 · "+zp("14")+" "+f("1","s")+"</li>"+
       "<li><b>"+mi("E","Ph")+" ≈ 3,31 · "+zp("−19")+" J</b></li>"+
       "<li>In eV: 3,31 · "+zp("−19")+" J : 1,602 · "+zp("−19")+" "+f("J","eV")+" ≈ <b>2,07 eV</b></li>"
@@ -21552,7 +21552,7 @@ var Q2_QUANTEN = {
       b:5,
       q:"Wozu dient bei Aspden das Partnerphoton?",
       a:["Es kündigt das Photon an.", "Es interferiert mit dem Photon.", "Es verstärkt das Signal.", "Es wählt den Spalt aus."], r:0,
-      s:"Photonen entstehen im Kristall paarweise. Meldet der Detektor den Partner, öffnet die Kamera für nur 5 ns. So gibt es kein Rauschen, und man weiß, dass genau ein Photon unterwegs war."
+      s:"Photonen entstehen im Kristall paarweise. Meldet der Detektor den Partner, öffnet die Kamera für nur 5 ns. So gibt es kaum Rauschen, und man weiß, dass genau ein Photon unterwegs war."
     },
     {
       b:3,
@@ -34614,7 +34614,7 @@ var MMQ2_ATOM = {
     {art:"darst", a:{t:"Spektrum", bild:1, h:mmQ2Spektrum(true)}, b:{t:"Lichtquelle", h:"leuchtendes Wasserstoff&shy;gas"},
       w:"Emissionsspektrum: Das Gas sendet nur Licht bestimmter Wellenlängen aus."},
     {art:"darst", a:{t:"Spektrum", bild:1, h:mmQ2Spektrum(false)}, b:{t:"Lichtquelle", h:"weißes Licht, das durch ein Gas gegangen ist"},
-      w:"Absorptionsspektrum: Die passenden Wellenlängen fehlen, dort sind dunkle Linien."},
+      w:"Absorptionsspektrum: Die passenden Wellenlängen fehlen, dort sind dunkle Linien. Bei Wasserstoff klappt das im Sichtbaren nur, wenn das Gas heiß ist (Atome in n = 2)."},
     {art:"darst", a:{t:"Orbital", bild:1, h:mmQ2Wolke(false)}, b:{t:"Name", h:"1s-Orbital"},
       w:"Das 1s-Orbital ist kugelsymmetrisch um den Kern."},
     {art:"darst", a:{t:"Orbital", bild:1, h:mmQ2Wolke(true)}, b:{t:"Name", h:"2p-Orbital"},
@@ -37118,7 +37118,7 @@ var DM_Q2_ATOM = {
       h:"Passt 11,0 eV genau zu einer Energiedifferenz?",
       b:[["Absorption bis "+dmU(phM("n = 2")), "Ein Photon wird ganz oder gar nicht absorbiert. Hier blieben 0,8 eV übrig."],
          ["Ionisation", "Dafür wären mindestens 13,6 eV nötig."]] },
-    { q:"Ein Elektron mit 11,0 eV Bewegungsenergie stößt ein Wasserstoffatom im Grundzustand. Was kann passieren?", k:"Elektron 11,0 eV stößt auf "+dmU(phM("n = 1"))+"?",
+    { q:"Ein Elektron mit 11,0 eV Bewegungsenergie stößt ein Wasserstoffatom im Grundzustand. Welcher Zustand wird erreicht und wie viel Energie behält das Elektron?", k:"Elektron 11,0 eV auf "+dmU(phM("n = 1"))+":<br>Zustand und Rest?",
       e:dmU(phM("n = 2"))+"<br>Rest 0,8 eV", s:"Ein stoßendes Elektron kann einen Teil seiner Energie abgeben: 11,0 eV − 10,2 eV = 0,8 eV.",
       h:"Anders als ein Photon kann ein Elektron nur einen Teil seiner Energie abgeben.",
       b:[[dmU(phM("n = 2"))+"<br>Rest 10,2 eV", "Abgegeben werden die 10,2 eV für den Übergang, übrig bleiben 0,8 eV."],
@@ -37132,7 +37132,7 @@ var DM_Q2_ATOM = {
       e:"4 → 3", s:"Kleinste Energiedifferenz: −0,85 eV − (−1,51 eV) = 0,66 eV, also etwa 1880 nm (infrarot).",
       h:"Große Wellenlänge heißt kleine Photonenenergie.",
       b:[["4 → 1", "Das ist die größte Energiedifferenz, also die kleinste Wellenlänge."],
-         ["2 → 1", "Der Abstand zwischen n = 1 und n = 2 ist der größte im Schema."]] }
+         ["2 → 1", "Der Abstand zwischen n = 1 und n = 2 ist der größte zwischen zwei benachbarten Niveaus."]] }
   ]
 };
 
@@ -44487,8 +44487,8 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Konfidenz­intervall # Bereich, der den unbekannten Anteil mit hoher Sicherheit überdeckt (eA)",
     "Sicherheits­wahrscheinlichkeit # oft 95 % (eA)",
     "repräsentativ # Die Stichprobe spiegelt alle wider",
-    "Wahlumfrage # Aus wenigen Befragten schließt man auf alle",
-    "Irrtums­wahrscheinlichkeit # Wahrscheinlichkeit für einen Fehler (eA)"
+    "Wahlumfrage # Wenige Menschen werden vor einer Wahl befragt, man schließt auf alle",
+    "Irrtums­wahrscheinlichkeit # Wahrscheinlichkeit, die Nullhypothese zu Unrecht zu verwerfen (eA)"
   ], [
     "Fehler 1. Art # Fehlerart # Eine faire Münze wird nach dem Test für unfair gehalten. Welcher Fehler ist das? (eA)",
     "Fehler 2. Art # Fehlerart # Eine unfaire Münze wird nach dem Test weiter für fair gehalten. Welcher Fehler ist das? (eA)",
@@ -45332,7 +45332,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "plancksches Wirkungs­quantum # Naturkonstante $h$",
     "Austritts­arbeit # Energie, um ein Elektron aus dem Metall zu lösen",
     "Grenzfrequenz # Darunter werden keine Elektronen ausgelöst",
-    "Gegenfeld­methode # bestimmt die Energie der ausgelösten Elektronen",
+    "Gegenfeld­methode # Messverfahren: Eine Spannung bremst die ausgelösten Elektronen bis zum Stillstand",
     "Elektronenvolt # Kleine Energieeinheit der Atomphysik",
     "Materiewelle # Auch Teilchen haben eine Wellenlänge",
     "De-Broglie-Wellenlänge # $λ = {h/p}$",
@@ -45373,7 +45373,7 @@ var SN_SAETZE = [SN_QUADRAT9,
     "Absorption # Licht wird aufgenommen",
     "fraunhofersche Linien # dunkle Linien im Sonnenspektrum",
     "Balmer-Serie # sichtbare Linien des Wasserstoffs",
-    "Niels Bohr # Elektronen auf festen Bahnen",
+    "Niels Bohr # Physiker, in dessen Modell Elektronen auf festen Bahnen kreisen",
     "Franck-Hertz-Versuch # zeigt, dass Atome Energie nur in Portionen aufnehmen",
     "Orbital # Aufenthaltsbereich eines Elektrons im Atom",
     "Potentialtopf # Modell für ein eingesperrtes Elektron (eA)",
@@ -53197,7 +53197,7 @@ klPaket({ k:"phq2quanten", fach:"Physik", stufe:"Q2", titel:"Quantenphysik",
     "Elektronenvolt # So viel Energie bekommt ein Elektron, das 1 V Spannung durchläuft.",
     "Einstein # Er erklärte 1905, dass Licht seine Energie in Portionen abgibt.",
     "Millikan # Er wollte die Lichtquantenhypothese widerlegen, doch seine Messung bestätigte sie.",
-    "Hallwachs # Er zeigte 1887, dass UV-Licht negativ geladene Metallplatten entlädt.",
+    "Hallwachs # Er zeigte 1888, dass UV-Licht negativ geladene Metallplatten entlädt.",
     "Doppelspalt # Hinter ihm bauen einzeln ankommende Photonen mit der Zeit Streifen auf.",
     "Interferenz # Sie zeigt sich auf dem Schirm als Wechsel von hellen und dunklen Streifen.",
     "Zufall # Er entscheidet, welcher Detektor hinter einem halbdurchlässigen Spiegel anspricht.",
