@@ -13662,6 +13662,99 @@ KATALOGE.push({ id:"ma6_brueche",
 ]});
 /* ENDE PAKET ma6_brueche */
 
+/* PAKET JEOPARDY ma6_dezimal */
+/* Zahlengerade: n Schritte der Breite e, z = [[Strich, Zahl]], m = [[Strich, Name]] */
+function ma6dGerade(n, e, z, m){
+  var b = n*e + 1.2, li = [[0.4, 0.8, b, 0.8], [b - 0.2, 0.92, b, 0.8], [b - 0.2, 0.68, b, 0.8]], ak = [], t = [], i;
+  for(i = 0; i <= n; i++) li.push([0.4 + i*e, 0.68, 0.4 + i*e, 0.92]);
+  z.forEach(function(q){ li.push([0.4 + q[0]*e, 0.55, 0.4 + q[0]*e, 1.05]); t.push([0.4 + q[0]*e, 0.15, q[1]]); });
+  m.forEach(function(q){ ak.push([0.4 + q[0]*e, 0.8, 0.4 + q[0]*e, 1.4]); t.push([0.4 + q[0]*e, 1.75, q[1]]); });
+  return aeDia({b:b, h:1.9, li:li, ak:ak, t:t});
+}
+/* Hunderterfeld, die ersten g Kaestchen spaltenweise von oben gefaerbt */
+function ma6dFeld(g){
+  var fl = [], li = [], i, x0 = 5, d = 0.5, x, y;
+  for(i = 0; i < g; i++){ x = x0 + Math.floor(i/10)*d; y = (9 - i % 10)*d; fl.push([[x, y], [x + d, y], [x + d, y + d], [x, y + d]]); }
+  for(i = 0; i <= 10; i++) li.push([x0 + i*d, 0, x0 + i*d, 10*d], [x0, i*d, x0 + 10*d, i*d]);
+  return aeDia({b:15, h:5, fl:fl, li:li});
+}
+/* schriftliche Rechnung: Zeilen aus Zeichen, Strich ueber der letzten Zeile */
+function ma6dSchrift(zeilen){
+  var t = [], x0 = 3, d = 0.6, n = zeilen.length, br = zeilen[0].length;
+  zeilen.forEach(function(z, i){ z.split("").forEach(function(c, k){ if(c !== " ") t.push([x0 + k*d, (n - 1 - i)*0.8 + 0.3, c]); }); });
+  return aeDia({b:2*x0 + (br - 1)*d, h:n*0.8, li:[[x0 - 0.4, 0.7, x0 + (br - 1)*d + 0.4, 0.7]], t:t});
+}
+KATALOGE.push({ id:"ma6_dezimal",
+  titel:"Mathematik — Dezimalzahlen", fach:"Mathematik", stufe:"6", inhalt:"Dezimalzahlen",
+  unter:"Klasse 6, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Fachcurriculum 6",
+  kategorien:[
+  jK("Stellenwert und Vergleichen", [
+    ["I", "Schreibe", "K6, K2", 1, "Stellen hinter dem Komma", "a) **Schreibe** als Dezimalzahl: 2 Zehner, 5 Einer, 0 Zehntel, 8 Hundertstel<br>b) **Gib an**, wie viel die Ziffer 4 in 3,147 wert ist.",
+      ["a) **25,08**", "Die leere Zehntelstelle braucht eine Null.", "b) Die 4 steht an der zweiten Stelle hinter dem Komma: **4 Hundertstel** oder 0,04"]],
+    ["I–II", "Lies ab", "K5", 2, "Zahlengerade mit Komma", "**Lies** die Zahlen $A$, $B$ und $C$ **ab**.",
+      ["Von 2,3 bis 2,4 sind es 10 Schritte. Ein Schritt ist 0,01 wert.", "$A = 2,28$ und $B = 2,36$", "$C$ liegt zwei Schritte hinter 2,4: $C = 2,42$"],
+      ma6dGerade(16, 0.8, [[4, "2,3"], [14, "2,4"]], [[2, "A"], [10, "B"], [16, "C"]])],
+    ["II", "Korrigiere", "K1, K6", 3, "Falsch geordnet", "Max ordnet von klein nach groß:<br>0,6 ; 0,34 ; 0,125<br>„6 ist kleiner als 34, und 34 ist kleiner als 125.“<br><br>**Erkläre** seinen Fehler und **korrigiere** die Reihenfolge.",
+      ["Max liest die Ziffern hinter dem Komma wie eine natürliche Zahl. Mehr Stellen heißt aber nicht größer.", "Man vergleicht Stelle für Stelle, zuerst die Zehntel: 1 < 3 < 6", "Richtig: **0,125 < 0,34 < 0,6**", "Kontrolle mit gleich vielen Stellen: 0,125 ; 0,340 ; 0,600"]],
+    ["II–III", "Bestimme", "K3, K1", 4, "Weitsprung", "Ana springt 3,4 m, Bo 3,08 m, Cem 3,35 m. Dila springt weiter als Cem, aber nicht so weit wie Ana. Es wird auf ganze Zentimeter gemessen.<br><br>**Bestimme** alle möglichen Weiten für Dila. **Beurteile**: „Zwischen 3,39 und 3,4 liegt gar keine Zahl.“",
+      ["3,4 m = 3,40 m und 3,35 m sind 340 cm und 335 cm.", "Möglich sind 336 cm bis 339 cm: **3,36 m; 3,37 m; 3,38 m; 3,39 m**", "Der Satz ist **falsch**: Mit einer Stelle mehr findet man zum Beispiel 3,395.", "Nur beim Messen in ganzen Zentimetern gibt es dazwischen keinen Wert."]],
+    ["III", "Untersuche", "K1", 5, "Eine Null dazu", "Yusuf sagt über Dezimalzahlen:<br>1) „Hängt man **ganz hinten** eine Null an, wird die Zahl zehnmal so groß.“<br>2) „Schiebt man **direkt hinter dem Komma** eine Null ein, wird die Zahl durch 10 geteilt.“<br><br>**Untersuche** beide Sätze an 0,7 und an 3,5. **Begründe**.",
+      ["1) **Falsch.** 0,70 = 0,7 und 3,50 = 3,5. Es kommen nur 0 Hundertstel dazu, die anderen Ziffern behalten ihre Stelle.", "2) Bei 0,7 passt es: 0,07 = 0,7 : 10", "Bei 3,5 passt es nicht: Es entsteht 3,05, aber 3,5 : 10 = 0,35. Satz 2 gilt also **nicht immer**.", "Die 3 Einer bleiben an ihrer Stelle. Beim Teilen durch 10 müssen aber **alle** Ziffern eine Stelle nach rechts rücken."]]
+  ]),
+  jK("Bruch, Dezimalzahl, Prozent", [
+    ["I", "Schreibe", "K6", 1, "Umwandeln", "**Schreibe** als Dezimalzahl:<br>a) $~{31|100}$ &nbsp; b) $~{7|10}$ &nbsp; c) 9 %",
+      ["a) **0,31**", "b) **0,7**", "c) 9 % sind 9 Hundertstel: **0,09**"]],
+    ["I–II", "Gib an", "K5, K6", 2, "Hunderterfeld", "Das ganze Quadrat ist 1.<br><br>**Gib** den gefärbten Anteil auf drei Arten **an**: als vollständig gekürzten Bruch, als Dezimalzahl und in Prozent.",
+      ["Gefärbt sind 35 von 100 Kästchen.", "$~{35|100} = ~{7|20}$", "Dezimalzahl: **0,35**", "Prozent: **35 %**"],
+      ma6dFeld(35)],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler beim Umwandeln", "Finn schreibt:<br>a) $~{2|5} = 2,5$<br>b) 0,3 = 3 %<br><br>**Erkläre** beide Fehler und **korrigiere**.",
+      ["a) Der Bruchstrich ist kein Komma. 2,5 ist mehr als 2 Ganze, $~{2|5}$ ist aber weniger als 1.", "Richtig: $~{2|5} = ~{4|10} = 0,4$", "b) 0,3 sind 3 **Zehntel**. Prozent heißt Hundertstel.", "Richtig: $0,3 = ~{30|100}$, also **30 %**"]],
+    ["II–III", "Beurteile", "K4, K1", 4, "Wer trifft am besten?", "Freiwürfe beim Basketball:<br>Ada trifft 13 von 20 Würfen,<br>Bilal trifft 16 von 25 Würfen,<br>Chiara trifft 31 von 50 Würfen.<br><br>Chiara: „Ich habe am häufigsten getroffen, also bin ich die Beste!“ **Vergleiche** die Trefferanteile und **beurteile** den Satz.",
+      ["Ada: $~{13|20} = ~{65|100}$, also 65 %", "Bilal: $~{16|25} = ~{64|100}$, also 64 %", "Chiara: $~{31|50} = ~{62|100}$, also 62 %", "Chiara hat zwar die meisten Treffer, aber auch die meisten Würfe. Ihr Anteil ist der **kleinste**. Ada trifft am besten."]],
+    ["III", "Untersuche", "K1, K3", 5, "Geht das immer?", "Timo sagt: „Jeden Bruch kann ich durch Kürzen oder Erweitern auf den Nenner 10, 100 oder 1 000 bringen.“<br><br>**Untersuche** das an $~{3|8}$, $~{6|15}$ und $~{2|3}$. **Begründe**, wenn es nicht geht.",
+      ["$~{3|8}$ geht: mit 125 erweitern, $~{375|1 000} = 0,375$", "$~{6|15}$ geht nach dem Kürzen: $~{6|15} = ~{2|5} = ~{4|10} = 0,4$", "$~{2|3}$ geht **nicht**: Der Nenner müsste durch 3 teilbar sein. 10, 100 und 1 000 haben die Quersumme 1 und sind nicht durch 3 teilbar.", "Timos Satz ist **falsch**."]]
+  ]),
+  jK("Plus und Minus", [
+    ["I", "Berechne", "K6", 1, "Kopfrechnen mit Komma", "**Berechne** im Kopf:<br>a) 0,8 + 0,5<br>b) 3,6 − 1,4",
+      ["a) 8 Zehntel + 5 Zehntel = 13 Zehntel = **1,3**", "b) **2,2**"]],
+    ["I–II", "Berechne", "K6", 2, "Schriftlich rechnen", "**Berechne** schriftlich:<br>a) 12,4 + 3,75<br>b) 8 − 2,36",
+      ["Komma unter Komma schreiben und fehlende Stellen mit Nullen füllen.", "a) 12,40 + 3,75 = **16,15**", "b) 8,00 − 2,36 = **5,64**"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler beim Untereinanderschreiben", "Jana rechnet 14,6 + 2,35 so wie im Bild.<br><br>**Zeige** mit einem Überschlag, dass ihr Ergebnis falsch ist. **Erkläre** den Fehler und **korrigiere**.",
+      ["Überschlag: 15 + 2 = 17. Das Ergebnis 3,81 ist viel zu klein.", "Die Kommas stehen **nicht untereinander**. Jana addiert Zehntel und Hundertstel.", "Richtig: 14,60 + 2,35 = **16,95**"],
+      ma6dSchrift([" 14,6", "+2,35", " 3,81"])],
+    ["II–III", "Bestimme", "K4, K3", 4, "Der Wanderrucksack", "Rucksack: leer 1,35 kg<br>Schlafsack: 1,8 kg<br>Essen: 2,45 kg<br>Kleidung: 1,6 kg<br>volle Wasserflasche: 1,05 kg<br><br>Alles zusammen soll höchstens 8 kg wiegen. **Prüfe**, ob das klappt. **Bestimme**, wie viel Gramm man mindestens einsparen muss.",
+      ["Ohne Flasche: 1,35 + 1,8 + 2,45 + 1,6 = 7,2, also 7,2 kg", "Mit Flasche: 7,2 kg + 1,05 kg = 8,25 kg. Das ist **zu viel**.", "8,25 kg − 8 kg = 0,25 kg = **250 g**", "Man muss mindestens 250 g einsparen, zum Beispiel beim Essen oder bei der Kleidung."]],
+    ["III", "Begründe", "K3, K1", 5, "Vier Ziffernkarten", "Lege die Karten 2, 3, 7 und 9 zu zwei Zahlen mit je einer Stelle vor und einer hinter dem Komma. Benutze jede Karte einmal.<br><br>**Finde**<br>a) die größte Summe,<br>b) den kleinsten Unterschied.<br>**Begründe** deine Wahl.",
+      ["a) Einer zählen mehr als Zehntel. Die großen Ziffern 9 und 7 kommen nach vorn: 9,3 + 7,2 = **16,5**", "9,2 + 7,3 ergibt dasselbe.", "b) Die Einer sollen nah beieinander liegen. Am besten sind 3 und 2.", "Die größere Zahl bekommt die kleine Zehntelziffer, die kleinere Zahl die große: 3,7 − 2,9 = **0,8**", "Mit 9 und 7 vorn sind es mindestens 9,2 − 7,3 = 1,9. Bei 7 und 3 oder noch weiter entfernten Einern ist der Unterschied größer als 3."]]
+  ]),
+  jK("Mal und Geteilt", [
+    ["I", "Berechne", "K6", 1, "Komma verschieben", "**Berechne** im Kopf:<br>a) 4,27 · 10<br>b) 36,5 : 100<br>c) 3 · 0,4",
+      ["a) **42,7**", "b) **0,365**", "c) 3-mal 4 Zehntel sind 12 Zehntel: **1,2**"]],
+    ["I–II", "Gib an", "K6, K2", 2, "Eine Aufgabe hilft den anderen", "Es gilt 36 · 24 = 864.<br><br>**Gib** die Ergebnisse ohne neue schriftliche Rechnung **an** und **erkläre**, wie du das Komma setzt:<br>a) 3,6 · 24 &nbsp; b) 3,6 · 2,4 &nbsp; c) 0,36 · 2,4",
+      ["Das Ergebnis hat so viele Stellen hinter dem Komma wie beide Zahlen zusammen.", "a) eine Stelle: **86,4**", "b) zwei Stellen: **8,64**", "c) drei Stellen: **0,864**"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Zwei Kommafehler", "Mert rechnet:<br>a) 0,4 · 0,2 = 0,8<br>b) 3,2 : 0,8 = 0,4<br><br>**Begründe** ohne genaue Rechnung, dass beide Ergebnisse falsch sind. **Korrigiere** sie.",
+      ["a) 0,2 · 0,4 ist nur ein kleiner Teil von 0,4. Das Ergebnis muss kleiner als 0,4 sein.", "4 Zehntel mal 2 Zehntel sind 8 Hundertstel: **0,08**", "b) 0,8 passt mehr als einmal in 3,2. Das Ergebnis muss größer als 1 sein.", "Beide Kommas um eine Stelle verschieben: 32 : 8 = **4**"]],
+    ["II–III", "Beurteile", "K4, K1", 4, "Welcher Saft ist günstiger?", "Der gleiche Apfelsaft wird in zwei Flaschen verkauft:<br>Flasche A: 0,75 l für 1,20 €<br>Flasche B: 0,5 l für 0,85 €<br><br>Lasse: „B ist günstiger, denn B kostet weniger.“ **Beurteile** das mit dem Preis für 1 l.",
+      ["A: 1,20 : 0,75 = 120 : 75 = 1,6, also 1,60 € für 1 l", "Oder: 0,25 l kosten 1,20 € : 3 = 0,40 €, 1 l kostet 4 · 0,40 € = 1,60 €.", "B: 2 · 0,85 € = 1,70 € für 1 l", "Lasse hat **nicht recht**. B kostet weniger, enthält aber auch weniger. Für die gleiche Menge ist **A** günstiger."]],
+    ["III", "Begründe", "K1, K2", 5, "Beide Kommas verschieben?", "Ben rechnet:<br>1) 6 : 0,25 = 600 : 25<br>2) 6 · 0,25 = 600 · 25<br><br>**Begründe** mit Euro und Cent, dass Zeile 1 stimmt. **Widerlege** Zeile 2.",
+      ["1) Frage: Wie oft passen 0,25 € in 6 €?", "In Cent ist es dieselbe Frage: Wie oft passen 25 ct in 600 ct? Beide Male **24-mal**.", "Beide Zahlen werden hundertmal so groß. Wie oft die eine in die andere passt, ändert sich nicht.", "2) 6 · 0,25 = 1,5, aber 600 · 25 = 15 000. Zeile 2 ist **falsch**.", "Beim Malnehmen wird das Ergebnis erst 100-mal und dann noch einmal 100-mal so groß, zusammen 10 000-mal."]]
+  ]),
+  jK("Runden und Überschlagen", [
+    ["I", "Runde", "K6", 1, "Runden", "**Runde**<br>a) 7,364 auf Zehntel,<br>b) 18,52 auf Einer.",
+      ["a) Die Hundertstelziffer ist 6, also aufrunden: **7,4**", "b) Die Zehntelziffer ist 5, also aufrunden: **19**"]],
+    ["I–II", "Überschlage", "K4, K6", 2, "Reicht das Geld?", "Im Einkaufskorb liegen Waren für 3,89 €, 5,15 €, 0,95 € und 6,99 €.<br><br>**Überschlage** mit ganzen Euro, ob 20 € reichen. **Erkläre**, warum du hier nicht genau rechnen musst.",
+      ["Überschlag: 4 € + 5 € + 1 € + 7 € = 17 €", "20 € **reichen**.", "Zwischen 17 € und 20 € ist viel Platz. Beim Runden ändert sich jeder Preis um höchstens 50 ct, bei 4 Preisen also um höchstens 2 €."]],
+    ["II", "Korrigiere", "K1, K6", 3, "Zwei Rundungsfehler", "Lia rundet auf Zehntel:<br>a) 2,96 → 2,10<br>b) 4,349 → 4,35 → 4,4<br><br>**Erkläre** beide Fehler und **korrigiere**.",
+      ["a) Aus 9 Zehnteln werden beim Aufrunden 10 Zehntel. Das ist ein ganzer Einer mehr, nicht „Komma 10“.", "Richtig: 2,96 ≈ **3,0**. Die Null zeigt, dass auf Zehntel gerundet ist.", "b) Lia rundet zweimal. Nur die Hundertstelziffer zählt, und die ist 4.", "Richtig: 4,349 ≈ **4,3**"]],
+    ["II–III", "Bestimme", "K3, K1", 4, "Das fehlende Komma", "In den Ergebnissen fehlt das Komma. Die Ziffern stimmen.<br>a) 19,6 · 5,1 = 9996<br>b) 0,48 · 31,5 = 1512<br>c) 48,2 : 0,5 = 964<br><br>**Bestimme** die richtigen Ergebnisse nur mit einem **Überschlag**. Schreibe ihn auf.",
+      ["a) 20 · 5 = 100, also **99,96**", "b) 0,48 ist fast ein Halbes. Die Hälfte von 30 ist 15, also **15,12**.", "c) 0,5 passt doppelt so oft hinein wie 1: 48 : 0,5 = 96, also **96,4**"]],
+    ["III", "Beurteile", "K1, K4", 5, "Passen die Bretter?", "Zwei gleich lange Bretter sollen der Länge nach nebeneinander an eine 4,75 m lange Wand. Auf dem Zettel steht für ein Brett 2,4 m, gerundet auf Zehntel.<br>Sina: „2 · 2,4 m = 4,8 m. Sie passen auf keinen Fall.“<br><br>**Beurteile** das. Gib passende Längen auf ganze Zentimeter an.",
+      ["Auf 2,4 m wird alles von 2,35 m bis 2,44 m gerundet (in ganzen Zentimetern).", "Zusammen sind die Bretter also zwischen 4,70 m und 4,88 m lang.", "Sina hat **nicht recht**. Bei 2,35 m; 2,36 m oder 2,37 m passen sie: 2 · 2,37 m = 4,74 m", "Ab 2,38 m passen sie nicht: 2 · 2,38 m = 4,76 m. Man muss also genauer messen."]]
+  ])
+]});
+/* ENDE PAKET ma6_dezimal */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -27223,6 +27316,49 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"6", titel:"Brüche",
   ])
 });
 /* ENDE PAKET ma6_brueche */
+
+/* PAKET QUIZ ma6_dezimal */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"6", titel:"Dezimalzahlen",
+  unter:"Klasse 6, Training: Stellenwert und Vergleichen, Umwandeln, Addieren und Subtrahieren, Multiplizieren, Dividieren, Runden und Überschlagen. Ohne Taschenrechner.",
+  sekunden:45, bereiche:["Stellenwert und Vergleichen", "Bruch, Dezimalzahl, Prozent", "Addieren und Subtrahieren", "Multiplizieren", "Dividieren", "Runden und Überschlagen"],
+  fragen:jQ([
+    [0, "Welche Ziffer steht in 7,406 an der Zehntelstelle?", ["4", "0", "6", "7"], "Die Zehntel stehen direkt hinter dem Komma. Danach kommen Hundertstel und Tausendstel."],
+    [0, "Welche Zahl ist am größten?", ["0,5", "0,45", "0,405", "0,054"], "Zuerst die Zehntel vergleichen: 5 Zehntel sind mehr als 4 Zehntel oder 0 Zehntel."],
+    [0, "Welche Zahl gehört zu $M$?", ["1,62", "1,8", "1,7", "1,602"], "Von 1,5 bis 1,6 sind es 10 Schritte. Ein Schritt ist 0,01 wert.", ma6dGerade(14, 0.9, [[0, "1,5"], [10, "1,6"]], [[12, "M"]])],
+    [0, "Welche Zahl liegt zwischen 0,3 und 0,31?", ["0,305", "0,35", "0,295", "0,32"], "Mit drei Stellen: 0,300 < 0,305 < 0,310"],
+    [0, "Welche Zahl ist genauso groß wie 2,3?", ["2,300", "2,03", "2,003", "20,3"], "Nullen ganz hinten ändern nichts. Nullen direkt hinter dem Komma ändern den Wert."],
+    [0, "Welche Zahl besteht aus 6 Einern und 15 Hundertsteln?", ["6,15", "6,015", "7,5", "61,5"], "15 Hundertstel sind 1 Zehntel und 5 Hundertstel."],
+    [1, "Wie heißt $~{3|4}$ als Dezimalzahl?", ["0,75", "3,4", "0,34", "0,7"], "$~{3|4} = ~{75|100} = 0,75$. Der Bruchstrich ist kein Komma."],
+    [1, "Wie heißt $~{1|20}$ als Dezimalzahl?", ["0,05", "0,2", "0,02", "0,5"], "$~{1|20} = ~{5|100} = 0,05$"],
+    [1, "Wie viel Prozent sind 0,6?", ["60 %", "6 %", "0,6 %", "600 %"], "$0,6 = ~{60|100}$, also 60 %"],
+    [1, "Welcher Bruch ist genauso groß wie 0,45?", ["$~{9|20}$", "$~{4|5}$", "$~{45|10}$", "$~{5|9}$"], "$0,45 = ~{45|100}$, mit 5 gekürzt: $~{9|20}$"],
+    [1, "Welcher Anteil ist am kleinsten?", ["$~{1|4}$", "30 %", "0,28", "$~{2|5}$"], "In Hundertsteln: 25, 30, 28 und 40"],
+    [1, "Das ganze Quadrat ist 1. Welche Zahl gehört zum gefärbten Teil?", ["0,07", "0,7", "7", "0,007"], "7 von 100 Kästchen sind 7 Hundertstel.", ma6dFeld(7)],
+    [2, "Wie viel ist 0,9 + 0,4?", ["1,3", "0,13", "1,03", "0,103"], "9 Zehntel + 4 Zehntel = 13 Zehntel = 1,3"],
+    [2, "Wie viel ist 1,7 + 0,45?", ["2,15", "1,52", "6,2", "2,05"], "1,70 + 0,45 = 2,15. Bei 1,52 wurde 7 + 45 gerechnet."],
+    [2, "Wie viel ist 6 − 0,25?", ["5,75", "5,85", "6,75", "3,5"], "6,00 − 0,25 = 5,75. Probe: 5,75 + 0,25 = 6"],
+    [2, "Wie viel ist 4,3 − 1,75?", ["2,55", "2,65", "3,45", "3,55"], "4,30 − 1,75 = 2,55. Probe: 2,55 + 1,75 = 4,30"],
+    [2, "Rechne geschickt: 3,6 + 5,8 + 2,4", ["11,8", "10,8", "11,18", "12,8"], "3,6 + 2,4 = 6 und 6 + 5,8 = 11,8"],
+    [2, "Von einem 5 m langen Seil schneidest du 1,4 m und 2,35 m ab. Wie viel bleibt übrig?", ["1,25 m", "1,61 m", "1,35 m", "2,25 m"], "1,40 m + 2,35 m = 3,75 m und 5 m − 3,75 m = 1,25 m"],
+    [3, "Wie viel ist 0,3 · 0,3?", ["0,09", "0,9", "0,6", "0,009"], "3 Zehntel mal 3 Zehntel sind 9 Hundertstel."],
+    [3, "Wie viel ist 2,05 · 100?", ["205", "20,5", "200,5", "2 050"], "Das Komma rückt um zwei Stellen nach rechts."],
+    [3, "Es gilt 17 · 12 = 204. Wie viel ist 1,7 · 0,12?", ["0,204", "2,04", "20,4", "0,0204"], "1 + 2 = 3 Stellen hinter dem Komma. Überschlag: 2 · 0,1 = 0,2"],
+    [3, "Wie viel ist 5 · 0,7?", ["3,5", "0,35", "35", "5,7"], "5-mal 7 Zehntel sind 35 Zehntel, also 3,5."],
+    [3, "Womit musst du 40 malnehmen, damit das Ergebnis **kleiner** als 40 ist?", ["0,9", "1", "1,09", "1,9"], "40 · 0,9 = 36. Mal 1 bleibt 40 gleich, mal 1,09 und mal 1,9 wird es größer."],
+    [3, "1 m Band kostet 2,50 €. Wie viel kosten 0,4 m?", ["1,00 €", "10,00 €", "2,10 €", "6,25 €"], "2,50 € · 0,4 = 1,00 €. Weniger als 1 m kostet auch weniger als 2,50 €."],
+    [4, "Wie viel ist 8,4 : 4?", ["2,1", "0,21", "21", "2,01"], "8 : 4 = 2 und 4 Zehntel : 4 = 1 Zehntel"],
+    [4, "Wie viel ist 2,1 : 0,3?", ["7", "0,7", "0,07", "70"], "Beide Kommas um eine Stelle verschieben: 21 : 3 = 7"],
+    [4, "Welche Rechnung hat dasselbe Ergebnis wie 4,8 : 0,06?", ["480 : 6", "48 : 6", "48 : 60", "4,8 : 6"], "Beide Kommas um zwei Stellen nach rechts: 4,80 : 0,06 = 480 : 6 = 80"],
+    [4, "Wie viel ist 8 : 0,5?", ["16", "4", "1,6", "40"], "0,5 passt in jedes Ganze 2-mal, also 16-mal in 8. Bei 4 wurde durch 2 geteilt."],
+    [4, "2 l Saft werden auf Gläser zu 0,25 l verteilt. Wie viele Gläser werden voll?", ["8", "4", "5", "50"], "2 : 0,25 = 200 : 25 = 8"],
+    [5, "Runde 5,847 auf Zehntel.", ["5,8", "5,9", "5,85", "6,0"], "Nur die Hundertstelziffer 4 zählt, also abrunden."],
+    [5, "Runde 3,98 auf Zehntel.", ["4,0", "3,9", "3,10", "4,1"], "Aufrunden: Nach 39 Zehnteln kommen 40 Zehntel, das ist 4,0."],
+    [5, "Welche Zahl wird beim Runden auf Einer zu 6?", ["5,51", "6,53", "5,49", "6,8"], "Zu 6 wird alles ab 5,5 und unter 6,5."],
+    [5, "Nur ein Ergebnis passt zu 7,8 · 3,1. Welches?", ["24,18", "2,418", "241,8", "0,2418"], "Überschlag: 8 · 3 = 24"],
+    [5, "Welcher Überschlag passt am besten zu 29,6 : 4,9?", ["30 : 5 = 6", "20 : 4 = 5", "29 : 4 ≈ 7", "30 : 10 = 3"], "29,6 ≈ 30 und 4,9 ≈ 5. Genau: etwa 6,04"]
+  ])
+});
+/* ENDE PAKET ma6_dezimal */
 
 /* == ENDE QUIZ-PAKETE == */
 
