@@ -52187,6 +52187,146 @@ klPaket({ k:"phedynamik", fach:"Physik", stufe:"E", titel:"Kräfte, Impuls, Ener
 });
 /* ENDE PAKET phe_dynamik_klein */
 
+/* PAKET SPIELE phe_kreis_klein */
+/* Bilder für Memory-Karten, nutzen phdySvg, phdyWeg, phkrKreis, phkrPkt */
+/* Drehwinkel in Schritten zu 30 Grad, gegen den Uhrzeigersinn ab rechts */
+function phkrKlW(n){
+  var s = "", i, w = n*Math.PI/6, x = 130, y = 88, r = 72;
+  function P(q, a){ return (x + q*Math.cos(a)).toFixed(1) + " " + (y - q*Math.sin(a)).toFixed(1); }
+  for(i = 0; i < 12; i++) s += "M" + P(r - 7, i*Math.PI/6) + "L" + P(r + 7, i*Math.PI/6);
+  return phdySvg(260, 176, phkrKreis(x, y, r) + '<path d="M' + x + ' ' + y + 'L' + P(r, 0) + 'A' + r + ' ' + r + ' 0 ' + (n > 6 ? 1 : 0) + ' 0 ' + P(r, w) + 'Z" style="fill:var(--mathe-soft); stroke:var(--mathe); stroke-width:3.5"/>' + phdyWeg(s));
+}
+/* Auto im tiefsten (1), hoechsten (-1) oder in einem ebenen Punkt (0) */
+function phkrKlB(k){
+  var y = k > 0 ? 116 : k < 0 ? 62 : 92;
+  return phdySvg(260, 150, phdyWeg(k > 0 ? "M20 60Q130 172 240 60" : k < 0 ? "M20 118Q130 6 240 118" : "M20 92H240") +
+    '<path d="M100 ' + (y - 8) + 'v-16h14l9 -14h24l9 14h10v16z" style="fill:var(--mathe-soft); stroke:var(--fg-1); stroke-width:2.5"/>' + phkrKreis(114, y - 7, 6, 1) + phkrKreis(152, y - 7, 6, 1));
+}
+klPaket({ k:"phekreis", fach:"Physik", stufe:"E", titel:"Kreisbewegung",
+  fehler:{ unter:"Umlaufdauer, Bogenmaß, Zentripetalkraft, Kurve, Kuppe und Drehimpuls", a:[
+    ["Ein Ventilator macht 300 Umdrehungen pro Minute. Bestimmen Sie seine Winkelgeschwindigkeit.", "", ["In jeder Sekunde sind das $300 : 60 = 5$ Umdrehungen.", "Die Umlaufdauer ist also $T = 5 [s]$.", "$ω = ~{2π|T} = ~{2π|5 [s]} ≈ 1,3 [1/s]$"], 2, "Frequenz mit Umlaufdauer verwechselt", "Die Umlaufdauer ist also $T = ~{1|5} [s] = 0,2 [s]$.",
+      "5 Umdrehungen pro Sekunde sind die Frequenz: 5 Hz. Richtig ist $ω = ~{2π|0,2 [s]} ≈ 31 [1/s]$."],
+    ["Eine Tür schwingt in 0,50 s gleichmäßig um 60° auf. Bestimmen Sie die Bahngeschwindigkeit der Türkante, 0,90 m von der Drehachse entfernt.", "", ["$ω = ~{60|0,50 [s]} = 120 [1/s]$", "$v = ω·r = 120·0,90 [m/s] = 108 [m/s]$", "Das sind etwa 390 km/h."], 1, "Winkel im Gradmaß statt im Bogenmaß eingesetzt", "$ω = ~{π/3|0,50 [s]} ≈ 2,1 [1/s]$",
+      "60° sind im Bogenmaß $~{π|3} ≈ 1,05$. Damit ist $v ≈ 1,9 [m/s]$, das sind knapp 7 km/h."],
+    ["Ein Riesenrad hat einen Durchmesser von 50 m. Eine Runde dauert 5,0 Minuten. Bestimmen Sie die Bahngeschwindigkeit einer Gondel.", "", ["Umlaufdauer: $T = 5,0·60 [s] = 300 [s]$", "Weg einer Runde: $2π·50 [m] ≈ 314 [m]$", "$v = ~{314 [m]|300 [s]} ≈ 1,0 [m/s]$"], 2, "Durchmesser für den Radius eingesetzt", "Weg einer Runde: $2π·25 [m] ≈ 157 [m]$",
+      "In $2π·r$ steht der Radius, also die Hälfte von 50 m. Richtig ist $v ≈ 0,52 [m/s]$."],
+    ["Ein Auto (1\u202f000 kg) fährt mit 10 m/s über den höchsten Punkt einer Kuppe mit $r = 50 [m]$. Bestimmen Sie die Normalkraft ($g = 10 [m/s²]$).", "", ["Gewichtskraft: $F_{G} = 1\u202f000·10 [N] = 10 [kN]$", "$F_{Z} = ~{1\u202f000·10^{2}|50} [N] = 2 [kN]$", "$F_{Z}$ zeigt zum Mittelpunkt, hier nach unten.", "$F_{Z}$ drückt das Auto zusätzlich auf die Straße.", "Also ist $F_{N} = 10 [kN] + 2 [kN] = 12 [kN]$."], 4, "Zentripetalkraft für eine zusätzliche Kraft gehalten", "$F_{Z}$ ist die Resultierende aus $F_{G}$ und $F_{N}$.",
+      "Es gibt nur Gewichtskraft und Normalkraft. Aus $F_{G} - F_{N} = F_{Z}$ folgt $F_{N} = 8 [kN]$."],
+    ["In einer ebenen Kurve ist die Höchstgeschwindigkeit ohne Rutschen 40 km/h. Wie groß ist sie bei doppeltem Radius und gleicher Haftreibungszahl?", "", ["Die Haftreibungskraft ist hier die Zentripetalkraft.", "Doppelter Radius erlaubt doppelte Geschwindigkeit.", "$v_{max} = 2·40 [km/h] = 80 [km/h]$"], 2, "Wurzelzusammenhang für proportional gehalten", "Doppelter Radius erlaubt nur das $√{2}$-Fache.",
+      "$v_{max} = √{μ_{H}·g·r}$ wächst mit der Wurzel aus $r$. Es sind $√{2}·40 [km/h] ≈ 57 [km/h]$."],
+    ["Zwei Kinder sitzen auf einer Drehscheibe, A 1 m und B 2 m von der Achse entfernt. A hat die Zentripetalbeschleunigung 2,5 m/s². Bestimmen Sie die von B.", "", ["Beide brauchen für eine Runde gleich lange.", "B bewegt sich doppelt so schnell wie A.", "Wegen $a_{Z} ∼ v^{2}$ ist $a_{Z}$ bei B viermal so groß.", "Bei B sind es $4·2,5 [m/s²] = 10 [m/s²]$."], 3, "Größeren Radius im Nenner vergessen", "Wegen $a_{Z} = ~{v^{2}|r}$ ist $a_{Z}$ bei B doppelt so groß.",
+      "$v^{2}$ ist viermal so groß, $r$ aber auch doppelt: $~{4|2} = 2$. Bei B sind es 5 m/s². Das passt zu $a_{Z} = ω^{2}·r$."],
+    ["Ein Kind (30 kg) sitzt auf einem Karussell, 4 m von der Achse entfernt. Es bewegt sich mit konstant 4 m/s. Bestimmen Sie die resultierende Kraft auf das Kind.", "", ["Das Tempo ist konstant, also ist $a = 0$.", "$F = m·a = 30·0 [N] = 0 [N]$", "Alle Kräfte auf das Kind heben sich auf."], 1, "Richtungsänderung nicht als Beschleunigung erkannt", "Die Richtung ändert sich, $a = ~{v^{2}|r} = 4 [m/s²]$.",
+      "Geschwindigkeit hat auch eine Richtung. Die resultierende Kraft ist $30·4 [N] = 120 [N]$ und zeigt zur Achse."],
+    ["Eine Eiskunstläuferin dreht sich mit $ω = 4,0 [1/s]$ und zieht die Arme an. Ihr Trägheitsmoment sinkt von 3,0 auf 1,5 kg·m². Bestimmen Sie die neue Winkelgeschwindigkeit.", "", ["Vorher: $L = 3,0·4,0 [kg·m²/s] = 12 [kg·m²/s]$", "Das äußere Drehmoment ist fast null.", "Mit dem Trägheitsmoment halbiert sich auch $L$.", "$ω = ~{6,0|1,5} [1/s] = 4,0 [1/s]$, sie bleibt gleich."], 3, "Drehimpuls nicht als Erhaltungsgröße erkannt", "Der Drehimpuls $L$ bleibt deshalb erhalten.",
+      "Ohne äußeres Drehmoment ändert sich $L$ nicht. Richtig ist $ω = ~{12|1,5} [1/s] = 8,0 [1/s]$."]
+  ] },
+  memory:{ unter:"Fachwörter, Drehwinkel, Kuppe und Mulde, Gründe, Rechnungen und typische Fehler", a:[
+    ["begriff", "Begriff # Umlauf&shy;dauer", "Bedeutung # Zeit für eine volle Umdrehung", "Formelzeichen $T$, Einheit s"],
+    ["begriff", "Begriff # Frequenz", "Bedeutung # Zahl der Umdrehungen pro Sekunde", "$f = ~{1|T}$, Einheit Hz"],
+    ["begriff", "Begriff # Bogenmaß", "Bedeutung # Winkel als Bogenlänge geteilt durch Radius", "Eine volle Drehung hat $2π$, denn der Umfang ist $2π·r$."],
+    ["begriff", "Begriff # Trägheits&shy;moment", "Bedeutung # sagt, wie schwer ein Körper in Drehung zu versetzen ist", "Es ist groß, wenn viel Masse weit weg von der Drehachse liegt."],
+    ["begriff", "Begriff # Dreh&shy;impuls", "Bedeutung # Erhaltungs&shy;größe, wenn kein äußeres Dreh&shy;moment wirkt", "$L = J·ω$"],
+    ["darst", "Drehwinkel (Teilstriche alle 30°) # 4 Teile", "Im Bogenmaß # $~{2|3}π$", "120° sind ein Drittel von 360°: $~{1|3}·2π = ~{2|3}π$", phkrKlW(4)],
+    ["darst", "Drehwinkel (Teilstriche alle 30°) # 7 Teile", "Im Bogenmaß # $~{7|6}π$", "210° sind $~{7|12}$ einer Umdrehung: $~{7|12}·2π = ~{7|6}π$", phkrKlW(7)],
+    ["darst", "Auto fährt durch den tiefsten Punkt # Mulde", "Normalkraft # $F_{N} > F_{G}$", "Die Resultierende zeigt nach oben zum Kreismittelpunkt.", phkrKlB(1)],
+    ["darst", "Auto fährt über den höchsten Punkt # Kuppe", "Normalkraft # $F_{N} < F_{G}$", "Die Resultierende zeigt nach unten zum Kreismittelpunkt.", phkrKlB(-1)],
+    ["darst", "Auto fährt auf ebener Straße geradeaus # Ebene", "Normalkraft # $F_{N} = F_{G}$", "Senkrecht zur Straße wird nichts beschleunigt.", phkrKlB(0)],
+    ["erkl", "Frage # Warum sind die Kurven im Velodrom geneigt?", "Antwort # Ein Teil der Normalkraft zeigt dann zur Kurvenmitte.", "So braucht man weniger oder gar keine seitliche Haftreibung."],
+    ["erkl", "Frage # Warum stoppt man die Zeit für 10 Umläufe statt für einen?", "Antwort # Der Fehler beim Stoppen verteilt sich.", "Für einen Umlauf ist er dann nur noch ein Zehntel so groß."],
+    ["erkl", "Frage # Warum ist man außen auf dem Karussell schneller als innen?", "Antwort # Der Weg pro Runde ist länger, die Zeit gleich.", "$v = ω·r$, und $ω$ ist überall gleich."],
+    ["erkl", "Frage # Warum wird eine kreisende Kugel trotz der Fadenkraft nicht schneller?", "Antwort # Die Kraft wirkt senkrecht zur Bewegungs&shy;richtung.", "Sie verrichtet keine Arbeit und ändert nur die Richtung (glatter, waagerechter Tisch)."],
+    ["verf", "Aufgabe # 240 Umdrehungen pro Minute: Frequenz", "Ergebnis # 4 Hz", "240 : 60 = 4"],
+    ["verf", "Aufgabe # $f = 5 [Hz]$: Zeit für einen Umlauf", "Ergebnis # 0,2 s", "$T = ~{1|f} = ~{1|5} [s]$"],
+    ["verf", "Aufgabe # $r = 0,5 [m]$ und $ω = 14 [1/s]$: Bahn&shy;geschwindig&shy;keit", "Ergebnis # 7 m/s", "$v = ω·r = 14·0,5 [m/s]$"],
+    ["verf", "Aufgabe # $v = 6 [m/s]$ und $r = 4 [m]$: Zentripetal&shy;beschleunigung", "Ergebnis # 9 m/s²", "$a_{Z} = ~{v^{2}|r} = ~{36|4} [m/s²]$"],
+    ["verf", "Aufgabe ($g = 10 [m/s²]$) # Looping mit $r = 2,5 [m]$: Mindest&shy;tempo oben", "Ergebnis # 5 m/s", "$v = √{g·r} = √{25} [m/s]$"],
+    ["fehler", "Falsche Aussage # Außen auf der Drehscheibe ist $ω$ größer als innen.", "Fehler # Winkel- mit Bahn&shy;geschwindig&shy;keit verwechselt", "Größer ist außen nur $v$. Alle Punkte drehen sich in gleicher Zeit um denselben Winkel."],
+    ["fehler", "Falsche Aussage # 180° sind im Bogenmaß $2π$.", "Fehler # halbe für ganze Umdrehung gehalten", "180° sind $π$, erst 360° sind $2π$."],
+    ["fehler", "Falsche Aussage # Eine Trommel mit $T = 0,1 [s]$ dreht sich 0,1-mal pro Sekunde.", "Fehler # Umlaufdauer als Frequenz gelesen", "$f = ~{1|0,1 [s]} = 10 [Hz]$: Sie dreht sich 10-mal pro Sekunde."],
+    ["fehler", "Falsche Aussage # Auf einer Kuppe wird die Gewichts&shy;kraft auf das Auto kleiner.", "Fehler # Normalkraft mit $m·g$ verwechselt", "Die Gewichtskraft bleibt gleich. Kleiner wird die Kraft, mit der die Straße nach oben drückt."],
+    ["fehler", "Falsche Aussage (Sicht von außen) # An der kreisenden Kugel zieht auch eine Kraft nach außen.", "Fehler # Kraft auf den Faden der Kugel zugeordnet", "Nach außen zieht die Kugel am Faden. Auf die Kugel selbst wirkt der Faden nach innen."]
+  ] },
+  domino:{ unter:"Eine Drehscheibe im Freizeitpark: erst langsam, dann schneller", kopf:"Auf einer Drehscheibe im Freizeitpark stehen Jonas und Aylin. Sie rutschen zunächst nicht ($g = 10 [m/s²]$).", start:"12 Umdrehungen pro Minute", a:[
+    ["Die Scheibe macht 12 Umdrehungen pro Minute. Wie groß ist die Umlaufdauer?", "12 pro<br>Minute:<br>$T$?", "5 s", "60 s : 12 = 5 s", "Wie lange dauert eine einzige Umdrehung?",
+      "720 s # Teilen Sie 60 s durch 12, statt zu multiplizieren.", "0,08 s # Das ist 1 : 12, aber in Minuten."],
+    ["Welche Frequenz gehört zur Umlaufdauer 5 s?", "$T = 5 [s]$:<br>$f$?", "0,2 Hz", "$f = ~{1|T} = ~{1|5 [s]} = 0,2 [Hz]$", "Wie viele Umdrehungen schafft sie in einer Sekunde?",
+      "12 Hz # So viele Umdrehungen sind es pro Minute.", "300 Hz # Das ist 5 · 60. Es gilt $f = ~{1|T}$."],
+    ["Um welchen Winkel (Bogenmaß) dreht sie sich bei $T = 5 [s]$ in 2,5 s?", "$T = 5 [s]$:<br>Winkel in<br>2,5 s?", "$π$", "2,5 s ist eine halbe Umdrehung: $~{1|2}·2π = π$", "Welcher Teil einer Umdrehung ist das?",
+      "$2π$ # Das ist eine ganze Umdrehung.", "$~{π|2}$ # Das ist nur eine Viertelumdrehung."],
+    ["Wie groß ist die Winkelgeschwindigkeit bei $T = 5 [s]$?", "$T = 5 [s]$:<br>$ω$?", "$1,26 [1/s]$", "$ω = ~{2π|5 [s]} ≈ 1,26 [1/s]$", "Voller Winkel im Bogenmaß durch Umlaufdauer",
+      "$72 [1/s]$ # Das ist 360 : 5. Der Winkel muss im Bogenmaß stehen.", "$31,4 [1/s]$ # Teilen Sie $2π$ durch $T$, statt zu multiplizieren."],
+    ["Nun ist $ω = 1,5 [1/s]$. Jonas steht 2 m von der Achse entfernt. Wie groß ist seine Bahngeschwindigkeit?", "$1,5 [1/s]$,<br>$r = 2 [m]$:<br>$v$?", "3 m/s", "$v = ω·r = 1,5·2 [m/s] = 3 [m/s]$", "Winkelgeschwindigkeit mal Radius",
+      "1,33 m/s # Das ist 2 : 1,5. Sie müssen multiplizieren.", "3,5 m/s # Multiplizieren Sie, statt zu addieren."],
+    ["Aylin steht 1 m von der Achse entfernt, Jonas mit 3 m/s doppelt so weit. Wie schnell bewegt sich Aylin?", "halber<br>Radius,<br>gleiches $ω$?", "1,5 m/s", "Gleiches $ω$, halber Radius: halbe Bahngeschwindigkeit", "Beide brauchen gleich lange für eine Runde.",
+      "6 m/s # Innen ist der Weg pro Runde kürzer, nicht länger.", "0,75 m/s # Halber Radius heißt halbes Tempo, nicht ein Viertel."],
+    ["Wie groß ist die Zentripetalbeschleunigung von Jonas (3 m/s, $r = 2 [m]$)?", "3 m/s,<br>$r = 2 [m]$:<br>$a_{Z}$?", "4,5 m/s²", "$a_{Z} = ~{v^{2}|r} = ~{9|2} [m/s²] = 4,5 [m/s²]$", "Quadrieren Sie die Geschwindigkeit.",
+      "18 m/s² # Teilen Sie $v^{2}$ durch $r$, statt zu multiplizieren.", "9 m/s² # Das ist $v^{2}$. Teilen Sie noch durch $r$."],
+    ["Jonas hat die Masse 60 kg. Wie groß ist die resultierende Kraft auf ihn bei 4,5 m/s²?", "60 kg,<br>4,5 m/s²:<br>Kraft?", "270 N", "$F_{Z} = m·a_{Z} = 60·4,5 [N] = 270 [N]$", "Grundgleichung der Mechanik",
+      "600 N # Das ist seine Gewichtskraft. Sie wirkt senkrecht nach unten.", "180 N # Das ist $m·v$, also der Impuls und keine Kraft."],
+    ["Wohin zeigt diese resultierende Kraft auf Jonas?", "Wohin zeigt<br>die Kraft?", "zur Achse", "Sie zeigt zum Mittelpunkt der Kreisbahn. Hier ist sie die Haftreibungskraft.", "In welche Richtung ändert sich seine Geschwindigkeit?",
+      "nach außen # Von außen gesehen wirkt auf Jonas keine Kraft nach außen.", "nach vorn # Dann würde sein Tempo wachsen."],
+    ["Welche Haftreibungszahl braucht Jonas mindestens (270 N nötig, Gewichtskraft 600 N)?", "270 N bei<br>600 N:<br>$μ_{H}$?", "0,45", "$μ_{H} ≥ ~{270 [N]|600 [N]} = 0,45$", "Haftreibungskraft durch Normalkraft",
+      "2,22 # Teilen Sie die nötige Kraft durch die Normalkraft, nicht umgekehrt.", "0,55 # Teilen Sie 270 durch 600, ohne vorher zu subtrahieren."],
+    ["Welche Kraft wäre für Jonas am selben Platz bei doppelter Winkelgeschwindigkeit nötig? Bisher waren es 270 N.", "doppeltes<br>$ω$, bisher<br>270 N?", "1\u202f080 N", "$F_{Z} = m·ω^{2}·r$ wird viermal so groß: $4·270 [N]$", "$ω$ steht im Quadrat.",
+      "540 N # $ω$ wird quadriert, die Kraft wächst stärker als $ω$.", "2\u202f160 N # Der Faktor ist $2^{2} = 4$, nicht 8."],
+    ["Antrieb aus, frei mit $1,5 [1/s]$. Beide gehen nach innen, $J$ sinkt von 500 auf 300 kg·m². Wie groß ist $ω$ dann?", "$ω = 1,5 [1/s]$,<br>$J$ 500 → 300:<br>$ω$?", "$2,5 [1/s]$", "$J·ω$ bleibt gleich: $~{500·1,5|300} [1/s] = 2,5 [1/s]$", "Der Drehimpuls bleibt erhalten.",
+      "$0,9 [1/s]$ # Bei kleinerem Trägheitsmoment wird $ω$ größer.", "$4,2 [1/s]$ # Das Verhältnis der Trägheitsmomente geht nur einfach ein, nicht quadriert."]
+  ] },
+  speed:{ unter:"Umlauf und Bogenmaß, Bahn- und Winkelgeschwindigkeit, Zentripetalkraft, Kurve, Looping und Drehimpuls", a:[
+    ["Umlauf, Frequenz und Bogenmaß",
+      [1, "$T = 0,5 [s]$", "Frequenz?", ["2 Hz", "0,5 Hz", "5 Hz", "20 Hz"], "1 : 0,5 = 2", ["0,5 ist die Umlaufdauer in s.", "", "1 : 0,5 ist 2, nicht 20."]],
+      [1, "$f = 10 [Hz]$", "Umlaufdauer?", ["0,1 s", "10 s", "1 s", "0,01 s"], "1 : 10 = 0,1", ["10 ist die Frequenz in Hz.", "In 1 s sind es schon 10 Umläufe.", "1 : 10 ist 0,1."]],
+      [1, "Rechnen Sie ins Bogenmaß um:", "180°", ["$π$", "$2π$", "$~{π|2}$", "$180π$"], "360° sind $2π$, 180° die Hälfte.", ["$2π$ sind 360°.", "$~{π|2}$ sind 90°.", "Noch durch 180 teilen."]],
+      [1, "Rechnen Sie ins Gradmaß um:", "$~{π|3}$", ["60°", "30°", "120°", "90°"], "180° : 3 = 60°", ["30° sind $~{π|6}$.", "120° sind $~{2|3}π$.", "90° sind $~{π|2}$."]],
+      [1, "Rechnen Sie ins Bogenmaß um:", "45°", ["$~{π|4}$", "$~{π|8}$", "$~{π|2}$", "$~{π|45}$"], "45° ist ein Viertel von 180°.", ["45° ist ein Achtel von $2π$, nicht von $π$.", "$~{π|2}$ sind 90°.", "180° : 45° = 4, also $π$ durch 4 teilen."]],
+      [2, "Drei ganze Umdrehungen", "Winkel im Bogenmaß?", ["$6π$", "$3π$", "$3$", "$~{2|3}π$"], "3 · 2π = 6π", ["Eine Umdrehung ist $2π$, nicht $π$.", "Noch mit $2π$ multiplizieren.", "Multiplizieren, nicht teilen."]],
+      [2, "20 Umläufe dauern 30 s.", "Umlaufdauer?", ["1,5 s", "0,67 s", "600 s", "10 s"], "30 : 20 = 1,5", ["Zeit durch Anzahl, nicht umgekehrt.", "Teilen, nicht multiplizieren.", "Teilen, nicht subtrahieren."]],
+      [2, "Minutenzeiger einer Uhr", "Umlaufdauer?", ["3\u202f600 s", "60 s", "12 h", "24 h"], "Eine Runde dauert 1 h = 3\u202f600 s.", ["60 s braucht der Sekundenzeiger.", "12 h braucht der Stundenzeiger.", "In 24 h läuft er 24-mal um."]],
+      [2, "Die Frequenz wird dreimal so groß.", "Umlaufdauer?", ["ein Drittel", "dreimal so groß", "gleich groß", "ein Neuntel"], "$T = ~{1|f}$", ["Mehr Umläufe pro Sekunde heißt kürzere Umläufe.", "$T$ hängt von $f$ ab.", "$f$ geht nicht quadratisch ein."]],
+      [3, "$ω = π [1/s]$", "Umlaufdauer?", ["2 s", "1 s", "0,5 s", "3,14 s"], "$2π : π = 2$", ["In 1 s ist es erst eine halbe Umdrehung.", "0,5 Hz ist die Frequenz.", ""]]],
+    ["Bahn- und Winkelgeschwindigkeit",
+      [1, "Drehscheibe: Punkte weiter außen haben", "ein größeres …", ["$v$", "$ω$", "$T$", "$f$"], "$v = ω·r$", ["Alle Punkte überstreichen den gleichen Winkel.", "Alle Punkte brauchen gleich lange für eine Runde.", "Alle Punkte machen gleich viele Runden pro Sekunde."]],
+      [1, "Kreisbahn mit 4 m Umfang, 5 Umläufe pro Sekunde", "$v$?", ["20 m/s", "0,8 m/s", "9 m/s", "126 m/s"], "5 · 4 = 20", ["Multiplizieren, nicht teilen.", "Multiplizieren, nicht addieren.", "4 m ist schon der Umfang, nicht der Radius."]],
+      [1, "Formel für die", "Bahngeschwindigkeit?", ["$ω·r$", "$~{ω|r}$", "$ω^{2}·r$", "$~{2π|T}$"], "Größerer Radius, längerer Weg pro Runde", ["Mit größerem Radius wird $v$ größer.", "Das ist die Zentripetalbeschleunigung.", "Das ist die Winkelgeschwindigkeit."]],
+      [1, "Einheit der", "Winkelgeschwindigkeit?", ["1/s", "m/s", "s", "m/s²"], "Winkel im Bogenmaß pro Sekunde", ["Das ist die Einheit der Bahngeschwindigkeit.", "Das ist die Einheit der Umlaufdauer.", "Das ist die Einheit der Beschleunigung."]],
+      [2, "Drehwinkel 12 (Bogenmaß) in 3 s", "$ω$?", ["4 1/s", "36 1/s", "0,25 1/s", "9 1/s"], "12 : 3 = 4", ["Teilen, nicht multiplizieren.", "Winkel durch Zeit, nicht umgekehrt.", "Teilen, nicht subtrahieren."]],
+      [2, "Gleicher Radius, doppelte Umlaufdauer", "$v$?", ["halb so groß", "doppelt so groß", "gleich groß", "ein Viertel"], "Gleicher Weg in doppelter Zeit", ["Mehr Zeit für denselben Weg heißt langsamer.", "Die Zeit für denselben Weg ändert sich.", "$T$ geht nicht quadratisch ein."]],
+      [2, "Gleiche Umlaufdauer, doppelter Radius", "$v$?", ["doppelt so groß", "halb so groß", "gleich groß", "viermal so groß"], "Doppelter Umfang in gleicher Zeit", ["Der Weg pro Runde wird länger.", "Gleich bleibt $ω$, nicht $v$.", "Der Umfang wächst nicht quadratisch."]],
+      [2, "Zahnrad mit 20 Zähnen treibt eins mit 60 Zähnen.", "Das große dreht sich …", ["ein Drittel so oft", "dreimal so oft", "gleich oft", "40-mal so oft"], "60 Zähne sind 3 Runden des kleinen Rads.", ["Das größere Rad dreht sich langsamer.", "Gleich ist nur das Tempo der Zähne.", ""]],
+      [2, "Riemen über zwei verschieden große Räder", "Am Rand gleich ist …", ["$v$", "$ω$", "$T$", "$f$"], "Beide Ränder laufen so schnell wie der Riemen.", ["Das kleine Rad dreht sich schneller.", "Das kleine Rad braucht weniger Zeit pro Runde.", "Das kleine Rad macht mehr Runden pro Sekunde."]],
+      [2, "Drehscheibe: 2 m/s im Abstand 1 m", "$v$ im Abstand 4 m?", ["8 m/s", "2 m/s", "0,5 m/s", "5 m/s"], "Vierfacher Radius: 4 · 2 = 8", ["Gleich ist $ω$, nicht $v$.", "Außen ist $v$ größer, nicht kleiner.", "Multiplizieren mit 4, nicht 3 addieren."]],
+      [2, "Steigung im $t$-$φ$-Diagramm", "Welche Größe?", ["$ω$", "$v$", "$f$", "$T$"], "$ω = ~{Δφ|Δt}$", ["Dafür fehlt noch der Radius.", "Dafür müsste man noch durch $2π$ teilen.", ""]],
+      [3, "Ein Rad mit $r = 0,3 [m]$ rollt mit 6 m/s.", "$ω$?", ["20 1/s", "1,8 1/s", "2 1/s", "6,3 1/s"], "6 : 0,3 = 20", ["Teilen, nicht multiplizieren.", "6 : 0,3 ist 20, nicht 2.", "Teilen, nicht addieren."]]],
+    ["Richtungen und Zentripetalkraft",
+      [1, "Gleichförmige Kreisbewegung", "Winkel zwischen $v$ und $F_{Z}$?", ["90°", "0°", "180°", "45°"], "$v$ tangential, $F_{Z}$ zur Mitte", ["Dann würde der Körper nur schneller.", "Dann würde der Körper nur langsamer.", "Dann würde er auch schneller."]],
+      [1, "Gleichförmige Kreisbewegung", "Die Beschleunigung zeigt …", ["zur Mitte", "nach außen", "in Fahrtrichtung", "nach hinten"], "$v$ dreht sich immer zur Mitte hin.", ["Die resultierende Kraft zeigt nach innen.", "Dann würde das Tempo wachsen.", "Dann würde das Tempo abnehmen."]],
+      [1, "Kugel kreist am Faden auf einem glatten Tisch.", "$F_{Z}$ ist hier …", ["die Fadenkraft", "die Fliehkraft", "die Gewichtskraft", "eine Zusatzkraft"], "Nur der Faden zieht zur Mitte.", ["Von außen gesehen gibt es sie nicht.", "Sie zeigt nach unten, nicht zur Mitte.", "$F_{Z}$ ist die Resultierende, keine neue Kraft."]],
+      [1, "Schleudern in der Waschmaschine:", "Was drückt die Wäsche zur Mitte?", ["die Trommelwand", "die Fliehkraft", "die Gewichtskraft", "das Wasser"], "Die Wand hält die Wäsche auf der Kreisbahn.", ["Von außen gesehen gibt es sie nicht.", "Sie zeigt immer nach unten.", ""]],
+      [1, "Auto in der Linkskurve, konstantes Tempo", "Resultierende Kraft?", ["nach links", "nach rechts", "nach vorn", "null"], "Links liegt der Kreismittelpunkt.", ["Nach rechts wirkt keine Kraft auf das Auto.", "Dann würde das Tempo wachsen.", "Die Richtung ändert sich, also wirkt eine Kraft."]],
+      [2, "Gleicher Radius, halbe Bahngeschwindigkeit", "$F_{Z}$?", ["ein Viertel", "halb so groß", "doppelt so groß", "gleich groß"], "$v$ steht im Quadrat.", ["$v$ geht quadratisch ein.", "Kleineres $v$ heißt kleinere Kraft.", "$F_{Z}$ hängt von $v$ ab."]],
+      [2, "$v = 10 [m/s]$ und $r = 20 [m]$", "$a_{Z}$?", ["5 m/s²", "0,5 m/s²", "200 m/s²", "2 m/s²"], "10² : 20 = 5", ["$v$ muss quadriert werden.", "$v^{2}$ durch $r$, nicht $v$ mal $r$", "Das ist 20 : 10. Es gilt $v^{2}$ durch $r$."]],
+      [2, "$ω = 3 [1/s]$ und $r = 2 [m]$", "$a_{Z}$?", ["18 m/s²", "6 m/s²", "36 m/s²", "4,5 m/s²"], "3² · 2 = 18", ["6 m/s ist $v$. Hier wird $ω$ quadriert.", "Nur $ω$ wird quadriert, nicht $r$.", "Bei $ω^{2}$ mit $r$ multiplizieren, nicht teilen."]],
+      [2, "Gleichförmige Kreisbewegung", "Was bleibt konstant?", ["das Tempo", "die Fahrtrichtung", "die Kraftrichtung", "der Ort"], "Nur die Richtung von $v$ ändert sich.", ["Die Bahn ist gekrümmt.", "$F_{Z}$ zeigt immer zur Mitte und dreht sich mit.", ""]],
+      [2, "$r$ und $m$ fest: Ursprungsgerade?", "$F_{Z}$ über …", ["$ω^{2}$", "$ω$", "$~{1|ω}$", "$√{ω}$"], "$F_{Z} = m·r·ω^{2}$", ["Über $ω$ ist es eine Parabel.", "$F_{Z}$ wächst mit $ω$.", ""]],
+      [2, "Münze auf rotierendem Drehteller, von außen", "Zahl der Kräfte auf sie?", ["3", "4", "2", "1"], "Gewichts-, Normal- und Haftreibungskraft", ["Die Zentripetalkraft zählt nicht extra.", "Ohne Haftreibung bliebe sie nicht auf der Bahn.", ""]],
+      [3, "$F_{Z} = 20 [N]$, $m = 5 [kg]$, $r = 1 [m]$", "$v$?", ["2 m/s", "4 m/s", "16 m/s", "10 m/s"], "$v^{2} = 20·1 : 5 = 4$", ["4 ist $v^{2}$. Noch die Wurzel ziehen.", "4 ist $v^{2}$: Wurzel ziehen, nicht quadrieren.", ""]]],
+    ["Kurve, Looping und Drehimpuls",
+      [1, "Spiegelglattes Eis in der Kurve:", "Das Auto rutscht zuerst …", ["geradeaus", "quer nach außen", "zur Kurvenmitte", "im Kreis"], "Ohne Kraft bleiben Tempo und Richtung gleich.", ["Nach außen wirkt keine Kraft.", "Dafür bräuchte es eine Kraft zur Mitte.", "Dafür bräuchte es eine Kraft zur Mitte."]],
+      [1, "Formel für den", "Drehimpuls?", ["$J·ω$", "$m·v$", "$ω·r$", "$J·ω^{2}$"], "Trägheitsmoment mal Winkelgeschwindigkeit", ["Das ist der Impuls.", "Das ist die Bahngeschwindigkeit.", "$ω$ steht hier nicht im Quadrat."]],
+      [1, "Pirouette, die Arme werden angezogen.", "Trägheitsmoment?", ["wird kleiner", "wird größer", "bleibt gleich", "wird null"], "Die Masse liegt näher an der Drehachse.", ["Größer wird $ω$.", "Gleich bleibt der Drehimpuls.", ""]],
+      [2, "Kuppe, oben: $F_{G} = 800 [N]$, $F_{Z} = 300 [N]$", "$F_{N}$?", ["500 N", "1\u202f100 N", "800 N", "300 N"], "$F_{N} = F_{G} - F_{Z}$", ["Das gilt in der Mulde.", "Das gilt auf ebener Straße.", "$F_{Z}$ ist die Resultierende, nicht $F_{N}$."]],
+      [2, "Mulde, unten: $F_{G} = 500 [N]$, $F_{Z} = 200 [N]$", "$F_{N}$?", ["700 N", "300 N", "500 N", "200 N"], "$F_{N} = F_{G} + F_{Z}$", ["Das gilt auf der Kuppe.", "Das gilt auf ebener Straße.", "$F_{Z}$ ist die Resultierende, nicht $F_{N}$."]],
+      [2, "Looping, oben: $F_{G} = 600 [N]$, $F_{Z} = 900 [N]$", "$F_{N}$?", ["300 N", "1\u202f500 N", "900 N", "600 N"], "$F_{G} + F_{N} = F_{Z}$", ["So wäre es im tiefsten Punkt.", "$F_{G}$ liefert schon einen Teil davon.", ""]],
+      [2, "Looping, $r = 1,6 [m]$, $g = 10 [m/s²]$", "Mindesttempo oben?", ["4 m/s", "16 m/s", "8 m/s", "2,5 m/s"], "$√{10·1,6} = 4$", ["16 ist $v^{2}$. Noch die Wurzel ziehen.", "Die Wurzel aus 16 ziehen, nicht halbieren.", "Unter der Wurzel steht $g·r$, nicht $g : r$."]],
+      [2, "Ebene Kurve, $μ_{H}$ sinkt auf ein Viertel.", "Höchsttempo?", ["halb so groß", "ein Viertel", "gleich groß", "doppelt so groß"], "$v_{max}$ wächst mit der Wurzel aus $μ_{H}$.", ["$μ_{H}$ steht unter der Wurzel.", "Weniger Haftreibung heißt kleineres Tempo.", "Weniger Haftreibung heißt kleineres Tempo."]],
+      [2, "$J$ halbiert sich, kein äußeres Drehmoment.", "$ω$?", ["doppelt so groß", "halb so groß", "gleich groß", "viermal so groß"], "$J·ω$ bleibt gleich.", ["$J·ω$ muss gleich bleiben.", "Gleich bleibt $L$, nicht $ω$.", "$ω$ steht im Drehimpuls nicht im Quadrat."]],
+      [2, "Steilkurve ohne seitliche Reibung, doppelte Masse", "Passendes Tempo?", ["gleich groß", "doppelt so groß", "halb so groß", "viermal so groß"], "Die Masse kürzt sich.", ["Auch $F_{G}$ und $F_{N}$ sind doppelt so groß.", "Auch $F_{G}$ und $F_{N}$ sind doppelt so groß.", ""]],
+      [3, "Kuppe mit $r = 22,5 [m]$, $g = 10 [m/s²]$", "Abheben ab?", ["15 m/s", "225 m/s", "1,5 m/s", "2,25 m/s"], "$√{10·22,5} = √{225} = 15$", ["225 ist $v^{2}$. Noch die Wurzel ziehen.", "Das ist die Wurzel aus $r : g$. Es gilt $g·r$.", "Das ist $r : g$. Es gilt $v^{2} = g·r$."]]]
+  ] }
+});
+/* ENDE PAKET phe_kreis_klein */
+
 /* == ENDE SPIELE-PAKETE == */
 
 /* -----------------------------------------------------------------------
