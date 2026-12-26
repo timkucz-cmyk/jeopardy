@@ -9693,6 +9693,77 @@ KATALOGE.push({ id:"ma10_koerper",
 ]});
 /* ENDE PAKET ma10_koerper */
 
+/* PAKET JEOPARDY ma10_gleichungen */
+KATALOGE.push({ id:"ma10_gleichungen",
+  titel:"Mathematik — Gleichungen und ganzrationale Funktionen", fach:"Mathematik", stufe:"10", inhalt:"Gleichungen und ganzrationale Funktionen",
+  unter:"Klasse 10, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Fachcurriculum 10",
+  kategorien:[
+  jK("Linear und LGS", [
+    ["I", "Löse", "K6", 1, "Lineare Gleichung", "**Löse** die Gleichung $7x - 4 = 3x + 12$.",
+      ["$3x$ subtrahieren, 4 addieren: $4x = 16$", "$x = 4$", "Probe: $7·4 - 4 = 24$ und $3·4 + 12 = 24$ ✓"]],
+    ["I–II", "Löse", "K6", 2, "Lineares Gleichungssystem", "**Löse** das Gleichungssystem:<br>I: $y = 3x - 1$<br>II: $2x + y = 9$",
+      ["I in II einsetzen: $2x + 3x - 1 = 9$", "$5x = 10$, also $x = 2$", "In I: $y = 3·2 - 1 = 5$"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler mit der Klammer", "Nour löst $3(x - 2) = 5x + 4$:<br>$3x - 2 = 5x + 4$<br>$-6 = 2x$<br>$x = -3$<br><br>**Erkläre** den Fehler und **korrigiere**.",
+      ["Die 3 muss mit beiden Summanden multipliziert werden: $3x - 6 = 5x + 4$", "$-10 = 2x$, also $x = -5$", "Probe: $3·(-7) = -21$ und $5·(-5) + 4 = -21$ ✓"]],
+    ["II–III", "Bestimme", "K4, K6", 4, "Eintrittspreise", "Drei Erwachsene und zwei Kinder zahlen im Kino 47 €. Ein Erwachsener und vier Kinder zahlen 39 €.<br><br>**Bestimme** mit einem Gleichungssystem die beiden Eintrittspreise.",
+      ["$e$: Preis für Erwachsene, $k$: Preis für Kinder (in €)", "I: $3e + 2k = 47$, II: $e + 4k = 39$", "I mal 2: $6e + 4k = 94$. Davon II abziehen: $5e = 55$, also $e = 11$", "In II: $4k = 28$, also $k = 7$", "Erwachsene zahlen **11 €**, Kinder **7 €**."]],
+    ["III", "Untersuche", "K1, K5", 5, "Wie viele Lösungen?", "I: $y = 2x + 3$<br>II: $y = m·x + b$<br><br>**Untersuche**, für welche Zahlen $m$ und $b$ das Gleichungssystem genau eine, keine oder unendlich viele Lösungen hat. Begründe mit den Graphen.",
+      ["Jede Lösung ist ein gemeinsamer Punkt der beiden Geraden.", "$m ≠ 2$: verschiedene Steigungen, genau ein Schnittpunkt, **eine** Lösung", "$m = 2$ und $b ≠ 3$: parallel und verschieden, **keine** Lösung", "$m = 2$ und $b = 3$: dieselbe Gerade, **unendlich viele** Lösungen"]]
+  ]),
+  jK("Quadratische Gleichungen", [
+    ["I", "Löse", "K6", 1, "Ohne Lösungsformel", "**Löse** ohne Lösungsformel:<br>a) $x^{2} = 81$<br>b) $x·(x + 6) = 0$",
+      ["a) $x_{1} = 9$, $x_{2} = -9$", "b) Ein Faktor muss null sein: $x_{1} = 0$, $x_{2} = -6$"]],
+    ["I–II", "Löse", "K6", 2, "Lösungsformel", "**Löse** die Gleichung $x^{2} - 4x - 12 = 0$.",
+      ["$p = -4$, $q = -12$", "$x_{1|2} = 2 ± √{4 + 12} = 2 ± 4$", "$x_{1} = 6$, $x_{2} = -2$"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler bei der Lösungsformel", "Finn löst $2x^{2} - 8x + 6 = 0$:<br>$x_{1|2} = 4 ± √{16 - 6}$<br><br>**Erkläre** den Fehler und **korrigiere**.",
+      ["Die Formel gilt nur, wenn vor $x^{2}$ der Faktor 1 steht.", "Durch 2 teilen: $x^{2} - 4x + 3 = 0$", "$x_{1|2} = 2 ± √{4 - 3} = 2 ± 1$", "$x_{1} = 3$, $x_{2} = 1$"]],
+    ["II–III", "Untersuche", "K3, K1", 4, "Anzahl der Lösungen", "**Untersuche**, für welche Zahlen $q$ die Gleichung $x^{2} + 6x + q = 0$ genau eine, zwei oder keine Lösung hat. Gib für den Fall mit genau einer Lösung diese Lösung an.",
+      ["$x_{1|2} = -3 ± √{9 - q}$. Es kommt auf $9 - q$ an.", "$q = 9$: genau eine Lösung, $x = -3$", "$q < 9$: zwei Lösungen, unter der Wurzel steht eine positive Zahl", "$q > 9$: keine Lösung, unter der Wurzel steht eine negative Zahl"]],
+    ["III", "Zeige", "K1, K6", 5, "Summe der Lösungen", "Die Gleichung $x^{2} + px + q = 0$ hat zwei Lösungen.<br><br>**Zeige**, dass ihre Summe immer $-p$ ist. **Bestimme** damit die zweite Lösung von $x^{2} - 17x + 30 = 0$, wenn $x_{1} = 2$ ist.",
+      ["Mit $W$ für den Wurzelterm: $x_{1} = -~{p|2} + W$ und $x_{2} = -~{p|2} - W$", "Beim Addieren fällt $W$ weg: $x_{1} + x_{2} = -~{p|2} - ~{p|2} = -p$", "Hier ist $-p = 17$, also $x_{2} = 17 - 2 = 15$", "Probe: $15^{2} - 17·15 + 30 = 225 - 255 + 30 = 0$ ✓"]]
+  ]),
+  jK("Höhere Gleichungen", [
+    ["I", "Löse", "K6", 1, "Potenzgleichungen", "**Löse** die Gleichungen:<br>a) $x^{3} = 64$<br>b) $x^{4} = 81$",
+      ["a) $x = 4$, denn $4^{3} = 64$", "b) $x_{1} = 3$, $x_{2} = -3$. Bei geradem Exponenten gibt es zwei Lösungen."]],
+    ["I–II", "Löse", "K6", 2, "Ausklammern", "**Löse** die Gleichung $x^{3} - 25x = 0$.",
+      ["$x$ ausklammern: $x·(x^{2} - 25) = 0$", "$x = 0$ oder $x^{2} = 25$", "$x_{1} = 0$, $x_{2} = 5$, $x_{3} = -5$"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler bei der Substitution", "Amara löst $x^{4} - 13x^{2} + 36 = 0$ mit $z = x^{2}$. Sie erhält richtig $z_{1} = 4$ und $z_{2} = 9$ und schreibt: „Lösungen: 4 und 9“.<br><br>**Erkläre** den Fehler und **korrigiere**.",
+      ["4 und 9 sind Werte für $z$, nicht für $x$. Die Rücksubstitution fehlt.", "$x^{2} = 4$: $x_{1} = 2$, $x_{2} = -2$", "$x^{2} = 9$: $x_{3} = 3$, $x_{4} = -3$"]],
+    ["II–III", "Vergleiche", "K6, K2", 4, "Basis oder Exponent gesucht", "**Löse** beide Gleichungen und **vergleiche** die Lösungswege:<br>a) $3·2^{x} = 96$<br>b) $3·x^{5} = 96$",
+      ["Beide zuerst durch 3 teilen: rechts steht 32.", "a) $2^{x} = 32$. Gesucht ist der Exponent: $x = log_{2}(32) = 5$", "b) $x^{5} = 32$. Gesucht ist die Basis: $x = ^{5}√{32} = 2$", "Exponent gesucht: Logarithmus. Basis gesucht: Wurzel."]],
+    ["III", "Beurteile", "K1, K3", 5, "Drei Lösungen?", "Lio sagt: „Die Gleichung $x^{4} + px^{2} + q = 0$ kann nie genau drei Lösungen haben. Denn mit $x$ ist auch immer $-x$ eine Lösung.“<br><br>**Beurteile** die Aussage und die Begründung.",
+      ["Die Begründung stimmt: $(-x)^{4} = x^{4}$ und $(-x)^{2} = x^{2}$", "Für $x = 0$ sind $x$ und $-x$ aber dieselbe Zahl.", "Gegenbeispiel: $x^{4} - 4x^{2} = 0$, also $x^{2}·(x^{2} - 4) = 0$", "Lösungen: $0$, $2$ und $-2$. Die Aussage ist **falsch**."]]
+  ]),
+  jK("Grad, Symmetrie, Verlauf", [
+    ["I", "Gib an", "K6, K2", 1, "Grundbegriffe", "**Gib** für $f(x) = -2x^{4} + 5x^{2} - 3$ den Grad, den Leitkoeffizienten und den Schnittpunkt des Graphen mit der $y$-Achse **an**.",
+      ["Grad 4 (höchster Exponent)", "Leitkoeffizient $-2$ (Faktor vor $x^{4}$)", "$f(0) = -3$, also $(0|-3)$"]],
+    ["I–II", "Untersuche", "K1, K6", 2, "Symmetrie", "**Untersuche** die Graphen auf Symmetrie zur $y$-Achse und zum Ursprung:<br>a) $f(x) = x^{3} - 5x$<br>b) $g(x) = 2x^{4} + x^{2} - 7$<br>c) $h(x) = x^{3} + x^{2}$",
+      ["a) nur ungerade Exponenten: punktsymmetrisch zum Ursprung", "b) nur gerade Exponenten ($7 = 7x^{0}$): achsensymmetrisch zur $y$-Achse", "c) gerade und ungerade Exponenten: keine dieser beiden Symmetrien"]],
+    ["II", "Entscheide", "K5, K1", 3, "Graph und Funktionsgleichung", "**Entscheide**, welche Gleichung zum Graphen gehört. Begründe, warum die anderen nicht passen.<br>$f(x) = 0,5x^{3} - 2x$<br>$g(x) = -0,5x^{3} + 2x$<br>$h(x) = -0,5x^{4} + 2x^{2}$",
+      ["Der Graph ist punktsymmetrisch zum Ursprung. $h$ hat nur gerade Exponenten, passt also nicht.", "Der Graph verläuft von links oben nach rechts unten, der Leitkoeffizient ist negativ. $f$ passt nicht.", "Es ist $g$. Kontrolle: $g(1) = -0,5 + 2 = 1,5$ ✓"],
+      eDia({xmin:-4, xmax:4, ymin:-4, ymax:4, gx:1, gy:1, vorn:1, fn:[function(x){ return -0.5*x*x*x + 2*x; }]})],
+    ["II–III", "Skizziere", "K5, K6", 4, "Nullstellen und Verlauf", "**Bestimme** die Nullstellen von $f(x) = x^{3} - 4x^{2} + 3x$ und **skizziere** damit den Graphen.",
+      ["Ausklammern: $x·(x^{2} - 4x + 3) = 0$", "$x_{1} = 0$ und $x_{2|3} = 2 ± √{4 - 3}$, also $x_{2} = 1$, $x_{3} = 3$", "Verlauf: von links unten nach rechts oben (Grad 3, Leitkoeffizient positiv)", "Zwischen 0 und 1 über der $x$-Achse, zwischen 1 und 3 darunter, zum Beispiel $f(2) = -2$"]],
+    ["III", "Begründe", "K1, K3", 5, "Mindestens eine Nullstelle", "**Begründe**, dass jede ganzrationale Funktion 3. Grades mindestens eine Nullstelle hat. **Entscheide** mit einem Beispiel, ob das auch für Grad 4 gilt.",
+      ["Bei Grad 3 kommt der Graph auf einer Seite von unten und geht auf der anderen nach oben.", "Es gibt also negative und positive Funktionswerte.", "Der Graph hat keine Lücken und Sprünge, also schneidet er dazwischen die $x$-Achse.", "Grad 4: nein. $f(x) = x^{4} + 1$ hat nur positive Werte, also keine Nullstelle."]]
+  ]),
+  jK("Graphen verändern", [
+    ["I", "Beschreibe", "K2, K5", 1, "Verschiebung", "**Beschreibe**, wie der Graph von $g(x) = (x - 4)^{3} + 1$ aus dem Graphen von $f(x) = x^{3}$ entsteht.",
+      ["Verschiebung um 4 nach rechts", "und um 1 nach oben"]],
+    ["I–II", "Gib an", "K6, K5", 2, "Gleichung nach einer Veränderung", "**Gib** die neue Funktionsgleichung **an**:<br>a) Graph von $f(x) = x^{4}$, um 3 nach links und um 2 nach unten verschoben<br>b) Graph von $f(x) = x^{3} + 2$, an der $x$-Achse gespiegelt",
+      ["a) $g(x) = (x + 3)^{4} - 2$", "b) Alle $y$-Werte wechseln das Vorzeichen: $g(x) = -(x^{3} + 2) = -x^{3} - 2$"]],
+    ["II", "Bestimme", "K5, K6", 3, "Gleichung aus dem Graphen", "Die Parabel hat den Scheitelpunkt $S(-1|4)$ und geht durch $P(1|2)$.<br><br>**Bestimme** ihre Funktionsgleichung und beschreibe, wie sie aus der Normalparabel entsteht.",
+      ["Ansatz: $g(x) = a·(x + 1)^{2} + 4$", "$P$ einsetzen: $a·2^{2} + 4 = 2$, also $a = -0,5$", "$g(x) = -0,5·(x + 1)^{2} + 4$", "Mit Faktor 0,5 in $y$-Richtung gestreckt (flacher), an der $x$-Achse gespiegelt, dann 1 nach links und 4 nach oben"],
+      eDia({xmin:-5, xmax:4, ymin:-4, ymax:5, gx:1, gy:1, vorn:1, fn:[function(x){ return -0.5*(x + 1)*(x + 1) + 4; }], pkt:[[-1, 4], [1, 2]]})],
+    ["II–III", "Bestimme", "K3, K1", 4, "Wohin wandert der Punkt?", "$P(3|-2)$ liegt auf dem Graphen von $f$. **Bestimme** je einen Punkt, der sicher auf dem Graphen von $g$ liegt:<br>a) $g(x) = f(x) + 5$<br>b) $g(x) = 2·f(x)$<br>c) $g(x) = f(x - 1)$<br>d) $g(x) = f(-x)$",
+      ["a) 5 nach oben: $(3|3)$", "b) $y$-Wert verdoppeln: $(3|-4)$", "c) 1 nach rechts: $(4|-2)$, denn $g(4) = f(3) = -2$", "d) Spiegelung an der $y$-Achse: $(-3|-2)$, denn $g(-3) = f(3) = -2$"]],
+    ["III", "Beurteile", "K1, K3", 5, "Reihenfolge der Veränderungen", "Der Graph von $f(x) = x^{2}$ wird um 3 nach oben verschoben und an der $x$-Achse gespiegelt. Tarek sagt: „Die Reihenfolge ist egal.“<br><br>**Beurteile** die Aussage. Gib zwei Veränderungen an, bei denen die Reihenfolge keine Rolle spielt.",
+      ["Erst verschieben: $x^{2} + 3$, dann spiegeln: $-x^{2} - 3$", "Erst spiegeln: $-x^{2}$, dann verschieben: $-x^{2} + 3$", "Die Graphen sind verschieden, die Aussage ist **falsch**.", "Egal ist sie zum Beispiel bei „nach rechts“ und „nach oben“ verschieben: Das eine ändert nur die $x$-, das andere nur die $y$-Werte."]]
+  ])
+]});
+/* ENDE PAKET ma10_gleichungen */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
@@ -21965,6 +22036,49 @@ Q_SAETZE.push({ fach:"Mathematik", stufe:"10", titel:"Pyramide, Kegel, Kugel",
   ])
 });
 /* ENDE PAKET ma10_koerper */
+
+/* PAKET QUIZ ma10_gleichungen */
+Q_SAETZE.push({ fach:"Mathematik", stufe:"10", titel:"Gleichungen und ganzrationale Funktionen",
+  unter:"Klasse 10, Training: lineare, quadratische und höhere Gleichungen, Grad, Symmetrie und Verlauf, Graphen verändern. Ohne Taschenrechner.",
+  sekunden:50, bereiche:["Lineare Gleichungen und LGS", "Quadratische Gleichungen", "Ausklammern und Substitution", "Potenz- und Exponentialgleichungen", "Ganzrationale Funktionen", "Verschieben, Strecken, Spiegeln"],
+  fragen:jQ([
+    [0, "Welche Lösung hat die Gleichung $4x + 9 = x$?", ["$-3$", "$3$", "$-9$", "$-~{9|5}$"], "$x$ und 9 subtrahieren: $3x = -9$"],
+    [0, "Welche Lösung hat das Gleichungssystem $x + y = 12$ und $x - y = 2$?", ["$x = 7$, $y = 5$", "$x = 5$, $y = 7$", "$x = 10$, $y = 2$", "$x = 8$, $y = 4$"], "Addieren: $2x = 14$, also $x = 7$ und $y = 5$"],
+    [0, "Wie viele Lösungen hat die Gleichung $4(x + 1) = 4x + 1$?", ["keine", "genau eine", "genau zwei", "unendlich viele"], "$4x + 4 = 4x + 1$ ergibt $4 = 1$. Das ist nie erfüllt."],
+    [0, "Die Geraden gehören zu einem Gleichungssystem. Welche Lösung hat es?", ["$x = 2$, $y = 1$", "$x = 1$, $y = 2$", "$x = 4$, $y = 0$", "$x = 0$, $y = 2$"], "Der Schnittpunkt $(2|1)$ liegt auf beiden Geraden.", eDia({xmin:-3, xmax:6, ymin:-3, ymax:4, gx:1, gy:1, vorn:1, fn:[function(x){ return x - 1; }, function(x){ return -0.5*x + 2; }]})],
+    [0, "Ein Heft kostet $x$ €, ein Stift 2 € mehr. Drei Hefte und ein Stift kosten 14 €. Welche Gleichung passt?", ["$3x + (x + 2) = 14$", "$3x + 2x = 14$", "$3(x + 2) + x = 14$", "$3x + (x - 2) = 14$"], "Drei Hefte: $3x$, ein Stift: $x + 2$"],
+    [1, "Welche Lösungen hat $(x - 3)^{2} = 25$?", ["$8$ und $-2$", "nur $8$", "$-8$ und $2$", "$28$ und $-22$"], "$x - 3 = 5$ oder $x - 3 = -5$"],
+    [1, "Welche Lösungen hat $x^{2} + 8x + 12 = 0$?", ["$-2$ und $-6$", "$2$ und $6$", "$2$ und $-6$", "$-3$ und $-4$"], "$x_{1|2} = -4 ± √{16 - 12} = -4 ± 2$"],
+    [1, "Welche Gleichung hat **keine** reelle Lösung?", ["$x^{2} + 2x + 5 = 0$", "$x^{2} + 2x - 5 = 0$", "$x^{2} + 5x = 0$", "$x^{2} - 5 = 0$"], "Unter der Wurzel steht $1 - 5 = -4$, das ist negativ."],
+    [1, "Welche Lösungen hat $(x - 4)·(x + 7) = 0$?", ["$4$ und $-7$", "$-4$ und $7$", "$4$ und $7$", "$-4$ und $-7$"], "Ein Produkt ist null, wenn ein Faktor null ist."],
+    [1, "Welche Lösungen hat $3x^{2} = 12x$?", ["$0$ und $4$", "nur $4$", "$0$ und $-4$", "$2$ und $-2$"], "$3x·(x - 4) = 0$. Wer durch $x$ teilt, verliert die Lösung 0."],
+    [1, "Welche Gleichung hat die Lösungen $3$ und $-5$?", ["$(x - 3)·(x + 5) = 0$", "$(x + 3)·(x - 5) = 0$", "$(x - 3)·(x - 5) = 0$", "$x^{2} + 3x - 5 = 0$"], "Einsetzen: Bei $x = 3$ ist der erste Faktor null, bei $x = -5$ der zweite."],
+    [2, "Welche Lösungen hat $x^{3} - 16x = 0$?", ["$0$; $4$ und $-4$", "nur $4$ und $-4$", "nur $0$ und $4$", "$0$ und $16$"], "$x·(x^{2} - 16) = 0$, also $x = 0$ oder $x^{2} = 16$"],
+    [2, "Was wird aus $x^{4} - 10x^{2} + 9 = 0$ mit $z = x^{2}$?", ["$z^{2} - 10z + 9 = 0$", "$z^{4} - 10z^{2} + 9 = 0$", "$z^{2} - 10z^{2} + 9 = 0$", "$z^{2} - 10z + 3 = 0$"], "$x^{4} = (x^{2})^{2} = z^{2}$ und $x^{2} = z$"],
+    [2, "Die Substitution $z = x^{2}$ liefert $z_{1} = 25$ und $z_{2} = -4$. Welche reellen Lösungen gibt es für $x$?", ["$5$ und $-5$", "nur $5$", "$5$; $-5$; $2$; $-2$", "$25$ und $-4$"], "$x^{2} = 25$ hat zwei Lösungen, $x^{2} = -4$ keine."],
+    [2, "Wie viele verschiedene Lösungen hat $x^{2}·(x - 6) = 0$?", ["zwei", "eine", "drei", "keine"], "$x = 0$ und $x = 6$. Die 0 kommt doppelt vor, zählt aber als eine Lösung."],
+    [2, "Bei welcher Gleichung hilft die Substitution $z = x^{2}$?", ["$x^{4} - 3x^{2} - 4 = 0$", "$x^{4} - 3x - 4 = 0$", "$x^{3} - 3x^{2} - 4x = 0$", "$x^{2} - 3x - 4 = 0$"], "Es dürfen nur $x^{4}$, $x^{2}$ und Zahlen vorkommen: $z^{2} - 3z - 4 = 0$"],
+    [3, "Welche reellen Lösungen hat $x^{5} = -32$?", ["nur $-2$", "nur $2$", "$2$ und $-2$", "keine"], "$(-2)^{5} = -32$. Bei ungeradem Exponenten gibt es genau eine Lösung."],
+    [3, "Welche Lösung hat $2^{x} = ~{1|8}$?", ["$-3$", "$3$", "$~{1|3}$", "$~{1|4}$"], "$~{1|8} = ~{1|2^{3}} = 2^{-3}$"],
+    [3, "Welche Zahl löst die Gleichung $5^{x} = 40$?", ["$log_{5}(40)$", "$log_{40}(5)$", "$^{5}√{40}$", "$8$"], "Gesucht ist der Exponent zur Basis 5. Das ist der Logarithmus."],
+    [3, "Wie viele reelle Lösungen hat $x^{4} = 7$?", ["zwei", "eine", "vier", "keine"], "$x_{1} = ^{4}√{7}$ und $x_{2} = -^{4}√{7}$"],
+    [3, "Welche Lösung hat $4^{x + 1} = 64$?", ["$2$", "$3$", "$4$", "$15$"], "$64 = 4^{3}$, also $x + 1 = 3$"],
+    [3, "Welche Lösung hat $2·√{x} = 10$?", ["$25$", "$5$", "$100$", "$50$"], "$√{x} = 5$, dann quadrieren: $x = 25$"],
+    [4, "Welchen Grad hat $f(x) = (x^{2} + 1)·(x^{3} - 2)$?", ["5", "6", "3", "2"], "Höchste Potenz beim Ausmultiplizieren: $x^{2}·x^{3} = x^{5}$"],
+    [4, "Welcher Graph ist punktsymmetrisch zum Ursprung?", ["$f(x) = x^{3} - 4x$", "$f(x) = x^{3} - 4$", "$f(x) = x^{3} - 4x^{2}$", "$f(x) = x^{4} - 4x^{2}$"], "Es dürfen nur ungerade Exponenten vorkommen. Die Zahl 4 allein steht für $4x^{0}$."],
+    [4, "Wie verläuft der Graph von $f(x) = -2x^{4} + x^{3} + 5$ von links nach rechts?", ["von unten nach unten", "von oben nach oben", "von unten nach oben", "von oben nach unten"], "$-2x^{4}$ bestimmt den Verlauf: gerader Grad, negativer Leitkoeffizient"],
+    [4, "Welche Nullstellen hat $f(x) = x·(x + 2)·(x - 5)$?", ["$0$; $-2$ und $5$", "$0$; $2$ und $-5$", "nur $-2$ und $5$", "nur $2$ und $-5$"], "Jeden Faktor null setzen, auch das $x$ allein."],
+    [4, "Welche Funktionsgleichung passt zum Graphen?", ["$f(x) = x^{4} - 4x^{2}$", "$f(x) = -x^{4} + 4x^{2}$", "$f(x) = x^{3} - 4x$", "$f(x) = x^{2} - 4$"], "Achsensymmetrisch, links und rechts nach oben, Nullstellen $-2$, $0$ und $2$", eDia({xmin:-4, xmax:4, ymin:-5, ymax:4, gx:1, gy:1, vorn:1, fn:[function(x){ return x*x*x*x - 4*x*x; }]})],
+    [4, "Welche Anzahl von Nullstellen ist bei einer ganzrationalen Funktion 5. Grades **nicht** möglich?", ["0", "1", "3", "5"], "Bei ungeradem Grad verläuft der Graph von unten nach oben oder umgekehrt. Er schneidet die $x$-Achse mindestens einmal."],
+    [4, "Welchen Wert hat $f(-2)$ für $f(x) = x^{3} - x^{2} + 3$?", ["$-9$", "$-1$", "$7$", "$15$"], "$(-2)^{3} - (-2)^{2} + 3 = -8 - 4 + 3 = -9$"],
+    [5, "Wie entsteht der Graph von $g(x) = (x + 5)^{2}$ aus der Normalparabel?", ["um 5 nach links verschoben", "um 5 nach rechts verschoben", "um 5 nach oben verschoben", "um 5 nach unten verschoben"], "Der Scheitelpunkt liegt dort, wo die Klammer null ist: bei $x = -5$"],
+    [5, "Der Graph von $f(x) = x^{3}$ wurde verschoben. Welche Gleichung gehört zum Bild?", ["$g(x) = (x - 2)^{3} + 1$", "$g(x) = (x + 2)^{3} + 1$", "$g(x) = (x - 1)^{3} + 2$", "$g(x) = (x - 2)^{3} - 1$"], "Der Punkt $(0|0)$ ist nach $(2|1)$ gewandert: 2 nach rechts, 1 nach oben.", eDia({xmin:-2, xmax:6, ymin:-3, ymax:5, gx:1, gy:1, vorn:1, fn:[function(x){ return (x - 2)*(x - 2)*(x - 2) + 1; }], pkt:[[2, 1]]})],
+    [5, "$P(4|6)$ liegt auf dem Graphen von $f$. Welcher Punkt liegt sicher auf dem Graphen von $g(x) = 0,5·f(x)$?", ["$(4|3)$", "$(2|6)$", "$(2|3)$", "$(8|6)$"], "Nur der $y$-Wert wird halbiert: $g(4) = 0,5·6 = 3$"],
+    [5, "Der Graph von $f(x) = x^{3} + 1$ wird an der $y$-Achse gespiegelt. Welche Gleichung entsteht?", ["$g(x) = -x^{3} + 1$", "$g(x) = -x^{3} - 1$", "$g(x) = x^{3} - 1$", "$g(x) = (x + 1)^{3}$"], "$g(x) = f(-x) = (-x)^{3} + 1 = -x^{3} + 1$"],
+    [5, "Wie sieht der Graph von $f(x) = -0,25x^{2}$ im Vergleich zur Normalparabel aus?", ["breiter, nach unten offen", "schmaler, nach unten offen", "breiter, nach oben offen", "schmaler, nach oben offen"], "Betrag 0,25 kleiner als 1: breiter. Minus: an der $x$-Achse gespiegelt."]
+  ])
+});
+/* ENDE PAKET ma10_gleichungen */
 
 /* == ENDE QUIZ-PAKETE == */
 
