@@ -10606,6 +10606,96 @@ KATALOGE.push({ id:"mae_kurve",
 ]});
 /* ENDE PAKET mae_kurve */
 
+/* PAKET JEOPARDY ma7_rational */
+/* Zahlengerade von … bis … (Einheit e), Zahlen aus z beschriftet, m = [[Stelle, Name]], pf = [[von, bis, Höhe]] */
+function ma7rGerade(von, bis, e, h, z, m, pf){
+  var li = [[0, 0.8, (bis - von)*e + 0.8, 0.8]], ak = [], t = [], pk = [], i, x, n = (bis - von)*2;
+  function X(w){ return 0.3 + (w - von)*e; }
+  li.push([li[0][2] - 0.2, 0.92, li[0][2], 0.8], [li[0][2] - 0.2, 0.68, li[0][2], 0.8]);
+  for(i = 0; i <= n; i++){ x = X(von + i/2); if(i % 2 === 0) li.push([x, 0.62, x, 0.98]); else if(m.length) li.push([x, 0.71, x, 0.89]); }
+  z.forEach(function(w){ t.push([X(w), 0.2, String(w).replace("-", "−")]); });
+  m.forEach(function(q){ pk.push([X(q[0]), 0.8]); t.push([X(q[0]), 1.4, q[1]]); });
+  pf.forEach(function(p){
+    var d = p[1] > p[0] ? -0.22 : 0.22, a = X(p[0]), b = X(p[1]);
+    ak.push([a, p[2], b, p[2]], [b + d, p[2] + 0.14, b, p[2]], [b + d, p[2] - 0.14, b, p[2]]);
+  });
+  return aeDia({b:(bis - von)*e + 1, h:h, li:li, ak:ak, pk:pk, t:t});
+}
+KATALOGE.push({ id:"ma7_rational",
+  titel:"Mathematik — Rationale Zahlen", fach:"Mathematik", stufe:"7", inhalt:"Rationale Zahlen",
+  unter:"Klasse 7, Wiederholung der Einheit",
+  hinweis:"25 Aufgaben, 1 bis 5 Minuten, Papier und Stift genügen", bezug:"Checkliste 7",
+  kategorien:[
+  jK("Zahlengerade und Ordnung", [
+    ["I", "Lies ab", "K5", 1, "Zahlen an der Zahlengeraden", "**Lies** die Zahlen $A$, $B$ und $C$ **ab** und nenne die Gegenzahl von $A$.",
+      ["Ein Strich steht für 0,5.", "$A = -3,5$; $B = -1$; $C = 1,5$", "Gegenzahl von $A$: $3,5$"],
+      ma7rGerade(-4, 3, 1.2, 1.7, [0, 1], [[-3.5, "A"], [-1, "B"], [1.5, "C"]], [])],
+    ["I–II", "Ordne", "K6", 2, "Brüche und Dezimalzahlen ordnen", "**Ordne** von klein nach groß:<br>$-1,5$ ; $~{3|4}$ ; $-~{5|4}$ ; $-2$ ; $0,7$",
+      ["$~{3|4} = 0,75$ und $-~{5|4} = -1,25$", "$-2 < -1,5 < -~{5|4} < 0,7 < ~{3|4}$", "Bei negativen Zahlen gilt: Weiter weg von der Null ist kleiner."]],
+    ["II", "Entscheide", "K1, K2", 3, "Zahlenmengen", "**Entscheide** und begründe: wahr oder falsch?<br>a) Jede ganze Zahl ist eine rationale Zahl.<br>b) Zwischen $-1$ und 0 liegt keine rationale Zahl.<br>c) Die Gegenzahl einer natürlichen Zahl ist nie natürlich (0 zählt hier zu den natürlichen Zahlen).",
+      ["a) **Wahr.** Man kann sie als Bruch schreiben: $-3 = -~{3|1}$", "b) **Falsch.** Zum Beispiel liegt $-~{1|2}$ dazwischen.", "c) **Falsch.** Die Gegenzahl von 0 ist 0, und 0 gehört zu ℕ."]],
+    ["II–III", "Bestimme", "K3, K5", 4, "Abstände auf der Zahlengeraden", "**Bestimme** alle passenden Zahlen:<br>a) Der Betrag ist 2,5.<br>b) Der Abstand zu $-1$ beträgt 3.<br>c) Der Abstand zu $-4$ ist genauso groß wie der Abstand zu 1.",
+      ["a) $2,5$ und $-2,5$, denn der Betrag ist der Abstand zur Null.", "b) $-1 - 3 = -4$ und $-1 + 3 = 2$", "c) $-4$ und 1 sind 5 voneinander entfernt, die Mitte liegt 2,5 weiter: $-4 + 2,5 = -1,5$"]],
+    ["III", "Beurteile", "K1", 5, "Beträge und Gegenzahlen", "Für zwei Zahlen gilt $a < b$. Kim behauptet:<br>1) „Dann ist auch $|a| < |b|$.“<br>2) „Dann ist $-a > -b$.“<br><br>**Beurteile** beide Behauptungen.",
+      ["1) **Falsch.** Gegenbeispiel: $-5 < 2$, aber $|-5| = 5$ ist größer als $|2| = 2$.", "2) **Richtig.** Die Gegenzahl entsteht durch Spiegeln an der Null.", "Dabei werden links und rechts vertauscht: Was links lag, liegt danach rechts.", "Beispiel: $-5 < 2$ und $5 > -2$"]]
+  ]),
+  jK("Plus und Minus", [
+    ["I", "Berechne", "K6", 1, "Addieren und Subtrahieren", "**Berechne**:<br>a) $-14 + 9$ &nbsp; b) $-6 - (-11)$ &nbsp; c) $3,5 - 8$",
+      ["a) $-5$", "b) $-6 + 11 = 5$", "c) $-4,5$"]],
+    ["I–II", "Gib an", "K5", 2, "Rechnung zu Pfeilen", "Der untere Pfeil startet bei $-2$, danach geht es mit dem oberen Pfeil weiter.<br><br>**Gib** die dargestellte Rechnung mit Ergebnis **an**.",
+      ["Unterer Pfeil: von $-2$ um 5 nach rechts bis 3", "Oberer Pfeil: von 3 um 7 nach links bis $-4$", "$-2 + 5 - 7 = -4$"],
+      ma7rGerade(-5, 4, 0.95, 2.4, [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4], [], [[-2, 3, 1.4], [3, -4, 2]])],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler beim Subtrahieren", "Emil rechnet:<br>a) $-3,4 - 1,8 = -1,6$<br>b) $-~{1|2} + ~{1|3} = -~{5|6}$<br><br>**Erkläre** seine Fehler und **korrigiere**.",
+      ["a) Von $-3,4$ geht es 1,8 weiter nach **links**. Emil geht nach rechts.", "Richtig: $-3,4 - 1,8 = -5,2$", "b) Hier geht es nach **rechts**. Emil geht nach links.", "Richtig: $-~{3|6} + ~{2|6} = -~{1|6}$"]],
+    ["II–III", "Bestimme", "K3, K6", 4, "Rechenmauer rückwärts", "Jeder Stein ist die Summe der beiden Steine darunter.<br><br>**Bestimme** die drei fehlenden Zahlen.",
+      ["Mitte unten: $-4 - 2,5 = -6,5$", "Mittlere Reihe rechts: $-5,2 - (-4) = -1,2$", "Unten rechts: $-1,2 - (-6,5) = 5,3$", "Probe: $-6,5 + 5,3 = -1,2$ ✓"],
+      aeDia({b:6.6, h:3, li:[[0, 0, 6.6, 0], [0, 1, 6.6, 1], [1.1, 2, 5.5, 2], [2.2, 3, 4.4, 3], [0, 0, 0, 1], [2.2, 0, 2.2, 1], [4.4, 0, 4.4, 1], [6.6, 0, 6.6, 1], [1.1, 1, 1.1, 2], [3.3, 1, 3.3, 2], [5.5, 1, 5.5, 2], [2.2, 2, 2.2, 3], [4.4, 2, 4.4, 3]], t:[[1.1, 0.5, "2,5"], [3.3, 0.5, "?"], [5.5, 0.5, "?"], [2.2, 1.5, "−4"], [4.4, 1.5, "?"], [3.3, 2.5, "−5,2"]]})],
+    ["III", "Begründe", "K1, K3", 5, "Vorzeichen setzen", "Vor jede der Zahlen 1, 2, 3, 4, 5 kommt ein Plus oder ein Minus. Dann wird alles zusammengerechnet.<br><br>**Finde** eine Möglichkeit für das Ergebnis $-7$. **Begründe**, dass 0 nie herauskommt.",
+      ["Zum Beispiel: $1 + 3 - 2 - 4 - 5 = -7$", "Mit lauter Pluszeichen ist das Ergebnis 15, also ungerade.", "Wird aus $+3$ eine $-3$, sinkt das Ergebnis um 6. Jeder Wechsel ändert es um das **Doppelte** der Zahl, also um eine gerade Zahl.", "Das Ergebnis bleibt deshalb immer ungerade. 0 ist aber gerade."]]
+  ]),
+  jK("Mal und Geteilt", [
+    ["I", "Berechne", "K6", 1, "Vorzeichenregeln", "**Berechne**:<br>a) $9 · (-6)$ &nbsp; b) $-56 : (-8)$ &nbsp; c) $-0,3 · 20$",
+      ["a) $-54$", "b) $7$, denn gleiche Vorzeichen ergeben Plus.", "c) $-6$"]],
+    ["I–II", "Bestimme", "K6, K3", 2, "Fehlende Zahlen", "**Bestimme** die fehlende Zahl:<br>a) $□ · (-5) = 45$<br>b) $□ : (-3) = -12$<br>c) $-60 : □ = 15$",
+      ["a) $45 : (-5) = -9$", "b) $-12 · (-3) = 36$", "c) $-60 : 15 = -4$"]],
+    ["II", "Korrigiere", "K1, K6", 3, "Fehler beim Dividieren von Brüchen", "Paula rechnet:<br>$-~{3|4} : (-~{2|5}) = -~{3 · 2|4 · 5} = -~{3|10}$<br><br>**Erkläre** die beiden Fehler und **korrigiere**.",
+      ["Fehler 1: Minus durch Minus ergibt **Plus**.", "Fehler 2: Paula multipliziert mit $~{2|5}$ statt mit dem **Kehrwert** $~{5|2}$.", "Richtig: $~{3|4} · ~{5|2} = ~{15|8}$"]],
+    ["II–III", "Erkläre", "K1, K2", 4, "Minus mal Minus", "$3 · (-4) = -12$<br>$2 · (-4) = -8$<br>$1 · (-4) = -4$<br><br>**Setze** die Reihe um drei Zeilen **fort**. **Erkläre** daran, warum „Minus mal Minus“ Plus ergibt.",
+      ["$0 · (-4) = 0$", "$-1 · (-4) = 4$ und $-2 · (-4) = 8$", "Der erste Faktor wird in jeder Zeile um 1 kleiner, das Ergebnis um 4 **größer**.", "Soll das Muster nach der Null weitergehen, müssen die Ergebnisse positiv sein."]],
+    ["III", "Begründe", "K1, K3", 5, "Vorzeichen von Produkten", "Für drei Zahlen gilt: $a · b$ ist negativ und $b · c$ ist negativ.<br><br>**Begründe**, welches Vorzeichen $a · c$ hat. Kann man auch das Vorzeichen von $a · b · c$ angeben?",
+      ["$a$ und $b$ haben verschiedene Vorzeichen, $b$ und $c$ auch.", "Also haben $a$ und $c$ das **gleiche** Vorzeichen: $a · c$ ist **positiv**.", "$a · b · c$ hat dann das Vorzeichen von $b$. Das ist **nicht festgelegt**.", "Beispiele: $2 · (-3) · 5 = -30$, aber $-2 · 3 · (-5) = 30$"]]
+  ]),
+  jK("Klammern und Rechenwege", [
+    ["I", "Berechne", "K6", 1, "Plus- und Minusklammer", "**Berechne**:<br>a) $12 + (-5 + 3)$ &nbsp; b) $12 - (-5 + 3)$",
+      ["Klammer zuerst: $-5 + 3 = -2$", "a) $12 + (-2) = 10$", "b) $12 - (-2) = 14$"]],
+    ["I–II", "Berechne", "K6", 2, "Punkt vor Strich", "**Berechne** und schreibe die Zwischenschritte auf:<br>$-18 : (-3) + 5 · (-2)$",
+      ["Punkt vor Strich: $-18 : (-3) = 6$ und $5 · (-2) = -10$", "$6 + (-10) = -4$"]],
+    ["II", "Berechne", "K6, K2", 3, "Rechengesetze nutzen", "**Berechne** geschickt und nenne den Trick:<br>a) $-4,7 + 12 - 5,3$<br>b) $-7 · 38 + (-7) · 62$",
+      ["a) Erst die Minuszahlen zusammenfassen: $-4,7 - 5,3 = -10$, dann $-10 + 12 = 2$", "Trick: Reihenfolge vertauschen, das Vorzeichen wandert mit.", "b) $-7 · (38 + 62) = -7 · 100 = -700$", "Trick: $-7$ ausklammern (Distributivgesetz)."]],
+    ["II–III", "Prüfe", "K1, K6", 4, "Minusklammer auflösen", "Levin rechnet:<br>$15 - (4 - 9 + 2)$<br>$= 15 - 4 - 9 + 2 = 4$<br><br>**Prüfe** seinen Weg mit einer zweiten Rechnung. **Erkläre** und **korrigiere** den Fehler.",
+      ["Klammer zuerst: $4 - 9 + 2 = -3$, also $15 - (-3) = 18$. Levins Ergebnis ist falsch.", "Das Minus vor der Klammer dreht **alle** Vorzeichen um. Levin ändert nur das erste.", "Richtig: $15 - 4 + 9 - 2 = 18$"]],
+    ["III", "Untersuche", "K3, K1", 5, "Ein Klammerpaar setzen", "$-2 · 5 - 8 + 3$<br><br>**Untersuche**: Wo muss ein Klammerpaar stehen, damit das Ergebnis möglichst groß wird, und wo, damit es möglichst klein wird?",
+      ["Ohne Klammer: $-10 - 8 + 3 = -15$", "Am größten: $-2 · (5 - 8) + 3 = 6 + 3 = 9$. In der Klammer steht eine negative Zahl, Minus mal Minus ergibt Plus.", "Am kleinsten: $-2 · 5 - (8 + 3) = -21$. Jetzt wird auch die 3 abgezogen.", "Zum Vergleich: $-2 · (5 - 8 + 3) = 0$"]]
+  ]),
+  jK("Unter Null im Alltag", [
+    ["I", "Beschreibe", "K2, K4", 1, "Bedeutung negativer Zahlen", "**Beschreibe**, was die Angabe bedeutet:<br>a) Kontostand $-45$ €<br>b) Ein Ort in Schleswig-Holstein liegt auf $-3$ m.<br>c) Eine Mannschaft hat die Tordifferenz $-6$.",
+      ["a) Das Konto ist um 45 € überzogen, es sind Schulden.", "b) Der Ort liegt 3 m unter dem Meeresspiegel.", "c) Sie hat 6 Tore mehr bekommen als geschossen."]],
+    ["I–II", "Berechne", "K4, K6", 2, "Kontoauszug", "Kontostand am Montag: 85,50 €<br>Dienstag: $-120$ €<br>Mittwoch: $+40$ €<br>Donnerstag: $-19,90$ €<br><br>**Berechne** den Kontostand nach jeder Buchung. Wann ist das Konto im Minus?",
+      ["Dienstag: $85,50 - 120 = -34,50$ (in €)", "Mittwoch: $-34,50 + 40 = 5,50$", "Donnerstag: $5,50 - 19,90 = -14,40$", "Im Minus ist es nach den Buchungen am **Dienstag** und am **Donnerstag**."]],
+    ["II", "Bestimme", "K5, K6", 3, "Temperaturen im Diagramm", "Das Diagramm zeigt die tiefste Temperatur an fünf Tagen.<br><br>**Bestimme** den Mittelwert und die größte Änderung von einem Tag zum nächsten.",
+      ["Ablesen (in °C): $-4$; $-7$; $-2$; $1$; $-3$", "Summe: $-15$, Mittelwert: $-15 : 5 = -3$, also $-3$ °C", "Änderungen: $-3$; $+5$; $+3$; $-4$", "Am größten ist sie von **Dienstag auf Mittwoch**: 5 Grad wärmer."],
+      aeDia({b:7, h:4.8, fl:[[[1.3, 3.2], [2, 3.2], [2, 1.6], [1.3, 1.6]], [[2.4, 3.2], [3.1, 3.2], [3.1, 0.4], [2.4, 0.4]], [[3.5, 3.2], [4.2, 3.2], [4.2, 2.4], [3.5, 2.4]], [[4.6, 3.2], [5.3, 3.2], [5.3, 3.6], [4.6, 3.6]], [[5.7, 3.2], [6.4, 3.2], [6.4, 2], [5.7, 2]]],
+        st:[[0.9, 0, 6.8, 0], [0.9, 0.8, 6.8, 0.8], [0.9, 1.6, 6.8, 1.6], [0.9, 2.4, 6.8, 2.4], [0.9, 4, 6.8, 4]], li:[[0.9, 3.2, 6.8, 3.2], [0.9, 0, 0.9, 4.2]],
+        ak:[[1.3, 1.6, 2, 1.6], [2.4, 0.4, 3.1, 0.4], [3.5, 2.4, 4.2, 2.4], [4.6, 3.6, 5.3, 3.6], [5.7, 2, 6.4, 2]],
+        t:[[0.7, 0, "−8", "end"], [0.7, 0.8, "−6", "end"], [0.7, 1.6, "−4", "end"], [0.7, 2.4, "−2", "end"], [0.7, 3.2, "0", "end"], [0.7, 4, "2", "end"], [0.7, 4.7, "Grad", "end"], [1.65, 4.45, "Mo"], [2.75, 4.45, "Di"], [3.85, 4.45, "Mi"], [4.95, 4.45, "Do"], [6.05, 4.45, "Fr"]]})],
+    ["II–III", "Berechne", "K4, K3", 4, "Temperatur am Berg", "Je 100 m Höhe wird es um etwa 0,6 Grad kälter. Die Talstation liegt auf 400 m Höhe, dort sind es 3 °C.<br><br>**Berechne** die Temperatur auf dem Gipfel (2400 m) und die Höhe, in der 0 °C herrschen.",
+      ["Höhenunterschied: 2000 m, das sind $20$-mal 100 m.", "$3 + 20 · (-0,6) = 3 - 12 = -9$, also etwa $-9$ °C", "Bis 0 °C fehlen 3 Grad: $3 : 0,6 = 5$, also 500 m höher", "0 °C herrschen in etwa **900 m** Höhe."]],
+    ["III", "Begründe", "K3, K1", 5, "Punkte im Quiz", "In einem Quiz gibt es 10 Fragen. Eine richtige Antwort zählt $+3$ Punkte, eine falsche $-2$. Alle Fragen werden beantwortet.<br><br>Jana hat 5 Punkte. **Bestimme** die Zahl ihrer richtigen Antworten. **Begründe**, dass 12 Punkte nicht möglich sind.",
+      ["Alles falsch: $10 · (-2) = -20$ Punkte", "Jede richtige statt einer falschen Antwort bringt 5 Punkte mehr, denn von $-2$ auf $+3$ sind es 5.", "Von $-20$ bis 5 sind es 25 Punkte: $25 : 5 = 5$ richtige Antworten", "Bis 12 wären es 32 Punkte. 32 ist nicht durch 5 teilbar, also geht das nicht."]]
+  ])
+]});
+/* ENDE PAKET ma7_rational */
+
 /* == ENDE JEOPARDY-PAKETE == */
 
 function katalog(){ return KATALOGE[state.katalog]; }
